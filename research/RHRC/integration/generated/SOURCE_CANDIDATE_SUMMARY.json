@@ -8,11 +8,11 @@
     "RESOLVED_PRIVATE_OR_INTERNAL": 617,
     "RESOLVED_UNIQUE": 4928
   },
-  "rhkg_subject_digest_sha256": "ca0aee3e3531f7cfcd23dcee2e8de122f899ef2606a78218997619e324e5ed9f",
+  "rhkg_subject_digest_sha256": "118faa55c1bd5e98b87e3d884e8d6a95a4aa1f12a8ea08400583cd7399b3e808",
   "schema_version": "RHRC-source-candidate-summary-1.0",
   "scope": "RH_FORMAL_CORE_THEOREM_AND_LEMMA_SOURCE_SURFACE",
   "source_only_public_theorem_count": 1744,
-  "source_surface_sha256": "60af453b4ef9d8dba58c722ba1d0b49cdda823546aeb31875f8d13a24e113b0e",
+  "source_surface_sha256": "ae3cd8da8b52009d9118e83184093968b3d06da816fa49af66800d905f9191f1",
   "terminal_claim": "RH_OPEN",
   "theorem_promotion": false,
   "visibility_counts": {
