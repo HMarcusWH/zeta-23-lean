@@ -1,6 +1,6 @@
 {
-  "base": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
-  "base_tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+  "base": "944b8d2e5e4e22fadae74f5798e7313ea5352e2e",
+  "base_tree": "9ad839570a188708e7079a56dc230cc9a7116ede",
   "compact_policy_sha256": "33a7ec71f26356bbf3f118a28982322682b4ccfe0e56d108211a4da3c487f972",
   "delta": [
     {
@@ -207,24 +207,24 @@
       "status": "M"
     },
     {
-      "git_blob": "7cec9c6faae262532eb9bdf846aa26de0f3ea59c",
+      "git_blob": "ac378839b0da32457a97ec383696f7e1f299f667",
       "path": "research/RHRC/integration/documentation_combined/native_window_scope.py",
       "preimage": null,
-      "sha256": "094984b7b297286950e6b1f3e445aed06e03d773e47f187b07f3584c3d47eaab",
+      "sha256": "a2f9e5d123f26881d56ac076550fa9f2d4a0e2b4284efdd2a310b3e2054f84cb",
       "status": "A"
     },
     {
-      "git_blob": "3d5ba2616a64e9879952143b0f53952dcc20e9d4",
+      "git_blob": "79e064d4838a7304debdcfd1efc59c16d8756c77",
       "path": "research/RHRC/integration/documentation_combined/test_native_window_scope.py",
       "preimage": null,
-      "sha256": "2d264eded56e5e25d35d9ddc1ba68c29461813abc53dbd7fef7bacfcf756b194",
+      "sha256": "cfcb55537603c3cfe96ff0a1a6cc24f652fcb73803ff211afa05404b5ce43a87",
       "status": "A"
     },
     {
-      "git_blob": "e4742a06b695eb8157e061cac0cc8788e42b183a",
+      "git_blob": "124dc0e3b1a45d8d3c2f834952a50ef31130371c",
       "path": "research/RHRC/integration/opica_composition/cli.py",
-      "preimage": "710dd8d8b05638dcaf6060fcaeba95aa4368be19b660c9d6bdae1ed890df83e4",
-      "sha256": "ebad7d4e7be625b5f75ce76ddea003867684075e939f85ca1ee573872f0ab17d",
+      "preimage": "00ffbe9ca041186fc946128a6febd3cd4392b536f113df3a417832045fcc8e21",
+      "sha256": "ef93ea17cd858fc1a0a33b0c45c8b61da2c156928e48eb8c339bb80212f2745b",
       "status": "M"
     },
     {
@@ -333,10 +333,10 @@
       "status": "A"
     },
     {
-      "git_blob": "eb673e2952d8ffa74d29a0e6a2b039ef27ee3a65",
+      "git_blob": "97400c309aa31663ce0bcc55449c7afd225ed6d6",
       "path": "verification/native-three-proof/source_policy.py",
       "preimage": null,
-      "sha256": "3b7b4475390e8781f78b4053b5a224f4d0a24d13b2b0d990af6464dba7872fc4",
+      "sha256": "aa4d19b74b4cb64cd1b0058efe6eb533d9ab887b1f715fd4efa8e0695f2411a3",
       "status": "A"
     }
   ],

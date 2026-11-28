@@ -14,14 +14,15 @@ class NativeWindowScopeTests(unittest.TestCase):
     def setUp(self):
         self.base = {name: row() for name in scope.EDITED}
         self.base.update({"historical.lean": row(), "active.json": row(), "frozen.json": row()})
-        self.original = {**self.base, "candidate.lean": row()}
+        self.original_base = dict(self.base)
+        self.original = {**self.original_base, "candidate.lean": row()}
         self.original["historical.lean"] = row("2" * 40)
         self.current = dict(self.original)
         self.current.update({name: row("3" * 40) for name in scope.ADDED | scope.EDITED})
         self.active = {"active.json"}
 
     def inspect(self):
-        return scope.classify(self.base, self.original, self.current, self.active)
+        return scope.classify(self.base, self.original_base, self.original, self.current, self.active)
 
     def test_accepts_exact_authored_scope_and_named_generated_change(self):
         self.current["active.json"] = row("4" * 40)
@@ -30,6 +31,18 @@ class NativeWindowScopeTests(unittest.TestCase):
             "edited": sorted(scope.EDITED | {"historical.lean"}),
             "generated": ["active.json"], "deleted": [],
         })
+
+    def test_inherits_new_compact_policy_without_claiming_native_edits(self):
+        self.base["compact-policy.json"] = row("4" * 40)
+        self.current["compact-policy.json"] = self.base["compact-policy.json"]
+        self.base["active.json"] = row("5" * 40)
+        self.current["active.json"] = self.base["active.json"]
+        delta = self.inspect()
+        self.assertNotIn("compact-policy.json", delta["added"] + delta["edited"])
+        self.assertEqual(delta["generated"], [])
+        self.current["compact-policy.json"] = row("6" * 40)
+        with self.assertRaisesRegex(Exception, "authored source delta"):
+            self.inspect()
 
     def test_rejects_extra_or_missing_source_paths(self):
         self.current["unreviewed.lean"] = row()

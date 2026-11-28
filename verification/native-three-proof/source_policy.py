@@ -8,8 +8,8 @@ import subprocess
 import sys
 
 
-PIN = "699ae49d3838f555eeb4f687d1e083fa3cd5208c"
-TREE = "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7"
+PIN = "944b8d2e5e4e22fadae74f5798e7313ea5352e2e"
+TREE = "9ad839570a188708e7079a56dc230cc9a7116ede"
 LOCK = "verification/native-three-proof/SOURCE_LOCK.json"
 PARENT_POLICY = "verification/compact-window/SOURCE_POLICY.json"
 GENERATED_MANIFEST = "research/RHRC/integration/opica_round4/BUILD_MANIFEST.json"

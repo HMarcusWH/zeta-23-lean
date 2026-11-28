@@ -336,7 +336,7 @@ def documentation_epoch(repo):
         # an authenticated native or compact-window checkout.
         for anchor, epoch in (
             ('bc227ee227b2dba300665dc6770f82ed81226af7', 'native-window'),
-            ('699ae49d3838f555eeb4f687d1e083fa3cd5208c', 'compact-window'),
+            ('a850078c1bef498bac68fc39af28da6d4ef8448b', 'compact-window'),
         ):
             present = subprocess.run(
                 ['git', '-C', str(repo), 'cat-file', '-e', anchor + '^{commit}'],

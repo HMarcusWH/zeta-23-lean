@@ -17,8 +17,9 @@ from ..opica_composition.canonical import load_bytes, require
 from . import compact_window_scope as compact
 from . import source_scope as combined
 
-BASE = "699ae49d3838f555eeb4f687d1e083fa3cd5208c"
-BASE_TREE = "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7"
+ORIGINAL_BASE = "699ae49d3838f555eeb4f687d1e083fa3cd5208c"
+BASE = "944b8d2e5e4e22fadae74f5798e7313ea5352e2e"
+BASE_TREE = "9ad839570a188708e7079a56dc230cc9a7116ede"
 ANCHOR = "bc227ee227b2dba300665dc6770f82ed81226af7"
 SCHEMA = "RHRC_NATIVE_WINDOW_SOURCE_INSPECTION_V1"
 CLASSES = compact.CLASSES
@@ -109,13 +110,15 @@ def baseline(repo):
     require(combined.historical.round6.validator_template_hash(
         git(repo, "show", BASE + ":" + compact.VALIDATOR), compact.POLICY_SHA256)
         == policy["validator_template_sha256"], "Pinned compact validator changed")
-    git(repo, "merge-base", "--is-ancestor", BASE, ANCHOR)
-    return base, tree(repo, ANCHOR), active, archive
+    git(repo, "merge-base", "--is-ancestor", ORIGINAL_BASE, ANCHOR)
+    git(repo, "merge-base", "--is-ancestor", ORIGINAL_BASE, BASE)
+    return base, tree(repo, ORIGINAL_BASE), tree(repo, ANCHOR), active, archive
 
 
-def classify(base, original, current, active):
-    added = (original.keys() - base.keys()) | ADDED
-    edited = {p for p in original.keys() & base.keys() if original[p] != base[p]} | EDITED
+def classify(base, original_base, original, current, active):
+    added = (original.keys() - original_base.keys()) | ADDED
+    edited = {p for p in original.keys() & original_base.keys()
+              if original[p] != original_base[p]} | EDITED
     require(active.isdisjoint(added | edited), "Native authored scope overlaps generated products")
     require(current.keys() == base.keys() | added,
             "Missing, extra, deleted or renamed native-window source path")
@@ -132,9 +135,10 @@ def validate_descendant(repo=combined.REPO, *, require_clean=False):
     repo = combined.unlinked(repo).resolve()
     head = combined.value(repo, "rev-parse", "HEAD")
     git(repo, "merge-base", "--is-ancestor", ANCHOR, head)
-    base, original, active, archive = baseline(repo)
+    git(repo, "merge-base", "--is-ancestor", BASE, head)
+    base, original_base, original, active, archive = baseline(repo)
     current = tree(repo, head)
-    delta = classify(base, original, current, active)
+    delta = classify(base, original_base, original, current, active)
     combined.historical.check_worktree(repo, current)
     protected = ("Zeta23/", "Zeta23Arithmetic/", "verification/", "research/", ".github/", "docs/examples/")
     for raw_path in git(repo, "ls-files", "-z", "--others", "--ignored", "--exclude-standard").split(b"\0"):
