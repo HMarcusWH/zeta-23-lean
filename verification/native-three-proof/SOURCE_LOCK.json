@@ -74,10 +74,10 @@
       "status": "A"
     },
     {
-      "git_blob": "b094185fee5e793e8c46e6d78fa24c847036be4d",
+      "git_blob": "a08aae8247d5efaa124db98a43b942085f04123b",
       "path": "verification/native-three-proof/frontier.py",
       "preimage": null,
-      "sha256": "2c9d9774db455816ea85d94fac75b6f8403988c92df2477c71b06f4e06b86579",
+      "sha256": "c00196e9815ad58d63be4f6af0e2eebe6324b298d844d10814fde2a580ba88b2",
       "status": "A"
     },
     {
@@ -246,13 +246,6 @@
       "path": "Zeta23/OPICATerminal/LiteralEnergyGrowth.lean",
       "preimage": "9f750f7b3335d772cf6bbaa32b490a9d92b134ab83e3bdb8cb8e776b74949e5a",
       "sha256": "c4ead33a81dde7a802fa5c43bd947c59febf05d27c029336c33be8226f9b6230",
-      "status": "M"
-    },
-    {
-      "git_blob": "06692f8a4a7bdd6fd23fe39526af16297c6f4b4c",
-      "path": "Zeta23/RHReference/DirectDisplacementClosure.lean",
-      "preimage": "38d887088998e1c7b1c9bff68f70033b1d0949ac8611f44ccbc029ca4bff1701",
-      "sha256": "6fc2871949676830ca030eddda65b0321ce62d0708496a2cb8cdbdbb391fb303",
       "status": "M"
     },
     {

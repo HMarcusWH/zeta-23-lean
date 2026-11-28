@@ -17,7 +17,6 @@ REFACTORED = {
     "Zeta23/ExceptionalZero/RHTerminalConfigAttempt.lean",
     "Zeta23/OPICATerminal/DisplacementGrowth.lean",
     "Zeta23/OPICATerminal/LiteralEnergyGrowth.lean",
-    "Zeta23/RHReference/DirectDisplacementClosure.lean",
 }
 
 
