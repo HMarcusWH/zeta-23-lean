@@ -4,9 +4,30 @@ import DirectWindowAudit.Core
 /-! Full supplier and new consumer, with the stock closed terminal type. -/
 
 open Lean Elab Command DirectWindowAudit
+open Zeta23.RHReference
+
+/- Independently pin the bridge's literal identity and complete real-window
+surface, before applying the broader terminal-origin policy. -/
+example (x : ℝ) :
+    Formalism.Gz x = Zeta23.OPICARound6.PrimeDeficit.literalG x :=
+  originalGz_eq_literalG x
+
+example : ∀ t : ℝ, 0 < t → ∀ B : ℝ, ∃ Y : ℝ,
+    max B 2 ≤ Y ∧
+    ∀ x ∈ Set.Icc Y (Y ^ (3 / 2 : ℝ)),
+      Zeta23.OPICARound6.PrimeDeficit.literalG x ≤ x ^ (1 / 2 + t) := by
+  simpa only [DirectArithmeticWindowSupply, CofinalLiteralWindowUpper,
+    LiteralWindowUpper, one_mul] using principal_literal_windows
 
 set_option maxHeartbeats 0 in
 run_cmd
+  audit ``Zeta23.RHReference.originalGz_eq_literalG .source
+    [``Formalism.Gz, ``Zeta23.OPICARound6.PrimeDeficit.literalG] []
+  audit ``principal_literal_windows .source
+    [``Zeta23WindowArithmetic.principal_original_windows,
+     ``Zeta23.RHReference.originalGz_eq_literalG, ``Zeta23.RHReference.DirectArithmeticWindowSupply]
+    [``Zeta23WindowArithmetic.principal_original_windows, ``Zeta23.RHReference.originalGz_eq_literalG]
+    (some ``Zeta23.RHReference.DirectArithmeticWindowSupply)
   let forbidden : List Name :=
     [`Zeta23.RHReference.cofinal_normalized_energy_of_power_upper,
      `Zeta23.RHReference.c1_of_cofinal_normalized_energy,

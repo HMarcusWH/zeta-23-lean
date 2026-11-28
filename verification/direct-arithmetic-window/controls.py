@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import re
@@ -160,6 +162,280 @@ class SourceControls(unittest.TestCase):
                 edges[0]["value_refs"] = []; save()
                 with self.assertRaisesRegex(ValueError, "missing required direct proof edge"):
                     evidence.validate_audits(root, "native-frontier", "displacement")
+
+    def test_complete_replay_receipt_rejects_missing_evidence(self):
+        # Synthetic evidence exercises the receipt protocol only; it is never a
+        # proof qualification or a substitute for the real Lean gates.
+        lock = evidence.read(HERE / "SOURCE_LOCK.json")
+        specs = evidence.read(HERE / "ROOTS.json")["roots"]
+        context = {"head": "fixture-head", "tree": "fixture-tree", "run_id": "42", "run_attempt": "2"}
+        source = {"schema": "DIRECT_WINDOW_STAGE_V1", "development_only": False, "fresh_project_objects": True,
+                  "scope": "terminal", "head": context["head"], "tree": context["tree"],
+                  "original_commit": lock["original"]["commit"], "source_toolchain": lock["source_toolchain"],
+                  "mathlib": lock["mathlib"], "source_lock_sha256": evidence.digest(HERE / "SOURCE_LOCK.json"),
+                  "ownership_sha256": evidence.digest(HERE / "OWNERSHIP.json"),
+                  "compatibility_sha256": evidence.digest(HERE / "COMPATIBILITY.json")}
+        def put(path, value):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(value, indent=2) + "\n")
+        def commands(path, names):
+            rows = []
+            for name in sorted(names):
+                log = path / (name + ".log"); log.write_text("synthetic receipt control\n")
+                argv = ["fixture", name]
+                if name in {"stock-kernel", "fresh-stock-kernel"}:
+                    argv = ["bwrap", "--", "lake", "env", "leanchecker"]
+                    argv += ["--fresh", "--verbose"] if name == "fresh-stock-kernel" else ["--verbose"]
+                    argv += [evidence.STOCK_MODULE]
+                rows.append({"argv": argv, "exit_code": 0, "duration_seconds": 0,
+                             "log": log.name, "log_sha256": evidence.digest(log)})
+            put(path / "commands.json", rows)
+        def phase_fixture(path, phase, phase_source):
+            path.mkdir(parents=True)
+            put(path / "source.json", phase_source); put(path / "context.json", context)
+            names = {"source-compiler", "build", "audit", "source-after"}
+            if phase == "common-terminal": names.add("expected-type")
+            commands(path, names)
+            for spec in (s for s in specs if s["phase"] == phase):
+                members = sorted({spec["name"], *spec["required"], *spec["direct"]})
+                metadata = {"schema": "DIRECT_WINDOW_AUDIT_V1", "root": spec["name"], "role": spec["role"],
+                            "type": spec["exact_type"] or "Fixture", "type_expr": "Fixture", "axioms": [],
+                            "required": sorted(spec["required"]), "direct": sorted(spec["direct"]),
+                            "count": len(members), "complete_structural_edges": True}
+                put(path / "audit" / (spec["name"] + ".json"), metadata)
+                edges = [{"name": name, "module": "SyntheticReceiptControl", "type_refs": [],
+                          "value_refs": [], "structural_refs": []} for name in members]
+                (path / "audit" / (spec["name"] + ".edges.jsonl")).write_text(
+                    "".join(json.dumps(edge) + "\n" for edge in edges))
+            put(path / "result.json", {"phase": phase, "status": "passed"})
+            evidence.write(path, phase)
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            root = Path(tmp); reference = root / "reference"; replay = root / "independent-replay"
+            replay.mkdir()
+            put(replay / "source.json", source); put(replay / "replay-source.json", source)
+            put(replay / "context.json", context)
+            for phase in evidence.AUDIT_PHASES:
+                reference_source = {**source, "scope": "native"} if phase == "native-frontier" else source
+                phase_fixture(reference / phase, phase, reference_source)
+                phase_fixture(replay / "replayed" / phase, phase, source)
+            evidence.compare_replay(reference, replay / "replayed", replay / "replay-source.json",
+                                    replay / "context.json", replay / "comparison.json")
+            reconstruction = {"schema": "DIRECT_WINDOW_RECONSTRUCTION_V1", "common_stage": str(root / "common"),
+                              "replay_stage": str(root / "fresh"), "stage_existed_before": False,
+                              "project_objects_before_build": {}, "source_sha256": evidence.digest(replay / "source.json")}
+            put(replay / "reconstruction.json", reconstruction)
+            put(replay / "project-artifacts.json", {
+                ".lake/build/lib/lean/" + evidence.STOCK_MODULE.replace(".", "/") + ".olean": "fixture",
+                ".lake/build/lib/lean/DirectWindowSolution.olean": "fixture"})
+            stock = {"schema": "DIRECT_WINDOW_STOCK_REPLAY_V1", "source_toolchain": lock["source_toolchain"],
+                     "module": evidence.STOCK_MODULE, "modes": ["stock", "fresh-stock"],
+                     "tool_sha256": {key: "fixture" for key in ("source-lean", "source-lake", "source-leanchecker")},
+                     "project_artifacts_sha256": evidence.digest(replay / "project-artifacts.json"),
+                     "replay_source_sha256": evidence.digest(replay / "replay-source.json")}
+            put(replay / "replay.json", stock)
+            names = {"reconstruct-source", "replay-mathlib-cache", "prepare-replay-dependencies",
+                     "replay-supplier-frontier", "replay-native-frontier", "replay-common-terminal",
+                     "compare-replay", "source-compiler", "stock-kernel", "fresh-stock-kernel",
+                     "replay-source-after", "source-after"}
+            commands(replay, names)
+            put(replay / "result.json", {"phase": "independent-replay", "status": "passed"})
+            evidence.write(replay, "independent-replay"); evidence.verify(replay, "independent-replay")
+            comparison = evidence.read(replay / "comparison.json")
+            missing = json.loads(json.dumps(comparison))
+            missing["phases"]["supplier-frontier"]["roots"].pop(next(iter(missing["phases"]["supplier-frontier"]["roots"])))
+            put(replay / "comparison.json", missing)
+            with self.assertRaisesRegex(ValueError, "missing replay audit roots"):
+                evidence.verify(replay, "independent-replay")
+            put(replay / "comparison.json", comparison)
+            (replay / "replay.json").unlink()
+            with self.assertRaises(FileNotFoundError): evidence.verify(replay, "independent-replay")
+            put(replay / "replay.json", {**stock, "modes": ["stock"]})
+            with self.assertRaisesRegex(ValueError, "missing stock/fresh replay evidence"):
+                evidence.verify(replay, "independent-replay")
+            put(replay / "replay.json", stock)
+            put(replay / "reconstruction.json", {**reconstruction, "replay_stage": reconstruction["common_stage"]})
+            with self.assertRaisesRegex(ValueError, "reused or nested"):
+                evidence.verify(replay, "independent-replay")
+
+    def test_replay_requires_an_unused_disjoint_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); common = root / "common"; common.mkdir()
+            fresh = root / "fresh"
+            self.assertEqual(evidence.fresh_replay_path(common, fresh), fresh)
+            alias = root / "alias"; alias.symlink_to(common, target_is_directory=True)
+            for candidate in (common, alias, common / "child", root):
+                with self.subTest(path=candidate), self.assertRaisesRegex(ValueError, "aliases or nests"):
+                    evidence.fresh_replay_path(common, candidate)
+            fresh.mkdir()
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                evidence.fresh_replay_path(common, fresh)
+            fresh.rmdir(); fresh.symlink_to(root / "missing", target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                evidence.fresh_replay_path(common, fresh)
+
+    def test_replay_compares_type_origin_and_every_edge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); before = root / "before"; after = root / "after"
+            before.mkdir(); after.mkdir()
+            metadata = {"root": "target", "count": 2, "type": "P", "type_expr": "Const P",
+                        "role": "source", "axioms": [], "required": ["helper"], "direct": ["helper"]}
+            edges = [{"name": "helper", "module": "Original", "type_refs": [], "value_refs": [], "structural_refs": []},
+                     {"name": "target", "module": "Bridge", "type_refs": [], "value_refs": ["helper"], "structural_refs": []}]
+            def put(path, row=metadata, graph=edges):
+                (path / "target.json").write_text(json.dumps(row) + "\n")
+                (path / "target.edges.jsonl").write_text("".join(json.dumps(x) + "\n" for x in graph))
+            put(before); put(after)
+            evidence.compare_root_files(before, after, "target")
+            for field, value in (("type_expr", "Const Q"), ("role", "native"), ("direct", [])):
+                put(after, {**metadata, field: value})
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, "root metadata differs"):
+                    evidence.compare_root_files(before, after, "target")
+            for field, value in (("module", "Unapproved.Native"), ("value_refs", []),
+                                 ("type_refs", ["helper"]), ("structural_refs", ["helper"])):
+                changed = [edges[0], {**edges[1], field: value}]
+                put(after, metadata, changed)
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, "complete edges/origins differ"):
+                    evidence.compare_root_files(before, after, "target")
+
+    def test_structural_multisets_preserve_real_recursor_edges(self):
+        # These three rows are the actual Acc closure emitted in the authenticated
+        # 8d24c05c native audit. The small metadata fixture exercises graph
+        # validation only; no source or proof qualification is manufactured.
+        graph = [
+            {"module": "Init.WF", "name": "Acc", "structural_refs": ["Acc", "Acc.intro"],
+             "type_refs": [], "value_refs": []},
+            {"module": "Init.WF", "name": "Acc.intro", "structural_refs": ["Acc"],
+             "type_refs": ["Acc"], "value_refs": []},
+            {"module": "Init.WF", "name": "Acc.rec",
+             "structural_refs": ["Acc", "Acc", "Acc.intro", "Acc.intro", "Acc.rec"],
+             "type_refs": ["Acc", "Acc.intro"], "value_refs": []},
+        ]
+        spec = {"name": "Acc.rec", "role": "native", "phase": "native-frontier", "exact_type": None,
+                "required": ["Acc", "Acc.intro"], "direct": []}
+        metadata = {"schema": "DIRECT_WINDOW_AUDIT_V1", "root": "Acc.rec", "role": "native",
+                    "type": "Unqualified graph fixture", "type_expr": "Unqualified graph fixture",
+                    "axioms": [], "required": spec["required"], "direct": [], "count": 3,
+                    "complete_structural_edges": True}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); audit = root / "audit"; reference = root / "reference"
+            audit.mkdir(); reference.mkdir()
+            (root / "ROOTS.json").write_text(json.dumps({"schema": "DIRECT_WINDOW_ROOTS_V1", "roots": [spec]}))
+            for directory in (audit, reference):
+                (directory / "Acc.rec.json").write_text(json.dumps(metadata) + "\n")
+            def put(rows):
+                (audit / "Acc.rec.edges.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+            put(graph)
+            shutil.copyfile(audit / "Acc.rec.edges.jsonl", reference / "Acc.rec.edges.jsonl")
+            selected = {**routes.profile(), "roots_path": root / "ROOTS.json"}
+            with patch.object(evidence.routes, "profile", return_value=selected):
+                evidence.validate_audits(root, "native-frontier")
+                evidence.compare_root_files(reference, audit, "Acc.rec")
+                cases = (
+                    ("structural_refs", list(reversed(graph[-1]["structural_refs"])), "noncanonical/duplicate"),
+                    ("type_refs", sorted(graph[-1]["type_refs"] + ["Acc"]), "noncanonical/duplicate"),
+                    ("value_refs", ["Acc", "Acc"], "noncanonical/duplicate"),
+                    ("structural_refs", sorted(graph[-1]["structural_refs"] + ["Outside"]), "leaves inspected closure"),
+                )
+                for field, value, diagnostic in cases:
+                    put([*graph[:-1], {**graph[-1], field: value}])
+                    with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, diagnostic):
+                        evidence.validate_audits(root, "native-frontier")
+                # Removing one repeated edge preserves a valid sorted graph but
+                # must still fail the complete byte-exact replay comparison.
+                reduced = graph[-1]["structural_refs"].copy(); reduced.remove("Acc")
+                put([*graph[:-1], {**graph[-1], "structural_refs": reduced}])
+                evidence.validate_audits(root, "native-frontier")
+                with self.assertRaisesRegex(ValueError, "complete edges/origins differ"):
+                    evidence.compare_root_files(reference, audit, "Acc.rec")
+
+    def test_both_real_stock_commands_are_required(self):
+        names = {"reconstruct-source", "replay-mathlib-cache", "prepare-replay-dependencies",
+                 "replay-supplier-frontier", "replay-native-frontier", "replay-common-terminal",
+                 "compare-replay", "source-compiler", "stock-kernel", "fresh-stock-kernel",
+                 "replay-source-after", "source-after"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); commands = []
+            for name in sorted(names):
+                log = root / (name + ".log"); log.write_text("fixture completed\n")
+                argv = ["fixture", name]
+                if name in {"stock-kernel", "fresh-stock-kernel"}:
+                    argv = ["bwrap", "--", "lake", "env", "leanchecker"]
+                    argv += ["--fresh", "--verbose"] if name == "fresh-stock-kernel" else ["--verbose"]
+                    argv += [evidence.STOCK_MODULE]
+                commands.append({"argv": argv, "exit_code": 0, "duration_seconds": 0,
+                                 "log": log.name, "log_sha256": evidence.digest(log)})
+            def write_commands(rows):
+                (root / "commands.json").write_text(json.dumps(rows))
+            write_commands(commands); evidence.validate_commands(root, "independent-replay")
+            missing = [row for row in commands if row["log"] != "fresh-stock-kernel.log"]
+            write_commands(missing)
+            with self.assertRaisesRegex(ValueError, "missing, duplicate"):
+                evidence.validate_commands(root, "independent-replay")
+            copied = json.loads(json.dumps(commands))
+            next(row for row in copied if row["log"] == "fresh-stock-kernel.log")["argv"].remove("--fresh")
+            write_commands(copied)
+            with self.assertRaisesRegex(ValueError, "actual fresh-stock-kernel"):
+                evidence.validate_commands(root, "independent-replay")
+            # A legacy export/comparator receipt cannot stand in for either replay.
+            write_commands([commands[0]])
+            with self.assertRaisesRegex(ValueError, "missing, duplicate"):
+                evidence.validate_commands(root, "independent-replay")
+
+    def test_challenge_rejects_stale_candidate_attempt_and_tools(self):
+        lock = evidence.read(HERE / "SOURCE_LOCK.json")
+        context = {"head": "candidate", "tree": "tree", "run_id": "42", "run_attempt": "2"}
+        tools = {"source-lean": "lean", "source-lake": "lake", "exporter": "exporter"}
+        binding = {"schema": "DIRECT_WINDOW_CHALLENGE_V1", **context,
+                   "candidate_source_sha256": "receipt", "source_toolchain": lock["source_toolchain"],
+                   "mathlib": lock["mathlib"], "source_lock_sha256": evidence.digest(HERE / "SOURCE_LOCK.json"),
+                   "source_sha256": evidence.digest(HERE / "comparator/DirectWindowChallenge.lean"),
+                   "config_sha256": evidence.digest(HERE / "comparator/config.json"),
+                   "exporter_commit": lock["exporter"]["commit"], "sha256": "export", "bytes": 10, "tool_sha256": tools}
+        binding["input_files"] = {"lean-toolchain": "fixture", "lake-manifest.json": "fixture", "lakefile.toml": "fixture",
+                                  "DirectWindowChallenge.lean": binding["source_sha256"]}
+        evidence.validate_challenge_binding(binding, context, "receipt", tools)
+        for key in evidence.IDENTITY:
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "mixed candidate/run/attempt"):
+                evidence.validate_challenge_binding({**binding, key: "stale"}, context, "receipt", tools)
+        with self.assertRaisesRegex(ValueError, "source receipt differs"):
+            evidence.validate_challenge_binding(binding, context, "other receipt", tools)
+        with self.assertRaisesRegex(ValueError, "compiler/exporter identity differs"):
+            evidence.validate_challenge_binding(binding, context, "receipt", {**tools, "exporter": "changed"})
+
+    def test_challenge_cache_cannot_change_initial_source_configuration(self):
+        runner = load("run")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("lean-toolchain", "lake-manifest.json", "lakefile.toml", "DirectWindowChallenge.lean"):
+                (root / name).write_text("initial " + name)
+            inputs = stage.staged_files(root)
+            runner.verify_challenge_inputs(root, inputs)
+            for name in inputs:
+                path = root / name; before = path.read_bytes()
+                path.write_bytes(before + b"\nchanged after cache acquisition")
+                with self.subTest(path=name), self.assertRaisesRegex(ValueError, "source/configuration bytes changed"):
+                    runner.verify_challenge_inputs(root, inputs)
+                path.write_bytes(before)
+
+    def test_comparator_is_bound_to_both_actual_export_paths(self):
+        check = {"solution_export_sha256": "solution", "solution_export_bytes": 20, "challenge_export_sha256": "challenge"}
+        solution = {"stdout_sha256": "solution", "stdout_bytes": 20, "stdout_path": "/fresh/solution.export"}
+        challenge = {"stdout_sha256": "challenge", "stdout_bytes": 10, "stdout_path": "/trusted/challenge.export"}
+        comparator = {"argv": ["/judge/bin/lake", "comparator", "--config", "/config.json",
+                               "--challenge-from-export", challenge["stdout_path"],
+                               "--solution-from-export", solution["stdout_path"]]}
+        location = {"path": "/archive/candidate.export", "sha256": "solution"}
+        evidence.validate_export_invocation(check, solution, challenge, comparator, location)
+        for flag in ("--solution-from-export", "--challenge-from-export"):
+            changed = {"argv": comparator["argv"].copy()}
+            changed["argv"][changed["argv"].index(flag) + 1] = "/previous/other.export"
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "different export path"):
+                evidence.validate_export_invocation(check, solution, challenge, changed, location)
+        with self.assertRaisesRegex(ValueError, "command/archive binding differs"):
+            evidence.validate_export_invocation({**check, "solution_export_sha256": "changed"},
+                                                solution, challenge, comparator, location)
+        with self.assertRaisesRegex(ValueError, "command/archive binding differs"):
+            evidence.validate_export_invocation(check, solution, challenge, comparator, {**location, "sha256": "changed"})
 
     def test_imports_ignore_nested_comments(self):
         src = b'import A\n/- import Never\n/- import Nested -/\nimport this file.\n-/\nimport B C -- tail\n'
@@ -322,10 +598,10 @@ def audit_controls(prefix, work, out):
     env = dict(os.environ, PATH=str(prefix / "bin") + os.pathsep + os.environ["PATH"],
                DIRECT_WINDOW_AUDIT_DIR=str((out / "audit").resolve()), LAKE_ARTIFACT_CACHE="false")
     text, _ = command([prefix / "bin/lake", "build", "DirectWindowAudit.Smoke"], work, out / "audit-controls.log", env)
-    stage.require("DIRECT_WINDOW_AUDIT_CONTROLS_PASS" in text, "audit controls did not finish")
-    # The additional policy is exercised by real Lean declarations.  In
-    # particular, the forbidden endpoint is reached through an intermediate
-    # definition, and an absent forbidden declaration must remain acceptable.
+    for marker in ("DIRECT_WINDOW_SOURCE_ORIGIN_POSITIVE_CONTROLS_PASS", "DIRECT_WINDOW_SOURCE_ORIGIN_CONTROLS_PASS",
+                   "DIRECT_WINDOW_AUDIT_CONTROLS_PASS"):
+        stage.require(marker in text, "audit controls did not finish: " + marker)
+    # Exercise the route-specific transitive dependency refusal.
     (work / "DirectWindowAudit/RouteSmoke.lean").write_text('''import DirectWindowAudit.Core
 import DirectWindowAudit.SmokeFixtures
 open Lean Elab Command DirectWindowAudit DirectWindowFixtures

@@ -13,7 +13,7 @@ open Lean Elab Command
 namespace DirectWindowAudit
 
 inductive Role where
-  | supplier | native | terminal | fixture
+  | supplier | source | native | terminal | fixture
   deriving BEq
 
 def structural (c : ConstantInfo) : List Name :=
@@ -102,6 +102,28 @@ def analyticOrigin (s : String) : Bool :=
    "Development.AutomorphicArithmetic.DedekindLFunctions.LandauTheorems.poleData",
    "Development.AutomorphicArithmetic.DedekindLFunctions.LandauZeroFreeCriterion"].contains s
 
+def sourceNativeOrigin (s : String) : Bool :=
+  ["Zeta23.OPICARound6.PrimeDeficit.Source",
+   "Zeta23.RHReference.DirectWindowContract",
+   "Zeta23.RHReference.DirectWindowSource"].contains s
+
+/-- The six existing native declarations are the complete native part of the
+authenticated `literalG` / `DirectArithmeticWindowSupply` definition closure.
+The only additional public declarations are the two bridge roots themselves.
+An allowed source module does not admit its energy or moment definitions. -/
+def sourceNativeDeclaration (s origin : String) : Bool :=
+  (origin == "Zeta23.OPICARound6.PrimeDeficit.Source" &&
+    s == "Zeta23.OPICARound6.PrimeDeficit.literalG") ||
+  (origin == "Zeta23.RHReference.DirectWindowContract" &&
+    ["Zeta23.RHReference.LiteralWindowUpper",
+     "Zeta23.RHReference.LiteralWindowUpper._proof_1",
+     "Zeta23.RHReference.LiteralWindowUpper._proof_2",
+     "Zeta23.RHReference.CofinalLiteralWindowUpper",
+     "Zeta23.RHReference.DirectArithmeticWindowSupply"].contains s) ||
+  (origin == "Zeta23.RHReference.DirectWindowSource" &&
+    ["Zeta23.RHReference.originalGz_eq_literalG",
+     "Zeta23.RHReference.principal_literal_windows"].contains s)
+
 def permittedOrigin (s : String) (role : Role) : Bool :=
   let external := ["Mathlib", "Lean", "Init", "Std", "Batteries", "Aesop", "Qq",
     "ProofWidgets", "Plausible", "LeanSearchClient", "ImportGraph", "Cli", "Lake"].any
@@ -113,9 +135,39 @@ def permittedOrigin (s : String) (role : Role) : Bool :=
   let supplier := s.startsWith "Zeta23WindowArithmetic."
   external ||
     (role == .supplier && (supplier || originalOrigin s)) ||
+    (role == .source && (supplier || originalOrigin s || sourceNativeOrigin s)) ||
     (role == .native && (native || analyticOrigin s)) ||
     (role == .terminal && (native || supplier || originalOrigin s)) ||
     (role == .fixture && s == "DirectWindowAudit.SmokeFixtures")
+
+/-- Apply the same declaration/origin boundary in production and policy controls.
+Lean's auxiliary-proof cache is local to each module. Any new numeral instance
+proof belonging to a bridge root must therefore be allowed only at its exact
+source origin and with type `Nat.AtLeastTwo 2` or `Nat.AtLeastTwo 3`. Its type
+and value are still traversed and checked by the complete dependency audit. -/
+def checkOrigin (n origin : Name) (role : Role) : CommandElabM Unit := do
+  unless permittedOrigin origin.toString role do
+    throwError "forbidden origin {origin}: {n}"
+  if role == .source && origin.toString.startsWith "Zeta23." then
+    unless sourceNativeDeclaration n.toString origin.toString do
+      let sourceAuxiliary := origin.toString == "Zeta23.RHReference.DirectWindowSource" &&
+        ["Zeta23.RHReference.originalGz_eq_literalG._proof_",
+         "Zeta23.RHReference.principal_literal_windows._proof_"].any
+          (fun stem => n.toString.startsWith stem)
+      unless sourceAuxiliary do
+        throwError "forbidden native source dependency {origin}: {n}"
+      let env := (← getEnv).setExporting false
+      let some c := env.find? n |
+        throwError "uninspectable native source auxiliary {n}"
+      let numeralName := `Nat.AtLeastTwo
+      unless env.contains numeralName do
+        throwError "native source numeral type is unavailable"
+      let numeralType ← liftTermElabM do
+        let two ← Meta.isDefEq c.type (mkApp (mkConst numeralName) (mkNatLit 2))
+        let three ← Meta.isDefEq c.type (mkApp (mkConst numeralName) (mkNatLit 3))
+        pure (two || three)
+      unless numeralType do
+        throwError "forbidden native source dependency (non-numeral auxiliary) {n}"
 
 def refs (xs : List Name) : Json :=
   Json.arr (xs.map Name.toString |>.toArray.qsort (· < ·) |>.map Json.str)
@@ -128,8 +180,7 @@ def audit (root : Name) (role : Role) (required direct : List Name)
   let members ← liftTermElabM (closure root)
   for n in required do
     unless members.contains n do throwError "required dependency missing {root} -> {n}"
-  -- These are declaration names, not imports. Absent forbidden declarations
-  -- are valid: the shorter route intentionally never imports some old consumers.
+  -- Only actual dependencies are excluded; a forbidden name need not be imported.
   for n in forbidden do
     if members.contains n then throwError "forbidden route dependency {root} -> {n}"
   let env := (← getEnv).setExporting false
@@ -157,7 +208,7 @@ def audit (root : Name) (role : Role) (required direct : List Name)
       if isRH then throwError "unconditional RH dependency {n}"
     let some idx := env.getModuleIdxFor? n | throwError "missing origin {n}"
     let some origin := env.header.moduleNames[idx.toNat]? | throwError "invalid origin {n}"
-    unless permittedOrigin origin.toString role do throwError "forbidden origin {origin}: {n}"
+    checkOrigin n origin role
     let vv := (ci.value? (allowOpaque := true)).map (fun e => e.getUsedConstantsAsSet.toList)
     let row := Json.mkObj [("name", Json.str n.toString), ("module", Json.str origin.toString),
       ("type_refs", refs ci.type.getUsedConstantsAsSet.toList),
@@ -166,7 +217,8 @@ def audit (root : Name) (role : Role) (required direct : List Name)
   liftIO edges.flush
   let pp ← liftTermElabM (Meta.ppExpr c.type)
   let roleName := match role with
-    | .supplier => "supplier" | .native => "native" | .terminal => "terminal" | .fixture => "fixture"
+    | .supplier => "supplier" | .source => "source" | .native => "native"
+    | .terminal => "terminal" | .fixture => "fixture"
   let result := Json.mkObj ([("schema", Json.str "DIRECT_WINDOW_AUDIT_V1"),
     ("root", Json.str root.toString), ("role", Json.str roleName),
     ("type", Json.str pp.pretty), ("type_expr", Json.str (reprStr c.type)),

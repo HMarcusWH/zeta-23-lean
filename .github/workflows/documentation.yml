@@ -32,7 +32,7 @@ jobs:
           case "$epoch" in
             direct-displacement)
               parent="$RUNNER_TEMP/direct-window-source-parent"
-              git worktree add --detach "$parent" 55e4ec2e47683814e0938fd52ac051d49a298020
+              git worktree add --detach "$parent" bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e
               (
                 cd "$parent"
                 python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check-classification > "$out/direct-window-parent-classes.json"

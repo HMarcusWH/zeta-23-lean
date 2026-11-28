@@ -77,6 +77,7 @@ def profile(name=DEFAULT):
     return {
         "name": name, "legacy": legacy, "home": home, "source_prefix": own,
         "roots_path": home / "ROOTS.json", "config_path": home / "comparator/config.json",
+        "stock_module": adapter,
         "terminal": ("Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows" if legacy
                      else DISPLACEMENT_MANIFEST["terminal"]),
         "comparison_name": "direct_window_rh" if legacy else "direct_displacement_rh",

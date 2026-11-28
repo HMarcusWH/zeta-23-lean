@@ -343,7 +343,7 @@ def documentation_epoch(repo):
                                                direct_base + '^{commit}'], env=env, check=False,
                                               stderr=subprocess.DEVNULL, timeout=120)
             if direct_available.returncode == 0 and includes(direct_base):
-                displacement_base = '55e4ec2e47683814e0938fd52ac051d49a298020'
+                displacement_base = 'bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e'
                 displacement_available = subprocess.run(
                     ['git', '-C', str(repo), 'cat-file', '-e', displacement_base + '^{commit}'],
                     env=env, check=False, stderr=subprocess.DEVNULL, timeout=120)

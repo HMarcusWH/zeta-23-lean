@@ -46,6 +46,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - name: Check exact successor scope and route rejection controls
         shell: bash
         run: |
@@ -55,6 +58,8 @@ jobs:
           python3 -O -B -m unittest "${tests[@]}"
           python3 -B verification/direct-arithmetic-window/controls.py
           python3 -O -B verification/direct-arithmetic-window/controls.py
+          python3 -B verification/direct-arithmetic-window/controls.py --route displacement
+          python3 -O -B verification/direct-arithmetic-window/controls.py --route displacement
       - name: Acquire pinned original source and measure the exact full closure
         shell: bash
         run: |
@@ -103,6 +108,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
@@ -154,6 +162,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
@@ -180,7 +191,7 @@ jobs:
           python3 -B "$here/run.py" prepare-dependencies --route displacement --stage "$work/stage" \
             --source "$work/source.json" --source-prefix "$prefix" --jobs 2 \
             --out "$work/evidence/native-frontier/dependency-preparation"
-          python3 -B "$here/controls.py" --audit --source-prefix "$prefix" \
+          python3 -B "$here/controls.py" --route displacement --audit --source-prefix "$prefix" \
             --work "$work/audit-controls" --out "$work/control-evidence"
           python3 -B "$here/run.py" native-frontier --route displacement --repo "$PWD" --stage "$work/stage" \
             --source "$work/source.json" --source-prefix "$prefix" --jobs 2 \
@@ -206,6 +217,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
@@ -265,6 +279,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - name: Check the selected runner and prepare immutable full source
         shell: bash
         run: |
@@ -317,6 +334,7 @@ jobs:
             --source "$DD_WORK/source.json" --source-prefix "$source_prefix" --jobs "$LEAN_NUM_THREADS" \
             --out "$DD_WORK/evidence/dependency-preparation"
           python3 -B "$here/run.py" prepare-challenge --route displacement --work "$DD_WORK/challenge" \
+            --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" \
             --source-prefix "$source_prefix" --exporter "$exporter" --jobs "$LEAN_NUM_THREADS" \
             --out "$DD_WORK/challenge-evidence"
           python3 -B "$here/run.py" checker-preflight --route displacement --stage "$DD_WORK/stage" \
@@ -336,17 +354,28 @@ jobs:
           python3 -B verification/direct-arithmetic-window/run.py common-terminal --route displacement \
             --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" --source-prefix "$DD_SOURCE_PREFIX" \
             --jobs "$LEAN_NUM_THREADS" --out "$DD_WORK/evidence/common-terminal"
-      - name: Export afresh and require Lean default, Lean paranoid, and Nanoda
+      - name: Reconstruct independently, compare complete audits, and replay both stock modes
         shell: bash
         run: |
           set -euo pipefail
           here=verification/direct-arithmetic-window
-          python3 -B "$here/run.py" independent-replay --route displacement --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" \
+          python3 -B "$here/run.py" independent-replay --route displacement --repo "$PWD" \
+            --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" \
+            --original "$DD_WORK/original" --replay-stage "$DD_WORK/replay-stage" \
+            --reference-evidence "$DD_WORK/evidence" --source-prefix "$DD_SOURCE_PREFIX" \
+            --jobs "$LEAN_NUM_THREADS" \
+            --out "$DD_WORK/evidence/independent-replay"
+      - name: Export the independently rebuilt proof and require all three kernels
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=verification/direct-arithmetic-window
+          python3 -B "$here/run.py" alternate-checker --route displacement --stage "$DD_WORK/replay-stage" \
+            --source "$DD_WORK/evidence/independent-replay/replay-source.json" \
+            --independent-evidence "$DD_WORK/evidence/independent-replay" \
             --source-prefix "$DD_SOURCE_PREFIX" --judge-prefix "$DD_JUDGE_PREFIX" --exporter "$DD_EXPORTER" \
             --challenge-export "$DD_WORK/challenge-evidence/challenge.export" --export-directory "$DD_EXPORTS" \
-            --out "$DD_WORK/evidence/independent-replay"
-          python3 -B "$here/run.py" alternate-checker --route displacement --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" \
-            --independent-evidence "$DD_WORK/evidence/independent-replay" --out "$DD_WORK/evidence/alternate-checker"
+            --out "$DD_WORK/evidence/alternate-checker"
       - name: Accept only the complete same-head evidence set
         shell: bash
         run: |
@@ -412,14 +441,14 @@ jobs:
           python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/source-scope.json"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$SOURCE_BRANCH" = research/direct-displacement-20261128
-          git --no-replace-objects merge-base --is-ancestor 55e4ec2e47683814e0938fd52ac051d49a298020 HEAD
+          git --no-replace-objects merge-base --is-ancestor bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e HEAD
           python3 -B - "$out/source-scope.json" "$SOURCE_SHA" <<'PYTHON'
           import json, sys
           from pathlib import Path
           receipt = json.loads(Path(sys.argv[1]).read_bytes())
           if (receipt["schema"], receipt["status"], receipt["checked_commit"], receipt["base"]) != (
               "RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1", "PASS_SOURCE_SCOPE_ONLY", sys.argv[2],
-              "55e4ec2e47683814e0938fd52ac051d49a298020"
+              "bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e"
           ):
               raise SystemExit("Direct-displacement canonical source identity or scope differs")
           PYTHON

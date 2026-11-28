@@ -22,11 +22,11 @@ from ..opica_composition.descendant import preserve_documentation_renderer
 from . import source_scope as combined
 from . import direct_window_scope as parent
 
-BASE = "55e4ec2e47683814e0938fd52ac051d49a298020"
-BASE_TREE = "cc3e5cd6a068c322a4ecae8bdb823ed2332ea1f1"
+BASE = "bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e"
+BASE_TREE = "83d78ea0faa9bdbde0a8e34e1d43bc7bf078e938"
 SCHEMA = "RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1"
 POLICY_SCHEMA = "RHRC_DIRECT_DISPLACEMENT_SOURCE_POLICY_V1"
-POLICY_SHA256 = "afff6c0879b34c164cc13deba59d3324d8b1928e22db9e36c0383ddfa5457b71"
+POLICY_SHA256 = "e21e75e4b38351c30297680e8d2d46e7346c89fec045d7edb50725e06f5ebbc0"
 POLICY = combined.PREFIX + "DIRECT_DISPLACEMENT_SCOPE.json"
 VALIDATOR = combined.PREFIX + "direct_displacement_scope.py"
 TEST = combined.PREFIX + "test_direct_displacement_scope.py"

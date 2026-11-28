@@ -80,6 +80,7 @@ class DirectDisplacementScopeTests(unittest.TestCase):
         def run(command, **_kwargs):
             if "rev-list" in command:
                 self.assertIn("--full-history", command)
+                self.assertIn(scope.BASE + "..HEAD", command)
                 self.assertEqual(command[-1], scope.POLICY)
                 return SimpleNamespace(returncode=0, stdout=b"a" * 40 + b"\n")
             return SimpleNamespace(returncode=0, stdout=b"")
@@ -107,6 +108,10 @@ class DirectDisplacementScopeTests(unittest.TestCase):
             "Zeta23/RHReference/DirectDisplacementClosure.lean",
             "Zeta23/RHReference/DirectDisplacementAdapter.lean",
         })
+
+    def test_documentation_replays_the_exact_direct_window_parent(self):
+        workflow = (scope.combined.REPO / scope.combined.WORKFLOW).read_text(encoding="utf-8")
+        self.assertIn(f'git worktree add --detach "$parent" {scope.BASE}', workflow)
 
     def test_workflow_keeps_route_and_legacy_regression_distinct(self):
         text = (scope.combined.REPO / scope.WORKFLOW).read_text(encoding="utf-8")
