@@ -1,0 +1,149 @@
+name: Stage reviewed strict CI generated state
+on:
+  push:
+    branches: [ops/canonical-repair-324-20261128]
+    paths:
+      - .github/workflows/ops-canonical-repair-324-20261128.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    if: github.repository == 'HMarcusWH/zeta-23-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '3aefdaa46a4a16c5fd9978b9cf65b251c38ca2c1'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate and apply the exact approved-path artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PYTHON'
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import tempfile
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          repo = "HMarcusWH/zeta-23-lean"
+          run_id, attempt, job_id, artifact_id = 46082989855, 1, 140786033763, 15242209178
+          source = "3aefdaa46a4a16c5fd9978b9cf65b251c38ca2c1"
+          base = "d649f57310bb05a306d3d488ba019e4ab45b0b20"
+          digest = "a0fb143315dea0046bbc3786a160bce3cfd0b8106617ff47aec92204e88cdf0d"
+          size = 13645719
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def git(*args):
+              return subprocess.check_output(("git", *args))
+
+          def api(path):
+              return json.loads(subprocess.check_output(("gh", "api", f"repos/{repo}/{path}")))
+
+          run = api(f"actions/runs/{run_id}/attempts/{attempt}")
+          require((run["id"], run["run_attempt"], run["head_sha"], run["repository"]["full_name"]) ==
+                  (run_id, attempt, source, repo), "Different source workflow run")
+          require(run["path"].split("@", 1)[0] == ".github/workflows/documentation.yml",
+                  "Different source workflow")
+          job = api(f"actions/jobs/{job_id}")
+          require((job["run_id"], job["name"], job["conclusion"]) ==
+                  (run_id, "Canonical generated-state candidate for documentation", "success"),
+                  "Different or unsuccessful source job")
+          artifact = api(f"actions/artifacts/{artifact_id}")
+          require((artifact["id"], artifact["name"], artifact["size_in_bytes"], artifact["digest"],
+                   artifact["workflow_run"]["id"], artifact["workflow_run"]["head_sha"],
+                   artifact["expired"]) ==
+                  (artifact_id, f"documentation-canonical-{run_id}-{attempt}", size, f"sha256:{digest}",
+                   run_id, source, False), "Different or expired artifact")
+          require(git("rev-parse", "HEAD").decode().strip() == source, "Different checkout")
+          require(not git("status", "--porcelain", "--untracked-files=all"), "Checkout is dirty")
+          tree = git("rev-parse", "HEAD^{tree}").decode().strip()
+          require(tree == "388cc6faa6a37bafa10538679bed54e978f1716b" and
+                  api(f"git/commits/{source}")["tree"]["sha"] == tree, "Different Git tree")
+
+          with tempfile.TemporaryDirectory(prefix="strict-canonical-") as tmp:
+              archive_path = Path(tmp) / "canonical.zip"
+              with archive_path.open("xb") as archive_out:
+                  subprocess.run(("gh", "api", f"repos/{repo}/actions/artifacts/{artifact_id}/zip"),
+                                 stdout=archive_out, check=True)
+              require(archive_path.stat().st_size == size, "Archive length mismatch")
+              with archive_path.open("rb") as archive_in:
+                  require(hashlib.file_digest(archive_in, "sha256").hexdigest() == digest,
+                          "Archive SHA-256 mismatch")
+              with ZipFile(archive_path) as archive:
+                  require(len(archive.namelist()) == len(set(archive.namelist())), "Duplicate archive member")
+                  require(sum(member.file_size for member in archive.infolist()) < 180_000_000,
+                          "Archive expansion limit exceeded")
+                  require(archive.testzip() is None, "Corrupt archive member")
+                  require(archive.read("input-head-tree.txt").decode().splitlines() == [source, tree],
+                          "Different artifact head/tree")
+                  scope = json.loads(archive.read("source-scope.json"))
+                  require((scope["schema"], scope["status"], scope["checked_commit"], scope["base"]) ==
+                          ("RHRC_STRICT_MAIN_SOURCE_INSPECTION_V1", "PASS_SOURCE_SCOPE_ONLY", source, base),
+                          "Different source scope")
+                  require(b"RHRC DERIVED STATE: PASS" in archive.read("canonical-check.log"),
+                          "No canonical producer PASS")
+                  archive_info = archive.getinfo("generated-state.patch")
+                  require(0 < archive_info.file_size < 110_000_000, "Unexpected patch size")
+                  patch = archive.read(archive_info)
+                  patch_digest = hashlib.sha256(patch).hexdigest()
+                  require(archive.read("generated-state.patch.sha256").split() ==
+                          [patch_digest.encode(), b"generated-state.patch"], "Patch receipt mismatch")
+
+          policy = json.loads(Path("research/RHRC/integration/documentation_2026_11_21/SOURCE_SCOPE.json").read_bytes())
+          active = set(policy["generated"])
+          require(len(active) == 77, "Different existing generated inventory")
+          headers = re.findall(rb"(?m)^diff --git a/([^ \r\n]+) b/([^ \r\n]+)$", patch)
+          require(len(headers) == 30 and all(old == new for old, new in headers), "Different path count or rename")
+          paths = sorted(old.decode("utf-8") for old, _ in headers)
+          require(len(set(paths)) == 30 and set(paths) <= active, "Unexpected generated paths")
+          require(not re.search(rb"(?m)^(new file mode|deleted file mode|old mode|new mode|rename from|copy from) ", patch),
+                  "Unexpected change kind")
+
+          subprocess.run(("git", "apply", "--check", "--index", "--whitespace=error-all", "-"), input=patch, check=True)
+          subprocess.run(("git", "apply", "--index", "--whitespace=error-all", "-"), input=patch, check=True)
+          require(git("diff", "--cached", "--binary", "HEAD") == patch, "Applied patch does not replay byte-for-byte")
+          require(git("diff", "--cached", "--name-only", "-z").decode().split("\0")[:-1] == paths,
+                  "Staged paths differ")
+          subprocess.run(("git", "diff", "--cached", "--check"), check=True)
+          result_tree = git("write-tree").decode().strip()
+          subprocess.run(("git", "-c", "user.name=github-actions[bot]",
+                          "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                          "commit", "-m", "Publish canonical generated state for the strict Step 4 CI repair"),
+                         check=True)
+          candidate = git("rev-parse", "HEAD").decode().strip()
+          require(git("show", "-s", "--format=%P%n%T", candidate).decode().splitlines() ==
+                  [source, result_tree], "Candidate parent or tree differs")
+          require(not git("status", "--porcelain", "--untracked-files=all"), "Candidate is dirty")
+          print("STRICT_CANONICAL_REPLAY " + json.dumps({"source": source, "input_tree": tree,
+                "candidate": candidate, "tree": result_tree, "patch_sha256": patch_digest, "paths": paths}),
+                flush=True)
+          PYTHON
+      - name: Check the new commit's source scope and classification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$RUNNER_TEMP/pr324-source-scope.json"
+          python3 -B -m research.RHRC.integration.documentation_combined.strict_scope --check-classification
+      - name: Publish to the isolated result branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=refs/heads/ops/canonical-result-324-20261128
+          gh auth setup-git
+          test -z "$(git ls-remote origin "$target")"
+          git push origin "HEAD:$target"
+          test "$(git ls-remote origin "$target" | cut -f1)" = "$(git rev-parse HEAD)"
+          printf 'STRICT_CANONICAL_STAGED %s %s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})"
