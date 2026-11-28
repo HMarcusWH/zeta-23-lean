@@ -75,3 +75,10 @@ globs = ["DirectWindowAudit.+"]
 
 [[lean_lib]]
 name = "DirectWindowSolution"
+
+[[lean_lib]]
+name = "DirectDisplacementAudit"
+globs = ["DirectDisplacementAudit.+"]
+
+[[lean_lib]]
+name = "DirectDisplacementSolution"

@@ -5,6 +5,12 @@ consumer, then feeds the bound into the existing native spectral construction.
 Its terminal is
 `Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows`.
 
+The same supplier also has a separate
+[direct displacement consumer](direct-displacement.md), which compares the
+cofinal energy upper with eventual energy growth. The generated-pair consumer
+described here retains its proof and verification scope; the new terminal has
+its own declaration, audit roots, export, and acceptance receipt.
+
 **Verification status:** implementation candidate. The new supplier and combined
 terminal require a fresh common-environment build, declaration-dependency audit,
 and independent exported-proof checks. The earlier verified

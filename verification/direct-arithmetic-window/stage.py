@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -17,6 +18,9 @@ from collections import Counter, deque
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+_route_spec = importlib.util.spec_from_file_location("direct_window_routes", HERE / "routes.py")
+routes = importlib.util.module_from_spec(_route_spec)
+_route_spec.loader.exec_module(routes)
 ROOTS = {
     "supplier": ["Zeta23WindowArithmetic.PrincipalWindowSupply"],
     "native": ["Zeta23.RHReference.CofinalEnergyClosure", "Zeta23WindowArithmetic.PrincipalNormalization"],
@@ -195,9 +199,11 @@ def project_cache_is_fresh(stage):
     return fresh
 
 
-def verify_stage(stage, receipt):
+def verify_stage(stage, receipt, route=routes.DEFAULT):
+    selected = routes.profile(route)
     data = read_json(receipt)
-    require(data["schema"] == "DIRECT_WINDOW_STAGE_V1", "stage receipt schema")
+    require(data["schema"] == selected["stage_schema"], "stage receipt schema")
+    routes.validate_identity(data, selected)
     expected = {r["path"]: r["sha256"] for r in data["files"]}
     require(expected == staged_files(stage), "effective staged source changed")
     require((stage / "lean-toolchain").read_text().strip() == data["source_toolchain"], "compiler pin changed")
@@ -208,12 +214,16 @@ def verify_stage(stage, receipt):
     return data
 
 
-def stage_sources(repo, original, stage, receipt, head, development=False, restage=False, scope="terminal"):
+def stage_sources(repo, original, stage, receipt, head, development=False, restage=False, scope="terminal",
+                  route=routes.DEFAULT):
+    selected = routes.profile(route)
     lock = read_json(HERE / "SOURCE_LOCK.json")
     head = git(repo, "rev-parse", head + "^{commit}").decode().strip()
     require(git(original, "rev-parse", "HEAD").decode().strip() == lock["original"]["commit"],
             "wrong external source commit")
     native_tree, original_tree = tree(repo, head), tree(original, lock["original"]["commit"])
+    for path in routes.identity_sources(selected):
+        exact_bytes(repo, path, native_tree, development)
     for name, digest in lock["original_config_sha256"].items():
         require(sha(exact_bytes(original, name, original_tree)) == digest, "original config drift: " + name)
     if not development:
@@ -235,7 +245,7 @@ def stage_sources(repo, original, stage, receipt, head, development=False, resta
     fresh_project_objects = project_cache_is_fresh(stage)
     require(development or fresh_project_objects, "production staging must start without project cache artifacts")
     if restage:
-        old = verify_stage(stage, receipt)
+        old = verify_stage(stage, receipt, route)
         for row in old["files"]:
             (stage / safe(row["path"])).unlink()
     elif stage.exists():
@@ -252,19 +262,17 @@ def stage_sources(repo, original, stage, receipt, head, development=False, resta
         if original_raw is not None:
             rows[path]["preimage_sha256"] = sha(original_raw)
 
-    audit_names = {"terminal": list(AUDITS), "supplier": ["AuditCore", "AuditSupplier"],
-                   "native": ["AuditCore", "AuditNative"],
-                   "controls": ["AuditCore", "SmokeFixtures", "AuditSmoke"]}[scope]
-    for src in audit_names:
-        dest = AUDITS[src]
-        path = "verification/direct-arithmetic-window/" + src + ".lean"
+    audit_sources = selected["audit_sources"][scope]
+    for path, dest in audit_sources:
         raw = exact_bytes(repo, path, native_tree, development)
-        add("DirectWindowAudit/" + dest + ".lean", raw, "verification", path)
-    starts = [*ROOTS[scope], *["DirectWindowAudit." + AUDITS[x] for x in audit_names]]
+        add(dest, raw, "verification", path)
+    starts = [*selected["roots"][scope],
+              *[dest.removesuffix(".lean").replace("/", ".") for _, dest in audit_sources]]
     if scope == "terminal":
-        sol_path = "verification/direct-arithmetic-window/comparator/DirectWindowSolution.lean"
-        add("DirectWindowSolution.lean", exact_bytes(repo, sol_path, native_tree, development), "verification", sol_path)
-        starts.append("DirectWindowSolution")
+        solution = selected["solution_module"]
+        sol_path = selected["source_prefix"] + "comparator/" + solution + ".lean"
+        add(solution + ".lean", exact_bytes(repo, sol_path, native_tree, development), "verification", sol_path)
+        starts.append(solution)
     queue = deque(starts)
     seen, external = set(), set()
     while queue:
@@ -313,7 +321,7 @@ def stage_sources(repo, original, stage, receipt, head, development=False, resta
             visited.add(n); todo.extend(graph[n])
         return sorted(visited)
     counts = dict(Counter(r["owner"] for r in rows.values()))
-    data = {"schema": "DIRECT_WINDOW_STAGE_V1", "development_only": development, "scope": scope,
+    data = {"schema": selected["stage_schema"], "development_only": development, "scope": scope,
             "fresh_project_objects": fresh_project_objects,
             "entry_modules": starts,
             "head": head, "tree": git(repo, "rev-parse", head + "^{tree}").decode().strip(),
@@ -324,11 +332,11 @@ def stage_sources(repo, original, stage, receipt, head, development=False, resta
             "compatibility_sha256": sha((HERE / "COMPATIBILITY.json").read_bytes()),
             "files": [rows[k] for k in sorted(rows)], "owner_counts": counts,
             "source_bytes": sum(r["bytes"] for r in rows.values()),
-            "root_import_closures": {k: reachable(v) for k, v in ROOTS.items()},
-            "external_imports": sorted(external)}
+            "root_import_closures": {k: reachable(v) for k, v in selected["roots"].items()},
+            "external_imports": sorted(external), **routes.identity(selected)}
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(json.dumps(data, indent=2) + "\n")
-    verify_stage(stage, receipt)
+    verify_stage(stage, receipt, route)
     print("DIRECT_WINDOW_SOURCE_COUNTS", json.dumps(counts, sort_keys=True))
 
 
@@ -340,16 +348,17 @@ def main():
     p.add_argument("--receipt", type=Path, required=True)
     p.add_argument("--head", default="HEAD")
     p.add_argument("--scope", choices=list(ROOTS), default="terminal")
+    p.add_argument("--route", choices=routes.CHOICES, default=routes.DEFAULT)
     p.add_argument("--allow-dirty", action="store_true", help="development only, never acceptable evidence")
     p.add_argument("--restage", action="store_true", help="replace authenticated staged source; preserve .lake")
     p.add_argument("--verify-stage", action="store_true")
     a = p.parse_args()
     if a.verify_stage:
-        verify_stage(a.stage.resolve(), a.receipt.resolve())
+        verify_stage(a.stage.resolve(), a.receipt.resolve(), a.route)
     else:
         require(a.repo is not None and a.original is not None, "--repo and --original are required")
         stage_sources(a.repo.resolve(), a.original.resolve(), a.stage.resolve(), a.receipt.resolve(),
-                      a.head, a.allow_dirty, a.restage, a.scope)
+                      a.head, a.allow_dirty, a.restage, a.scope, a.route)
 
 
 if __name__ == "__main__":

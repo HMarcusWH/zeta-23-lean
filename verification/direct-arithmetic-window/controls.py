@@ -27,6 +27,7 @@ def load(name):
 
 stage = load("stage")
 evidence = load("evidence")
+routes = stage.routes
 
 
 def tamper_export(source, target, theorem):
@@ -60,6 +61,106 @@ def validate_tampered_rejection(text, exit_code):
 
 
 class SourceControls(unittest.TestCase):
+    def test_legacy_profile_keeps_original_route(self):
+        selected = routes.profile()
+        lock = stage.read_json(HERE / "SOURCE_LOCK.json")
+        self.assertEqual(selected["roots"], stage.ROOTS)
+        self.assertEqual(selected["terminal"], lock["terminal"])
+        self.assertEqual(selected["comparison_name"], lock["comparison_name"])
+        self.assertEqual(routes.identity(selected), {})
+        self.assertEqual(selected["audit_sources"]["terminal"],
+                         [("verification/direct-arithmetic-window/" + name + ".lean",
+                           "DirectWindowAudit/" + target + ".lean") for name, target in stage.AUDITS.items()])
+        self.assertEqual(selected["expected_paths"]["native-frontier"], [])
+        with self.assertRaisesRegex(ValueError, "unknown verification route"):
+            routes.profile("../arbitrary-profile")
+
+    def test_route_identity_cannot_be_missing_or_mixed(self):
+        selected = routes.profile("displacement")
+        identity = routes.identity(selected)
+        routes.validate_identity(identity, selected)
+        for key in identity:
+            wrong = dict(identity); wrong.pop(key)
+            with self.subTest(missing=key), self.assertRaisesRegex(ValueError, "route identity mismatch"):
+                routes.validate_identity(wrong, selected)
+            wrong = dict(identity); wrong[key] = "spectral-or-stale"
+            with self.subTest(changed=key), self.assertRaisesRegex(ValueError, "route identity mismatch"):
+                routes.validate_identity(wrong, selected)
+        with self.assertRaisesRegex(ValueError, "route identity mismatch"):
+            routes.validate_identity(identity, routes.profile())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def legacy_receipt(path, phase, route=routes.DEFAULT):
+                return {"phase": phase, "head": "same", "tree": "same", "run_id": "1", "run_attempt": "1"}
+            with patch.object(evidence, "verify", side_effect=legacy_receipt), self.assertRaisesRegex(ValueError, "route identity mismatch"):
+                evidence.aggregate(root, root / "acceptance.json", "displacement")
+
+    def test_source_policy_follows_candidate_epoch_not_proof_route(self):
+        runner = load("run")
+        source = {"head": "child-head", "tree": "child-tree"}
+        child = {"schema": "RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1", "status": "PASS_SOURCE_SCOPE_ONLY",
+                 "checked_commit": source["head"], "checked_tree": source["tree"]}
+        legacy, direct = routes.profile(), routes.profile("displacement")
+        routes.validate_source_policy(child, source, legacy)
+        routes.validate_source_policy(child, source, direct)
+        parent = dict(child, schema="RHRC_DIRECT_WINDOW_SOURCE_INSPECTION_V1")
+        routes.validate_source_policy(parent, source, legacy)
+        with self.assertRaisesRegex(ValueError, "wrong candidate source policy"):
+            routes.validate_source_policy(parent, source, direct)
+        with self.assertRaisesRegex(ValueError, "different head/tree"):
+            routes.validate_source_policy(dict(child, checked_commit="parent-head"), source, legacy)
+        argv = runner.source_policy_command(Path("/source"), Path("/evidence/policy.json"))
+        self.assertEqual(argv[2:5], ["-m", "research.RHRC.integration.opica_composition.cli", "check-descendant"])
+        self.assertNotIn("direct_displacement_scope", " ".join(map(str, argv)))
+        self.assertEqual(legacy["terminal"], "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows")
+
+    def test_displacement_comparator_target_and_policy_are_fixed(self):
+        selected = routes.profile("displacement")
+        valid = routes.comparator_config(selected)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            selected = dict(selected, config_path=path)
+            for key, value, diagnostic in (("theorem_names", ["direct_window_rh"], "comparator target"),
+                                           ("permitted_axioms", ["propext", "Classical.choice", "Quot.sound", "sorryAx"], "axiom/kernel policy"),
+                                           ("external_kernels", {}, "axiom/kernel policy")):
+                wrong = dict(valid); wrong[key] = value
+                path.write_text(json.dumps(wrong))
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, diagnostic):
+                    routes.comparator_config(selected)
+
+    def test_forbidden_route_dependency_is_checked_in_full_edges(self):
+        root_name, inner, banned = "Fixture.root", "Fixture.inner", "Fixture.forbidden"
+        spec = {"name": root_name, "phase": "native-frontier", "role": "native", "exact_type": None,
+                "required": [inner], "direct": [inner], "forbidden": [banned]}
+        manifest = {"schema": "DIRECT_DISPLACEMENT_ROOTS_V1", "roots": [spec]}
+        selected = routes.profile("displacement")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); audit = root / "audit"; audit.mkdir()
+            row = {"schema": "DIRECT_WINDOW_AUDIT_V1", "root": root_name, "role": "native",
+                   "complete_structural_edges": True, "axioms": [], "required": [inner], "direct": [inner],
+                   "forbidden": [banned], "type": "True", "type_expr": "fixture", "count": 2}
+            row_path = audit / (root_name + ".json")
+            edge_path = audit / (root_name + ".edges.jsonl")
+            def edge(name, refs):
+                return {"name": name, "module": "Fixture", "type_refs": [], "value_refs": refs, "structural_refs": []}
+            edges = [edge(root_name, [inner]), edge(inner, [])]
+            def save():
+                row_path.write_text(json.dumps(row))
+                edge_path.write_text("".join(json.dumps(e) + "\n" for e in edges))
+            real_read = evidence.read
+            def read(path):
+                return manifest if path == selected["roots_path"] else real_read(path)
+            save()
+            with patch.object(evidence, "read", side_effect=read):
+                self.assertEqual(set(evidence.validate_audits(root, "native-frontier", "displacement")), {root_name})
+                edges[1]["value_refs"] = [banned]; edges.append(edge(banned, [])); row["count"] = 3; save()
+                with self.assertRaisesRegex(ValueError, "forbidden route dependency"):
+                    evidence.validate_audits(root, "native-frontier", "displacement")
+                edges.pop(); edges[1]["value_refs"] = []; row["count"] = 2
+                edges[0]["value_refs"] = []; save()
+                with self.assertRaisesRegex(ValueError, "missing required direct proof edge"):
+                    evidence.validate_audits(root, "native-frontier", "displacement")
+
     def test_imports_ignore_nested_comments(self):
         src = b'import A\n/- import Never\n/- import Nested -/\nimport this file.\n-/\nimport B C -- tail\n'
         self.assertEqual(stage.imports(src), ["A", "B", "C"])
@@ -182,7 +283,7 @@ Lean default kernel rejected the solution
     def test_mixed_candidate_and_missing_phase_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            def fake(path, phase):
+            def fake(path, phase, route=routes.DEFAULT):
                 return {"phase": phase, "head": "bad" if phase == "alternate-checker" else "good",
                         "tree": "t", "run_id": "1", "run_attempt": "1"}
             with patch.object(evidence, "verify", side_effect=fake), self.assertRaisesRegex(ValueError, "mixed"):
@@ -222,9 +323,34 @@ def audit_controls(prefix, work, out):
                DIRECT_WINDOW_AUDIT_DIR=str((out / "audit").resolve()), LAKE_ARTIFACT_CACHE="false")
     text, _ = command([prefix / "bin/lake", "build", "DirectWindowAudit.Smoke"], work, out / "audit-controls.log", env)
     stage.require("DIRECT_WINDOW_AUDIT_CONTROLS_PASS" in text, "audit controls did not finish")
+    # The additional policy is exercised by real Lean declarations.  In
+    # particular, the forbidden endpoint is reached through an intermediate
+    # definition, and an absent forbidden declaration must remain acceptable.
+    (work / "DirectWindowAudit/RouteSmoke.lean").write_text('''import DirectWindowAudit.Core
+import DirectWindowAudit.SmokeFixtures
+open Lean Elab Command DirectWindowAudit DirectWindowFixtures
+set_option maxHeartbeats 0 in
+run_cmd
+  audit ``good .fixture [] [] (some ``True)
+    (forbidden := [Name.mkSimple "AbsentRouteFixture"])
+  let mut rejected := false
+  try
+    audit ``hiddenEndpoint .fixture [] [] (forbidden := [``New.grh])
+  catch ex =>
+    let diagnostic ← ex.toMessageData.toString
+    unless (diagnostic.splitOn "forbidden route dependency").length > 1 do
+      throwError "route control failed for an unrelated reason: {diagnostic}"
+    rejected := true
+  unless rejected do throwError "transitive forbidden route dependency was accepted"
+  logInfo "DIRECT_DISPLACEMENT_ROUTE_AUDIT_CONTROLS_PASS"
+''')
+    text, _ = command([prefix / "bin/lake", "env", "lean", "DirectWindowAudit/RouteSmoke.lean"],
+                      work, out / "route-audit-controls.log", env)
+    stage.require("DIRECT_DISPLACEMENT_ROUTE_AUDIT_CONTROLS_PASS" in text, "route audit controls did not finish")
 
 
-def checker_controls(prefix, judge_prefix, exporter, work, out):
+def checker_controls(prefix, judge_prefix, exporter, work, out, route=routes.DEFAULT):
+    selected = routes.profile(route)
     work.mkdir(parents=True, exist_ok=False); out.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PATH=str(prefix / "bin") + os.pathsep + os.environ["PATH"], LAKE_ARTIFACT_CACHE="false")
     source_version = subprocess.check_output([str(prefix / "bin/lean"), "--version"], text=True).strip()
@@ -233,7 +359,7 @@ def checker_controls(prefix, judge_prefix, exporter, work, out):
     exporter_commit = subprocess.check_output(["git", "-C", str(exporter.parents[3]), "rev-parse", "HEAD"], text=True).strip()
     expected_exporter = json.loads((HERE / "SOURCE_LOCK.json").read_text())["exporter"]["commit"]
     stage.require(exporter_commit == expected_exporter, "preflight exporter source mismatch")
-    settings = json.loads((HERE / "comparator/config.json").read_text())
+    settings = routes.comparator_config(selected)
     settings.update(challenge_module="PreflightChallenge", solution_module="PreflightSolution", theorem_names=["direct_window_preflight"])
     config = out / "preflight-config.json"; config.write_text(json.dumps(settings, indent=2) + "\n")
     challenge = work / "challenge"; challenge.mkdir()
@@ -288,7 +414,7 @@ def checker_controls(prefix, judge_prefix, exporter, work, out):
     (out / "preflight.json").write_text(json.dumps({"accepted_clean": True, "rejected": rejected,
         "source_version": source_version, "judge_version": judge_version, "exporter_commit": exporter_commit,
         "exporter_sha256": evidence.digest(exporter), "permitted_axioms": settings["permitted_axioms"],
-        "external_kernels": settings["external_kernels"]}, indent=2) + "\n")
+        "external_kernels": settings["external_kernels"], **routes.identity(selected)}, indent=2) + "\n")
     print("DIRECT_WINDOW_CHECKER_CONTROLS_PASS")
 
 
@@ -301,11 +427,12 @@ if __name__ == "__main__":
     parser.add_argument("--exporter", type=Path)
     parser.add_argument("--work", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--route", choices=routes.CHOICES, default=routes.DEFAULT)
     args = parser.parse_args()
     if args.audit:
         audit_controls(args.source_prefix.resolve(), args.work.resolve(), args.out.resolve())
     elif args.checker:
         checker_controls(args.source_prefix.resolve(), args.judge_prefix.resolve(), args.exporter.resolve(),
-                         args.work.resolve(), args.out.resolve())
+                         args.work.resolve(), args.out.resolve(), args.route)
     else:
         unittest.main(argv=[sys.argv[0]], verbosity=2)

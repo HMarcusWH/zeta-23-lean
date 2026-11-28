@@ -1,0 +1,497 @@
+name: Direct displacement (native checks; full proof by opt-in)
+
+on:
+  pull_request:
+    branches: [main, research/direct-arithmetic-window-20261128]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+    inputs:
+      full_verification:
+        description: Build the original supplier and independently check the complete terminal
+        type: boolean
+        default: false
+      full_runner:
+        description: JSON runner labels for a provisioned large Linux machine (availability is not assumed)
+        type: string
+        default: '["self-hosted","linux","x64","rh-original"]'
+      build_threads:
+        description: Concurrent Lean tasks on the large runner
+        type: string
+        default: '16'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: direct-displacement-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  source-lock:
+    name: Source locks, full closure measurement, and canonical state
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check exact successor scope and route rejection controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          tests=(research.RHRC.integration.documentation_combined.test_direct_window_scope research.RHRC.integration.documentation_combined.test_direct_displacement_scope)
+          python3 -B -m unittest "${tests[@]}"
+          python3 -O -B -m unittest "${tests[@]}"
+          python3 -B verification/direct-arithmetic-window/controls.py
+          python3 -O -B verification/direct-arithmetic-window/controls.py
+      - name: Acquire pinned original source and measure the exact full closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=verification/direct-arithmetic-window
+          work="$RUNNER_TEMP/direct-displacement-source"
+          mkdir -p "$work/evidence"
+          bash "$here/acquire.sh" "$work/original"
+          python3 -B "$here/stage.py" --route displacement --repo "$PWD" --original "$work/original" \
+            --stage "$work/stage" --receipt "$work/source.json" --head "$SOURCE_SHA" --scope terminal
+          python3 -B "$here/run.py" source-lock --route displacement --repo "$PWD" --stage "$work/stage" \
+            --source "$work/source.json" --out "$work/evidence/source-lock"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Build the default-epoch canonical exporters and verify generated state
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=verification/direct-arithmetic-window
+          work="$RUNNER_TEMP/direct-displacement-source"
+          lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution
+          python3 -B "$here/run.py" check-generated --route displacement --repo "$PWD" --stage "$work/stage" \
+            --source "$work/source.json" --out "$work/evidence/check-generated"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-displacement-source-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/direct-displacement-source/evidence
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 30
+
+  checker-preflight:
+    name: Qualify export/checker pipeline and reject invalid proofs
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Run clean and deliberately invalid independent checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          here=verification/direct-arithmetic-window
+          work="$RUNNER_TEMP/direct-displacement-checker"
+          mkdir -p "$work"
+          bash "$here/acquire.sh" "$work/original"
+          python3 -B "$here/stage.py" --route displacement --repo "$PWD" --original "$work/original" \
+            --stage "$work/stage" --receipt "$work/source.json" --head "$SOURCE_SHA" --scope controls
+          elan toolchain install leanprover/lean4:v4.36.0
+          source_prefix=$(elan run leanprover/lean4:v4.33.1 lean --print-prefix)
+          judge_prefix=$(elan run leanprover/lean4:v4.36.0 lean --print-prefix)
+          python3 -B "$here/run.py" bootstrap-tools --route displacement --work "$work/tools" \
+            --source-prefix "$source_prefix" --out "$work/tool-evidence"
+          python3 -B "$here/run.py" checker-preflight --route displacement --stage "$work/stage" --source "$work/source.json" \
+            --source-prefix "$source_prefix" --judge-prefix "$judge_prefix" \
+            --exporter "$work/tools/lean4export/.lake/build/bin/lean4export" \
+            --work "$work/preflight" --out "$work/evidence/checker-preflight"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-displacement-checker-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/direct-displacement-checker/evidence/checker-preflight
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 30
+
+  native-frontier:
+    name: Native displacement consumer and principal normalization
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Prepare a fresh native stage and official Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          here=verification/direct-arithmetic-window
+          work="$RUNNER_TEMP/direct-displacement-native"
+          mkdir -p "$work"
+          bash "$here/acquire.sh" "$work/original"
+          python3 -B "$here/stage.py" --route displacement --repo "$PWD" --original "$work/original" \
+            --stage "$work/stage" --receipt "$work/source.json" --head "$SOURCE_SHA" --scope native
+          (cd "$work/stage" && lake exe mathlib/cache get)
+          prefix=$(elan run leanprover/lean4:v4.33.1 lean --print-prefix)
+          python3 -B "$here/run.py" prepare-dependencies --route displacement --stage "$work/stage" \
+            --source "$work/source.json" --source-prefix "$prefix" --jobs 2 \
+            --out "$work/evidence/native-frontier/dependency-preparation"
+          python3 -B "$here/controls.py" --audit --source-prefix "$prefix" \
+            --work "$work/audit-controls" --out "$work/control-evidence"
+          python3 -B "$here/run.py" native-frontier --route displacement --repo "$PWD" --stage "$work/stage" \
+            --source "$work/source.json" --source-prefix "$prefix" --jobs 2 \
+            --out "$work/evidence/native-frontier"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-displacement-native-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/direct-displacement-native/evidence/native-frontier
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 30
+
+  spectral-regression:
+    name: Preserve the existing spectral native consumer
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Prepare a fresh native stage and official Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          here=verification/direct-arithmetic-window
+          work="$RUNNER_TEMP/direct-displacement-spectral-regression"
+          mkdir -p "$work"
+          bash "$here/acquire.sh" "$work/original"
+          python3 -B "$here/stage.py" --repo "$PWD" --original "$work/original" \
+            --stage "$work/stage" --receipt "$work/source.json" --head "$SOURCE_SHA" --scope native
+          (cd "$work/stage" && lake exe mathlib/cache get)
+          prefix=$(elan run leanprover/lean4:v4.33.1 lean --print-prefix)
+          python3 -B "$here/run.py" prepare-dependencies --stage "$work/stage" \
+            --source "$work/source.json" --source-prefix "$prefix" --jobs 2 \
+            --out "$work/evidence/native-frontier/dependency-preparation"
+          python3 -B "$here/controls.py" --audit --source-prefix "$prefix" \
+            --work "$work/audit-controls" --out "$work/control-evidence"
+          python3 -B "$here/run.py" native-frontier --repo "$PWD" --stage "$work/stage" \
+            --source "$work/source.json" --source-prefix "$prefix" --jobs 2 \
+            --out "$work/evidence/native-frontier"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-displacement-spectral-regression-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/direct-displacement-spectral-regression/evidence/native-frontier
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 30
+
+  full-verification:
+    name: Original supplier, common terminal, and fresh independent kernels
+    if: >-
+      ${{ (github.event_name == 'workflow_dispatch' && inputs.full_verification) ||
+          (github.event_name == 'pull_request' && github.repository == 'HMarcusWH/zeta-23-lean' &&
+           github.event.pull_request.head.repo.full_name == 'HMarcusWH/zeta-23-lean' &&
+           github.event.pull_request.head.ref == 'research/direct-displacement-20261128' &&
+           contains(github.event.pull_request.labels.*.name, 'direct-displacement-full-verification')) }}
+    needs: [source-lock, native-frontier, spectral-regression, checker-preflight]
+    runs-on: ${{ fromJSON(inputs.full_runner || '["self-hosted","linux","x64","rh-original"]') }}
+    timeout-minutes: 1440
+    env:
+      LEAN_NUM_THREADS: ${{ inputs.build_threads || '16' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the selected runner and prepare immutable full source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Linux
+          test "$(id -u)" -ne 0
+          command -v bwrap
+          here=verification/direct-arithmetic-window
+          work="$RUNNER_TEMP/direct-displacement-full-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$work/evidence"
+          printf 'DD_WORK=%s\n' "$work" >> "$GITHUB_ENV"
+          printf 'DD_EXPORTS=%s\n' "$HOME/direct-displacement-exports" >> "$GITHUB_ENV"
+          bash "$here/acquire.sh" "$work/original"
+          python3 -B "$here/stage.py" --route displacement --repo "$PWD" --original "$work/original" \
+            --stage "$work/stage" --receipt "$work/source.json" --head "$SOURCE_SHA" --scope terminal
+          python3 -B "$here/run.py" resource-pilot --route displacement --stage "$work/stage" \
+            --source "$work/source.json" --out "$work/resource-pilot" --full
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: direct-displacement-source-${{ github.run_attempt }}
+          path: ${{ env.DD_WORK }}/evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: direct-displacement-native-${{ github.run_attempt }}
+          path: ${{ env.DD_WORK }}/evidence/native-frontier
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Prepare source/export and independent judge toolchains
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=verification/direct-arithmetic-window
+          elan toolchain install leanprover/lean4:v4.36.0
+          source_prefix=$(elan run leanprover/lean4:v4.33.1 lean --print-prefix)
+          judge_prefix=$(elan run leanprover/lean4:v4.36.0 lean --print-prefix)
+          printf 'DD_SOURCE_PREFIX=%s\nDD_JUDGE_PREFIX=%s\n' "$source_prefix" "$judge_prefix" >> "$GITHUB_ENV"
+          python3 -B "$here/run.py" bootstrap-tools --route displacement --work "$DD_WORK/tools" \
+            --source-prefix "$source_prefix" --out "$DD_WORK/tool-evidence"
+          exporter="$DD_WORK/tools/lean4export/.lake/build/bin/lean4export"
+          printf 'DD_EXPORTER=%s\n' "$exporter" >> "$GITHUB_ENV"
+          (cd "$DD_WORK/stage" && lake exe mathlib/cache get)
+          python3 -B "$here/run.py" prepare-dependencies --route displacement --stage "$DD_WORK/stage" \
+            --source "$DD_WORK/source.json" --source-prefix "$source_prefix" --jobs "$LEAN_NUM_THREADS" \
+            --out "$DD_WORK/evidence/dependency-preparation"
+          python3 -B "$here/run.py" prepare-challenge --route displacement --work "$DD_WORK/challenge" \
+            --source-prefix "$source_prefix" --exporter "$exporter" --jobs "$LEAN_NUM_THREADS" \
+            --out "$DD_WORK/challenge-evidence"
+          python3 -B "$here/run.py" checker-preflight --route displacement --stage "$DD_WORK/stage" \
+            --source "$DD_WORK/source.json" --source-prefix "$source_prefix" --judge-prefix "$judge_prefix" \
+            --exporter "$exporter" --work "$DD_WORK/preflight" --out "$DD_WORK/evidence/checker-preflight"
+      - name: Compile and audit the original arithmetic supplier
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B verification/direct-arithmetic-window/run.py supplier-frontier --route displacement \
+            --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" --source-prefix "$DD_SOURCE_PREFIX" \
+            --jobs "$LEAN_NUM_THREADS" --out "$DD_WORK/evidence/supplier-frontier"
+      - name: Compile and audit the exact common terminal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B verification/direct-arithmetic-window/run.py common-terminal --route displacement \
+            --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" --source-prefix "$DD_SOURCE_PREFIX" \
+            --jobs "$LEAN_NUM_THREADS" --out "$DD_WORK/evidence/common-terminal"
+      - name: Export afresh and require Lean default, Lean paranoid, and Nanoda
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=verification/direct-arithmetic-window
+          python3 -B "$here/run.py" independent-replay --route displacement --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" \
+            --source-prefix "$DD_SOURCE_PREFIX" --judge-prefix "$DD_JUDGE_PREFIX" --exporter "$DD_EXPORTER" \
+            --challenge-export "$DD_WORK/challenge-evidence/challenge.export" --export-directory "$DD_EXPORTS" \
+            --out "$DD_WORK/evidence/independent-replay"
+          python3 -B "$here/run.py" alternate-checker --route displacement --stage "$DD_WORK/stage" --source "$DD_WORK/source.json" \
+            --independent-evidence "$DD_WORK/evidence/independent-replay" --out "$DD_WORK/evidence/alternate-checker"
+      - name: Accept only the complete same-head evidence set
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B verification/direct-arithmetic-window/evidence.py aggregate --route displacement "$DD_WORK/evidence" \
+            --output "$DD_WORK/evidence/acceptance.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-displacement-full-${{ github.run_attempt }}
+          path: ${{ env.DD_WORK }}/evidence
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 90
+
+  canonical-refresh:
+    name: Produce checked canonical patch for the displacement source
+    permissions:
+      contents: read
+    if: >-
+      github.repository == 'HMarcusWH/zeta-23-lean' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.repo.full_name == github.repository &&
+        github.head_ref == 'research/direct-displacement-20261128' &&
+        (github.event.pull_request.base.ref == 'main' ||
+         github.event.pull_request.base.ref == 'research/direct-arithmetic-window-20261128')) ||
+       (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/research/direct-displacement-20261128'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .lake/build
+          key: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.pull_request.head.sha || github.sha }}
+          restore-keys: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Authenticate source and build the existing exporters
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/direct-displacement-canonical"
+          mkdir -p "$out"
+          git rev-parse HEAD 'HEAD^{tree}' > "$out/input-head-tree.txt"
+          python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/source-scope.json"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$SOURCE_BRANCH" = research/direct-displacement-20261128
+          git --no-replace-objects merge-base --is-ancestor 55e4ec2e47683814e0938fd52ac051d49a298020 HEAD
+          python3 -B - "$out/source-scope.json" "$SOURCE_SHA" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          receipt = json.loads(Path(sys.argv[1]).read_bytes())
+          if (receipt["schema"], receipt["status"], receipt["checked_commit"], receipt["base"]) != (
+              "RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1", "PASS_SOURCE_SCOPE_ONLY", sys.argv[2],
+              "55e4ec2e47683814e0938fd52ac051d49a298020"
+          ):
+              raise SystemExit("Direct-displacement canonical source identity or scope differs")
+          PYTHON
+          lake env lean --version > "$out/lean-version.txt"
+          lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution 2>&1 | tee "$out/exporter-build.log"
+      - name: Regenerate through the canonical producer and check its output
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/direct-displacement-canonical"
+          python3 -B research/RHRC/tools/materialize_derived_state.py --write > "$out/materialize.log" 2>&1 || { tail -100 "$out/materialize.log"; exit 1; }
+          python3 -B research/RHRC/tools/materialize_derived_state.py --check > "$out/canonical-check.log" 2>&1 || { tail -100 "$out/canonical-check.log"; exit 1; }
+          python3 -B - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          policy = json.loads(Path('research/RHRC/integration/documentation_2026_11_21/SOURCE_SCOPE.json').read_text())
+          allowed = set(policy['generated'])
+          if len(policy['generated']) != 77 or len(allowed) != 77:
+              raise SystemExit('Canonical patch requires the exact 77-product inventory')
+          changed = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD']).split(b'\0')
+          names = {name.decode() for name in changed if name}
+          if not names <= allowed:
+              raise SystemExit('Canonical producer modified an undeclared source: ' + repr(sorted(names - allowed)))
+          if subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard']).strip():
+              raise SystemExit('Canonical producer created undeclared files')
+          print('Generated candidate paths:', len(names))
+          PY
+          git diff --check
+          git diff --binary HEAD > "$out/generated-state.patch"
+          git diff --stat HEAD > "$out/generated-stat.txt"
+          cd "$out"
+          sha256sum generated-state.patch > generated-state.patch.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-displacement-canonical-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/direct-displacement-canonical/
+          if-no-files-found: error
+          retention-days: 30
+
+  report-scope:
+    name: Report actual verification scope
+    if: always()
+    needs: [source-lock, native-frontier, spectral-regression, checker-preflight, full-verification]
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Distinguish narrow checks from complete acceptance
+        env:
+          SOURCE_RESULT: ${{ needs.source-lock.result }}
+          NATIVE_RESULT: ${{ needs.native-frontier.result }}
+          SPECTRAL_RESULT: ${{ needs.spectral-regression.result }}
+          CHECKER_RESULT: ${{ needs.checker-preflight.result }}
+          FULL_RESULT: ${{ needs.full-verification.result }}
+          FULL_REQUESTED: >-
+            ${{ (github.event_name == 'workflow_dispatch' && inputs.full_verification) ||
+                (github.event_name == 'pull_request' && github.repository == 'HMarcusWH/zeta-23-lean' &&
+                 github.event.pull_request.head.repo.full_name == 'HMarcusWH/zeta-23-lean' &&
+                 github.event.pull_request.head.ref == 'research/direct-displacement-20261128' &&
+                 contains(github.event.pull_request.labels.*.name, 'direct-displacement-full-verification')) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Source checks: %s\nNative frontier: %s\nChecker preflight: %s\nFull verification: %s\n' \
+            "$SOURCE_RESULT" "$NATIVE_RESULT" "$CHECKER_RESULT" "$FULL_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Spectral regression: %s\n' "$SPECTRAL_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          test "$SOURCE_RESULT" = success
+          test "$NATIVE_RESULT" = success
+          test "$SPECTRAL_RESULT" = success
+          test "$CHECKER_RESULT" = success
+          if [[ "$FULL_REQUESTED" == true ]]; then
+            test "$FULL_RESULT" = success
+            echo 'Complete acceptance requires the uploaded acceptance.json for this head and run.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'NO TERMINAL ACCEPTANCE: full original supplier and independent checking were not requested.' >> "$GITHUB_STEP_SUMMARY"
+          fi

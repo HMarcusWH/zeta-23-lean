@@ -27,6 +27,7 @@ def load(name):
 
 
 stage_api, evidence = load("stage"), load("evidence")
+routes = stage_api.routes
 LOCK = json.loads((HERE / "SOURCE_LOCK.json").read_text())
 
 
@@ -42,6 +43,7 @@ def write(path, value):
 class Run:
     def __init__(self, args):
         self.args = args
+        self.profile = routes.profile(getattr(args, "route", routes.DEFAULT))
         self.out = args.out.resolve()
         self.out.mkdir(parents=True, exist_ok=True)
         require(not (self.out / "qualification.json").exists(), "output already qualified; use a new run directory")
@@ -78,21 +80,24 @@ class Run:
 
     def identity(self):
         require(self.args.stage and self.args.source, "--stage and --source required")
-        source = stage_api.verify_stage(self.args.stage.resolve(), self.args.source.resolve())
+        source = stage_api.verify_stage(self.args.stage.resolve(), self.args.source.resolve(), self.profile["name"])
         require(source["development_only"] is False, "acceptance runner requires committed source; development is not qualification")
         shutil.copyfile(self.args.source, self.out / "source.json")
         run_id = os.environ.get("GITHUB_RUN_ID") or os.environ.get("DIRECT_WINDOW_RUN_ID")
         attempt = os.environ.get("GITHUB_RUN_ATTEMPT") or os.environ.get("DIRECT_WINDOW_RUN_ATTEMPT")
         require(run_id and attempt, "set DIRECT_WINDOW_RUN_ID and DIRECT_WINDOW_RUN_ATTEMPT outside Actions")
         write(self.out / "context.json", {"head": source["head"], "tree": source["tree"],
-              "run_id": run_id, "run_attempt": attempt})
+              "run_id": run_id, "run_attempt": attempt, **routes.identity(self.profile)})
         return source
 
     def finish(self, phase):
         self.command([sys.executable, "-B", HERE / "stage.py", "--verify-stage", "--stage", self.args.stage,
-                      "--receipt", self.args.source], "source-after")
-        write(self.out / "result.json", {"phase": phase, "status": "passed"})
-        evidence.write(self.out, phase)
+                      "--receipt", self.args.source, *self.route_args()], "source-after")
+        write(self.out / "result.json", {"phase": phase, "status": "passed", **routes.identity(self.profile)})
+        evidence.write(self.out, phase, self.profile["name"])
+
+    def route_args(self):
+        return [] if self.profile["legacy"] else ["--route", self.profile["name"]]
 
 
 def source_env(prefix):
@@ -187,6 +192,11 @@ def resource_pilot(source, stage, out, full=False):
     return result
 
 
+def source_policy_command(repo, output):
+    return [sys.executable, "-B", "-m", "research.RHRC.integration.opica_composition.cli",
+            "check-descendant", "--repo", repo, "--output", output]
+
+
 def bootstrap_tools(run, work, source_prefix):
     work.mkdir(parents=True, exist_ok=True)
     exporter = work / "lean4export"
@@ -203,24 +213,26 @@ def bootstrap_tools(run, work, source_prefix):
 
 
 def prepare_challenge(run, work, prefix, exporter):
+    selected = run.profile
+    module = selected["challenge_module"]
     work.mkdir(parents=True, exist_ok=False)
     (work / "lean-toolchain").write_text(LOCK["source_toolchain"] + "\n")
-    (work / "lakefile.toml").write_text('name = "DirectWindowChallenge"\n[[require]]\nname = "mathlib"\ngit = "https://github.com/leanprover-community/mathlib4"\nrev = "' + LOCK["mathlib"] + '"\n[[lean_lib]]\nname = "DirectWindowChallenge"\n')
+    (work / "lakefile.toml").write_text('name = "' + module + '"\n[[require]]\nname = "mathlib"\ngit = "https://github.com/leanprover-community/mathlib4"\nrev = "' + LOCK["mathlib"] + '"\n[[lean_lib]]\nname = "' + module + '"\n')
     manifest = json.loads((HERE / "epoch-lean-4.33.1/lake-manifest.json").read_text())
-    manifest["name"] = "DirectWindowChallenge"
+    manifest["name"] = module
     write(work / "lake-manifest.json", manifest)
-    shutil.copyfile(HERE / "comparator/DirectWindowChallenge.lean", work / "DirectWindowChallenge.lean")
+    shutil.copyfile(selected["home"] / "comparator" / (module + ".lean"), work / (module + ".lean"))
     run.command([prefix / "bin/lake", "exe", "mathlib/cache", "get"], "challenge-mathlib-cache", work, source_env(prefix))
     prepare_dependencies(run, work, prefix)
-    run.command(sandbox(work, prefix, writable=True, jobs=run.args.jobs) + ["lake", "build", "DirectWindowChallenge"], "build-challenge")
+    run.command(sandbox(work, prefix, writable=True, jobs=run.args.jobs) + ["lake", "build", module], "build-challenge")
     target = run.out / "challenge.export"
-    config = json.loads((HERE / "comparator/config.json").read_text())
+    config = routes.comparator_config(selected)
     run.command(sandbox(work, prefix, exporter=exporter) +
-                stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", "DirectWindowChallenge", config),
+                stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", module, config),
                 "export-challenge", stdout=target)
     write(run.out / "challenge.json", {"sha256": evidence.digest(target), "bytes": target.stat().st_size,
           "source_toolchain": LOCK["source_toolchain"], "mathlib": LOCK["mathlib"],
-          "source_sha256": evidence.digest(work / "DirectWindowChallenge.lean")})
+          "source_sha256": evidence.digest(work / (module + ".lean")), **routes.identity(selected)})
 
 
 def proof_phase(run, phase, source):
@@ -232,22 +244,17 @@ def proof_phase(run, phase, source):
     if phase in {"supplier-frontier", "common-terminal"}:
         resource_pilot(source, stage, run.out / "resource-pilot.json", full=True)
     audit = run.out / "audit"
-    targets = {
-        "supplier-frontier": ["Zeta23WindowArithmetic.PrincipalWindowSupply", "DirectWindowAudit.Core"],
-        "native-frontier": ["Zeta23.RHReference.CofinalEnergyClosure", "Zeta23WindowArithmetic.PrincipalNormalization",
-                            "Zeta23.RHReference.Step123MomentHandoffAudit", "DirectWindowAudit.Core"],
-        "common-terminal": ["Zeta23.RHReference.DirectWindowAdapter", "DirectWindowSolution", "DirectWindowAudit.Core"],
-    }[phase]
+    targets = run.profile["proof_targets"][phase]
     cleanup_log = (run.out / "completed-setup-cleanup.log").open("w")
     cleanup = subprocess.Popen([sys.executable, "-B", HERE / "cleanup_completed.py", stage], stdout=cleanup_log, stderr=subprocess.STDOUT)
     try:
         run.command(sandbox(stage, prefix, audit, writable=True, jobs=run.args.jobs) + ["lake", "build", *targets], "build")
     finally:
         cleanup.terminate(); cleanup.wait(timeout=35); cleanup_log.close()
-    module = {"supplier-frontier": "Supplier", "native-frontier": "Native", "common-terminal": "Terminal"}[phase]
-    run.command(sandbox(stage, prefix, audit, jobs=run.args.jobs) + ["lake", "env", "lean", "DirectWindowAudit/" + module + ".lean"], "audit")
-    if phase == "common-terminal":
-        run.command(sandbox(stage, prefix, jobs=run.args.jobs) + ["lake", "env", "lean", "DirectWindowAudit/Expected.lean"], "expected-type")
+    run.command(sandbox(stage, prefix, audit, jobs=run.args.jobs) +
+                ["lake", "env", "lean", run.profile["audit_paths"][phase]], "audit")
+    for expected in run.profile["expected_paths"].get(phase, []):
+        run.command(sandbox(stage, prefix, jobs=run.args.jobs) + ["lake", "env", "lean", expected], "expected-type")
 
 
 def judge_exports(run, source):
@@ -256,10 +263,10 @@ def judge_exports(run, source):
     require(source["scope"] == "terminal", "independent replay requires terminal scope")
     # The checker phase owns a new export and an empty judge working directory.
     exported = run.out / "solution.export"
-    config = HERE / "comparator/config.json"
+    config = run.profile["config_path"]
     run.command(sandbox(run.args.stage, prefix, exporter=run.args.exporter) +
-                stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", "DirectWindowSolution",
-                                                   json.loads(config.read_text())),
+                stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", run.profile["solution_module"],
+                                                   routes.comparator_config(run.profile)),
                 "export-solution", stdout=exported)
     judge_work = run.out / "judge"; judge_work.mkdir()
     env = dict(os.environ, PATH=str(judge / "bin") + os.pathsep + os.environ["PATH"])
@@ -276,14 +283,16 @@ def judge_exports(run, source):
              "config_sha256": evidence.digest(config), "solution_export_sha256": evidence.digest(exported),
              "solution_export_bytes": exported.stat().st_size,
              "challenge_export_sha256": evidence.digest(run.args.challenge_export),
-             "tool_sha256": {name: evidence.digest(path) for name, path in tools.items()}, "exit_code": 0}
+             "tool_sha256": {name: evidence.digest(path) for name, path in tools.items()}, "exit_code": 0,
+             **routes.identity(run.profile)}
     write(run.out / "checker.json", check)
     # The huge export remains on the selected runner, outside the small evidence
     # bundle; moving it never substitutes a historical export for this fresh one.
     archive = run.args.export_directory.resolve()
     archive.mkdir(parents=True, exist_ok=True)
     context = json.loads((run.out / "context.json").read_text())
-    destination = archive / (source["head"] + "-" + context["run_id"] + "-" + context["run_attempt"] + ".solution.export")
+    route_prefix = "" if run.profile["legacy"] else run.profile["name"] + "-"
+    destination = archive / (route_prefix + source["head"] + "-" + context["run_id"] + "-" + context["run_attempt"] + ".solution.export")
     require(not destination.exists(), "export archive already contains this candidate")
     exported.replace(destination)
     write(run.out / "export-location.json", {"path": str(destination), "sha256": check["solution_export_sha256"]})
@@ -305,6 +314,7 @@ def main():
     p.add_argument("--independent-evidence", type=Path)
     p.add_argument("--jobs", type=int, default=2)
     p.add_argument("--full", action="store_true")
+    p.add_argument("--route", choices=routes.CHOICES, default=routes.DEFAULT)
     a = p.parse_args()
     require(1 <= a.jobs <= 128, "jobs must be 1..128")
     run = Run(a)
@@ -314,46 +324,50 @@ def main():
         prepare_challenge(run, a.work.resolve(), a.source_prefix.resolve(), a.exporter.resolve()); return
     if a.phase == "prepare-dependencies":
         require(a.stage and a.source and a.source_prefix, "dependency preparation needs stage, source receipt, and compiler")
-        stage_api.verify_stage(a.stage.resolve(), a.source.resolve())
+        stage_api.verify_stage(a.stage.resolve(), a.source.resolve(), a.route)
         prepare_dependencies(run, a.stage.resolve(), a.source_prefix.resolve())
-        stage_api.verify_stage(a.stage.resolve(), a.source.resolve()); return
+        stage_api.verify_stage(a.stage.resolve(), a.source.resolve(), a.route); return
     if a.phase == "resource-pilot":
-        source = stage_api.verify_stage(a.stage.resolve(), a.source.resolve())
+        source = stage_api.verify_stage(a.stage.resolve(), a.source.resolve(), a.route)
         resource_pilot(source, a.stage.resolve(), run.out / "resource-pilot.json", a.full); return
     source = run.identity()
     if a.phase == "source-lock":
-        run.command([sys.executable, "-B", HERE / "controls.py"], "source-controls")
-        run.command([sys.executable, "-O", "-B", HERE / "controls.py"], "source-controls-optimized")
+        run.command([sys.executable, "-B", HERE / "controls.py", *run.route_args()], "source-controls")
+        run.command([sys.executable, "-O", "-B", HERE / "controls.py", *run.route_args()], "source-controls-optimized")
         resource_pilot(source, a.stage.resolve(), run.out / "resource-pilot.json")
     elif a.phase in {"supplier-frontier", "native-frontier", "common-terminal"}:
         proof_phase(run, a.phase, source)
     elif a.phase == "checker-preflight":
         run.command([sys.executable, "-B", HERE / "controls.py", "--audit", "--source-prefix", a.source_prefix,
-                     "--work", a.work / "audit", "--out", run.out / "audit-controls"], "audit-controls")
+                     "--work", a.work / "audit", "--out", run.out / "audit-controls", *run.route_args()], "audit-controls")
         run.command([sys.executable, "-B", HERE / "controls.py", "--checker", "--source-prefix", a.source_prefix,
                      "--judge-prefix", a.judge_prefix, "--exporter", a.exporter,
-                     "--work", a.work / "checker", "--out", run.out / "checker-controls"], "checker-controls")
+                     "--work", a.work / "checker", "--out", run.out / "checker-controls", *run.route_args()], "checker-controls")
         shutil.copyfile(run.out / "checker-controls/preflight.json", run.out / "preflight.json")
     elif a.phase == "independent-replay":
         require(a.export_directory is not None, "--export-directory required for large fresh export")
         judge_exports(run, source)
     elif a.phase == "alternate-checker":
         require(a.independent_evidence is not None, "--independent-evidence required")
-        donor = evidence.verify(a.independent_evidence.resolve(), "independent-replay")
+        donor = evidence.verify(a.independent_evidence.resolve(), "independent-replay", a.route)
         context = json.loads((run.out / "context.json").read_text())
         require(all(donor[key] == context[key] for key in ("head", "tree", "run_id", "run_attempt")),
                 "alternate-checker donor is from a different candidate/run/attempt")
+        routes.validate_identity(context, run.profile)
+        routes.validate_identity(donor, run.profile)
         # Comparator is one invocation with three required kernels. The second
         # phase authenticates that same invocation/export, not an invented run.
         for name in ("checker.json", "comparator.log"):
             shutil.copyfile(a.independent_evidence / name, run.out / name)
         run.command([sys.executable, "-B", HERE / "evidence.py", "independent-replay",
-                     a.independent_evidence, "--verify"], "authenticate-configured-kernels")
+                     a.independent_evidence, "--verify", *run.route_args()], "authenticate-configured-kernels")
     elif a.phase == "check-generated":
         run.command([sys.executable, "-B", "research/RHRC/tools/materialize_derived_state.py", "--check"],
                     "canonical-generated-state", a.repo.resolve())
-        run.command([sys.executable, "-B", "-m", "research.RHRC.integration.documentation_combined.direct_window_scope", "--check"],
+        policy_path = run.out / "candidate-policy.json"
+        run.command(source_policy_command(a.repo.resolve(), policy_path),
                     "candidate-source-policy", a.repo.resolve())
+        routes.validate_source_policy(json.loads(policy_path.read_text()), source, run.profile)
     run.finish(a.phase)
 
 

@@ -121,13 +121,17 @@ def refs (xs : List Name) : Json :=
   Json.arr (xs.map Name.toString |>.toArray.qsort (· < ·) |>.map Json.str)
 
 def audit (root : Name) (role : Role) (required direct : List Name)
-    (expectedType : Option Name := none) : CommandElabM Unit := do
+    (expectedType : Option Name := none) (forbidden : List Name := []) : CommandElabM Unit := do
   let axs ← Lean.collectAxioms root
   for ax in axs do
     unless allowedAxiom ax do throwError "forbidden axiom {root} -> {ax}"
   let members ← liftTermElabM (closure root)
   for n in required do
     unless members.contains n do throwError "required dependency missing {root} -> {n}"
+  -- These are declaration names, not imports. Absent forbidden declarations
+  -- are valid: the shorter route intentionally never imports some old consumers.
+  for n in forbidden do
+    if members.contains n then throwError "forbidden route dependency {root} -> {n}"
   let env := (← getEnv).setExporting false
   let some c := env.find? root | throwError "missing proof root {root}"
   let some value := c.value? (allowOpaque := true) | throwError "missing root proof value {root}"
@@ -163,11 +167,12 @@ def audit (root : Name) (role : Role) (required direct : List Name)
   let pp ← liftTermElabM (Meta.ppExpr c.type)
   let roleName := match role with
     | .supplier => "supplier" | .native => "native" | .terminal => "terminal" | .fixture => "fixture"
-  let result := Json.mkObj [("schema", Json.str "DIRECT_WINDOW_AUDIT_V1"),
+  let result := Json.mkObj ([("schema", Json.str "DIRECT_WINDOW_AUDIT_V1"),
     ("root", Json.str root.toString), ("role", Json.str roleName),
     ("type", Json.str pp.pretty), ("type_expr", Json.str (reprStr c.type)),
     ("axioms", refs axs.toList), ("required", refs required), ("direct", refs direct),
-    ("count", toJson members.size), ("complete_structural_edges", Json.bool true)]
+    ("count", toJson members.size), ("complete_structural_edges", Json.bool true)] ++
+    if forbidden.isEmpty then [] else [("forbidden", refs forbidden)])
   liftIO <| IO.FS.writeFile (dir / (root.toString ++ ".json")) (result.compress ++ "\n")
   logInfo m!"DIRECT_WINDOW_ROOT_PASS {roleName} {root} {members.size}"
 

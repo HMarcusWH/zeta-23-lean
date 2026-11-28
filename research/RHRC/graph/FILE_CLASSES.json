@@ -36,6 +36,42 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "direct_displacement_mathematics",
+      "pattern": "\\A(?:Zeta23/RHReference/DirectDisplacementAdapter\\.lean|Zeta23/RHReference/DirectDisplacementClosure\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "direct_displacement_checker_inputs",
+      "pattern": "\\A(?:verification/direct\\-displacement/AuditNative\\.lean|verification/direct\\-displacement/AuditTerminal\\.lean|verification/direct\\-displacement/Expected\\.lean|verification/direct\\-displacement/ExpectedNative\\.lean|verification/direct\\-displacement/comparator/DirectDisplacementChallenge\\.lean|verification/direct\\-displacement/comparator/DirectDisplacementSolution\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/direct_displacement_scope\\.py|research/RHRC/integration/documentation_combined/test_direct_displacement_scope\\.py|verification/direct\\-arithmetic\\-window/routes\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_manifests",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/DIRECT_DISPLACEMENT_SCOPE\\.json|verification/direct\\-displacement/ROOTS\\.json|verification/direct\\-displacement/ROUTE\\.json|verification/direct\\-displacement/comparator/config\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_documentation",
+      "pattern": "\\A(?:docs/direct\\-displacement\\.md|verification/direct\\-displacement/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_workflow",
+      "pattern": "\\A(?:\\.github/workflows/direct\\-displacement\\-review\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "direct_arithmetic_window_mathematics",
       "pattern": "\\A(?:Zeta23/RHReference/CofinalEnergyClosure\\.lean|Zeta23/RHReference/DirectWindowAdapter\\.lean|Zeta23/RHReference/DirectWindowContract\\.lean|Zeta23/RHReference/DirectWindowEnergy\\.lean|Zeta23/RHReference/DirectWindowSource\\.lean|Zeta23WindowArithmetic/PrincipalNormalization\\.lean|Zeta23WindowArithmetic/PrincipalWindowSupply\\.lean|Zeta23WindowArithmetic/ProvedInputs\\.lean|Zeta23WindowArithmetic/WindowExtraction\\.lean)\\Z",
       "file_class": "LEAN_SOURCE",

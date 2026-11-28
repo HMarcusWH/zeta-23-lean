@@ -1,0 +1,234 @@
+{
+  "schema": "DIRECT_DISPLACEMENT_ROOTS_V1",
+  "roots": [
+    {
+      "name": "Zeta23WindowArithmetic.principal_original_windows",
+      "role": "supplier",
+      "phase": "supplier-frontier",
+      "exact_type": null,
+      "required": [
+        "Zeta23WindowArithmetic.arithmeticInputs",
+        "Zeta23WindowArithmetic.principal_level_kept",
+        "Zeta23WindowArithmetic.principal_level_gm_eq_Gz",
+        "Zeta23WindowArithmetic.principal_original_windows_of_inputs",
+        "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+        "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+        "UpperTheory.Zero.LLC.recTExists"
+      ],
+      "direct": [
+        "Zeta23WindowArithmetic.principal_original_windows_of_inputs",
+        "Zeta23WindowArithmetic.arithmeticInputs"
+      ],
+      "forbidden": []
+    },
+    {
+      "name": "Zeta23WindowArithmetic.principal_level_gm_eq_Gz",
+      "role": "supplier",
+      "phase": "native-frontier",
+      "exact_type": null,
+      "required": [
+        "Zeta23WindowArithmetic.principal_level_kept"
+      ],
+      "direct": [],
+      "forbidden": []
+    },
+    {
+      "name": "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+      "role": "native",
+      "phase": "native-frontier",
+      "exact_type": null,
+      "required": [
+        "Zeta23.OPICATerminal.eventual_literalGEnergy_ge_rpow",
+        "Zeta23.OPICATerminal.eventual_energy_growth_of_right_zero",
+        "Deduction.landau_window",
+        "Deduction.poleData"
+      ],
+      "direct": [
+        "Zeta23.OPICATerminal.eventual_literalGEnergy_ge_rpow"
+      ],
+      "forbidden": [
+        "Zeta23.RHReference.cofinal_normalized_energy_of_power_upper",
+        "Zeta23.RHReference.c1_of_cofinal_normalized_energy",
+        "Zeta23.RHReference.c1_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_c1_through_generated_pair",
+        "Zeta23.RHReference.generated_pair_excludes_c1",
+        "Zeta23.RHReference.generated_pair_eventually_refutes_slice_bounds",
+        "Zeta23.OPICATerminal.BothParityPowerComparison",
+        "Zeta23.OPICATerminal.bothParityPowerComparison_proved",
+        "Zeta23.ExceptionalZero.GeneratedStep123CompleteOutput",
+        "Zeta23.ExceptionalZero.exists_generatedStep123CompleteOutput",
+        "Zeta23.OPICARound4.ArithmeticFrontier.CofinalMomentSliceVanishingErrorBounds",
+        "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_of_cofinal_moment_slice_bounds",
+        "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+      ]
+    },
+    {
+      "name": "Zeta23.RHReference.displacement_le_of_cofinal_literal_windows",
+      "role": "native",
+      "phase": "native-frontier",
+      "exact_type": null,
+      "required": [
+        "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+        "Zeta23.RHReference.literal_energy_le_of_window",
+        "Zeta23.RHReference.cofinal_energy_upper_of_windows",
+        "Zeta23.OPICATerminal.eventual_literalGEnergy_ge_rpow",
+        "Zeta23.OPICATerminal.eventual_energy_growth_of_right_zero",
+        "Deduction.landau_window",
+        "Deduction.poleData"
+      ],
+      "direct": [
+        "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+        "Zeta23.RHReference.cofinal_energy_upper_of_windows"
+      ],
+      "forbidden": [
+        "Zeta23.RHReference.cofinal_normalized_energy_of_power_upper",
+        "Zeta23.RHReference.c1_of_cofinal_normalized_energy",
+        "Zeta23.RHReference.c1_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_c1_through_generated_pair",
+        "Zeta23.RHReference.generated_pair_excludes_c1",
+        "Zeta23.RHReference.generated_pair_eventually_refutes_slice_bounds",
+        "Zeta23.OPICATerminal.BothParityPowerComparison",
+        "Zeta23.OPICATerminal.bothParityPowerComparison_proved",
+        "Zeta23.ExceptionalZero.GeneratedStep123CompleteOutput",
+        "Zeta23.ExceptionalZero.exists_generatedStep123CompleteOutput",
+        "Zeta23.OPICARound4.ArithmeticFrontier.CofinalMomentSliceVanishingErrorBounds",
+        "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_of_cofinal_moment_slice_bounds",
+        "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+      ]
+    },
+    {
+      "name": "Zeta23.RHReference.displacement_eq_zero_of_direct_windows",
+      "role": "native",
+      "phase": "native-frontier",
+      "exact_type": null,
+      "required": [
+        "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+        "Zeta23.RHReference.displacement_le_of_cofinal_literal_windows",
+        "Zeta23.OPICATerminal.displacement_nonneg",
+        "Zeta23.RHReference.literal_energy_le_of_window",
+        "Zeta23.RHReference.cofinal_energy_upper_of_windows",
+        "Zeta23.OPICATerminal.eventual_literalGEnergy_ge_rpow",
+        "Zeta23.OPICATerminal.eventual_energy_growth_of_right_zero",
+        "Deduction.landau_window",
+        "Deduction.poleData"
+      ],
+      "direct": [
+        "Zeta23.RHReference.displacement_le_of_cofinal_literal_windows",
+        "Zeta23.OPICATerminal.displacement_nonneg"
+      ],
+      "forbidden": [
+        "Zeta23.RHReference.cofinal_normalized_energy_of_power_upper",
+        "Zeta23.RHReference.c1_of_cofinal_normalized_energy",
+        "Zeta23.RHReference.c1_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_c1_through_generated_pair",
+        "Zeta23.RHReference.generated_pair_excludes_c1",
+        "Zeta23.RHReference.generated_pair_eventually_refutes_slice_bounds",
+        "Zeta23.OPICATerminal.BothParityPowerComparison",
+        "Zeta23.OPICATerminal.bothParityPowerComparison_proved",
+        "Zeta23.ExceptionalZero.GeneratedStep123CompleteOutput",
+        "Zeta23.ExceptionalZero.exists_generatedStep123CompleteOutput",
+        "Zeta23.OPICARound4.ArithmeticFrontier.CofinalMomentSliceVanishingErrorBounds",
+        "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_of_cofinal_moment_slice_bounds",
+        "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+      ]
+    },
+    {
+      "name": "Zeta23.RHReference.riemannHypothesis_of_direct_windows_via_displacement",
+      "role": "native",
+      "phase": "native-frontier",
+      "exact_type": null,
+      "required": [
+        "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+        "Zeta23.RHReference.displacement_le_of_cofinal_literal_windows",
+        "Zeta23.RHReference.displacement_eq_zero_of_direct_windows",
+        "Zeta23.OPICATerminal.displacement_bound",
+        "Zeta23.ExceptionalZero.isNontrivialZero_of_mathlib_nontrivialZero",
+        "Zeta23.RHReference.literal_energy_le_of_window",
+        "Zeta23.RHReference.cofinal_energy_upper_of_windows",
+        "Zeta23.OPICATerminal.eventual_literalGEnergy_ge_rpow",
+        "Zeta23.OPICATerminal.eventual_energy_growth_of_right_zero",
+        "Deduction.landau_window",
+        "Deduction.poleData"
+      ],
+      "direct": [
+        "Zeta23.RHReference.displacement_eq_zero_of_direct_windows",
+        "Zeta23.OPICATerminal.displacement_bound",
+        "Zeta23.ExceptionalZero.isNontrivialZero_of_mathlib_nontrivialZero"
+      ],
+      "forbidden": [
+        "Zeta23.RHReference.cofinal_normalized_energy_of_power_upper",
+        "Zeta23.RHReference.c1_of_cofinal_normalized_energy",
+        "Zeta23.RHReference.c1_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_c1_through_generated_pair",
+        "Zeta23.RHReference.generated_pair_excludes_c1",
+        "Zeta23.RHReference.generated_pair_eventually_refutes_slice_bounds",
+        "Zeta23.OPICATerminal.BothParityPowerComparison",
+        "Zeta23.OPICATerminal.bothParityPowerComparison_proved",
+        "Zeta23.ExceptionalZero.GeneratedStep123CompleteOutput",
+        "Zeta23.ExceptionalZero.exists_generatedStep123CompleteOutput",
+        "Zeta23.OPICARound4.ArithmeticFrontier.CofinalMomentSliceVanishingErrorBounds",
+        "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_of_cofinal_moment_slice_bounds",
+        "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+      ]
+    },
+    {
+      "name": "Zeta23.RHReference.riemannHypothesis_direct_displacement",
+      "role": "terminal",
+      "phase": "common-terminal",
+      "exact_type": "RiemannHypothesis",
+      "required": [
+        "Zeta23WindowArithmetic.principal_original_windows",
+        "Zeta23WindowArithmetic.arithmeticInputs",
+        "Zeta23WindowArithmetic.principal_level_kept",
+        "Zeta23WindowArithmetic.principal_level_gm_eq_Gz",
+        "Zeta23WindowArithmetic.principal_original_windows_of_inputs",
+        "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+        "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+        "UpperTheory.Zero.LLC.recTExists",
+        "Zeta23.RHReference.originalGz_eq_literalG",
+        "Zeta23.RHReference.principal_literal_windows",
+        "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+        "Zeta23.RHReference.displacement_le_of_cofinal_literal_windows",
+        "Zeta23.RHReference.displacement_eq_zero_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows_via_displacement",
+        "Zeta23.RHReference.literal_energy_le_of_window",
+        "Zeta23.RHReference.cofinal_energy_upper_of_windows",
+        "Zeta23.OPICATerminal.eventual_literalGEnergy_ge_rpow",
+        "Zeta23.OPICATerminal.eventual_energy_growth_of_right_zero",
+        "Deduction.landau_window",
+        "Deduction.poleData",
+        "Zeta23.OPICATerminal.displacement_bound",
+        "Zeta23.ExceptionalZero.isNontrivialZero_of_mathlib_nontrivialZero"
+      ],
+      "direct": [
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows_via_displacement",
+        "Zeta23.RHReference.principal_literal_windows"
+      ],
+      "forbidden": [
+        "Zeta23.RHReference.cofinal_normalized_energy_of_power_upper",
+        "Zeta23.RHReference.c1_of_cofinal_normalized_energy",
+        "Zeta23.RHReference.c1_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_direct_windows",
+        "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows",
+        "Zeta23.RHReference.riemannHypothesis_of_c1_through_generated_pair",
+        "Zeta23.RHReference.generated_pair_excludes_c1",
+        "Zeta23.RHReference.generated_pair_eventually_refutes_slice_bounds",
+        "Zeta23.OPICATerminal.BothParityPowerComparison",
+        "Zeta23.OPICATerminal.bothParityPowerComparison_proved",
+        "Zeta23.ExceptionalZero.GeneratedStep123CompleteOutput",
+        "Zeta23.ExceptionalZero.exists_generatedStep123CompleteOutput",
+        "Zeta23.OPICARound4.ArithmeticFrontier.CofinalMomentSliceVanishingErrorBounds",
+        "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_of_cofinal_moment_slice_bounds",
+        "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+      ]
+    }
+  ]
+}

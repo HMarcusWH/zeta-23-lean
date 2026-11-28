@@ -1456,7 +1456,9 @@
     "Zeta23.RHReference.DirectWindowSource": "DIRECT_ARITHMETIC_WINDOW_LITERAL_NORMALIZATION",
     "Zeta23.RHReference.DirectWindowEnergy": "DIRECT_ARITHMETIC_WINDOW_ENERGY_TRANSFER",
     "Zeta23.RHReference.CofinalEnergyClosure": "DIRECT_ARITHMETIC_WINDOW_COFINAL_CONSUMER",
-    "Zeta23.RHReference.DirectWindowAdapter": "DIRECT_ARITHMETIC_WINDOW_TERMINAL_SOURCE"
+    "Zeta23.RHReference.DirectWindowAdapter": "DIRECT_ARITHMETIC_WINDOW_TERMINAL_SOURCE",
+    "Zeta23.RHReference.DirectDisplacementClosure": "DIRECT_DISPLACEMENT_CONDITIONAL_CLOSURE",
+    "Zeta23.RHReference.DirectDisplacementAdapter": "DIRECT_DISPLACEMENT_TERMINAL_SOURCE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",

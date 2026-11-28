@@ -2,7 +2,7 @@ name: Documentation source scope and reader examples
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, research/direct-arithmetic-window-20261128]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,23 @@ jobs:
           mkdir -p "$out"
           epoch=$(python3 -B -c 'from pathlib import Path; from research.RHRC.integration.opica_composition.cli import documentation_epoch; print(documentation_epoch(Path.cwd()))')
           case "$epoch" in
+            direct-displacement)
+              parent="$RUNNER_TEMP/direct-window-source-parent"
+              git worktree add --detach "$parent" 55e4ec2e47683814e0938fd52ac051d49a298020
+              (
+                cd "$parent"
+                python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check-classification > "$out/direct-window-parent-classes.json"
+                python3 -B -m unittest research.RHRC.integration.documentation_combined.test_direct_window_scope 2>&1 | tee "$out/direct-window-parent-tests.log"
+                python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_direct_window_scope 2>&1 | tee "$out/direct-window-parent-tests-optimized.log"
+              )
+              git worktree remove "$parent"
+              python3 -B -m research.RHRC.integration.documentation_combined.direct_displacement_scope --check-classification > "$out/direct-displacement-classes.json"
+              tests=(research.RHRC.integration.documentation_combined.test_direct_window_scope research.RHRC.integration.documentation_combined.test_direct_displacement_scope)
+              python3 -B -m unittest "${tests[@]}" 2>&1 | tee "$out/direct-displacement-tests.log"
+              python3 -O -B -m unittest "${tests[@]}" 2>&1 | tee "$out/direct-displacement-tests-optimized.log"
+              python3 -B research/RHRC/control_v2/render_current_state.py --check | tee "$out/renderer.log"
+              python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/direct-displacement-source.json"
+              ;;
             paper)
               python3 -B -m research.RHRC.integration.documentation_2026_11_26.source_scope --check > "$out/source-scope.json"
               python3 -B -m research.RHRC.integration.documentation_2026_11_26.source_scope --check-classification 2>&1 | tee "$out/classification.log"

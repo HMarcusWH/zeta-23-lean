@@ -343,6 +343,22 @@ def documentation_epoch(repo):
                                                direct_base + '^{commit}'], env=env, check=False,
                                               stderr=subprocess.DEVNULL, timeout=120)
             if direct_available.returncode == 0 and includes(direct_base):
+                displacement_base = '55e4ec2e47683814e0938fd52ac051d49a298020'
+                displacement_available = subprocess.run(
+                    ['git', '-C', str(repo), 'cat-file', '-e', displacement_base + '^{commit}'],
+                    env=env, check=False, stderr=subprocess.DEVNULL, timeout=120)
+                if displacement_available.returncode == 0 and includes(displacement_base):
+                    # The pinned parent has no displacement policy. Any history
+                    # of that path selects its successor, even after deletion.
+                    displacement_history = subprocess.run(
+                        ['git', '-C', str(repo), 'rev-list', '--full-history',
+                         displacement_base + '..HEAD', '--',
+                         'research/RHRC/integration/documentation_combined/DIRECT_DISPLACEMENT_SCOPE.json'],
+                        env=env, check=False, stdout=subprocess.PIPE, timeout=120)
+                    require(displacement_history.returncode == 0,
+                            'Cannot authenticate direct-displacement source introduction')
+                    if displacement_history.stdout.strip():
+                        return 'direct-displacement'
                 # Preserve the new epoch even if a later commit removes its
                 # policy. A file-presence selector would allow that removal to
                 # fall back to a historical validator.
@@ -363,7 +379,9 @@ def documentation_epoch(repo):
 
 def validate_descendant(repo, *, require_clean=False):
     epoch = documentation_epoch(repo)
-    if epoch == 'direct-window':
+    if epoch == 'direct-displacement':
+        from ..documentation_combined.direct_displacement_scope import validate_descendant as original
+    elif epoch == 'direct-window':
         from ..documentation_combined.direct_window_scope import validate_descendant as original
     elif epoch == 'strict-integration':
         from ..documentation_combined.strict_scope import validate_descendant as original
@@ -379,6 +397,9 @@ def validate_descendant(repo, *, require_clean=False):
 
 
 def classification_command(source):
+    if source.get('schema') == 'RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.direct_displacement_scope', '--check-classification']
     if source.get('schema') == 'RHRC_DIRECT_WINDOW_SOURCE_INSPECTION_V1':
         return [sys.executable, '-B', '-m',
                 'research.RHRC.integration.documentation_combined.direct_window_scope', '--check-classification']
