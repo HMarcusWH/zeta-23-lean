@@ -1,0 +1,47 @@
+name: Preflight the displacement stack repair
+on:
+  push:
+    branches: [ops/preflight-direct-displacement-20261128]
+    paths: [.github/workflows/ops-direct-displacement-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.repository == 'HMarcusWH/zeta-23-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a4aeb88850125430028f4eeb28c3e3a9b4b8156b'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - name: Inspect workflow shell and verify both Python modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'a4aeb88850125430028f4eeb28c3e3a9b4b8156b'
+          test "$(git rev-parse 'HEAD^{tree}')" = '10da4400eb079b6aec93aa27be4bdaaad8f2f7a6'
+          for workflow in .github/workflows/direct-displacement-review.yml .github/workflows/documentation.yml; do
+            ruby -ryaml -e '
+              YAML.safe_load_file(ARGV.fetch(0), aliases: false).fetch("jobs").each_value do |job|
+                job.fetch("steps", []).each do |step|
+                  next unless step["run"]
+                  IO.popen(["bash", "-n"], "w") { |bash| bash.write(step["run"]) }
+                  abort("Invalid Bash syntax") unless $?.success?
+                end
+              end
+            ' "$workflow"
+          done
+          for mode in normal optimized; do
+            flags=(-B)
+            if [[ $mode == optimized ]]; then flags+=(-O); fi
+            python "${flags[@]}" verification/direct-arithmetic-window/controls.py
+            python "${flags[@]}" -m unittest research.RHRC.integration.documentation_combined.test_direct_displacement_scope
+          done
+          python -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$RUNNER_TEMP/candidate-scope.json"
+          python -B -m research.RHRC.integration.documentation_combined.direct_displacement_scope --check-classification
+          printf 'DISPLACEMENT_STACK_PREFLIGHT_PASS %s\n' "$(git rev-parse HEAD)"
