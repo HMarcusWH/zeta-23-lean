@@ -1,6 +1,6 @@
 import Zeta23.RHReference.DirectWindowEnergy
 import Zeta23.OPICATerminal.DisplacementGrowth
-import Zeta23.ExceptionalZero.RHTerminalConfigAttempt
+import Zeta23.ExceptionalZero.NontrivialZeroConversion
 
 /-!
 # Direct displacement bounds from cofinal literal energy

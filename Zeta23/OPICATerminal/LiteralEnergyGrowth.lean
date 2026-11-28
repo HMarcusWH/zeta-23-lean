@@ -2,7 +2,7 @@ import Zeta23.OPICATerminal.Energy
 import Zeta23.OPICATerminal.Analytic.LandauTheorems.poleData
 import Zeta23.OPICATerminal.Analytic.LandauTheorems.landauWindow
 import Zeta23.OPICATerminal.Analytic.LandauTheorems.WindowHypUOfWindowHyp
-import Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor
+import Zeta23.Statement.SeamClosed
 
 /-! Literal prime source and positive-energy localization.
 The imported conditional analytic window lemma and its pole data are adapted
@@ -12,7 +12,6 @@ No upstream arithmetic supply or terminal zero-exclusion theorem is used.
 noncomputable section
 open Set MeasureTheory Filter
 open Zeta23.OPICARound6.PrimeDeficit
-open Zeta23.OPICARound4.ArithmeticFrontier
 open Zeta23.ExceptionalZero
 namespace Zeta23.OPICATerminal
 

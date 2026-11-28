@@ -4,6 +4,7 @@ import Zeta23.CCM.NativeDeepThresholdGround
 import Zeta23.ExceptionalZero.BoundaryFlatFiniteWeil
 import Zeta23.ExceptionalZero.GeneratedFamilyFinalGateEquivalence
 import Zeta23.WeilEF.ZeroSummability
+import Zeta23.Statement.DisplacementBasics
 
 /-!
 # Floor adapter: a zero-free strip gives a fixed-rate native floor
@@ -612,19 +613,6 @@ theorem zeroStrip_iff_odd_fixed_rates {a : ℝ} (ha : 0 ≤ a) :
     refine le_of_forall_pos_le_add fun ε hε => ?_
     exact abs_re_sub_half_le_of_odd_fixed_rate (by linarith) (h (a + ε) (by linarith)) ⟨ρ, hρ⟩
 
-/-- A zero-free half-plane `Re ρ ≤ θ` bounds every displacement by `θ - 1/2`,
-because the zeros are symmetric under `ρ ↦ 1 - conj ρ`. -/
-theorem abs_re_sub_half_le_of_re_le {θ : ℝ}
-    (hθ : ∀ ρ ∈ zetaZeroConfig.carrier, ρ.re ≤ θ) :
-    ∀ ρ ∈ zetaZeroConfig.carrier, |ρ.re - 1 / 2| ≤ θ - 1 / 2 := by
-  intro ρ hρ
-  have h1 := hθ ρ hρ
-  have h2 := hθ (reflect ρ) (zetaZeroConfig.reflect_mem ρ hρ)
-  have hre : (reflect ρ).re = 1 - ρ.re := by simp [reflect]
-  rw [hre] at h2
-  rw [abs_le]
-  constructor <;> linarith
-
 /-- **Adapter for an external zero-free half-plane.** Any proved bound
 `Re ρ ≤ θ` on all nontrivial zeros gives both fixed-rate bounds at every rate
 above `θ - 1/2`. The premise is an input; nothing here supplies it. -/
@@ -1045,14 +1033,6 @@ theorem oddMomentSliceLowerBound_explicit_of_zeroStrip {a α : ℝ} (hα : a < �
     _ = (zetaZeroInvSqWeight + 1) * 128000 *
           (((17 : ℕ).factorial : ℝ) * Real.exp (α - a) / (α - a) ^ 17) *
           Real.exp (α * L) := by rw [hexp]
-
-/-- The closed strip gives displacement at most `1/2`. -/
-theorem abs_re_sub_half_le_half :
-    ∀ ρ ∈ zetaZeroConfig.carrier, |ρ.re - 1 / 2| ≤ 1 / 2 := by
-  intro ρ hρ
-  have h := abs_re_sub_half_le_of_re_le (θ := 1)
-    (fun ρ hρ => (zetaZeroConfig.strip ρ hρ).2) ρ hρ
-  linarith
 
 /-- Admissible descent costs: a delay eventually at least a fixed `h₀ > 0`, an
 additive cost eventually below every positive exponential rate, and a gain with
