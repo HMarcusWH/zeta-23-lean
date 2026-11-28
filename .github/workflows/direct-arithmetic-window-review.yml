@@ -46,6 +46,20 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - name: Check the Python runtime, source policy, and classification before acquisition
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/direct-window-source/evidence/source-preflight"
+          mkdir -p "$out"
+          python3 --version | tee "$out/python-version.txt"
+          python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check \
+            | tee "$out/source-scope.json"
+          python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check-classification \
+            | tee "$out/classification.json"
       - name: Acquire pinned original source and measure the exact full closure
         shell: bash
         run: |
@@ -94,6 +108,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
@@ -145,6 +162,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: verification/direct-arithmetic-window/epoch-lean-4.33.1
@@ -204,6 +224,9 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - name: Check the selected runner and prepare immutable full source
         shell: bash
         run: |

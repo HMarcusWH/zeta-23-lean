@@ -84,6 +84,14 @@ full run never creates acceptance.
 
 ## Staging
 
+Use **Python 3.13.5** for all verification commands. Configure `python3` to
+resolve to that interpreter and confirm it with `python3 --version` before
+running the recipes below. Every Python job in the workflow installs this exact
+version, matching the canonical producer's runtime. The existing source-policy
+hashing uses `hashlib.file_digest`. The source-lock job checks source policy and
+classification before acquiring the original source or building exporters, and
+retains the later canonical and source-policy checks.
+
 Use a clean, committed checkout for qualifying runs. Keep outputs outside it.
 The script preserves real `.lake/packages` directories; production staging
 rejects project-cache symlinks and preexisting project build or configuration

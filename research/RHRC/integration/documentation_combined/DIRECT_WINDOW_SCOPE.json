@@ -1,6 +1,6 @@
 {
   "blobs": {
-    ".github/workflows/direct-arithmetic-window-review.yml": "afbaeccbcd0b1857ee9d94db24aeb55d53e9c1c5",
+    ".github/workflows/direct-arithmetic-window-review.yml": "9a2ded303ec841fe2f967ef73f252d422df66afa",
     ".github/workflows/documentation.yml": "cc51de56f6d44a708f4ebdecc4e6f148653a1a4a",
     "README.md": "e3f70e48b645e9531d238ebd66b623c098e25c4e",
     "Zeta23/RHReference/CofinalEnergyClosure.lean": "7389a941caeda0e4c6356d56e56c885da82424a7",
@@ -26,7 +26,7 @@
     "verification/direct-arithmetic-window/COMPATIBILITY.json": "65af25c4ca8aa187a69c4fe2f352ef96d3bf688f",
     "verification/direct-arithmetic-window/Expected.lean": "45793bdd4160e6d41d2ccbf5e4fae8712a8f3616",
     "verification/direct-arithmetic-window/OWNERSHIP.json": "2ef104d1b2def12f7b4b9aa626591425a5fc2a3f",
-    "verification/direct-arithmetic-window/README.md": "94f84c513150e6aca8145826d034f9e9865e27fb",
+    "verification/direct-arithmetic-window/README.md": "f9ab9a9940fb496cbe6c2978e83915d03dd27fdd",
     "verification/direct-arithmetic-window/ROOTS.json": "cbc4dd8e4805c7d894229940aca25cd227b40914",
     "verification/direct-arithmetic-window/SOURCE_LOCK.json": "c0ca6982c72c2e98bace7a60a5e0957cccf07c17",
     "verification/direct-arithmetic-window/SmokeFixtures.lean": "7031d554df85eeba10456e042d3dfc15e0db30d0",
