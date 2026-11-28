@@ -72,7 +72,11 @@ def main():
     require(git("rev-parse", "HEAD").decode().strip() == head, "wrong frontier head")
     if phase == "verify":
         locked = json.loads(receipt.read_bytes())
-        require(locked["head"] == head and locked["files"] == inventory(stage),
+        compact = (out / "compact" / "source.json").read_bytes()
+        require(locked["schema"] == "NATIVE_RATE_TRANSFER_FRONTIER_V1" and locked["head"] == head
+                and locked["tree"] == git("rev-parse", head + "^{tree}").decode().strip()
+                and locked["compact_input_sha256"] == sha(compact)
+                and locked["files"] == inventory(stage),
                 "source after build differs from staged input")
         return
     require(phase == "prepare", "unknown frontier phase")

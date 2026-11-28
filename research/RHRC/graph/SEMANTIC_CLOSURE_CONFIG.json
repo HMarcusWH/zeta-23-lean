@@ -1455,7 +1455,24 @@
     "Zeta23.RHReference.CompactWindowTransfer": "COMPACT_WINDOW_AMPLITUDE_AND_COFINAL_TRANSFER",
     "Zeta23.RHReference.CompactWindowSource": "COMPACT_ARITHMETIC_PERRON_WINDOW_SUPPLIER",
     "Zeta23.RHReference.CompactWindowAdapter": "COMPACT_WINDOW_SPECTRAL_TERMINAL_SOURCE",
-    "Zeta23.RHReference.CompactDisplacementAdapter": "COMPACT_WINDOW_DISPLACEMENT_TERMINAL_SOURCE"
+    "Zeta23.RHReference.CompactDisplacementAdapter": "COMPACT_WINDOW_DISPLACEMENT_TERMINAL_SOURCE",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.AbelNormalization": "NATIVE_LITERAL_WINDOW_ABEL_NORMALIZATION",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.DisplacementBound": "NATIVE_LITERAL_WINDOW_DISPLACEMENT_BOUND",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.ExplicitFormula": "NATIVE_LITERAL_WINDOW_EXPLICIT_FORMULA",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.ExponentialTest": "NATIVE_LITERAL_WINDOW_EXPONENTIAL_TEST",
+    "Zeta23.OPICATerminal.Analytic.PositiveEnergyWindow": "NATIVE_POSITIVE_ENERGY_WINDOW_TRANSFER",
+    "Zeta23.OPICATerminal.Analytic.Weighted.PolarToPoleData": "NATIVE_WEIGHTED_SOURCE_POLE_TRANSFER",
+    "Zeta23.OPICATerminal.Analytic.Weighted.PrimeErrorSource": "NATIVE_WEIGHTED_PRIME_ERROR_SOURCE",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedArithmeticUpper": "NATIVE_WEIGHTED_ARITHMETIC_UPPER_SOURCE",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedGrowth": "NATIVE_WEIGHTED_ENERGY_GROWTH_SOURCE",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedPoleData": "NATIVE_WEIGHTED_ENERGY_POLE_DATA",
+    "Zeta23.OPICATerminal.DisplacementCore": "NATIVE_ZERO_DISPLACEMENT_SOURCE",
+    "Zeta23.RHReference.NativeDirect.RateTransfer": "NATIVE_WEIGHTED_TO_LITERAL_RATE_TRANSFER",
+    "Zeta23.RHReference.NativeDirect.WindowSupply": "NATIVE_COMPLETE_LITERAL_WINDOW_SUPPLIER_SOURCE",
+    "Zeta23.RHReference.NativeDirectDisplacementAdapter": "NATIVE_WINDOW_DISPLACEMENT_TERMINAL_SOURCE",
+    "Zeta23.RHReference.NativeDirectWindowAdapter": "NATIVE_WINDOW_SPECTRAL_TERMINAL_SOURCE",
+    "Zeta23.RHReference.NativeWeightedDisplacementAdapter": "NATIVE_WEIGHTED_DISPLACEMENT_BENCHMARK_SOURCE",
+    "Zeta23.Statement.DisplacementBasics": "NATIVE_DISPLACEMENT_STATEMENT_SUPPORT"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",
@@ -1480,6 +1497,7 @@
     "Zeta23.CCM.ProductionPhysicalFunctionalCongruence": "CONTACT_CALCULUS_FORMAL_SUPPORT",
     "Zeta23.CCM.ProductionWeightedGlobalTests": "CONTACT_CALCULUS_FORMAL_SUPPORT",
     "Zeta23.CCM.ProductionWeightedTestCalculus": "CONTACT_CALCULUS_FORMAL_SUPPORT",
-    "Zeta23.CCM.StationarySchurContact": "CONTACT_CALCULUS_FORMAL_SUPPORT"
+    "Zeta23.CCM.StationarySchurContact": "CONTACT_CALCULUS_FORMAL_SUPPORT",
+    "Zeta23.ExceptionalZero.NontrivialZeroConversion": "NATIVE_STOCK_ZERO_CONVERSION_SOURCE"
   }
 }

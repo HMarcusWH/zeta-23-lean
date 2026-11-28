@@ -331,18 +331,18 @@ def documentation_epoch(repo):
     registration = includes('f92691ef1d0cd8129e0df01cee747e5d70f939f6')
     paper = includes('b1e57c979ee75cf833c2c6587ff4049dee42a8f3')
     if registration and paper:
-        # The compact repair is a distinct, explicitly sealed successor of the
-        # strict CI repair. Choose by ancestry, so deleting its policy cannot
-        # make this checkout fall back to a historical validator.
-        compact_base = '3aefdaa46a4a16c5fd9978b9cf65b251c38ca2c1'
-        compact_available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
-                                           compact_base + '^{commit}'], env=env, check=False,
-                                          stderr=subprocess.DEVNULL, timeout=120)
-        if compact_available.returncode == 0 and includes(compact_base):
-            head = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'],
-                                           env=env, timeout=120).decode().strip()
-            if head != compact_base:
-                return 'compact-window'
+        # Select exact authored epochs before their ancestors. A generated-only
+        # strict successor is still strict; deleting a policy cannot downgrade
+        # an authenticated native or compact-window checkout.
+        for anchor, epoch in (
+            ('bc227ee227b2dba300665dc6770f82ed81226af7', 'native-window'),
+            ('699ae49d3838f555eeb4f687d1e083fa3cd5208c', 'compact-window'),
+        ):
+            present = subprocess.run(
+                ['git', '-C', str(repo), 'cat-file', '-e', anchor + '^{commit}'],
+                env=env, check=False, stderr=subprocess.DEVNULL, timeout=120)
+            if present.returncode == 0 and includes(anchor):
+                return epoch
         # Historical checkouts may predate the import. If its object is available,
         # choose the policy by real ancestry, even for a tree that removes its files.
         strict_main = 'd649f57310bb05a306d3d488ba019e4ab45b0b20'
@@ -359,7 +359,9 @@ def documentation_epoch(repo):
 
 def validate_descendant(repo, *, require_clean=False):
     epoch = documentation_epoch(repo)
-    if epoch == 'compact-window':
+    if epoch == 'native-window':
+        from ..documentation_combined.native_window_scope import validate_descendant as original
+    elif epoch == 'compact-window':
         from ..documentation_combined.compact_window_scope import validate_descendant as original
     elif epoch == 'strict-integration':
         from ..documentation_combined.strict_scope import validate_descendant as original
@@ -375,6 +377,9 @@ def validate_descendant(repo, *, require_clean=False):
 
 
 def classification_command(source):
+    if source.get('schema') == 'RHRC_NATIVE_WINDOW_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.native_window_scope', '--check-classification']
     if source.get('schema') == 'RHRC_COMPACT_WINDOW_SOURCE_INSPECTION_V1':
         return [sys.executable, '-B', '-m',
                 'research.RHRC.integration.documentation_combined.compact_window_scope', '--check-classification']

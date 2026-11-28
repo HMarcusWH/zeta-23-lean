@@ -11,6 +11,20 @@
       "status": "A"
     },
     {
+      "git_blob": "58defbc9099c5a2ec11f684f892edf8f8e5c5077",
+      "path": ".github/workflows/compact-window-review.yml",
+      "preimage": "16c38c419768135cbd6e63744d4a5bde683827db93bf7a08c8868ea87ce1b478",
+      "sha256": "610a04de6e6adfe54e64eb0dc49186d3b5e2920994c686b76681625d1b423297",
+      "status": "M"
+    },
+    {
+      "git_blob": "d0e63f55b9bc8f340de2b1d87fece689f7d0919d",
+      "path": ".github/workflows/documentation.yml",
+      "preimage": "801b1fcd2aff311b0f69981798e00089af192a35081796dbd1bd6aaff85a12d1",
+      "sha256": "f3a1fbd7e5caa53f32f99328596337b79dd14775fee1a00645e1068cf5538f54",
+      "status": "M"
+    },
+    {
       "git_blob": "2527655dff694a68485ce13752afaaa906ab25d1",
       "path": ".github/workflows/native-three-proof-frontier.yml",
       "preimage": null,
@@ -22,118 +36,6 @@
       "path": ".github/workflows/native-three-proof-review.yml",
       "preimage": null,
       "sha256": "106971f64fc9f44e5fc10d6f62b9e7eeadc62996d6f167a866de65516b5e3c9a",
-      "status": "A"
-    },
-    {
-      "git_blob": "fbae0d16889a9d1ccefdb0e0166a0c1e548d9951",
-      "path": "verification/native-three-proof/comparator/displacement.json",
-      "preimage": null,
-      "sha256": "477edfe4b2dfd1323a65c6b632ab4793a966732a5632c4dab5b16eb5fef7b425",
-      "status": "A"
-    },
-    {
-      "git_blob": "5608e18d8020f473de3f096f3d19b9b9ebf59848",
-      "path": "verification/native-three-proof/comparator/NativeDisplacementSolution.lean",
-      "preimage": null,
-      "sha256": "0af93e4c76d61a0e9ab75c63a17a8d9fa5689bc97b28805f43e2c4fc1687b076",
-      "status": "A"
-    },
-    {
-      "git_blob": "8cefe349368b68267d334c8fa6b27b602161bd36",
-      "path": "verification/native-three-proof/comparator/NativeWindowsSolution.lean",
-      "preimage": null,
-      "sha256": "7a7ec09d615664093aadbdd80b17df61fa52fd5938a6cf9e756c94ea1890078f",
-      "status": "A"
-    },
-    {
-      "git_blob": "84d8d537fd760eaeaf145dc6cb104d2d92053a7d",
-      "path": "verification/native-three-proof/comparator/windows.json",
-      "preimage": null,
-      "sha256": "11aa36d1899a3f8a2716c8fdb0bbc0b3d23dbb9238007aaf65e84ff17ebcaf9a",
-      "status": "A"
-    },
-    {
-      "git_blob": "328638002c756a1b9b438c5fa43cf8676e0d29ce",
-      "path": "verification/native-three-proof/controls.py",
-      "preimage": null,
-      "sha256": "dcd6cca9e65e67e4d6dd1cd8f7a7684d1cbb804acf483a168b39f242c2b0bc91",
-      "status": "A"
-    },
-    {
-      "git_blob": "ec55d404117a0ae9e0dfd2fc5235e1563606f71e",
-      "path": "verification/native-three-proof/evidence.py",
-      "preimage": null,
-      "sha256": "868602d9a7e24d35c844c77ed681f6fc430e4c5bf620adb528c1197abdb68811",
-      "status": "A"
-    },
-    {
-      "git_blob": "6a144efb593d607e502458018878acd6db9a490a",
-      "path": "verification/native-three-proof/ExpectedTypes.lean",
-      "preimage": null,
-      "sha256": "f1027ce7cf1970bbfe3e80bb724248594992301eb214276a7af4aa052df5ad8d",
-      "status": "A"
-    },
-    {
-      "git_blob": "a08aae8247d5efaa124db98a43b942085f04123b",
-      "path": "verification/native-three-proof/frontier.py",
-      "preimage": null,
-      "sha256": "c00196e9815ad58d63be4f6af0e2eebe6324b298d844d10814fde2a580ba88b2",
-      "status": "A"
-    },
-    {
-      "git_blob": "1badecbbd1af4f8e893b217b6595a770a8098aa2",
-      "path": "verification/native-three-proof/PoleDataControls.lean",
-      "preimage": null,
-      "sha256": "0803b296a1142f589ede6dfcbf905a818c34ed247f833b833bf918e84a8d025b",
-      "status": "A"
-    },
-    {
-      "git_blob": "0f3001cdaa893a2f79ab97ff1fca7dc472618eb0",
-      "path": "verification/native-three-proof/README.md",
-      "preimage": null,
-      "sha256": "c901d7c2696d63484309d1b60ec61407d3c9b3f79e3146001fd19c811c25af1c",
-      "status": "A"
-    },
-    {
-      "git_blob": "79b71b86c1026fb68da0a71f1db5522b7e18474c",
-      "path": "verification/native-three-proof/ROOTS.json",
-      "preimage": null,
-      "sha256": "b8fb5c919e14708f6793c88bf281c6a459e6e54b921603adb8577199c0167a31",
-      "status": "A"
-    },
-    {
-      "git_blob": "99b8c64e308089ccd15b2ef55d3a3064482c8119",
-      "path": "verification/native-three-proof/RouteAudit.lean",
-      "preimage": null,
-      "sha256": "9561a15c6a3cf6cee4a101ef5d9865b31cfcd2ce823043f9124d329ae6d0fb33",
-      "status": "A"
-    },
-    {
-      "git_blob": "199218c20942bdda79fac8f72ce535974a854452",
-      "path": "verification/native-three-proof/RouteRoots.lean",
-      "preimage": null,
-      "sha256": "0697b743112bb034a407e3ac575faed635eaa694dccc306d8ebef89eb81173f2",
-      "status": "A"
-    },
-    {
-      "git_blob": "defd2d360b0877295ec863d0df7de5be07d2cec0",
-      "path": "verification/native-three-proof/ROUTES.json",
-      "preimage": null,
-      "sha256": "668f2d805f2505f349e988a2b2ed0e9b762e340798a7e8deced65ea48f00d01d",
-      "status": "A"
-    },
-    {
-      "git_blob": "b3a9a998229103905075af07b7745cd5ae063144",
-      "path": "verification/native-three-proof/run.sh",
-      "preimage": null,
-      "sha256": "d6c8b8073be53b14e4f2bda64d85771095f5980da9a800fc43ebc70479b21bc9",
-      "status": "A"
-    },
-    {
-      "git_blob": "cb65c75ea133a57a89abb8419e8a8c9f1e80ac0a",
-      "path": "verification/native-three-proof/source_policy.py",
-      "preimage": null,
-      "sha256": "2547149aa3458623e482628b377fe68462facb5aece54f39434384ca7e4d0997",
       "status": "A"
     },
     {
@@ -288,6 +190,153 @@
       "path": "Zeta23/Statement/DisplacementBasics.lean",
       "preimage": null,
       "sha256": "9d14b1ec6ae49cbdebb3f7266244805d454ec7f3b75f1cb878dd1b365a5ab8ee",
+      "status": "A"
+    },
+    {
+      "git_blob": "fc448c7e3bd5989ca9408c4cd570692d69d63dd1",
+      "path": "research/RHRC/graph/FILE_CLASSES.json",
+      "preimage": "450344707bc762c905c8ccb1e7e64d890c890078e06f25ee656705a46b6048ce",
+      "sha256": "faa86936bfb97bf6cd6e73648c57cacf5d2ee15d1d9a7b68c3dfbd963fc82c36",
+      "status": "M"
+    },
+    {
+      "git_blob": "64a1eb5ce75f5b71cab3d9181011fb1ddd93de05",
+      "path": "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json",
+      "preimage": "bc7595b2556f62cc4f28cf41f4a134aa58057ff065ca1ee2fe145151bd90aada",
+      "sha256": "b376f3222b07e195810d2c0f1994ab223acc02bfa448e73d9a5975f32c1b9368",
+      "status": "M"
+    },
+    {
+      "git_blob": "7cec9c6faae262532eb9bdf846aa26de0f3ea59c",
+      "path": "research/RHRC/integration/documentation_combined/native_window_scope.py",
+      "preimage": null,
+      "sha256": "094984b7b297286950e6b1f3e445aed06e03d773e47f187b07f3584c3d47eaab",
+      "status": "A"
+    },
+    {
+      "git_blob": "3d5ba2616a64e9879952143b0f53952dcc20e9d4",
+      "path": "research/RHRC/integration/documentation_combined/test_native_window_scope.py",
+      "preimage": null,
+      "sha256": "2d264eded56e5e25d35d9ddc1ba68c29461813abc53dbd7fef7bacfcf756b194",
+      "status": "A"
+    },
+    {
+      "git_blob": "e4742a06b695eb8157e061cac0cc8788e42b183a",
+      "path": "research/RHRC/integration/opica_composition/cli.py",
+      "preimage": "710dd8d8b05638dcaf6060fcaeba95aa4368be19b660c9d6bdae1ed890df83e4",
+      "sha256": "ebad7d4e7be625b5f75ce76ddea003867684075e939f85ca1ee573872f0ab17d",
+      "status": "M"
+    },
+    {
+      "git_blob": "6a144efb593d607e502458018878acd6db9a490a",
+      "path": "verification/native-three-proof/ExpectedTypes.lean",
+      "preimage": null,
+      "sha256": "f1027ce7cf1970bbfe3e80bb724248594992301eb214276a7af4aa052df5ad8d",
+      "status": "A"
+    },
+    {
+      "git_blob": "1badecbbd1af4f8e893b217b6595a770a8098aa2",
+      "path": "verification/native-three-proof/PoleDataControls.lean",
+      "preimage": null,
+      "sha256": "0803b296a1142f589ede6dfcbf905a818c34ed247f833b833bf918e84a8d025b",
+      "status": "A"
+    },
+    {
+      "git_blob": "0f3001cdaa893a2f79ab97ff1fca7dc472618eb0",
+      "path": "verification/native-three-proof/README.md",
+      "preimage": null,
+      "sha256": "c901d7c2696d63484309d1b60ec61407d3c9b3f79e3146001fd19c811c25af1c",
+      "status": "A"
+    },
+    {
+      "git_blob": "79b71b86c1026fb68da0a71f1db5522b7e18474c",
+      "path": "verification/native-three-proof/ROOTS.json",
+      "preimage": null,
+      "sha256": "b8fb5c919e14708f6793c88bf281c6a459e6e54b921603adb8577199c0167a31",
+      "status": "A"
+    },
+    {
+      "git_blob": "defd2d360b0877295ec863d0df7de5be07d2cec0",
+      "path": "verification/native-three-proof/ROUTES.json",
+      "preimage": null,
+      "sha256": "668f2d805f2505f349e988a2b2ed0e9b762e340798a7e8deced65ea48f00d01d",
+      "status": "A"
+    },
+    {
+      "git_blob": "99b8c64e308089ccd15b2ef55d3a3064482c8119",
+      "path": "verification/native-three-proof/RouteAudit.lean",
+      "preimage": null,
+      "sha256": "9561a15c6a3cf6cee4a101ef5d9865b31cfcd2ce823043f9124d329ae6d0fb33",
+      "status": "A"
+    },
+    {
+      "git_blob": "199218c20942bdda79fac8f72ce535974a854452",
+      "path": "verification/native-three-proof/RouteRoots.lean",
+      "preimage": null,
+      "sha256": "0697b743112bb034a407e3ac575faed635eaa694dccc306d8ebef89eb81173f2",
+      "status": "A"
+    },
+    {
+      "git_blob": "5608e18d8020f473de3f096f3d19b9b9ebf59848",
+      "path": "verification/native-three-proof/comparator/NativeDisplacementSolution.lean",
+      "preimage": null,
+      "sha256": "0af93e4c76d61a0e9ab75c63a17a8d9fa5689bc97b28805f43e2c4fc1687b076",
+      "status": "A"
+    },
+    {
+      "git_blob": "8cefe349368b68267d334c8fa6b27b602161bd36",
+      "path": "verification/native-three-proof/comparator/NativeWindowsSolution.lean",
+      "preimage": null,
+      "sha256": "7a7ec09d615664093aadbdd80b17df61fa52fd5938a6cf9e756c94ea1890078f",
+      "status": "A"
+    },
+    {
+      "git_blob": "fbae0d16889a9d1ccefdb0e0166a0c1e548d9951",
+      "path": "verification/native-three-proof/comparator/displacement.json",
+      "preimage": null,
+      "sha256": "477edfe4b2dfd1323a65c6b632ab4793a966732a5632c4dab5b16eb5fef7b425",
+      "status": "A"
+    },
+    {
+      "git_blob": "84d8d537fd760eaeaf145dc6cb104d2d92053a7d",
+      "path": "verification/native-three-proof/comparator/windows.json",
+      "preimage": null,
+      "sha256": "11aa36d1899a3f8a2716c8fdb0bbc0b3d23dbb9238007aaf65e84ff17ebcaf9a",
+      "status": "A"
+    },
+    {
+      "git_blob": "41319592a4da375afc78308a5ac865237cddd506",
+      "path": "verification/native-three-proof/controls.py",
+      "preimage": null,
+      "sha256": "9f903f1a710b9db0a44b73eafc5edcffee95cf4efe9fe9c87d28da9b396b0591",
+      "status": "A"
+    },
+    {
+      "git_blob": "cb43ef5196215fc86ac6940c9ad38cf00281855b",
+      "path": "verification/native-three-proof/evidence.py",
+      "preimage": null,
+      "sha256": "3252a14f2eae73cc4ed22ac76a67a8676ec61d8d8dd360a630e4b272aac3168b",
+      "status": "A"
+    },
+    {
+      "git_blob": "5abfd4f3d92755a63f6acbdaa0b47803f8681990",
+      "path": "verification/native-three-proof/frontier.py",
+      "preimage": null,
+      "sha256": "691c1a906cbc710294822d8fb473b422d4378914cb5ddaa848a9d452cf266450",
+      "status": "A"
+    },
+    {
+      "git_blob": "3f4e67ac6dcc5b75c6993adab1367176d84ce725",
+      "path": "verification/native-three-proof/run.sh",
+      "preimage": null,
+      "sha256": "74b7c252d5bc7c4c11b492c74f99fc221e87e5f5a7562d2b53ea86272309c4e9",
+      "status": "A"
+    },
+    {
+      "git_blob": "eb673e2952d8ffa74d29a0e6a2b039ef27ee3a65",
+      "path": "verification/native-three-proof/source_policy.py",
+      "preimage": null,
+      "sha256": "3b7b4475390e8781f78b4053b5a224f4d0a24d13b2b0d990af6464dba7872fc4",
       "status": "A"
     }
   ],

@@ -28,6 +28,9 @@ env:
 jobs:
   source-lock:
     name: Authenticate compact source and rejection controls
+    # The native successor reconstructs the pinned compact parent in its own
+    # workflow. This historical source lock applies only to compact candidates.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'research/native-rate-transfer-v2-20261128' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -151,7 +154,7 @@ jobs:
 
   review-packet:
     name: Bind all compact proof receipts to this head
-    if: always()
+    if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'research/native-rate-transfer-v2-20261128') }}
     needs: [source-lock, terminal, alternate]
     runs-on: ubuntu-24.04
     timeout-minutes: 30

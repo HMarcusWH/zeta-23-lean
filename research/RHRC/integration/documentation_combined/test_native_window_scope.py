@@ -1,0 +1,66 @@
+"""Regress the native-window source and canonical product admission boundaries."""
+from __future__ import annotations
+
+import unittest
+
+from . import native_window_scope as scope
+
+
+def row(blob="1" * 40, mode="100644", kind="blob"):
+    return mode, kind, blob
+
+
+class NativeWindowScopeTests(unittest.TestCase):
+    def setUp(self):
+        self.base = {name: row() for name in scope.EDITED}
+        self.base.update({"historical.lean": row(), "active.json": row(), "frozen.json": row()})
+        self.original = {**self.base, "candidate.lean": row()}
+        self.original["historical.lean"] = row("2" * 40)
+        self.current = dict(self.original)
+        self.current.update({name: row("3" * 40) for name in scope.ADDED | scope.EDITED})
+        self.active = {"active.json"}
+
+    def inspect(self):
+        return scope.classify(self.base, self.original, self.current, self.active)
+
+    def test_accepts_exact_authored_scope_and_named_generated_change(self):
+        self.current["active.json"] = row("4" * 40)
+        self.assertEqual(self.inspect(), {
+            "added": sorted(scope.ADDED | {"candidate.lean"}),
+            "edited": sorted(scope.EDITED | {"historical.lean"}),
+            "generated": ["active.json"], "deleted": [],
+        })
+
+    def test_rejects_extra_or_missing_source_paths(self):
+        self.current["unreviewed.lean"] = row()
+        with self.assertRaisesRegex(Exception, "source path"):
+            self.inspect()
+        self.current.pop("unreviewed.lean")
+        self.current.pop("candidate.lean")
+        with self.assertRaisesRegex(Exception, "source path"):
+            self.inspect()
+
+    def test_rejects_frozen_product_edits(self):
+        self.current["frozen.json"] = row("4" * 40)
+        with self.assertRaisesRegex(Exception, "authored source delta"):
+            self.inspect()
+
+    def test_rejects_mode_and_object_kind_changes(self):
+        for mode, kind in (("100755", "blob"), ("120000", "blob"), ("100644", "tree")):
+            with self.subTest(mode=mode, kind=kind):
+                self.current["active.json"] = row("4" * 40, mode=mode, kind=kind)
+                with self.assertRaisesRegex(Exception, "source mode or object kind"):
+                    self.inspect()
+
+    def test_rejects_authorized_source_that_overlaps_product_inventory(self):
+        self.active.add("candidate.lean")
+        with self.assertRaisesRegex(Exception, "scope overlaps"):
+            self.inspect()
+
+    def test_rejects_undeclared_classification_path(self):
+        with self.assertRaisesRegex(Exception, "exact additions"):
+            scope.exact_rules(scope.ADDED | {"unreviewed.lean"})
+
+
+if __name__ == "__main__":
+    unittest.main()

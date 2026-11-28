@@ -87,6 +87,8 @@ class ReceiptControls(unittest.TestCase):
         (self.folder / "checker" / "checker-preflight-pass.txt").write_text("NATIVE_CHECKER_PREFLIGHT_PASS")
         (self.folder / "command-status.log").write_text("0\n")
         (self.folder / "lean-version.log").write_text("Lean (version 4.35.0, x86_64)")
+        for phase in ("before", "after"):
+            (self.folder / f"pins-{phase}.log").write_text("NATIVE_COMMON_PIN_PASS Lean (version 4.35.0, x86_64)")
         (self.folder / "commands.log").write_text("lake comparator --config native_three_comparator/displacement.json\n")
         with self.assertRaisesRegex(ValueError, "wrong alternate route"):
             evidence.check_files(self.folder, "alternate", "windows")
@@ -102,6 +104,17 @@ class SourceControls(unittest.TestCase):
         policy = self.repo / source_policy.PARENT_POLICY
         policy.parent.mkdir(parents=True)
         policy.write_bytes(b'{"example":"compact policy"}\n')
+        self.active = "research/RHRC/graph/generated/fixture.json"
+        self.frozen = sorted(source_policy.FROZEN_PRODUCTS)[0]
+        manifest = self.repo / source_policy.GENERATED_MANIFEST
+        manifest.parent.mkdir(parents=True)
+        generated = [self.active, *sorted(source_policy.FROZEN_PRODUCTS), *[
+            f"research/RHRC/graph/generated/fixture-{index}.json" for index in range(76)]]
+        evidence.write(manifest, {"generated": [{"path": name} for name in generated]})
+        for name in (self.active, self.frozen):
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("{}\n")
         self.file = self.repo / "Zeta23" / "Overlay.lean"
         self.file.parent.mkdir()
         before, after = b"def number := 1\n", b"def number := 2\n"
@@ -132,10 +145,29 @@ class SourceControls(unittest.TestCase):
 
     def check(self, tree=None):
         head = self.git("rev-parse", "HEAD").strip()
-        source_policy.validate(self.repo, head, self.base, tree or self.tree)
+        return source_policy.validate(self.repo, head, self.base, tree or self.tree)
 
     def test_exact_source_delta(self):
         self.check()
+
+    def test_only_published_active_product_changes_are_accepted(self):
+        (self.repo / self.active).write_text('{"generated": true}\n')
+        self.commit("published canonical candidate")
+        result = self.check()
+        self.assertEqual(result["generated"], [self.active])
+        self.assertNotIn(self.active, result["authored_paths"])
+
+    def test_frozen_modification_is_refused(self):
+        (self.repo / self.frozen).write_text('{"replaced": true}\n')
+        self.commit("replace a frozen result")
+        with self.assertRaisesRegex(ValueError, "unreviewed"):
+            self.check()
+
+    def test_active_product_removal_is_refused(self):
+        (self.repo / self.active).unlink()
+        self.commit("remove a generated result")
+        with self.assertRaisesRegex(ValueError, "unreviewed"):
+            self.check()
 
     def test_wrong_source_tree(self):
         with self.assertRaisesRegex(ValueError, "source tree differs"):

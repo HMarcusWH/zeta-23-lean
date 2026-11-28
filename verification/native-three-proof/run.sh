@@ -73,6 +73,8 @@ cd "$stage"
 lean --version > "$out/lean-version.log"
 grep -F 'version 4.35.0,' "$out/lean-version.log"
 export PATH="$(lean --print-prefix)/bin:$PATH"
+pin_checker="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
+record python "$pin_checker" --out "$stage" --verify-pins 2>&1 | tee "$out/pins-before.log"
 project_objects=.lake/build/lib/lean
 if [[ -d "$project_objects" ]]; then
   test -z "$(find "$project_objects" -name '*.olean' -print -quit)"
@@ -116,6 +118,7 @@ EOF
   fi
 fi
 
+record python "$pin_checker" --out "$stage" --verify-pins 2>&1 | tee "$out/pins-after.log"
 verify_source
 cmp "$NATIVE_THREE_PROOF_LOCKED_RECEIPT" "$out/frontier-source.json"
 python "$verify_dir/evidence.py" receipt "$phase" "$route" "$out" "$head"

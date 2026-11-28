@@ -36,6 +36,42 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "native_window_mathematics",
+      "pattern": "\\A(?:Zeta23/ExceptionalZero/NontrivialZeroConversion\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/AbelNormalization\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/DisplacementBound\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExplicitFormula\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialTest\\.lean|Zeta23/OPICATerminal/Analytic/PositiveEnergyWindow\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/PolarToPoleData\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/PrimeErrorSource\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedArithmeticUpper\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedGrowth\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData\\.lean|Zeta23/OPICATerminal/DisplacementCore\\.lean|Zeta23/RHReference/NativeDirect/RateTransfer\\.lean|Zeta23/RHReference/NativeDirect/WindowSupply\\.lean|Zeta23/RHReference/NativeDirectDisplacementAdapter\\.lean|Zeta23/RHReference/NativeDirectWindowAdapter\\.lean|Zeta23/RHReference/NativeWeightedDisplacementAdapter\\.lean|Zeta23/Statement/DisplacementBasics\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "native_window_checker_inputs",
+      "pattern": "\\A(?:verification/native\\-three\\-proof/ExpectedTypes\\.lean|verification/native\\-three\\-proof/PoleDataControls\\.lean|verification/native\\-three\\-proof/RouteAudit\\.lean|verification/native\\-three\\-proof/RouteRoots\\.lean|verification/native\\-three\\-proof/comparator/NativeDisplacementSolution\\.lean|verification/native\\-three\\-proof/comparator/NativeWindowsSolution\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/native_window_scope\\.py|research/RHRC/integration/documentation_combined/test_native_window_scope\\.py|verification/native\\-three\\-proof/controls\\.py|verification/native\\-three\\-proof/evidence\\.py|verification/native\\-three\\-proof/frontier\\.py|verification/native\\-three\\-proof/run\\.sh|verification/native\\-three\\-proof/source_policy\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_manifests",
+      "pattern": "\\A(?:verification/native\\-three\\-proof/ROOTS\\.json|verification/native\\-three\\-proof/ROUTES\\.json|verification/native\\-three\\-proof/SOURCE_LOCK\\.json|verification/native\\-three\\-proof/comparator/displacement\\.json|verification/native\\-three\\-proof/comparator/windows\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_documentation",
+      "pattern": "\\A(?:verification/native\\-three\\-proof/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_workflow",
+      "pattern": "\\A(?:\\.github/actions/native\\-three\\-proof\\-stage/action\\.yml|\\.github/workflows/native\\-three\\-proof\\-frontier\\.yml|\\.github/workflows/native\\-three\\-proof\\-review\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "compact_window_mathematics",
       "pattern": "\\A(?:Zeta23/RHReference/CofinalEnergyClosure\\.lean|Zeta23/RHReference/CompactDisplacementAdapter\\.lean|Zeta23/RHReference/CompactWindowAdapter\\.lean|Zeta23/RHReference/CompactWindowSource\\.lean|Zeta23/RHReference/CompactWindowTransfer\\.lean|Zeta23/RHReference/DirectDisplacementClosure\\.lean|Zeta23/RHReference/DirectWindowContract\\.lean|Zeta23/RHReference/DirectWindowEnergy\\.lean)\\Z",
       "file_class": "LEAN_SOURCE",

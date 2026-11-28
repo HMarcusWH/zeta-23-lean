@@ -125,6 +125,10 @@ def check_files(directory, phase, route):
     if phase != "source":
         require("version 4.35.0," in (directory / "lean-version.log").read_text(),
                 "wrong Lean compiler")
+        before = (directory / "pins-before.log").read_bytes()
+        after = (directory / "pins-after.log").read_bytes()
+        require(b"NATIVE_COMMON_PIN_PASS Lean (version 4.35.0," in before and before == after,
+                "missing or changed compiler/package pins")
     if phase in {"common", "independent"}:
         require((directory / "stock-kernel.log").stat().st_size > 0, "missing stock check log")
         check_audit(directory, route)
