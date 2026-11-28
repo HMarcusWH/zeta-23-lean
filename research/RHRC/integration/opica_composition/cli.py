@@ -331,18 +331,14 @@ def documentation_epoch(repo):
     registration = includes('f92691ef1d0cd8129e0df01cee747e5d70f939f6')
     paper = includes('b1e57c979ee75cf833c2c6587ff4049dee42a8f3')
     if registration and paper:
-        # The compact repair is a distinct, explicitly sealed successor of the
-        # strict CI repair. Choose by ancestry, so deleting its policy cannot
-        # make this checkout fall back to a historical validator.
-        compact_base = '3aefdaa46a4a16c5fd9978b9cf65b251c38ca2c1'
+        # Use the first authored compact commit. The strict repair's later
+        # generated-only successors still use the strict validator.
+        compact_anchor = 'a850078c1bef498bac68fc39af28da6d4ef8448b'
         compact_available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
-                                           compact_base + '^{commit}'], env=env, check=False,
-                                          stderr=subprocess.DEVNULL, timeout=120)
-        if compact_available.returncode == 0 and includes(compact_base):
-            head = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'],
-                                           env=env, timeout=120).decode().strip()
-            if head != compact_base:
-                return 'compact-window'
+                                             compact_anchor + '^{commit}'], env=env, check=False,
+                                            stderr=subprocess.DEVNULL, timeout=120)
+        if compact_available.returncode == 0 and includes(compact_anchor):
+            return 'compact-window'
         # Historical checkouts may predate the import. If its object is available,
         # choose the policy by real ancestry, even for a tree that removes its files.
         strict_main = 'd649f57310bb05a306d3d488ba019e4ab45b0b20'

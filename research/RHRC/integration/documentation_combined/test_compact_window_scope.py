@@ -123,16 +123,24 @@ class CompactWindowScopeTests(unittest.TestCase):
         self.assertEqual(semantics, {**old_semantics, "standalone_module_roles": {
             **old_semantics["standalone_module_roles"], **additions}})
 
-    def test_ancestry_selects_successor_even_when_policy_is_missing(self):
-        def run(*_args, **_kwargs):
-            return SimpleNamespace(returncode=0)
-        with patch.object(cli.subprocess, "run", side_effect=run), patch.object(
-                cli.subprocess, "check_output", return_value=b"c" * 40 + b"\n"), patch.object(
-                Path, "exists", return_value=False):
-            self.assertEqual(cli.documentation_epoch(Path("unused")), "compact-window")
-        with patch.object(cli.subprocess, "run", side_effect=run), patch.object(
-                cli.subprocess, "check_output", return_value=scope.BASE.encode() + b"\n"):
-            self.assertEqual(cli.documentation_epoch(Path("unused")), "strict-integration")
+    def test_compact_epoch_requires_the_authored_compact_ancestor(self):
+        compact_anchor = "a850078c1bef498bac68fc39af28da6d4ef8448b"
+        cases = [
+            ("strict repair", True, False, "strict-integration"),
+            ("strict repair without compact object", False, False, "strict-integration"),
+            ("compact successor with missing policy", True, True, "compact-window"),
+        ]
+        for case, object_available, is_ancestor, expected in cases:
+            def run(command, **_kwargs):
+                if command[3] == "cat-file" and command[5] == compact_anchor + "^{commit}":
+                    return SimpleNamespace(returncode=0 if object_available else 1)
+                if command[3] == "merge-base" and command[5] == compact_anchor:
+                    return SimpleNamespace(returncode=0 if is_ancestor else 1)
+                return SimpleNamespace(returncode=0)
+
+            with self.subTest(case=case), patch.object(cli.subprocess, "run", side_effect=run), patch.object(
+                    Path, "exists", return_value=False):
+                self.assertEqual(cli.documentation_epoch(Path("unused")), expected)
 
     def test_production_freeze_and_classification_use_the_same_policy(self):
         self.assertIn(scope.__name__, cli.classification_command({"schema": scope.SCHEMA}))
