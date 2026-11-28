@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'a4aeb88850125430028f4eeb28c3e3a9b4b8156b'
+          ref: '4fffe50f0313ebbf6b2486f44f6647647b7dff95'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
@@ -23,8 +23,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'a4aeb88850125430028f4eeb28c3e3a9b4b8156b'
-          test "$(git rev-parse 'HEAD^{tree}')" = '10da4400eb079b6aec93aa27be4bdaaad8f2f7a6'
+          test "$(git rev-parse HEAD)" = '4fffe50f0313ebbf6b2486f44f6647647b7dff95'
+          test "$(git rev-parse 'HEAD^{tree}')" = '5f5e22b6e224e9433f20d52db5ece4ef5f0759e3'
           for workflow in .github/workflows/direct-displacement-review.yml .github/workflows/documentation.yml; do
             ruby -ryaml -e '
               YAML.safe_load_file(ARGV.fetch(0), aliases: false).fetch("jobs").each_value do |job|
