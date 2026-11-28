@@ -16,7 +16,7 @@
     "verification/direct-arithmetic-window/epoch-lean-4.33.1/lakefile.toml": "1d8802d24fda34e341fc70a127f8848913028056",
     "verification/direct-arithmetic-window/evidence.py": "ae8f9e10fcfc8478854bd523b9a9fee975528c21",
     "verification/direct-arithmetic-window/routes.py": "d2005128c74f835070119260f9eb89858de5dd7f",
-    "verification/direct-arithmetic-window/run.py": "ad115a93d381cda7d487e4f7d762f24f72b29919",
+    "verification/direct-arithmetic-window/run.py": "70229cca2b424df29af9210b56e5c5a9e4f55589",
     "verification/direct-arithmetic-window/stage.py": "9c206fa3d54b7cc92bc487d1af073f954017a94e",
     "verification/direct-displacement/AuditNative.lean": "6d8bf2fde9eca4ee554bb803ed49994f35c7dfaf",
     "verification/direct-displacement/AuditTerminal.lean": "23689f2290e9339e7f4322e095fdc0e2a46f5ba6",

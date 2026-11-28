@@ -39,6 +39,11 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def source_policy_command(repo, output):
+    return [sys.executable, "-B", "-m", "research.RHRC.integration.opica_composition.cli",
+            "check-descendant", "--repo", repo, "--output", output]
+
+
 class Run:
     def __init__(self, args):
         self.args = args
@@ -521,8 +526,7 @@ def main():
         run.command([sys.executable, "-B", "research/RHRC/tools/materialize_derived_state.py", "--check"],
                     "canonical-generated-state", a.repo.resolve())
         policy_path = run.out / "candidate-policy.json"
-        run.command([sys.executable, "-B", "-m", "research.RHRC.integration.opica_composition.cli",
-                     "check-descendant", "--repo", a.repo.resolve(), "--output", policy_path],
+        run.command(source_policy_command(a.repo.resolve(), policy_path),
                     "candidate-source-policy", a.repo.resolve())
         routes.validate_source_policy(json.loads(policy_path.read_text()), source, run.profile)
     run.finish(a.phase)
