@@ -30,7 +30,9 @@ theorem literal_ramp_cube_le_weighted_energy {ε : ℝ} (hε : 0 < ε) :
       _ = K ^ 3 * Y ^ (3 / 2 + 3 * displacement) := by
         rw [mul_pow, ← Real.rpow_natCast (Y ^ (1 / 2 + displacement)) 3,
           ← Real.rpow_mul hY₀]
-        congr 2 <;> push_cast <;> ring
+        congr 2
+        push_cast
+        ring
   by_cases hsmall : displacement ≤ ε
   · obtain ⟨d, hd, _⟩ :=
       exists_allowed_twistsAvoid (b := 3 / 4) (T := 0) (by norm_num)
@@ -53,7 +55,8 @@ theorem literal_ramp_cube_le_weighted_energy {ε : ℝ} (hε : 0 < ε) :
       |literalG Y| ^ 3 ≤ K ^ 3 * Y ^ (3 / 2 + 3 * displacement) := hcube Y hY
       _ = K ^ 3 * Y ^ (3 / 2 + 3 * ε) * Y ^ (3 * (displacement - ε)) := by
         rw [mul_assoc, ← Real.rpow_add hYpos]
-        congr 2 <;> ring
+        congr 2
+        ring
       _ ≤ K ^ 3 * Y ^ (3 / 2 + 3 * ε) * (1 + weightedEnergy d Y) :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 

@@ -5,7 +5,9 @@ import Zeta23.CCM.DictionaryTentMollifierLimit
 import Zeta23.CCM.DictionaryDeterministicRHS
 import Zeta23.WeilEF.Main
 import Zeta23.ExplicitFormula.Bridge
+import Zeta23.GammaFacts.Complete
 import Mathlib.Analysis.Normed.Group.Tannery
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! The actual Weil formula for continuous compact tests with fixed zero and
 archimedean dominators. The smooth formula is applied to the canonical
@@ -74,7 +76,7 @@ private theorem continuous_paperFT_real {k : ℝ → ℂ} (hk : Integrable k) :
     Continuous (fun r : ℝ => paperFT k (r : ℂ)) := by
   have hF : Continuous (𝓕 k) :=
     VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
-      (innerSL ℝ).continuous2 hk
+      (innerSL ℝ).continuous₂ hk
   simpa only [paperFT_ofReal_eq_fourier, Function.comp_def] using
     hF.comp (show Continuous (fun r : ℝ => -r / (2 * Real.pi)) by fun_prop)
 
@@ -110,7 +112,8 @@ private theorem mollify_arch_tendsto {k : ℝ → ℂ} (hk : Continuous k)
     (fun r => Real.exp (1 / 2 : ℝ) * (‖paperFT k (r : ℂ)‖ * |mu r|)) ?_
       (ha.const_mul _) ?_ ?_
   · intro n
-    have hkInt := (mollify_contDiff hk n).continuous.integrable_of_hasCompactSupport
+    have hkInt : Integrable (mollify k n) :=
+      (mollify_contDiff hk n).continuous.integrable_of_hasCompactSupport
       (mollify_compactSupport hs n)
     exact ((continuous_paperFT_real hkInt).mul
       (Complex.continuous_ofReal.comp gammaFacts.smooth.continuous)).aestronglyMeasurable
@@ -237,7 +240,7 @@ theorem integrable_mu_div_quadratic :
     exact mul_le_mul_of_nonneg_right hquad (Real.rpow_nonneg hr.le _)
   -- Keep the quadratic factor visible until it cancels against the denominator.
   rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg (abs_nonneg _) hd.le),
-    le_div_iff₀ hd, Real.norm_eq_abs]
+    div_le_iff₀ hd, Real.norm_eq_abs]
   calc
     |mu r| ≤ C * (1 + |r|) ^ (1 / 2 : ℝ) := hmu r
     _ ≤ C * (8 * (r ^ 2 + 1 / 4) * (1 + |r|) ^ (-(3 / 2 : ℝ))) :=
@@ -275,8 +278,7 @@ private theorem gammaOf_transform_parameter (ρ : ℂ) :
 
 private theorem zeroRe_bounds (ρ : zetaZeroConfig.carrier) :
     0 < (ρ : ℂ).re ∧ (ρ : ℂ).re < 1 := by
-  have h := ρ.property
-  rw [zetaZeroConfig_carrier] at h
+  have h : IsNontrivialZero (ρ : ℂ) := ρ.property
   exact h.2
 
 private theorem zero_ne_zero_one (ρ : zetaZeroConfig.carrier) :
@@ -295,7 +297,7 @@ private theorem zeroTransformDifference {x : ℝ} (hx : 2 ≤ x)
       ((x : ℂ) ^ ((ρ : ℂ) - 1) + (x : ℂ) ^ (-(ρ : ℂ)) - (x : ℂ)⁻¹) /
         (2 * (ρ : ℂ) * ((ρ : ℂ) - 1)) := by
   obtain ⟨h0, h1⟩ := zero_ne_zero_one ρ
-  rw [paperFT_exponentialRampTest hx
+  rw [paperFT_exponentialRampTest hx (gammaOf (ρ : ℂ))
     (by simpa only [gammaOf_transform_parameter] using h0)
     (by simpa only [gammaOf_transform_parameter] using h1),
     gammaOf_transform_parameter, ← sub_div]
@@ -360,12 +362,14 @@ private theorem zeroTerm_norm {x : ℝ} (hx : 2 ≤ x) (ρ : zetaZeroConfig.carr
   obtain ⟨h0, h1⟩ := zeroRe_bounds ρ
   let v := -(zetaZeroConfig.mult ρ : ℂ) / (2 * (ρ : ℂ) * ((ρ : ℂ) - 1))
   have hdiff := zeroTermDifference_norm hx ρ (b := 0) (by linarith) (by linarith) (by norm_num)
+  have hv : ‖v‖ = (1 / 2 : ℝ) * zeroRampWeight ρ := zeroTermLimit_norm ρ
   have h := norm_add_le
     ((zetaZeroConfig.mult ρ : ℂ) * paperFT (exponentialRampTest x) (gammaOf ρ) - v) v
   rw [sub_add_cancel] at h
   rw [Real.rpow_zero, mul_one] at hdiff
-  dsimp [v] at h
-  rw [zeroTermLimit_norm] at h
+  change ‖(zetaZeroConfig.mult ρ : ℂ) * paperFT (exponentialRampTest x) (gammaOf ρ) - v‖ ≤ _
+    at hdiff
+  rw [hv] at h
   linarith
 
 private theorem zeroTest_terms_summable {x : ℝ} (hx : 2 ≤ x) :
@@ -399,7 +403,7 @@ private theorem tendsto_cpow_real_base_zero {z : ℂ} (hz : z.re < 0) :
     Tendsto (fun x : ℝ => (x : ℂ) ^ z) atTop (𝓝 0) := by
   rw [Metric.tendsto_nhds]
   intro ε hε
-  have h := Real.tendsto_rpow_neg_atTop (neg_pos.mpr hz)
+  have h := tendsto_rpow_neg_atTop (neg_pos.mpr hz)
   rw [neg_neg] at h
   filter_upwards [eventually_gt_atTop (0 : ℝ), h.eventually (Iio_mem_nhds hε)] with x hx hlt
   simpa only [dist_zero_right, Complex.norm_cpow_eq_rpow_re_of_pos hx] using hlt
@@ -427,7 +431,7 @@ theorem zeroTestSum_tendsto_limit : Tendsto zeroTestSum atTop (𝓝 zeroTestLimi
             ((x : ℂ)⁻¹ + 1)) / (2 * (ρ : ℂ) * ((ρ : ℂ) - 1))) =
           (zetaZeroConfig.mult ρ : ℂ) * paperFT (exponentialRampTest x) (gammaOf ρ) from by
       filter_upwards [eventually_ge_atTop (2 : ℝ)] with x hx
-      rw [paperFT_exponentialRampTest hx
+      rw [paperFT_exponentialRampTest hx (gammaOf (ρ : ℂ))
         (by simpa only [gammaOf_transform_parameter] using hρ0)
         (by simpa only [gammaOf_transform_parameter] using hρ1),
         gammaOf_transform_parameter, add_comm ((x : ℂ)⁻¹) 1])
@@ -453,7 +457,7 @@ private theorem archTransformDifference_norm {x : ℝ} (hx : 2 ≤ x) (r : ℝ) 
       ((3 / 2 : ℝ) * x ^ (-(1 / 2 : ℝ))) / (r ^ 2 + 1 / 4) := by
   have hx0 : 0 < x := by linarith
   have hx1 : 1 ≤ x := by linarith
-  have hp0 : 0 ≤ x ^ (-(1 / 2 : ℝ)) := by positivity
+  have hd : 0 < r ^ 2 + 1 / 4 := by positivity
   have hInv : x⁻¹ ≤ x ^ (-(1 / 2 : ℝ)) := by
     rw [← Real.rpow_neg_one]
     exact Real.rpow_le_rpow_of_exponent_le hx1 (by norm_num)
@@ -467,8 +471,12 @@ private theorem archTransformDifference_norm {x : ℝ} (hx : 2 ≤ x) (r : ℝ) 
   calc
     _ ≤ (3 * x ^ (-(1 / 2 : ℝ))) / (2 * (r ^ 2 + 1 / 4)) := by
       refine div_le_div_of_nonneg_right ?_ (by positivity)
-      exact (abs_sub_le _ _).trans (by rw [abs_of_pos (inv_pos.mpr hx0)]; linarith)
-    _ = _ := by ring
+      have habs : |x⁻¹ - 2 * x ^ (-(1 / 2 : ℝ)) * Real.cos (r * Real.log x)| ≤
+          |x⁻¹| + |2 * x ^ (-(1 / 2 : ℝ)) * Real.cos (r * Real.log x)| := by
+        simpa only [Real.norm_eq_abs] using
+          (norm_sub_le x⁻¹ (2 * x ^ (-(1 / 2 : ℝ)) * Real.cos (r * Real.log x)))
+      exact habs.trans (by rw [abs_of_pos (inv_pos.mpr hx0)]; linarith)
+    _ = _ := by field_simp [hd.ne'] <;> ring
 
 private theorem archTransform_norm {x : ℝ} (hx : 2 ≤ x) (r : ℝ) :
     ‖paperFT (exponentialRampTest x) (r : ℂ)‖ ≤ 2 / (r ^ 2 + 1 / 4) := by
@@ -480,9 +488,10 @@ private theorem archTransform_norm {x : ℝ} (hx : 2 ≤ x) (r : ℝ) :
   rw [sub_add_cancel] at h
   refine h.trans ?_
   have hn : ‖c‖ = (1 / 2) / (r ^ 2 + 1 / 4) := by
+    have hd : 0 < r ^ 2 + 1 / 4 := by positivity
     dsimp [c]
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-    ring
+    field_simp [hd.ne'] <;> ring
   rw [hn]
   have hb := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hp
     (show 0 ≤ (3 / 2 : ℝ) by norm_num)) (show 0 ≤ r ^ 2 + 1 / 4 by positivity)
@@ -521,8 +530,10 @@ private theorem integrable_archTestLimit :
     (Complex.continuous_ofReal.comp (gammaFacts.smooth.continuous.div
       (by fun_prop) (by intro r; positivity))).aestronglyMeasurable ?_
   filter_upwards with r
-  rw [Complex.norm_real, Real.norm_eq_abs, abs_div, abs_of_nonneg (by positivity)]
-  exact le_of_eq (by ring)
+  have hd : 0 < r ^ 2 + 1 / 4 := by positivity
+  rw [Complex.norm_real, Real.norm_eq_abs, abs_div,
+    abs_of_nonneg (show 0 ≤ 2 * (r ^ 2 + 1 / 4) by positivity)]
+  exact le_of_eq (by field_simp [hd.ne'] <;> ring)
 
 theorem archTestIntegral_sub_limit_le {x : ℝ} (hx : 2 ≤ x) :
     ‖archTestIntegral x - archTestLimit‖ ≤
@@ -542,6 +553,8 @@ theorem archTestIntegral_sub_limit_le {x : ℝ} (hx : 2 ≤ x) :
             ((1 / (2 * (r ^ 2 + 1 / 4)) : ℝ) : ℂ)) * (mu r : ℂ) := by
         push_cast
         ring
+      change ‖paperFT (exponentialRampTest x) (r : ℂ) * (mu r : ℂ) -
+        ((mu r / (2 * (r ^ 2 + 1 / 4)) : ℝ) : ℂ)‖ ≤ C * (|mu r| / (r ^ 2 + 1 / 4))
       rw [heq, norm_mul, Complex.norm_real, Real.norm_eq_abs]
       calc
         _ ≤ (C / (r ^ 2 + 1 / 4)) * |mu r| :=
@@ -552,7 +565,7 @@ theorem archTestIntegral_sub_limit_le {x : ℝ} (hx : 2 ≤ x) :
 theorem archTestIntegral_tendsto_limit : Tendsto archTestIntegral atTop (𝓝 archTestLimit) := by
   rw [Metric.tendsto_nhds]
   intro ε hε
-  have h := (Real.tendsto_rpow_neg_atTop (show (0 : ℝ) < 1 / 2 by norm_num)).const_mul
+  have h := (tendsto_rpow_neg_atTop (show (0 : ℝ) < 1 / 2 by norm_num)).const_mul
     ((3 / 2 : ℝ) * muQuadraticMass)
   rw [mul_zero] at h
   filter_upwards [eventually_ge_atTop (2 : ℝ), h.eventually (Iio_mem_nhds hε)] with x hx hlt

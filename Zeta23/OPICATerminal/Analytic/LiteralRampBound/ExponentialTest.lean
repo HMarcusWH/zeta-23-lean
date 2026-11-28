@@ -18,7 +18,7 @@ def exponentialRampTest (x : ℝ) (u : ℝ) : ℂ :=
   ((max (Real.exp (-|u| / 2) - x⁻¹ * Real.exp (|u| / 2)) 0 / 2 : ℝ) : ℂ)
 
 theorem exponentialRampTest_continuous (x : ℝ) : Continuous (exponentialRampTest x) :=
-  Complex.continuous_ofReal.comp (by unfold exponentialRampTest; fun_prop)
+  Complex.continuous_ofReal.comp (by fun_prop)
 
 private theorem rampBracket_factor (x u : ℝ) :
     Real.exp (-|u| / 2) - x⁻¹ * Real.exp (|u| / 2) =
@@ -28,6 +28,7 @@ private theorem rampBracket_factor (x u : ℝ) :
     congr 1
     ring
   rw [mul_sub, mul_one, ← mul_div_assoc, he, div_eq_mul_inv, mul_comm x⁻¹]
+  simp only [div_eq_mul_inv]
 
 private theorem exponentialRampTest_eq_zero {x u : ℝ} (hx : 0 < x)
     (hu : Real.log x ≤ |u|) : exponentialRampTest x u = 0 := by
@@ -70,7 +71,7 @@ private theorem rampTest_mul_exp_pos {x u : ℝ} (hx : 0 < x) (hu : u ∈ Icc 0 
     (c : ℂ) :
     exponentialRampTest x u * Complex.exp (c * u) =
       halfRampIntegrand x (1/2+c) u / 2 := by
-  rw [exponentialRampTest_eq_exp hx (by rwa [abs_of_nonneg hu.1]), halfRampIntegrand,
+  rw [exponentialRampTest_eq_exp hx (by rw [abs_of_nonneg hu.1]; exact hu.2), halfRampIntegrand,
     abs_of_nonneg hu.1]
   push_cast
   have hminus : (- (u : ℂ) / 2) + c * u = (1/2+c-1) * u := by ring
@@ -154,9 +155,14 @@ theorem paperFT_exponentialRampTest {x : ℝ} (hx : 2 ≤ x) (z : ℂ)
   rw [paperFT_exponentialRampTest_split hx]
   set s : ℂ := 1/2+I*z with hs
   have hreflect : (1/2 - I*z : ℂ) = 1-s := by rw [hs]; ring
+  have hreflect₁ : 1 - s ≠ 1 := by
+    intro h
+    apply hs0
+    change s = 0
+    linear_combination -h
   rw [hreflect, intervalIntegral_halfRampIntegrand_eq_cpow hx0 hs0 hs1,
     intervalIntegral_halfRampIntegrand_eq_cpow hx0
-      (sub_ne_zero.mpr (Ne.symm hs1)) (sub_ne_zero_of_ne (by simpa using hs0))]
+      (sub_ne_zero.mpr (Ne.symm hs1)) hreflect₁]
   rw [show 1-s-1 = -s by ring]
   have hA : (x : ℂ)^(s-1) = (x : ℂ)^s * (x : ℂ)⁻¹ := by
     rw [sub_eq_add_neg, Complex.cpow_add _ _ hxc, Complex.cpow_neg, Complex.cpow_one]
@@ -176,7 +182,7 @@ private theorem intervalIntegral_halfRampIntegrand_zero {x : ℝ} (hx : 0 < x) :
     sub_zero, Complex.real_smul, mul_one]
   rw [integral_exp_mul_complex (by norm_num : (-1 : ℂ) ≠ 0),
     exp_mul_log_eq_cpow hx, Complex.cpow_neg_one]
-  simp
+  simp <;> ring
 
 private theorem intervalIntegral_halfRampIntegrand_one {x : ℝ} (hx : 0 < x) :
     (∫ u in 0..Real.log x, halfRampIntegrand x 1 u) =
@@ -235,8 +241,7 @@ theorem paperFT_exponentialRampTest_real_freq {x : ℝ} (hx : 2 ≤ x) (r : ℝ)
       -(Real.log x : ℂ)/2 + ((r:ℂ) * Real.log x) * I := by ring
   have hminus : -(1/2+I*(r:ℂ)) * (Real.log x : ℂ) =
       -(Real.log x : ℂ)/2 + (-((r:ℂ) * Real.log x)) * I := by ring
-  rw [hden, hplus, hminus, Complex.exp_add, Complex.exp_add, hbase, Complex.ofReal_cos,
-    Complex.cos]
+  rw [hden, hplus, hminus, Complex.exp_add, Complex.exp_add, hbase, Complex.cos]
   rw [div_neg]
   congr 1
   ring
@@ -244,7 +249,7 @@ theorem paperFT_exponentialRampTest_real_freq {x : ℝ} (hx : 2 ≤ x) (r : ℝ)
 theorem paperFT_exponentialRampTest_zero_freq {x : ℝ} (hx : 2 ≤ x) :
     paperFT (exponentialRampTest x) 0 = ((2 * (1 + x⁻¹ -
       2 * x ^ (-(1/2 : ℝ))) : ℝ) : ℂ) := by
-  simpa [div_eq_mul_inv, mul_comm (2 : ℝ)] using
+  simpa [div_eq_mul_inv, mul_comm (2 : ℝ), show (2 : ℂ)⁻¹ * 4 = 2 by norm_num] using
     paperFT_exponentialRampTest_real_freq hx (0 : ℝ)
 
 open scoped ArithmeticFunction
@@ -274,9 +279,13 @@ private theorem exponentialRampTest_prime_summand {x : ℝ} (hx : 2 ≤ x) {n : 
     exp_half_log_eq_sqrt hn0]
   rw [← Complex.ofReal_add, ← Complex.ofReal_mul]
   congr 1
-  have hsq : (Real.sqrt (n : ℝ))^2 = (n : ℝ) := Real.sq_sqrt hn0.le
+  let r := Real.sqrt (n : ℝ)
+  change ArithmeticFunction.vonMangoldt n / r *
+    ((r⁻¹ - x⁻¹ * r) / 2 + (r⁻¹ - x⁻¹ * r) / 2) =
+      ArithmeticFunction.vonMangoldt n * (1 / (n : ℝ) - 1 / x)
+  have hsq : r ^ 2 = (n : ℝ) := Real.sq_sqrt hn0.le
   rw [← hsq]
-  have hroot := (Real.sqrt_pos.2 hn0).ne'
+  have hroot : r ≠ 0 := (Real.sqrt_pos.2 hn0).ne'
   field_simp [hx0.ne', hroot] <;> ring
 
 /-- The arithmetic channel in the literature explicit formula is exactly the finite

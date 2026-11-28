@@ -5,6 +5,7 @@ import Zeta23.OPICATerminal.Analytic.PositiveEnergyWindow
 noncomputable section
 open Set
 open DirichletCharacter
+open scoped BigOperators
 
 namespace Zeta23.OPICATerminal.Weighted
 
@@ -31,9 +32,10 @@ theorem allowed_prime_facts {d : Nat.Primes} (hd : AllowedPrime d) :
     have h := (ZMod.natCast_eq_natCast_iff (d : ℕ) 9239 18480).1 hd
     simpa [Nat.ModEq] using h
   constructor
-  · rw [← Nat.mod_mod_of_dvd (d : ℕ) (by decide : 8 ∣ 18480), hmod] <;> decide
+  · rw [← Nat.mod_mod_of_dvd (d : ℕ) (by decide : 8 ∣ 18480), hmod]
   · change Nat.gcd 18480 (d : ℕ) = 1
-    rw [Nat.gcd_rec, hmod] <;> decide
+    rw [Nat.gcd_rec, hmod]
+    decide
 
 /-- On a positive interval, pad the prime sum to a single finite cutoff. -/
 theorem weightedRamp_continuousOn (d : Nat.Primes) {u v : ℝ}
@@ -59,7 +61,8 @@ theorem weightedRamp_continuousOn (d : Nat.Primes) {u v : ℝ}
   intro x hx
   change x * primeError (d : ℕ) 18480 x = x * padded x
   rw [primeError_eq_sum (d := (d : ℕ)) (M := 18480) A
-    (hu.trans_le hx.1) (hx.2.trans hA)] <;> rfl
+    (hu.trans_le hx.1) (hx.2.trans hA)]
+  rfl
 
 theorem weightedEnergy_nonneg (d : Nat.Primes) {Y : ℝ} (hY : 2 ≤ Y) :
     0 ≤ weightedEnergy d Y :=

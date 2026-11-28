@@ -1,7 +1,5 @@
 import Zeta23.RHReference.NativeDirectWindowAdapter
 import Zeta23.RHReference.NativeDirectDisplacementAdapter
-import Zeta23.RHReference.CompactWindowAdapter
-import Zeta23.RHReference.CompactDisplacementAdapter
 
 /-! Independent statement fixtures for the actual source, transfer and terminal seams. -/
 
@@ -10,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter MeasureTheory Set
-open Zeta23 Zeta23.EF Zeta23.Poisson
+open Zeta23 Zeta23.EF
 open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
 open Zeta23.OPICATerminal.LiteralRampBound
 open Zeta23.OPICARound6.PrimeDeficit
@@ -101,6 +99,11 @@ example :
       (𝓝[>] (0 : ℝ)) (𝓝 0) :=
   literal_mellin_abel_tendsto_zero
 
+example (c : ℝ) :
+    Tendsto (fun ε : ℝ => ε * ∫ x in Ioi (1 : ℝ), c * x ^ (-1 - ε))
+      (𝓝[>] (0 : ℝ)) (𝓝 c) :=
+  abel_average_tendsto_of_tendsto (fun _ _ => continuousOn_const) tendsto_const_nhds
+
 example : 1 + Real.eulerMascheroniConstant + (archTestLimit - zeroTestLimit).re = 0 :=
   literalRamp_exact_center_cancel
 
@@ -136,7 +139,3 @@ example {κ C : ℝ} (hκ : 0 ≤ κ)
 
 example : RiemannHypothesis := riemannHypothesis_native_direct_windows
 example : RiemannHypothesis := riemannHypothesis_native_direct_displacement
-
-example : RiemannHypothesis := riemannHypothesis_compact_literal_ramp_candidate
-example : RiemannHypothesis := riemannHypothesis_compact_windows
-example : RiemannHypothesis := riemannHypothesis_compact_displacement

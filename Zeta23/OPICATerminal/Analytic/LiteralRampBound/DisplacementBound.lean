@@ -16,8 +16,7 @@ private theorem normalized_ramp_tendsto_center :
     Tendsto (fun x : ℝ => literalG x / x) atTop
       (𝓝 (1 + Real.eulerMascheroniConstant + (archTestLimit - zeroTestLimit).re)) := by
   have hlog : Tendsto (fun x : ℝ => Real.log x / x) atTop (𝓝 0) :=
-    by simpa only [Real.rpow_one] using
-      (Real.isLittleO_log_rpow_atTop (show (0 : ℝ) < 1 by norm_num)).tendsto_div_nhds_zero
+    Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
   have hef : Tendsto (fun x : ℝ => (archTestIntegral x - zeroTestSum x).re)
       atTop (𝓝 ((archTestLimit - zeroTestLimit).re)) :=
     Complex.continuous_re.continuousAt.tendsto.comp
@@ -64,7 +63,9 @@ theorem literal_ramp_abs_le_displacement :
     simp only [Complex.sub_re] at hnormal hcent ⊢
     linarith
   have hp : x ^ (1 / 2 : ℝ) = x * x ^ (-(1 / 2 : ℝ)) := by
-    rw [show (1 / 2 : ℝ) = 1 + -(1 / 2) by norm_num, Real.rpow_add hx0, Real.rpow_one]
+    calc
+      x ^ (1 / 2 : ℝ) = x ^ (1 + -(1 / 2 : ℝ)) := by congr 1 <;> norm_num
+      _ = x * x ^ (-(1 / 2 : ℝ)) := by rw [Real.rpow_add hx0, Real.rpow_one]
   have hp' : x * x ^ (displacement - 1 / 2) = x ^ (1 / 2 + displacement) := by
     rw [show (1 / 2 + displacement : ℝ) = 1 + (displacement - 1 / 2) by ring,
       Real.rpow_add hx0, Real.rpow_one]
@@ -80,7 +81,7 @@ theorem literal_ramp_abs_le_displacement :
         add_le_add (archTestIntegral_sub_limit_le hx) (zeroTestSum_sub_limit_le hx)
       _ ≤ (3 / 2) * muQuadraticMass * x ^ (displacement - 1 / 2) +
           (3 / 2) * zeroRampWeightSum * x ^ (displacement - 1 / 2) :=
-        add_le_add_right (mul_le_mul_of_nonneg_left hmon (by positivity)) _
+        add_le_add (mul_le_mul_of_nonneg_left hmon (by positivity)) le_rfl
       _ = _ := by ring
   calc
     |literalG x| = x * |literalG x / x| := by
@@ -91,14 +92,14 @@ theorem literal_ramp_abs_le_displacement :
       rw [heq]
       refine mul_le_mul_of_nonneg_left ((abs_add_le _ _).trans ?_) hx0.le
       rw [abs_neg, abs_of_nonneg (div_nonneg hlog0 hx0.le)]
-      exact add_le_add_left hft _
+      exact add_le_add le_rfl hft
     _ = Real.log x +
         ((3 / 2) * (zeroRampWeightSum + muQuadraticMass)) *
           (x * x ^ (displacement - 1 / 2)) := by field_simp [hx0.ne'] <;> ring
     _ ≤ 2 * (x * x ^ (displacement - 1 / 2)) +
         ((3 / 2) * (zeroRampWeightSum + muQuadraticMass)) *
           (x * x ^ (displacement - 1 / 2)) := by
-      refine add_le_add_right ?_ _
+      refine add_le_add ?_ le_rfl
       calc
         Real.log x ≤ 2 * x ^ (1 / 2 : ℝ) := by linarith
         _ ≤ 2 * (x * x ^ (displacement - 1 / 2)) := by

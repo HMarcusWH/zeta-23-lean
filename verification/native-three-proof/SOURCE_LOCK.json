@@ -1,0 +1,302 @@
+{
+  "base": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+  "base_tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+  "compact_policy_sha256": "33a7ec71f26356bbf3f118a28982322682b4ccfe0e56d108211a4da3c487f972",
+  "delta": [
+    {
+      "git_blob": "ef668ae393fae1651d107c29458a363c02a62a7d",
+      "path": ".github/actions/native-three-proof-stage/action.yml",
+      "preimage": null,
+      "sha256": "6e24f6589eb36ad44781815ed0ab19dc3151a65da69d1b7d80ec0b862c38498b",
+      "status": "A"
+    },
+    {
+      "git_blob": "2527655dff694a68485ce13752afaaa906ab25d1",
+      "path": ".github/workflows/native-three-proof-frontier.yml",
+      "preimage": null,
+      "sha256": "8619ec0699efb17edfe12f7ed3bba36a2a79eb57e6cbfed31eff065bd877b107",
+      "status": "A"
+    },
+    {
+      "git_blob": "9842b38b98336ccf7aef23c7ff6f415db0bf593c",
+      "path": ".github/workflows/native-three-proof-review.yml",
+      "preimage": null,
+      "sha256": "106971f64fc9f44e5fc10d6f62b9e7eeadc62996d6f167a866de65516b5e3c9a",
+      "status": "A"
+    },
+    {
+      "git_blob": "fbae0d16889a9d1ccefdb0e0166a0c1e548d9951",
+      "path": "verification/native-three-proof/comparator/displacement.json",
+      "preimage": null,
+      "sha256": "477edfe4b2dfd1323a65c6b632ab4793a966732a5632c4dab5b16eb5fef7b425",
+      "status": "A"
+    },
+    {
+      "git_blob": "5608e18d8020f473de3f096f3d19b9b9ebf59848",
+      "path": "verification/native-three-proof/comparator/NativeDisplacementSolution.lean",
+      "preimage": null,
+      "sha256": "0af93e4c76d61a0e9ab75c63a17a8d9fa5689bc97b28805f43e2c4fc1687b076",
+      "status": "A"
+    },
+    {
+      "git_blob": "8cefe349368b68267d334c8fa6b27b602161bd36",
+      "path": "verification/native-three-proof/comparator/NativeWindowsSolution.lean",
+      "preimage": null,
+      "sha256": "7a7ec09d615664093aadbdd80b17df61fa52fd5938a6cf9e756c94ea1890078f",
+      "status": "A"
+    },
+    {
+      "git_blob": "84d8d537fd760eaeaf145dc6cb104d2d92053a7d",
+      "path": "verification/native-three-proof/comparator/windows.json",
+      "preimage": null,
+      "sha256": "11aa36d1899a3f8a2716c8fdb0bbc0b3d23dbb9238007aaf65e84ff17ebcaf9a",
+      "status": "A"
+    },
+    {
+      "git_blob": "328638002c756a1b9b438c5fa43cf8676e0d29ce",
+      "path": "verification/native-three-proof/controls.py",
+      "preimage": null,
+      "sha256": "dcd6cca9e65e67e4d6dd1cd8f7a7684d1cbb804acf483a168b39f242c2b0bc91",
+      "status": "A"
+    },
+    {
+      "git_blob": "ec55d404117a0ae9e0dfd2fc5235e1563606f71e",
+      "path": "verification/native-three-proof/evidence.py",
+      "preimage": null,
+      "sha256": "868602d9a7e24d35c844c77ed681f6fc430e4c5bf620adb528c1197abdb68811",
+      "status": "A"
+    },
+    {
+      "git_blob": "6a144efb593d607e502458018878acd6db9a490a",
+      "path": "verification/native-three-proof/ExpectedTypes.lean",
+      "preimage": null,
+      "sha256": "f1027ce7cf1970bbfe3e80bb724248594992301eb214276a7af4aa052df5ad8d",
+      "status": "A"
+    },
+    {
+      "git_blob": "b094185fee5e793e8c46e6d78fa24c847036be4d",
+      "path": "verification/native-three-proof/frontier.py",
+      "preimage": null,
+      "sha256": "2c9d9774db455816ea85d94fac75b6f8403988c92df2477c71b06f4e06b86579",
+      "status": "A"
+    },
+    {
+      "git_blob": "1badecbbd1af4f8e893b217b6595a770a8098aa2",
+      "path": "verification/native-three-proof/PoleDataControls.lean",
+      "preimage": null,
+      "sha256": "0803b296a1142f589ede6dfcbf905a818c34ed247f833b833bf918e84a8d025b",
+      "status": "A"
+    },
+    {
+      "git_blob": "0f3001cdaa893a2f79ab97ff1fca7dc472618eb0",
+      "path": "verification/native-three-proof/README.md",
+      "preimage": null,
+      "sha256": "c901d7c2696d63484309d1b60ec61407d3c9b3f79e3146001fd19c811c25af1c",
+      "status": "A"
+    },
+    {
+      "git_blob": "79b71b86c1026fb68da0a71f1db5522b7e18474c",
+      "path": "verification/native-three-proof/ROOTS.json",
+      "preimage": null,
+      "sha256": "b8fb5c919e14708f6793c88bf281c6a459e6e54b921603adb8577199c0167a31",
+      "status": "A"
+    },
+    {
+      "git_blob": "99b8c64e308089ccd15b2ef55d3a3064482c8119",
+      "path": "verification/native-three-proof/RouteAudit.lean",
+      "preimage": null,
+      "sha256": "9561a15c6a3cf6cee4a101ef5d9865b31cfcd2ce823043f9124d329ae6d0fb33",
+      "status": "A"
+    },
+    {
+      "git_blob": "199218c20942bdda79fac8f72ce535974a854452",
+      "path": "verification/native-three-proof/RouteRoots.lean",
+      "preimage": null,
+      "sha256": "0697b743112bb034a407e3ac575faed635eaa694dccc306d8ebef89eb81173f2",
+      "status": "A"
+    },
+    {
+      "git_blob": "defd2d360b0877295ec863d0df7de5be07d2cec0",
+      "path": "verification/native-three-proof/ROUTES.json",
+      "preimage": null,
+      "sha256": "668f2d805f2505f349e988a2b2ed0e9b762e340798a7e8deced65ea48f00d01d",
+      "status": "A"
+    },
+    {
+      "git_blob": "b3a9a998229103905075af07b7745cd5ae063144",
+      "path": "verification/native-three-proof/run.sh",
+      "preimage": null,
+      "sha256": "d6c8b8073be53b14e4f2bda64d85771095f5980da9a800fc43ebc70479b21bc9",
+      "status": "A"
+    },
+    {
+      "git_blob": "cb65c75ea133a57a89abb8419e8a8c9f1e80ac0a",
+      "path": "verification/native-three-proof/source_policy.py",
+      "preimage": null,
+      "sha256": "2547149aa3458623e482628b377fe68462facb5aece54f39434384ca7e4d0997",
+      "status": "A"
+    },
+    {
+      "git_blob": "ec1b3c77acca67ac44ec6cb0dd5f6b4ab3419427",
+      "path": "Zeta23/ExceptionalZero/NontrivialZeroConversion.lean",
+      "preimage": null,
+      "sha256": "86c942c7f10798975e16100017818afdaa7851b1f7245575b234318be6a96baa",
+      "status": "A"
+    },
+    {
+      "git_blob": "888bf11c188cc15c15d1365ee9f251caf94a854e",
+      "path": "Zeta23/ExceptionalZero/RHTerminalConfigAttempt.lean",
+      "preimage": "c42644cd4b97a4fa7ee349a6d57ec82a039b255587c5485f48e6dacdbb2eefef",
+      "sha256": "3812d6bb36a82f5222e1fce5c940142d08f317ff0e3179f6ceda8f49fb28cf61",
+      "status": "M"
+    },
+    {
+      "git_blob": "c5af51ab647b8b512eb739a570803c793af5d672",
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/ZeroFreeFloor.lean",
+      "preimage": "3ce69f613f84ad9fd4077b9c1673db3de12dab32fa81907aa4f389ca1cbbe4f1",
+      "sha256": "46039d07fe2fbd4783e8d84be97616757033c98e1f3d802e2dd3d23b781663a7",
+      "status": "M"
+    },
+    {
+      "git_blob": "c3b3ef1de8952fdab3adf87f251a8dc167966a06",
+      "path": "Zeta23/OPICATerminal/Analytic/LiteralRampBound/AbelNormalization.lean",
+      "preimage": null,
+      "sha256": "238eda95efebab4da6563bc3e76ddde58031b5b99047e5fa075e22a5234ea35f",
+      "status": "A"
+    },
+    {
+      "git_blob": "757df8de1fb07d834bfa46cda6885c3c58e203f7",
+      "path": "Zeta23/OPICATerminal/Analytic/LiteralRampBound/DisplacementBound.lean",
+      "preimage": null,
+      "sha256": "e15ac52328b5ac11a5e81e49169134c44de886981540f60716a2a3f308b6d59b",
+      "status": "A"
+    },
+    {
+      "git_blob": "4d61d3a0e77bd1770091d16747e380504637e4a3",
+      "path": "Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExplicitFormula.lean",
+      "preimage": null,
+      "sha256": "fabc38d301a29852dbbee2604a3f544db4139a2363f2771d2753e592dc48b906",
+      "status": "A"
+    },
+    {
+      "git_blob": "86cbdf8328abc88da8f388dd24429cabc9cd1c38",
+      "path": "Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialTest.lean",
+      "preimage": null,
+      "sha256": "99e6e7527fb5d08f3e7fbabe6351da2df213481ccac27f649e9b4585985c8b7b",
+      "status": "A"
+    },
+    {
+      "git_blob": "f36c2dd793e373ca213d3e5a1b6b080297c3e43d",
+      "path": "Zeta23/OPICATerminal/Analytic/PositiveEnergyWindow.lean",
+      "preimage": null,
+      "sha256": "a5d72c3ab06f0870018571f4d58d7c54ee191c29523bf6e7a92550bb389b76ed",
+      "status": "A"
+    },
+    {
+      "git_blob": "9142ce2f7ebc550d425d2246ccbdd2d717e2ee65",
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/PolarToPoleData.lean",
+      "preimage": null,
+      "sha256": "cc241d6326c3c3b833d802d648997bfbdbfec02ddc32b022b074d974901e8eaa",
+      "status": "A"
+    },
+    {
+      "git_blob": "4f32eaa8285a24e971548bc683b2cd543a2929fc",
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/PrimeErrorSource.lean",
+      "preimage": null,
+      "sha256": "dd60a7c8f4ee79461a28d2f8ee081c743d5eae3f640ea17c6c68f1355e5c38b0",
+      "status": "A"
+    },
+    {
+      "git_blob": "81c442f554bafe1f662e864be04ebe9ccc857a31",
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/WeightedArithmeticUpper.lean",
+      "preimage": null,
+      "sha256": "83b224f743e14f004a2f4d0a3cbf0b742befe7ba7121dfa1d872347f3024bd05",
+      "status": "A"
+    },
+    {
+      "git_blob": "9fff95b90722a562c2be2d91306561bd2857a90f",
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/WeightedGrowth.lean",
+      "preimage": null,
+      "sha256": "8071f764bd5d104fad8787046974f8b7a00e99aa05d8c6acc703e06535a218a8",
+      "status": "A"
+    },
+    {
+      "git_blob": "fa02d56bda5d46481053f37f3523e8a2a942384a",
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData.lean",
+      "preimage": null,
+      "sha256": "132efe1fdcdb503abefbfc80fa43097f2c2f557e48f5b6af399a0bfd72965895",
+      "status": "A"
+    },
+    {
+      "git_blob": "ed48b9a57a78f90612866c29f06c0af25afc64c3",
+      "path": "Zeta23/OPICATerminal/DisplacementCore.lean",
+      "preimage": null,
+      "sha256": "590038de4828d9d709138bc0c29b4acd6098817ee9b4f888cf53da5c6487a712",
+      "status": "A"
+    },
+    {
+      "git_blob": "b74fdb1c6ce7bfc7931f966db7fddb179020ee59",
+      "path": "Zeta23/OPICATerminal/DisplacementGrowth.lean",
+      "preimage": "34a12c94e7ba1681cc19c782692209702fe52c2d8a03dff837806a6501b15dad",
+      "sha256": "1d6f1b2c8f5b157b46b5fb76b770428f6ca262132b237436127de56c8018d453",
+      "status": "M"
+    },
+    {
+      "git_blob": "c30bb36ec450ab4d5181d277c78e82e581159bf7",
+      "path": "Zeta23/OPICATerminal/LiteralEnergyGrowth.lean",
+      "preimage": "9f750f7b3335d772cf6bbaa32b490a9d92b134ab83e3bdb8cb8e776b74949e5a",
+      "sha256": "c4ead33a81dde7a802fa5c43bd947c59febf05d27c029336c33be8226f9b6230",
+      "status": "M"
+    },
+    {
+      "git_blob": "06692f8a4a7bdd6fd23fe39526af16297c6f4b4c",
+      "path": "Zeta23/RHReference/DirectDisplacementClosure.lean",
+      "preimage": "38d887088998e1c7b1c9bff68f70033b1d0949ac8611f44ccbc029ca4bff1701",
+      "sha256": "6fc2871949676830ca030eddda65b0321ce62d0708496a2cb8cdbdbb391fb303",
+      "status": "M"
+    },
+    {
+      "git_blob": "1b722faa18dd6091feebe8e435adc68b8d672fb6",
+      "path": "Zeta23/RHReference/NativeDirect/RateTransfer.lean",
+      "preimage": null,
+      "sha256": "70f01ee2bb8ba5af3c1f3f382c770d6d593cf8d890798253800e3ead74f710b6",
+      "status": "A"
+    },
+    {
+      "git_blob": "6475c1c429e0758cf44d0d2d2815398b32c24584",
+      "path": "Zeta23/RHReference/NativeDirect/WindowSupply.lean",
+      "preimage": null,
+      "sha256": "481c88b661a66ec4fb4cfa1fe6bf46e6686d8fcdb0a3650aababb815c9c0f9aa",
+      "status": "A"
+    },
+    {
+      "git_blob": "cb1764ad44bb16a1e25f70ea6d4d5e3d6eb52bf0",
+      "path": "Zeta23/RHReference/NativeDirectDisplacementAdapter.lean",
+      "preimage": null,
+      "sha256": "36b6c755b3214c6c1ec668a018ff09d41f88727a74dce11ed4984c6d6e4d230c",
+      "status": "A"
+    },
+    {
+      "git_blob": "eda6db3440a80a4cdb089cd254c53d5bc2e367cd",
+      "path": "Zeta23/RHReference/NativeDirectWindowAdapter.lean",
+      "preimage": null,
+      "sha256": "259533d8a46eae9c399e60cd851d5d0865c39a702377c04ad8d762cf818dad14",
+      "status": "A"
+    },
+    {
+      "git_blob": "24a965cd594c494c030266e6d159f06c4b9570ae",
+      "path": "Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean",
+      "preimage": null,
+      "sha256": "67772d5bdebcf0591c78fdbfe36f448a8521d73815a391c3c9fc887f819a164e",
+      "status": "A"
+    },
+    {
+      "git_blob": "0900dc10c5fd4864ed49d1421b20cedb1ca039e7",
+      "path": "Zeta23/Statement/DisplacementBasics.lean",
+      "preimage": null,
+      "sha256": "9d14b1ec6ae49cbdebb3f7266244805d454ec7f3b75f1cb878dd1b365a5ab8ee",
+      "status": "A"
+    }
+  ],
+  "schema": "NATIVE_THREE_PROOF_SOURCE_LOCK_V1"
+}

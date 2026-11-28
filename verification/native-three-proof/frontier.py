@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -34,9 +35,35 @@ def sha(raw):
 
 
 def inventory(stage):
-    return {p.relative_to(stage).as_posix(): sha(p.read_bytes())
-            for p in sorted(stage.rglob("*")) if p.is_file() and
-            ".lake" not in p.relative_to(stage).parts}
+    result = {}
+    for directory, dirs, files in os.walk(stage):
+        dirs[:] = sorted(name for name in dirs if name != ".lake")
+        for name in dirs + files:
+            require(not (Path(directory) / name).is_symlink(), "symlink in effective source")
+        for name in sorted(files):
+            p = Path(directory) / name
+            require(p.suffix not in {".olean", ".ilean", ".so", ".dll"},
+                    f"compiled object in effective source: {p}")
+            result[p.relative_to(stage).as_posix()] = sha(p.read_bytes())
+    return result
+
+
+def install_comparator(stage, head):
+    source = Path("verification/native-three-proof/comparator")
+    if not source.is_dir():
+        return
+    target = stage / "native_three_comparator"
+    target.mkdir()
+    for name in ("NativeWindowsSolution.lean", "NativeDisplacementSolution.lean",
+                 "windows.json", "displacement.json"):
+        path = source / name
+        raw = git("show", f"{head}:{path.as_posix()}")
+        require(path.read_bytes() == raw and not path.is_symlink(),
+                f"uncommitted comparator input: {path}")
+        (target / name).write_bytes(raw)
+    with (stage / "lakefile.toml").open("ab") as config:
+        for name in ("NativeWindowsSolution", "NativeDisplacementSolution"):
+            config.write(f'\n[[lean_lib]]\nname = "{name}"\nsrcDir = "native_three_comparator"\n'.encode())
 
 
 def main():
@@ -74,6 +101,7 @@ def main():
             require(status == "A" and not target.exists(), f"unexpected source change: {name}")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
+    install_comparator(stage, head)
     require((stage / "lean-toolchain").read_text().strip() == TOOLCHAIN, "wrong toolchain")
     packages = json.loads((stage / "lake-manifest.json").read_bytes())["packages"]
     require([p["rev"] for p in packages if p["name"] == "mathlib"] == [MATHLIB], "wrong Mathlib pin")

@@ -1,0 +1,155 @@
+{
+  "schema": "NATIVE_THREE_PROOF_ROOTS_V1",
+  "roots": [
+    {
+      "id": "N5",
+      "declaration": "Zeta23.OPICATerminal.Weighted.exists_weighted_energy_growth",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.WeightedGrowth",
+      "role": "CLOSED_SUPPORT",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "N6",
+      "declaration": "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.WeightedArithmeticUpper",
+      "role": "CLOSED_SUPPORT",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "N10",
+      "declaration": "Zeta23.OPICATerminal.LiteralRampBound.literal_ramp_abs_le_displacement",
+      "module": "Zeta23.OPICATerminal.Analytic.LiteralRampBound.DisplacementBound",
+      "role": "CLOSED_SUPPORT",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "N11",
+      "declaration": "Zeta23.RHReference.NativeDirect.literal_ramp_cube_le_weighted_energy",
+      "module": "Zeta23.RHReference.NativeDirect.RateTransfer",
+      "role": "CLOSED_SUPPORT",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "N12-upper",
+      "declaration": "Zeta23.RHReference.NativeDirect.native_literal_eventual_abs_upper",
+      "module": "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "role": "CLOSED_SUPPORT",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "N12-windows",
+      "declaration": "Zeta23.RHReference.NativeDirect.native_literal_windows",
+      "module": "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "role": "SUPPLIER",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "N12-energy",
+      "declaration": "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+      "module": "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "role": "CLOSED_SUPPORT",
+      "routes": [
+        "windows",
+        "displacement"
+      ],
+      "expected_type": "ExpectedTypes.lean",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "P2",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_native_direct_windows",
+      "module": "Zeta23.RHReference.NativeDirectWindowAdapter",
+      "role": "TERMINAL",
+      "routes": [
+        "windows"
+      ],
+      "expected_type": "RiemannHypothesis",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "P3",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_native_direct_displacement",
+      "module": "Zeta23.RHReference.NativeDirectDisplacementAdapter",
+      "role": "TERMINAL",
+      "routes": [
+        "displacement"
+      ],
+      "expected_type": "RiemannHypothesis",
+      "qualification": "mandatory"
+    },
+    {
+      "id": "D3",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_native_weighted_displacement",
+      "module": "Zeta23.RHReference.NativeWeightedDisplacementAdapter",
+      "role": "TERMINAL",
+      "routes": [
+        "weighted"
+      ],
+      "expected_type": "RiemannHypothesis",
+      "qualification": "separate"
+    },
+    {
+      "id": "P1",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate",
+      "module": "Zeta23.RHReference.CompactEnergyAdapter",
+      "role": "TERMINAL",
+      "routes": [
+        "preserved"
+      ],
+      "expected_type": "RiemannHypothesis",
+      "qualification": "separate"
+    },
+    {
+      "id": "F2",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_compact_windows",
+      "module": "Zeta23.RHReference.CompactWindowAdapter",
+      "role": "TERMINAL",
+      "routes": [
+        "preserved"
+      ],
+      "expected_type": "RiemannHypothesis",
+      "qualification": "separate"
+    },
+    {
+      "id": "F3",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_compact_displacement",
+      "module": "Zeta23.RHReference.CompactDisplacementAdapter",
+      "role": "TERMINAL",
+      "routes": [
+        "preserved"
+      ],
+      "expected_type": "RiemannHypothesis",
+      "qualification": "separate"
+    }
+  ]
+}

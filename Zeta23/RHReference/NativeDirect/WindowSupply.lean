@@ -56,7 +56,9 @@ theorem native_literal_eventual_abs_upper {t : ℝ} (ht : 0 < t) :
       _ = (Y ^ (1 / 2 + t)) ^ 3 := by
         rw [← Real.rpow_add hYpos, ← Real.rpow_add hYpos,
           ← Real.rpow_natCast (Y ^ (1 / 2 + t)) 3, ← Real.rpow_mul hYpos.le]
-        congr 1 <;> push_cast <;> ring
+        congr 1
+        push_cast
+        ring
   exact (pow_le_pow_iff_left₀ (abs_nonneg _) (Real.rpow_nonneg hYpos.le _) (by decide)).mp hcube
 
 theorem native_literal_eventual_upper {t : ℝ} (ht : 0 < t) :

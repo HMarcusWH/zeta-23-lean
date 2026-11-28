@@ -62,7 +62,6 @@ private theorem positive_weighted_young (f : ℝ → ℝ) {x t θ : ℝ} (hx : 0
     _ = t⁻¹*positiveDensity f x+t*x^(-2*θ:ℝ) := by
       rw [mul_pow, hA, hB]
       field_simp [ht.ne']
-      <;> ring
 
 private theorem positive_tail_integral_bound {u v θ : ℝ} (hu : 0 < u) (huv : u ≤ v)
     (hθ : 1/2 < θ) :
@@ -188,7 +187,7 @@ theorem shifted_windowHypU_of_cofinal_energy
     rw [← Real.rpow_mul hYpos.le]
     congr 1
     field_simp [hcpos.ne']
-    <;> ring
+    ring
   let J := Icc (Real.log X) ((1+((3/2)/c-1)) * Real.log X)
   have himage : Real.exp '' J = Icc X (Y^(3/2:ℝ)) := by
     dsimp [J]

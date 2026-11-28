@@ -33,11 +33,11 @@ private theorem abelWeight_Ioi {ε T : ℝ} (hε : 0 < ε) (hT : 0 < T) :
   unfold abelWeight
   rw [integral_const_mul, integral_Ioi_rpow_of_lt (by linarith : -1 - ε < -1) hT,
     show -1 - ε + 1 = -ε by ring]
-  field_simp [hε.ne'] <;> ring
+  field_simp [hε.ne']
 
 private theorem abelWeight_Ioc {ε T : ℝ} (hε : 0 < ε) (hT : 1 ≤ T) :
     ∫ x in Ioc 1 T, abelWeight ε x = 1 - T ^ (-ε) := by
-  have hmass := setIntegral_union (f := abelWeight ε) (μ := volume)
+  have hmass := setIntegral_union (f := abelWeight ε) (μ := volume) (s := Ioc 1 T) (t := Ioi T)
     (disjoint_left.2 fun _ hx ht => (not_lt_of_ge hx.2) ht)
     measurableSet_Ioi
     ((abelWeight_integrableOn hε zero_lt_one).mono_set (Ioc_subset_Ioi_self : Ioc 1 T ⊆ Ioi 1))
@@ -75,15 +75,17 @@ theorem abel_average_tendsto_of_tendsto {f : ℝ → ℝ} {L : ℝ}
   have hMT : ∀ x ∈ Ioi T, ‖f x - L‖ ≤ δ / 2 := by
     intro x hx
     have hx' : T < x := hx
-    exact (by simpa [Real.dist_eq, Real.norm_eq_abs] using
-      hM x ((le_max_right 1 M).trans hx'.le) : ‖f x - L‖ < δ / 2).le
+    have h := hM x ((le_max_right 1 M).trans hx'.le)
+    exact (show ‖f x - L‖ < δ / 2 by simpa [Real.dist_eq, Real.norm_eq_abs] using h).le
   have hmassLimit : Tendsto (fun ε : ℝ => C * (1 - T ^ (-ε)))
       (𝓝[>] (0 : ℝ)) (𝓝 0) := by
     have hpow : Continuous fun ε : ℝ => T ^ (-ε) :=
       (Real.continuous_const_rpow (ne_of_gt hT₀)).comp continuous_neg
+    have hmass : Continuous fun ε : ℝ => C * (1 - T ^ (-ε)) :=
+      (continuous_const.sub hpow).const_mul C
     simpa using
-      (((continuous_const.sub hpow).const_mul C).continuousAt (x := 0)).tendsto.mono_left
-        nhdsWithin_le_nhds
+      (hmass.continuousAt (x := 0)).tendsto.mono_left
+        (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
   have hsmall := (tendsto_order.1 hmassLimit).2 (δ / 2) (by positivity)
   filter_upwards [eventually_mem_nhdsWithin, hsmall] with ε hε hsmallε
   have hε₀ : 0 < ε := hε
@@ -92,8 +94,10 @@ theorem abel_average_tendsto_of_tendsto {f : ℝ → ℝ} {L : ℝ}
     refine Integrable.mono' (hw.const_mul (max C (δ / 2))) ?_ ?_
     · exact (hc.aestronglyMeasurable measurableSet_Ioi).mul hw.1
     · refine ae_restrict_of_forall_mem measurableSet_Ioi fun x hx => ?_
-      rw [norm_mul, Real.norm_of_nonneg (abelWeight_nonneg hε₀ (zero_lt_one.trans hx).le)]
-      refine mul_le_mul_of_nonneg_right ?_ (abelWeight_nonneg hε₀ (zero_lt_one.trans hx).le)
+      have hx₀ : 0 < x := zero_lt_one.trans (show 1 < x from hx)
+      have hw₀ := abelWeight_nonneg hε₀ hx₀.le
+      rw [norm_mul, Real.norm_of_nonneg hw₀]
+      refine mul_le_mul_of_nonneg_right ?_ hw₀
       rcases le_or_gt x T with h | h
       · exact (hCT x ⟨hx, h⟩).trans (le_max_left _ _)
       · exact (hMT x h).trans (le_max_right _ _)
@@ -106,10 +110,13 @@ theorem abel_average_tendsto_of_tendsto {f : ℝ → ℝ} {L : ℝ}
     refine (norm_integral_le_integral_norm _).trans ?_
     refine integral_mono_ae (hprod.mono_set hsub).norm ((hw.mono_set hsub).const_mul A) ?_
     refine ae_restrict_of_forall_mem hs fun x hx => ?_
-    rw [norm_mul, Real.norm_of_nonneg (abelWeight_nonneg hε₀ (zero_lt_one.trans (hsub hx)).le)]
-    exact mul_le_mul_of_nonneg_right (hA x hx)
-      (abelWeight_nonneg hε₀ (zero_lt_one.trans (hsub hx)).le)
-  have hs := setIntegral_union (disjoint_left.2 fun _ hx ht => (not_lt_of_ge hx.2) ht)
+    have hx₀ : 0 < x := zero_lt_one.trans (show 1 < x from hsub hx)
+    have hw₀ := abelWeight_nonneg hε₀ hx₀.le
+    change ‖(f x - L) * abelWeight ε x‖ ≤ A * abelWeight ε x
+    rw [norm_mul, Real.norm_of_nonneg hw₀]
+    exact mul_le_mul_of_nonneg_right (hA x hx) hw₀
+  have hs := setIntegral_union (s := Ioc 1 T) (t := Ioi T)
+    (disjoint_left.2 fun _ hx ht => (not_lt_of_ge hx.2) ht)
     measurableSet_Ioi hprodIoc hprodIoi
   rw [Ioc_union_Ioi_eq_Ioi hT] at hs
   have hm : ∫ x in Ioi (1 : ℝ), abelWeight ε x = 1 := by
@@ -188,7 +195,7 @@ theorem literal_mellin_abel_tendsto_zero :
         ∫ x in Ioi (1 : ℝ), Deduction.Gchi (1 : DirichletCharacter ℂ 1) x *
           (x : ℂ) ^ (-s ε - 1) := by
       refine setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_
-      have hx₀ := zero_lt_one.trans hx
+      have hx₀ : 0 < x := zero_lt_one.trans (show 1 < x from hx)
       rw [principal_Gchi_eq_literal_complex, Complex.ofReal_mul, Complex.ofReal_div,
         Complex.ofReal_cpow hx₀.le, Complex.cpow_sub _ _ (Complex.ofReal_ne_zero.2 hx₀.ne'), Complex.cpow_one]
       have hexp : ((-1 - ε : ℝ) : ℂ) = -s ε := by push_cast; unfold s; ring
@@ -204,7 +211,8 @@ theorem literal_mellin_abel_tendsto_zero :
     field_simp [hεC, hs0]
     <;> ring
   have hcomplex := hlimit.congr' heq.symm
-  simpa using (Complex.continuous_re.continuousAt (x := 0)).tendsto.comp hcomplex
+  simpa only [Function.comp_def, Complex.ofReal_re, Complex.zero_re] using
+    (Complex.continuous_re.continuousAt (x := 0)).tendsto.comp hcomplex
 
 /-- Any existing normalized limit of the literal ramp must be zero. -/
 theorem literalRamp_normalized_limit_eq_zero {L : ℝ}

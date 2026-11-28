@@ -1,0 +1,4 @@
+import Zeta23.RHReference.NativeDirectDisplacementAdapter
+
+theorem compact_displacement_rh : RiemannHypothesis :=
+  Zeta23.RHReference.riemannHypothesis_native_direct_displacement

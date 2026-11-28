@@ -12,7 +12,6 @@ No upstream arithmetic supply or terminal zero-exclusion theorem is used.
 noncomputable section
 open Set MeasureTheory Filter
 open Zeta23.OPICARound6.PrimeDeficit
-open Zeta23.ExceptionalZero
 namespace Zeta23.OPICATerminal
 
 def principalFamily : Deduction.CharFamily where
