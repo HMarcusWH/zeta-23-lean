@@ -86,7 +86,7 @@ else
         fi
       done
       ;;
-    alternate)
+    alternate-windows|alternate-displacement)
       test "$(id -u)" -ne 0
       test -x /usr/bin/bwrap
       test -x "$toolbin/leanexport"
@@ -94,12 +94,11 @@ else
       record bash "$baseline/verification/opica-native-terminal/checker-preflight.sh" "$out/checker"
       bash "$baseline/verification/opica-native-terminal/checker-preflight.sh" "$out/checker" 2>&1 | tee "$out/checker.log"
       export COMPARATOR_BWRAP=/usr/bin/bwrap
-      for route in windows displacement; do
-        record lake comparator --config "compact_comparator/$route.json"
-        lake comparator --config "compact_comparator/$route.json" 2>&1 | tee "$out/$route-comparator.log"
-        grep -F 'Running nanoda kernel on solution' "$out/$route-comparator.log"
-        grep -F 'Your solution is okay!' "$out/$route-comparator.log"
-      done
+      route="${mode#alternate-}"
+      record lake comparator --config "compact_comparator/$route.json"
+      lake comparator --config "compact_comparator/$route.json" 2>&1 | tee "$out/$route-comparator.log"
+      grep -F 'Running nanoda kernel on solution' "$out/$route-comparator.log"
+      grep -F 'Your solution is okay!' "$out/$route-comparator.log"
       ;;
     *) printf 'Unknown compact qualification mode: %s\n' "$mode" >&2; exit 2 ;;
   esac

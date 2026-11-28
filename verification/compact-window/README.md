@@ -39,9 +39,11 @@ candidate head/tree, historical source receipts, verifier hashes, and pins.
    run the stock Lean checker on each terminal module.
 3. **Independent:** independently reconstruct and build the same source, repeat
    the audits, and run `leanchecker --fresh` on each terminal module.
-4. **Alternate:** qualify a real nonroot bubblewrap/user-namespace runtime,
-   accept a clean fixture and reject an extra-axiom fixture, then run separate
-   Mathlib-only exact-RH comparators with Nanoda for both new terminal solutions.
+4. **Alternate windows and alternate displacement:** in two separate fresh hosted
+   jobs, qualify a real nonroot bubblewrap/user-namespace runtime, accept a clean
+   fixture and reject an extra-axiom fixture, then run the route's Mathlib-only
+   exact-RH comparator with Nanoda and the Lean default kernel. Both jobs are
+   mandatory; their separate receipts bind the exact comparator invocation.
 5. **Aggregate:** reject missing, failed, skipped, stale or tampered evidence;
    require equal source and complete audit hashes across the common and
    independent builds; bind all phases to one head/tree/run/attempt.
@@ -50,6 +52,11 @@ These phases run on ordinary hosted GitHub runners. Python 3.12 is explicit in
 every job; the alternate checker retains the successful historical Ubuntu 22.04
 sandbox runtime. The other jobs use Ubuntu 24.04. Only the pinned Mathlib cache
 is reused; project compiler objects are absent at the start of each build.
+The two alternate jobs have independent six-hour budgets. The previously
+accepted single-terminal alternate job took approximately 290 minutes, including
+approximately 69 minutes of export and kernel verification after source
+compilation. Combining two such comparisons sequentially would leave almost no
+margin even if the second compilation reused every shared object.
 
 The complete dependency audits traverse declaration types, proof values, opaque
 values, inductive constructors and recursor rules. Only `propext`,

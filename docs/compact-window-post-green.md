@@ -40,6 +40,23 @@ For every new run, collect all jobs and their scientific dispositions. A skipped
 full proof is untested, even when its preparatory jobs are green. Compare frozen
 research payloads with the previous run before interpreting them as new results.
 
+At the initial published repair head
+`a850078c1bef498bac68fc39af28da6d4ef8448b`, the
+[source gate](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46163106028/job/141034594573)
+and [documentation gate](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46163106013/job/141034594555)
+passed. Their downloaded artifact inventories and digests were checked. These
+are exact-source and documentation results, not acceptance of the new terminal
+theorems. They do not qualify a successor commit automatically.
+
+The historical alternate-checker timing exposed a scheduling defect in that
+initial harness: two complete comparator calls nearly exhausted one configured
+six-hour job budget. The repaired harness requires two separate alternate
+jobs and rejects missing, exchanged, stale, incomplete, or wrong-route receipts.
+Nine focused receipt/source controls pass in both normal and optimized Python.
+All eight mathematical modules and the comparator/auditor/pin bytes are
+unchanged by this scheduling repair. See the
+[measured timing and extrapolation](compact-window-repair.md#verification-design-and-acceptance).
+
 ## What changed
 
 The arithmetic implementation used by the new working compositions is now the
@@ -74,10 +91,13 @@ quantitative displacement theorem is useful before taking exponents to zero:
 one positive tolerance yields a numerical restriction on admissible zero
 displacements under its precise cofinal premise.
 
-**DERIVED:** a sequence of positive tolerances tending to zero would suffice
-in place of a supplier quantified over every positive tolerance. A separately
-formalized sequence interface could reduce the demands on a future independent
-arithmetic construction.
+**DERIVED:** a cofinal full-window supplier at a sequence of positive tolerances
+tending to zero is equivalent to the all-positive-tolerances window interface
+when each sequence term has one fixed amplitude chosen before the horizon.
+Choose a smaller sequence tolerance, absorb its fixed amplitude beyond an
+onset, and then request a window beyond that onset and the prescribed horizon.
+The reverse implication uses coefficient one. This may be a useful formulation
+for a future construction; it does not weaken the mathematical obligation.
 
 ## Resurrected routes
 
@@ -118,6 +138,11 @@ For the untwisting lead, the fastest falsification tests are threshold dependenc
 on the auxiliary prime, nonuniform normalization constants, and models in which
 a weighted bound survives while the desired untwisted bound fails. Numerical
 agreement at a finite set of points does not address these quantifiers.
+A direct positive pointwise untwisting identity already fails at prime squares:
+away from the auxiliary primes, every quadratic character is one on a square,
+so all weights vanish while the von Mangoldt function need not vanish. This
+does not exclude an asymptotic averaging argument with explicitly controlled
+correction terms.
 
 ## Highest-leverage next moves
 

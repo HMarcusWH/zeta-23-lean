@@ -97,11 +97,15 @@ jobs:
           retention-days: 30
 
   alternate:
-    name: Real sandbox and two exact-RH Nanoda checks
+    name: Real sandbox and exact-RH Nanoda check (${{ matrix.route }})
     needs: source-lock
     # Match the successful historical user-namespace and bubblewrap runtime.
     runs-on: ubuntu-22.04
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [windows, displacement]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -133,14 +137,14 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y bubblewrap
           fi
-      - name: Qualify checker controls and verify both exact statements independently
+      - name: Qualify checker controls and verify the exact statement independently
         env:
           COMPACT_LOCKED_RECEIPT: ${{ runner.temp }}/source-lock/source.json
-        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" alternate
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" "alternate-${{ matrix.route }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: compact-window-alternate-${{ github.run_id }}-${{ github.run_attempt }}
+          name: compact-window-alternate-${{ matrix.route }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/result/
           if-no-files-found: error
           retention-days: 30

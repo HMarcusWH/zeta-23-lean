@@ -195,6 +195,20 @@ axioms. The displacement root also excludes the spectral/C1 terminal chain.
 Common and independent jobs must agree on the staged source and complete audit
 results. Each terminal gets an exact expected-type consumer, fresh Lean replay,
 and independent Nanoda comparison against the stock Mathlib RH proposition.
+The two alternate comparisons run as separate mandatory hosted matrix jobs;
+each executes its own real-sandbox controls, source build, Nanoda check, and
+Lean default-kernel check. Their receipts bind distinct route names and the
+exact comparator invocation to the same head/tree/run/attempt.
+
+This split addresses a measured runtime risk. The successful historical
+[single-terminal job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728/job/140664677837)
+took 289.6 minutes, including 68.7 minutes after source compilation. An
+optimistic sequential pair would take about 358.3 minutes even with complete
+reuse of shared compiled objects, leaving under two minutes in the configured
+360-minute budget. This is an extrapolation from the old job, not a measurement
+of the new pair. Splitting the jobs changes scheduling and receipt aggregation;
+it preserves every mathematical module, audit root, compiler pin, and checker.
+
 Missing, skipped, failed, stale, or mismatched evidence cannot qualify the
 candidate. Repository generated-state freshness is checked separately through
 the unchanged canonical producers.

@@ -8,7 +8,8 @@ import json
 import os
 from pathlib import Path
 
-ROLES = ("source", "common", "independent", "alternate")
+ALTERNATE_ROUTES = {"alternate-windows": "windows", "alternate-displacement": "displacement"}
+ROLES = ("source", "common", "independent", *ALTERNATE_ROUTES)
 ROOTS = (
     "Zeta23.RHReference.compact_literal_eventual_upper",
     "Zeta23.RHReference.compact_literal_windows",
@@ -63,10 +64,8 @@ def check_job(job, role, expected):
             "wrong, missing, stale, or nonpassing compact job: " + role)
 
 
-def receipt(role, directory):
-    require(role in ROLES and not (directory / "job.json").exists(), "invalid or reused role")
-    ident = identity(read(directory / "source.json"), os.environ["SOURCE_SHA"],
-                     os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
+def required_files(role):
+    require(role in ROLES, "invalid compact role")
     required = ["source.json", "strict/source.json", "strict/r7-source.json", "commands.log"]
     if role != "source":
         required += ["pins-before.log", "pins-after.log", "lean-version.log"]
@@ -75,11 +74,18 @@ def receipt(role, directory):
         required += [f"audit/{root}.{ext}" for root in ROOTS for ext in ("json", "edges.jsonl")]
     if role == "independent":
         required += ["fresh-kernel.log"]
-    if role == "alternate":
+    if role in ALTERNATE_ROUTES:
         required += ["checker/checker-preflight-pass.txt", "checker/checker-environment.json",
-                     "windows-comparator.log", "displacement-comparator.log"]
+                     f"{ALTERNATE_ROUTES[role]}-comparator.log"]
+    return set(required)
+
+
+def receipt(role, directory):
+    require(role in ROLES and not (directory / "job.json").exists(), "invalid or reused role")
+    ident = identity(read(directory / "source.json"), os.environ["SOURCE_SHA"],
+                     os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
     present = files(directory)
-    require(set(required) <= present.keys(), "incomplete compact phase evidence")
+    require(required_files(role) <= present.keys(), "incomplete compact phase evidence")
     write(directory / "job.json", {"schema": "COMPACT_WINDOW_JOB_V1", "role": role,
                                     **ident, "result": "PASS", "files": present})
 
@@ -102,9 +108,11 @@ def compare(directory, output):
     ident = identity(read(source), head, run, attempt)
     receipts = {}
     for role, path in paths.items():
+        require((path / "job.json").is_file(), "missing compact role receipt: " + role)
         job = read(path / "job.json")
         check_job(job, role, ident)
         require(job["files"] == files(path), "artifact bytes differ: " + role)
+        require(required_files(role) <= job["files"].keys(), "incomplete compact phase evidence: " + role)
         for rel in ("source.json", "strict/source.json", "strict/r7-source.json"):
             require(job["files"][rel] == digest(paths["source"] / rel), "source drift: " + role)
         receipts[role] = job
@@ -119,10 +127,15 @@ def compare(directory, output):
                 "missing audit negative controls")
     fresh = (paths["independent"] / "fresh-kernel.log").read_text()
     require(fresh.count("COMPACT_FRESH_KERNEL_PASS") == 2, "missing fresh terminal replay")
-    alternate = paths["alternate"]
-    require("NATIVE_CHECKER_PREFLIGHT_PASS" in
-            (alternate / "checker/checker-preflight-pass.txt").read_text(), "missing real checker preflight")
-    for route in ("windows", "displacement"):
+    for role, route in ALTERNATE_ROUTES.items():
+        alternate = paths[role]
+        require("NATIVE_CHECKER_PREFLIGHT_PASS" in
+                (alternate / "checker/checker-preflight-pass.txt").read_text(),
+                "missing real checker preflight: " + route)
+        commands = [line.strip() for line in (alternate / "commands.log").read_text().splitlines()
+                    if line.startswith("lake comparator ")]
+        require(commands == [f"lake comparator --config compact_comparator/{route}.json"],
+                "wrong or ambiguous alternate comparator invocation: " + route)
         log = (alternate / f"{route}-comparator.log").read_text()
         require("Running nanoda kernel on solution" in log and "Your solution is okay!" in log,
                 "missing exact alternate-kernel acceptance: " + route)
