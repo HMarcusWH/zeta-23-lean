@@ -1,0 +1,169 @@
+name: Review and stage the exact PR 327 canonical refresh
+
+on:
+  push:
+    branches: [workmode/compact-327-canonical-relay-699ae49d]
+    paths:
+      - .github/workflows/compact-327-canonical-relay.yml
+      - tools/compact_canonical_relay.py
+
+permissions: {}
+
+concurrency:
+  group: compact-327-canonical-relay-699ae49d
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: 699ae49d3838f555eeb4f687d1e083fa3cd5208c
+  SOURCE_REF: refs/heads/repair/compact-window-20261128
+  STAGING_REF: refs/heads/workmode/compact-327-canonical-candidate-699ae49d
+  CONTROL_REF: refs/heads/workmode/compact-327-canonical-relay-699ae49d
+
+jobs:
+  review:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/workmode/compact-327-canonical-relay-699ae49d'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: relay
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 699ae49d3838f555eeb4f687d1e083fa3cd5208c
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Independently verify the producer and all output bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/compact-canonical-producer"
+          mkdir -p "$out"
+          action_api="/repos/$GITHUB_REPOSITORY/actions"
+          gh api "$action_api/artifacts/15277833743" > "$out/artifact.json"
+          gh api "$action_api/artifacts/15277833743/zip" > "$out/artifact.zip"
+          gh api "$action_api/runs/46167574320/attempts/1" > "$out/run.json"
+          gh api "$action_api/jobs/141049665006" > "$out/job.json"
+          unset GH_TOKEN
+          test "$(git -C source ls-remote origin "$SOURCE_REF" | cut -f1)" = "$SOURCE_SHA"
+          python3 -I -B relay/tools/compact_canonical_relay.py --repo source \
+            --artifact-dir "$out" --receipt "$RUNNER_TEMP/review-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-327-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review-receipt.json
+          if-no-files-found: error
+
+  stage:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/workmode/compact-327-canonical-relay-699ae49d'
+    needs: review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: relay
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 699ae49d3838f555eeb4f687d1e083fa3cd5208c
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: compact-327-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/compact-review
+      - name: Reproduce the reviewed tree from a separate clean checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/compact-canonical-producer"
+          mkdir -p "$out"
+          action_api="/repos/$GITHUB_REPOSITORY/actions"
+          gh api "$action_api/artifacts/15277833743" > "$out/artifact.json"
+          gh api "$action_api/artifacts/15277833743/zip" > "$out/artifact.zip"
+          gh api "$action_api/runs/46167574320/attempts/1" > "$out/run.json"
+          gh api "$action_api/jobs/141049665006" > "$out/job.json"
+          unset GH_TOKEN
+          test "$(git -C source ls-remote origin "$SOURCE_REF" | cut -f1)" = "$SOURCE_SHA"
+          python3 -I -B relay/tools/compact_canonical_relay.py --repo source \
+            --artifact-dir "$out" --receipt "$RUNNER_TEMP/candidate-receipt.json" \
+            --review-receipt "$RUNNER_TEMP/compact-review/review-receipt.json"
+      - name: Publish one detached commit to an unused review ref
+        shell: bash
+        env:
+          RELAY_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = HMarcusWH/zeta-23-lean
+          test "$GITHUB_REF" = "$CONTROL_REF"
+          test "$(git -C source ls-remote origin "$SOURCE_REF" | cut -f1)" = "$SOURCE_SHA"
+          test -z "$(git -C source ls-remote origin "$STAGING_REF")"
+          test "$(git -C source rev-parse HEAD^)" = "$SOURCE_SHA"
+          test -z "$(git -C source status --porcelain --untracked-files=all)"
+          python3 -I -B - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          env = os.environ.copy()
+          token = env.pop("RELAY_PUSH_TOKEN", "")
+          if not token:
+              raise SystemExit("Missing staging credential")
+          ref = "refs/heads/workmode/compact-327-canonical-candidate-699ae49d"
+          origin = "https://github.com/HMarcusWH/zeta-23-lean.git"
+          parent = "699ae49d3838f555eeb4f687d1e083fa3cd5208c"
+          receipt_path = Path(env["RUNNER_TEMP"]) / "candidate-receipt.json"
+          receipt = json.loads(receipt_path.read_bytes())
+          def git(*args, provisioned_env=None):
+              return subprocess.check_output(["git", "--no-replace-objects", "-C", "source", *args],
+                                             env=provisioned_env, text=True).strip()
+
+          candidate = git("rev-parse", "HEAD")
+          tree = git("rev-parse", "HEAD^{tree}")
+          if not re.fullmatch("[0-9a-f]{40}", candidate) or (
+              receipt["schema"], receipt["source_head"], receipt["staged_commit"],
+              receipt["tree"], receipt["proof_acceptance"]
+          ) != ("COMPACT_CANONICAL_RELAY_CANDIDATE_V1", parent, candidate, tree, False):
+              raise SystemExit("Staged candidate and authenticated receipt disagree")
+
+          env.update(GIT_TERMINAL_PROMPT="0", GIT_CONFIG_COUNT="1",
+                     GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                     GIT_CONFIG_VALUE_0="AUTHORIZATION: basic " +
+                     base64.b64encode(("x-access-token:" + token).encode()).decode("ascii"))
+          git("push", "--force-with-lease=" + ref + ":", origin, candidate + ":" + ref, provisioned_env=env)
+          if git("ls-remote", origin, ref).split() != [candidate, ref]:
+              raise SystemExit("Candidate staging readback mismatch")
+          receipt["remote_staging_ref"] = ref
+          receipt_path.write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          print("Staged exact generated-only candidate " + candidate)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-327-stage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate-receipt.json
+          if-no-files-found: error
