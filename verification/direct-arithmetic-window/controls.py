@@ -196,6 +196,56 @@ class SourceControls(unittest.TestCase):
                 with self.subTest(field=field), self.assertRaisesRegex(ValueError, "complete edges/origins differ"):
                     evidence.compare_root_files(before, after, "target")
 
+    def test_structural_multisets_preserve_real_recursor_edges(self):
+        # These three rows are the actual Acc closure emitted in the authenticated
+        # 8d24c05c native audit. The small metadata fixture exercises graph
+        # validation only; no source or proof qualification is manufactured.
+        graph = [
+            {"module": "Init.WF", "name": "Acc", "structural_refs": ["Acc", "Acc.intro"],
+             "type_refs": [], "value_refs": []},
+            {"module": "Init.WF", "name": "Acc.intro", "structural_refs": ["Acc"],
+             "type_refs": ["Acc"], "value_refs": []},
+            {"module": "Init.WF", "name": "Acc.rec",
+             "structural_refs": ["Acc", "Acc", "Acc.intro", "Acc.intro", "Acc.rec"],
+             "type_refs": ["Acc", "Acc.intro"], "value_refs": []},
+        ]
+        spec = {"name": "Acc.rec", "role": "native", "phase": "native-frontier", "exact_type": None,
+                "required": ["Acc", "Acc.intro"], "direct": []}
+        metadata = {"schema": "DIRECT_WINDOW_AUDIT_V1", "root": "Acc.rec", "role": "native",
+                    "type": "Unqualified graph fixture", "type_expr": "Unqualified graph fixture",
+                    "axioms": [], "required": spec["required"], "direct": [], "count": 3,
+                    "complete_structural_edges": True}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); audit = root / "audit"; reference = root / "reference"
+            audit.mkdir(); reference.mkdir()
+            (root / "ROOTS.json").write_text(json.dumps({"roots": [spec]}))
+            for directory in (audit, reference):
+                (directory / "Acc.rec.json").write_text(json.dumps(metadata) + "\n")
+            def put(rows):
+                (audit / "Acc.rec.edges.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+            put(graph)
+            shutil.copyfile(audit / "Acc.rec.edges.jsonl", reference / "Acc.rec.edges.jsonl")
+            with patch.object(evidence, "HERE", root):
+                evidence.validate_audits(root, "native-frontier")
+                evidence.compare_root_files(reference, audit, "Acc.rec")
+                cases = (
+                    ("structural_refs", list(reversed(graph[-1]["structural_refs"])), "noncanonical/duplicate"),
+                    ("type_refs", sorted(graph[-1]["type_refs"] + ["Acc"]), "noncanonical/duplicate"),
+                    ("value_refs", ["Acc", "Acc"], "noncanonical/duplicate"),
+                    ("structural_refs", sorted(graph[-1]["structural_refs"] + ["Outside"]), "leaves inspected closure"),
+                )
+                for field, value, diagnostic in cases:
+                    put([*graph[:-1], {**graph[-1], field: value}])
+                    with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, diagnostic):
+                        evidence.validate_audits(root, "native-frontier")
+                # Removing one repeated edge preserves a valid sorted graph but
+                # must still fail the complete byte-exact replay comparison.
+                reduced = graph[-1]["structural_refs"].copy(); reduced.remove("Acc")
+                put([*graph[:-1], {**graph[-1], "structural_refs": reduced}])
+                evidence.validate_audits(root, "native-frontier")
+                with self.assertRaisesRegex(ValueError, "complete edges/origins differ"):
+                    evidence.compare_root_files(reference, audit, "Acc.rec")
+
     def test_both_real_stock_commands_are_required(self):
         names = {"reconstruct-source", "replay-mathlib-cache", "prepare-replay-dependencies",
                  "replay-supplier-frontier", "replay-native-frontier", "replay-common-terminal",

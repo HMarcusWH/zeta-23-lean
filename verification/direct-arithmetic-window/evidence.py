@@ -147,7 +147,12 @@ def validate_audits(path, phase):
             for line in f:
                 edge = json.loads(line)
                 for key in ("type_refs", "value_refs", "structural_refs"):
-                    require(edge[key] == sorted(set(edge[key])), "noncanonical/duplicate dependency edges")
+                    # Structural metadata concatenates the inductive family,
+                    # constructors, and each recursor RHS. Repeated references
+                    # are part of that complete emitted list. Type/value refs
+                    # each come from one NameSet and must remain unique.
+                    canonical = sorted(edge[key]) if key == "structural_refs" else sorted(set(edge[key]))
+                    require(edge[key] == canonical, "noncanonical/duplicate dependency edges")
                     require(set(edge[key]) <= names, "dependency edge leaves inspected closure")
         results[spec["name"]] = digest(edges)
     return results

@@ -35,11 +35,11 @@
     "verification/direct-arithmetic-window/comparator/DirectWindowChallenge.lean": "f5fe7f6c94b1bd7250306e4832b4091d04ffb95d",
     "verification/direct-arithmetic-window/comparator/DirectWindowSolution.lean": "772f20c077b018238a143a29687b69f28ee19650",
     "verification/direct-arithmetic-window/comparator/config.json": "8dca048520f9a7ef29913a0b0e5d36125b29d356",
-    "verification/direct-arithmetic-window/controls.py": "128cf629109633f1b3d0ec46ee30243cfdb95091",
+    "verification/direct-arithmetic-window/controls.py": "3fb196630f04f32b5c56f1ea773c1589b3658c8b",
     "verification/direct-arithmetic-window/epoch-lean-4.33.1/lake-manifest.json": "d54993c7f3e90958194496a58804a5452305a503",
     "verification/direct-arithmetic-window/epoch-lean-4.33.1/lakefile.toml": "a6f12c205b9c4d225a1dad8fa6e920dbc4713a24",
     "verification/direct-arithmetic-window/epoch-lean-4.33.1/lean-toolchain": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
-    "verification/direct-arithmetic-window/evidence.py": "234d904d870a0947f838a8c0e5806c0ec35f09b6",
+    "verification/direct-arithmetic-window/evidence.py": "7db821b910c28ce925447dc5b374bdb4a6ed87de",
     "verification/direct-arithmetic-window/run.py": "a885ac4c82af8481a849cb6b6463ba81905b44d1",
     "verification/direct-arithmetic-window/stage.py": "829cf083e0e622f0bf7f311b91bea9ed7ccded58"
   },
