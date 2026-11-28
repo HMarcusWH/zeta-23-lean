@@ -64,6 +64,11 @@ are included. These are conservative scheduling guards, not proved minimum
 requirements or a guarantee that every run will fit. Provision for the actual
 pilot and retain the raw resource logs.
 
+Independent replay retains a second source stage with its own dependency cache
+and freshly built project objects. Its resource probe must also pass after the
+common build has finished; the initial free-space check does not reserve enough
+space for both stages or predict their final size.
+
 `cleanup_completed.py` removes only a module's `.setup.json` after its matching
 successful `.trace` is newer. It preserves source, active setup files, objects,
 and dependency caches. This prevents the known accumulation of enormous Lake
@@ -170,7 +175,37 @@ it receives export files and does not execute the original project's Lake code.
 A blocked namespace sandbox is a failed infrastructure gate, not a reason to
 turn off isolation.
 
-The independent phase creates a **fresh** solution export and invokes:
+### Independent source reconstruction and stock replay
+
+`independent-replay` reconstructs the locked terminal source in a separate,
+previously absent stage. It obtains the official dependency cache and prepares
+its metadata again; it does not copy the common stage's project objects,
+configuration artifacts, or build directory. The source receipt must match the
+common build's exact source inventory and candidate identity.
+
+The reconstructed stage compiles both frontiers and the common terminal, emits
+all required root and dependency-edge receipts, and compares their complete
+contents with the corresponding common-build receipts. Matching root names or
+declaration counts alone is insufficient. The stock source compiler's
+`leanchecker --verbose` and `leanchecker --fresh --verbose` then replay the
+terminal from the reconstructed stage. Every build, audit, and stock replay
+uses the same read-only/no-network proof sandbox.
+
+After the supplier, native, and common-terminal phase receipts are qualified,
+the reconstruction command is:
+
+```bash
+python3 -B verification/direct-arithmetic-window/run.py independent-replay \
+  --repo "$DW_REPO" --original "$DW_WORK/original" \
+  --stage "$DW_WORK/stage" --source "$DW_WORK/source.json" \
+  --replay-stage "$DW_WORK/replay-stage" \
+  --reference-evidence "$DW_WORK/evidence" \
+  --source-prefix "$DW_SOURCE_PREFIX" --jobs 16 \
+  --out "$DW_WORK/evidence/independent-replay"
+```
+
+`alternate-checker` authenticates that independent reconstruction before
+creating a **fresh** solution export from its rebuilt objects and invoking:
 
 ```text
 lake comparator --config comparator/config.json
@@ -179,8 +214,11 @@ lake comparator --config comparator/config.json
 ```
 
 The command uses official Lean 4.36.0. Its configuration requires Lean default,
-Lean paranoid, and Nanoda. `alternate-checker` authenticates the same three-kernel
-invocation and export; it does not pretend that copying the log is another run.
+Lean paranoid, and Nanoda. This exported-proof check is a separate phase from
+the source reconstruction and the two stock replay modes. The aggregate binds
+its exact reconstructed source and exporter to the independent-replay receipt.
+The separately prepared challenge is bound to the same candidate, run, attempt,
+source compiler, and exporter before the untrusted supplier build begins.
 Do not add blanket `--paranoid`, which enables additional checkers with known
 cross-version incompatibilities. The source compiler alone is not the final
 independent acceptance gate.
@@ -203,8 +241,13 @@ solution for this route.
 
 [`AuditCore.lean`](AuditCore.lean) traverses types, proof values, opaque values,
 inductive constructors, and recursor rules, rejecting uninspectable dependencies.
-It reports complete edges for every accepted root. The supplier audit excludes
-native consumers and the original zero-exclusion endpoints. The terminal audit
+It reports complete edges for every accepted root. Separate roots inspect the
+arithmetic-input assembly, principal normalization, original window supplier,
+literal-function identity, and literal window supplier. The raw supplier audit
+excludes native consumers and the original zero-exclusion endpoints. The
+literal-source roots use a narrower origin and declaration policy permitting
+the required literal definitions and equality bridge, while excluding native energy, C1,
+generated-pair, and terminal consumers. The terminal audit
 requires arithmetic inputs, both normalizations, positive-energy integration,
 the cofinal C1 closure, native comparison, and the actual generated pair. It
 excludes the compact fixed-strip/Perron supplier and completed original RH/GRH
@@ -223,8 +266,9 @@ example fixes its full quantifiers and absence of residual premises.
 
 The deliberately invalid `SmokeFixtures.lean` belongs only to an isolated
 Init-only control project. It includes a mock target named `RiemannHypothesis`
-solely to test definitional-alias rejection; it is never imported with Mathlib
-or by any production proof or audit root. The challenge's placeholder belongs
+to test definitional-alias rejection and a mock numeral class for the
+source-policy controls. It is never imported with Mathlib or by any production
+proof or audit root. The challenge's placeholder belongs
 only to the trusted statement, outside the solution closure.
 
 ## Rejection controls and acceptance
@@ -243,6 +287,10 @@ roots or an expanded axiom policy.
 dependencies, custom axioms, `sorry`, hidden endpoints, type-only edges, unused
 constructor edges, a definitionally aliased endpoint, and forbidden origins.
 Each rejection must contain the expected diagnostic.
+Additional source-policy cases exercise the exact origin/declaration guard,
+including forbidden energy and C1 dependencies, a wrong origin, and invalid or
+missing numeral auxiliaries. Synthetic name/origin pairs in these controls test
+the policy; they are not source-bridge proof receipts.
 
 `controls.py --checker` builds and exports a valid Init-only proof, requires it
 to pass the three configured kernels, and then requires rejection of a wrong
@@ -257,7 +305,8 @@ The final aggregate requires all eight phases: source lock, checker preflight,
 supplier frontier, native frontier, common terminal, independent replay,
 alternate checker, and canonical generated-state checking. It revalidates every
 file digest, root/edge inventory, export identity, source pin, candidate head/tree,
-and run/attempt. Missing, skipped, canceled, failed, stale, or mixed evidence is
+and run/attempt, including the separate reconstruction and its exact comparison
+with the common build. Missing, skipped, canceled, failed, stale, or mixed evidence is
 rejected. Only the aggregate writes `acceptance.json`.
 
 ```bash

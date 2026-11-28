@@ -101,6 +101,21 @@ def source_env(prefix):
                 MATHLIB_CACHE_GET_URL="https://cache.mathlib.org/mathlib4")
 
 
+def source_tools(prefix):
+    return {"source-" + name: evidence.digest(prefix / "bin" / name)
+            for name in ("lean", "lake", "leanchecker")}
+
+
+def exporter_identity(exporter):
+    commit = subprocess.check_output(["git", "-C", str(exporter.parents[3]), "rev-parse", "HEAD"], text=True).strip()
+    require(commit == LOCK["exporter"]["commit"], "exporter source commit mismatch")
+    return evidence.digest(exporter)
+
+
+def verify_challenge_inputs(work, expected):
+    require(stage_api.staged_files(work) == expected, "prepared challenge source/configuration bytes changed")
+
+
 def verify_packages(stage):
     manifest = json.loads((stage / "lake-manifest.json").read_text())
     verified = {}
@@ -203,6 +218,12 @@ def bootstrap_tools(run, work, source_prefix):
 
 
 def prepare_challenge(run, work, prefix, exporter):
+    source = run.identity()
+    require(source["scope"] == "terminal", "challenge must be bound to the complete candidate source")
+    context = json.loads((run.out / "context.json").read_text())
+    tools = {**source_tools(prefix), "exporter": exporter_identity(exporter)}
+    run.command([prefix / "bin/lean", "--version"], "source-compiler")
+    require("version 4.33.1" in (run.out / "source-compiler.log").read_text(), "wrong challenge source compiler")
     work.mkdir(parents=True, exist_ok=False)
     (work / "lean-toolchain").write_text(LOCK["source_toolchain"] + "\n")
     (work / "lakefile.toml").write_text('name = "DirectWindowChallenge"\n[[require]]\nname = "mathlib"\ngit = "https://github.com/leanprover-community/mathlib4"\nrev = "' + LOCK["mathlib"] + '"\n[[lean_lib]]\nname = "DirectWindowChallenge"\n')
@@ -210,7 +231,9 @@ def prepare_challenge(run, work, prefix, exporter):
     manifest["name"] = "DirectWindowChallenge"
     write(work / "lake-manifest.json", manifest)
     shutil.copyfile(HERE / "comparator/DirectWindowChallenge.lean", work / "DirectWindowChallenge.lean")
+    input_files = stage_api.staged_files(work)
     run.command([prefix / "bin/lake", "exe", "mathlib/cache", "get"], "challenge-mathlib-cache", work, source_env(prefix))
+    verify_challenge_inputs(work, input_files)
     prepare_dependencies(run, work, prefix)
     run.command(sandbox(work, prefix, writable=True, jobs=run.args.jobs) + ["lake", "build", "DirectWindowChallenge"], "build-challenge")
     target = run.out / "challenge.export"
@@ -218,9 +241,22 @@ def prepare_challenge(run, work, prefix, exporter):
     run.command(sandbox(work, prefix, exporter=exporter) +
                 stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", "DirectWindowChallenge", config),
                 "export-challenge", stdout=target)
-    write(run.out / "challenge.json", {"sha256": evidence.digest(target), "bytes": target.stat().st_size,
+    require(source_tools(prefix) == {k: tools[k] for k in ("source-lean", "source-lake", "source-leanchecker")} and
+            exporter_identity(exporter) == tools["exporter"], "challenge tools changed during preparation")
+    verify_challenge_inputs(work, input_files)
+    verify_packages(work)
+    run.command([sys.executable, "-B", HERE / "stage.py", "--verify-stage", "--stage", run.args.stage,
+                 "--receipt", run.args.source], "challenge-source-after")
+    write(run.out / "challenge.json", {"schema": "DIRECT_WINDOW_CHALLENGE_V1", **context,
+          "sha256": evidence.digest(target), "bytes": target.stat().st_size,
           "source_toolchain": LOCK["source_toolchain"], "mathlib": LOCK["mathlib"],
-          "source_sha256": evidence.digest(work / "DirectWindowChallenge.lean")})
+          "source_sha256": evidence.digest(work / "DirectWindowChallenge.lean"),
+          "input_files": input_files,
+          "candidate_source_sha256": evidence.digest(run.out / "source.json"),
+          "source_lock_sha256": evidence.digest(HERE / "SOURCE_LOCK.json"),
+          "config_sha256": evidence.digest(HERE / "comparator/config.json"),
+          "exporter_commit": LOCK["exporter"]["commit"], "tool_sha256": tools,
+          "commands_sha256": evidence.digest(run.out / "commands.json")})
 
 
 def proof_phase(run, phase, source):
@@ -248,19 +284,137 @@ def proof_phase(run, phase, source):
     run.command(sandbox(stage, prefix, audit, jobs=run.args.jobs) + ["lake", "env", "lean", "DirectWindowAudit/" + module + ".lean"], "audit")
     if phase == "common-terminal":
         run.command(sandbox(stage, prefix, jobs=run.args.jobs) + ["lake", "env", "lean", "DirectWindowAudit/Expected.lean"], "expected-type")
+    verify_packages(stage)
+
+
+def independent_replay(run, source):
+    args = run.args
+    require(args.original and args.replay_stage and args.reference_evidence and args.source_prefix,
+            "independent replay needs original source, a fresh replay stage, reference evidence, and source compiler")
+    common = args.stage.resolve()
+    fresh = evidence.fresh_replay_path(common, args.replay_stage)
+    context = json.loads((run.out / "context.json").read_text())
+    # Fail before the large reconstruction if any common reference is absent,
+    # stale, from another attempt, or does not cover the requested roots.
+    for phase in evidence.AUDIT_PHASES:
+        reference = args.reference_evidence.resolve() / phase
+        receipt = evidence.verify(reference, phase)
+        evidence.same_identity(receipt, context, phase + " reference")
+        require(evidence.source_identity(json.loads((reference / "source.json").read_text())) ==
+                evidence.source_identity(source), "reference source epoch differs")
+        if phase != "native-frontier":
+            require(evidence.digest(reference / "source.json") == evidence.digest(args.source),
+                    "reference full source differs")
+    prefix = args.source_prefix.resolve()
+    tools = source_tools(prefix)
+    resource_pilot(source, common, run.out / "resource-pilot.json", full=True)
+    replay_source = run.out / "replay-source.json"
+    run.command([sys.executable, "-B", HERE / "stage.py", "--repo", args.repo.resolve(),
+                 "--original", args.original.resolve(), "--stage", fresh, "--receipt", replay_source,
+                 "--head", source["head"], "--scope", "terminal"], "reconstruct-source")
+    require(replay_source.read_bytes() == args.source.read_bytes(), "fresh source reconstruction differs from common source")
+    # This stage starts with no project cache or dependency directory. Only the
+    # official pinned package checkout/cache preparation runs outside isolation.
+    require(not (fresh / ".lake").exists(), "source reconstruction unexpectedly inherited a project cache")
+    run.command([prefix / "bin/lake", "exe", "mathlib/cache", "get"], "replay-mathlib-cache", fresh, source_env(prefix))
+    preparation = run.out / "dependency-preparation"
+    run.command([sys.executable, "-B", HERE / "run.py", "prepare-dependencies", "--stage", fresh,
+                 "--source", replay_source, "--source-prefix", prefix, "--jobs", args.jobs,
+                 "--out", preparation], "prepare-replay-dependencies")
+    # Lake may compile its newly generated configuration during preparation;
+    # no project proof object is allowed before the independently owned build.
+    before = evidence.project_artifacts(fresh)
+    project_objects = {p: h for p, h in before.items() if p.startswith(".lake/build/")}
+    require(not project_objects, "dependency preparation introduced project proof objects")
+    write(run.out / "reconstruction.json", {"schema": "DIRECT_WINDOW_RECONSTRUCTION_V1",
+          "common_stage": str(common), "replay_stage": str(fresh), "stage_existed_before": False,
+          "project_objects_before_build": project_objects, "fresh_configuration_before_build": before,
+          "source_sha256": evidence.digest(replay_source)})
+    for phase in evidence.AUDIT_PHASES:
+        run.command([sys.executable, "-B", HERE / "run.py", phase, "--stage", fresh,
+                     "--source", replay_source, "--source-prefix", prefix, "--jobs", args.jobs,
+                     "--out", run.out / "replayed" / phase], "replay-" + phase)
+    run.command([sys.executable, "-B", HERE / "evidence.py", "compare-replay", run.out,
+                 "--reference-evidence", args.reference_evidence.resolve(), "--replayed-evidence", run.out / "replayed",
+                 "--source", replay_source, "--context", run.out / "context.json",
+                 "--output", run.out / "comparison.json"], "compare-replay")
+    run.command([prefix / "bin/lean", "--version"], "source-compiler")
+    require("version 4.33.1" in (run.out / "source-compiler.log").read_text(), "wrong stock replay compiler")
+    artifacts = evidence.project_artifacts(fresh)
+    write(run.out / "project-artifacts.json", artifacts)
+    for name, flags in (("stock-kernel", ["--verbose"]), ("fresh-stock-kernel", ["--fresh", "--verbose"])):
+        run.command(sandbox(fresh, prefix, jobs=args.jobs) +
+                    ["lake", "env", "leanchecker", *flags, evidence.STOCK_MODULE], name)
+    require(evidence.project_artifacts(fresh) == artifacts, "stock replay changed project proof objects")
+    require(source_tools(prefix) == tools, "source checker binaries changed during replay")
+    verify_packages(fresh)
+    run.command([sys.executable, "-B", HERE / "stage.py", "--verify-stage", "--stage", fresh,
+                 "--receipt", replay_source], "replay-source-after")
+    write(run.out / "replay.json", {"schema": "DIRECT_WINDOW_STOCK_REPLAY_V1",
+          "source_toolchain": LOCK["source_toolchain"], "module": evidence.STOCK_MODULE,
+          "modes": ["stock", "fresh-stock"], "tool_sha256": tools,
+          "project_artifacts_sha256": evidence.digest(run.out / "project-artifacts.json"),
+          "replay_source_sha256": evidence.digest(replay_source)})
+
+
+def authenticate_independent(run, source):
+    require(run.args.independent_evidence is not None, "--independent-evidence required")
+    donor = run.args.independent_evidence.resolve()
+    run.command([sys.executable, "-B", HERE / "evidence.py", "independent-replay", donor, "--verify"],
+                "authenticate-independent-replay")
+    receipt = json.loads((donor / "qualification.json").read_text())
+    context = json.loads((run.out / "context.json").read_text())
+    evidence.same_identity(receipt, context, "alternate checker donor")
+    require(run.args.source.read_bytes() == (donor / "replay-source.json").read_bytes(), "alternate source differs from replay")
+    reconstruction = json.loads((donor / "reconstruction.json").read_text())
+    require(str(run.args.stage.resolve()) == reconstruction["replay_stage"], "alternate stage is not the independent rebuild")
+    artifacts = json.loads((donor / "project-artifacts.json").read_text())
+    require(evidence.project_artifacts(run.args.stage.resolve()) == artifacts, "replayed project artifacts changed before export")
+    replay = json.loads((donor / "replay.json").read_text())
+    require(source_tools(run.args.source_prefix.resolve()) == replay["tool_sha256"], "alternate source tools differ from replay")
+    write(run.out / "independent-binding.json", {"schema": "DIRECT_WINDOW_INDEPENDENT_BINDING_V1", **context,
+          "qualification_sha256": evidence.digest(donor / "qualification.json"),
+          "project_artifacts_sha256": evidence.digest(donor / "project-artifacts.json"),
+          "source_sha256": evidence.digest(donor / "replay-source.json"),
+          "replay_stage": reconstruction["replay_stage"], "tool_sha256": replay["tool_sha256"]})
+    return artifacts
+
+
+def authenticate_challenge(run, tools):
+    source = run.args.challenge_export.resolve().parent
+    binding = json.loads((source / "challenge.json").read_text())
+    context = json.loads((run.out / "context.json").read_text())
+    evidence.validate_challenge_binding(binding, context, evidence.digest(run.out / "source.json"), tools)
+    require(evidence.digest(run.args.challenge_export) == binding["sha256"] and
+            run.args.challenge_export.stat().st_size == binding["bytes"], "prepared challenge export changed")
+    require(binding["commands_sha256"] == evidence.digest(source / "commands.json"), "challenge preparation commands changed")
+    commands = evidence.command_records(source, {"source-compiler", "challenge-mathlib-cache", "prepare-mathlib-metadata",
+                                                "build-challenge", "export-challenge", "challenge-source-after"})
+    target = run.out / "challenge-evidence"; target.mkdir()
+    shutil.copyfile(source / "commands.json", target / "commands.json")
+    for command in commands:
+        shutil.copyfile(source / command["log"], target / command["log"])
+    shutil.copyfile(source / "challenge.json", run.out / "challenge-binding.json")
+    return binding
 
 
 def judge_exports(run, source):
     prefix, judge = run.args.source_prefix.resolve(), run.args.judge_prefix.resolve()
     require(run.args.exporter and run.args.challenge_export, "exporter and separately prepared challenge are required")
-    require(source["scope"] == "terminal", "independent replay requires terminal scope")
+    require(source["scope"] == "terminal", "alternate checker requires terminal scope")
+    tools_before = {**source_tools(prefix), "exporter": exporter_identity(run.args.exporter.resolve())}
+    judge_tools = {"judge-lean": judge / "bin/lean", "judge-lake": judge / "bin/lake",
+                   "lean-paranoid": judge / "bin/leanchecker-paranoid", "nanoda": judge / "bin/nanoda_bin"}
+    judge_tools_before = {name: evidence.digest(path) for name, path in judge_tools.items()}
+    challenge = authenticate_challenge(run, tools_before)
+    verify_packages(run.args.stage.resolve())
     # The checker phase owns a new export and an empty judge working directory.
     exported = run.out / "solution.export"
     config = HERE / "comparator/config.json"
-    run.command(sandbox(run.args.stage, prefix, exporter=run.args.exporter) +
-                stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", "DirectWindowSolution",
-                                                   json.loads(config.read_text())),
-                "export-solution", stdout=exported)
+    exported_command = run.command(sandbox(run.args.stage, prefix, exporter=run.args.exporter) +
+                                   stage_api.comparator_export_command("lake", "/opt/direct-window-exporter", "DirectWindowSolution",
+                                                                      json.loads(config.read_text())),
+                                   "export-solution", stdout=exported)
     judge_work = run.out / "judge"; judge_work.mkdir()
     env = dict(os.environ, PATH=str(judge / "bin") + os.pathsep + os.environ["PATH"])
     run.command([judge / "bin/lean", "--version"], "judge-version", env=env)
@@ -269,14 +423,18 @@ def judge_exports(run, source):
                  "--challenge-from-export", run.args.challenge_export.resolve(), "--solution-from-export", exported],
                 "comparator", judge_work, env)
     require("Your solution is okay!" in (run.out / "comparator.log").read_text(errors="replace"), "comparator did not accept")
-    tools = {"source-lean": prefix / "bin/lean", "exporter": run.args.exporter,
-             "judge-lean": judge / "bin/lean", "judge-lake": judge / "bin/lake",
-             "lean-paranoid": judge / "bin/leanchecker-paranoid", "nanoda": judge / "bin/nanoda_bin"}
+    require(evidence.digest(exported) == exported_command["stdout_sha256"] and
+            exported.stat().st_size == exported_command["stdout_bytes"], "fresh solution export changed during judging")
+    require({name: evidence.digest(path) for name, path in judge_tools.items()} == judge_tools_before,
+            "judge kernel binaries changed during checking")
+    require({**source_tools(prefix), "exporter": exporter_identity(run.args.exporter.resolve())} == tools_before,
+            "source/export tools changed during alternate check")
+    require(evidence.digest(run.args.challenge_export) == challenge["sha256"], "challenge changed during independent check")
     check = {"judge_toolchain": LOCK["judge_toolchain"], "exporter_commit": LOCK["exporter"]["commit"],
              "config_sha256": evidence.digest(config), "solution_export_sha256": evidence.digest(exported),
              "solution_export_bytes": exported.stat().st_size,
              "challenge_export_sha256": evidence.digest(run.args.challenge_export),
-             "tool_sha256": {name: evidence.digest(path) for name, path in tools.items()}, "exit_code": 0}
+             "tool_sha256": {**tools_before, **judge_tools_before}, "exit_code": 0}
     write(run.out / "checker.json", check)
     # The huge export remains on the selected runner, outside the small evidence
     # bundle; moving it never substitutes a historical export for this fresh one.
@@ -303,6 +461,9 @@ def main():
     p.add_argument("--challenge-export", type=Path)
     p.add_argument("--export-directory", type=Path)
     p.add_argument("--independent-evidence", type=Path)
+    p.add_argument("--original", type=Path)
+    p.add_argument("--replay-stage", type=Path)
+    p.add_argument("--reference-evidence", type=Path)
     p.add_argument("--jobs", type=int, default=2)
     p.add_argument("--full", action="store_true")
     a = p.parse_args()
@@ -311,6 +472,8 @@ def main():
     if a.phase == "bootstrap-tools":
         bootstrap_tools(run, a.work.resolve(), a.source_prefix.resolve()); return
     if a.phase == "prepare-challenge":
+        require(a.stage and a.source and a.work and a.source_prefix and a.exporter,
+                "prepare-challenge requires stage, source, fresh work directory, compiler, and exporter")
         prepare_challenge(run, a.work.resolve(), a.source_prefix.resolve(), a.exporter.resolve()); return
     if a.phase == "prepare-dependencies":
         require(a.stage and a.source and a.source_prefix, "dependency preparation needs stage, source receipt, and compiler")
@@ -335,20 +498,15 @@ def main():
                      "--work", a.work / "checker", "--out", run.out / "checker-controls"], "checker-controls")
         shutil.copyfile(run.out / "checker-controls/preflight.json", run.out / "preflight.json")
     elif a.phase == "independent-replay":
-        require(a.export_directory is not None, "--export-directory required for large fresh export")
-        judge_exports(run, source)
+        independent_replay(run, source)
     elif a.phase == "alternate-checker":
-        require(a.independent_evidence is not None, "--independent-evidence required")
-        donor = evidence.verify(a.independent_evidence.resolve(), "independent-replay")
-        context = json.loads((run.out / "context.json").read_text())
-        require(all(donor[key] == context[key] for key in ("head", "tree", "run_id", "run_attempt")),
-                "alternate-checker donor is from a different candidate/run/attempt")
-        # Comparator is one invocation with three required kernels. The second
-        # phase authenticates that same invocation/export, not an invented run.
-        for name in ("checker.json", "comparator.log"):
-            shutil.copyfile(a.independent_evidence / name, run.out / name)
-        run.command([sys.executable, "-B", HERE / "evidence.py", "independent-replay",
-                     a.independent_evidence, "--verify"], "authenticate-configured-kernels")
+        require(a.export_directory is not None and a.source_prefix and a.judge_prefix,
+                "alternate checker requires export storage and both pinned toolchains")
+        artifacts = authenticate_independent(run, source)
+        judge_exports(run, source)
+        require(evidence.project_artifacts(a.stage.resolve()) == artifacts,
+                "independently rebuilt proof objects changed during export/checking")
+        verify_packages(a.stage.resolve())
     elif a.phase == "check-generated":
         run.command([sys.executable, "-B", "research/RHRC/tools/materialize_derived_state.py", "--check"],
                     "canonical-generated-state", a.repo.resolve())

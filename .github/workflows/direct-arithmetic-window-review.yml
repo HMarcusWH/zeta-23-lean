@@ -279,6 +279,7 @@ jobs:
             --source "$DW_WORK/source.json" --source-prefix "$source_prefix" --jobs "$LEAN_NUM_THREADS" \
             --out "$DW_WORK/evidence/dependency-preparation"
           python3 -B "$here/run.py" prepare-challenge --work "$DW_WORK/challenge" \
+            --stage "$DW_WORK/stage" --source "$DW_WORK/source.json" \
             --source-prefix "$source_prefix" --exporter "$exporter" --jobs "$LEAN_NUM_THREADS" \
             --out "$DW_WORK/challenge-evidence"
           python3 -B "$here/run.py" checker-preflight --stage "$DW_WORK/stage" \
@@ -298,17 +299,28 @@ jobs:
           python3 -B verification/direct-arithmetic-window/run.py common-terminal \
             --stage "$DW_WORK/stage" --source "$DW_WORK/source.json" --source-prefix "$DW_SOURCE_PREFIX" \
             --jobs "$LEAN_NUM_THREADS" --out "$DW_WORK/evidence/common-terminal"
-      - name: Export afresh and require Lean default, Lean paranoid, and Nanoda
+      - name: Reconstruct independently, compare complete audits, and replay both stock modes
         shell: bash
         run: |
           set -euo pipefail
           here=verification/direct-arithmetic-window
-          python3 -B "$here/run.py" independent-replay --stage "$DW_WORK/stage" --source "$DW_WORK/source.json" \
+          python3 -B "$here/run.py" independent-replay --repo "$PWD" \
+            --stage "$DW_WORK/stage" --source "$DW_WORK/source.json" \
+            --original "$DW_WORK/original" --replay-stage "$DW_WORK/replay-stage" \
+            --reference-evidence "$DW_WORK/evidence" --source-prefix "$DW_SOURCE_PREFIX" \
+            --jobs "$LEAN_NUM_THREADS" \
+            --out "$DW_WORK/evidence/independent-replay"
+      - name: Export the independently rebuilt proof and require all three kernels
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=verification/direct-arithmetic-window
+          python3 -B "$here/run.py" alternate-checker --stage "$DW_WORK/replay-stage" \
+            --source "$DW_WORK/evidence/independent-replay/replay-source.json" \
+            --independent-evidence "$DW_WORK/evidence/independent-replay" \
             --source-prefix "$DW_SOURCE_PREFIX" --judge-prefix "$DW_JUDGE_PREFIX" --exporter "$DW_EXPORTER" \
             --challenge-export "$DW_WORK/challenge-evidence/challenge.export" --export-directory "$DW_EXPORTS" \
-            --out "$DW_WORK/evidence/independent-replay"
-          python3 -B "$here/run.py" alternate-checker --stage "$DW_WORK/stage" --source "$DW_WORK/source.json" \
-            --independent-evidence "$DW_WORK/evidence/independent-replay" --out "$DW_WORK/evidence/alternate-checker"
+            --out "$DW_WORK/evidence/alternate-checker"
       - name: Accept only the complete same-head evidence set
         shell: bash
         run: |

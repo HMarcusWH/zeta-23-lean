@@ -166,6 +166,11 @@ entry module. A development stage using uncommitted files is labelled explicitly
 and cannot be promoted into an acceptance receipt.
 
 The supplier and terminal receive separate declaration-dependency audits.
+The arithmetic-input assembly, principal normalization, original window
+supplier, literal-function equality, and literal window supplier each receive
+their own root receipt. The literal-source policy admits the required native
+literal definitions without admitting the energy, C1, or generated-pair
+consumers.
 The supplier must not depend on native energy/C1/RH consumers or completed
 upstream zero-exclusion endpoints. The terminal must contain the actual supplier,
 normalizations, window-energy proof, cofinal closure, native comparison, and
@@ -181,7 +186,14 @@ built separately from the untrusted solution.
 Exports are produced with `lean4export` at
 `15f6055e299ad5b89345e533cc2192f4cc00f659`, built with Lean `v4.33.1`.
 The judge uses official Lean `v4.36.0`, its default and paranoid kernel modes,
-and Nanoda. The original archive's published successful pipeline is a tooling
+and Nanoda. Before that exported-proof gate, a separate cold source stage must
+rebuild the supplier and terminal, reproduce every root and dependency-edge
+receipt, and pass both ordinary and fresh stock-kernel replay. Its project
+objects are built independently of the common stage. The exported solution is
+then produced from that independently rebuilt stage, and all phase identities
+and comparison receipts are required by the aggregate.
+
+The original archive's published successful pipeline is a tooling
 precedent; the new composition needs a fresh export and fresh receipts. The
 aggregate binds all required results to the same candidate, source pins, and
 export identity.
