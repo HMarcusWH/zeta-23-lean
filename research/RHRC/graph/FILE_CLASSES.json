@@ -36,6 +36,42 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "compact_window_mathematics",
+      "pattern": "\\A(?:Zeta23/RHReference/CofinalEnergyClosure\\.lean|Zeta23/RHReference/CompactDisplacementAdapter\\.lean|Zeta23/RHReference/CompactWindowAdapter\\.lean|Zeta23/RHReference/CompactWindowSource\\.lean|Zeta23/RHReference/CompactWindowTransfer\\.lean|Zeta23/RHReference/DirectDisplacementClosure\\.lean|Zeta23/RHReference/DirectWindowContract\\.lean|Zeta23/RHReference/DirectWindowEnergy\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "compact_window_checker_inputs",
+      "pattern": "\\A(?:verification/compact\\-window/Audit\\.lean|verification/compact\\-window/AuditCore\\.lean|verification/compact\\-window/AuditSmoke\\.lean|verification/compact\\-window/Expected\\.lean|verification/compact\\-window/SmokeFixtures\\.lean|verification/compact\\-window/comparator/CompactDisplacementChallenge\\.lean|verification/compact\\-window/comparator/CompactDisplacementSolution\\.lean|verification/compact\\-window/comparator/CompactWindowsChallenge\\.lean|verification/compact\\-window/comparator/CompactWindowsSolution\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "compact_window_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/compact_window_scope\\.py|research/RHRC/integration/documentation_combined/test_compact_window_scope\\.py|verification/compact\\-window/evidence\\.py|verification/compact\\-window/run\\.sh|verification/compact\\-window/stage\\.py|verification/compact\\-window/test_controls\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "compact_window_manifests",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/COMPACT_WINDOW_SCOPE\\.json|verification/compact\\-window/ROOTS\\.json|verification/compact\\-window/SOURCE_POLICY\\.json|verification/compact\\-window/comparator/displacement\\.json|verification/compact\\-window/comparator/windows\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "compact_window_documentation",
+      "pattern": "\\A(?:docs/compact\\-window\\-post\\-green\\.md|docs/compact\\-window\\-repair\\.md|verification/compact\\-window/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "compact_window_workflow",
+      "pattern": "\\A(?:\\.github/workflows/compact\\-window\\-review\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "research_archive_2026_11_26_papers",
       "pattern": "\\A(?:papers/2026\\-11\\-26/Paper_XXIV_Exact_Native_Mobius_Hyperbola_Discrete_Hankel_Criteria_v0_2_PROOFREAD\\.pdf|papers/2026\\-11\\-26/Paper_XXIX_Signed_Mobius_Survivor_Energies_Opposed_Parity_Stopping_Covers_v0_2_PROOFREAD\\.pdf|papers/2026\\-11\\-26/Paper_XXVIII_Exact_Moment_Slice_Parity_Sequences_Cofinal_RH_Criteria_v0_2_PROOFREAD\\.pdf|papers/2026\\-11\\-26/Paper_XXXII_Principal_Character_Arithmetic_Supply_Terminal_Composition_v0_2_PROOFREAD_CANDIDATE\\.pdf|papers/2026\\-11\\-26/Paper_XXXI_Both_Parity_Power_Comparison_Cofinal_Moment_Slice_Closure_v0_2_PROOFREAD\\.pdf|papers/2026\\-11\\-26/Paper_XXX_Literal_Prime_Ramp_Normalization_Positive_Energy_Localization_v0_2_PROOFREAD\\.pdf)\\Z",
       "file_class": "RESEARCH_FIXTURE",

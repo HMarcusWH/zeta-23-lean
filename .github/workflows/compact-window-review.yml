@@ -1,0 +1,185 @@
+name: Compact window compositions — exact formal qualification
+
+on:
+  pull_request:
+    paths:
+      - 'Zeta23/RHReference/**'
+      - 'verification/compact-window/**'
+      - '.github/workflows/compact-window-review.yml'
+      - 'research/RHRC/integration/documentation_combined/compact_window_scope.py'
+      - 'research/RHRC/integration/documentation_combined/COMPACT_WINDOW_SCOPE.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compact-window-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+
+jobs:
+  source-lock:
+    name: Authenticate compact source and rejection controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 32
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reconstruct the checked historical source and exact compact additions
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" prepare
+      - name: Check source and receipt rejection controls
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" source
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-window-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          retention-days: 30
+
+  terminal:
+    name: Exact compact terminals (${{ matrix.phase }})
+    needs: source-lock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [common, independent]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 32
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reconstruct a fresh compact source stage
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" prepare
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: compact-window-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-lock
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: compact_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Compile both compositions, inspect all proof dependencies, and check kernels
+        env:
+          COMPACT_LOCKED_RECEIPT: ${{ runner.temp }}/source-lock/source.json
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" "${{ matrix.phase }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-window-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          retention-days: 30
+
+  alternate:
+    name: Real sandbox and two exact-RH Nanoda checks
+    needs: source-lock
+    # Match the successful historical user-namespace and bubblewrap runtime.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 32
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reconstruct a fresh compact source stage
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" prepare
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: compact-window-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-lock
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: compact_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Install the real sandbox
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+      - name: Qualify checker controls and verify both exact statements independently
+        env:
+          COMPACT_LOCKED_RECEIPT: ${{ runner.temp }}/source-lock/source.json
+        run: bash verification/compact-window/run.sh "$GITHUB_WORKSPACE/compact_epoch" "$RUNNER_TEMP/result" alternate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-window-alternate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          retention-days: 30
+
+  review-packet:
+    name: Bind all compact proof receipts to this head
+    if: always()
+    needs: [source-lock, terminal, alternate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Require every formal phase to pass
+        env:
+          PHASE_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          phases = json.loads(os.environ['PHASE_RESULTS'])
+          failed = {k: v['result'] for k, v in phases.items() if v['result'] != 'success'}
+          if failed:
+              raise SystemExit('No compact formal acceptance: ' + repr(failed))
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: compact-window-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/compact-evidence
+          merge-multiple: false
+      - name: Revalidate artifacts and aggregate exact same-attempt proof results
+        run: python verification/compact-window/evidence.py compare "$RUNNER_TEMP/compact-evidence" "$RUNNER_TEMP/review/REVIEW_PACKET.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-window-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+          retention-days: 30
