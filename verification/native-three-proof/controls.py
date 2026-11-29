@@ -169,6 +169,14 @@ class SourceControls(unittest.TestCase):
         head = self.git("rev-parse", "HEAD").strip()
         return source_policy.validate(self.repo, head, self.base, tree or self.tree)
 
+    def test_integrated_marker_cannot_downgrade_to_historical_policy(self):
+        marker = self.repo / "research/RHRC/integration/documentation_combined/MERGE_ALL_SCOPE.json"
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text("{}")
+        head = self.git("rev-parse", "HEAD").strip()
+        with self.assertRaisesRegex(ValueError, "Integrated anchor unavailable"):
+            source_policy.integrated_source(self.repo, head)
+
     def test_exact_source_delta(self):
         self.check()
 

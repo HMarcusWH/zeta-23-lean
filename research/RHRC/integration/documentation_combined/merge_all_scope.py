@@ -44,11 +44,12 @@ REPAIR_BASE = "39a1a01ede45249d5cb6815b70a46689e66924d9"
 REPAIR_TREE = "e360dc4a578b164a54b0d624bc3baf90a1c2b906"
 REPAIR_POLICY = combined.PREFIX + "MERGE_ALL_REPAIR_SCOPE.json"
 REPAIR_POLICY_SCHEMA = "RHRC_INTEGRATED_PROOF_STACK_REPAIR_POLICY_V1"
-REPAIR_POLICY_SHA256 = "5ce0640cd9eb8899ce6908a992028dd06e35eae1508546eb59be08e9b5f9b7c1"
+REPAIR_POLICY_SHA256 = "8abb7e43ed7b8af9053c4244d731cc50e5507c1e38788c2006291bac8d3c2ff4"
 REPAIR_EDITED = {
     ".github/workflows/direct-arithmetic-window-review.yml",
     ".github/workflows/documentation.yml",
     ".github/workflows/native-three-proof-frontier.yml",
+    ".github/workflows/native-three-proof-review.yml",
     "research/RHRC/graph/FILE_CLASSES.json",
     "research/RHRC/integration/documentation_combined/merge_all_scope.py",
     "research/RHRC/integration/documentation_combined/test_merge_all_scope.py",

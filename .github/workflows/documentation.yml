@@ -38,6 +38,7 @@ jobs:
             integrated-proof-stack)
               python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/source-scope.json"
               python3 -B -c 'import json; from pathlib import Path; from research.RHRC.integration.documentation_combined.merge_all_scope import check_classification; print(json.dumps(check_classification(Path.cwd()), sort_keys=True))' > "$out/classification.json"
+              python3 -B verification/native-three-proof/source_policy.py "$(git rev-parse HEAD)" | tee "$out/native-projection-source.log"
               python3 -B -m unittest research.RHRC.integration.documentation_combined.test_merge_all_scope 2>&1 | tee "$out/integrated-scope-tests.log"
               python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_merge_all_scope 2>&1 | tee "$out/integrated-scope-tests-optimized.log"
               for mode in normal optimized; do
