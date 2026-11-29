@@ -38,6 +38,35 @@ WORKFLOW_EDITS = {
 }
 ADDED = {POLICY, VALIDATOR, TEST}
 EDITED = MERGED_SOURCE_CONFLICTS | WORKFLOW_EDITS
+# Explicit successor of the authenticated integrated source, not a rewrite
+# of its original parent union. The V1 source manifest stays immutable.
+REPAIR_BASE = "39a1a01ede45249d5cb6815b70a46689e66924d9"
+REPAIR_TREE = "e360dc4a578b164a54b0d624bc3baf90a1c2b906"
+REPAIR_POLICY = combined.PREFIX + "MERGE_ALL_REPAIR_SCOPE.json"
+REPAIR_POLICY_SCHEMA = "RHRC_INTEGRATED_PROOF_STACK_REPAIR_POLICY_V1"
+REPAIR_POLICY_SHA256 = "5ce0640cd9eb8899ce6908a992028dd06e35eae1508546eb59be08e9b5f9b7c1"
+REPAIR_EDITED = {
+    ".github/workflows/direct-arithmetic-window-review.yml",
+    ".github/workflows/documentation.yml",
+    ".github/workflows/native-three-proof-frontier.yml",
+    "research/RHRC/graph/FILE_CLASSES.json",
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py",
+    "research/RHRC/integration/documentation_combined/test_merge_all_scope.py",
+    "research/RHRC/integration/opica_composition/cli.py",
+    "research/RHRC/integration/opica_composition/config.py",
+    "research/RHRC/integration/opica_composition/qualification.py",
+    "research/RHRC/integration/opica_composition/tests/test_cli.py",
+    "research/RHRC/integration/opica_round4/math_gate.py",
+    "verification/direct-arithmetic-window/controls.py",
+    "verification/direct-arithmetic-window/routes.py",
+    "verification/direct-arithmetic-window/stage.py",
+    "verification/native-three-proof/ExpectedTypes.lean",
+    "verification/native-three-proof/PoleDataControls.lean",
+    "verification/native-three-proof/controls.py",
+    "verification/native-three-proof/evidence.py",
+    "verification/native-three-proof/frontier.py",
+    "verification/native-three-proof/source_policy.py",
+}
 REGISTERED_SHARDS = {
     "research/RHRC/graph/compiler/registered_dependencies/"
     f"REGISTERED_DECLARATION_DEPENDENCIES-{key}.jsonl" for key in "0123456789abcdef"
@@ -111,6 +140,34 @@ def generated_delta(base, current, active):
     return compact.generated_delta(base, current, active - REGISTERED_SHARDS)
 
 
+def classify_repair(original, current, active, policy):
+    require(set(policy) == {"schema", "base", "tree", "blobs", "validator_template_sha256"}
+            and policy["schema"] == REPAIR_POLICY_SCHEMA
+            and policy["base"] == REPAIR_BASE and policy["tree"] == REPAIR_TREE
+            and set(policy["blobs"]) == REPAIR_EDITED - {VALIDATOR}
+            and re.fullmatch(r"[0-9a-f]{64}", policy["validator_template_sha256"]),
+            "Incorrect repair policy seal")
+    require(REPAIR_EDITED <= original.keys() and REPAIR_POLICY not in original
+            and active.isdisjoint(REPAIR_EDITED | {REPAIR_POLICY})
+            and current.keys() == original.keys() | {REPAIR_POLICY},
+            "Repair source inventory differs")
+    require(all(not p.endswith(".lean") or p in {
+        "verification/native-three-proof/ExpectedTypes.lean",
+        "verification/native-three-proof/PoleDataControls.lean"} for p in REPAIR_EDITED),
+        "Production Lean source is outside the repair scope")
+    changed = {p for p in original if original[p] != current[p]}
+    mutable = active - REGISTERED_SHARDS
+    require(changed - mutable == REPAIR_EDITED,
+            "Unexpected authored or protected repair change: " + repr(sorted((changed-mutable)^REPAIR_EDITED)))
+    require(all(current[p][:2] == combined.REGULAR for p in changed | {REPAIR_POLICY}),
+            "Repair source type or mode differs")
+    for p, blob in policy["blobs"].items():
+        require(re.fullmatch(r"[0-9a-f]{40}", blob) and current[p] == (*combined.REGULAR, blob),
+                "Unsealed repair source: " + p)
+    return {"added": sorted({REPAIR_POLICY}), "edited": sorted(REPAIR_EDITED),
+            "deleted": [], "generated": sorted(changed & mutable)}
+
+
 def inspect_committed_tree(repo=combined.REPO):
     repo = combined.unlinked(repo).resolve()
     head = combined.value(repo, "rev-parse", "HEAD")
@@ -118,19 +175,37 @@ def inspect_committed_tree(repo=combined.REPO):
         git(repo, "merge-base", "--is-ancestor", parent, head)
     expected, active, archive = baseline(repo)
     current = tree(repo, head)
-    require(POLICY in current and VALIDATOR in current, "Integrated source producer or seal is absent")
-    raw = git(repo, "cat-file", "blob", current[POLICY][2])
-    require(sha256(raw).hexdigest() == POLICY_SHA256, "Integrated source policy digest differs")
+    git(repo, "merge-base", "--is-ancestor", REPAIR_BASE, head)
+    require(combined.value(repo, "rev-parse", REPAIR_BASE + "^{tree}") == REPAIR_TREE,
+            "Reviewed repair baseline differs")
+    original = tree(repo, REPAIR_BASE)
+    raw = git(repo, "cat-file", "blob", original[POLICY][2])
+    require(sha256(raw).hexdigest() == POLICY_SHA256, "Historical integrated source policy digest differs")
     policy = load_bytes(raw)
-    delta = classify(expected, current, active, policy)
+    historical = classify(expected, original, active, policy)
+    old_validator = git(repo, "cat-file", "blob", original[VALIDATOR][2])
+    require(combined.historical.round6.validator_template_hash(old_validator, POLICY_SHA256)
+            == policy["validator_template_sha256"], "Historical integrated validator template differs")
+    require(REPAIR_POLICY in current and VALIDATOR in current, "Repair source producer or seal is absent")
+    raw_repair = git(repo, "cat-file", "blob", current[REPAIR_POLICY][2])
+    require(sha256(raw_repair).hexdigest() == REPAIR_POLICY_SHA256, "Repair source policy digest differs")
+    repair_policy = load_bytes(raw_repair)
+    repaired = classify_repair(original, current, active, repair_policy)
     validator = git(repo, "cat-file", "blob", current[VALIDATOR][2])
-    require(combined.historical.round6.validator_template_hash(validator, POLICY_SHA256)
-            == policy["validator_template_sha256"], "Integrated validator template differs")
+    pin = ('REPAIR_POLICY_SHA256 = "' + REPAIR_POLICY_SHA256 + '"\n').encode("ascii")
+    require(validator.count(pin) == 1, "Repair validator policy pin differs")
+    template = validator.replace(pin, b'REPAIR_POLICY_SHA256 = "<repair-policy-sha256>"\n')
+    require(sha256(template).hexdigest() == repair_policy["validator_template_sha256"],
+            "Repair validator template differs")
+    delta = {"added": sorted(set(historical["added"]) | set(repaired["added"])),
+             "edited": sorted((set(historical["edited"]) | set(repaired["edited"])) -
+                              set(historical["added"])),
+             "deleted": [], "generated": sorted(p for p in active if current[p] != expected[p])}
     return {
         "schema": SCHEMA, "status": "PASS_SOURCE_SCOPE_ONLY",
         "checked_commit": head, "checked_tree": combined.value(repo, "rev-parse", head + "^{tree}"),
         "base": BASE, "base_tree": BASE_TREE, "direct_parent": DIRECT, "direct_tree": DIRECT_TREE,
-        "path_policy": POLICY_SHA256, "delta": delta, "paper_archive": archive,
+        "path_policy": REPAIR_POLICY_SHA256, "delta": delta, "paper_archive": archive,
         "manifest_sha256": sha256(git(repo, "cat-file", "blob", current[combined.MANIFEST][2])).hexdigest(),
         "canonical_product_count": len(active), "unchanged_historical_product_count": 4,
         "preserved_matching_registered_shards": len(REGISTERED_SHARDS),

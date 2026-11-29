@@ -1,0 +1,27 @@
+{
+  "schema": "RHRC_INTEGRATED_PROOF_STACK_REPAIR_POLICY_V1",
+  "base": "39a1a01ede45249d5cb6815b70a46689e66924d9",
+  "tree": "e360dc4a578b164a54b0d624bc3baf90a1c2b906",
+  "blobs": {
+    ".github/workflows/direct-arithmetic-window-review.yml": "5d86e8022b9d3e5bbbc6654b72361736a3f83134",
+    ".github/workflows/documentation.yml": "392b45453fdd0d20b95505ca6ecf0a0d86969763",
+    ".github/workflows/native-three-proof-frontier.yml": "d14310a67baf613bdf259f419e40e05a05a78169",
+    "research/RHRC/graph/FILE_CLASSES.json": "a242d12c25bb4e73ad9e98fad972409555274881",
+    "research/RHRC/integration/documentation_combined/test_merge_all_scope.py": "55fb8db2900f4e5e3bb2bebaa953e5122d6d51c6",
+    "research/RHRC/integration/opica_composition/cli.py": "d206b1416ca80f74a36f86e9d61d81e03d425bc1",
+    "research/RHRC/integration/opica_composition/config.py": "f03be056eac419ff9e49406ab9771e2f7201f945",
+    "research/RHRC/integration/opica_composition/qualification.py": "47653bb79a270ac0e3104f16e18ce3461706332a",
+    "research/RHRC/integration/opica_composition/tests/test_cli.py": "86636bba49a96844d093d1f53d40a95c3c2618dc",
+    "research/RHRC/integration/opica_round4/math_gate.py": "66616d2664b0cca7aad59ee459da6a992d7c7ebc",
+    "verification/direct-arithmetic-window/controls.py": "c21e4e1317fc29be18ee92e0227830d5915b2dd5",
+    "verification/direct-arithmetic-window/routes.py": "2b4d8e9aea2182ba58891a4550c7dae848d6f618",
+    "verification/direct-arithmetic-window/stage.py": "8215c6317679f6e5108fc2434e7b45c76aa86e6b",
+    "verification/native-three-proof/controls.py": "c1cbd60155b1f08e4d8acae5faf4450d2b6632ef",
+    "verification/native-three-proof/evidence.py": "fcc6bee4c4ad2b33b8f0e73ad2fa2831d16653ea",
+    "verification/native-three-proof/ExpectedTypes.lean": "d76fb739525e39e4e6e12b4f817da24f51bf5ca3",
+    "verification/native-three-proof/frontier.py": "5aad9e24b63ef2b3555c7539205997c1c7b89369",
+    "verification/native-three-proof/PoleDataControls.lean": "711ac255955354048bb71bb5312c385b7f9a9cf3",
+    "verification/native-three-proof/source_policy.py": "4c886c8bb27f3cdb5e98a1ae6e6088a7c4e0ffde"
+  },
+  "validator_template_sha256": "949b1021dc732638079f02194e4e87335995530bdd55681b676537c2fa7fd43a"
+}

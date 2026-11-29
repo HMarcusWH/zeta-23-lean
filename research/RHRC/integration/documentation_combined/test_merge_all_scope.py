@@ -90,6 +90,24 @@ class IntegratedScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(Exception, "authored path seal"):
             self.inspect()
 
+    def test_repair_successor_is_exact_and_preserves_all_other_paths(self):
+        original = {**{p: row("1") for p in scope.REPAIR_EDITED},
+                    "Lean/Production.lean": row("3"), **{p: row("4") for p in self.active | self.frozen}}
+        current = {**original, **{p: row("2") for p in scope.REPAIR_EDITED | {scope.REPAIR_POLICY}}}
+        policy = {"schema": scope.REPAIR_POLICY_SCHEMA, "base": scope.REPAIR_BASE,
+                  "tree": scope.REPAIR_TREE, "blobs": {p: current[p][2] for p in scope.REPAIR_EDITED-{scope.VALIDATOR}},
+                  "validator_template_sha256": "8"*64}
+        scope.classify_repair(original, current, self.active, policy)
+        for p in ("Lean/Production.lean", min(scope.REGISTERED_SHARDS), min(self.frozen)):
+            with self.subTest(path=p), self.assertRaisesRegex(Exception, "protected repair"):
+                scope.classify_repair(original, dict(current, **{p: row("9")}), self.active, policy)
+        with self.assertRaisesRegex(Exception, "Unsealed repair"):
+            scope.classify_repair(original, dict(current, **{min(scope.REPAIR_EDITED-{scope.VALIDATOR}): row("9")}), self.active, policy)
+        missing = dict(current)
+        missing.pop(scope.REPAIR_POLICY)
+        with self.assertRaisesRegex(Exception, "inventory differs"):
+            scope.classify_repair(original, missing, self.active, policy)
+
 
 if __name__ == "__main__":
     unittest.main()
