@@ -1,6 +1,6 @@
 {
-  "base": "944b8d2e5e4e22fadae74f5798e7313ea5352e2e",
-  "base_tree": "9ad839570a188708e7079a56dc230cc9a7116ede",
+  "base": "e8626e4f5545951d74d32d2efa1f8032b25b5b74",
+  "base_tree": "4b630291ca8bcdc911ca173860c18f4cb706dba7",
   "compact_policy_sha256": "33a7ec71f26356bbf3f118a28982322682b4ccfe0e56d108211a4da3c487f972",
   "delta": [
     {
@@ -207,10 +207,10 @@
       "status": "M"
     },
     {
-      "git_blob": "4b880783188c313247b8b25c660f69141eb7ae7b",
+      "git_blob": "736ae2fc37fa096c070ae76385b3c35027ef045f",
       "path": "research/RHRC/integration/documentation_combined/native_window_scope.py",
       "preimage": null,
-      "sha256": "9001df64adb4b288d91206083e3b9a905ffa96b9a0319a2f4d0012b080759e92",
+      "sha256": "bc75e96cff05b0b69d056b084278b9ae2047ab33b4eb9a068da4f524a260a847",
       "status": "A"
     },
     {
@@ -333,10 +333,10 @@
       "status": "A"
     },
     {
-      "git_blob": "97400c309aa31663ce0bcc55449c7afd225ed6d6",
+      "git_blob": "246fe5f1647bec4144dad710a7668c01a4886ea9",
       "path": "verification/native-three-proof/source_policy.py",
       "preimage": null,
-      "sha256": "aa4d19b74b4cb64cd1b0058efe6eb533d9ab887b1f715fd4efa8e0695f2411a3",
+      "sha256": "2a239df36af8841da3c736cffdbc7434f9d24c2d0b443c28f1f85cafed6e2f2a",
       "status": "A"
     }
   ],
