@@ -44,7 +44,9 @@ example (p : ℂ) :
   refine ⟨hValue, ?_, ?_⟩
   · intro hA
     have h₀ : Tendsto F (𝓝[≠] p) (𝓝 0) := by
-      simpa only [hValue] using tendsto_inf_left hA.continuousAt.tendsto
+      have hLim : Tendsto F (𝓝[≠] p) (𝓝 (F p)) :=
+        hA.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+      simpa only [hValue] using hLim
     have h₁ : Tendsto F (𝓝[≠] p) (𝓝 1) := tendsto_const_nhds.congr' hPunctured.symm
     exact zero_ne_one (tendsto_nhds_unique h₀ h₁)
   · have hEq := toMeromorphicNFAt_eventuallyEq_nhds_congr hPunctured
@@ -59,7 +61,9 @@ example (p r : ℂ) :
   have hFactor : Tendsto (fun w : ℂ => w - p) (𝓝[≠] p) (𝓝 0) := by
     have hC : ContinuousAt (fun w : ℂ => w - p) p :=
       continuousAt_id.sub continuousAt_const
-    simpa only [sub_self] using tendsto_inf_left hC.tendsto
+    have hLim : Tendsto (fun w : ℂ => w - p) (𝓝[≠] p) (𝓝 (p - p)) :=
+      hC.tendsto.mono_left nhdsWithin_le_nhds
+    simpa only [sub_self] using hLim
   have h₀ : Tendsto (fun w => (w - p) * ((w - p) * (1 : ℂ) / (w - p) ^ 2))
       (𝓝[≠] p) (𝓝 0) := by simpa only [zero_mul] using hFactor.mul h
   have h₁ : Tendsto (fun w => (w - p) * ((w - p) * (1 : ℂ) / (w - p) ^ 2))
@@ -70,7 +74,7 @@ example (p r : ℂ) :
   exact zero_ne_one (tendsto_nhds_unique h₀ h₁)
 
 example (r : ℂ → ℂ) : (-(1 : ℂ)) ∉ shiftedPoleSet r 2 := by
-  simp [shiftedPoleSet]
+  norm_num [shiftedPoleSet]
 
 example : (1 : ℂ) ∈ shiftedPoleSet (fun _ => 1) 2 := by
   simp [shiftedPoleSet]

@@ -93,6 +93,28 @@ class ReceiptControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong alternate route"):
             evidence.check_files(self.folder, "alternate", "windows")
 
+    def test_actual_terminal_comparator_sequence(self):
+        markers = ["Running nanoda kernel on solution", "nanoda kernel accepts the solution",
+                   "Running Lean default kernel on solution", "Lean default kernel accepts the solution",
+                   "Your solution is okay!", "Exit status: 0"]
+        for route, solution, theorem in (
+            ("windows", "NativeWindowsSolution", "compact_windows_rh"),
+            ("displacement", "NativeDisplacementSolution", "compact_displacement_rh"),
+        ):
+            export = f"Exporting #[Quot, {theorem}, propext] from {solution}"
+            lines = [export, *markers]
+            evidence.check_terminal_comparator("\n".join(lines), route)
+            for index in range(len(lines)):
+                with self.subTest(route=route, missing=index), self.assertRaises(ValueError):
+                    evidence.check_terminal_comparator("\n".join(lines[:index]+lines[index+1:]), route)
+            for bad in (list(reversed(lines)), lines+[markers[-2]], lines+["nanoda kernel rejected the solution"],
+                        lines+["Exit status: 1"], [*lines[:1], *markers[2:4], *markers[:2], *markers[4:]]):
+                with self.assertRaises(ValueError):
+                    evidence.check_terminal_comparator("\n".join(bad), route)
+            with self.assertRaises(ValueError):
+                evidence.check_terminal_comparator("\n".join(lines),
+                    "displacement" if route == "windows" else "windows")
+
 
 class SourceControls(unittest.TestCase):
     def setUp(self):

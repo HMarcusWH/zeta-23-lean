@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import uuid
 
@@ -142,11 +143,37 @@ def check_files(directory, phase, route):
         commands = (directory / "commands.log").read_text().splitlines()
         require(sum(command in line for line in commands) == 1, "wrong alternate route command")
         log = (directory / "terminal-comparator.log").read_text()
-        first = log.find("Running nanoda kernel on solution")
-        next_kernel = log.find("Running Lean default kernel on solution", first + 1)
-        done = log.find("Your solution is okay!", next_kernel + 1)
-        require(0 <= first < next_kernel < done and log.count("Your solution is okay!") >= 2,
-                "missing exact terminal comparator results")
+        check_terminal_comparator(log, route)
+
+
+def check_terminal_comparator(log, route):
+    """Match actual terminal output, not wrapper grep echoes or preflight."""
+    route_spec(route)
+    solution, theorem = {
+        "windows": ("NativeWindowsSolution", "compact_windows_rh"),
+        "displacement": ("NativeDisplacementSolution", "compact_displacement_rh"),
+    }[route]
+    lines = [line.strip() for line in log.splitlines()]
+    exports = [i for i, line in enumerate(lines)
+               if re.fullmatch(r"Exporting #\[.*\b" + theorem + r"\b.*\] from " + solution, line)]
+    require(len(exports) == 1, "missing or substituted terminal export")
+    markers = [
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!",
+        "Exit status: 0",
+    ]
+    positions = []
+    for marker in markers:
+        hits = [i for i, line in enumerate(lines) if line == marker]
+        require(len(hits) == 1, "missing or duplicate exact terminal comparator result: " + marker)
+        positions.append(hits[0])
+    require(exports[0] < positions[0] and positions == sorted(positions),
+            "terminal comparator results out of order")
+    require(not any(re.search(r"kernel rejected the solution|Illegal axiom detected|Exit status: [1-9]", line)
+                    for line in lines), "terminal comparator reported rejection")
 
 
 def receipt(phase, route, directory, head):

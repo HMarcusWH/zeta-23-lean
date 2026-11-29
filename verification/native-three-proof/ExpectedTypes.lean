@@ -8,6 +8,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter MeasureTheory Set
+open scoped Topology
 open Zeta23 Zeta23.EF
 open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
 open Zeta23.OPICATerminal.LiteralRampBound
