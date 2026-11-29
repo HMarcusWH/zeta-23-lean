@@ -67,6 +67,10 @@ def roots : List Root := [
   root `Zeta23.OPICATerminal.general_positive_energy_window_holder
     `Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow
     [`Zeta23.OPICATerminal.generalPositiveWindowEnergy] false false,
+  root `Zeta23.OPICATerminal.shifted_windowHypU_of_cofinal_general_energy
+    `Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow
+    [`Zeta23.OPICATerminal.general_positive_energy_window_one,
+      `Zeta23.OPICATerminal.general_positive_energy_window_holder] false false,
   root `Zeta23.OPICATerminal.Weighted.eventual_general_weighted_energy_growth_of_right_zero
     `Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth
     [`Deduction.landau_window,

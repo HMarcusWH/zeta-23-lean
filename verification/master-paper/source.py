@@ -23,6 +23,8 @@ MATH = {
     "Zeta23/RHReference/NativeDirect/GeneralizedWindowSupply.lean",
 }
 REPAIR = {
+    ".github/workflows/compact-window-review.yml":
+        "58defbc9099c5a2ec11f684f892edf8f8e5c5077",
     "Zeta23/OPICATerminal/Analytic/Weighted/PolarToPoleData.lean":
         "9142ce2f7ebc550d425d2246ccbdd2d717e2ee65",
 }

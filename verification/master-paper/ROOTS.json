@@ -14,6 +14,10 @@
       "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow"
     },
     {
+      "declaration": "Zeta23.OPICATerminal.shifted_windowHypU_of_cofinal_general_energy",
+      "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow"
+    },
+    {
       "declaration": "Zeta23.OPICATerminal.Weighted.eventual_general_weighted_energy_growth_of_right_zero",
       "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth"
     },

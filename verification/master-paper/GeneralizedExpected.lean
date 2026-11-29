@@ -203,3 +203,12 @@ theorem check_exists_uniform_literal_rate_transfer_constant :
           |literalG (Y ^ u)| ≤ K * Y ^ (u * (1 / 2 + ε)) *
             (1 + generalWeightedEnergy d p L Y) ^ (u / (p * L)) :=
   @exists_uniform_literal_rate_transfer_constant
+
+-- The generalized subwindow estimate supplies the original shifted Landau contract.
+theorem check_shifted_windowHypU_of_cofinal_general_energy :
+    ∀ {f : ℝ → ℝ} {b p L c θ h : ℝ},
+      (∀ u v : ℝ, 0 < u → ContinuousOn f (Icc u v)) →
+      1 ≤ p → 1 < c → c < L → 1 / 2 < θ → h < p * c * (θ - 1 / 2) →
+      (∀ B : ℝ, ∃ Y : ℝ, max B 2 ≤ Y ∧ generalPositiveWindowEnergy f p L Y ≤ Y ^ h) →
+      Deduction.WindowHypU (fun u => Real.exp (-b * u) * f (Real.exp u)) (θ - b) (L / c - 1) :=
+  @shifted_windowHypU_of_cofinal_general_energy
