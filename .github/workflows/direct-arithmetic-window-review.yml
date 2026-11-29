@@ -60,9 +60,8 @@ jobs:
           out="$RUNNER_TEMP/direct-window-source/evidence/source-preflight"
           mkdir -p "$out"
           python3 --version | tee "$out/python-version.txt"
-          python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check \
-            | tee "$out/source-scope.json"
-          python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check-classification \
+          python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/source-scope.json"
+          python3 -B -c 'import json,subprocess,sys; from research.RHRC.integration.opica_composition.cli import classification_command; subprocess.run(classification_command(json.load(open(sys.argv[1]))),check=True)' "$out/source-scope.json" \
             | tee "$out/classification.json"
       - name: Acquire pinned original source and measure the exact full closure
         shell: bash

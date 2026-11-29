@@ -151,6 +151,41 @@ def exact_bytes(repo, path, inventory, development=False):
     return raw
 
 
+# Exact native-only additions from the reviewed master stack. The original
+# OWNERSHIP.json remains the frozen 27-duplicate contract.
+NATIVE_ONLY_ANALYTIC = {
+    "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergySharpness": "ba0083b4525cd4d8866a1ff96709dfae4d954cf2",
+    "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow": "41739c136d0729b729b1b74a5860536b442dd6f0",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.AbelNormalization": "c3b3ef1de8952fdab3adf87f251a8dc167966a06",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.DisplacementBound": "757df8de1fb07d834bfa46cda6885c3c58e203f7",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.ExplicitFormula": "4d61d3a0e77bd1770091d16747e380504637e4a3",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.ExponentialAutocorrelation": "d98805ad85c39092756f31bac33c181a11d02851",
+    "Zeta23.OPICATerminal.Analytic.LiteralRampBound.ExponentialTest": "86cbdf8328abc88da8f388dd24429cabc9cd1c38",
+    "Zeta23.OPICATerminal.Analytic.PositiveEnergyWindow": "f36c2dd793e373ca213d3e5a1b6b080297c3e43d",
+    "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper": "05d791a50beb569aea6cedb29f83cf5f7a26f101",
+    "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth": "95550f2828e466bb77bcbfd01e97f39b1cccffbf",
+    "Zeta23.OPICATerminal.Analytic.Weighted.PolarToPoleData": "0c72454f30187b782368d6a822bb71431c2f35d9",
+    "Zeta23.OPICATerminal.Analytic.Weighted.PrimeErrorSource": "4f32eaa8285a24e971548bc683b2cd543a2929fc",
+    "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement": "b0f817e9ea4f1b229373c4c368b01b3ab04bb9fa",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedArithmeticUpper": "81c442f554bafe1f662e864be04ebe9ccc857a31",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedEnergyInvariant": "644de0c24bdcf0200b0fa7c58557f2949971e295",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedGrowth": "9fff95b90722a562c2be2d91306561bd2857a90f",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedPoleData": "6d8e3818245f7e30bec0fa61cadded5b44204120",
+}
+INTEGRATED_POLICY = "research/RHRC/integration/documentation_combined/MERGE_ALL_SCOPE.json"
+
+
+def check_analytic_population(owners, native_analytic, native_tree):
+    expected_native = set(NATIVE_ONLY_ANALYTIC) if INTEGRATED_POLICY in native_tree else set()
+    require(set(owners).isdisjoint(expected_native) and
+            native_analytic == set(owners) | expected_native,
+            "incomplete native analytic ownership map")
+    for name in sorted(expected_native):
+        require(native_tree.get(module_path(name)) == ("100644", NATIVE_ONLY_ANALYTIC[name]),
+                "unreviewed native-only analytic source: " + name)
+    return expected_native
+
+
 def owner_map(repo, original, native_tree, original_tree, development):
     data = read_json(HERE / "OWNERSHIP.json")
     require(data["schema"] == "DIRECT_WINDOW_OWNERSHIP_V1", "ownership schema")
@@ -168,7 +203,10 @@ def owner_map(repo, original, native_tree, original_tree, development):
         owners[n] = row
     native_analytic = {str(p.relative_to(repo)).removesuffix(".lean").replace("/", ".")
                        for p in (repo / "Zeta23/OPICATerminal/Analytic").rglob("*.lean")}
-    require(set(owners) == native_analytic, "incomplete native analytic ownership map")
+    native_only = check_analytic_population(owners, native_analytic, native_tree)
+    for name in sorted(native_only):
+        raw = exact_bytes(repo, module_path(name), native_tree, development)
+        require(blob(raw) == NATIVE_ONLY_ANALYTIC[name], "native-only analytic bytes changed: " + name)
     return owners
 
 

@@ -105,6 +105,11 @@ class SourceControls(unittest.TestCase):
         legacy, direct = routes.profile(), routes.profile("displacement")
         routes.validate_source_policy(child, source, legacy)
         routes.validate_source_policy(child, source, direct)
+        integrated = dict(child, schema="RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1")
+        for profile in (legacy, direct):
+            routes.validate_source_policy(integrated, source, profile)
+            with self.assertRaisesRegex(ValueError, "different head/tree"):
+                routes.validate_source_policy(dict(integrated, checked_tree="wrong"), source, profile)
         parent = dict(child, schema="RHRC_DIRECT_WINDOW_SOURCE_INSPECTION_V1")
         routes.validate_source_policy(parent, source, legacy)
         with self.assertRaisesRegex(ValueError, "wrong candidate source policy"):
@@ -115,6 +120,23 @@ class SourceControls(unittest.TestCase):
         self.assertEqual(argv[2:5], ["-m", "research.RHRC.integration.opica_composition.cli", "check-descendant"])
         self.assertNotIn("direct_displacement_scope", " ".join(map(str, argv)))
         self.assertEqual(legacy["terminal"], "Zeta23.RHReference.riemannHypothesis_direct_arithmetic_windows")
+
+    def test_integrated_analytic_ownership_population(self):
+        owners = {row["native_module"] for row in stage.read_json(HERE / "OWNERSHIP.json")["owners"]}
+        extra = set(stage.NATIVE_ONLY_ANALYTIC)
+        tree = {stage.INTEGRATED_POLICY: ("100644", "fixture"),
+                **{stage.module_path(name): ("100644", sha)
+                   for name, sha in stage.NATIVE_ONLY_ANALYTIC.items()}}
+        self.assertEqual(len(owners), 27)
+        self.assertEqual(len(extra), 17)
+        self.assertEqual(stage.check_analytic_population(owners, owners, {}), set())
+        self.assertEqual(stage.check_analytic_population(owners, owners | extra, tree), extra)
+        for changed in (owners, owners | extra | {"Zeta23.OPICATerminal.Analytic.Unreviewed"}):
+            with self.assertRaisesRegex(ValueError, "incomplete native analytic ownership"):
+                stage.check_analytic_population(owners, changed, tree)
+        first = stage.module_path(sorted(extra)[0])
+        with self.assertRaisesRegex(ValueError, "unreviewed native-only"):
+            stage.check_analytic_population(owners, owners | extra, dict(tree, **{first: ("100644", "wrong")}))
 
     def test_displacement_comparator_target_and_policy_are_fixed(self):
         selected = routes.profile("displacement")

@@ -154,6 +154,7 @@ def validate_source_policy(value, source, selected):
     schemas = {"RHRC_DIRECT_WINDOW_SOURCE_INSPECTION_V1", "RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1"}
     if not selected["legacy"]:
         schemas = {"RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1"}
+    schemas.add("RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1")
     require(value.get("schema") in schemas and value.get("status") == "PASS_SOURCE_SCOPE_ONLY",
             "wrong candidate source policy for verification route")
     require((value.get("checked_commit"), value.get("checked_tree")) == (source["head"], source["tree"]),
