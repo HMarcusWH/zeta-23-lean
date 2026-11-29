@@ -169,9 +169,8 @@ def classify_repair(original, current, active, policy):
             "deleted": [], "generated": sorted(changed & mutable)}
 
 
-def inspect_committed_tree(repo=combined.REPO):
-    repo = combined.unlinked(repo).resolve()
-    head = combined.value(repo, "rev-parse", "HEAD")
+def _inspect_integrated_tree(repo, head):
+    """Historical V1/V1 repair inspection on an explicit immutable tree."""
     for parent in (DIRECT, BASE):
         git(repo, "merge-base", "--is-ancestor", parent, head)
     expected, active, archive = baseline(repo)
@@ -215,6 +214,24 @@ def inspect_committed_tree(repo=combined.REPO):
         "proof_acceptance": False, "independent_approval": False, "canonical_admission": False,
         "RH": "OPEN", "C1": "OPEN", "Step4": "OPEN",
     }
+
+
+def inspect_committed_tree(repo=combined.REPO):
+    repo = combined.unlinked(repo).resolve()
+    head = combined.value(repo, "rev-parse", "HEAD")
+    # Dispatch by authenticated ancestry, not a mutable policy marker. A
+    # descendant cannot regain the historical scope by removing its new seal.
+    import subprocess
+    from . import maintenance_scope
+    result = subprocess.run(["git", "--no-replace-objects", "-C", str(repo),
+                             "merge-base", "--is-ancestor", maintenance_scope.BASE, head],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    require(result.returncode in (0, 1), "Cannot authenticate maintenance ancestry")
+    if result.returncode == 0:
+        return maintenance_scope.inspect(repo, head)
+    require(maintenance_scope.POLICY not in tree(repo, head),
+            "Unreviewed maintenance marker on historical source")
+    return _inspect_integrated_tree(repo, head)
 
 
 def validate_descendant(repo=combined.REPO, *, require_clean=False):

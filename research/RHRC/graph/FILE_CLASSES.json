@@ -36,6 +36,24 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "research_archive_2026_11_29_papers",
+      "pattern": "\\A(?:papers/2026-11-29/Paper_XXXIII_Compact_Arithmetic_and_Native_Terminal_Closure_v0_2_1_PROOFREAD_CANDIDATE\\.pdf|papers/2026-11-29/Paper_XXXII_Principal_Character_Arithmetic_Supply_Terminal_Composition_v0_3_1_PROOFREAD_CANDIDATE\\.pdf|papers/2026-11-29/Paper_XXXIV_Fixed_Twist_Positive_Energy_Zero_Confinement_v1_0_1_PROOFREAD\\.pdf|papers/2026-11-29/Paper_XXXI_Both_Parity_Power_Comparison_Cofinal_Moment_Slice_Closure_v0_3_1_PROOFREAD\\.pdf|papers/2026-11-29/Paper_XXXV_Compact_Weil_Tests_Weighted_Literal_Rate_Transfer_v1_0_1_PROOFREAD\\.pdf|papers/2026-11-29/Paper_XXX_Literal_Prime_Ramp_Normalization_Positive_Energy_Localization_v0_3_1_PROOFREAD\\.pdf)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "research_archive_2026_11_29_manifest",
+      "pattern": "\\A(?:papers/2026-11-29/MANIFEST\\.json|research/RHRC/integration/documentation_combined/MAINTENANCE_SCOPE_2026_11_30\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "post331_maintenance_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/maintenance_relay\\.py|research/RHRC/integration/documentation_combined/maintenance_scope\\.py|research/RHRC/integration/documentation_combined/test_maintenance_scope\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "master_paper_math",
       "pattern": "\\A(?:Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergySharpness\\.lean|Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergyWindow\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialAutocorrelation\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedArithmeticUpper\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedGrowth\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/RegionalDisplacement\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedEnergyInvariant\\.lean|Zeta23/RHReference/NativeDirect/GeneralizedLiteralRateTransfer\\.lean|Zeta23/RHReference/NativeDirect/GeneralizedRateTransfer\\.lean|Zeta23/RHReference/NativeDirect/GeneralizedWindowSupply\\.lean)\\Z",
       "file_class": "LEAN_SOURCE",
