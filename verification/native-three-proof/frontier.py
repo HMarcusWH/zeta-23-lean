@@ -73,6 +73,10 @@ def main():
     if phase == "verify":
         locked = json.loads(receipt.read_bytes())
         compact = (out / "compact" / "source.json").read_bytes()
+        from source_policy import integrated_source, NATIVE_STACK
+        integrated = integrated_source(Path.cwd(), head)
+        require(locked.get("projection_head") == (NATIVE_STACK if integrated is not None else None),
+                "native projection identity changed")
         require(locked["schema"] == "NATIVE_RATE_TRANSFER_FRONTIER_V1" and locked["head"] == head
                 and locked["tree"] == git("rev-parse", head + "^{tree}").decode().strip()
                 and locked["compact_input_sha256"] == sha(compact)
@@ -86,7 +90,10 @@ def main():
     compact = (out / "compact" / "source.json").read_bytes()
     require(json.loads(compact)["head"] == BASE and json.loads(compact)["tree"] == TREE,
             "compact input receipt differs")
-    changes = git("diff", "--name-status", "--no-renames", BASE, head, "--", "Zeta23").decode()
+    from source_policy import integrated_source, NATIVE_STACK
+    integrated = integrated_source(Path.cwd(), head)
+    projection = NATIVE_STACK if integrated is not None else head
+    changes = git("diff", "--name-status", "--no-renames", BASE, projection, "--", "Zeta23").decode()
     for row in changes.splitlines():
         status, name = row.split("\t")
         path = Path(name)
@@ -94,8 +101,9 @@ def main():
                 f"unsafe overlay path: {name}")
         mode = git("ls-tree", head, "--", name).split(None, 1)[0]
         require(mode == b"100644", f"unexpected source mode: {name}")
-        raw = git("show", f"{head}:{name}")
-        require(path.read_bytes() == raw, f"working source differs: {name}")
+        raw = git("show", f"{projection}:{name}")
+        require(git("show", f"{head}:{name}") == raw and path.read_bytes() == raw,
+                f"projected source differs from integrated checkout: {name}")
         target = stage / path
         if status == "M":
             require(name in REFACTORED and target.read_bytes() == git("show", f"{BASE}:{name}"),
@@ -111,6 +119,8 @@ def main():
     data = {"schema": "NATIVE_RATE_TRANSFER_FRONTIER_V1", "head": head,
             "tree": git("rev-parse", head + "^{tree}").decode().strip(),
             "compact_input_sha256": sha(compact), "files": inventory(stage)}
+    if integrated is not None:
+        data["projection_head"] = projection
     receipt.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 

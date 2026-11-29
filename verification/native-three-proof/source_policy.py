@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -57,8 +58,49 @@ def tracked_file(repo, revision, name):
     return row[2]
 
 
+INTEGRATED_ANCHOR = "39a1a01ede45249d5cb6815b70a46689e66924d9"
+NATIVE_STACK = "b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2"
+NATIVE_STACK_TREE = "75991d9af7dbf45da720825237cb7e6aec1bc9ac"
+
+
+def integrated_source(repo, head):
+    """Authenticate the integrated checkout; historical source locks stay untouched."""
+    repo = Path(repo)
+    marker = repo / "research/RHRC/integration/documentation_combined/MERGE_ALL_SCOPE.json"
+    env = {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1"}
+    present = subprocess.run(["git", "-C", str(repo), "cat-file", "-e", INTEGRATED_ANCHOR+"^{commit}"],
+                             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if present.returncode:
+        require(not marker.exists(), "Integrated anchor unavailable; refusing historical fallback")
+        return None
+    ancestry = subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor",
+                               INTEGRATED_ANCHOR, head], env=env)
+    require(ancestry.returncode in (0, 1), "Cannot authenticate integrated ancestry")
+    if ancestry.returncode:
+        require(not marker.exists(), "Unreviewed integrated source epoch")
+        return None
+    require(git(repo, "rev-parse", "HEAD").decode().strip() == head, "candidate head differs")
+    require(git(repo, "rev-parse", NATIVE_STACK+"^{tree}").decode().strip() == NATIVE_STACK_TREE,
+            "native projection tree differs")
+    raw = subprocess.check_output([sys.executable, "-B", "-m",
+        "research.RHRC.integration.documentation_combined.merge_all_scope", "--check"], cwd=repo, env=env)
+    result = json.loads(raw)
+    require(result["schema"] == "RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1"
+            and result["status"] == "PASS_SOURCE_SCOPE_ONLY" and result["checked_commit"] == head
+            and result["checked_tree"] == git(repo, "rev-parse", head+"^{tree}").decode().strip(),
+            "integrated source policy differs")
+    return result
+
+
 def validate(repo, head, base=PIN, tree=TREE, *, check_worktree=True):
+    repo = Path(repo)
     require(re.fullmatch(r"[0-9a-f]{40}", head), "invalid candidate commit")
+    if base == PIN and tree == TREE:
+        integrated = integrated_source(repo, head)
+        if integrated is not None:
+            return {"base": PIN, "base_tree": TREE, "projection_head": NATIVE_STACK,
+                    "generated": integrated["delta"]["generated"],
+                    "authored_paths": sorted(set(integrated["delta"]["added"]+integrated["delta"]["edited"]))}
     require(git(repo, "rev-parse", "HEAD").decode().strip() == head, "candidate head differs")
     require(git(repo, "rev-parse", f"{base}^{{tree}}").decode().strip() == tree,
             "compact source tree differs")

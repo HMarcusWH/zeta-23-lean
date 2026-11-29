@@ -55,7 +55,7 @@
     },
     {
       "id": "integrated_proof_stack_manifests",
-      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/MERGE_ALL_SCOPE\\.json|verification/master-paper/ROOTS\\.json)\\Z",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/MERGE_ALL_SCOPE\\.json|research/RHRC/integration/documentation_combined/MERGE_ALL_REPAIR_SCOPE\\.json|verification/master-paper/ROOTS\\.json)\\Z",
       "file_class": "EXTERNAL_SOURCE_MANIFEST",
       "trust_zone": "AUDIT_ONLY"
     },
