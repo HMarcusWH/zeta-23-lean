@@ -82,6 +82,12 @@ jobs:
             *) exit 2 ;;
           esac
           printf '%s\n' "${roots[@]}" > "$out/targets.txt"
+          if [[ "$LANE" == weighted ]]; then
+            lake build "$prefix.Weighted.WeightedPoleData" 2>&1 | tee "$out/preflight.log"
+          elif [[ "$LANE" == terminals ]]; then
+            lake build Zeta23.OPICATerminal.PowerDetectorSupply \
+              "$prefix.Weighted.WeightedPoleData" 2>&1 | tee "$out/preflight.log"
+          fi
           /usr/bin/time -v lake build "${roots[@]}" 2>&1 | tee "$out/build.log"
           if [[ "$LANE" == weighted ]]; then
             lake env lean "$GITHUB_WORKSPACE/verification/native-three-proof/PoleDataControls.lean" \

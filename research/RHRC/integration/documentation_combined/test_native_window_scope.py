@@ -14,11 +14,14 @@ class NativeWindowScopeTests(unittest.TestCase):
     def setUp(self):
         self.base = {name: row() for name in scope.EDITED}
         self.base.update({"historical.lean": row(), "active.json": row(), "frozen.json": row()})
+        self.base[scope.RESTORED_ZERO_CONVERSION] = row()
         self.original_base = dict(self.base)
         self.original = {**self.original_base, "candidate.lean": row()}
         self.original["historical.lean"] = row("2" * 40)
+        self.original[scope.RESTORED_ZERO_CONVERSION] = row("2" * 40)
         self.current = dict(self.original)
         self.current.update({name: row("3" * 40) for name in scope.ADDED | scope.EDITED})
+        self.current[scope.RESTORED_ZERO_CONVERSION] = self.base[scope.RESTORED_ZERO_CONVERSION]
         self.active = {"active.json"}
 
     def inspect(self):
@@ -56,6 +59,18 @@ class NativeWindowScopeTests(unittest.TestCase):
     def test_rejects_frozen_product_edits(self):
         self.current["frozen.json"] = row("4" * 40)
         with self.assertRaisesRegex(Exception, "authored source delta"):
+            self.inspect()
+
+    def test_rejects_unrestored_historical_zero_conversion(self):
+        key = scope.RESTORED_ZERO_CONVERSION
+        self.current[key] = self.original[key]
+        with self.assertRaisesRegex(Exception, "retain its original blob"):
+            self.inspect()
+
+    def test_rejects_changed_base_origin_even_when_candidate_matches(self):
+        key = scope.RESTORED_ZERO_CONVERSION
+        self.current[key] = self.base[key] = row("6" * 40)
+        with self.assertRaisesRegex(Exception, "retain its original blob"):
             self.inspect()
 
     def test_rejects_mode_and_object_kind_changes(self):

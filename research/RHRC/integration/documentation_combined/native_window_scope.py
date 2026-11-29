@@ -35,7 +35,11 @@ WORKFLOWS = {
     ".github/workflows/native-three-proof-review.yml",
 }
 ADDED = {VALIDATOR, TEST}
-EDITED = {combined.CLI, combined.WORKFLOW, COMPACT_WORKFLOW, CLASSES, SEMANTICS}
+EDITED = {
+    combined.CLI, combined.WORKFLOW, COMPACT_WORKFLOW, CLASSES, SEMANTICS,
+    "Zeta23/OPICATerminal/PowerDetectorSupply.lean",
+}
+RESTORED_ZERO_CONVERSION = "Zeta23/ExceptionalZero/RHTerminalConfigAttempt.lean"
 
 MATH_ROLES = {
     "Zeta23/ExceptionalZero/NontrivialZeroConversion.lean": "NATIVE_STOCK_ZERO_CONVERSION_SOURCE",
@@ -57,7 +61,6 @@ MATH_ROLES = {
     "Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean": "NATIVE_WEIGHTED_DISPLACEMENT_BENCHMARK_SOURCE",
     "Zeta23/Statement/DisplacementBasics.lean": "NATIVE_DISPLACEMENT_STATEMENT_SUPPORT",
 }
-REACHABLE = {"Zeta23/ExceptionalZero/NontrivialZeroConversion.lean"}
 
 
 def exact_rules(added):
@@ -88,13 +91,11 @@ def expected_classification(repo, added):
                 for path in sorted(paths)}
 
     classes = {**old_classes, "rules": exact_rules(added) + old_classes["rules"]}
-    semantics = dict(old_semantics)
-    for key, roles in (
-        ("standalone_module_roles", module_roles(MATH_ROLES.keys() - REACHABLE)),
-        ("reachable_module_roles", module_roles(REACHABLE)),
-    ):
-        require(not roles.keys() & old_semantics[key].keys(), "Native module has a duplicate role")
-        semantics[key] = {**old_semantics[key], **roles}
+    roles = module_roles(MATH_ROLES)
+    key = "standalone_module_roles"
+    require(not roles.keys() & (old_semantics[key].keys() | old_semantics["reachable_module_roles"].keys()),
+            "Native module has a duplicate role")
+    semantics = {**old_semantics, key: {**old_semantics[key], **roles}}
     return classes, semantics
 
 
@@ -119,6 +120,13 @@ def classify(base, original_base, original, current, active):
     added = (original.keys() - original_base.keys()) | ADDED
     edited = {p for p in original.keys() & original_base.keys()
               if original[p] != original_base[p]} | EDITED
+    # Restoring the original theorem module keeps the frozen compiler dependency
+    # receipt tied to the actual declaration origins.
+    historical = original_base.get(RESTORED_ZERO_CONVERSION)
+    require(historical is not None and historical == base.get(RESTORED_ZERO_CONVERSION)
+            == current.get(RESTORED_ZERO_CONVERSION),
+            "Historical zero-conversion source must retain its original blob")
+    edited.discard(RESTORED_ZERO_CONVERSION)
     require(active.isdisjoint(added | edited), "Native authored scope overlaps generated products")
     require(current.keys() == base.keys() | added,
             "Missing, extra, deleted or renamed native-window source path")

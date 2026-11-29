@@ -14,9 +14,9 @@ TOOLCHAIN = "leanprover/lean4:v4.35.0"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 REFACTORED = {
     "Zeta23/OPICARound4/ArithmeticFrontier/ZeroFreeFloor.lean",
-    "Zeta23/ExceptionalZero/RHTerminalConfigAttempt.lean",
     "Zeta23/OPICATerminal/DisplacementGrowth.lean",
     "Zeta23/OPICATerminal/LiteralEnergyGrowth.lean",
+    "Zeta23/OPICATerminal/PowerDetectorSupply.lean",
 }
 
 

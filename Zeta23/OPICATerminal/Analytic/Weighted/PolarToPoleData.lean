@@ -19,7 +19,7 @@ theorem local_simple_pole_expansion {F : ℂ → ℂ} {z r : ℂ}
       ∀ᶠ w in 𝓝[≠] z, F w = r / (w - z) + h w := by
   classical
   let Q := Function.update (fun w => (w - z) * F w) z r
-  have hQz : Q z = r := Function.update_self z r _
+  have hQz : Q z = r := by simp [Q]
   have hn : ∀ᶠ w in 𝓝[≠] z, w ≠ z := self_mem_nhdsWithin
   have hQe : Q =ᶠ[𝓝[≠] z] fun w => (w - z) * F w := by
     filter_upwards [hn] with w hw
@@ -45,7 +45,9 @@ private theorem residue_zero_of_analyticAt {F : ℂ → ℂ} {z r : ℂ}
     (hr : Tendsto (fun w => (w - z) * F w) (𝓝[≠] z) (𝓝 r)) : r = 0 := by
   have hC : ContinuousAt (fun w => (w - z) * F w) z :=
     (continuousAt_id.sub continuousAt_const).mul hA.continuousAt
-  exact tendsto_nhds_unique hr (by simpa using tendsto_inf_left hC.tendsto)
+  have hLim : Tendsto (fun w => (w - z) * F w) (𝓝[≠] z) (𝓝 ((z - z) * F z)) :=
+    hC.tendsto.mono_left nhdsWithin_le_nhds
+  exact tendsto_nhds_unique hr (by simpa only [sub_self, zero_mul] using hLim)
 
 private theorem shifted_laplace_integrand (R : ℝ → ℝ) (b : ℝ) (s : ℂ) (u : ℝ) :
     (R u : ℂ) * cexp ((1 - (s + (b : ℂ))) * u) =
@@ -53,7 +55,9 @@ private theorem shifted_laplace_integrand (R : ℝ → ℝ) (b : ℝ) (s : ℂ) 
   have hExp : (1 - (s + (b : ℂ))) * (u : ℂ) =
       (((1 - b) * u : ℝ) : ℂ) + -s * (u : ℂ) := by
     push_cast <;> ring
-  rw [hExp, Complex.exp_add, Complex.ofReal_mul, Complex.ofReal_exp]
+  have hRealExp : cexp (((1 - b) * u : ℝ) : ℂ) = (Real.exp ((1 - b) * u) : ℂ) :=
+    (Complex.ofReal_exp _).symm
+  rw [hExp, Complex.exp_add, hRealExp, Complex.ofReal_mul]
   ring
 
 /-- In the initial convergence domain the normalized Laplace equation uses
@@ -85,7 +89,8 @@ theorem shifted_poleData_of_isPolar {R : ℝ → ℝ} {r : ℂ → ℂ}
   have hTranslation (s : ℂ) : AnalyticAt ℂ (fun w : ℂ => w + (b : ℂ)) s :=
     analyticAt_id.add analyticAt_const
   have hF₀ : MeromorphicOn F₀ D := fun s _ =>
-    (hΦM (s + (b : ℂ))).comp_analyticAt (hTranslation s)
+    (hΦM (s + (b : ℂ))).comp_analyticAt (g := fun w : ℂ => w + (b : ℂ))
+      (hTranslation s)
   have hF : MeromorphicNFOn F D := meromorphicNFOn_toMeromorphicNFOn F₀ D
   have hResidueF (z : ℂ) (hz : z ∈ D) :
       Tendsto (fun w => (w - z) * F w) (𝓝[≠] z) (𝓝 (r (z + (b : ℂ)))) := by
@@ -131,7 +136,8 @@ theorem shifted_poleData_of_isPolar {R : ℝ → ℝ} {r : ℂ → ℂ}
       refine (hA.div hLin hsbne).congr ?_
       filter_upwards [(continuousAt_id.sub continuousAt_const).eventually_ne hsbne] with z hz
       exact mul_div_cancel_left₀ (Φ z) hz
-    have hF₀A : AnalyticAt ℂ F₀ s := hΦA.comp (hTranslation s)
+    have hF₀A : AnalyticAt ℂ F₀ s :=
+      hΦA.comp (f := fun w : ℂ => w + (b : ℂ)) (hTranslation s)
     have hsD : s ∈ D := by
       change 0 < s.re
       linarith
@@ -151,7 +157,9 @@ theorem shifted_poleData_of_isPolar {R : ℝ → ℝ} {r : ℂ → ℂ}
       by_contra hr
       exact hz.2 ⟨hzD, hr⟩
     obtain ⟨H, hHA, hHe⟩ := local_simple_pole_expansion (hF hzD).meromorphicAt (hResidueF z hzD)
-    have hExt : F =ᶠ[𝓝[≠] z] H := by simpa [hr] using hHe
+    have hExt : F =ᶠ[𝓝[≠] z] H := by
+      filter_upwards [hHe] with w hw
+      simpa only [hr, zero_div, zero_add] using hw
     have hOrder := (hF hzD).meromorphicAt.meromorphicOrderAt_nonneg_iff.mpr ⟨H, hHA, hExt⟩
     exact ((hF hzD).meromorphicOrderAt_nonneg_iff_analyticAt.mp hOrder).differentiableAt.differentiableWithinAt
   · intro z hz
