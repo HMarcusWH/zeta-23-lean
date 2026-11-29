@@ -41,7 +41,8 @@ theorem eventual_general_weighted_energy_growth_of_right_zero
       ((le_max_right (1 : ℝ) (h/(p*(ρ.re-1/2)))).trans_lt hcmax)
     exact hcross.trans_eq (by ring)
   have hthreshold : 1/2 + h/(p*c) < ρ.re := by
-    have hdiv := (div_lt_iff₀ hpc).2 hhc
+    have hdiv : h/(p*c) < ρ.re-1/2 :=
+      (div_lt_iff₀ hpc).2 (by simpa [mul_comm] using hhc)
     linarith
   obtain ⟨θ, hθmax, hθρ⟩ := exists_between (max_lt_iff.mpr ⟨hbρ, hthreshold⟩)
   have hbθ : b < θ := (le_max_left _ _).trans_lt hθmax
