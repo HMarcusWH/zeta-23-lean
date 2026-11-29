@@ -1,0 +1,155 @@
+name: Native literal-window formal qualification
+
+on:
+  push:
+    branches: [qualify/native-rate-transfer-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-rate-transfer-review-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [windows, displacement]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - name: Check exact source and receipt controls
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          set -euo pipefail
+          python verification/native-three-proof/controls.py
+          python -O verification/native-three-proof/controls.py
+          bash verification/native-three-proof/run.sh --route "$ROUTE" --phase source \
+            --stage "$RUNNER_TEMP/native_epoch" --out "$RUNNER_TEMP/result" --head "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-${{ matrix.route }}-source
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+
+  proof:
+    needs: source
+    runs-on: ${{ matrix.phase == 'alternate' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [windows, displacement]
+        phase: [common, independent, alternate]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-${{ matrix.route }}-source
+          path: ${{ runner.temp }}/source-lock
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Install the real sandbox
+        if: matrix.phase == 'alternate'
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+      - name: Build, inspect and check the selected exact terminal
+        env:
+          ROUTE: ${{ matrix.route }}
+          PHASE: ${{ matrix.phase }}
+          NATIVE_THREE_PROOF_LOCKED_RECEIPT: ${{ runner.temp }}/source-lock/frontier-source.json
+        run: >
+          bash verification/native-three-proof/run.sh --route "$ROUTE" --phase "$PHASE"
+          --stage "$RUNNER_TEMP/native_epoch" --out "$RUNNER_TEMP/result" --head "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-${{ matrix.route }}-${{ matrix.phase }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+
+  aggregate:
+    if: always()
+    needs: [source, proof]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [windows, displacement]
+    steps:
+      - name: Require every formal phase to pass
+        env:
+          PHASES: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          failed = {id: row["result"] for id, row in json.loads(os.environ["PHASES"]).items()
+                    if row["result"] != "success"}
+          if failed:
+              raise SystemExit(f"Incomplete formal qualification {failed}")
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: native-${{ matrix.route }}-*
+          path: ${{ runner.temp }}/route
+          merge-multiple: false
+      - name: Validate the same-run proof packet
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: >
+          bash verification/native-three-proof/run.sh --route "$ROUTE" --phase aggregate
+          --stage "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/route" --head "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-${{ matrix.route }}-review-packet
+          path: ${{ runner.temp }}/route/review-packet.json
+          if-no-files-found: error

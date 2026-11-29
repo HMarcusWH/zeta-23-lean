@@ -1,5 +1,6 @@
 import Zeta23.OPICATerminal.DisplacementGrowth
 import Zeta23.OPICARound4.ArithmeticFrontier.CofinalMomentClosure
+import Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor
 
 /-! Supplier-free comparison of the literal energy with both native moment
 slices at the original quartic cutoff. The strip supremum need not be attained.

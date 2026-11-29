@@ -19,6 +19,38 @@ The repository also contains finite detectors, exact spectral and arithmetic
 identities, causal approximation tools, conditional criteria, counterexamples,
 and a formal research framework. Many of these results can be used independently.
 
+## Direct arithmetic-window candidate
+
+A new [direct-window route](docs/direct-arithmetic-window.md) extracts complete
+cofinal arithmetic windows from the original Alpöge development before its
+zero-exclusion consumer. It feeds those windows into the native literal energy,
+C1, and the actual generated even/odd trial contradiction. The implementation
+and its [separate verification workflow](verification/direct-arithmetic-window/README.md)
+are under validation; this new terminal has no completed independent-checker
+receipt yet. The checked compact/Perron route and its receipts above retain
+their existing scope.
+
+## Direct displacement candidate
+
+The [direct displacement route](docs/direct-displacement.md) adds a second
+consumer of those same arithmetic windows. Their energy upper bound directly
+contradicts the eventual energy growth forced by positive maximal zero
+displacement. Its conditional closure and unconditional adapter have their own
+[verification profile](verification/direct-displacement/README.md); complete
+acceptance requires a fresh receipt for that route. The finite constructions
+and both existing spectral terminal declarations remain available.
+
+| Route | Arithmetic handoff | Terminal consumer | Verification scope |
+| --- | --- | --- | --- |
+| Compact/Perron spectral | Credited fixed-strip estimate, followed by Perron | C1 and the generated pair | Existing receipt at `75c200a9` |
+| Direct-window spectral | Complete cofinal windows for literal `G` | C1 and the generated pair | Separate direct-window candidate |
+| Direct displacement | The same complete cofinal windows | Eventual energy-growth contradiction | New direct-displacement candidate |
+
+The shorter closing deduction does not itself reduce the large original
+arithmetic supplier's import closure or establish an independent arithmetic
+proof. Proof dependencies, build size, and export resources are checked
+separately.
+
 ## Choose a reading route
 
 | I want to… | Start here | Continue with |

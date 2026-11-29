@@ -1,0 +1,20 @@
+{
+  "schema": "DIRECT_DISPLACEMENT_ROUTE_V1",
+  "route": "displacement",
+  "terminal": "Zeta23.RHReference.riemannHypothesis_direct_displacement",
+  "comparison_name": "direct_displacement_rh",
+  "native_entry_modules": [
+    "Zeta23.RHReference.DirectDisplacementClosure",
+    "Zeta23WindowArithmetic.PrincipalNormalization"
+  ],
+  "terminal_entry_modules": [
+    "Zeta23.RHReference.DirectDisplacementAdapter"
+  ],
+  "root_manifest": "ROOTS.json",
+  "audit_namespace": "DirectDisplacementAudit",
+  "challenge_module": "DirectDisplacementChallenge",
+  "solution_module": "DirectDisplacementSolution",
+  "source_scope_module": "research.RHRC.integration.documentation_combined.direct_displacement_scope",
+  "shared_source_lock": "verification/direct-arithmetic-window/SOURCE_LOCK.json",
+  "acceptance_schema": "DIRECT_DISPLACEMENT_ACCEPTANCE_V1"
+}

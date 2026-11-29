@@ -328,24 +328,33 @@ def documentation_epoch(repo):
         result = subprocess.run(command, env=env, check=False, timeout=120)
         require(result.returncode in (0, 1), 'Cannot authenticate documentation ancestry')
         return result.returncode == 0
+    def has_ancestor(anchor):
+        present = subprocess.run(
+            ['git', '-C', str(repo), 'cat-file', '-e', anchor + '^{commit}'],
+            env=env, check=False, stderr=subprocess.DEVNULL, timeout=120)
+        return present.returncode == 0 and includes(anchor)
     registration = includes('f92691ef1d0cd8129e0df01cee747e5d70f939f6')
     paper = includes('b1e57c979ee75cf833c2c6587ff4049dee42a8f3')
     if registration and paper:
-        # Use the first authored compact commit. The strict repair's later
-        # generated-only successors still use the strict validator.
-        compact_anchor = 'a850078c1bef498bac68fc39af28da6d4ef8448b'
-        compact_available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
-                                             compact_anchor + '^{commit}'], env=env, check=False,
-                                            stderr=subprocess.DEVNULL, timeout=120)
-        if compact_available.returncode == 0 and includes(compact_anchor):
-            return 'compact-window'
+        direct_tip = '4fffe50f0313ebbf6b2486f44f6647647b7dff95'
+        master_tip = 'b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2'
+        if has_ancestor(direct_tip) and has_ancestor(master_tip):
+            return 'integrated-proof-stack'
+        # Select exact authored epochs before their ancestors. A generated-only
+        # strict successor is still strict; deleting a policy cannot downgrade
+        # an authenticated native or compact-window checkout.
+        for anchor, epoch in (
+            ('bc227ee227b2dba300665dc6770f82ed81226af7', 'native-window'),
+            ('a850078c1bef498bac68fc39af28da6d4ef8448b', 'compact-window'),
+            (direct_tip, 'direct-displacement'),
+            ('bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e', 'direct-window'),
+        ):
+            if has_ancestor(anchor):
+                return epoch
         # Historical checkouts may predate the import. If its object is available,
         # choose the policy by real ancestry, even for a tree that removes its files.
         strict_main = 'd649f57310bb05a306d3d488ba019e4ab45b0b20'
-        available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
-                                    strict_main + '^{commit}'], env=env, check=False,
-                                   stderr=subprocess.DEVNULL, timeout=120)
-        if available.returncode == 0 and includes(strict_main):
+        if has_ancestor(strict_main):
             return 'strict-integration'
         return 'combined'
     if registration:
@@ -355,8 +364,16 @@ def documentation_epoch(repo):
 
 def validate_descendant(repo, *, require_clean=False):
     epoch = documentation_epoch(repo)
-    if epoch == 'compact-window':
+    if epoch == 'integrated-proof-stack':
+        from ..documentation_combined.merge_all_scope import validate_descendant as original
+    elif epoch == 'native-window':
+        from ..documentation_combined.native_window_scope import validate_descendant as original
+    elif epoch == 'compact-window':
         from ..documentation_combined.compact_window_scope import validate_descendant as original
+    elif epoch == 'direct-displacement':
+        from ..documentation_combined.direct_displacement_scope import validate_descendant as original
+    elif epoch == 'direct-window':
+        from ..documentation_combined.direct_window_scope import validate_descendant as original
     elif epoch == 'strict-integration':
         from ..documentation_combined.strict_scope import validate_descendant as original
     elif epoch == 'combined':
@@ -371,6 +388,18 @@ def validate_descendant(repo, *, require_clean=False):
 
 
 def classification_command(source):
+    if source.get('schema') == 'RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.merge_all_scope', '--check-classification']
+    if source.get('schema') == 'RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.direct_displacement_scope', '--check-classification']
+    if source.get('schema') == 'RHRC_DIRECT_WINDOW_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.direct_window_scope', '--check-classification']
+    if source.get('schema') == 'RHRC_NATIVE_WINDOW_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.native_window_scope', '--check-classification']
     if source.get('schema') == 'RHRC_COMPACT_WINDOW_SOURCE_INSPECTION_V1':
         return [sys.executable, '-B', '-m',
                 'research.RHRC.integration.documentation_combined.compact_window_scope', '--check-classification']
@@ -1129,12 +1158,13 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             report.get('native_result_sha256')==hashed(prefix+'native/result.json'),
             'Independent mathematical qualification binding differs')
     native_result=read(prefix+'native/result.json');worker=read(prefix+'worker-config.json')
+    math_modules=q.current_math_modules(repo)
     require(report.get('native_result')==native_result and native_result.get('worker')==worker and
             worker.get('production') is True and native_result.get('status')=='PASS' and
             native_result.get('execution_mode')=='PRODUCTION_ISOLATED' and
             native_result.get('authority')=='CURRENT_SOURCE_ISOLATED_NATIVE_SUPPORT' and
             native_result.get('head')==exp['requested_commit'] and native_result.get('committed_tree')==exp['requested_tree'] and
-            native_result.get('module_count')==q.EXPECTED_MODULE_COUNT and
+            native_result.get('module_count')==len(math_modules) and
             native_result.get('declaration_count')==q.EXPECTED_DECLARATION_COUNT and
             native_result.get('baseline_module_count')==16 and native_result.get('baseline_declaration_count')==98 and
             native_result.get('integration_module_count')==40 and native_result.get('integration_declaration_count')==397 and
@@ -1145,7 +1175,7 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             native_result.get('manifest_sha256')==file_hash(Path(repo)/'lake-manifest.json') and
             native_result.get('roots_sha256')==file_hash(Path(repo)/'research/RHRC/integration/opica_round4/ROOTS.json') and
             native_result.get('source_hashes')=={module:file_hash(Path(repo)/(module.replace('.','/')+'.lean'))
-                                                for module in q.MATHEMATICAL_MODULES} and
+                                                for module in math_modules} and
             native_result.get('RH')==native_result.get('Step4')=='OPEN',
             'Independent complete mathematical census/authority differs')
     command=report.get('command',{})
@@ -1155,8 +1185,8 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             command.get('stderr_sha256')==hashed(prefix+'mathematical-support.stderr.log'),
             'Independent mathematical command logs differ')
     rows=native_result.get('module_records')
-    require(type(rows) is list and len(rows)==q.EXPECTED_MODULE_COUNT and
-            {row.get('module') for row in rows}==set(q.MATHEMATICAL_MODULES),'All isolated mathematical modules required')
+    require(type(rows) is list and len(rows)==len(math_modules) and
+            {row.get('module') for row in rows}==set(math_modules),'All isolated mathematical modules required')
     for row in rows:
         module=row['module'];source=module.replace('.','/')+'.lean';folder=prefix+'native/workers/'+module+'/'
         native=row.get('native',{});products=row.get('products',{})

@@ -1635,6 +1635,41 @@ def public_declarations(text: str) -> list[str]:
             result.append(name + ".mk")
     return result
 
+# The two reviewed displacement declarations moved without mathematical edits.
+# Keep the frozen 108-module/1392-root register intact; current source checks
+# own the additional physical module only at this exact reviewed source epoch.
+RELOCATED_FROM = "Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor"
+RELOCATED_TO = "Zeta23.Statement.DisplacementBasics"
+RELOCATION_OLD_SHA256 = "3ce69f613f84ad9fd4077b9c1673db3de12dab32fa81907aa4f389ca1cbbe4f1"
+RELOCATION_CURRENT_SHA256 = "46039d07fe2fbd4783e8d84be97616757033c98e1f3d802e2dd3d23b781663a7"
+RELOCATION_TARGET_SHA256 = "9d14b1ec6ae49cbdebb3f7266244805d454ec7f3b75f1cb878dd1b365a5ab8ee"
+RELOCATED_DECLARATIONS = (
+    RELOCATED_FROM.rsplit(".", 1)[0] + ".abs_re_sub_half_le_of_re_le",
+    RELOCATED_FROM.rsplit(".", 1)[0] + ".abs_re_sub_half_le_half",
+)
+
+
+def current_math_modules(repo: Path) -> list[str]:
+    """Resolve only the exact reviewed relocation, never arbitrary source drift."""
+    repo = Path(repo)
+    source = repo / relative(RELOCATED_FROM)
+    target = repo / relative(RELOCATED_TO)
+    observed = sha(source)
+    if observed == RELOCATION_OLD_SHA256:
+        require(not target.exists(), "Unexpected duplicate displacement source")
+        return list(MODULES)
+    require(observed == RELOCATION_CURRENT_SHA256 and target.is_file()
+            and sha(target) == RELOCATION_TARGET_SHA256,
+            "Unreviewed displacement declaration relocation")
+    require(public_declarations(target.read_text(encoding="utf-8")) == list(RELOCATED_DECLARATIONS)
+            and RELOCATED_TO in imports(source)
+            and not set(RELOCATED_DECLARATIONS).intersection(
+                public_declarations(source.read_text(encoding="utf-8"))),
+            "Relocated declaration inventory differs")
+    require(RELOCATED_TO not in MODULES, "Duplicate relocation module")
+    return [*MODULES, RELOCATED_TO]
+
+
 def semantic_mutation_shard_scope() -> int:
     """The shards partition the complete control text; each stays below Lean's error cap."""
     ids = [shard_id for shard_id, _ in SEMANTIC_MUTATION_SHARDS]
@@ -1885,7 +1920,8 @@ def run_gate(args: argparse.Namespace, *, worker=None) -> dict:
         version = subprocess.check_output([str(lean), "--version"], text=True).strip()
         pin = (repo / "lean-toolchain").read_text(encoding="utf-8").strip().rsplit(":v", 1)[-1]
         require(pin in version, "Compiler does not match the source toolchain pin")
-        sources = {m: repo / relative(m) for m in MODULES}
+        current_modules = current_math_modules(repo)
+        sources = {m: repo / relative(m) for m in current_modules}
         require(all(p.is_file() for p in sources.values()), "Missing mandatory mathematical module")
         source_hashes = {m: sha(p) for m, p in sources.items()}
         discovered = []
@@ -1902,7 +1938,7 @@ def run_gate(args: argparse.Namespace, *, worker=None) -> dict:
         retained_support_scope()
         retained_pre_madness_scope()
         retained_pre_frontier_scope()
-        pending, dependencies = list(MODULES), {}
+        pending, dependencies = list(current_modules), {}
         while pending:
             m = pending.pop()
             if m in dependencies:
@@ -1913,7 +1949,7 @@ def run_gate(args: argparse.Namespace, *, worker=None) -> dict:
             pending.extend(dependencies[m]["imports"])
         parent_objects = {}
         for m, row in dependencies.items():
-            if m in MODULES:
+            if m in current_modules:
                 continue
             obj = next((root / relative(m, ".olean") for root in paths
                         if (root / relative(m, ".olean")).is_file()), None)
@@ -1945,10 +1981,10 @@ def run_gate(args: argparse.Namespace, *, worker=None) -> dict:
                 return
             visited.add(m)
             for child in dependencies[m]["imports"]:
-                if child in MODULES:
+                if child in current_modules:
                     visit(child)
             order.append(m)
-        for m in MODULES:
+        for m in current_modules:
             visit(m)
         for m in order:
             obj = lib / relative(m, ".olean")

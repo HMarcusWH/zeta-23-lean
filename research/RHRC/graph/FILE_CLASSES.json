@@ -36,6 +36,150 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "master_paper_math",
+      "pattern": "\\A(?:Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergySharpness\\.lean|Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergyWindow\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialAutocorrelation\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedArithmeticUpper\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedGrowth\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/RegionalDisplacement\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedEnergyInvariant\\.lean|Zeta23/RHReference/NativeDirect/GeneralizedLiteralRateTransfer\\.lean|Zeta23/RHReference/NativeDirect/GeneralizedRateTransfer\\.lean|Zeta23/RHReference/NativeDirect/GeneralizedWindowSupply\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "integrated_paper_checker",
+      "pattern": "\\A(?:verification/master-paper/GeneralizedAudit\\.lean|verification/master-paper/GeneralizedExpected\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "integrated_proof_stack_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/merge_all_scope\\.py|research/RHRC/integration/documentation_combined/test_merge_all_scope\\.py|verification/master-paper/check_audit\\.py|verification/master-paper/source\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "integrated_proof_stack_manifests",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/MERGE_ALL_SCOPE\\.json|research/RHRC/integration/documentation_combined/MERGE_ALL_REPAIR_SCOPE\\.json|verification/master-paper/ROOTS\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "integrated_paper_documentation",
+      "pattern": "\\A(?:docs/master-paper-generalizations\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "integrated_paper_workflow",
+      "pattern": "\\A(?:\\.github/workflows/master-paper-generalizations\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_mathematics",
+      "pattern": "\\A(?:Zeta23/RHReference/DirectDisplacementAdapter\\.lean|Zeta23/RHReference/DirectDisplacementClosure\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "direct_displacement_checker_inputs",
+      "pattern": "\\A(?:verification/direct\\-displacement/AuditNative\\.lean|verification/direct\\-displacement/AuditTerminal\\.lean|verification/direct\\-displacement/Expected\\.lean|verification/direct\\-displacement/ExpectedNative\\.lean|verification/direct\\-displacement/comparator/DirectDisplacementChallenge\\.lean|verification/direct\\-displacement/comparator/DirectDisplacementSolution\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/direct_displacement_scope\\.py|research/RHRC/integration/documentation_combined/test_direct_displacement_scope\\.py|verification/direct\\-arithmetic\\-window/routes\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_manifests",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/DIRECT_DISPLACEMENT_SCOPE\\.json|verification/direct\\-displacement/ROOTS\\.json|verification/direct\\-displacement/ROUTE\\.json|verification/direct\\-displacement/comparator/config\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_documentation",
+      "pattern": "\\A(?:docs/direct\\-displacement\\.md|verification/direct\\-displacement/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_displacement_workflow",
+      "pattern": "\\A(?:\\.github/workflows/direct\\-displacement\\-review\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_arithmetic_window_mathematics",
+      "pattern": "\\A(?:Zeta23/RHReference/CofinalEnergyClosure\\.lean|Zeta23/RHReference/DirectWindowAdapter\\.lean|Zeta23/RHReference/DirectWindowContract\\.lean|Zeta23/RHReference/DirectWindowEnergy\\.lean|Zeta23/RHReference/DirectWindowSource\\.lean|Zeta23WindowArithmetic/PrincipalNormalization\\.lean|Zeta23WindowArithmetic/PrincipalWindowSupply\\.lean|Zeta23WindowArithmetic/ProvedInputs\\.lean|Zeta23WindowArithmetic/WindowExtraction\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "direct_arithmetic_window_checker_inputs",
+      "pattern": "\\A(?:verification/direct\\-arithmetic\\-window/AuditCore\\.lean|verification/direct\\-arithmetic\\-window/AuditNative\\.lean|verification/direct\\-arithmetic\\-window/AuditSmoke\\.lean|verification/direct\\-arithmetic\\-window/AuditSupplier\\.lean|verification/direct\\-arithmetic\\-window/AuditTerminal\\.lean|verification/direct\\-arithmetic\\-window/Expected\\.lean|verification/direct\\-arithmetic\\-window/SmokeFixtures\\.lean|verification/direct\\-arithmetic\\-window/comparator/DirectWindowChallenge\\.lean|verification/direct\\-arithmetic\\-window/comparator/DirectWindowSolution\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_arithmetic_window_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/direct_window_scope\\.py|research/RHRC/integration/documentation_combined/test_direct_window_scope\\.py|verification/direct\\-arithmetic\\-window/acquire\\.sh|verification/direct\\-arithmetic\\-window/cleanup_completed\\.py|verification/direct\\-arithmetic\\-window/controls\\.py|verification/direct\\-arithmetic\\-window/evidence\\.py|verification/direct\\-arithmetic\\-window/run\\.py|verification/direct\\-arithmetic\\-window/stage\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_arithmetic_window_manifests",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/DIRECT_WINDOW_SCOPE\\.json|verification/direct\\-arithmetic\\-window/COMPATIBILITY\\.json|verification/direct\\-arithmetic\\-window/OWNERSHIP\\.json|verification/direct\\-arithmetic\\-window/ROOTS\\.json|verification/direct\\-arithmetic\\-window/SOURCE_LOCK\\.json|verification/direct\\-arithmetic\\-window/comparator/config\\.json|verification/direct\\-arithmetic\\-window/epoch\\-lean\\-4\\.33\\.1/lake\\-manifest\\.json|verification/direct\\-arithmetic\\-window/epoch\\-lean\\-4\\.33\\.1/lakefile\\.toml|verification/direct\\-arithmetic\\-window/epoch\\-lean\\-4\\.33\\.1/lean\\-toolchain)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_arithmetic_window_documentation",
+      "pattern": "\\A(?:docs/direct\\-arithmetic\\-window\\.md|verification/direct\\-arithmetic\\-window/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "direct_arithmetic_window_workflow",
+      "pattern": "\\A(?:\\.github/workflows/direct\\-arithmetic\\-window\\-review\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_mathematics",
+      "pattern": "\\A(?:Zeta23/ExceptionalZero/NontrivialZeroConversion\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/AbelNormalization\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/DisplacementBound\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExplicitFormula\\.lean|Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialTest\\.lean|Zeta23/OPICATerminal/Analytic/PositiveEnergyWindow\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/PolarToPoleData\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/PrimeErrorSource\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedArithmeticUpper\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedGrowth\\.lean|Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData\\.lean|Zeta23/OPICATerminal/DisplacementCore\\.lean|Zeta23/RHReference/NativeDirect/RateTransfer\\.lean|Zeta23/RHReference/NativeDirect/WindowSupply\\.lean|Zeta23/RHReference/NativeDirectDisplacementAdapter\\.lean|Zeta23/RHReference/NativeDirectWindowAdapter\\.lean|Zeta23/RHReference/NativeWeightedDisplacementAdapter\\.lean|Zeta23/Statement/DisplacementBasics\\.lean)\\Z",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "id": "native_window_checker_inputs",
+      "pattern": "\\A(?:verification/native\\-three\\-proof/ExpectedTypes\\.lean|verification/native\\-three\\-proof/PoleDataControls\\.lean|verification/native\\-three\\-proof/RouteAudit\\.lean|verification/native\\-three\\-proof/RouteRoots\\.lean|verification/native\\-three\\-proof/comparator/NativeDisplacementSolution\\.lean|verification/native\\-three\\-proof/comparator/NativeWindowsSolution\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_tools",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/native_window_scope\\.py|research/RHRC/integration/documentation_combined/test_native_window_scope\\.py|verification/native\\-three\\-proof/controls\\.py|verification/native\\-three\\-proof/evidence\\.py|verification/native\\-three\\-proof/frontier\\.py|verification/native\\-three\\-proof/run\\.sh|verification/native\\-three\\-proof/source_policy\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_manifests",
+      "pattern": "\\A(?:verification/native\\-three\\-proof/ROOTS\\.json|verification/native\\-three\\-proof/ROUTES\\.json|verification/native\\-three\\-proof/SOURCE_LOCK\\.json|verification/native\\-three\\-proof/comparator/displacement\\.json|verification/native\\-three\\-proof/comparator/windows\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_documentation",
+      "pattern": "\\A(?:verification/native\\-three\\-proof/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "native_window_workflow",
+      "pattern": "\\A(?:\\.github/actions/native\\-three\\-proof\\-stage/action\\.yml|\\.github/workflows/native\\-three\\-proof\\-frontier\\.yml|\\.github/workflows/native\\-three\\-proof\\-review\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "compact_window_mathematics",
       "pattern": "\\A(?:Zeta23/RHReference/CofinalEnergyClosure\\.lean|Zeta23/RHReference/CompactDisplacementAdapter\\.lean|Zeta23/RHReference/CompactWindowAdapter\\.lean|Zeta23/RHReference/CompactWindowSource\\.lean|Zeta23/RHReference/CompactWindowTransfer\\.lean|Zeta23/RHReference/DirectDisplacementClosure\\.lean|Zeta23/RHReference/DirectWindowContract\\.lean|Zeta23/RHReference/DirectWindowEnergy\\.lean)\\Z",
       "file_class": "LEAN_SOURCE",

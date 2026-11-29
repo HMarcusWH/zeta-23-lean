@@ -40,7 +40,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:README.md",
-      "heading_count": 10,
+      "heading_count": 12,
       "path": "README.md",
       "route_mentions": []
     },
@@ -260,6 +260,36 @@
       "file_id": "rh:file:docs/compact-window-repair.md",
       "heading_count": 11,
       "path": "docs/compact-window-repair.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:docs/direct-arithmetic-window.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/direct-arithmetic-window.md",
+      "heading_count": 8,
+      "path": "docs/direct-arithmetic-window.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:docs/direct-displacement.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/direct-displacement.md",
+      "heading_count": 7,
+      "path": "docs/direct-displacement.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:docs/master-paper-generalizations.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/master-paper-generalizations.md",
+      "heading_count": 4,
+      "path": "docs/master-paper-generalizations.md",
       "route_mentions": []
     },
     {
@@ -6786,6 +6816,36 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:verification/direct-arithmetic-window/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/direct-arithmetic-window/README.md",
+      "heading_count": 8,
+      "path": "verification/direct-arithmetic-window/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/direct-displacement/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/direct-displacement/README.md",
+      "heading_count": 5,
+      "path": "verification/direct-displacement/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/native-three-proof/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/native-three-proof/README.md",
+      "heading_count": 1,
+      "path": "verification/native-three-proof/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:verification/opica-native-terminal/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6805,7 +6865,7 @@
       "route_mentions": []
     }
   ],
-  "entry_count": 658,
+  "entry_count": 664,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",

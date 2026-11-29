@@ -1,0 +1,131 @@
+name: Master paper generalized Lean proofs
+
+on:
+  pull_request:
+    branches: [research/native-rate-transfer-v2-20261128]
+    paths:
+      - 'Zeta23/**'
+      - 'verification/master-paper/**'
+      - '.github/workflows/master-paper-generalizations.yml'
+  workflow_dispatch:
+    inputs:
+      source_head:
+        description: Exact historical master proof commit accepted by its source verifier
+        type: string
+        required: true
+        default: 'b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: master-paper-generalizations-${{ github.event.pull_request.number || inputs.source_head }}
+  cancel-in-progress: true
+
+env:
+  SOURCE_HEAD: ${{ github.event.pull_request.head.sha || inputs.source_head }}
+  COMPACT_INPUT: 699ae49d3838f555eeb4f687d1e083fa3cd5208c
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  proof:
+    # The integrated review verifies its own source epoch. These theorem
+    # receipts stay bound to the historical proof source checked here.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Require a full source commit identity
+        shell: bash
+        run: '[[ "$SOURCE_HEAD" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_HEAD }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the stacked input and reconstruct the effective Lean source
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/master-proof"
+          mkdir -p "$out"
+          python -B verification/master-paper/source.py "$SOURCE_HEAD" "$out/source.json"
+          master_base=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["parent"])' "$out/source.json")
+          git worktree add --detach "$RUNNER_TEMP/master-parent" "$master_base"
+          (
+            cd "$RUNNER_TEMP/master-parent"
+            python -B verification/native-three-proof/source_policy.py "$master_base"
+          )
+          git worktree add --detach "$RUNNER_TEMP/master-compact" "$COMPACT_INPUT"
+          (
+            cd "$RUNNER_TEMP/master-compact"
+            SOURCE_SHA="$COMPACT_INPUT" bash verification/compact-window/run.sh \
+              "$RUNNER_TEMP/master-stage" "$out/compact" prepare
+          )
+          python -B verification/native-three-proof/frontier.py prepare \
+            "$RUNNER_TEMP/master-stage" "$out" "$SOURCE_HEAD"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/master-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Compile, audit individual roots and run fresh stock replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/master-proof"
+          verify="$GITHUB_WORKSPACE/verification/master-paper"
+          pin_check="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
+          python -B "$verify/check_audit.py" --self-test | tee "$out/audit-controls.log"
+          cd "$RUNNER_TEMP/master-stage"
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F 'version 4.35.0,' "$out/lean-version.log"
+          python -B "$pin_check" --out "$PWD" --verify-pins
+          objects=.lake/build/lib/lean
+          if [[ -d "$objects" ]]; then
+            test -z "$(find "$objects" -name '*.olean' -print -quit)"
+          fi
+          mapfile -t roots < <(python -c 'import json,sys; print(*json.load(open(sys.argv[1]))["lean_modules"],sep="\n")' "$out/source.json")
+          test "${#roots[@]}" -gt 0
+          lake build Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth \
+            2>&1 | tee "$out/weighted-preflight.log"
+          lake build "${roots[@]}" Zeta23.OPICANativeTerminal.AuditCore 2>&1 | tee "$out/build.log"
+          check="$out/checker-source"
+          mkdir -p "$check" "$out/audit"
+          cp "$RUNNER_TEMP/master-parent/verification/native-three-proof/RouteAudit.lean" "$check/"
+          cp "$verify/GeneralizedExpected.lean" "$verify/GeneralizedAudit.lean" "$check/"
+          lake env lean -R "$check" -o "$objects/RouteAudit.olean" "$check/RouteAudit.lean"
+          lake env lean -R "$check" -o "$objects/GeneralizedExpected.olean" \
+            "$check/GeneralizedExpected.lean" 2>&1 | tee "$out/expected.log"
+          export NATIVE_THREE_PROOF_AUDIT_DIR="$out/audit"
+          lake env lean -R "$check" "$check/GeneralizedAudit.lean" 2>&1 | tee "$out/audit.log"
+          python -B "$verify/check_audit.py" "$out/audit" | tee "$out/audit-verdict.log"
+          lake env leanchecker --fresh --verbose GeneralizedExpected 2>&1 | tee "$out/fresh-replay.log"
+          python -B "$pin_check" --out "$PWD" --verify-pins
+      - name: Recheck the exact staged source after proof work
+        if: always() && hashFiles('verification/master-paper/source.py') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/master-proof"
+          python -B verification/master-paper/source.py "$SOURCE_HEAD" "$out/source-after.json"
+          cmp "$out/source.json" "$out/source-after.json"
+          python -B verification/native-three-proof/frontier.py verify \
+            "$RUNNER_TEMP/master-stage" "$out" "$SOURCE_HEAD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: master-paper-generalizations-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/master-proof/
+          if-no-files-found: error
+          retention-days: 30
