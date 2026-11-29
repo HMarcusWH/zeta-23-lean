@@ -1,0 +1,80 @@
+{
+  "archive_date": "2026-11-29",
+  "previous_archive": "papers/2026-11-26",
+  "scientific_status": "RH_OPEN under manual project admission; author manuscript archive only",
+  "base_commit": "28922c5b9c88d7a94cfed0224f5a6a1d3d829876",
+  "integration_pr": 330,
+  "integration_observed_head": "f2574209fa11244577a78c2c712997f84dd99a2d",
+  "integration_observed_state": "open",
+  "source_scope": "Six stored PDF manuscripts modified 2026-11-29 in the supplied Drive paper collection; unchanged prior versions excluded.",
+  "total_pdf_files": 6,
+  "total_pdf_bytes": 4173559,
+  "files": [
+    {
+      "paper": "XXX",
+      "version": "0.3.1",
+      "path": "papers/2026-11-29/Paper_XXX_Literal_Prime_Ramp_Normalization_Positive_Energy_Localization_v0_3_1_PROOFREAD.pdf",
+      "size_bytes": 762467,
+      "git_blob_sha1": "6a868f326ed4fbdd80412ac0c91b05a00cc84f49",
+      "sha256": "5c335b4ef8efaa5404aa26aaf48b8deec0f0678e81e97965877ac7e8262263ae",
+      "source_modified_utc": "2026-11-29T13:38:58.605Z",
+      "source": "Original stored PDF copied unchanged; byte count and computed Git blob SHA-1 matched the uploaded Git object.",
+      "archive_role": "Revised manuscript"
+    },
+    {
+      "paper": "XXXI",
+      "version": "0.3.1",
+      "path": "papers/2026-11-29/Paper_XXXI_Both_Parity_Power_Comparison_Cofinal_Moment_Slice_Closure_v0_3_1_PROOFREAD.pdf",
+      "size_bytes": 584514,
+      "git_blob_sha1": "5c47431e964e5013f16786674ea82cb2ccce270d",
+      "sha256": "cfec2062f42a3ca8362afbc324e784801d43882d6da6046f76190477d0cc1d24",
+      "source_modified_utc": "2026-11-29T14:28:18.432Z",
+      "source": "Original stored PDF copied unchanged; byte count and computed Git blob SHA-1 matched the uploaded Git object.",
+      "archive_role": "Revised manuscript"
+    },
+    {
+      "paper": "XXXII",
+      "version": "0.3.1",
+      "path": "papers/2026-11-29/Paper_XXXII_Principal_Character_Arithmetic_Supply_Terminal_Composition_v0_3_1_PROOFREAD_CANDIDATE.pdf",
+      "size_bytes": 771088,
+      "git_blob_sha1": "e967744e3e584a830afe46c6b966bba89e857e36",
+      "sha256": "7847ad601635148fcc57fbc5f9804399d04b7ad39e67aa8984c3e30ec89b2200",
+      "source_modified_utc": "2026-11-29T15:27:23.096Z",
+      "source": "Original stored PDF copied unchanged; byte count and computed Git blob SHA-1 matched the uploaded Git object.",
+      "archive_role": "Revised review candidate"
+    },
+    {
+      "paper": "XXXIII",
+      "version": "0.2.1",
+      "path": "papers/2026-11-29/Paper_XXXIII_Compact_Arithmetic_and_Native_Terminal_Closure_v0_2_1_PROOFREAD_CANDIDATE.pdf",
+      "size_bytes": 561294,
+      "git_blob_sha1": "3a00aaca006709aaa3400e8c51310d1a6824000b",
+      "sha256": "a06c66b33b20263d46c7e2f9bfa8295c93827e709876bdf17c5214a9b1f8050f",
+      "source_modified_utc": "2026-11-29T16:25:03.770Z",
+      "source": "Original stored PDF copied unchanged; byte count and computed Git blob SHA-1 matched the uploaded Git object.",
+      "archive_role": "Revised review candidate; PDF successor to archived Markdown"
+    },
+    {
+      "paper": "XXXIV",
+      "version": "1.0.1",
+      "path": "papers/2026-11-29/Paper_XXXIV_Fixed_Twist_Positive_Energy_Zero_Confinement_v1_0_1_PROOFREAD.pdf",
+      "size_bytes": 703674,
+      "git_blob_sha1": "0e421191eaf4459e258aa98ba44b89db98d65a4d",
+      "sha256": "42862200420e88bc52009d87ca94b4f5475c481ec78c1b1aba648de9cff53e5a",
+      "source_modified_utc": "2026-11-29T17:26:07.910Z",
+      "source": "Original stored PDF copied unchanged; byte count and computed Git blob SHA-1 matched the uploaded Git object.",
+      "archive_role": "New manuscript"
+    },
+    {
+      "paper": "XXXV",
+      "version": "1.0.1",
+      "path": "papers/2026-11-29/Paper_XXXV_Compact_Weil_Tests_Weighted_Literal_Rate_Transfer_v1_0_1_PROOFREAD.pdf",
+      "size_bytes": 790522,
+      "git_blob_sha1": "5b6d10cc0f63391bb5043582f90b11908b7bbd75",
+      "sha256": "7ff14e99658ddd3b6643ff84892c49d6acee9b2a019addca51b72efdb1441c91",
+      "source_modified_utc": "2026-11-29T18:30:38.797Z",
+      "source": "Original stored PDF copied unchanged; byte count and computed Git blob SHA-1 matched the uploaded Git object.",
+      "archive_role": "New manuscript"
+    }
+  ]
+}
