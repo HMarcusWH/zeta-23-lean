@@ -1,7 +1,21 @@
 # Repository map and graph reading guide
 
+## Post-#331 additions
+
+| Area | Entry point |
+| --- | --- |
+| Terminal proof candidates and checked strict route | [RHReference](../Zeta23/RHReference), [current receipt boundaries](CURRENT_STATE.md) |
+| Native analytic energy and rate transfer | [OPICATerminal](../Zeta23/OPICATerminal), [native qualification](../verification/native-three-proof/README.md) |
+| Credited arithmetic source ports | [Zeta23Arithmetic](../Zeta23Arithmetic), [Zeta23WindowArithmetic](../Zeta23WindowArithmetic) |
+| Revised/new manuscripts | [November 29 archive](../papers/2026-11-29/README.md), [generalized statement map](master-paper-generalizations.md) |
+| Current source validation | [Integrated and maintenance source scope](../research/RHRC/integration/documentation_combined/merge_all_scope.py) |
+
+The remainder of the map describes the preserved November 21 architecture.
+Source-only auxiliary modules do not gain default-build or proof authority
+because they appear here.
+
 Use the [README](../README.md) for the overview, the
-[21 November snapshot](CURRENT_STATE.md) for source scope and the
+[consolidated current state](CURRENT_STATE.md) for source scope and the
 [project guide](PROJECT_GUIDE.md) for the mathematics. To select a result by task,
 use [reusable components](REUSABLE_COMPONENTS.md); to map a paper to source and
 evidence, use [results and formalization](RESULTS_AND_FORMALIZATION.md). This map points people

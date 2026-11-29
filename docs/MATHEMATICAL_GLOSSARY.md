@@ -1,5 +1,14 @@
 # Mathematical glossary and historical terminology crosswalk
 
+**Current scope note.** [Current state](CURRENT_STATE.md) distinguishes the
+revision-bound strict proof receipt from native candidate source and manual
+RH admission. The following glossary is a historical November 21 crosswalk.
+Later terms include positive-part energy, weighted energy at a fixed allowed
+prime, cofinal literal windows, and maximal zero displacement; consult the
+[generalized source map](master-paper-generalizations.md) for the exact
+quantifiers and definitions. Do not read older “not established” wording as
+an audit of the later compact/Perron receipt.
+
 Version 2 — 21 November 2026 research snapshot. This navigation crosswalk
 covers the archived source through the arithmetic frontier and Round 5/6. It is
 not a new mathematical specification. This repository's RH attempt and

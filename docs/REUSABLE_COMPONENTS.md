@@ -1,5 +1,17 @@
 # Reusable mathematics and research tools
 
+## Later reusable candidates: Papers XXXIV–XXXV
+
+For the integrated generalized statements, use
+[the source and expected-type map](master-paper-generalizations.md).
+The useful interfaces include real-moment positive-energy localization
+(with a separate linear endpoint), fixed-prime and finite-population selection,
+regional confinement, extended-real growth invariants, compact autocorrelation,
+and weighted-to-literal rate transfer. Verify assumptions and import closures
+before extracting these components; their dedicated fresh proof receipts are
+not established by this catalogue. The original component inventory below is
+dated to the November 21 snapshot.
+
 This repository contains useful finite algebra, spectral calculus, approximation arguments and audit tooling in addition to its unfinished RH attempt. This catalogue starts from a problem someone might want to solve elsewhere and points to the exact implementation. The [results map](RESULTS_AND_FORMALIZATION.md) supplies the manuscript context; the [examples](EXAMPLES.md) supply small entry points.
 
 **Baseline:** the mathematical source at [7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9](https://github.com/HMarcusWH/zeta-23-lean/commit/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9), archived 21 November 2026. This catalogue verifies source locations and describes their types. It is not a new whole-repository compilation receipt or an assertion of mathematical priority. Follow [reproducibility](REPRODUCIBILITY.md) before reporting a fresh check.

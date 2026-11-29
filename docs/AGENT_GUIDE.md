@@ -1,8 +1,16 @@
 # Contributor and AI-agent guide
 
+**Post-#331 maintenance.** Authenticate the exact integrated proof and paper
+trees using the versioned [source validator](../research/RHRC/integration/documentation_combined/merge_all_scope.py).
+The older documentation successor described below remains historical. The
+current maintenance epoch seals its exact authorized source delta, keeps
+production Lean and frozen products unchanged, and requires separate canonical
+freshness and route qualification. Do not use a historical source receipt as
+a new one.
+
 Read [AGENTS.md](../AGENTS.md) first. This guide explains the repository workflow;
 it does not override the parent project instructions or source-preservation rules.
-Start from the [21 November frozen snapshot](CURRENT_STATE.md),
+Start from the [consolidated current state and frozen history](CURRENT_STATE.md),
 [repository map](REPOSITORY_MAP.md) and [reproducibility guide](REPRODUCIBILITY.md),
 then read the relevant package's exact contract, source and receipt. Historical
 PRs describe their own checkpoints. A documentation branch does not resume the

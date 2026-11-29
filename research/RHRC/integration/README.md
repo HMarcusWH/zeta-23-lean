@@ -1,5 +1,12 @@
 # Integration packages and authority boundaries
 
+**Later source epoch.** The [current state](../../../docs/CURRENT_STATE.md)
+records the integrated terminal routes and the [native verification stack](../../../verification/native-three-proof/README.md).
+The original packages below keep their exact release contracts and historical
+receipt scopes. Current validation uses the
+[integrated source validator](documentation_combined/merge_all_scope.py).
+No parent contract is silently narrowed or considered completed by the merge.
+
 This index covers the mathematical and research-tool packages present in the
 [21 November 2026 archive](../../../docs/CURRENT_STATE.md). Begin with the
 [project guide](../../../docs/PROJECT_GUIDE.md) for the argument,

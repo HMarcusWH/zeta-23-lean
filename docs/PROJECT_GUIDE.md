@@ -1,12 +1,14 @@
 # The research programme: from a hypothetical zero to an independent contradiction
 
-**This repository does not establish the Riemann hypothesis (RH).** Its
-independent Step 4 estimates remain open. The programme produced supporting
-mathematics, conditional criteria, counterexamples to proposed shortcuts and
-finite computations. Their roles are different.
+**Historical programme account.** The November 21 snapshot did not establish
+RH; its independent Step 4 estimates remained open. The subsequent checked
+compact/Perron proof and integrated alternative source candidates are described
+in [current state](CURRENT_STATE.md). Manual project admission and independent
+human review remain OPEN. Supporting mathematics, conditional criteria,
+counterexamples and finite computations retain their own distinct roles.
 
 This guide follows the mathematical source preserved in the
-[21 November 2026 snapshot](CURRENT_STATE.md), including the later arithmetic
+[21 November 2026 historical snapshot](CURRENT_STATE.md#frozen-research-orientation--21-november-2026), including the later arithmetic
 frontier and Round 5/6 work. For individual claims, use the
 [results and formalization map](RESULTS_AND_FORMALIZATION.md). For another
 application, use the [component catalogue](REUSABLE_COMPONENTS.md),

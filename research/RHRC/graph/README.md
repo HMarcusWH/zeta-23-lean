@@ -1,5 +1,13 @@
 # RHKG: repository knowledge graph
 
+**Post-#331 state maintenance.** The [current source baseline](../../../docs/CURRENT_STATE.md)
+requires a new canonical rebuild after the proof and paper merges. The graph
+remains a derived inventory of evidence, not a theorem authority. Use
+`research/RHRC/tools/materialize_derived_state.py --write` followed by
+`--check` on the exact reviewed source. Publish only the generated-path delta
+accepted by the [integrated validator](../integration/documentation_combined/merge_all_scope.py);
+do not replace frozen historical products or matched registered dependency shards.
+
 ## Final source and constraint queries
 
 The [Round 6 constraint graph](../integration/opica_round6/README.md) adds
