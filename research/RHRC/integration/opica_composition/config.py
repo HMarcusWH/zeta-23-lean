@@ -9,7 +9,8 @@ from ..opica_round4.math_gate import (EXPECTED_DECLARATIONS, BASELINE_EXPECTED_D
     BASELINE_MODULES, BASELINE_DECLARATION_COUNT, BASELINE_MODULE_COUNT,
     retained_support_scope, SOURCE_CONSTRAINT_MODULES, public_declarations,
     retained_pre_madness_scope, MADNESS_MODULES, MADNESS_DECLARATIONS,
-    retained_pre_frontier_scope)
+    retained_pre_frontier_scope, current_math_modules, RELOCATED_FROM, RELOCATED_TO,
+    RELOCATION_OLD_SHA256, RELOCATED_DECLARATIONS)
 
 def check_source_constraints(repo):
     repo=Path(repo);r4=repo/'research/RHRC/integration/opica_round4'
@@ -47,13 +48,30 @@ def check_madness_contracts(repo):
             all(r['arithmetic_estimate_supplied'] is False for r in ledger['contracts']),
             'Madness claim authority differs')
     require(set(ledger['current_modules'])==set(MADNESS_MODULES), 'Exact Madness module inventory differs')
+    # Preserve the historical ledger. Only the exact, hash-bound relocation
+    # may project its two historical roots onto a new physical source module.
+    try:
+        relocated = RELOCATED_TO in current_math_modules(repo)
+    except (RuntimeError, OSError) as exc:
+        require(False, 'Madness source or declaration binding differs: '+str(exc))
     declarations=[]
     for module,row in ledger['current_modules'].items():
         path=module.replace('.','/')+'.lean'
-        require(row['path']==path and file_hash(repo/path)==row['sha256'] and
-                row['declarations']==public_declarations((repo/path).read_text(encoding='utf-8')),
-                'Madness source or declaration binding differs')
-        declarations.extend(row['declarations'])
+        actual=public_declarations((repo/path).read_text(encoding='utf-8'))
+        if relocated and module==RELOCATED_FROM:
+            moved=set(RELOCATED_DECLARATIONS)
+            require(row['path']==path and row['sha256']==RELOCATION_OLD_SHA256 and
+                    len(row['declarations'])==len(actual)+len(moved) and
+                    moved <= set(row['declarations']) and
+                    [name for name in row['declarations'] if name not in moved]==actual,
+                    'Madness relocated historical source or declaration binding differs')
+            declarations.extend(actual)
+            declarations.extend(RELOCATED_DECLARATIONS)
+        else:
+            require(row['path']==path and file_hash(repo/path)==row['sha256'] and
+                    row['declarations']==actual,
+                    'Madness source or declaration binding differs')
+            declarations.extend(row['declarations'])
     require(len(declarations)==len(MADNESS_DECLARATIONS) and set(declarations)==set(MADNESS_DECLARATIONS),
             'Exact Madness declaration inventory differs')
     require(ledger['source_audit_path']=='research/RHRC/integration/opica_round4/MADNESS_SOURCE_AUDIT.json' and
@@ -127,7 +145,13 @@ def check_configuration(repo):
             'Retained 397/40 integration register differs')
     check_source_constraints(repo)
     check_madness_contracts(repo)
-    for row in roots:require(row['module'].replace('.','/')+'.lean'==row['path'] and (repo/row['path']).is_file(),'Root origin differs')
+    for row in roots:
+        require(row['module'].replace('.','/')+'.lean'==row['path'] and (repo/row['path']).is_file(),
+                'Historical root origin differs')
+        if row['declaration'] in RELOCATED_DECLARATIONS:
+            require(row['module']==RELOCATED_FROM, 'Historical relocated root origin differs')
+    # The exact current origin is validated by current_math_modules above; the
+    # frozen ROOTS rows are historical locators, not rewritten receipts.
     targets=load_bytes((here/'PUBLIC_TARGETS.json').read_bytes())
     require([r['id'] for r in targets['calibration']]==['D02_D05','D02_D04'],'Both full calibration targets required')
     from .historical import reviewed_connections,preserve_dispositions

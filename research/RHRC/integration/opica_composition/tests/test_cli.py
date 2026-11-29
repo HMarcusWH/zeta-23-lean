@@ -53,6 +53,16 @@ class CliOrchestrationTests(unittest.TestCase):
         self.assertEqual((len(scope['declarations']),len(scope['modules']),
                           scope['semantic_mutation_count']),(500,48,17))
         self.assertEqual(config.check_madness_contracts(REPO)['status'],'PASS_SOURCE_BINDINGS_ONLY')
+        modules=math_gate.current_math_modules(REPO)
+        self.assertEqual(set(modules)-set(math_gate.MODULES),
+                         {math_gate.RELOCATED_TO} if (REPO/math_gate.relative(math_gate.RELOCATED_TO)).exists() else set())
+        if math_gate.RELOCATED_TO in modules:
+            self.assertEqual(len(modules),109)
+            original_sha=math_gate.sha
+            target=REPO/math_gate.relative(math_gate.RELOCATED_TO)
+            with patch.object(math_gate,'sha',side_effect=lambda p: '0'*64 if p==target else original_sha(p)):
+                with self.assertRaisesRegex(RuntimeError,'Unreviewed displacement'):
+                    math_gate.current_math_modules(REPO)
         with patch.object(math_gate,'EXPECTED_DECLARATIONS',math_gate.EXPECTED_DECLARATIONS[1:]):
             with self.assertRaisesRegex(RuntimeError,'Retained 500/48'):
                 math_gate.retained_pre_madness_scope()

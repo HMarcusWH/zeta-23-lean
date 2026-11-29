@@ -1158,12 +1158,13 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             report.get('native_result_sha256')==hashed(prefix+'native/result.json'),
             'Independent mathematical qualification binding differs')
     native_result=read(prefix+'native/result.json');worker=read(prefix+'worker-config.json')
+    math_modules=q.current_math_modules(repo)
     require(report.get('native_result')==native_result and native_result.get('worker')==worker and
             worker.get('production') is True and native_result.get('status')=='PASS' and
             native_result.get('execution_mode')=='PRODUCTION_ISOLATED' and
             native_result.get('authority')=='CURRENT_SOURCE_ISOLATED_NATIVE_SUPPORT' and
             native_result.get('head')==exp['requested_commit'] and native_result.get('committed_tree')==exp['requested_tree'] and
-            native_result.get('module_count')==q.EXPECTED_MODULE_COUNT and
+            native_result.get('module_count')==len(math_modules) and
             native_result.get('declaration_count')==q.EXPECTED_DECLARATION_COUNT and
             native_result.get('baseline_module_count')==16 and native_result.get('baseline_declaration_count')==98 and
             native_result.get('integration_module_count')==40 and native_result.get('integration_declaration_count')==397 and
@@ -1174,7 +1175,7 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             native_result.get('manifest_sha256')==file_hash(Path(repo)/'lake-manifest.json') and
             native_result.get('roots_sha256')==file_hash(Path(repo)/'research/RHRC/integration/opica_round4/ROOTS.json') and
             native_result.get('source_hashes')=={module:file_hash(Path(repo)/(module.replace('.','/')+'.lean'))
-                                                for module in q.MATHEMATICAL_MODULES} and
+                                                for module in math_modules} and
             native_result.get('RH')==native_result.get('Step4')=='OPEN',
             'Independent complete mathematical census/authority differs')
     command=report.get('command',{})
@@ -1184,8 +1185,8 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             command.get('stderr_sha256')==hashed(prefix+'mathematical-support.stderr.log'),
             'Independent mathematical command logs differ')
     rows=native_result.get('module_records')
-    require(type(rows) is list and len(rows)==q.EXPECTED_MODULE_COUNT and
-            {row.get('module') for row in rows}==set(q.MATHEMATICAL_MODULES),'All isolated mathematical modules required')
+    require(type(rows) is list and len(rows)==len(math_modules) and
+            {row.get('module') for row in rows}==set(math_modules),'All isolated mathematical modules required')
     for row in rows:
         module=row['module'];source=module.replace('.','/')+'.lean';folder=prefix+'native/workers/'+module+'/'
         native=row.get('native',{});products=row.get('products',{})

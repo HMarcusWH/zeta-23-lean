@@ -27,7 +27,7 @@ from .executor import (run_worker,worker_environment,lean_name,lean_string,_reci
 from .inventory import expression_hash,validate_telescope
 from ..opica_round4.math_gate import (MODULES as MATHEMATICAL_MODULES,
     EXPECTED_MODULE_COUNT, EXPECTED_DECLARATION_COUNT, SEMANTIC_MUTATION_COUNT,
-    BASELINE_MODULE_COUNT, BASELINE_DECLARATION_COUNT)
+    BASELINE_MODULE_COUNT, BASELINE_DECLARATION_COUNT, current_math_modules)
 
 ATLAS='research/RHRC/integration/opica_round3/atlas/CONSTRAINT_ATLAS.jsonl'
 ATLAS_SHA256='c0becd027e18be98c29647b85e0d18aeb0748a66c2c6ab6690a4940b2945150e'
@@ -588,7 +588,7 @@ def check_current_compatibility(repo,output,worker):
     finally:(output/'result.json').write_bytes(canonical_bytes(report)+b'\n')
 
 
-def _validate_mathematical_worker_receipts(result,output,worker):
+def _validate_mathematical_worker_receipts(result,output,worker,modules=None):
     """A PASS label cannot substitute for the fixed isolated compiler recipe."""
     from ..opica_round4.math_gate import (mathematical_budget,relative,SEMANTIC_MUTATIONS,SEMANTIC_MUTATION_SHARDS,
       SEMANTIC_MUTATION_SHARD_LIMIT,SEMANTIC_MUTATION_SOURCE,semantic_shard_binding)
@@ -598,9 +598,10 @@ def _validate_mathematical_worker_receipts(result,output,worker):
     budget=mathematical_budget(worker,600)
     require(result.get('worker')==worker.to_dict() and result.get('worker_budget')==budget.to_dict(),
             'Mathematical support worker/budget differs')
+    modules = MATHEMATICAL_MODULES if modules is None else modules
     rows=result.get('module_records')
-    require(type(rows)is list and len(rows)==EXPECTED_MODULE_COUNT and
-            {r.get('module') for r in rows}==set(MATHEMATICAL_MODULES),
+    require(type(rows)is list and len(rows)==len(modules) and
+            {r.get('module') for r in rows}==set(modules),
             'Mathematical isolated module receipt inventory differs')
     isolated=replace(worker,lean_paths=[str(output/'lib'),*worker.lean_paths])
     def check(native,folder,source,code,log):
@@ -696,7 +697,8 @@ def check_mathematical_support(repo,output,worker):
                 'Mathematical coordinator worker configuration changed')
         result=load_bytes((output/'native/result.json').read_bytes())
         require(result.get('worker_config_sha256')==config_hash,'Mathematical coordinator configuration binding differs')
-        require(result.get('status')=='PASS' and result.get('module_count')==EXPECTED_MODULE_COUNT and
+        modules=current_math_modules(repo)
+        require(result.get('status')=='PASS' and result.get('module_count')==len(modules) and
                 result.get('declaration_count')==EXPECTED_DECLARATION_COUNT and
                 result.get('baseline_module_count')==BASELINE_MODULE_COUNT==16 and
                 result.get('baseline_declaration_count')==BASELINE_DECLARATION_COUNT==98 and
@@ -704,7 +706,7 @@ def check_mathematical_support(repo,output,worker):
                 result.get('integration_declaration_count')==397 and
                 result.get('semantic_mutation_count')==SEMANTIC_MUTATION_COUNT,
                 'Mathematical support gate incomplete or not actual native evidence')
-        _validate_mathematical_worker_receipts(result,output/'native',worker)
+        _validate_mathematical_worker_receipts(result,output/'native',worker,modules)
         if worker.production:
             require(worker_environment(worker)==before,'Mathematical compiler/import environment changed')
             report['worker_environment']=before
