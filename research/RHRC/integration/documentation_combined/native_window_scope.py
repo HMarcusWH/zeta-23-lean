@@ -18,8 +18,8 @@ from . import compact_window_scope as compact
 from . import source_scope as combined
 
 ORIGINAL_BASE = "699ae49d3838f555eeb4f687d1e083fa3cd5208c"
-BASE = "944b8d2e5e4e22fadae74f5798e7313ea5352e2e"
-BASE_TREE = "9ad839570a188708e7079a56dc230cc9a7116ede"
+BASE = "e8626e4f5545951d74d32d2efa1f8032b25b5b74"
+BASE_TREE = "4b630291ca8bcdc911ca173860c18f4cb706dba7"
 ANCHOR = "bc227ee227b2dba300665dc6770f82ed81226af7"
 SCHEMA = "RHRC_NATIVE_WINDOW_SOURCE_INSPECTION_V1"
 CLASSES = compact.CLASSES
