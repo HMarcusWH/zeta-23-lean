@@ -25,10 +25,10 @@
       "status": "M"
     },
     {
-      "git_blob": "2527655dff694a68485ce13752afaaa906ab25d1",
+      "git_blob": "5cad5a23813b45b2235c3398341374f51667f5d2",
       "path": ".github/workflows/native-three-proof-frontier.yml",
       "preimage": null,
-      "sha256": "8619ec0699efb17edfe12f7ed3bba36a2a79eb57e6cbfed31eff065bd877b107",
+      "sha256": "c085a1ef8a3601e76b3be58081dadb80ba4cebf636c9021dcc4a4d92758dd0fc",
       "status": "A"
     },
     {
@@ -39,18 +39,11 @@
       "status": "A"
     },
     {
-      "git_blob": "ec1b3c77acca67ac44ec6cb0dd5f6b4ab3419427",
+      "git_blob": "00f8eaeb483e2fd57127404d5b60f6d9a550b240",
       "path": "Zeta23/ExceptionalZero/NontrivialZeroConversion.lean",
       "preimage": null,
-      "sha256": "86c942c7f10798975e16100017818afdaa7851b1f7245575b234318be6a96baa",
+      "sha256": "06a5e681d079f9bea12d9236244e25ba3e696cb060f840615f9c977a52a5d9ee",
       "status": "A"
-    },
-    {
-      "git_blob": "888bf11c188cc15c15d1365ee9f251caf94a854e",
-      "path": "Zeta23/ExceptionalZero/RHTerminalConfigAttempt.lean",
-      "preimage": "c42644cd4b97a4fa7ee349a6d57ec82a039b255587c5485f48e6dacdbb2eefef",
-      "sha256": "3812d6bb36a82f5222e1fce5c940142d08f317ff0e3179f6ceda8f49fb28cf61",
-      "status": "M"
     },
     {
       "git_blob": "c5af51ab647b8b512eb739a570803c793af5d672",
@@ -95,10 +88,10 @@
       "status": "A"
     },
     {
-      "git_blob": "9142ce2f7ebc550d425d2246ccbdd2d717e2ee65",
+      "git_blob": "0c72454f30187b782368d6a822bb71431c2f35d9",
       "path": "Zeta23/OPICATerminal/Analytic/Weighted/PolarToPoleData.lean",
       "preimage": null,
-      "sha256": "cc241d6326c3c3b833d802d648997bfbdbfec02ddc32b022b074d974901e8eaa",
+      "sha256": "843fa8c5f22ee1e5a6a95d435b92d50a3409658c4df67f25b3894b13f30612a9",
       "status": "A"
     },
     {
@@ -123,10 +116,10 @@
       "status": "A"
     },
     {
-      "git_blob": "fa02d56bda5d46481053f37f3523e8a2a942384a",
+      "git_blob": "6d8e3818245f7e30bec0fa61cadded5b44204120",
       "path": "Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData.lean",
       "preimage": null,
-      "sha256": "132efe1fdcdb503abefbfc80fa43097f2c2f557e48f5b6af399a0bfd72965895",
+      "sha256": "8708a6440859e09b06da90d87bb42873d9db786f101388346490f329a6145819",
       "status": "A"
     },
     {
@@ -148,6 +141,13 @@
       "path": "Zeta23/OPICATerminal/LiteralEnergyGrowth.lean",
       "preimage": "9f750f7b3335d772cf6bbaa32b490a9d92b134ab83e3bdb8cb8e776b74949e5a",
       "sha256": "c4ead33a81dde7a802fa5c43bd947c59febf05d27c029336c33be8226f9b6230",
+      "status": "M"
+    },
+    {
+      "git_blob": "1292968d0725d1a4d3435ee75266e7da28993f4f",
+      "path": "Zeta23/OPICATerminal/PowerDetectorSupply.lean",
+      "preimage": "e9fef033c5b724076adbe1c986b8562ecf01e2acdc05a88903685c0bd82b38ac",
+      "sha256": "02ffa96f1513f2907400d4457a7e67fba4b1177caf39369d94331b7ce4b3bc03",
       "status": "M"
     },
     {
@@ -200,24 +200,24 @@
       "status": "M"
     },
     {
-      "git_blob": "64a1eb5ce75f5b71cab3d9181011fb1ddd93de05",
+      "git_blob": "07bb9fca701aa70b28edec1de651515192cb8f8a",
       "path": "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json",
       "preimage": "bc7595b2556f62cc4f28cf41f4a134aa58057ff065ca1ee2fe145151bd90aada",
-      "sha256": "b376f3222b07e195810d2c0f1994ab223acc02bfa448e73d9a5975f32c1b9368",
+      "sha256": "725dd145446f7183a85cd81c13184114008ca308b88a13a8bcce3aaf3018d59e",
       "status": "M"
     },
     {
-      "git_blob": "ac378839b0da32457a97ec383696f7e1f299f667",
+      "git_blob": "4b880783188c313247b8b25c660f69141eb7ae7b",
       "path": "research/RHRC/integration/documentation_combined/native_window_scope.py",
       "preimage": null,
-      "sha256": "a2f9e5d123f26881d56ac076550fa9f2d4a0e2b4284efdd2a310b3e2054f84cb",
+      "sha256": "9001df64adb4b288d91206083e3b9a905ffa96b9a0319a2f4d0012b080759e92",
       "status": "A"
     },
     {
-      "git_blob": "79e064d4838a7304debdcfd1efc59c16d8756c77",
+      "git_blob": "9756fd6556cf7047cd84dfab954184336b20e718",
       "path": "research/RHRC/integration/documentation_combined/test_native_window_scope.py",
       "preimage": null,
-      "sha256": "cfcb55537603c3cfe96ff0a1a6cc24f652fcb73803ff211afa05404b5ce43a87",
+      "sha256": "8b7d556dca203702480b57dedebd4ea546db19331a75115421ab228d031d22d7",
       "status": "A"
     },
     {
@@ -319,10 +319,10 @@
       "status": "A"
     },
     {
-      "git_blob": "5abfd4f3d92755a63f6acbdaa0b47803f8681990",
+      "git_blob": "4b5e358b766d92675ee33a95f9ae222ffaa7c1c7",
       "path": "verification/native-three-proof/frontier.py",
       "preimage": null,
-      "sha256": "691c1a906cbc710294822d8fb473b422d4378914cb5ddaa848a9d452cf266450",
+      "sha256": "b9541b8618f45beaf07b57cd26dec6bcab8aefdabf0d05e7e3391bf8571ed7e1",
       "status": "A"
     },
     {

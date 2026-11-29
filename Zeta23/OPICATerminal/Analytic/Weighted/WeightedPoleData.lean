@@ -61,7 +61,7 @@ theorem weightedResidue_positive_real {d : Nat.Primes} {b T : ℝ}
       (((n : ℝ) / (Nat.totient 18480 : ℝ) / (x * (1 - x)) : ℝ) : ℂ) := by
     rw [weightedResidue_of_twistsAvoid (s := (x : ℂ)) (by simpa using hx.le)
       (by simpa using hT) hAvoid]
-    push_cast <;> rfl
+    push_cast <;> simp only [n, Nat.cast_sum]
   have hn : n ≠ 0 := by
     intro h
     exact hResidue (by rw [hEval, h]; simp)
@@ -86,8 +86,11 @@ theorem weightedResidue_ne_zero_at_actual_zero {d : Nat.Primes} {b T : ℝ} {ρ 
     apply Nat.pos_of_ne_zero
     intro he
     exact ((tendsto_sub_mul_logDeriv_entireL (1 : DirichletCharacter ℂ 18480)).1.mp he) hPrincipal
-  have hSum : 0 < ∑ ξ : DirichletCharacter ℂ 18480, analyticOrderNatAt (entireL ξ) ρ :=
-    hOrder.trans_le (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ _))
+  have hSum : 0 < ∑ ξ : DirichletCharacter ℂ 18480, analyticOrderNatAt (entireL ξ) ρ := by
+    refine hOrder.trans_le ?_
+    exact Finset.single_le_sum
+      (f := fun ξ : DirichletCharacter ℂ 18480 => analyticOrderNatAt (entireL ξ) ρ)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ (1 : DirichletCharacter ℂ 18480))
   have hn : ((∑ ξ : DirichletCharacter ℂ 18480, analyticOrderNatAt (entireL ξ) ρ : ℕ) : ℂ) ≠ 0 := by
     exact_mod_cast hSum.ne'
   have htot : (Nat.totient 18480 : ℂ) ≠ 0 := by

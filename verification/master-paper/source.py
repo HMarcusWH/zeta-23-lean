@@ -8,8 +8,8 @@ import subprocess
 import sys
 
 
-PARENT = "088b0d2cd35d014a21f69825a15820285a497456"
-PARENT_TREE = "13bb9b62318930be962e78f3aaed383dfcc0407d"
+PARENT = "ce9edc3d74fbfba15cfa4d0df973db16e216cb95"
+PARENT_TREE = "fddd300764105aac8ae27c0028a4b2115c46c4d6"
 MATH = {
     "Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergyWindow.lean",
     "Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergySharpness.lean",
@@ -25,8 +25,6 @@ MATH = {
 REPAIR = {
     ".github/workflows/compact-window-review.yml":
         "58defbc9099c5a2ec11f684f892edf8f8e5c5077",
-    "Zeta23/OPICATerminal/Analytic/Weighted/PolarToPoleData.lean":
-        "9142ce2f7ebc550d425d2246ccbdd2d717e2ee65",
 }
 SUPPORT = {
     ".github/workflows/master-paper-generalizations.yml",

@@ -85,6 +85,8 @@ jobs:
           fi
           mapfile -t roots < <(python -c 'import json,sys; print(*json.load(open(sys.argv[1]))["lean_modules"],sep="\n")' "$out/source.json")
           test "${#roots[@]}" -gt 0
+          lake build Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth \
+            2>&1 | tee "$out/weighted-preflight.log"
           lake build "${roots[@]}" Zeta23.OPICANativeTerminal.AuditCore 2>&1 | tee "$out/build.log"
           check="$out/checker-source"
           mkdir -p "$check" "$out/audit"
