@@ -1447,7 +1447,15 @@
     "Zeta23Arithmetic.New.TwistedHecke.InterlacingCone": "UPSTREAM_DERIVED_STANDALONE",
     "Zeta23Arithmetic.New.TwistedHecke.RootLemma": "UPSTREAM_DERIVED_STANDALONE",
     "Zeta23Arithmetic.New.TwistedHecke.TwistingData": "UPSTREAM_DERIVED_STANDALONE",
-    "Zeta23Arithmetic.New.Weil.FockCoeffDecay": "UPSTREAM_DERIVED_STANDALONE"
+    "Zeta23Arithmetic.New.Weil.FockCoeffDecay": "UPSTREAM_DERIVED_STANDALONE",
+    "Zeta23.RHReference.DirectWindowContract": "COMPACT_WINDOW_COFINAL_CONTRACT",
+    "Zeta23.RHReference.DirectWindowEnergy": "COMPACT_WINDOW_ENERGY_TRANSFER",
+    "Zeta23.RHReference.CofinalEnergyClosure": "COMPACT_WINDOW_SPECTRAL_CONDITIONAL_CONSUMER",
+    "Zeta23.RHReference.DirectDisplacementClosure": "COMPACT_WINDOW_DISPLACEMENT_CONDITIONAL_CONSUMER",
+    "Zeta23.RHReference.CompactWindowTransfer": "COMPACT_WINDOW_AMPLITUDE_AND_COFINAL_TRANSFER",
+    "Zeta23.RHReference.CompactWindowSource": "COMPACT_ARITHMETIC_PERRON_WINDOW_SUPPLIER",
+    "Zeta23.RHReference.CompactWindowAdapter": "COMPACT_WINDOW_SPECTRAL_TERMINAL_SOURCE",
+    "Zeta23.RHReference.CompactDisplacementAdapter": "COMPACT_WINDOW_DISPLACEMENT_TERMINAL_SOURCE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",

@@ -1,0 +1,20 @@
+{
+  "schema": "COMPACT_WINDOW_ROOTS_V1",
+  "audited_roots": [
+    "Zeta23.RHReference.compact_literal_eventual_upper",
+    "Zeta23.RHReference.compact_literal_windows",
+    "Zeta23.RHReference.displacement_le_of_cofinal_energy_upper",
+    "Zeta23.RHReference.riemannHypothesis_compact_windows",
+    "Zeta23.RHReference.riemannHypothesis_compact_displacement"
+  ],
+  "terminal_modules": [
+    "Zeta23.RHReference.CompactWindowAdapter",
+    "Zeta23.RHReference.CompactDisplacementAdapter"
+  ],
+  "exact_terminal_type": "RiemannHypothesis",
+  "supplier_type": "Zeta23.RHReference.DirectArithmeticWindowSupply",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "arithmetic_route": "Attributed compact weighted arithmetic, fixed-strip zero exclusion, Perron transfer",
+  "forbidden_sources": ["Original arithmetic supplier", "Previously closed RH endpoints"],
+  "displacement_exclusions": "The explicit C1 and generated-pair declaration list in Audit.lean"
+}

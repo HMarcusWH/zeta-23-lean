@@ -1,0 +1,50 @@
+{
+  "conditional_source": "c77d4f30451052bb2b6720275649be43e0762f71",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "git_blob": "1a8e9b4fb7882595e75a6fab211fc25a0e0aedc3",
+      "path": "Zeta23/RHReference/DirectWindowContract.lean",
+      "sha256": "9b065947b453b1316075f5e1886e1f5c25b998119a0eb541ca74a2fa0e6025e4"
+    },
+    {
+      "git_blob": "ad3f449a8337902e33a454c5b13aa344ac88ac2a",
+      "path": "Zeta23/RHReference/DirectWindowEnergy.lean",
+      "sha256": "030d9baae7ada0d62d1ef7777a5cab2fd47d8fc81af7c4dfc5ece607835fbea5"
+    },
+    {
+      "git_blob": "7389a941caeda0e4c6356d56e56c885da82424a7",
+      "path": "Zeta23/RHReference/CofinalEnergyClosure.lean",
+      "sha256": "929567adb9035a86cf5a180af412ef43993b0e93041029d1058e40a63d441668"
+    },
+    {
+      "git_blob": "f2cffb302259fa4b8985b3f22e723b869b78271d",
+      "path": "Zeta23/RHReference/DirectDisplacementClosure.lean",
+      "sha256": "38d887088998e1c7b1c9bff68f70033b1d0949ac8611f44ccbc029ca4bff1701"
+    },
+    {
+      "git_blob": "30185965ffffed3315a737534432241bfd33d071",
+      "path": "Zeta23/RHReference/CompactWindowTransfer.lean",
+      "sha256": "24408f3e81b580ccfe4a40d9a719f1f7248515e885893b0245bc46128eacf0da"
+    },
+    {
+      "git_blob": "f7b92dc8846166aee6c98dad814514301104269d",
+      "path": "Zeta23/RHReference/CompactWindowSource.lean",
+      "sha256": "13488298638d8182eade9c77bf9f545ddf56493e1090acdec56dd57b74cad7cb"
+    },
+    {
+      "git_blob": "9341ed06289170a97cc5d22b7ab8bfec4c001fec",
+      "path": "Zeta23/RHReference/CompactWindowAdapter.lean",
+      "sha256": "599d444fd60d263f4d8a748f9747c751863c851346f241acec73bb9b3fa9f575"
+    },
+    {
+      "git_blob": "0df3465769e43593e3692e566f0aace818ad7200",
+      "path": "Zeta23/RHReference/CompactDisplacementAdapter.lean",
+      "sha256": "69afc95984b7a41152b55bf44ad0be8aa3c5286259adc1c8fd1a5f72f0f5b3af"
+    }
+  ],
+  "schema": "COMPACT_WINDOW_SOURCE_POLICY_V1",
+  "strict_commit": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+  "strict_tree": "407055394277264c2a804ba42c2413fc375cea87",
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

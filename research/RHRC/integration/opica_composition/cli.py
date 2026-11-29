@@ -331,6 +331,14 @@ def documentation_epoch(repo):
     registration = includes('f92691ef1d0cd8129e0df01cee747e5d70f939f6')
     paper = includes('b1e57c979ee75cf833c2c6587ff4049dee42a8f3')
     if registration and paper:
+        # Use the first authored compact commit. The strict repair's later
+        # generated-only successors still use the strict validator.
+        compact_anchor = 'a850078c1bef498bac68fc39af28da6d4ef8448b'
+        compact_available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
+                                             compact_anchor + '^{commit}'], env=env, check=False,
+                                            stderr=subprocess.DEVNULL, timeout=120)
+        if compact_available.returncode == 0 and includes(compact_anchor):
+            return 'compact-window'
         # Historical checkouts may predate the import. If its object is available,
         # choose the policy by real ancestry, even for a tree that removes its files.
         strict_main = 'd649f57310bb05a306d3d488ba019e4ab45b0b20'
@@ -347,7 +355,9 @@ def documentation_epoch(repo):
 
 def validate_descendant(repo, *, require_clean=False):
     epoch = documentation_epoch(repo)
-    if epoch == 'strict-integration':
+    if epoch == 'compact-window':
+        from ..documentation_combined.compact_window_scope import validate_descendant as original
+    elif epoch == 'strict-integration':
         from ..documentation_combined.strict_scope import validate_descendant as original
     elif epoch == 'combined':
         from ..documentation_combined.source_scope import validate_descendant as original
@@ -361,6 +371,9 @@ def validate_descendant(repo, *, require_clean=False):
 
 
 def classification_command(source):
+    if source.get('schema') == 'RHRC_COMPACT_WINDOW_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.compact_window_scope', '--check-classification']
     if source.get('schema') == 'RHRC_STRICT_MAIN_SOURCE_INSPECTION_V1':
         return [sys.executable, '-B', '-m',
                 'research.RHRC.integration.documentation_combined.strict_scope', '--check-classification']

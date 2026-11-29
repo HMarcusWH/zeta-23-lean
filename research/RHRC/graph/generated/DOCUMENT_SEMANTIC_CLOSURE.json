@@ -244,6 +244,26 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:docs/compact-window-post-green.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/compact-window-post-green.md",
+      "heading_count": 10,
+      "path": "docs/compact-window-post-green.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:docs/compact-window-repair.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/compact-window-repair.md",
+      "heading_count": 11,
+      "path": "docs/compact-window-repair.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:papers/2026-11-26/Paper_XXXIII_Compact_Arithmetic_and_Native_Terminal_Closure_v0_1.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6756,6 +6776,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:verification/compact-window/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/compact-window/README.md",
+      "heading_count": 4,
+      "path": "verification/compact-window/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:verification/opica-native-terminal/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6775,7 +6805,7 @@
       "route_mentions": []
     }
   ],
-  "entry_count": 655,
+  "entry_count": 658,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",
