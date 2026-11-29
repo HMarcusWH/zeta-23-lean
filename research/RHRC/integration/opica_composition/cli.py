@@ -328,24 +328,33 @@ def documentation_epoch(repo):
         result = subprocess.run(command, env=env, check=False, timeout=120)
         require(result.returncode in (0, 1), 'Cannot authenticate documentation ancestry')
         return result.returncode == 0
+    def has_ancestor(anchor):
+        present = subprocess.run(
+            ['git', '-C', str(repo), 'cat-file', '-e', anchor + '^{commit}'],
+            env=env, check=False, stderr=subprocess.DEVNULL, timeout=120)
+        return present.returncode == 0 and includes(anchor)
     registration = includes('f92691ef1d0cd8129e0df01cee747e5d70f939f6')
     paper = includes('b1e57c979ee75cf833c2c6587ff4049dee42a8f3')
     if registration and paper:
-        # Use the first authored compact commit. The strict repair's later
-        # generated-only successors still use the strict validator.
-        compact_anchor = 'a850078c1bef498bac68fc39af28da6d4ef8448b'
-        compact_available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
-                                             compact_anchor + '^{commit}'], env=env, check=False,
-                                            stderr=subprocess.DEVNULL, timeout=120)
-        if compact_available.returncode == 0 and includes(compact_anchor):
-            return 'compact-window'
+        direct_tip = '4fffe50f0313ebbf6b2486f44f6647647b7dff95'
+        master_tip = 'b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2'
+        if has_ancestor(direct_tip) and has_ancestor(master_tip):
+            return 'integrated-proof-stack'
+        # Select exact authored epochs before their ancestors. A generated-only
+        # strict successor is still strict; deleting a policy cannot downgrade
+        # an authenticated native or compact-window checkout.
+        for anchor, epoch in (
+            ('bc227ee227b2dba300665dc6770f82ed81226af7', 'native-window'),
+            ('a850078c1bef498bac68fc39af28da6d4ef8448b', 'compact-window'),
+            (direct_tip, 'direct-displacement'),
+            ('bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e', 'direct-window'),
+        ):
+            if has_ancestor(anchor):
+                return epoch
         # Historical checkouts may predate the import. If its object is available,
         # choose the policy by real ancestry, even for a tree that removes its files.
         strict_main = 'd649f57310bb05a306d3d488ba019e4ab45b0b20'
-        available = subprocess.run(['git', '-C', str(repo), 'cat-file', '-e',
-                                    strict_main + '^{commit}'], env=env, check=False,
-                                   stderr=subprocess.DEVNULL, timeout=120)
-        if available.returncode == 0 and includes(strict_main):
+        if has_ancestor(strict_main):
             return 'strict-integration'
         return 'combined'
     if registration:
@@ -355,8 +364,16 @@ def documentation_epoch(repo):
 
 def validate_descendant(repo, *, require_clean=False):
     epoch = documentation_epoch(repo)
-    if epoch == 'compact-window':
+    if epoch == 'integrated-proof-stack':
+        from ..documentation_combined.merge_all_scope import validate_descendant as original
+    elif epoch == 'native-window':
+        from ..documentation_combined.native_window_scope import validate_descendant as original
+    elif epoch == 'compact-window':
         from ..documentation_combined.compact_window_scope import validate_descendant as original
+    elif epoch == 'direct-displacement':
+        from ..documentation_combined.direct_displacement_scope import validate_descendant as original
+    elif epoch == 'direct-window':
+        from ..documentation_combined.direct_window_scope import validate_descendant as original
     elif epoch == 'strict-integration':
         from ..documentation_combined.strict_scope import validate_descendant as original
     elif epoch == 'combined':
@@ -371,6 +388,18 @@ def validate_descendant(repo, *, require_clean=False):
 
 
 def classification_command(source):
+    if source.get('schema') == 'RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.merge_all_scope', '--check-classification']
+    if source.get('schema') == 'RHRC_DIRECT_DISPLACEMENT_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.direct_displacement_scope', '--check-classification']
+    if source.get('schema') == 'RHRC_DIRECT_WINDOW_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.direct_window_scope', '--check-classification']
+    if source.get('schema') == 'RHRC_NATIVE_WINDOW_SOURCE_INSPECTION_V1':
+        return [sys.executable, '-B', '-m',
+                'research.RHRC.integration.documentation_combined.native_window_scope', '--check-classification']
     if source.get('schema') == 'RHRC_COMPACT_WINDOW_SOURCE_INSPECTION_V1':
         return [sys.executable, '-B', '-m',
                 'research.RHRC.integration.documentation_combined.compact_window_scope', '--check-classification']

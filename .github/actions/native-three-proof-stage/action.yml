@@ -1,0 +1,27 @@
+name: Prepare the pinned native rate-transfer stage
+description: Reconstruct the exact compact source and apply the reviewed candidate overlay
+inputs:
+  head:
+    description: Exact candidate commit
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Reconstruct the compact parent and candidate source
+      shell: bash
+      env:
+        CANDIDATE_HEAD: ${{ inputs.head }}
+      run: |
+        set -euo pipefail
+        compact=699ae49d3838f555eeb4f687d1e083fa3cd5208c
+        mkdir -p "$RUNNER_TEMP/result"
+        git cat-file -e "$compact^{commit}" || git fetch --no-tags --depth 32 origin "$compact"
+        python verification/native-three-proof/source_policy.py "$CANDIDATE_HEAD"
+        git worktree add --detach "$RUNNER_TEMP/native-compact-parent" "$compact"
+        (
+          cd "$RUNNER_TEMP/native-compact-parent"
+          SOURCE_SHA="$compact" bash verification/compact-window/run.sh \
+            "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result/compact" prepare
+        )
+        python verification/native-three-proof/frontier.py prepare \
+          "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$CANDIDATE_HEAD"

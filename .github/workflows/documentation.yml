@@ -2,7 +2,9 @@ name: Documentation source scope and reader examples
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'repair/compact-window-20261128', research/direct-arithmetic-window-20261128]
+  push:
+    branches: [integration/proof-stacks-20261129]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +35,47 @@ jobs:
           mkdir -p "$out"
           epoch=$(python3 -B -c 'from pathlib import Path; from research.RHRC.integration.opica_composition.cli import documentation_epoch; print(documentation_epoch(Path.cwd()))')
           case "$epoch" in
+            integrated-proof-stack)
+              python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/source-scope.json"
+              python3 -B -c 'import json; from pathlib import Path; from research.RHRC.integration.documentation_combined.merge_all_scope import check_classification; print(json.dumps(check_classification(Path.cwd()), sort_keys=True))' > "$out/classification.json"
+              python3 -B -m unittest research.RHRC.integration.documentation_combined.test_merge_all_scope 2>&1 | tee "$out/integrated-scope-tests.log"
+              python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_merge_all_scope 2>&1 | tee "$out/integrated-scope-tests-optimized.log"
+              python3 -B research/RHRC/control_v2/render_current_state.py --check | tee "$out/renderer.log"
+              ;;
+            direct-displacement)
+              parent="$RUNNER_TEMP/direct-window-source-parent"
+              git worktree add --detach "$parent" bf5a9f5b46aebe3b57e71dd0c426643dea4c8f6e
+              (
+                cd "$parent"
+                python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check-classification > "$out/direct-window-parent-classes.json"
+                python3 -B -m unittest research.RHRC.integration.documentation_combined.test_direct_window_scope 2>&1 | tee "$out/direct-window-parent-tests.log"
+                python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_direct_window_scope 2>&1 | tee "$out/direct-window-parent-tests-optimized.log"
+              )
+              git worktree remove "$parent"
+              python3 -B -m research.RHRC.integration.documentation_combined.direct_displacement_scope --check-classification > "$out/direct-displacement-classes.json"
+              tests=(research.RHRC.integration.documentation_combined.test_direct_window_scope research.RHRC.integration.documentation_combined.test_direct_displacement_scope)
+              python3 -B -m unittest "${tests[@]}" 2>&1 | tee "$out/direct-displacement-tests.log"
+              python3 -O -B -m unittest "${tests[@]}" 2>&1 | tee "$out/direct-displacement-tests-optimized.log"
+              python3 -B research/RHRC/control_v2/render_current_state.py --check | tee "$out/renderer.log"
+              python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/direct-displacement-source.json"
+              ;;
+            native-window)
+              python3 -B -m research.RHRC.integration.documentation_combined.native_window_scope --check > "$out/source-scope.json"
+              python3 -B -m research.RHRC.integration.documentation_combined.native_window_scope --check-classification > "$out/classification.json"
+              python3 -B -m unittest research.RHRC.integration.documentation_combined.test_native_window_scope 2>&1 | tee "$out/native-scope-tests.log"
+              python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_native_window_scope 2>&1 | tee "$out/native-scope-tests-optimized.log"
+              historical="$RUNNER_TEMP/native-compact-parent"
+              git worktree add --detach "$historical" 699ae49d3838f555eeb4f687d1e083fa3cd5208c
+              (
+                cd "$historical"
+                python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/compact-parent-source.json"
+                python3 -B -m research.RHRC.integration.documentation_combined.compact_window_scope --check-classification > "$out/compact-parent-classification.json"
+                python3 -B -m unittest research.RHRC.integration.documentation_combined.test_compact_window_scope 2>&1 | tee "$out/compact-parent-tests.log"
+                python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_compact_window_scope 2>&1 | tee "$out/compact-parent-tests-optimized.log"
+              )
+              git worktree remove "$historical"
+              python3 -B research/RHRC/control_v2/render_current_state.py --check | tee "$out/renderer.log"
+              ;;
             compact-window)
               python3 -B -m research.RHRC.integration.documentation_combined.compact_window_scope --check > "$out/source-scope.json"
               python3 -B -m research.RHRC.integration.documentation_combined.compact_window_scope --check-classification > "$out/classification.json"
@@ -81,7 +124,7 @@ jobs:
             python3 -O -B -m unittest research.RHRC.integration.documentation_2026_11_21.test_source_scope research.RHRC.integration.opica_round6.test_source_scope 2>&1 | tee "$out/scope-tests-optimized.log"
             python3 -B research/RHRC/control_v2/render_current_state.py --check | tee "$out/renderer.log"
               ;;
-            combined|strict-integration)
+            combined|strict-integration|direct-window)
               registration="$RUNNER_TEMP/registration-parent"
               papers="$RUNNER_TEMP/paper-parent"
               git worktree add --detach "$registration" d4c7fc7114e5f1b61b90ea9037890969358ff0cc
@@ -102,7 +145,7 @@ jobs:
               )
               git worktree remove "$papers"
               combined="$PWD"
-              if [[ "$epoch" == strict-integration ]]; then
+              if [[ "$epoch" != combined ]]; then
                 combined="$RUNNER_TEMP/combined-parent"
                 git worktree add --detach "$combined" 4044e7335bc0499d77d6961a1bc20bdf46283224
               fi
@@ -112,11 +155,25 @@ jobs:
                 python3 -B -m unittest research.RHRC.integration.documentation_combined.test_source_scope 2>&1 | tee "$out/combined-tests.log"
                 python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_source_scope 2>&1 | tee "$out/combined-tests-optimized.log"
               )
-              if [[ "$epoch" == strict-integration ]]; then
+              if [[ "$epoch" != combined ]]; then
                 git worktree remove "$combined"
-                python3 -B -m research.RHRC.integration.documentation_combined.strict_scope --check-classification 2>&1 | tee "$out/strict-classes.log"
-                python3 -B -m unittest research.RHRC.integration.documentation_combined.test_strict_scope 2>&1 | tee "$out/strict-tests.log"
-                python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_strict_scope 2>&1 | tee "$out/strict-tests-optimized.log"
+                strict="$PWD"
+                if [[ "$epoch" == direct-window ]]; then
+                  strict="$RUNNER_TEMP/strict-parent"
+                  git worktree add --detach "$strict" 3aefdaa46a4a16c5fd9978b9cf65b251c38ca2c1
+                fi
+                (
+                  cd "$strict"
+                  python3 -B -m research.RHRC.integration.documentation_combined.strict_scope --check-classification 2>&1 | tee "$out/strict-classes.log"
+                  python3 -B -m unittest research.RHRC.integration.documentation_combined.test_strict_scope 2>&1 | tee "$out/strict-tests.log"
+                  python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_strict_scope 2>&1 | tee "$out/strict-tests-optimized.log"
+                )
+                if [[ "$epoch" == direct-window ]]; then
+                  git worktree remove "$strict"
+                  python3 -B -m research.RHRC.integration.documentation_combined.direct_window_scope --check-classification 2>&1 | tee "$out/direct-window-classes.log"
+                  python3 -B -m unittest research.RHRC.integration.documentation_combined.test_direct_window_scope 2>&1 | tee "$out/direct-window-tests.log"
+                  python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_direct_window_scope 2>&1 | tee "$out/direct-window-tests-optimized.log"
+                fi
               fi
               python3 -B research/RHRC/control_v2/render_current_state.py --check | tee "$out/renderer.log"
               python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/combined-source.json"
@@ -237,15 +294,21 @@ jobs:
           if-no-files-found: error
 
   compact-canonical-refresh:
-    name: Compact repair canonical products and current-head freshness
+    name: Window proof canonical products and current-head freshness
     needs: documentation
     if: >-
       github.repository == 'HMarcusWH/zeta-23-lean' &&
       ((github.event_name == 'pull_request' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'repair/compact-window-20261128') ||
+        (github.head_ref == 'repair/compact-window-20261128' ||
+         github.head_ref == 'research/native-rate-transfer-v2-20261128' ||
+         github.head_ref == 'integration/proof-stacks-20261129')) ||
        (github.event_name == 'workflow_dispatch' &&
-        github.ref == 'refs/heads/repair/compact-window-20261128'))
+        (github.ref == 'refs/heads/repair/compact-window-20261128' ||
+         github.ref == 'refs/heads/research/native-rate-transfer-v2-20261128' ||
+         github.ref == 'refs/heads/integration/proof-stacks-20261129')) ||
+       (github.event_name == 'push' &&
+        github.ref == 'refs/heads/integration/proof-stacks-20261129'))
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -269,7 +332,7 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-      - name: Bind the exact compact source and build unchanged canonical exporters
+      - name: Bind the exact window proof source and build unchanged canonical exporters
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
@@ -280,7 +343,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           git rev-parse HEAD 'HEAD^{tree}' > "$out/input-head-tree.txt"
           python3 --version > "$out/python-version.txt"
-          python3 -B -m research.RHRC.integration.documentation_combined.compact_window_scope --check > "$out/source-scope.json"
+          python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/source-scope.json"
           lake env lean --version > "$out/lean-version.txt"
           lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution 2>&1 | tee "$out/exporter-build.log"
       - name: Regenerate and check all canonical products
@@ -295,33 +358,47 @@ jobs:
           import json
           from pathlib import Path
           import sys
-          from research.RHRC.integration.documentation_combined import compact_window_scope as scope
+          from research.RHRC.integration.documentation_combined import compact_window_scope as compact
+          from research.RHRC.integration.opica_composition.cli import documentation_epoch
           repo, out = Path.cwd(), Path(sys.argv[1])
-          head = scope.combined.value(repo, 'rev-parse', 'HEAD')
+          head = compact.combined.value(repo, 'rev-parse', 'HEAD')
           source = json.loads((out / 'source-scope.json').read_bytes())
+          epoch = documentation_epoch(repo)
+          if epoch == 'native-window':
+              from research.RHRC.integration.documentation_combined import native_window_scope as scope
+              schema = 'NATIVE_WINDOW_CANONICAL_FRESHNESS_V1'
+          elif epoch == 'compact-window':
+              scope = compact
+              schema = 'COMPACT_WINDOW_CANONICAL_FRESHNESS_V1'
+          elif epoch == 'integrated-proof-stack':
+              from research.RHRC.integration.documentation_combined import merge_all_scope as scope
+              schema = 'INTEGRATED_PROOF_STACK_CANONICAL_FRESHNESS_V1'
+          else:
+              raise SystemExit('Canonical candidate has the wrong source epoch')
           if (source['schema'], source['status'], source['checked_commit'], source['base']) != (
               scope.SCHEMA, 'PASS_SOURCE_SCOPE_ONLY', head, scope.BASE
           ):
               raise SystemExit('Canonical candidate source identity differs')
-          original = scope.tree(repo, head)
-          _baseline, active, _archive = scope.baseline(repo)
-          names = {p.decode() for p in scope.git(repo, 'diff', '--no-ext-diff', '--no-renames',
-                                                '--name-only', '-z', 'HEAD').split(b'\0') if p}
-          if scope.git(repo, 'ls-files', '--others', '--exclude-standard').strip():
+          original = compact.tree(repo, head)
+          product_scope = scope if epoch == 'integrated-proof-stack' else compact
+          _baseline, active, _archive = product_scope.baseline(repo)
+          names = {p.decode() for p in compact.git(repo, 'diff', '--no-ext-diff', '--no-renames',
+                                                  '--name-only', '-z', 'HEAD').split(b'\0') if p}
+          if compact.git(repo, 'ls-files', '--others', '--exclude-standard').strip():
               raise SystemExit('Canonical producer created an undeclared file')
           current = dict(original)
           for name in names:
-              path = scope.combined.unlinked(repo / name)
+              path = compact.combined.unlinked(repo / name)
               if not path.is_file():
                   raise SystemExit('Canonical producer removed or changed file type: ' + name)
               mode = '100755' if path.stat().st_mode & 0o111 else '100644'
-              blob = scope.git(repo, 'hash-object', '--no-filters', '--', name).decode().strip()
+              blob = compact.git(repo, 'hash-object', '--no-filters', '--', name).decode().strip()
               current[name] = (mode, 'blob', blob)
-          changed = scope.generated_delta(original, current, active)
+          changed = product_scope.generated_delta(original, current, active)
           if set(changed) != names:
               raise SystemExit('Canonical delta was not represented exactly')
           report = {
-              'schema': 'COMPACT_WINDOW_CANONICAL_FRESHNESS_V1',
+              'schema': schema,
               'checked_commit': head, 'checked_tree': source['checked_tree'],
               'path_policy': source['path_policy'],
               'candidate_regeneration': 'PASS', 'candidate_check': 'PASS',
@@ -355,6 +432,10 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: compact-canonical-${{ github.run_id }}-${{ github.run_attempt }}
+          name: >-
+            ${{ format('{0}-canonical-{1}-{2}',
+                (github.head_ref == 'integration/proof-stacks-20261129' || github.ref_name == 'integration/proof-stacks-20261129') && 'integrated' ||
+                (github.head_ref == 'research/native-rate-transfer-v2-20261128' || github.ref_name == 'research/native-rate-transfer-v2-20261128') && 'native' || 'compact',
+                github.run_id, github.run_attempt) }}
           path: ${{ runner.temp }}/compact-canonical/
           if-no-files-found: error

@@ -1,0 +1,7 @@
+{
+  "challenge_module": "CompactWindowsChallenge",
+  "solution_module": "NativeWindowsSolution",
+  "theorem_names": ["compact_windows_rh"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

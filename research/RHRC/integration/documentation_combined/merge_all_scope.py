@@ -1,0 +1,207 @@
+"""Authenticate the exact source union of the direct and native proof stacks."""
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from ...graph.views import reachability_view
+from ...tools.lean_imports import import_modules
+from ..documentation_2026_11_26.archive_scope import git, tree
+from ..opica_composition.canonical import load_bytes, require
+from . import compact_window_scope as compact
+from . import source_scope as combined
+
+
+BASE = "b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2"
+BASE_TREE = "75991d9af7dbf45da720825237cb7e6aec1bc9ac"
+DIRECT = "4fffe50f0313ebbf6b2486f44f6647647b7dff95"
+DIRECT_TREE = "5f5e22b6e224e9433f20d52db5ece4ef5f0759e3"
+COMMON = "3aefdaa46a4a16c5fd9978b9cf65b251c38ca2c1"
+COMMON_TREE = "388cc6faa6a37bafa10538679bed54e978f1716b"
+SCHEMA = "RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1"
+POLICY_SCHEMA = "RHRC_INTEGRATED_PROOF_STACK_POLICY_V1"
+POLICY = combined.PREFIX + "MERGE_ALL_SCOPE.json"
+VALIDATOR = combined.PREFIX + "merge_all_scope.py"
+TEST = combined.PREFIX + "test_merge_all_scope.py"
+POLICY_SHA256 = "3def01cff8dff1ce12bcb7c8545de5d7990fe37704880233e2121a2a569b7800"
+
+CLASSES = "research/RHRC/graph/FILE_CLASSES.json"
+SEMANTICS = "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json"
+MERGED_SOURCE_CONFLICTS = {combined.CLI, combined.WORKFLOW, CLASSES, SEMANTICS}
+WORKFLOW_EDITS = {
+    ".github/workflows/compact-window-review.yml",
+    ".github/workflows/direct-arithmetic-window-review.yml",
+    ".github/workflows/direct-displacement-review.yml",
+    ".github/workflows/master-paper-generalizations.yml",
+}
+ADDED = {POLICY, VALIDATOR, TEST}
+EDITED = MERGED_SOURCE_CONFLICTS | WORKFLOW_EDITS
+REGISTERED_SHARDS = {
+    "research/RHRC/graph/compiler/registered_dependencies/"
+    f"REGISTERED_DECLARATION_DEPENDENCIES-{key}.jsonl" for key in "0123456789abcdef"
+}
+
+
+def merge_parents(common, direct, native, active):
+    require(common.keys() <= direct.keys() and common.keys() <= native.keys(),
+            "An input branch deletes a shared historical path")
+    require(REGISTERED_SHARDS <= active, "Historical registered dependency shard inventory differs")
+    protected = REGISTERED_SHARDS | combined.historical.round6.FROZEN_PRODUCTS
+    require(all(path in common and common[path] == direct[path] == native[path] for path in protected),
+            "Input branches disagree on matched historical compiler products")
+    result = {}
+    conflicts = set()
+    for path in direct.keys() | native.keys():
+        ancestor = common.get(path)
+        left, right = direct.get(path), native.get(path)
+        if left == right or left == ancestor:
+            result[path] = right
+        elif right == ancestor:
+            result[path] = left
+        elif path in active:
+            result[path] = right
+        else:
+            result[path] = right
+            conflicts.add(path)
+    require(conflicts == MERGED_SOURCE_CONFLICTS,
+            "Unexpected or missing authored merge conflicts: " + repr(sorted(conflicts ^ MERGED_SOURCE_CONFLICTS)))
+    return result
+
+
+def baseline(repo):
+    for commit, expected_tree in ((COMMON, COMMON_TREE), (DIRECT, DIRECT_TREE), (BASE, BASE_TREE)):
+        require(combined.value(repo, "rev-parse", commit + "^{tree}") == expected_tree,
+                "An authenticated input proof tree differs: " + commit)
+    require(combined.value(repo, "merge-base", DIRECT, BASE) == COMMON,
+            "Pinned proof stacks do not share the reviewed fork")
+    _strict_tree, active, archive = compact.baseline(repo)
+    return merge_parents(tree(repo, COMMON), tree(repo, DIRECT), tree(repo, BASE), active), active, archive
+
+
+def check_lock(policy):
+    require(isinstance(policy, dict) and set(policy) == {"schema", "blobs", "validator_template_sha256"}
+            and policy["schema"] == POLICY_SCHEMA and isinstance(policy["blobs"], dict)
+            and set(policy["blobs"]) == EDITED | {TEST}, "Incorrect integrated authored path seal")
+    require(isinstance(policy["validator_template_sha256"], str)
+            and re.fullmatch(r"[0-9a-f]{64}", policy["validator_template_sha256"])
+            and all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value)
+                    for value in policy["blobs"].values()), "Invalid integrated policy digests")
+
+
+def classify(expected, current, active, policy):
+    check_lock(policy)
+    require(ADDED.isdisjoint(expected) and EDITED <= expected.keys()
+            and active.isdisjoint(ADDED | EDITED), "Authored and generated inventories overlap")
+    require(current.keys() == expected.keys() | ADDED, "Missing, extra, deleted or renamed integrated source")
+    mutable = active - REGISTERED_SHARDS
+    changed = {path for path in expected if current[path] != expected[path]}
+    require(changed - mutable == EDITED,
+            "Unexpected authored or protected source change: " + repr(sorted((changed - mutable) ^ EDITED)))
+    require(all(current[path][:2] == combined.REGULAR for path in changed | ADDED),
+            "Integrated source type or mode differs")
+    for path, blob in policy["blobs"].items():
+        require(current[path] == (*combined.REGULAR, blob), "Unsealed authored source: " + path)
+    return {"added": sorted(ADDED), "edited": sorted(EDITED), "deleted": [],
+            "generated": sorted(changed & mutable)}
+
+
+def generated_delta(base, current, active):
+    return compact.generated_delta(base, current, active - REGISTERED_SHARDS)
+
+
+def inspect_committed_tree(repo=combined.REPO):
+    repo = combined.unlinked(repo).resolve()
+    head = combined.value(repo, "rev-parse", "HEAD")
+    for parent in (DIRECT, BASE):
+        git(repo, "merge-base", "--is-ancestor", parent, head)
+    expected, active, archive = baseline(repo)
+    current = tree(repo, head)
+    require(POLICY in current and VALIDATOR in current, "Integrated source producer or seal is absent")
+    raw = git(repo, "cat-file", "blob", current[POLICY][2])
+    require(sha256(raw).hexdigest() == POLICY_SHA256, "Integrated source policy digest differs")
+    policy = load_bytes(raw)
+    delta = classify(expected, current, active, policy)
+    validator = git(repo, "cat-file", "blob", current[VALIDATOR][2])
+    require(combined.historical.round6.validator_template_hash(validator, POLICY_SHA256)
+            == policy["validator_template_sha256"], "Integrated validator template differs")
+    return {
+        "schema": SCHEMA, "status": "PASS_SOURCE_SCOPE_ONLY",
+        "checked_commit": head, "checked_tree": combined.value(repo, "rev-parse", head + "^{tree}"),
+        "base": BASE, "base_tree": BASE_TREE, "direct_parent": DIRECT, "direct_tree": DIRECT_TREE,
+        "path_policy": POLICY_SHA256, "delta": delta, "paper_archive": archive,
+        "manifest_sha256": sha256(git(repo, "cat-file", "blob", current[combined.MANIFEST][2])).hexdigest(),
+        "canonical_product_count": len(active), "unchanged_historical_product_count": 4,
+        "preserved_matching_registered_shards": len(REGISTERED_SHARDS),
+        "generated_freshness": "SEPARATE_CANONICAL_CHECK_REQUIRED",
+        "current_compiler_accepted": False, "full_round4_accepted": False,
+        "proof_acceptance": False, "independent_approval": False, "canonical_admission": False,
+        "RH": "OPEN", "C1": "OPEN", "Step4": "OPEN",
+    }
+
+
+def validate_descendant(repo=combined.REPO, *, require_clean=False):
+    repo = combined.unlinked(repo).resolve()
+    report = inspect_committed_tree(repo)
+    current = tree(repo, report["checked_commit"])
+    combined.historical.check_worktree(repo, current)
+    combined.validate_workflow_migration(repo)
+    prefixes = ("Zeta23/", "Zeta23Arithmetic/", "Zeta23WindowArithmetic/", "verification/",
+                "research/", ".github/", "docs/examples/")
+    sources = (".lean", ".lean.in", ".py", ".sh", ".yml", ".yaml")
+    for name in git(repo, "ls-files", "-z", "--others", "--ignored", "--exclude-standard").split(b"\0"):
+        path = name.decode()
+        require(not (path.startswith(prefixes) and path.endswith(sources)),
+                "Ignored proof or executable source: " + path)
+    require(report["checked_commit"] == combined.value(repo, "rev-parse", "HEAD"),
+            "Checkout moved during integrated source inspection")
+    if require_clean:
+        require(not git(repo, "status", "--porcelain", "--untracked-files=all"),
+                "Dirty integrated source checkout")
+    return report
+
+
+def check_classification(repo=combined.REPO):
+    repo = Path(repo)
+    source = validate_descendant(repo, require_clean=True)
+    classes = load_bytes((repo / CLASSES).read_bytes())
+    semantics = load_bytes((repo / SEMANTICS).read_bytes())
+    rules = [(re.compile(row["pattern"]), row["file_class"]) for row in classes["rules"]]
+    modules = {}
+    for path in tree(repo, source["checked_commit"]):
+        kind = next((kind for pattern, kind in rules if pattern.search(path)), None)
+        require(kind is not None and kind != classes["unknown_class"], "Unclassified tracked path: " + path)
+        if kind in ("LEAN_ROOT", "LEAN_SOURCE"):
+            require(path == "Zeta23.lean" or path.startswith(
+                    ("Zeta23/", "Zeta23Arithmetic/", "Zeta23WindowArithmetic/", "comparator/")),
+                    "Unexpected Lean source root: " + path)
+            module = path.removeprefix("comparator/").removesuffix(".lean").replace("/", ".")
+            require(module not in modules, "Duplicate local Lean module: " + module)
+            modules[module] = path
+    imports = {module: import_modules((repo / path).read_text(encoding="utf-8"))
+               for module, path in modules.items()}
+    comparators = [module for module, path in modules.items()
+                   if path.startswith("comparator/") and path.count("/") == 1]
+    standalone = set(reachability_view(imports, comparators)["standalone_or_auxiliary"])
+    require(standalone == semantics["standalone_module_roles"].keys(),
+            "Exact standalone module census differs: " +
+            repr(sorted(standalone ^ semantics["standalone_module_roles"].keys())))
+    require(set(semantics["reachable_module_roles"]) <= modules.keys() - standalone,
+            "A configured reachable Lean module is not reachable")
+    return {"schema": SCHEMA, "classification": "PASS", "tracked_paths": len(tree(repo, "HEAD")),
+            "terminal_claim": "RH_OPEN"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--check", action="store_true")
+    action.add_argument("--check-classification", action="store_true")
+    args = parser.parse_args()
+    report = check_classification() if args.check_classification else validate_descendant(require_clean=True)
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

@@ -28,6 +28,9 @@ env:
 jobs:
   source-lock:
     name: Authenticate compact source and rejection controls
+    # Native and integrated successors have distinct source contracts; this
+    # historical proof workflow remains available by exact ref dispatch.
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'repair/compact-window-20261128') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -151,7 +154,7 @@ jobs:
 
   review-packet:
     name: Bind all compact proof receipts to this head
-    if: always()
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'repair/compact-window-20261128')) }}
     needs: [source-lock, terminal, alternate]
     runs-on: ubuntu-24.04
     timeout-minutes: 30

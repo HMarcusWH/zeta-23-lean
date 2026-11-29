@@ -1,0 +1,37 @@
+{
+  "schema": "ZETA23_NATIVE_THREE_PROOF_ROUTES_V1",
+  "shared_literal_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows",
+  "routes": {
+    "windows": {
+      "paper_route": "II",
+      "terminal": "Zeta23.RHReference.riemannHypothesis_native_direct_windows",
+      "module": "Zeta23.RHReference.NativeDirectWindowAdapter",
+      "consumer": "Zeta23.RHReference.riemannHypothesis_of_direct_windows",
+      "comparator": "comparator/windows.json"
+    },
+    "displacement": {
+      "paper_route": "III",
+      "terminal": "Zeta23.RHReference.riemannHypothesis_native_direct_displacement",
+      "module": "Zeta23.RHReference.NativeDirectDisplacementAdapter",
+      "consumer": "Zeta23.RHReference.riemannHypothesis_of_direct_windows_via_displacement",
+      "comparator": "comparator/displacement.json"
+    },
+    "weighted": {
+      "paper_route": "D3",
+      "terminal": "Zeta23.RHReference.riemannHypothesis_native_weighted_displacement",
+      "module": "Zeta23.RHReference.NativeWeightedDisplacementAdapter",
+      "consumer": "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper",
+      "optional": true
+    },
+    "preserved": {
+      "paper_route": "I",
+      "terminal": "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate",
+      "module": "Zeta23.RHReference.CompactEnergyAdapter",
+      "evidence_head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188"
+    }
+  },
+  "compact_fallbacks": [
+    "Zeta23.RHReference.riemannHypothesis_compact_windows",
+    "Zeta23.RHReference.riemannHypothesis_compact_displacement"
+  ]
+}

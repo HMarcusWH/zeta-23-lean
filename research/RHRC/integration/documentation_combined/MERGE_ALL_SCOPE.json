@@ -1,0 +1,15 @@
+{
+  "blobs": {
+    ".github/workflows/compact-window-review.yml": "7d0050315085d62635c935c96b0a3c52bffa9424",
+    ".github/workflows/direct-arithmetic-window-review.yml": "4144c104968ad7ff527c888cfa418e55cbefa7a1",
+    ".github/workflows/direct-displacement-review.yml": "f670625668e23554aecea43f4da21355dee44566",
+    ".github/workflows/documentation.yml": "ee1beabde6ecd8992f767824b73e6a37e1c9b3c9",
+    ".github/workflows/master-paper-generalizations.yml": "9523e0de0b2f8132919515f831e8e45b930105a7",
+    "research/RHRC/graph/FILE_CLASSES.json": "2879bd5ca594079f36e343a78398b66e37455a54",
+    "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json": "1a8358493210488e83a6ca6c50cb66bd4c1280d7",
+    "research/RHRC/integration/documentation_combined/test_merge_all_scope.py": "030d6368c43808bf42981023e09773f5551f0fd6",
+    "research/RHRC/integration/opica_composition/cli.py": "12237466cadad93a0c8c0c6398ae7158b8975093"
+  },
+  "schema": "RHRC_INTEGRATED_PROOF_STACK_POLICY_V1",
+  "validator_template_sha256": "9ccea2019d7dfea3760da441bc49e7b7d123b0bd79c271b3ef7d9ce0293f2834"
+}
