@@ -1,0 +1,38 @@
+name: Stage authenticated compact canonical patch
+on:
+  push:
+    branches: [ops/compact-window-canonical-relay-944b8d2e]
+    paths: [.github/workflows/compact-window-canonical-relay.yml]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  stage:
+    if: github.repository == 'HMarcusWH/zeta-23-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: relay
+          persist-credentials: false
+          sparse-checkout: |
+            .github/operations/compact-window-canonical-relay.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 944b8d2e5e4e22fadae74f5798e7313ea5352e2e
+          path: base
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Review the exact artifact and stage generated files
+        working-directory: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B ../relay/.github/operations/compact-window-canonical-relay.py
