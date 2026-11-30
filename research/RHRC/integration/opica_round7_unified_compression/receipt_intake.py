@@ -53,8 +53,9 @@ def safe_zip(archive, dest):
 
 def verify_root(audit, root, schema):
     data=load(audit/f"{root}.json")
-    require(data["schema"]==schema and data["root"]==root
-            and data["complete_structural_edges"] is True and set(data["axioms"])<=AXIOMS,
+    strict=schema=="STRICT_STEP4_ROOT_V1"
+    require((data.get("has_edges") is True if strict else data.get("schema")==schema and data.get("complete_structural_edges") is True)
+            and data["root"]==root and set(data["axioms"])<=AXIOMS,
             "historical root contract differs")
     graph={}
     edge_path=audit/f"{root}.edges.jsonl"
@@ -64,7 +65,7 @@ def verify_root(audit, root, schema):
         graph[row["name"]]=row
     require(root in graph and len(graph)==data["count"] and graph[root]["module"]==data.get("module",graph[root]["module"]),
             "historical closure count/origin differs")
-    require(set(data["required"])<=graph.keys() and set(data["forbidden"]).isdisjoint(graph)
+    require(set(data["required"])<=graph.keys() and set(data.get("forbidden",[])).isdisjoint(graph)
             and set(data["direct"])<=set(graph[root]["value_refs"]),"historical dependency policy differs")
     if data["exact_rh"]:
         require(data["type"]=="RiemannHypothesis","historical stock target differs")
@@ -107,7 +108,7 @@ def collect(out):
                                stdout=stream,check=True,timeout=900)
             require(sha(archive)==spec["sha256"],"artifact ZIP digest differs")
             safe_zip(archive,dest)
-            if label in {"compact-common","compact-independent"}:
+            if label in {"compact-common","compact-independent","strict-common","strict-independent","strict-alternate","compact-alternate-windows","compact-alternate-displacement"}:
                 job=load(dest/"job.json"); src=load(dest/"source.json")
                 require(job["result"]=="PASS" and job["head"]==src["head"]==spec["head"]
                         and job["tree"]==src["tree"]==spec["tree"]
@@ -116,8 +117,17 @@ def collect(out):
                 present={x.relative_to(dest).as_posix():sha(x) for x in dest.rglob("*")
                          if x.is_file() and x != dest/"job.json"}
                 require(present==job["files"],"historical job file hash mismatch")
-                item["roots"]={root:verify_root(dest/"audit",root,"COMPACT_WINDOW_AUDIT_V1")
-                               for root in COMPACT_ROOTS}
+                if label in {"compact-common","compact-independent"}:
+                    item["roots"]={root:verify_root(dest/"audit",root,"COMPACT_WINDOW_AUDIT_V1") for root in COMPACT_ROOTS}
+                elif label in {"strict-common","strict-independent"}:
+                    root="Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+                    item["roots"]={root:verify_root(dest/"audit",root,"STRICT_STEP4_ROOT_V1")}
+                else:
+                    log=(dest/"alternate.log") if label=="strict-alternate" else (dest/(label.removeprefix("compact-alternate-")+"-comparator.log"))
+                    s=log.read_text(errors="replace")
+                    require("Running nanoda kernel on solution" in s and "Your solution is okay!" in s,"historical alternate kernel marker missing")
+                    item["alternate_log_sha256"]=sha(log)
+                item["job_sha256"]=sha(dest/"job.json")
                 item["source_receipt_sha256"]=sha(dest/"source.json")
             elif label=="generalized-stock":
                 src=load(dest/"source.json")
@@ -133,12 +143,14 @@ def collect(out):
                                "NATIVE_THREE_PROOF_AUDIT_V1") for x in masters}
                 item["source_receipt_sha256"]=sha(dest/"source.json")
             else:
-                packet=load(dest/"review-packet.json")
-                require(packet["schema"]=="COMPACT_WINDOW_REVIEW_PACKET_V1"
+                packets=list(dest.glob("*.json"))
+                require(len(packets)==1,"aggregate packet inventory differs")
+                packet=load(packets[0]);strict=label=="strict-aggregate"
+                require(packet["schema"]==("STRICT_STEP4_REVIEW_PACKET_V1" if strict else "COMPACT_WINDOW_REVIEW_PACKET_V1")
                         and packet["head"]==spec["head"] and packet["tree"]==spec["tree"]
                         and str(packet["run"])==str(spec["run"]) and str(packet["attempt"])==str(spec["attempt"])
-                        and packet["formal_validation"]=="PASS","compact aggregate differs")
-                item["packet_sha256"]=sha(dest/"review-packet.json")
+                        and (packet.get("disposition")=="READY_FOR_MANUAL_STRICT_CANDIDATE_REVIEW" if strict else packet.get("formal_validation")=="PASS"),"aggregate differs")
+                item["packet_sha256"]=sha(packets[0]);item["packet"]=packet
             item["status"]="AUTHENTICATED_HISTORICAL"
         except (OSError,ValueError,KeyError,zipfile.BadZipFile,subprocess.SubprocessError) as exc:
             item["status"]="BLOCKED_OR_REJECTED"
@@ -148,10 +160,17 @@ def collect(out):
     a,b=by["compact-common"],by["compact-independent"]
     agree=(a["status"]==b["status"]=="AUTHENTICATED_HISTORICAL"
            and a["roots"]==b["roots"] and a["source_receipt_sha256"]==b["source_receipt_sha256"])
+    a,b=by["strict-common"],by["strict-independent"]
+    strict_agree=(a["status"]==b["status"]=="AUTHENTICATED_HISTORICAL" and a["roots"]==b["roots"] and a["source_receipt_sha256"]==b["source_receipt_sha256"])
+    packet_checks={}
+    for name,prefix,key in (("strict-aggregate","strict-","per_gate_receipts"),("compact-aggregate","compact-","jobs")):
+        p=by[name].get("packet",{}).get(key,{})
+        roles=[x.removeprefix(prefix) for x in by if x.startswith(prefix) and "job_sha256" in by[x]]
+        packet_checks[name]=bool(roles) and all(p.get(role)==by[prefix+role]["job_sha256"] for role in roles)
     write(out/"RECEIPT_COMPATIBILITY.json",{"schema":"OPICA_R7_RECEIPT_COMPATIBILITY_V1",
-          "results":results,"compact_independent_edges_equal":agree,
+          "results":results,"compact_independent_edges_equal":agree,"strict_independent_edges_equal":strict_agree,"aggregate_receipt_links":packet_checks,
           "current_epoch_reuse":"REQUIRES_EFFECTIVE_SOURCE_AND_COMPILER_OBJECT_AUTHENTICATION",
-          "complete":agree and all(x["status"]=="AUTHENTICATED_HISTORICAL" for x in results)})
+          "complete":agree and strict_agree and all(packet_checks.values()) and all(x["status"]=="AUTHENTICATED_HISTORICAL" for x in results)})
     # The original ZIPs are durable transport candidates. Duplicate expanded
     # copies are unnecessary after hashing; preserve the exact raw ZIP bytes.
     for spec in catalog["artifacts"]:

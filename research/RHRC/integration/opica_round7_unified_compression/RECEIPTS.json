@@ -36,6 +36,60 @@
       "tree": "75991d9af7dbf45da720825237cb7e6aec1bc9ac",
       "sha256": "04b7c6a233fb0ea3c7faf8df631ba4788254ad45dcecb77092f9c289566b1cf7",
       "kind": "generalized-stock"
+    },
+    {
+      "id": 15220175099,
+      "run": 45992350728,
+      "attempt": 1,
+      "head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+      "tree": "407055394277264c2a804ba42c2413fc375cea87",
+      "sha256": "14f3b42ec9068afab052ad2853ab872abff7945a3de5513b4eb0ab5f4b2a44fb",
+      "kind": "strict-common"
+    },
+    {
+      "id": 15222365870,
+      "run": 45992350728,
+      "attempt": 1,
+      "head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+      "tree": "407055394277264c2a804ba42c2413fc375cea87",
+      "sha256": "0ad21d9d6333f27889d3be4b5c011fbe75ac14afe6a3db5f34ec80ae68738207",
+      "kind": "strict-independent"
+    },
+    {
+      "id": 15236109332,
+      "run": 45992350728,
+      "attempt": 1,
+      "head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+      "tree": "407055394277264c2a804ba42c2413fc375cea87",
+      "sha256": "f1397d3867c99507d349c299276d30431e5cbf95496273992b80efb42ed543dc",
+      "kind": "strict-aggregate"
+    },
+    {
+      "id": 15235884308,
+      "run": 45992350728,
+      "attempt": 1,
+      "head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+      "tree": "407055394277264c2a804ba42c2413fc375cea87",
+      "sha256": "5c5fae51fe335bffe726b395f13eb8026594c47f43a5774d89b74fff4b3f8f13",
+      "kind": "strict-alternate"
+    },
+    {
+      "id": 15279032953,
+      "run": 46167574354,
+      "attempt": 1,
+      "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+      "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+      "sha256": "78b7d2c762de727e435eadf5bddc668f35576f8d0c38d2244f67be8b6e11d410",
+      "kind": "compact-alternate-displacement"
+    },
+    {
+      "id": 15278338005,
+      "run": 46167574354,
+      "attempt": 1,
+      "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+      "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+      "sha256": "10ff574f837c1cd7a81309895e51385b0c455082379e40bd12d864332a26bad4",
+      "kind": "compact-alternate-windows"
     }
   ],
   "historical_only": [

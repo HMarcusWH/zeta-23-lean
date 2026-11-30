@@ -211,6 +211,7 @@ jobs:
           python -B -m research.RHRC.integration.opica_round7_unified_compression.campaign \
             "$RUNNER_TEMP/r7-lanes" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-history/RECEIPT_COMPATIBILITY.json"
           python -B -m research.RHRC.integration.opica_round7_unified_compression.transport verify "$RUNNER_TEMP/r7-products"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.transport reconstruct "$RUNNER_TEMP/r7-products" --output "$RUNNER_TEMP/r7-independent.sqlite"
           cat "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -389,7 +390,9 @@ jobs:
             mkdir -p "$RUNNER_TEMP/r7-morning"
             printf '%s\n' '# Round 7 incomplete: compiler or discovery products unavailable' 'RH OPEN. Inspect the upstream job results; no mathematical negative inferred.' > "$RUNNER_TEMP/r7-morning/MORNING_HANDOVER.md"
           fi
-          printf '%s\n' "$UPSTREAM" > "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"
+          if ! test -f "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"; then
+            printf '%s\n' "$UPSTREAM" > "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"
+          fi
           cat "$RUNNER_TEMP/r7-morning/MORNING_HANDOVER.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

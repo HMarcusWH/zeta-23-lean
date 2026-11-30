@@ -1,6 +1,7 @@
 """Morning handover and fail-closed campaign acceptance from actual receipts."""
 from __future__ import annotations
 import argparse
+import os
 from collections import Counter
 from pathlib import Path
 from .common import HERE,REPO,identity,load,require,safe_output,sha,write
@@ -93,6 +94,10 @@ def harvest(products,executions,alternate,out):
               "Review missing/blocked epochs and any resource-exhausted lanes. A no-match is not mathematical impossibility.",
               "Verify the full repository freshness and formal admission gates separately."]
     (out/"MORNING_HANDOVER.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    upstream=os.environ.get("UPSTREAM")
+    if upstream:
+        from .common import loads
+        write(out/"UPSTREAM_JOB_STATUS.json",loads(upstream))
     seal(out)
 
 if __name__=="__main__":

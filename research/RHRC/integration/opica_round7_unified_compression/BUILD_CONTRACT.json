@@ -1,0 +1,47 @@
+{
+  "schema": "OPICA_R7_BUILD_CONTRACT_V1",
+  "source_policy": "ROUND7_SOURCE_SCOPE_V1",
+  "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
+  "preflight": {
+    "branch": "repair/post331-consolidation-20261130",
+    "required": [
+      "contracts",
+      "native-preflight"
+    ]
+  },
+  "launch": {
+    "ref_template": "run/opica-r7-{exact_commit_sha}",
+    "explicit_maintainer_action": true,
+    "automatic_merge": false
+  },
+  "products": [
+    "SOURCE_COVERAGE.json",
+    "EPOCH_MANIFEST.json",
+    "DEPENDENCY_INDEX.json",
+    "TYPE_ATLAS_INDEX.json",
+    "RECEIPT_COMPATIBILITY.json",
+    "SHARED_CORE.json",
+    "SUPPLIER_COSTS.json",
+    "FFBBP_CONTACTS.jsonl",
+    "OOL_DISCOVERY_FRONTIER.json",
+    "CAMPAIGN_RESULTS.json",
+    "EXECUTION_RESULTS.json",
+    "QUALIFIED_COMPOSITIONS.json",
+    "FALSIFICATION_LEDGER.json",
+    "RESEARCH_JOURNAL.jsonl",
+    "ENGINE_EXTRACTION_INVENTORY.json",
+    "WORKFLOW_HARVEST.json",
+    "MORNING_HANDOVER.md"
+  ],
+  "required_independent_checks": [
+    "full_type",
+    "stock_kernel",
+    "fresh_worker",
+    "complete_structural_closure",
+    "forbidden_endpoint",
+    "comparable_baseline",
+    "alternate_kernel"
+  ],
+  "external_epoch": "RESOURCE_GATED_NOT_SUBSTITUTABLE",
+  "claim": "RH_OPEN"
+}
