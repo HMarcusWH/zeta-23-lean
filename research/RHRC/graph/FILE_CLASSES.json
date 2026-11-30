@@ -36,6 +36,102 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_execution_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/V7_VALIDATION_HARVEST\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/acceptance\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/canonical_intake\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/checker_environment\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/checkpoint_transport\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/gate_receipts\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/generation_controller\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_7",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/graph_capsule\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_8",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/provider_materialize\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_9",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/provider_registry\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_10",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/qualification_queue\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_11",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/research_products\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_12",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/work_ledger\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_13",
+      "pattern": "\\Averification/opica-round7/R7Prop_canary_cross_library\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_14",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_execution_exact_15",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_EXECUTION_SCOPE\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_reliability_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/CANARY_TARGETS\\.json\\Z",
       "file_class": "RESEARCH_FIXTURE",
