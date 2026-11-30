@@ -118,8 +118,15 @@ def check_review(review,p,publication):
         if j["collection_status"]=="CAPTURED":
             validate_evidence(d,idx,{"REVIEWED_EXACT_RESULT","REVIEWED_OPTIONAL_RESULT"})
             require(any(e["sha256"]==j["log_sha256"] for e in d["evidence"]),"job review missing actual log")
-            if d["classification"]!="OPTIONAL_HISTORICAL":
-                require(j["conclusion"]=="success","mandatory completed job failed")
+            if d["classification"]!="OPTIONAL_HISTORICAL" and j["conclusion"]!="success":
+                # Preserve the failed attempt. A later exact-head same-run job
+                # can resolve it only when its successful log is also reviewed.
+                later=[x for x in wanted.values() if x["key"][0]==j["key"][0]
+                       and x["key"][1]>j["key"][1] and x["job_name"]==j["job_name"]
+                       and x["workflow_path"]==j["workflow_path"] and x["conclusion"]=="success"
+                       and x["collection_status"]=="CAPTURED"]
+                require(any(e["sha256"]==x["log_sha256"] for x in later for e in d["evidence"]),
+                        "mandatory failed attempt has no reviewed later exact-job success")
         elif j["collection_status"]=="SKIPPED_EXPLICIT_NOT_PASS":
             validate_evidence(d,idx,{"NOT_APPLICABLE_EXACT_EVENT"})
         elif d["classification"]=="OPTIONAL_HISTORICAL":

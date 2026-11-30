@@ -189,13 +189,17 @@ def collect(run,attempt,store,store_id,morning,harvest,out):
     # Preserve exact-head legacy artifacts as historical data. An artifact name
     # without attempt identity is not silently rebound to the latest attempt.
     optional=set(policy()["optional_workflows"])
+    run_inventory={}
     for r in legacy["runs"]:
-        if r["id"]==int(run) or r.get("path","").split("@",1)[0] in optional:continue
+        if r["id"]==int(run) or (r.get("path") or "").split("@",1)[0] in optional:continue
+        run_inventory.setdefault(r["id"],set()).add(r["run_attempt"])
+    for rid,attempts in sorted(run_inventory.items()):
         try:
-            for a in artifact_inventory(r["id"]):
-                retain({"id":a["id"],"run":r["id"],"head":ident["head"],"origin":"LEGACY_EXACT_HEAD",
-                        "attempt_scope":"NAME_BOUND" if a["name"].endswith(f"-{r['id']}-{r['run_attempt']}") else "ATTEMPT_REQUIRES_REVIEW"})
-        except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:errors.append({"run":r["id"],"reason":str(exc)[:1200]})
+            for a in artifact_inventory(rid):
+                matched=[n for n in sorted(attempts) if a["name"].endswith(f"-{rid}-{n}")]
+                retain({"id":a["id"],"run":rid,"head":ident["head"],"origin":"LEGACY_EXACT_HEAD",
+                        "attempt_scope":str(matched[0]) if len(matched)==1 else "ATTEMPT_REQUIRES_REVIEW"})
+        except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:errors.append({"run":rid,"reason":str(exc)[:1200]})
     try:
         m=campaign[f"round7-morning-{run}-{attempt}"]
         for n in ("TRANSPORT_MANIFEST.json","ROUND7_ACCEPTANCE.json","FINAL_REVIEW_REQUIREMENTS.json","CAMPAIGN_ACCEPTANCE.json"):

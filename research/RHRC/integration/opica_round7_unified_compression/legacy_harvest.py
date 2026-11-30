@@ -108,15 +108,22 @@ def inventory(ident):
         found=pages(f"repos/{REPOSITORY}/actions/runs?head_sha={ident['head']}","workflow_runs")
         for raw in sorted(found,key=lambda x:x["id"]):
             if raw["head_sha"]!=ident["head"] or raw["event"] not in {"pull_request","push","workflow_dispatch"}:continue
-            record={k:raw.get(k) for k in ("id","name","path","event","head_sha","head_branch","run_attempt","status","conclusion","html_url")}
-            try:
-                jobs=pages(f"repos/{REPOSITORY}/actions/runs/{raw['id']}/attempts/{raw['run_attempt']}/jobs","jobs")
-                record["jobs"]=[{k:j.get(k) for k in ("id","name","status","conclusion","steps","html_url")} for j in jobs]
-                record["job_inventory"]="OBSERVED"
-            except (ValueError,KeyError,subprocess.SubprocessError) as exc:
-                record["job_inventory"]="UNAVAILABLE";record["error"]=str(exc)[:1000]
-            record["authority"]="WORKFLOW_METADATA_ONLY_REQUIRES_SCIENTIFIC_HARVEST"
-            runs.append(record)
+            for attempt in range(1,int(raw["run_attempt"])+1):
+                record={k:raw.get(k) for k in ("id","name","path","event","head_sha","head_branch","run_attempt","status","conclusion","html_url")}
+                record["run_attempt"]=attempt
+                record["latest_attempt"]=int(raw["run_attempt"])
+                try:
+                    a=raw if attempt==raw["run_attempt"] else api(f"repos/{REPOSITORY}/actions/runs/{raw['id']}/attempts/{attempt}")
+                    require(a["id"]==raw["id"] and a["head_sha"]==ident["head"] and a["run_attempt"]==attempt,
+                            "historical attempt identity differs")
+                    record.update({k:a.get(k) for k in ("status","conclusion","html_url")})
+                    jobs=pages(f"repos/{REPOSITORY}/actions/runs/{raw['id']}/attempts/{attempt}/jobs","jobs")
+                    record["jobs"]=[{k:j.get(k) for k in ("id","name","status","conclusion","steps","html_url")} for j in jobs]
+                    record["job_inventory"]="OBSERVED"
+                except (ValueError,KeyError,subprocess.SubprocessError) as exc:
+                    record["job_inventory"]="UNAVAILABLE";record["error"]=str(exc)[:1000]
+                record["authority"]="WORKFLOW_METADATA_ONLY_REQUIRES_SCIENTIFIC_HARVEST"
+                runs.append(record)
     except (ValueError,KeyError,subprocess.SubprocessError) as exc:
         errors.append(str(exc)[:1800])
     return runs,errors
