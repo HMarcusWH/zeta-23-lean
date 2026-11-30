@@ -507,6 +507,56 @@ class V9ReliabilityControls(unittest.TestCase):
         with self.assertRaises(ValueError):compare_capsule_execution(a,{**b,"attempts":1,"outcomes":rows[:1]},plan)
         with self.assertRaises(ValueError):compare_capsule_execution(a,{**b,"outcomes":[rows[0],{**rows[1],"closure":{"candidate_count":2}}]},plan)
 
+class V10CompletionControls(unittest.TestCase):
+    def test_exact_optional_scope_and_mandatory_inventory(self):
+        from .scope_contract import policy,validate_inventory,optional_module
+        expected=policy()["excluded_modules"]
+        inv={n:{"effective_sha256":None,"disposition":"EXCLUDED_SEPARATE_EPOCH"} for n in expected}
+        inv["Zeta23Arithmetic.Fixture"]={"effective_sha256":"a","disposition":"EXACT"}
+        self.assertEqual(validate_inventory(inv),sorted(expected))
+        self.assertFalse(optional_module("Zeta23Arithmetic.Fixture"))
+        self.assertTrue(optional_module("Development.Fixture"))
+        inv["Zeta23Arithmetic.Fixture"]={"effective_sha256":None,"disposition":"UNEXPECTED_MISSING"}
+        with self.assertRaises(ValueError):validate_inventory(inv)
+
+    def test_durable_inventory_detects_path_escape_and_corruption(self):
+        from .durable_archive import zip_inventory,object_record,path_for,store_root
+        from .common import sha
+        with tempfile.TemporaryDirectory() as tmp:
+            root=store_root(Path(tmp))
+            z=root/"a.zip"
+            with zipfile.ZipFile(z,"w") as a:a.writestr("safe/log.txt","fixture")
+            self.assertEqual(zip_inventory(z)["safe/log.txt"]["bytes"],7)
+            h=sha(z);obj=path_for(root,h);z.rename(obj)
+            object_record(root,obj,h)
+            obj.write_bytes(b"corrupt")
+            with self.assertRaises(ValueError):object_record(root,obj,h)
+            with zipfile.ZipFile(z,"w") as a:a.writestr("../bad","fixture")
+            with self.assertRaises(ValueError):zip_inventory(z)
+
+    def test_review_refs_must_bind_actual_bytes(self):
+        from .final_review import validate_evidence,exact_map
+        index={"a":{"log":{"sha256":"b"}}}
+        row={"disposition":"REVIEWED","analysis":"Fixture evidence comparison","evidence":[{"object_sha256":"a","member":"log","sha256":"b"}]}
+        validate_evidence(row,index,{"REVIEWED"})
+        with self.assertRaises(ValueError):validate_evidence({**row,"evidence":[]},index,{"REVIEWED"})
+        with self.assertRaises(ValueError):validate_evidence({**row,"disposition":"PENDING"},index,{"REVIEWED"})
+        with self.assertRaises(ValueError):validate_evidence({**row,"evidence":[{**row["evidence"][0],"sha256":"bad"}]},index,{"REVIEWED"})
+        with self.assertRaises(ValueError):exact_map([{"id":"a"},{"id":"a"}],lambda r:r["id"])
+
+    def test_pareto_keeps_distinct_arithmetic_cuts(self):
+        from .cut_frontier import pareto
+        def row(a,b,u):return {"candidate_populations":{"A_ATTRIBUTED_COMPACT":a},"expanded_candidate_count":b,"unresolved_count":u}
+        a,b,c=row(2,5,0),row(1,7,0),row(3,8,1)
+        self.assertEqual(pareto([a,b,c]),[a,b])
+
+    def test_archive_denominator_has_early_and_primary(self):
+        from .durable_archive import required_names
+        names=required_names(7,2)
+        self.assertIn("round7-early-qualified-0-7-2",names)
+        self.assertIn("round7-execution-proof-iv-7-2",names)
+        self.assertEqual(sum(x.startswith("round7-execution-") for x in names),36)
+
 if __name__=="__main__":unittest.main()
 
 

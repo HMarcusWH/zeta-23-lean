@@ -80,7 +80,12 @@
     "ARITHMETIC_CUT_FRONTIER.json",
     "FINAL_REVIEW_PACKET.json",
     "DURABLE_PUBLICATION.json",
-    "FINAL_COMPLETION.json"
+    "FINAL_COMPLETION.json",
+    "PRIMARY_QUALIFICATION_AUDIT.json",
+    "QUALIFIED_PROOF_UNION.json",
+    "INITIAL_PROVIDER_RECIPES.json",
+    "DURABLE_READBACK.json",
+    "REVIEW_TEMPLATE.json"
   ],
   "required_independent_checks": [
     "full_type",
@@ -102,5 +107,13 @@
   "optional_epochs": [
     "original-direct"
   ],
-  "scope_policy": "MANDATORY_SCOPE.json"
+  "scope_policy": "MANDATORY_SCOPE.json",
+  "completion_transaction": {
+    "archive": "durable_archive.py collect/readback",
+    "review": "final_review.py prepare/complete",
+    "independent_reviewer": "OPERATOR_PINNED_DISJOINT_GPG_FINGERPRINT",
+    "storage": "OPERATOR_PROVISIONED_DURABLE_CONTENT_ADDRESSED_STORE",
+    "claim": "RH_OPEN",
+    "automatic_merge": false
+  }
 }

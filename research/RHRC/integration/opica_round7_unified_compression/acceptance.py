@@ -65,6 +65,10 @@ def review_requirements(products, out, epoch, statuses, legacy):
             "upstream_implications", "downstream_implications", "resurrected_routes",
             "RH_relevant_hypotheses", "falsification_checks", "next_moves"],
             "status": "REQUIRES_INDEPENDENT_MATHEMATICAL_REVIEW"},
+        "historical_routes":load(HERE/"HISTORICAL_REOPENING.json")["routes"],
+        "primary_qualification_sha256":sha(out/"PRIMARY_QUALIFICATION_AUDIT.json"),
+        "early_qualification_sha256":sha(out/"EARLY_QUALIFICATION.json"),
+        "arithmetic_cut_frontier_sha256":sha(out/"ARITHMETIC_CUT_FRONTIER.json"),
         "manual_admission": "OPEN", "authority": "REVIEW_REQUIREMENTS_ONLY", "RH": "OPEN"})
 
 
@@ -94,7 +98,7 @@ def evaluate(products,out,epoch,summary,disposition,legacy=None,canonical=None,a
     scope_ok=scope_receipt["epoch"]==epoch and scope_receipt["status"]=="PASS_MANDATORY_ROOTS_WITHOUT_EXTERNAL_ORIGINAL"
     cross=load(out/"PREIMPORT_CROSSWALK_SUMMARY.json") if (out/"PREIMPORT_CROSSWALK_SUMMARY.json").is_file() else {}
     epoch_ok=(epochs.get("historical_host_complete") is True and epochs.get("preimport_host_complete") is True
-              and cross.get("partitions")==[0,1] and not cross.get("errors") and cross.get("counts")
+              and not epochs.get("host_errors") and cross.get("partitions")==[0,1] and not cross.get("errors") and cross.get("counts")
               and epochs.get("original_direct",{}).get("status")=="OPTIONAL_HISTORICAL_NOT_EXECUTED")
     gate("EPOCH_COVERAGE",bool(scope_ok and epoch_ok and not canary),
          "Mandatory local closure and two authenticated historical censuses; type/edge mismatches retained, no cross-epoch proof reuse; original direct route optional",
