@@ -20,6 +20,7 @@ def execution_disposition(expected,actual,qualified):
     for lane,record in actual.items():
         require(all(r["target"]==lane for r in record["outcomes"]),"outcome target does not match lane")
         outcomes.extend(record["outcomes"])
+    budget_stops=[r for r in outcomes if r.get("status") in {"RETRIEVAL_BUDGET_EXHAUSTED","FEEDBACK_BUDGET_EXHAUSTED","DEADLINE_OR_ATTEMPT_BUDGET","RESOURCE_EXHAUSTED"}]
     blocked=[r for r in outcomes if r.get("status") not in COMPLETE_OUTCOME]
     pending=[r for r in outcomes if r.get("status") in STOCK_REPLAY and
              (r.get("target"),r.get("candidate")) not in qualified_ids]
@@ -28,7 +29,10 @@ def execution_disposition(expected,actual,qualified):
     complete=not missing and not empty and not blocked and not pending
     return {"disposition":"COMPLETE_BOUNDED_EXECUTION" if complete else "PARTIAL_OR_BLOCKED_EXECUTION",
             "missing_lanes":missing,"empty_lanes":empty,"blocked_outcomes":len(blocked),
-            "alternate_unqualified":len(pending)}
+            "alternate_unqualified":len(pending),"configured_budget_stops":len(budget_stops),
+            "transport_execution_complete":not missing and not empty,
+            "scientific_search_complete":not budget_stops and not blocked,
+            "qualification_complete":not pending}
 
 def bounded_gate(directory):
     """Require executed bounded research, not full release or RH admission."""
@@ -55,9 +59,14 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
     require({k:epoch[k] for k in ("head","tree")}==identity(),"harvest source differs")
     coverage=load(products/"SOURCE_COVERAGE.json");planned=load(products/"CAMPAIGN_RESULTS.json")
     expected={r["id"] for r in load(HERE/"TARGETS.json")["targets"]}
-    actual={};outcomes=[];journal_index={};rejected=[]
-    for folder in sorted(executions.iterdir()):
-        if not (folder/"EXECUTION_RESULTS.json").is_file():continue
+    actual={};outcomes=[];journal_index={};rejected=[];partial=[]
+    for folder in sorted(executions.iterdir()) if executions.is_dir() else []:
+        if not (folder/"EXECUTION_RESULTS.json").is_file():
+            from .journal_adapter import recover_partial
+            for lane in sorted(expected):
+                if (folder/"RESEARCH_JOURNAL.jsonl").is_file() and folder.name.startswith("round7-execution-"+lane+"-"):
+                    partial.append(recover_partial(folder,epoch,lane));break
+            continue
         from .journal_adapter import verify_execution
         try:
             record=verify_execution(folder,epoch)
@@ -81,9 +90,14 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
     qualified=[]
     for row in alternate_rows:
         k=(row["target"],row["candidate"]);base=by_candidate.get(k)
-        require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"]
-                and row["plan"]==base["plan"] and base["status"] in STOCK_REPLAY,
-                "alternate receipt does not bind actual replay")
+        try:
+            require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"]
+                    and row["plan"]==base["plan"] and base["status"] in STOCK_REPLAY
+                    and row.get("compiler_result_sha256")==base.get("compiler_result_sha256"),
+                    "alternate receipt does not bind actual replay")
+            if row.get("alternate_kernel")=="PASS":require(row.get("fresh_stock_identity")=="PASS_EXACT","missing fresh alternate proof identity")
+        except (ValueError,KeyError,TypeError) as exc:
+            rejected.append({"target":row.get("target"),"candidate":row.get("candidate"),"reason":str(exc)[:1000]});continue
         if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION","PROVED_NEW_CONDITIONAL","PROVED_NEW_PROPOSITION","PROVED_ALTERNATIVE_TERMINAL_CANDIDATE"}:
             qualified.append(row)
     hist=load(products/"ROUND7_STATUS.json")["historical_receipts"]
@@ -103,7 +117,11 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
            "LEGACY_FRESHNESS":"SEPARATE_REQUIRED_GATE",
            "POST_GREEN_HARVEST":"PARTIAL"}
     from .research_report import research_pass
-    research=research_pass(products,alternate,out,epoch,qualified,early,legacy)
+    try:research=research_pass(products,alternate,out,epoch,qualified,early,legacy)
+    except (ValueError,OSError,KeyError,TypeError) as exc:
+        research={"recursive_disposition":"REJECTED_OR_MISSING_RESEARCH_RECEIPT","early_missing_lanes":["UNVERIFIED"],"early_rejected_evidence":1,
+                  "reason":str(exc)[:1200]}
+        rejected.append({"stage":"research-pass","reason":str(exc)[:1200]})
     gates["POST_GREEN_HARVEST"]="SCOPED_EVIDENCE_HARVEST_ONLY"
     statuses=Counter(r["status"] for r in outcomes)
     disposition=execution_disposition(expected,actual,qualified)
@@ -120,6 +138,7 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
              "qualified_compressions":sum(r.get("accepted_compression",False) for r in qualified),
              "recursive_research":research,"gates":gates,"acceptance":"OPEN","RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
     summary["rejected_evidence"]=rejected
+    write(out/"PARTIAL_CHECKPOINTS.json",{"records":partial,"authority":"DIAGNOSTIC_ONLY"})
     write(out/"WORKFLOW_HARVEST.json",summary)
     write(out/"CAMPAIGN_ACCEPTANCE.json",{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","epoch":epoch,
           **disposition,

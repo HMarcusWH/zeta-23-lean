@@ -18,6 +18,9 @@ def recover(previous,out,label,modules,roots=None):
     require(record["batch"]==label and record["modules"]==sorted(modules),"checkpoint batch scope mismatch")
     source=previous/label
     require(source.is_dir() and not source.is_symlink(),"checkpoint batch unavailable")
+    from .transport import verify,seal
+    verify(source)
+    require(sha(source/"TRANSPORT_MANIFEST.json")==record["transport_sha256"],"checkpoint transport binding differs")
     for name in ("edges.jsonl","types.jsonl","type-failures.jsonl"):
         file=source/name
         require(file.is_file() and not file.is_symlink() and sha(file)==record["products"][name],"checkpoint product digest mismatch")
@@ -28,5 +31,6 @@ def recover(previous,out,label,modules,roots=None):
     shutil.copyfile(source/"compiler.log",out/"compiler.log")
     parsed=parse_log(out/"compiler.log",out,modules if roots is None else roots,roots is not None)
     require(all(parsed[k]==record[k] for k in parsed),"checkpoint independently reparsed compiler output differs")
-    result={**record,"checkpoint":"REPARSED_SAME_EPOCH_AND_ATTEMPT"}
+    seal(out)
+    result={**record,"checkpoint":"REPARSED_SAME_EPOCH_AND_ATTEMPT","transport_sha256":sha(out/"TRANSPORT_MANIFEST.json")}
     return result

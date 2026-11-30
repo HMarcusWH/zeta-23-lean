@@ -62,7 +62,9 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
     (out/"POST_GREEN_RESEARCH.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     expected_early=set(load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"])
     observed_early={r["lane"] for r in early_rows if "lane" in r}
+    duplicate_early=len([r for r in early_rows if "lane" in r])!=len(observed_early)
+    blocked_early=sum(1 for r in early_rows if "lane" in r and (not r["outcomes"] or any(x["status"].startswith(("BLOCKED","UNRESOLVED","RESOURCE","DEADLINE")) for x in r["outcomes"])))
     return {"recursive_disposition":recursive["stopping_reason"],"qualified_recursive_compressions":len(rec),
             "early_frontier_lanes":len(observed_early),"early_missing_lanes":sorted(expected_early-observed_early),
-            "early_rejected_evidence":sum("lane" not in r for r in early_rows),
+            "early_rejected_evidence":sum("lane" not in r for r in early_rows)+int(duplicate_early)+blocked_early,
             "preimport_compiler_complete":epochs.get("preimport_host_complete",False)}

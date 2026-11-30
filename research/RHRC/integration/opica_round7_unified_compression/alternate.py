@@ -47,13 +47,18 @@ def qualify(stage,products,executions,out):
             if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
     # Strict bounded schedule, smaller comparable closures first.
-    outcomes.sort(key=lambda r:(not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
+    outcomes.sort(key=lambda r:(r["target"]!="proof-iv",not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
+    # Fair bounded queue: one candidate per target per pass, not global smallest-first starvation.
+    by_target={}
+    for row in outcomes:by_target.setdefault(row["target"],[]).append(row)
+    order=sorted(by_target,key=lambda t:(t!="proof-iv",t))
+    outcomes=[by_target[t][i] for i in range(max(map(len,by_target.values()),default=0)) for t in order if i<len(by_target[t])]
     results=[]
     from .resource_guard import remaining
     deadline=time.monotonic()+remaining(profile["qualification_seconds"])
     for i,row in enumerate(outcomes):
         if i>=profile.get("maximum_alternate_candidates",4) or deadline-time.monotonic()<300:
-            results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False});continue
+            results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False,"qualification_disposition":"DEFERRED_CONFIGURED_BUDGET"});continue
         target=TargetSpec.from_dict(plans[row["target"]]["frozen"]["target"])
         frozen=plans[row["target"]]["frozen"]
         from ..opica_composition.canonical import digest as plan_digest
@@ -79,6 +84,23 @@ def qualify(stage,products,executions,out):
                 if target.target_kind=="value":libraries.insert(0,target.module)
                 for name in libraries:
                     stream.write(('\n[[lean_lib]]\nname = "'+name+'"\nsrcDir = "r7_candidate_comparator"\n').encode())
+            # Replay actual source in the alternate environment before invoking Nanoda.
+            from .recursive_provider import stock
+            from .research_controller import full_closure
+            from .dependency_graph import Graph
+            from .common import digest
+            from ..opica_composition.inventory import expression_hash
+            imports=[m for m in target.imports if m!=target.module or target.target_kind!="value"]
+            if target.target_kind=="value":imports+=load(HERE/"TARGETS.json")["proposition_modules"][target.module]["imports"]+[target.module]
+            require(run(stage,["lake","build",*sorted(set(imports)),"CandidateAudit","ComparatorTarget"],work/"imports.log",
+                        max(1,min(3600,int(deadline-time.monotonic()))))==0,"alternate imports failed")
+            fresh,members=stock(stage,work/"fresh-stock",source(frozen,row["plan"]),deadline)
+            require(digest(fresh)==row["compiler_result_sha256"] and
+                expression_hash(fresh["proof_expression"])==row["proof_expression_sha256"] and
+                expression_hash(fresh["type_expression"])==row["type_expression_sha256"] and
+                digest(sorted(members-{"OpicaAttempt.result"}))==row["closure"]["candidate_membership_sha256"],
+                "alternate fresh stock proof/type/closure differs")
+            item["fresh_stock_identity"]="PASS_EXACT"
             config=overlay/"comparator.json"
             write(config,{"challenge_module":"R7Challenge","solution_module":"R7Solution",
                    "theorem_names":["r7_candidate"],"permitted_axioms":sorted(target.allowed_axioms),"enable_nanoda":True})

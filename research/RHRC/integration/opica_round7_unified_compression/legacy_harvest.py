@@ -69,6 +69,7 @@ def harvest(out,host):
             verify(folder);row=load(folder/"HOST_COVERAGE.json")
             require({k:row["epoch"][k] for k in ident}==ident,"host epoch source mismatch")
             inv=load(folder/"SOURCE_INVENTORY.json")
+            require(row["epoch"].get("run")==os.environ.get("GITHUB_RUN_ID") and row["epoch"].get("attempt")==os.environ.get("GITHUB_RUN_ATTEMPT"),"host receipt attempt mismatch")
             expected=load(HERE/"PREIMPORT_BASELINE.json") if row["epoch"]["id"]=="preimport-host" else ident
             require(row["epoch"]["source_head"]==expected["head"] and row["epoch"]["source_tree"]==expected["tree"],
                     "historical host baseline identity differs")

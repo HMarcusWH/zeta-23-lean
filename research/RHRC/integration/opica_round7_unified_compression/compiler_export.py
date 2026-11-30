@@ -284,6 +284,10 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
         if roots is not None:result["requested_roots"]=[list(x) for x in roots]
         log=out/label/"compiler.log"
         if log.is_file():result["compiler_log_sha256"]=sha(log)
+        if (out/label).is_dir():
+            from .transport import seal
+            seal(out/label)
+            result["transport_sha256"]=sha(out/label/"TRANSPORT_MANIFEST.json")
         return result
     verifier = REPO/"verification/opica-round7/UnifiedExport.lean"
     driver_dir = out/"audit-tool";driver_dir.mkdir()

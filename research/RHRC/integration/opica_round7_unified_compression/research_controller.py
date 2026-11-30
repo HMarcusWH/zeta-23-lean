@@ -207,6 +207,9 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                             require(read_members(second)==actual,"consumer closure differs")
                             compare=full_closure(graph,replay["result"],frozen,actual)
                             item["closure"]={k:v for k,v in compare.items() if k not in {"removed","added"}}
+                            item["compiler_result_sha256"]=digest(replay["result"])
+                            item["proof_expression_sha256"]=expression_hash(replay["result"]["proof_expression"])
+                            item["type_expression_sha256"]=expression_hash(replay["result"]["type_expression"])
                             write(work/"closure.json",compare)
                             item["status"]=(("STOCK_REPLAY_ALTERNATIVE_TERMINAL" if frozen["target_policy"].get("terminal_candidate") else
                                 "STOCK_REPLAY_NEW_CONDITIONAL" if frozen["target_policy"]["objective"].startswith("new-conditional") or frozen["target_policy"]["objective"] in {"new-source-independent-generalization","reopen-r002-conditional"} else
@@ -222,8 +225,11 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                 shutil.copytree(work,artifact)
                 item["artifact"]=artifact.name
                 write(artifact/"result.json",item)
+                from .transport import seal as seal_attempt
+                seal_attempt(artifact)
                 outcomes.append(item)
-                journal.append("ATTEMPT_FINISHED",{"target":task,"candidate":cid,"status":item["status"],"receipt":sha(artifact/"result.json")})
+                journal.append("ATTEMPT_FINISHED",{"target":task,"candidate":cid,"status":item["status"],"receipt":sha(artifact/"result.json"),
+                    "attempt_manifest_sha256":sha(artifact/"TRANSPORT_MANIFEST.json")})
                 shutil.rmtree(work)
                 if item["status"].startswith("STOCK_REPLAY") and feedback_round<config["maximum_feedback_rounds"] \
                         and i+1<config["maximum_attempts_per_target"] and time.monotonic()+budget.wall_seconds*4+60<deadline:
