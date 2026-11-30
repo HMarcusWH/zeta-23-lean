@@ -143,7 +143,7 @@ def parse_log(log, out, expected, root_lane):
 def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False, frontier_types=0):
     out.mkdir()
     if calibration and "Calibration" in modules:
-        modules=checked_modules([m for m in modules if m!="Calibration"])+["Calibration"]
+        modules=sorted(checked_modules([m for m in modules if m!="Calibration"])+["Calibration"])
     else:modules=checked_modules(modules)
     def cap(limit,reserve=60):
         return limit if deadline is None else min(limit,max(1,int(deadline-time.monotonic()-reserve)))
@@ -203,6 +203,46 @@ def closure_batch(stage, out, modules, timeout):
     return {"status":"COMPLETE" if incomplete==0 else "PARTIAL_VALUES","modules":modules,
             "declarations":len(seen),"local_declarations":local_count,
             "uninspectable_values":incomplete,"products":{"edges.jsonl":sha(edge_path)}}
+
+def closure_partition(stage,out,modules,timeout,group_size=48):
+    """Never import an entire compiler partition into one Lean process."""
+    import sqlite3,gzip,shutil
+    from .common import rows
+    out.mkdir();deadline=time.monotonic()+timeout
+    db=sqlite3.connect(out/"union.sqlite");db.execute("CREATE TABLE row(name TEXT PRIMARY KEY,raw BLOB NOT NULL)")
+    records=[]
+    try:
+        for i in range(0,len(modules),group_size):
+            group=sorted(modules[i:i+group_size]);label=f"closure-{i//group_size:04d}"
+            if time.monotonic()+120>=deadline:
+                records.append({"label":label,"modules":group,"status":"DEADLINE_NOT_RUN"});continue
+            dest=out/label
+            try:
+                r=closure_batch(stage,dest,group,min(3600,max(1,int(deadline-time.monotonic()-60))))
+                if r["status"] in {"COMPLETE","PARTIAL_VALUES"}:
+                    with db:
+                        for row in rows(dest/"edges.jsonl"):
+                            raw=canonical(row);old=db.execute("SELECT raw FROM row WHERE name=?",(row["name"],)).fetchone()
+                            require(old is None or old[0]==raw,"conflicting closure batch identity")
+                            if old is None:db.execute("INSERT INTO row VALUES(?,?)",(row["name"],raw))
+                records.append({"label":label,**r})
+                for name in ("compiler.log","edges.jsonl"):
+                    raw=dest/name
+                    if not raw.is_file():continue
+                    archive=dest/(name+".gz")
+                    with raw.open("rb") as src,gzip.open(archive,"wb",compresslevel=1) as target:shutil.copyfileobj(src,target,1<<20)
+                    records[-1].setdefault("retained_raw",{})[name]={"sha256":sha(raw),"gzip_sha256":sha(archive)}
+                    raw.unlink()
+            except (ValueError,OSError,KeyError,RuntimeError) as exc:
+                records.append({"label":label,"modules":group,"status":"BLOCKED_CLOSURE_VALIDATION","reason":str(exc)[:1000]})
+        edge=out/"edges.jsonl"
+        with edge.open("xb") as stream:
+            for raw, in db.execute("SELECT raw FROM row ORDER BY name"):stream.write(raw)
+        n=db.execute("SELECT COUNT(*) FROM row").fetchone()[0]
+        return {"status":"COMPLETE" if records and all(r["status"]=="COMPLETE" for r in records) else "PARTIAL_VALUES",
+                "modules":modules,"groups":records,"count":n,"products":{"edges.jsonl":sha(edge)}}
+    finally:
+        db.close();(out/"union.sqlite").unlink()
 
 def proposition_export(stage,out,driver_dir,objects,selected=None):
     modules=load(HERE/"TARGETS.json")["proposition_modules"]
@@ -330,7 +370,7 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
                      for m in b["modules"])
         if built and time.monotonic()+60<deadline:
             try:
-                closure=closure_batch(stage,out/"closure",built,max(1,int(deadline-time.monotonic())))
+                closure=closure_partition(stage,out/"closure",built,max(1,int(deadline-time.monotonic())))
             except (ValueError,KeyError,RuntimeError) as error:
                 closure={"status":"BLOCKED_CLOSURE_VALIDATION","modules":built,"reason":str(error)[:1200]}
         else:

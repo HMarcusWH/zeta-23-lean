@@ -41,16 +41,25 @@ def check(stage,receipt,out,partition):
             roots=selected_roots(partition)
             requested=[(r["declaration"],r["module"]) for r in roots]
             require(bool(requested) and len(set(requested))==len(requested),"invalid preflight root list")
-            modules=sorted({m for _,m in requested})
-            require(run(stage,["lake","build",*modules],out/"target-imports.log",15000)==0,"target module build failed")
-            driver=src/"TargetRootCheck.lean"
-            driver.write_text("import UnifiedExport\n"+"".join("import "+m+"\n" for m in modules)+
-                "run_cmd OPICAUnifiedR7.checkRootIdentities #["+
-                ", ".join("("+json.dumps(n)+", "+json.dumps(m)+")" for n,m in requested)+"]\n",encoding="utf-8")
-            require(run(stage,["lake","env","lean","-R",str(src),str(driver)],out/"target-identities.log",900)==0,"actual root identity check failed")
-            rows=[loads(line.split(b"\t",1)[1]) for line in (out/"target-identities.log").read_bytes().splitlines() if line.startswith(b"R7_TARGET_ROOTS\t")]
-            require(rows==[[list(r) for r in requested]],"target root receipt differs")
-            result["roots"]=rows[0]
+            modules=sorted({m for _,m in requested});checked=[];records=[]
+            for i in range(0,len(modules),4):
+                group=modules[i:i+4];wanted=[r for r in requested if r[1] in group]
+                folder=out/f"roots-{i//4:03d}";folder.mkdir()
+                rec={"modules":group,"requested":[list(r) for r in wanted],"status":"BLOCKED"}
+                try:
+                    require(run(stage,["lake","build",*group],folder/"imports.log",15000)==0,"target module build failed")
+                    driver=src/f"TargetRootCheck{i}.lean"
+                    driver.write_text("import UnifiedExport\n"+"".join("import "+m+"\n" for m in group)+
+                        "run_cmd OPICAUnifiedR7.checkRootIdentities #["+
+                        ", ".join("("+json.dumps(n)+", "+json.dumps(m)+")" for n,m in wanted)+"]\n",encoding="utf-8")
+                    require(run(stage,["lake","env","lean","-R",str(src),str(driver)],folder/"identities.log",900)==0,"actual root identity check failed")
+                    rows=[loads(line.split(b"\t",1)[1]) for line in (folder/"identities.log").read_bytes().splitlines() if line.startswith(b"R7_TARGET_ROOTS\t")]
+                    require(rows==[[list(r) for r in wanted]],"target root receipt differs")
+                    checked.extend(rows[0]);rec["status"]="COMPLETE"
+                except (ValueError,OSError,KeyError,TypeError) as exc:rec["reason"]=str(exc)[:1200]
+                records.append(rec);write(folder/"receipt.json",rec)
+            result["roots"]=checked;result["root_batches"]=records
+            require({tuple(r) for r in checked}==set(requested),"target root population incomplete")
         result["status"]="PASS_TARGET_SOURCE_ONLY"
     finally:
         write(out/"TARGET_PREFLIGHT.json",result);seal(out)

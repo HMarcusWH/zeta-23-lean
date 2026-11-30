@@ -1,6 +1,6 @@
 """Source-pinned pre-import attribution; no cross-epoch proof identity."""
 from collections import Counter
-from .common import HERE,REPO,git,identity,load,require,write,digest
+from .common import HERE,REPO,git,identity,load,loads,sha,require,write,digest
 
 def module_blobs(ref,repo=REPO):
     result={}
@@ -66,3 +66,35 @@ def report(graph,inventory,out):
           "baseline_inventory_sha256":digest(old),"module_population_counts":dict(Counter(classes.values())),
           "module_inventory":rows,"roots":roots,
           "limitation":"Same source module is not a same-epoch compiler identity; changed modules and overlays remain unresolved. Counts are source-provenance partitions, not authorship or mathematical distance. No proof-term transport."})
+
+def preimport_crosswalk(graph,host,out):
+    from .transport import verify
+    from .common import rows,canonical
+    policy,old=baseline();new=module_blobs("HEAD")
+    tally=Counter();path=out/"PREIMPORT_DECLARATION_CROSSWALK.jsonl";partitions=set();errors=[]
+    with path.open("xb") as stream:
+        for folder in sorted(host.iterdir()) if host.is_dir() else []:
+            if not (folder/"HOST_COVERAGE.json").is_file():continue
+            try:
+                verify(folder);r=load(folder/"HOST_COVERAGE.json");e=r["epoch"]
+                if e["id"]!="preimport-host":continue
+                require(e["source_head"]==policy["head"] and e["source_tree"]==policy["tree"] and r["lane"] not in partitions,"preimport crosswalk identity differs")
+                partitions.add(r["lane"])
+                for batch in r["batches"]:
+                    if batch["status"] not in {"COMPLETE","PARTIAL_TYPE_FAILURES"}:continue
+                    base=folder/batch["batch"]
+                    require(all(sha(base/n)==h for n,h in batch["products"].items()),"host atlas product drift")
+                    previous={x["name"]:x for x in rows(base/"edges.jsonl")}
+                    for row in rows(base/"types.jsonl"):
+                        n,m=row["name"],row["module"];current=graph.statement(n);origin=graph.origin(n)
+                        if not current or not origin:status="MISSING_CURRENT_COMPILER_ROW"
+                        elif old.get(m)!=new.get(m) or origin[0]!=m:status="SOURCE_OR_MODULE_CHANGED"
+                        elif current["type_sha256"]!=row["type_sha256"]:status="TYPE_CHANGED_ACROSS_EPOCH"
+                        else:
+                            oldrow=previous.get(n)
+                            currentrow=graph.db.execute("SELECT raw FROM node WHERE name=?",(n,)).fetchone()
+                            status="TYPE_AND_DIRECT_EDGES_MATCH_ONLY" if oldrow and currentrow and loads(currentrow[0])==oldrow else "TYPE_MATCH_EDGE_OR_VISIBILITY_DIFFERS"
+                        tally[status]+=1;stream.write(canonical({"declaration":n,"module":m,"status":status,"proof_identity":"OPEN"}))
+            except (ValueError,OSError,KeyError,TypeError) as exc:errors.append(str(exc)[:1000])
+    write(out/"PREIMPORT_CROSSWALK_SUMMARY.json",{"baseline":policy,"counts":dict(tally),"partitions":sorted(partitions),
+        "errors":errors,"sha256":sha(path),"proof_identity":"OPEN","authority":"CROSS_EPOCH_TYPE_AND_EDGE_COMPARISON_ONLY"})

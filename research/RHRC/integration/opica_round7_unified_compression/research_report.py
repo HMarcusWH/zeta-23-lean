@@ -40,6 +40,14 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
     epochs={}
     if legacy and (legacy/"EPOCH_COVERAGE.json").is_file():
         verify(legacy);epochs=load(legacy/"EPOCH_COVERAGE.json")
+    if legacy and (legacy.parent/"r7-host-lanes").is_dir():
+        from .provenance import preimport_crosswalk
+        from .dependency_graph import Graph
+        import shutil
+        working=out/"crosswalk.sqlite";shutil.copyfile(products/"graph.sqlite",working)
+        g=Graph(working,existing=True)
+        try:preimport_crosswalk(g,legacy.parent/"r7-host-lanes",out)
+        finally:g.db.close();working.unlink()
     lines=["# Post-Green Research Pass — exact receipt scope","",
            "RH, C1 and Step 4 remain OPEN. This is not independent mathematical review.","",
            "## What became formally true (exact candidate scope)",""]

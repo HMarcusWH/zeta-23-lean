@@ -5,7 +5,7 @@ import subprocess
 import time
 from pathlib import Path
 from .common import REPO, HERE, git, identity, load, require, safe_output, sha, digest, write
-from .compiler_export import source_inventory, batch, closure_batch, run
+from .compiler_export import source_inventory, batch, closure_partition, run
 from .transport import seal
 
 def pins(repo):
@@ -75,7 +75,7 @@ def census(out,lane,groups,repo=REPO):
             write(out/f"receipt-{i//size:04d}.json",rows[-1])
         built=[m for b in rows if b["status"] in {"COMPLETE","PARTIAL_TYPE_FAILURES"} for m in b["modules"]]
         if built and time.monotonic()+120<deadline:
-            closure=closure_batch(repo,out/"closure",built,max(1,int(deadline-time.monotonic()-60)))
+            closure=closure_partition(repo,out/"closure",built,max(1,int(deadline-time.monotonic()-60)))
         require(pins(repo)==initial,"historical host pins changed")
         require(source_inventory(repo,repo=repo)==inv,"historical host source changed")
     except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:

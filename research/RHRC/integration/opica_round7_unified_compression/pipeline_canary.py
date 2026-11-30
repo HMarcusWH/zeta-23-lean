@@ -46,6 +46,18 @@ def execute(stage,receipt,out):
         export_graph(g,products,epoch)
     finally:g.db.close()
     seal(products);verify(products);reconstruct(products,out/"independent.sqlite")
+    from .checkpoint import continuation,recover
+    prior=out/"checkpoint-input";prior.mkdir()
+    shutil.copytree(out/"compiler",prior/"batch-00000")
+    seal(prior/"batch-00000")
+    record={"batch":"batch-00000",**b,"requested_roots":[list(r) for r in requested],
+            "compiler_log_sha256":sha(prior/"batch-00000/compiler.log"),
+            "transport_sha256":sha(prior/"batch-00000/TRANSPORT_MANIFEST.json")}
+    write(prior/"receipt-00000.json",record);write(prior/"epoch.json",epoch)
+    inv=source_inventory(stage);write(prior/"source-coverage.json",inv)
+    restored=recover(continuation(prior,epoch,inv),out/"recovered-batch","batch-00000",b["modules"],requested)
+    require(restored["products"]==b["products"],"real recovered compiler output differs")
+    write(out/"CHECKPOINT_CANARY.json",{"status":"PASS_ACTUAL_SAME_ATTEMPT_REPARSE","products":restored["products"]})
     for plan in plans:
         target=plan["id"]
         command=["bash",str(REPO/"verification/opica-round7/isolated_worker.sh"),"campaign",str(stage),target]
