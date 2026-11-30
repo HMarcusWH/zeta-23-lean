@@ -117,7 +117,7 @@ def reconcile(products,executions,alternate_dirs,full_products=None,*,specialize
                     except (ValueError,OSError,KeyError,TypeError) as exc:errors.append({"candidate":list(k),"reason":str(exc)[:1200]})
                 if specialized:
                     try:
-                        recursions.extend(audit_specialized(graph,plans,path,a))
+                        recursions.extend(audit_specialized(graph,plans,path,a,{key(v["record"]) for v in verified}))
                     except (ValueError,OSError,KeyError,TypeError) as exc:errors.append({"artifact":path.name,"stage":"specialized-recursion","reason":str(exc)[:1200]})
             except (ValueError,OSError,KeyError,TypeError) as exc:errors.append({"artifact":path.name,"reason":str(exc)[:1200]})
     finally:graph.db.close()
@@ -134,7 +134,7 @@ def reconcile(products,executions,alternate_dirs,full_products=None,*,specialize
             "complete":lanes==set(plans) and not errors and all(x["status"]=="QUALIFIED" for x in dispositions),
             "authority":"EXACT_ARTIFACT_RECONCILIATION_ONLY","RH":"OPEN"}
 
-def audit_specialized(graph,plans,path,alternate):
+def audit_specialized(graph,plans,path,alternate,verified):
     from .recursive_provider import source as recomposition_source
     from .alternate import check_log
     r=verify_recursive(path);require(r["epoch"]==alternate["epoch"],"recursive epoch differs")
@@ -148,8 +148,9 @@ def audit_specialized(graph,plans,path,alternate):
     accepted={};out=[]
     for q in sorted(r["records"],key=lambda x:(x["generation"],x["candidate"])):
         work=raw[q["candidate"]];require(load(work/"result.json")==q,"recursive result bytes differ")
-        provider=initial[(q["provider_target"],q["provider_candidate"])]
-        require(digest(provider)==q["provider_receipt_sha256"] and q["epoch"]==r["epoch"],"recursive initial proof identity differs")
+        parent_key=(q["provider_target"],q["provider_candidate"])
+        provider=initial[parent_key]
+        require(parent_key in verified and digest(provider)==q["provider_receipt_sha256"] and q["epoch"]==r["epoch"],"recursive initial proof identity differs")
         if q["generation"]>1:
             parent=accepted.get(q.get("qualified_parent_sha256"))
             require(parent is not None and parent["generation"]+1==q["generation"]

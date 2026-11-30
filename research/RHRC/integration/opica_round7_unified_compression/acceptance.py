@@ -69,6 +69,7 @@ def review_requirements(products, out, epoch, statuses, legacy):
         "primary_qualification_sha256":sha(out/"PRIMARY_QUALIFICATION_AUDIT.json"),
         "early_qualification_sha256":sha(out/"EARLY_QUALIFICATION.json"),
         "arithmetic_cut_frontier_sha256":sha(out/"ARITHMETIC_CUT_FRONTIER.json"),
+        "scientific_control_evidence_sha256":sha(out/"SCIENTIFIC_CONTROL_EVIDENCE.json"),
         "manual_admission": "OPEN", "authority": "REVIEW_REQUIREMENTS_ONLY", "RH": "OPEN"})
 
 
@@ -147,6 +148,8 @@ def evaluate(products,out,epoch,summary,disposition,legacy=None,canonical=None,a
     gate("POST_GREEN_HARVEST",False,"Automated exact-scope harvest is available; mathematical interpretation and complete workflow review remain mandatory",
          [out/"POST_GREEN_RESEARCH.md",out/"PROVIDER_GENERATIONS.json"])
     require(set(statuses)==set(load(HERE/"ACCEPTANCE.json")["required"]),"acceptance gate inventory differs")
+    from .scientific_controls import build as scientific_controls
+    scientific_controls(out,epoch,legacy)
     review_requirements(products,out,epoch,statuses,legacy)
     write(out/"ROUND7_ACCEPTANCE.json",{"schema":"OPICA_R8_ACCEPTANCE_EVIDENCE_V1","epoch":epoch,"gates":statuses,
        "accepted":False,"open_gates":sorted(k for k,v in statuses.items() if v["status"]!="PASS"),

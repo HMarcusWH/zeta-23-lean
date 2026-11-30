@@ -215,6 +215,55 @@ def collect(run,attempt,store,store_id,morning,harvest,out):
     write(out/"DURABLE_PUBLICATION.json",publication)
     return publication
 
+def validate_complete_inventory(r,store):
+    """Derive coverage from archived identities instead of a green boolean."""
+    require(not r["missing_required_artifacts"] and not r["errors"] and r["campaign_conclusion"]=="success",
+            "durable campaign inventory incomplete")
+    run,attempt=r["campaign_run"],r["campaign_attempt"];epoch=r["epoch"]
+    ident={k:epoch[k] for k in ("head","tree")}
+    require(str(epoch["run"])==str(run) and str(epoch["attempt"])==str(attempt),"durable campaign epoch differs")
+    campaign=[x for x in r["objects"] if x["origin"]=="CAMPAIGN"]
+    require(len({x["name"] for x in campaign})==len(campaign)
+            and all(x["head"]==ident["head"] and x["run"]==run and x["attempt_scope"]==str(attempt) for x in campaign),
+            "durable campaign object identity differs")
+    by={x["name"]:x for x in campaign}
+    require(required_names(run,attempt)<=by.keys(),"durable campaign denominator differs")
+    historical=[x for x in r["objects"] if x["origin"]=="PINNED_HISTORICAL"]
+    wanted={x["id"]:(x["run"],x["head"],str(x["attempt"]),x["sha256"]) for x in load(HERE/"RECEIPTS.json")["artifacts"]}
+    require(len(historical)==len(wanted) and
+            {x["artifact"]:(x["run"],x["head"],x["attempt_scope"],x["sha256"]) for x in historical}==wanted,
+            "historical durable pin denominator differs")
+    authorization=read_small(store,by[f"round7-launch-authorization-{run}-{attempt}"],"LAUNCH_AUTHORIZATION.json")
+    require(authorization["schema"]=="OPICA_R10_LAUNCH_AUTHORIZATION_V1" and authorization["status"]=="PASS"
+            and all(authorization[k]==v for k,v in ident.items())
+            and str(authorization["run"])==str(run) and str(authorization["attempt"])==str(attempt),
+            "durable launch receipt differs")
+    pre,pa=authorization["canary_run"],authorization["canary_attempt"]
+    preflight=[x for x in r["objects"] if x["origin"]=="EXACT_PREFLIGHT"]
+    require(all(x["head"]==ident["head"] and x["run"]==pre and x["attempt_scope"]==str(pa) for x in preflight),
+            "durable preflight source differs")
+    preby={x["name"]:x for x in preflight}
+    from .gate_receipts import NAMES
+    names={"round7-contracts","round7-preflight","round7-archive-canary","round7-pipeline-canary","round7-canary-gate"}
+    names|={"round7-canary-receipt-"+n for n in NAMES}
+    names|={"round7-target-preflight-"+n.removeprefix("target-") for n in NAMES if n.startswith("target-")}
+    require(len(preby)==len(preflight) and {f"{n}-{pre}-{pa}" for n in names}<=preby.keys(),"durable preflight denominator differs")
+    gate=read_small(store,preby[f"round7-canary-gate-{pre}-{pa}"],"CANARY_GATE.json")
+    require(digest(gate)==authorization["canary_gate_sha256"] and gate["status"]=="PASS",
+            "durable preflight gate differs")
+    canonical=authorization["canonical"]
+    require(canonical["identity"]==ident and canonical["status"]=="PASS_EXACT_HEAD_CANONICAL_FRESHNESS","durable canonical binding differs")
+    matches=[x for x in r["objects"] if x["artifact"]==canonical["producer"]["artifact"]]
+    require(len(matches)==1 and matches[0]["sha256"]==canonical["producer"]["archive_sha256"],
+            "canonical producer missing from durable archive")
+    m=by[f"round7-morning-{run}-{attempt}"]
+    n="r7-morning/TRANSPORT_MANIFEST.json" if "r7-morning/TRANSPORT_MANIFEST.json" in m["members"] else "TRANSPORT_MANIFEST.json"
+    require(m["members"][n]["sha256"]==r["morning_manifest_sha256"],"durable morning manifest differs")
+    final=[x for x in r["objects"] if x["origin"]=="SEALED_OPERATOR_INPUT" and x["name"]=="final-workflow-harvest"]
+    require(len(final)==1 and final[0]["members"]["TRANSPORT_MANIFEST.json"]["sha256"]==r["final_harvest_manifest_sha256"],
+            "durable final workflow harvest manifest differs")
+    return True
+
 def readback(publication,store,store_id,out=None):
     r=load(publication)
     require(r["schema"]=="OPICA_R10_DURABLE_PUBLICATION_V1" and r["store_id"]==store_id and r["RH"]=="OPEN","durable publication identity differs")
@@ -226,6 +275,7 @@ def readback(publication,store,store_id,out=None):
         x=object_record(store,obj,row["sha256"])
         require(all(row[k]==v for k,v in x.items()),"durable retrieved object or member inventory differs")
         checked.append({"sha256":row["sha256"],"member_inventory_sha256":x["member_inventory_sha256"]})
+    if r["complete"]:validate_complete_inventory(r,store)
     receipt={"schema":"OPICA_R10_DURABLE_READBACK_V1","epoch":r["epoch"],"store_id":store_id,
              "publication_sha256":sha(publication),"checked_objects":checked,
              "status":"PASS_ALL_RETAINED_BYTES" if r["complete"] else "PARTIAL_PUBLICATION_BYTES_VERIFIED",

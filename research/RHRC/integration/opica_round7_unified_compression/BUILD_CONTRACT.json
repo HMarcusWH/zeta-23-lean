@@ -23,7 +23,8 @@
     ],
     "independent_discovery": "PASS_EXACT_RECONSTRUCTED_DISCOVERY",
     "qualification_transport": "OPICA_R9_FIRST_GENERATION_V1",
-    "independent_generation_assurance": "PASS_EXACT_GENERATION_RECONCILIATION"
+    "independent_generation_assurance": "PASS_EXACT_GENERATION_RECONCILIATION",
+    "early_interface": "PASS_ACTUAL_EARLY_INTERFACE_SAME_GRAPH_FIXTURE"
   },
   "launch": {
     "ref_template": "run/opica-r7-{exact_commit_sha}",
@@ -87,7 +88,8 @@
     "QUALIFIED_PROOF_UNION.json",
     "INITIAL_PROVIDER_RECIPES.json",
     "DURABLE_READBACK.json",
-    "REVIEW_TEMPLATE.json"
+    "REVIEW_TEMPLATE.json",
+    "SCIENTIFIC_CONTROL_EVIDENCE.json"
   ],
   "required_independent_checks": [
     "full_type",

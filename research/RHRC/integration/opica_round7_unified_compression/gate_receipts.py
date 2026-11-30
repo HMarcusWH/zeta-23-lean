@@ -23,13 +23,15 @@ def emit(name,out):
     elif name=="pipeline-canary":
         path=temp/"r7-pipeline-canary/PIPELINE_CANARY.json";r=load(path)
         require(r["status"]=="PASS_PRODUCTION_PIPELINE_CANARY_ONLY" and all(r[k]==v for k,v in ident.items())
-                and all(r.get(k) is True for k in ("two_generation_replay","general_provider_consequence","actual_compiler_join","capsule_equivalence","independent_discovery","independent_generation_assurance")),"full pipeline canary incomplete")
+                and all(r.get(k) is True for k in ("two_generation_replay","general_provider_consequence","actual_compiler_join","capsule_equivalence","independent_discovery","independent_generation_assurance","early_qualification_interface")),"full pipeline canary incomplete")
         capsule=temp/"r7-pipeline-canary/CAPSULE_CANARY.json";c=load(capsule)
         require(c["status"]=="PASS_ACTUAL_COMPLETE_CANDIDATE_EQUIVALENCE" and c["frozen_candidates"]>0
                 and c["attempted_candidates"]==len(c["candidate_ids"])>=c["frozen_candidates"],"capsule population receipt incomplete")
         assurance=temp/"r7-pipeline-canary/GENERATION_ASSURANCE_CANARY.json"
         require(load(assurance)["status"]=="PASS_EXACT_GENERATION_RECONCILIATION","generation assurance canary absent")
-        files=[path,capsule,assurance,temp/"r7-authority/GLOBAL_FREEZE.json"]
+        early=temp/"r7-pipeline-canary/EARLY_QUALIFICATION_CANARY.json"
+        require(load(early)["status"]=="PASS_ACTUAL_EARLY_INTERFACE_SAME_GRAPH_FIXTURE","actual early interface canary absent")
+        files=[path,capsule,assurance,early,temp/"r7-authority/GLOBAL_FREEZE.json"]
     else:
         path=temp/"r7-target-preflight/TARGET_PREFLIGHT.json";r=load(path)
         part=name.removeprefix("target-")

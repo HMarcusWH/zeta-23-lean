@@ -142,6 +142,19 @@ def execute(stage,receipt,out):
                 for r in gen["records"]),"canary two-generation provider reconstruction missing")
     verify(out/"morning")
     require(load(out/"morning/WORKFLOW_HARVEST.json")["recursive_research"]["qualified_recursive_compressions"]>=1,"recursive harvest failed to accept a valid parent chain")
+    # Exercise the early/full qualification interface with actual bounded proofs.
+    from .qualification_audit import reconcile,combine
+    early_alt=out/"early-qualification"
+    qualify(stage,products,executions,early_alt,0,len(plans),specialized=False,
+            full_products=products,authority=authfile)
+    primary=reconcile(products,executions,[out/"alternate"])
+    early=reconcile(products,executions,[early_alt],products)
+    require(early["records"] and not early["errors"],"actual early qualification fixture failed")
+    united=combine(primary,early)
+    require(len(united)==len(primary["records"]) and any(len(v["origins"])>1 for v in united),
+            "early proof deduplication differs")
+    write(out/"EARLY_QUALIFICATION_CANARY.json",{"status":"PASS_ACTUAL_EARLY_INTERFACE_SAME_GRAPH_FIXTURE",
+        "primary":len(primary["records"]),"early":len(early["records"]),"union":len(united),"RH":"OPEN"})
     # General provider generation is distinct from existing proof substitution.
     from .generation_controller import execute as generate
     generate(stage,products,executions,[out/"alternate"],out/"general-generations")
@@ -159,7 +172,7 @@ def execute(stage,receipt,out):
           "status":"PASS_PRODUCTION_PIPELINE_CANARY_ONLY","targets":len(plans),"qualified":len(q),
           "two_generation_replay":True,"general_provider_consequence":True,"actual_compiler_join":True,"capsule_equivalence":True,
           "independent_discovery":load(authfile)["independent_discovery"]["status"]=="PASS_EXACT_RECONSTRUCTED_DISCOVERY",
-          "independent_generation_assurance":True,"RH":"OPEN"})
+          "independent_generation_assurance":True,"early_qualification_interface":True,"RH":"OPEN"})
     seal(out)
 if __name__=="__main__":
     a=argparse.ArgumentParser()
