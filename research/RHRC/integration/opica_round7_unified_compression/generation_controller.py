@@ -33,13 +33,23 @@ def prepare_imports(stage,overlay,modules,log,deadline):
     require(run(stage,["lake","build",*build,"CandidateAudit","UnifiedExport","ComparatorTarget"],log,
                 max(1,min(1800,int(deadline-time.monotonic()))))==0,"generation import build failed")
 
-def execute(stage,products,executions,alternates,out):
+def execute(stage,products,executions,alternates,out,early_products=None,early_executions=None,early_alternates=None):
     verify(products);base_epoch=load(products/"EPOCH_MANIFEST.json")
     require({k:base_epoch[k] for k in identity()}==identity(),"generation source differs")
     out=safe_output(out);stage=stage.resolve();budget=load(HERE/"SEARCH_BUDGETS.json")["general_provider"]
     if base_epoch.get("scope")=="PRODUCTION_CANARY_ONLY":budget={**budget,"generations":1,"providers_per_generation":1}
     deadline=time.monotonic()+remaining(budget["seconds"])
     recipes,rejected=candidates(products,executions,alternates);registry=[];waves=[]
+    if early_products is not None:
+        from .qualification_audit import groups
+        more,errors=candidates(early_products,early_executions,groups(early_alternates),products)
+        rejected.extend(errors)
+        seen_proofs={(r["type_sha256"],r["proof_expression_sha256"],r["membership_sha256"]) for r in recipes}
+        for r in more:
+            k=(r["type_sha256"],r["proof_expression_sha256"],r["membership_sha256"])
+            if k not in seen_proofs:recipes.append(r);seen_proofs.add(k)
+    initial_recipes=list(recipes)
+    write(out/"INITIAL_PROVIDER_RECIPES.json",{"epoch":base_epoch,"recipes":initial_recipes,"RH":"OPEN"})
     config=stage/"lakefile.toml";original=config.read_bytes()
     overlay=stage/"r8_provider_overlay";overlay.mkdir(exist_ok=False)
     working=out/"working.sqlite";shutil.copyfile(products/"graph.sqlite",working);g=Graph(working,existing=True)
@@ -159,4 +169,6 @@ def execute(stage,products,executions,alternates,out):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for n in ("stage","products","executions","alternates","out"):a.add_argument(n,type=Path)
-    x=a.parse_args();execute(x.stage,x.products,x.executions,sorted(x.alternates.iterdir()) if x.alternates.is_dir() else [],x.out)
+    a.add_argument("--early-products",type=Path);a.add_argument("--early-executions",type=Path);a.add_argument("--early-alternates",type=Path)
+    x=a.parse_args();execute(x.stage,x.products,x.executions,sorted(x.alternates.iterdir()) if x.alternates.is_dir() else [],x.out,
+                            x.early_products,x.early_executions,x.early_alternates)

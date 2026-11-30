@@ -43,5 +43,8 @@
     "providers_per_generation": 4,
     "targets_per_generation": 6
   },
-  "maximum_qualification_per_target": 4
+  "maximum_qualification_per_target": 4,
+  "maximum_early_alternate_candidates": 8,
+  "maximum_early_qualification_per_target": 8,
+  "early_qualification_seconds": 9000
 }

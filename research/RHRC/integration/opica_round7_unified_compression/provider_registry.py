@@ -41,11 +41,14 @@ def eligible(stock,verdict,plan,epoch):
         "type_sha256":stock["type_expression_sha256"],"compiler_result_sha256":stock["compiler_result_sha256"],
         "membership_sha256":stock["closure"]["candidate_membership_sha256"]}
 
-def candidates(products,executions,alternate_dirs):
+def candidates(products,executions,alternate_dirs,full_products=None):
     from .alternate import check_log
     verify(products);epoch=load(products/"EPOCH_MANIFEST.json")
+    from .qualification_audit import reconcile
+    audit=reconcile(products,executions,alternate_dirs,full_products)
+    verified={(r["record"]["target"],r["record"]["candidate"]):r["record"] for r in audit["records"]}
     plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json") if "frozen" in p}
-    stocks={};rejected=[];records={}
+    stocks={};rejected=list(audit["errors"]);records={}
     for folder in sorted(executions.iterdir()) if executions.is_dir() else []:
         try:
             ex=verify_execution(folder,epoch)
@@ -69,7 +72,8 @@ def candidates(products,executions,alternate_dirs):
                 if row["status"] not in QUALIFIED or row.get("alternate_kernel")!="PASS":continue
                 key=(row["target"],row["candidate"])
                 try:
-                    require(key not in records and key in raw and raw[key][0]==row,"provider alternate verdict file differs")
+                    require(key not in records and key in raw and raw[key][0]==row and verified.get(key)==row,
+                            "provider alternate verdict lacks independent raw replay")
                     check_log(raw[key][1]/"comparator.log")
                     require((raw[key][1]/"fresh-stock/STOCK_REPLAY.json").is_file(),"missing alternate fresh stock")
                     recipe=eligible(stocks[key],row,plans[row["target"]],epoch)

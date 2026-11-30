@@ -30,12 +30,23 @@ def check_log(path):
     require(any("Exporting #[" in x and "r7_candidate" in x and "R7Solution" in x for x in lines),"wrong comparator export")
     require(not any("kernel rejected the solution" in x or "Illegal axiom detected" in x for x in lines),"kernel rejection")
 
-def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True,time_limit=None):
+def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True,time_limit=None,full_products=None,authority=None):
     out=safe_output(out);stage=stage.resolve();verify(products)
     from .checker_environment import configure
     configure(stage,out/"CHECKER_ENVIRONMENT.json")
     profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
     epoch=load(products/"EPOCH_MANIFEST.json")
+    full=full_products or products
+    if full_products is not None:
+        verify(full)
+        require(load(full/"EPOCH_MANIFEST.json")==epoch,"early/full qualification epoch differs")
+        require(authority is not None and authority.is_file(),"early independent authority absent")
+        a=load(authority)
+        require(a["epoch"]==epoch and a["products_manifest_sha256"]==sha(products/"TRANSPORT_MANIFEST.json")
+                and a["graph_sha256"]==load(products/"GRAPH_FINGERPRINT.json")["sha256"],"early discovery authority differs")
+        from .common import digest
+        require({r["target"]:r["plan_sha256"] for r in a["targets"]}=={n:digest(r) for n,r in plans.items()},
+                "early independent menu population differs")
     target_ids=sorted(plans)
     require(group is None or type(group)is int and 0<=group<groups,"invalid alternate group")
     assigned=set(target_ids if group is None else [t for i,t in enumerate(target_ids) if i%groups==group])
@@ -54,14 +65,17 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
             if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
     from .qualification_queue import schedule
-    outcomes,deferred,queue=schedule(outcomes,profile["maximum_alternate_candidates"],profile["maximum_qualification_per_target"])
+    cap=profile["maximum_alternate_candidates"] if full_products is None else profile["maximum_early_alternate_candidates"]
+    per=profile["maximum_qualification_per_target"] if full_products is None else profile["maximum_early_qualification_per_target"]
+    outcomes,deferred,queue=schedule(outcomes,cap,per)
     write(out/"QUALIFICATION_QUEUE.json",queue)
     results=[{**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False,
               "qualification_disposition":"DEFERRED_CONFIGURED_BUDGET"} for row in deferred]
     from .resource_guard import remaining
-    deadline=time.monotonic()+remaining(profile["qualification_seconds"] if time_limit is None else min(time_limit,profile["qualification_seconds"]))
+    seconds=profile["qualification_seconds"] if full_products is None else profile["early_qualification_seconds"]
+    deadline=time.monotonic()+remaining(seconds if time_limit is None else min(time_limit,seconds))
     for i,row in enumerate(outcomes):
-        if i>=profile.get("maximum_alternate_candidates",4) or deadline-time.monotonic()<300:
+        if i>=cap or deadline-time.monotonic()<300:
             results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False,"qualification_disposition":"DEFERRED_CONFIGURED_BUDGET"});continue
         target=TargetSpec.from_dict(plans[row["target"]]["frozen"]["target"])
         frozen=plans[row["target"]]["frozen"]
@@ -115,6 +129,17 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
                 expression_hash(fresh["type_expression"])==row["type_expression_sha256"] and
                 digest(sorted(members-{"OpicaAttempt.result"}))==row["closure"]["candidate_membership_sha256"],
                 "alternate fresh stock proof/type/closure differs")
+            # In particular, early-frontier results must reproduce their actual
+            # closure on the complete principal graph before alternate admission.
+            from .transport import graph_fingerprint
+            graph=Graph(full/"graph.sqlite",existing=True)
+            try:
+                require(graph_fingerprint(graph)==load(full/"GRAPH_FINGERPRINT.json")["sha256"],"qualification graph identity differs")
+                comparison=full_closure(graph,fresh,frozen,members)
+                require({k:v for k,v in comparison.items() if k not in {"added","removed"}}==row["closure"],
+                        "full graph closure replay differs")
+                write(work/"full-graph-closure.json",comparison)
+            finally:graph.db.close()
             item["fresh_stock_identity"]="PASS_EXACT"
             config=overlay/"comparator.json"
             write(config,{"challenge_module":"R7Challenge","solution_module":"R7Solution",
@@ -159,4 +184,7 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for key in ("stage","products","executions","out"):a.add_argument(key,type=Path)
-    a.add_argument("--group",type=int);x=a.parse_args();qualify(x.stage,x.products,x.executions,x.out,x.group)
+    a.add_argument("--group",type=int);a.add_argument("--full-products",type=Path);a.add_argument("--authority",type=Path)
+    a.add_argument("--no-specialized",action="store_true")
+    x=a.parse_args();qualify(x.stage,x.products,x.executions,x.out,x.group,specialized=not x.no_specialized,
+                            full_products=x.full_products,authority=x.authority)

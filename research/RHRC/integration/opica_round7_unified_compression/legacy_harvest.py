@@ -138,7 +138,7 @@ def capture(out,ident,resume=None,compare=None,seconds=900):
                                    "current":{k:r.get(k) for k in ("conclusion","status","sha256")},
                                    "authority":"METADATA_AND_BYTE_COMPARISON_REQUIRES_MATHEMATICAL_INTERPRETATION"})
         except (ValueError,OSError,KeyError,TypeError) as exc:errors.append("COMPARISON_REJECTED: "+str(exc)[:1000])
-    incomplete=[list(job_key(r)) for r in records if r["classification"]!="OPTIONAL_HISTORICAL" and r["status"]!="CAPTURED"]
+    incomplete=[list(job_key(r)) for r in records if r["classification"]!="OPTIONAL_HISTORICAL" and r["status"] not in {"CAPTURED","SKIPPED_EXPLICIT_NOT_PASS"}]
     complete=bool(runs) and not errors and all(r.get("job_inventory")=="OBSERVED" and r["status"]=="completed" for r in runs if classify(r,{"name":""})!="OPTIONAL_HISTORICAL") and not incomplete
     receipt={"schema":"OPICA_R10_WORKFLOW_HARVEST_V1","identity":ident,"runs":runs,"errors":errors,
              "historical_regression_contract":load(HERE/"historical_regressions.json"),"actual_job_logs":records,

@@ -47,7 +47,7 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
             except (ValueError,OSError,KeyError,TypeError) as exc:
                 early_rows.append({"artifact":folder.name,"status":"REJECTED_EARLY_EVIDENCE","reason":str(exc)[:1500]})
                 continue
-            early_rows.append({"lane":row["lane"],"outcomes":row["outcomes"],"authority":"EARLY_STOCK_ONLY_NOT_FULL_MENU_OR_ALTERNATE"})
+            early_rows.append({"lane":row["lane"],"outcomes":row["outcomes"],"authority":"EARLY_STOCK_RECEIPT; SEE_EARLY_QUALIFICATION_FOR_INDEPENDENT_VERDICTS"})
     write(out/"FRONTIER_DISPOSITION.json",{"executions":early_rows,"scope":"SEPARATE_EARLY_FRONTIER","RH":"OPEN"})
     epochs={}
     if legacy and (legacy/"EPOCH_COVERAGE.json").is_file():

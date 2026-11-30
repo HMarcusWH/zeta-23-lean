@@ -5,7 +5,7 @@ from .transport import verify
 def optional(path,default):
     return load(path) if path.is_file() else default
 
-def general_receipt(general,epoch):
+def general_receipt(general,epoch,products=None,executions=None,alternates=None,early_products=None,early_executions=None,early_alternates=None):
     gener={"schema":"OPICA_R8_GENERAL_GENERATIONS_V1","epoch":epoch,"registry":[],"waves":[],
         "stopping_reason":"NOT_RECEIVED","RH":"OPEN"}
     if general and (general/"PROVIDER_GENERATIONS.json").is_file():
@@ -21,12 +21,16 @@ def general_receipt(general,epoch):
                 g=Graph(sub/"graph.sqlite",existing=True)
                 try:verify_inventory(g,wave["epoch"],reg)
                 finally:g.db.close()
+            if products is not None:
+                from .generation_assurance import verify_generations
+                r={**r,"independent_assurance":verify_generations(general,r,products,executions,alternates,
+                                                                   early_products,early_executions,early_alternates)}
             gener=r
         except (ValueError,OSError,KeyError,TypeError) as exc:gener["stopping_reason"]="REJECTED_GENERATION_TRANSPORT";gener["reason"]=str(exc)[:1200]
     return gener
 
 def general_complete(gener):
-    if gener.get("stopping_reason") not in {"NO_QUALIFIED_PROVIDERS","BOUNDED_GENERATIONS"} or gener.get("rejected"):
+    if gener.get("stopping_reason") not in {"NO_QUALIFIED_PROVIDERS","BOUNDED_GENERATIONS"} or gener.get("rejected") or gener.get("independent_assurance",{}).get("status")!="PASS_EXACT_GENERATION_RECONCILIATION":
         return False
     if gener["stopping_reason"]=="NO_QUALIFIED_PROVIDERS":
         return not gener.get("registry") and not gener.get("waves")
