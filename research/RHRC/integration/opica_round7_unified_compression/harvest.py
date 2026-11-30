@@ -54,6 +54,10 @@ def harvest(products,executions,alternate,out):
            "LEGACY_FRESHNESS":"SEPARATE_REQUIRED_GATE",
            "POST_GREEN_HARVEST":"PARTIAL"}
     statuses=Counter(r["status"] for r in outcomes)
+    blocked=[r for r in outcomes if r["status"].startswith(("BLOCKED","UNRESOLVED","DEADLINE","RESOURCE","TYPE_OR_ENVIRONMENT"))]
+    execution_complete=set(actual)==expected and all(actual[k]["outcomes"] for k in expected) and not blocked
+    alternate_pending=[r for r in outcomes if r["status"].startswith("STOCK_REPLAY") and (r.get("target"),r.get("candidate")) not in {(a["target"],a["candidate"]) for a in qualified}]
+    campaign_disposition="COMPLETE_BOUNDED_EXECUTION" if execution_complete and not alternate_pending else "PARTIAL_OR_BLOCKED_EXECUTION"
     # A bounded stop is a research result, not a global mathematical negative.
     summary={"schema":"OPICA_R7_MORNING_HANDOVER_V1","epoch":epoch,"coverage":coverage,
              "expected_lanes":sorted(expected),"received_lanes":sorted(actual),"missing_lanes":sorted(expected-set(actual)),
@@ -61,6 +65,10 @@ def harvest(products,executions,alternate,out):
              "qualified_compressions":sum(r.get("accepted_compression",False) for r in qualified),
              "gates":gates,"acceptance":"OPEN","RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
     write(out/"WORKFLOW_HARVEST.json",summary)
+    write(out/"CAMPAIGN_ACCEPTANCE.json",{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","epoch":epoch,
+          "disposition":campaign_disposition,"missing_lanes":sorted(expected-set(actual)),
+          "blocked_outcomes":len(blocked),"alternate_unqualified":len(alternate_pending),
+          "release_acceptance":"OPEN","RH":"OPEN","mathematical_exhaustiveness":False})
     write(out/"QUALIFIED_COMPOSITIONS.json",{"records":qualified,"scope":"EXACT_TARGET_ONLY","project_admission":"OPEN"})
     write(out/"RESEARCH_JOURNAL_INDEX.json",journal_index)
     write(out/"FALSIFICATION_LEDGER.json",{"historical":load(HERE/"historical_regressions.json"),
@@ -94,7 +102,7 @@ def harvest(products,executions,alternate,out):
            f"Received research lanes: {len(actual)}/{len(expected)}.",
            f"Independently alternate-kernel checked compositions: {len(qualified)}.",
            f"Measured qualified compressions: {summary['qualified_compressions']}.","",
-           "## Actual outcomes",""]
+           "Campaign disposition: "+campaign_disposition,"","## Actual outcomes",""]
     lines += [f"- {k}: {v}" for k,v in sorted(statuses.items())]
     lines += ["","## Acceptance dispositions",""]+[f"- {k}: {v}" for k,v in gates.items()]
     lines += ["","## Highest-leverage follow-up","",

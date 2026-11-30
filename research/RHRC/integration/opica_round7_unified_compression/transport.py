@@ -21,9 +21,25 @@ def shard_rows(output, prefix, values):
             stream.close();result.append({"path":path.name,"bytes":size,"count":count,"sha256":sha(path)})
     return result
 
+def graph_fingerprint(graph):
+    import hashlib
+    h=hashlib.sha256()
+    for table,query in (
+        ("node","SELECT raw FROM node ORDER BY name"),
+        ("atlas","SELECT raw FROM atlas ORDER BY name"),
+        ("proposition","SELECT raw FROM proposition ORDER BY name"),
+        ("edge","SELECT src,dst,channel,multiplicity FROM edge ORDER BY src,dst,channel"),
+        ("failure","SELECT name,module,reason FROM type_failure ORDER BY name")):
+        h.update((table+"\0").encode())
+        for row in graph.db.execute(query):
+            raw=row[0] if len(row)==1 and isinstance(row[0],bytes) else canonical(list(row))
+            h.update(str(len(raw)).encode()+b":"+raw)
+    return h.hexdigest()
+
 def export_graph(graph,out,epoch):
     from .common import loads
     data=out/"canonical";data.mkdir()
+    write(out/"GRAPH_FINGERPRINT.json",{"schema":"OPICA_R7_GRAPH_FINGERPRINT_V1","epoch":epoch,"sha256":graph_fingerprint(graph)})
     dep=shard_rows(data,"dependency",(loads(r[0]) for r in graph.db.execute("SELECT raw FROM node ORDER BY name")))
     atlas=shard_rows(data,"atlas",(loads(r[0]) for r in graph.db.execute("SELECT raw FROM atlas ORDER BY name")))
     failures=shard_rows(data,"type-failure",({"name":n,"module":m,"reason":r} for n,m,r in graph.db.execute("SELECT name,module,reason FROM type_failure ORDER BY name")))
@@ -66,6 +82,8 @@ def reconstruct(directory,output):
                 adder(p)
         coverage=graph.coverage()
         require(coverage["declarations"]==dep["rows"] and coverage["atlas"]==typ["rows"] and coverage["independent_propositions"]==prop["rows"],"independent census mismatch")
+        expected=load(directory/"GRAPH_FINGERPRINT.json")
+        require(expected["epoch"]==dep["epoch"] and expected["sha256"]==graph_fingerprint(graph),"independent complete graph fingerprint differs")
         return coverage
     finally:graph.db.close()
 

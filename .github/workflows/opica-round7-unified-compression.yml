@@ -182,6 +182,44 @@ jobs:
           path: ${{ runner.temp }}/r7-export/
           if-no-files-found: error
           retention-days: 30
+  historical-host:
+    name: Historical host compiler inventory (${{ matrix.lane }})
+    needs: launch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Export historical host declarations in a separate compiler epoch
+        env:
+          LANE: ${{ matrix.lane }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.host_census "$RUNNER_TEMP/r7-host" "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-host-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-host/
+          if-no-files-found: error
+          retention-days: 90
+
   discovery:
     needs: [launch, historical-receipts, compiler]
     if: always() && needs.launch.result == 'success'
@@ -346,7 +384,7 @@ jobs:
           retention-days: 90
 
   morning-harvest:
-    needs: [launch, historical-receipts, compiler, discovery, governed-search, alternate-kernel]
+    needs: [launch, historical-receipts, compiler, historical-host, discovery, governed-search, alternate-kernel]
     if: always() && needs.launch.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -375,6 +413,16 @@ jobs:
         with:
           name: round7-alternate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r7-alternate-transport
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-host-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-host-lanes
+          merge-multiple: false
+      - name: Harvest exact-head historical workflow and separate epoch dispositions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.legacy_harvest "$RUNNER_TEMP/r7-legacy-harvest" "$RUNNER_TEMP/r7-host-lanes"
       - name: Preserve the actual completed and missing lane dispositions
         env:
           UPSTREAM: ${{ toJSON(needs) }}
@@ -398,6 +446,8 @@ jobs:
         if: always()
         with:
           name: round7-morning-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/r7-morning/
+          path: |
+            ${{ runner.temp }}/r7-morning/
+            ${{ runner.temp }}/r7-legacy-harvest/
           if-no-files-found: error
           retention-days: 90

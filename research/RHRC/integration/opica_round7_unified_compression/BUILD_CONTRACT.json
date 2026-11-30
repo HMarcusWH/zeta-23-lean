@@ -12,7 +12,8 @@
   "launch": {
     "ref_template": "run/opica-r7-{exact_commit_sha}",
     "explicit_maintainer_action": true,
-    "automatic_merge": false
+    "automatic_merge": false,
+    "feedback": "bounded adaptive same-target submenus, cross-target qualified dependency leads; no automatic unreviewed provider injection"
   },
   "products": [
     "SOURCE_COVERAGE.json",
@@ -32,7 +33,11 @@
     "RESEARCH_JOURNAL.jsonl",
     "ENGINE_EXTRACTION_INVENTORY.json",
     "WORKFLOW_HARVEST.json",
-    "MORNING_HANDOVER.md"
+    "MORNING_HANDOVER.md",
+    "GRAPH_FINGERPRINT.json",
+    "CAMPAIGN_ACCEPTANCE.json",
+    "EPOCH_COVERAGE.json",
+    "LEGACY_WORKFLOW_HARVEST.json"
   ],
   "required_independent_checks": [
     "full_type",
