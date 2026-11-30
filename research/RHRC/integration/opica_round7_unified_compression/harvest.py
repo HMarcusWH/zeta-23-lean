@@ -9,7 +9,7 @@ from .transport import verify,seal
 from .journal_adapter import replay
 from .dependency_graph import Graph
 
-REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","preimport-host","frontier-compiler","frontier-discovery","frontier-capsules","frontier-search","discovery","target-capsules","governed-search","alternate-kernel"}
+REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","preimport-host","frontier-compiler","frontier-discovery","frontier-capsules","frontier-search","discovery","target-capsules","governed-search","alternate-kernel","provider-generation"}
 STOCK_REPLAY = {"STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}
 COMPLETE_OUTCOME = STOCK_REPLAY | {"NO_MATCH_IN_GRAMMAR","SCOPED_APPLICATION_REJECTED"}
 
@@ -52,7 +52,7 @@ def bounded_gate(directory):
     require({k:result["epoch"][k] for k in ("head","tree")}==identity(),"bounded gate source differs")
     print("PASS_BOUNDED_EXECUTION_ONLY; RELEASE_OPEN; RH_OPEN")
 
-def harvest(products,executions,alternate,out,early=None,legacy=None):
+def harvest(products,executions,alternate,out,early=None,legacy=None,general=None,canonical=None):
     out=safe_output(out)
     verify(products)
     epoch=load(products/"EPOCH_MANIFEST.json")
@@ -193,10 +193,15 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
     if upstream:
         from .common import loads
         write(out/"UPSTREAM_JOB_STATUS.json",loads(upstream))
+    from .research_products import produce
+    from .acceptance import evaluate
+    produce(products,out,epoch,qualified,summary,general)
+    evaluate(products,out,epoch,summary,disposition,legacy,canonical)
     seal(out)
 
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for k in ("products","executions","alternate","out"):a.add_argument(k,type=Path)
     a.add_argument("--early",type=Path);a.add_argument("--legacy",type=Path)
-    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out,x.early,x.legacy)
+    a.add_argument("--general",type=Path);a.add_argument("--canonical",type=Path)
+    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out,x.early,x.legacy,x.general,x.canonical)

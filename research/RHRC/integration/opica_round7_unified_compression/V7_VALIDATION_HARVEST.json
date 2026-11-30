@@ -1,0 +1,32 @@
+{
+  "schema": "OPICA_R8_PREDECESSOR_HARVEST_V1",
+  "head": "30b581c5d9e294cbe7fdf8d344f83342505cca27",
+  "tree": "4cfcef215562aedd7b4bb3a40bd11d04b61dae0f",
+  "run": 46413890870,
+  "attempt": 1,
+  "observations": [
+    {
+      "job": 141831539704,
+      "disposition": "PASS_SOURCE_SCOPE_AND_31_TESTS_NORMAL_OPTIMIZED",
+      "authority": "SOURCE_AND_CONTRACT_ONLY"
+    },
+    {
+      "job": 141832422824,
+      "disposition": "PASS_NATIVE_PREFLIGHT",
+      "authority": "CALIBRATION_ONLY"
+    },
+    {
+      "job": 141832423039,
+      "artifact": 15379646365,
+      "sha256": "07a252eb02ab71d8836ca090ec0ef71782523d6217f212845a01e2671c2ffaaf",
+      "disposition": "FAIL_ALTERNATE_EXECUTABLE_RESOLUTION",
+      "stock_targets": 3,
+      "fresh_stock_identity": "PASS_EXACT_ALL_THREE",
+      "diagnostic": "error: `nanoda` kernel `nanoda_bin` was not found",
+      "repair": "checker_environment.configure binds actual checker path to authenticated tool digests",
+      "authority": "NO_ALTERNATE_QUALIFIED_PROVIDER"
+    }
+  ],
+  "other_jobs": "PENDING_AT_HARVEST; do not infer PASS",
+  "RH": "OPEN"
+}

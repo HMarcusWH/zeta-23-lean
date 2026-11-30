@@ -23,7 +23,7 @@ def execute(stage,receipt,out):
     products=temp/"r7-products";executions=out/"executions";executions.mkdir()
     prepare(stage,temp/"unused",out/"worker-build","calibration")
     c=load(HERE/"CANARY_TARGETS.json");r=load(receipt)
-    epoch={**identity(),"scope":"PRODUCTION_CANARY_ONLY","run":os.environ["GITHUB_RUN_ID"],
+    epoch={**identity(),"scope":"PRODUCTION_CANARY_ONLY","execution_contract":"OPICA_R8_EXECUTION_V1","run":os.environ["GITHUB_RUN_ID"],
         "attempt":os.environ["GITHUB_RUN_ATTEMPT"],"effective_source_digest":digest(r["files"]),
         "stage_receipt_sha256":sha(receipt),"compiler":subprocess.check_output(["lake","env","lean","--version"],cwd=stage,text=True).strip()}
     inv=source_inventory(stage);lanes=out/"compiler-lanes";lanes.mkdir()

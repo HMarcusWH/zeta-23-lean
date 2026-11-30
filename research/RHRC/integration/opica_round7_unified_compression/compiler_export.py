@@ -143,13 +143,15 @@ def parse_log(log, out, expected, root_lane):
 def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False, frontier_types=0,support_names=None):
     out.mkdir()
     if calibration and "Calibration" in modules:
-        modules=sorted(checked_modules([m for m in modules if m!="Calibration"])+["Calibration"])
+        ordinary=[m for m in modules if m!="Calibration"]
+        modules=sorted((checked_modules(ordinary) if ordinary else [])+["Calibration"])
     else:modules=checked_modules(modules)
     def cap(limit,reserve=60):
         return limit if deadline is None else min(limit,max(1,int(deadline-time.monotonic()-reserve)))
     if deadline is not None and deadline-time.monotonic()<120:
         return {"status":"DEADLINE_NOT_RUN","modules":modules}
-    if run(stage, ["lake", "build", *[m for m in modules if m!="Calibration"]], out / "build.log", cap(12000 if roots is not None else 5400,120)):
+    ordinary=[m for m in modules if m!="Calibration"]
+    if ordinary and run(stage, ["lake", "build", *ordinary], out / "build.log", cap(12000 if roots is not None else 5400,120)):
         return {"status": "BLOCKED_BUILD_OR_RESOURCE", "modules": modules}
     driver = out / "Driver.lean"
     with driver.open("x", encoding="utf-8") as s:
@@ -309,7 +311,7 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
     require("version 4.35.0," in compiler, "wrong actual compiler")
     inventory = source_inventory(stage)
     write(out/"source-coverage.json", inventory)
-    epoch = {"schema":"OPICA_R7_EFFECTIVE_EPOCH_V1",**ident,"compiler":compiler,
+    epoch = {"schema":"OPICA_R7_EFFECTIVE_EPOCH_V1",**ident,"compiler":compiler,"execution_contract":"OPICA_R8_EXECUTION_V1",
              "package_lock_sha256":sha(stage/"lake-manifest.json"),"stage_receipt_sha256":sha(stage_receipt),
              "effective_source_digest":digest(source["files"]),
              "run":os.environ.get("GITHUB_RUN_ID"),"attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
@@ -318,6 +320,8 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
     write(out/"epoch.json",epoch)
     from .checkpoint import continuation,recover
     prior=continuation(resume,epoch,inventory) if resume else None
+    if prior and load(prior/"epoch.json")!=epoch:
+        write(out/"CHECKPOINT_LINEAGE.json",load(prior.parent/"CHECKPOINT_AUTHORIZATION.json"))
     def perform(label,modules,roots=None,*,deadline):
         saved=recover(prior,out/label,label,modules,roots) if prior else None
         if saved is not None:return saved

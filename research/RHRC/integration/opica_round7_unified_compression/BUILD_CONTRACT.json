@@ -1,20 +1,33 @@
 {
   "schema": "OPICA_R7_BUILD_CONTRACT_V1",
-  "source_policy": "ROUND7_RETRIEVAL_SCOPE_V6",
+  "source_policy": "ROUND7_EXECUTION_SCOPE_V8",
   "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
   "preflight": {
     "branch": "repair/post331-consolidation-20261130",
     "required": [
       "contracts",
       "native-preflight",
-      "target-preflight"
+      "target-preflight",
+      "archive-canary",
+      "pipeline-canary",
+      "canary-summary"
+    ],
+    "partitions": [
+      "arithmetic",
+      "native-0",
+      "native-1",
+      "native-2",
+      "propositions-0",
+      "propositions-1",
+      "propositions-2"
     ]
   },
   "launch": {
     "ref_template": "run/opica-r7-{exact_commit_sha}",
     "explicit_maintainer_action": true,
     "automatic_merge": false,
-    "feedback": "bounded same-target search and independently qualified proof-body substitution generations; no unverified provider injection"
+    "feedback": "qualified fresh named provider generations and exact proof-body substitution; terminal providers excluded",
+    "graph_transport": "independently reconstructed global freeze with per-target complete dependency projections"
   },
   "products": [
     "SOURCE_COVERAGE.json",
@@ -44,7 +57,19 @@
     "RECURSIVE_GENERATIONS.json",
     "POST_GREEN_RESEARCH.md",
     "FRONTIER_DISPOSITION.json",
-    "TARGET_PREFLIGHT.json"
+    "TARGET_PREFLIGHT.json",
+    "GLOBAL_FREEZE.json",
+    "CAPSULE.json",
+    "QUALIFICATION_QUEUE.json",
+    "CHECKPOINT_LINEAGE.json",
+    "PROVIDER_REGISTRY.json",
+    "PROVIDER_GENERATIONS.json",
+    "ARITHMETIC_PRESSURE_POINTS.json",
+    "NATIVE_SUFFICIENCY_MAP.json",
+    "MINIMAL_KNOWN_CUTS.json",
+    "HISTORICAL_ROUTE_DISPOSITIONS.json",
+    "UNRESOLVED_RESEARCH.json",
+    "ROUND7_ACCEPTANCE.json"
   ],
   "required_independent_checks": [
     "full_type",
@@ -57,5 +82,5 @@
   ],
   "external_epoch": "RESOURCE_GATED_NOT_SUBSTITUTABLE",
   "claim": "RH_OPEN",
-  "scope": "36 bounded research targets, distinct early arithmetic frontier, pre-import and current provenance, qualified recursive proof-body recomposition; no claim promotion."
+  "scope": "36 reviewed production targets; six early targets; source-backed capsules; fresh named provider generations; separate acceptance and release gates"
 }

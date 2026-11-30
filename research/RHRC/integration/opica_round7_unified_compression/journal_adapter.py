@@ -33,6 +33,7 @@ def verify_execution(folder,epoch):
     verify(folder)
     record=load(folder/"EXECUTION_RESULTS.json")
     require(record["schema"] in {"OPICA_R7_EXECUTION_V1","OPICA_R8_EXECUTION_V1"} and record["epoch"]==epoch,"execution epoch/schema differs")
+    if epoch.get("execution_contract"):require(record["schema"]==epoch["execution_contract"],"old execution contract in current epoch")
     path=folder/"RESEARCH_JOURNAL.jsonl"
     require(replay(path)==record["journal_replay"],"journal receipt drift")
     if record["schema"]=="OPICA_R8_EXECUTION_V1":

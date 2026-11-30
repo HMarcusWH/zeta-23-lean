@@ -37,6 +37,13 @@ def load_lanes(inputs, graph):
             if batch["status"] not in {"COMPLETE","PARTIAL_TYPE_FAILURES"}:continue
             label=batch["batch"];require(label=="roots" or label.startswith("batch-") and label[6:].isdigit(),"invalid batch path")
             base=directory/label
+            if batch.get("producer_epoch") and batch["producer_epoch"]!=e:
+                from .checkpoint_transport import stable_epoch
+                lineage=load(directory/"CHECKPOINT_LINEAGE.json")
+                require(stable_epoch(batch["producer_epoch"])==stable_epoch(e) and
+                    int(batch["producer_epoch"]["attempt"])<int(e["attempt"]) and
+                    lineage["consumer_attempt"]==e["attempt"] and lineage["run"]==e["run"],
+                    "cross-attempt compiler lineage differs")
             from .transport import verify
             verify(base)
             require(sha(base/"TRANSPORT_MANIFEST.json")==batch["transport_sha256"],"compiler batch manifest differs")
