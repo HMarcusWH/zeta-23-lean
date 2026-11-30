@@ -30,7 +30,7 @@ def check_log(path):
     require(any("Exporting #[" in x and "r7_candidate" in x and "R7Solution" in x for x in lines),"wrong comparator export")
     require(not any("kernel rejected the solution" in x or "Illegal axiom detected" in x for x in lines),"kernel rejection")
 
-def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True):
+def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True,time_limit=None):
     out=safe_output(out);stage=stage.resolve();verify(products)
     profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
     epoch=load(products/"EPOCH_MANIFEST.json")
@@ -60,7 +60,7 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
     outcomes=[by_target[t][i] for i in range(max(map(len,by_target.values()),default=0)) for t in order if i<len(by_target[t])]
     results=[]
     from .resource_guard import remaining
-    deadline=time.monotonic()+remaining(profile["qualification_seconds"])
+    deadline=time.monotonic()+remaining(profile["qualification_seconds"] if time_limit is None else min(time_limit,profile["qualification_seconds"]))
     for i,row in enumerate(outcomes):
         if i>=profile.get("maximum_alternate_candidates",4) or deadline-time.monotonic()<300:
             results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False,"qualification_disposition":"DEFERRED_CONFIGURED_BUDGET"});continue
