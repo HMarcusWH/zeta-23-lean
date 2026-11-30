@@ -4,7 +4,6 @@ noncomputable section
 open Filter Set Matrix
 open scoped BigOperators Topology
 open Zeta23
-open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
 namespace OPICAUnifiedR7.ResearchTargets
 
 def generic_cofinal_growth_to_envelope : Prop :=

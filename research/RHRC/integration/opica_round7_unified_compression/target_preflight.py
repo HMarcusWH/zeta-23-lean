@@ -56,7 +56,14 @@ def check(stage,receipt,out,partition):
                     rows=[loads(line.split(b"\t",1)[1]) for line in (folder/"identities.log").read_bytes().splitlines() if line.startswith(b"R7_TARGET_ROOTS\t")]
                     require(rows==[[list(r) for r in wanted]],"target root receipt differs")
                     checked.extend(rows[0]);rec["status"]="COMPLETE"
-                except (ValueError,OSError,KeyError,TypeError) as exc:rec["reason"]=str(exc)[:1200]
+                except (ValueError,OSError,KeyError,TypeError) as exc:
+                    rec["reason"]=str(exc)[:1200]
+                    for log in (folder/"imports.log",folder/"identities.log"):
+                        if log.is_file():
+                            lines=log.read_text(encoding="utf-8",errors="replace").splitlines()
+                            for i,line in enumerate(lines):
+                                if line.startswith("error:"):
+                                    print("R7_TARGET_DIAGNOSTIC | "+"\nR7_TARGET_DIAGNOSTIC | ".join(lines[i:i+8]),flush=True)
                 records.append(rec);write(folder/"receipt.json",rec)
             result["roots"]=checked;result["root_batches"]=records
             require({tuple(r) for r in checked}==set(requested),"target root population incomplete")

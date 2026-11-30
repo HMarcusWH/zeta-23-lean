@@ -4,7 +4,8 @@ from pathlib import Path
 import os
 import hashlib
 from .common import REPO,load,sha,git,identity,require,write,digest
-POLICY=REPO/"verification/opica-round7/COMPATIBILITY.json"
+LEGACY_POLICY=REPO/"verification/opica-round7/COMPATIBILITY.json"
+POLICY=REPO/"verification/opica-round7/COMPATIBILITY_V2.json"
 def inventory(stage):
     result={}
     for directory,dirs,files in os.walk(stage):
@@ -30,7 +31,11 @@ def apply(stage,result):
     original=result/"frontier-source.json";receipt=load(original)
     ident=identity()
     require({k:receipt[k] for k in ident}==ident and inventory(stage)==receipt["files"],"original native stage differs")
-    m=load(POLICY);require(m["schema"]=="OPICA_R7_COMPATIBILITY_V1","wrong overlay policy")
+    m=load(POLICY);legacy=load(LEGACY_POLICY)
+    require(m["schema"]=="OPICA_R7_COMPATIBILITY_V2" and m["parent_blob"]==blob(LEGACY_POLICY.read_bytes())
+            and m["rows"][:len(legacy["rows"])]==legacy["rows"] and m["base"]==legacy["base"]
+            and m["compiler"]==legacy["compiler"],"wrong overlay policy or parent")
+    require(len(m["rows"])==9 and len({r["path"] for r in m["rows"]})==9,"compatibility module inventory differs")
     require((stage/"lean-toolchain").read_text().strip()==m["compiler"],"overlay compiler mismatch")
     git("merge-base","--is-ancestor",m["base"],"HEAD")
     changes={}
