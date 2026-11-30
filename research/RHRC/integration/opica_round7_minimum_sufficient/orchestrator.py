@@ -9,7 +9,7 @@ from .policy import OPEN,read,targets,target_by_id,policy_digest
 from .compiler import epoch as stage_epoch,overlay,export,check_graph,source_files,run
 from .freeze import menu,propose
 from .execution import choices,qualify,materialize,source,audit
-from .dispositions_v2 import summarize,NEGATIVE
+from .dispositions_v2 import summarize,NEGATIVE,qualification_schedule
 from ..opica_round7_unified_compression.common import identity,load,require,digest,sha,write,safe_output
 from ..opica_round7_unified_compression.transport import verify,seal,graph_fingerprint
 from ..opica_round7_unified_compression.dependency_graph import Graph
@@ -50,17 +50,22 @@ def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,
             r["status"]=p["status"]
             if cell:r["cell"]=cell
         else:
-            c=choices(p,providers);config=read("SEARCH_BUDGETS.json")
-            cap=config["ablation_candidates"] if cell else config["maximum_qualification_per_target"]
-            attempted=[]
+            schedule=qualification_schedule(p)
+            all_candidates=choices(p,providers)
+            require(all_candidates[:schedule["cap"]]==schedule["scheduled"] and
+                    [x["id"] for x in all_candidates[schedule["cap"]:]]==schedule["not_scheduled"],
+                    "qualification schedule differs from frozen candidates")
+            write(work/"QUALIFICATION_SCHEDULE.json",schedule)
+            c=schedule["scheduled"];attempted=[]
             for i,x in enumerate(c):
-                if i>=cap or deadline-time.monotonic()<300:
+                if deadline-time.monotonic()<300:
                     attempted.append({"candidate":x,"status":"DEFERRED_CONFIGURED_BUDGET"});continue
                 q=qualify(stage,graph,p,x,providers,work/f"attempt-{i:03d}",deadline,reference)
                 attempted.append({"candidate":x,"status":q["status"],"receipt_sha256":digest(q),"path":f"attempt-{i:03d}"})
                 if q["status"]=="QUALIFIED_EXACT_PROPOSITION" and chosen is None:
                     chosen=(x,q,f"attempt-{i:03d}")
-            r.update({"attempts":attempted,"planned_candidates":len(c),"bounded_menu_complete":p["bounded_menu_complete"],
+            r.update({"attempts":attempted,"planned_candidates":len(c),"qualification_schedule":schedule,
+                      "retrieved_candidates":schedule["retrieved"],"bounded_menu_complete":p["bounded_menu_complete"],
                       "freeze_sha256":p["freeze_sha256"],"retrieval":p["provenance"],
                       "missing_prerequisites":sorted(set(target.get("prerequisites",[]))-{x["target"] for x in providers})})
             if chosen:

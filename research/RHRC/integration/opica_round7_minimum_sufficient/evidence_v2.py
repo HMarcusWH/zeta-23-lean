@@ -1,7 +1,7 @@
 """Independent MSM execution evidence checks. Raw receipts retain exact authority."""
 from __future__ import annotations
 from .policy import read,OPEN
-from .dispositions_v2 import complete_search,scoped_rejection
+from .dispositions_v2 import complete_search,scoped_rejection,qualification_schedule
 from .freeze import arithmetic_members
 from .execution import audit
 from ..opica_round7_unified_compression.common import load,require,digest,sha,rows
@@ -18,6 +18,14 @@ def verified_stock(folder,body,names):
     return first,m
 
 def verify_attempts(folder,row,graph=None,reference=None):
+    if row.get("qualification_schedule") is not None or row.get("attempts") or complete_search(row):
+        p=load(folder/"FROZEN_PLAN.json")
+        schedule=qualification_schedule(p)
+        require(load(folder/"QUALIFICATION_SCHEDULE.json")==schedule==row["qualification_schedule"]
+                and row["retrieved_candidates"]==schedule["retrieved"]
+                and row["planned_candidates"]==len(schedule["scheduled"])
+                and [a["candidate"] for a in row.get("attempts",[])]==schedule["scheduled"],
+                "qualification schedule or attempted candidate identities differ")
     if not row.get("attempts"):
         if complete_search(row):
             p=load(folder/"FROZEN_PLAN.json");f=p["frozen"]

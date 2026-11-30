@@ -2,7 +2,7 @@ import unittest
 from .policy import check_contract,read,targets
 from .freeze import choose_union
 from .benchmark import trial_keys
-from .dispositions_v2 import complete_search
+from .dispositions_v2 import complete_search,qualification_schedule
 from .corpus_input_v2 import checked_path
 from ..opica_round7_unified_compression.receipt_catalog_v2 import effective_catalog,CORRECTIONS,ACTUAL_TREE,BAD_TREE
 from ..opica_round7_unified_compression.named_replay import original_expression
@@ -74,6 +74,22 @@ class MSMContracts(unittest.TestCase):
         self.assertFalse(complete_search({**row,"planned_candidates":2}))
         self.assertFalse(complete_search({**row,"attempts":[{"candidate":{"id":"a"},"status":"BLOCKED_OR_REJECTED"}]}))
         self.assertFalse(complete_search({**row,"missing_prerequisites":["unproved"]}))
+    def test_qualification_schedule_separates_caps(self):
+        plan={"frozen":{"prerequisite_receipts":{},"ablation":None},
+              "freeze_sha256":"a"*64,"candidates":[{"action_id":str(i),"term_plan":{"i":i}} for i in range(7)]}
+        schedule=qualification_schedule(plan)
+        self.assertEqual(len(schedule["scheduled"]),4)
+        self.assertEqual(schedule["not_scheduled"],["4","5","6"])
+        row={"status":"NO_QUALIFIED_PROOF_BOUNDED","planned_candidates":4,
+             "attempts":[{"candidate":x,"status":"REJECTED_SCOPED_APPLICATION"} for x in schedule["scheduled"]],
+             "qualification_schedule":schedule,"freeze_sha256":plan["freeze_sha256"],"bounded_menu_complete":True}
+        self.assertTrue(complete_search(row))
+        self.assertFalse(complete_search({**row,"bounded_menu_complete":False}))
+        self.assertFalse(complete_search({**row,"attempts":row["attempts"][:-1]}))
+        wrong=copy.deepcopy(row);wrong["attempts"][0]["status"]="DEFERRED_CONFIGURED_BUDGET"
+        self.assertFalse(complete_search(wrong))
+        wrong=copy.deepcopy(row);wrong["attempts"][0]["candidate"]={"id":"replacement"}
+        self.assertFalse(complete_search(wrong))
     def test_corpus_path_escape(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/"file").write_text("data")
