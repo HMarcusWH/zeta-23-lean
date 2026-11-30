@@ -325,14 +325,129 @@ class V7ReliabilityControls(unittest.TestCase):
         from unittest.mock import patch
         from .launch_guard import authorized,REQUIRED,REPAIR
         ident={"head":"h","tree":"t"}
-        r={"schema":"OPICA_R7_CANARY_GATE_V1",**ident,"run":"1","attempt":"1","branch":REPAIR,
-           "status":"PASS","jobs":{k:{"result":"success"} for k in REQUIRED},"RH":"OPEN"}
+        from .gate_receipts import NAMES
+        receipts={n:{"schema":"OPICA_R8_CANARY_RECEIPT_V1",**ident,"run":"1","attempt":"1","name":n,
+                      "status":"PASS","evidence":{"fixture":"a"*64},"RH":"OPEN"} for n in NAMES}
+        r={"schema":"OPICA_R8_CANARY_GATE_V1",**ident,"run":"1","attempt":"1","branch":REPAIR,
+           "status":"PASS","jobs":{k:{"result":"success"} for k in REQUIRED},"receipts":receipts,"RH":"OPEN"}
         with patch("research.RHRC.integration.opica_round7_unified_compression.launch_guard.identity",return_value=ident):
             authorized(r,{"id":1,"run_attempt":1})
             with self.assertRaises(ValueError):authorized(r,{"id":1,"run_attempt":2})
             with self.assertRaises(ValueError):authorized({**r,"head":"old"},{"id":1,"run_attempt":1})
             with self.assertRaises(ValueError):authorized({**r,"status":"BLOCKED"},{"id":1,"run_attempt":1})
 
+
+class V8ExecutionControls(unittest.TestCase):
+    def test_projection_includes_structural_and_value_edges(self):
+        from .graph_capsule import projected_fingerprint,make_projection
+        from .transport import graph_fingerprint
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);g=Graph(root/"global.sqlite")
+            try:
+                path=root/"rows.jsonl";path.write_bytes(b"".join(canonical(r) for r in [
+                    row("a",values=["b"],structural=["s"]),row("b",types=["t"]),row("s",values=["b"]),
+                    row("t"),row("unrelated")]))
+                g.add_edges(path);members=g.closure("a");sets=({"a"},members,set(),set())
+                self.assertEqual(members,{"a","b","s","t"})
+                expected=projected_fingerprint(g,sets)
+                self.assertEqual(make_projection(g,root/"capsule.sqlite",sets),expected)
+                small=Graph(root/"capsule.sqlite",existing=True)
+                try:
+                    self.assertEqual(graph_fingerprint(small),expected)
+                    self.assertEqual(small.closure("a"),members)
+                    self.assertIsNone(small.origin("unrelated"))
+                    small.db.execute("DELETE FROM edge WHERE src='a' AND channel='structural_refs'")
+                    self.assertNotEqual(graph_fingerprint(small),expected)
+                finally:small.db.close()
+            finally:g.db.close()
+    def test_fair_qualification_queue_and_overflow(self):
+        from .qualification_queue import schedule
+        rows=[{"target":target,"candidate":str(i),"status":"STOCK_REPLAY_COMPRESSED_CANDIDATE",
+             "closure":{"strict_reduction":True,"candidate_count":i+1}} for target in ("star-lower","proof-iv","a") for i in range(12)]
+        planned,deferred,receipt=schedule(rows,9,4)
+        self.assertEqual(len(planned),9);self.assertEqual(len(deferred),27)
+        self.assertEqual(planned[0]["target"],"proof-iv")
+        self.assertEqual(set(receipt["per_target"].values()),{3})
+        with self.assertRaises(ValueError):schedule(rows+[rows[0]],9,4)
+    def test_provider_inventory_rejects_forged_or_late_parent(self):
+        from .provider_registry import provider_identity,verify_inventory
+        from .common import digest
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);g=Graph(root/"g.sqlite")
+            try:
+                epoch={"head":"h","tree":"t","effective_source_digest":"e","generation":1}
+                recipe={"epoch":{"head":"h","tree":"t","effective_source_digest":"e"},
+                    "origin_target":"a","candidate":"b","freeze_sha256":"c","proof_expression_sha256":"d",
+                    "type_sha256":"e","membership_sha256":digest(["leaf"])}
+                pid=provider_identity(recipe);m="R8Provider_"+pid[:32];n=m+".result"
+                path=root/"edges.jsonl";path.write_bytes(canonical(row(n,m,values=["leaf"]))+canonical(row("leaf")))
+                g.add_edges(path)
+                with g.db:
+                    g.db.execute("INSERT INTO atlas VALUES(?,?,?,?)",(n,m,"e",canonical({"type_sha256":"e","axioms":[]})))
+                r={"id":pid,"module":m,"declaration":n,"generation":1,"recipe":recipe,"status":"QUALIFIED_MATERIALIZED",
+                    "type_sha256":"e","parents":[],"origin_target":"a"}
+                verify_inventory(g,{**epoch,"provider_registry_sha256":digest([r])},[r])
+                forged={**r,"parents":[n]}
+                with self.assertRaises(ValueError):verify_inventory(g,{**epoch,"provider_registry_sha256":digest([forged])},[forged])
+                forged={**r,"status":"STOCK_ONLY"}
+                with self.assertRaises(ValueError):verify_inventory(g,{**epoch,"provider_registry_sha256":digest([forged])},[forged])
+            finally:g.db.close()
+    def test_attempt_ledger_rejects_incomplete_attempt(self):
+        from .journal_adapter import Journal
+        from .work_ledger import validate
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"j.jsonl";epoch={"head":"h"}
+            j=Journal(p);j.append("CAMPAIGN_LANE_STARTED",{"epoch":epoch,"lane":"a"})
+            j.append("ATTEMPT_STARTED",{"target":"a","candidate":"c","freeze":"f"})
+            j.append("LANE_HARVEST",{"attempts":1,"outcomes":0});j.close()
+            with self.assertRaisesRegex(ValueError,"incomplete attempt ledger"):validate(p,epoch,"a")
+    def test_prior_checkpoint_exact_source_and_archive(self):
+        from .checkpoint_transport import stable_epoch,verify_authorization
+        from .common import digest,sha
+        from .transport import manifest
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);payload=root/"payload";payload.mkdir()
+            (payload/"fixture").write_bytes(b"x");(root/"producer.zip").write_bytes(b"fixture")
+            keys=("schema","head","tree","compiler","package_lock_sha256","effective_source_digest","exporter_sha256","codec_sha256","run")
+            prior={k:k for k in keys};prior["attempt"]="1"
+            current={**prior,"attempt":"2"}
+            write(root/"CHECKPOINT_AUTHORIZATION.json",{"schema":"OPICA_R8_CHECKPOINT_TRANSPORT_V1",
+                "status":"AUTHENTICATED_PRIOR_ATTEMPT","producer_epoch":prior,"head":prior["head"],"run":prior["run"],
+                "consumer_attempt":"2","archive_sha256":sha(root/"producer.zip"),"expanded_inventory_sha256":digest(manifest(payload))})
+            verify_authorization(payload,prior,current)
+            with self.assertRaises(ValueError):verify_authorization(payload,prior,{**current,"compiler":"changed"})
+            (payload/"fixture").write_bytes(b"mutated")
+            with self.assertRaises(ValueError):verify_authorization(payload,prior,current)
+    def test_alternate_merge_keeps_valid_group_without_recursion(self):
+        from .alternate_merge import merge
+        from .transport import seal,verify
+        from .common import load
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);products=root/"products";products.mkdir()
+            epoch={"head":"fixture"};write(products/"EPOCH_MANIFEST.json",epoch);write(products/"CAMPAIGN_RESULTS.json",[{"id":"a"}]);seal(products)
+            inputs=root/"inputs";inputs.mkdir();group=inputs/"g0";group.mkdir()
+            result={"target":"a","candidate":"c","status":"FIXTURE_ONLY"}
+            write(group/"ALTERNATE_RESULTS.json",{"epoch":epoch,"group":0,"assigned_targets":["a"],"results":[result],"rejected_executions":[]})
+            seal(group);merge(inputs,products,root/"merged");verify(root/"merged")
+            self.assertEqual(load(root/"merged/ALTERNATE_RESULTS.json")["results"],[result])
+            self.assertEqual(load(root/"merged/generations/RECURSIVE_GENERATIONS.json")["stopping_reason"],"PARTIAL_OR_BLOCKED_GENERATIONS")
+    def test_exact_canary_denominator(self):
+        from .gate_receipts import check,NAMES
+        ident={"head":"h","tree":"t","run":"1","attempt":"1"}
+        records={n:{"schema":"OPICA_R8_CANARY_RECEIPT_V1",**ident,"name":n,"status":"PASS","RH":"OPEN","evidence":{"fixture":"a"*64}} for n in NAMES}
+        check(records,ident)
+        with self.assertRaises(ValueError):check({k:v for k,v in records.items() if k!="pipeline-canary"},ident)
+        with self.assertRaises(ValueError):check(records,{**ident,"attempt":"2"})
+    def test_v8_contract_matches_actual_scope(self):
+        from .common import HERE,load
+        from .gate_receipts import NAMES
+        c=load(HERE/"BUILD_CONTRACT.json")
+        self.assertEqual(c["source_policy"],"ROUND7_EXECUTION_SCOPE_V8")
+        self.assertEqual({"target-"+n for n in c["preflight"]["partitions"]}|{"native-preflight","archive-canary","pipeline-canary"},NAMES)
+        self.assertEqual(len(load(HERE/"TARGETS.json")["targets"]),36)
+        self.assertEqual(len(load(HERE/"ACCEPTANCE.json")["required"]),15)
+
 if __name__=="__main__":unittest.main()
+
 
 

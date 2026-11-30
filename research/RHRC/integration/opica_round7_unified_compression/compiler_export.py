@@ -322,6 +322,8 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
     prior=continuation(resume,epoch,inventory) if resume else None
     if prior and load(prior/"epoch.json")!=epoch:
         write(out/"CHECKPOINT_LINEAGE.json",load(prior.parent/"CHECKPOINT_AUTHORIZATION.json"))
+    elif prior and (prior/"CHECKPOINT_LINEAGE.json").is_file():
+        write(out/"CHECKPOINT_LINEAGE.json",load(prior/"CHECKPOINT_LINEAGE.json"))
     def perform(label,modules,roots=None,*,deadline):
         saved=recover(prior,out/label,label,modules,roots) if prior else None
         if saved is not None:return saved
