@@ -30,7 +30,7 @@ def check_log(path):
     require(any("Exporting #[" in x and "r7_candidate" in x and "R7Solution" in x for x in lines),"wrong comparator export")
     require(not any("kernel rejected the solution" in x or "Illegal axiom detected" in x for x in lines),"kernel rejection")
 
-def qualify(stage,products,executions,out,group=None,groups=6):
+def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True):
     out=safe_output(out);stage=stage.resolve();verify(products)
     profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
     epoch=load(products/"EPOCH_MANIFEST.json")
@@ -78,10 +78,16 @@ def qualify(stage,products,executions,out,group=None,groups=6):
         try:
             audit_names=["CandidateAudit.lean","ComparatorTarget.lean"]
             if target.module=="Calibration":audit_names.append("Calibration.lean")
+            registered=set()
+            generation_stage=stage/"r8_provider_overlay"
+            if generation_stage.is_dir():
+                registered={p.stem for p in generation_stage.glob("*.lean")}
+                audit_names=[name for name in audit_names if name.removesuffix(".lean") not in registered]
             for name in audit_names:
                 shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
-            if target.target_kind=="value":
-                shutil.copyfile(REPO/load(HERE/"TARGETS.json")["proposition_modules"][target.module]["path"],overlay/(target.module+".lean"))
+            if target.target_kind=="value" and target.module not in registered:
+                from .provider_registry import proposition_modules
+                shutil.copyfile(REPO/proposition_modules()[target.module]["path"],overlay/(target.module+".lean"))
             (overlay/"OpicaAttempt.lean").write_text(source(frozen,row["plan"],write_members=False),encoding="utf-8")
             args="`"+lean_name(target.declaration)+" "+lean_string(target.target_kind)
             (overlay/"R7Challenge.lean").write_text("import "+lean_name(target.module)+"\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.challenge "+args+"\n")
@@ -90,6 +96,7 @@ def qualify(stage,products,executions,out,group=None,groups=6):
                 libraries=["CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"]
                 if target.target_kind=="value" or target.module=="Calibration":libraries.insert(0,target.module)
                 for name in libraries:
+                    if name in registered:continue
                     stream.write(('\n[[lean_lib]]\nname = "'+name+'"\nsrcDir = "r7_candidate_comparator"\n').encode())
             # Replay actual source in the alternate environment before invoking Nanoda.
             from .recursive_provider import stock
@@ -98,8 +105,10 @@ def qualify(stage,products,executions,out,group=None,groups=6):
             from .common import digest
             from ..opica_composition.inventory import expression_hash
             imports=[m for m in target.imports if m!=target.module or target.target_kind!="value"]
-            if target.target_kind=="value":imports+=load(HERE/"TARGETS.json")["proposition_modules"][target.module]["imports"]+[target.module]
-            require(run(stage,["lake","build",*sorted(m for m in set(imports) if local(m) or m=="Calibration" or m.startswith("R7Prop_")),"CandidateAudit","ComparatorTarget"],work/"imports.log",
+            if target.target_kind=="value":
+                from .provider_registry import proposition_modules
+                imports+=proposition_modules()[target.module]["imports"]+[target.module]
+            require(run(stage,["lake","build",*sorted(m for m in set(imports) if local(m) or m=="Calibration" or m.startswith(("R7Prop_","R8Provider_"))),"CandidateAudit","ComparatorTarget"],work/"imports.log",
                         max(1,min(3600,int(deadline-time.monotonic()))))==0,"alternate imports failed")
             fresh,members=stock(stage,work/"fresh-stock",source(frozen,row["plan"]),deadline)
             require(digest(fresh)==row["compiler_result_sha256"] and
@@ -129,7 +138,7 @@ def qualify(stage,products,executions,out,group=None,groups=6):
             obj=stage/".lake/build"
             for path in obj.rglob("*") if obj.exists() else ():
                 if path.is_file() and (path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"} or path.name.startswith("R7Prop_") or (target.module=="Calibration" and path.name.split(".")[0]=="Calibration")):
-                    path.unlink()
+                    if path.name.split(".")[0] not in registered:path.unlink()
         write(work/"verdict.json",item);results.append(item)
     write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,"epoch":epoch,"group":group,"assigned_targets":sorted(assigned),
           "qualified_compressions":[r for r in results if r.get("accepted_compression")],"RH":"OPEN"})
@@ -137,7 +146,7 @@ def qualify(stage,products,executions,out,group=None,groups=6):
     # Actual recomposition stock/alternate evidence is separately sealed.
     from .recursive_provider import run_generations
     try:
-        run_generations(stage,products,plans,results,out/"generations")
+        if specialized:run_generations(stage,products,plans,results,out/"generations")
     except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
         write(out/"RECURSION_BLOCKER.json",{"status":"BLOCKED_RECURSIVE_EXECUTION","reason":str(exc)[:1500],"RH":"OPEN"})
     from .transport import seal

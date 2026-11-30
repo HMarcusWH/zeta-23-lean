@@ -33,7 +33,7 @@ def worker_config(stage,budget):
 def lean_json(x):
     return lean_string(canonical(x).decode().rstrip("\n"))
 
-def source(frozen,plan,*,consumer=False,write_members=True):
+def source(frozen,plan,*,consumer=False,write_members=True,result_name="OpicaAttempt.result"):
     target=TargetSpec.from_dict(frozen["target"])
     validate_plan(plan,SearchBudget.from_dict(frozen["budget"]))
     require(set(used_constant_ids(plan))<=set(target.allowed_constants),"plan escaped frozen menu")
@@ -48,8 +48,10 @@ def source(frozen,plan,*,consumer=False,write_members=True):
     if consumer:
         return ("import OpicaAttempt\nimport CandidateAudit\nrun_cmd OPICAUnifiedR7.Candidate.runConsumer "
             +args+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+"\n")
+    require(result_name=="OpicaAttempt.result" or re.fullmatch(r"R8Provider_[0-9a-f]{32}\.result",result_name),"unreviewed provider name")
+    command="runAttempt " if result_name=="OpicaAttempt.result" else "runNamedAttempt `"+result_name+" "
     return ("".join("import "+n+"\n" for n in imports)+"import CandidateAudit\n"
-            +"run_cmd OPICAUnifiedR7.Candidate.runAttempt "+args+" "+lean_json(plan)+" "
+            +"run_cmd OPICAUnifiedR7.Candidate."+command+args+" "+lean_json(plan)+" "
             +lean_json(table)+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+" "+("true" if write_members else "false")+"\n")
 
 def checked_run(worker,output,filename,body,budget,marker):
@@ -102,13 +104,16 @@ def full_closure(graph,record,frozen,compiler_members):
             "forbidden transitive proof dependency")
     require(compiler_members==members|{"OpicaAttempt.result"} and len(compiler_members)==record["count"],
             "actual compiler closure membership and indexed closure disagree")
+    provider_nodes=sorted(n for n in members if re.fullmatch(r"R8Provider_[0-9a-f]{32}\.result",n))
+    expanded={"provider_nodes":provider_nodes,"expanded_candidate_count":len(members)+1-len(provider_nodes),
+              "provider_cost_policy":"ALL_TRANSITIVE_PROVIDER_BODY_DEPENDENCIES_COUNTED"}
     if target.target_kind=="value":
-        return {"baseline_count":None,"candidate_count":len(members)+1,"removed":[],"added":[],
+        return {**expanded,"baseline_count":None,"candidate_count":len(members)+1,"removed":[],"added":[],
                 "strict_reduction":False,"candidate_membership_sha256":digest(sorted(members)),
                 "comparison":"NEW_PROPOSITION_NO_BASELINE"}
     baseline=graph.closure(target.declaration)
     require(graph.check_closed(baseline),"incomplete comparable baseline")
-    return {"baseline_count":len(baseline),"candidate_count":len(members)+1,
+    return {**expanded,"baseline_count":len(baseline),"candidate_count":len(members)+1,
             "removed":sorted(baseline-{target.declaration}-members),
             "added":sorted(members-baseline),"strict_reduction":len(members)+1<len(baseline),
             "candidate_membership_sha256":digest(sorted(members))}
@@ -130,7 +135,12 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
     shutil.copyfile(products/"graph.sqlite",working)
     graph=Graph(working,existing=True)
     results=load(products/"CAMPAIGN_RESULTS.json")
-    policies={r["id"]:r for r in base_targets()}
+    providers=[]
+    if frozen_epoch.get("generation"):
+        from .provider_registry import verify_inventory
+        providers=load(products/"PROVIDER_REGISTRY.json")["records"]
+        verify_inventory(graph,frozen_epoch,providers)
+    policies={r["id"]:r for r in base_targets(frozen_epoch.get("generation",0))}
     selected=[p for p in results if p["id"]==lane] if lane!="all" else results
     require(selected,"unknown research lane")
     config=load(HERE/"SEARCH_BUDGETS.json")
@@ -149,7 +159,7 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                 from .graph_capsule import frozen_inputs
                 recomputed,inventory,grammar,budget=frozen_inputs(graph,plan_record,frozen_epoch,policies[task])
             else:
-                recomputed,inventory,grammar,budget,_,_=freeze(graph,frozen_epoch,policies[task])
+                recomputed,inventory,grammar,budget,_,_=freeze(graph,frozen_epoch,policies[task],providers)
             require(digest(recomputed)==plan_record["freeze_sha256"] and recomputed==plan_record["frozen"],
                     "menu recomputation differs")
             frozen=recomputed;target=TargetSpec.from_dict(frozen["target"])

@@ -9,7 +9,9 @@ from ..opica_composition.contracts import SearchBudget
 from ..opica_composition.executor import worker_environment
 from .resource_guard import remaining
 
-def execute(stage,work,tmpfs,wall):
+def execute(stage,work,tmpfs,wall,module="OpicaAttempt"):
+    import re
+    require(module=="OpicaAttempt" or re.fullmatch(r"R8Provider_[0-9a-f]{32}",module),"unreviewed worker result module")
     stage=stage.resolve();work=work.resolve()
     src=work/"REQUEST.lean"
     require(src.is_file() and not src.is_symlink(),"missing trusted provider request")
@@ -22,7 +24,7 @@ def execute(stage,work,tmpfs,wall):
     try:
         worker=worker_config(stage,budget)
         before=worker_environment(worker)
-        actual=checked_run(worker,dest,"OpicaAttempt.lean",body,budget,b"R7_CANDIDATE")
+        actual=checked_run(worker,dest,module+".lean",body,budget,b"R7_CANDIDATE")
         result["worker"]=actual["native"]
         require(actual["status"]=="STOCK_KERNEL_PASS","provider stock compilation failed")
         read_members(dest)
@@ -37,4 +39,5 @@ def execute(stage,work,tmpfs,wall):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for n in ("stage","work","tmpfs"):a.add_argument(n,type=Path)
-    a.add_argument("wall",type=int);x=a.parse_args();execute(x.stage,x.work,x.tmpfs,x.wall)
+    a.add_argument("wall",type=int);a.add_argument("module",nargs="?",default="OpicaAttempt")
+    x=a.parse_args();execute(x.stage,x.work,x.tmpfs,x.wall,x.module)

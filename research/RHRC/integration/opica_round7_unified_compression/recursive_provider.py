@@ -65,22 +65,22 @@ def source(graph,provider,downstream,plan,path,*,write_members):
         (plan,provider["constant_table"],denied,prefixes))+" "+("true" if write_members else "false")+"\n"
     return imports,body,denied
 
-def stock(stage,work,body,deadline):
+def stock(stage,work,body,deadline,module="OpicaAttempt"):
     # No alternate-host exception to the historical production worker contract.
     work.mkdir();src=work/"REQUEST.lean";src.write_text(body,encoding="utf-8")
     from .resource_guard import remaining
     wall=remaining(max(0,min(240,int(deadline-time.monotonic())-300)))
     require(wall>0,"provider replay budget exhausted")
     command=["bash",str(REPO/"verification/opica-round7/isolated_worker.sh"),
-             "recompose",str(stage),str(work),str(wall)]
+             "recompose",str(stage),str(work),str(wall),module]
     require(run(REPO,command,work/"worker-wrapper.log",wall+300)==0,"isolated recomposition stock replay failed")
     receipt=load(work/"STOCK_REPLAY.json");native=receipt["worker"]
     require(receipt["status"]=="STOCK_KERNEL_PASS" and receipt["request_sha256"]==sha(src)
             and native["capability"]=="LINUX_ISOLATED" and native["resource_scope"]["mode"]=="LINUX_CGROUP_V2_TMPFS",
             "recursive stock replay lacks exact isolation/source receipt")
     output=work/"native"
-    require((output/"OpicaAttempt.olean").is_file() and sha(output/"OpicaAttempt.lean")==sha(src),"recursive stock source/object missing")
-    rows=[loads(l.split(b"\t",1)[1]) for l in (output/"OpicaAttempt.lean.log").read_bytes().splitlines() if l.startswith(b"R7_CANDIDATE\t")]
+    require((output/(module+".olean")).is_file() and sha(output/(module+".lean"))==sha(src),"recursive stock source/object missing")
+    rows=[loads(l.split(b"\t",1)[1]) for l in (output/(module+".lean.log")).read_bytes().splitlines() if l.startswith(b"R7_CANDIDATE\t")]
     require(rows==[receipt["compiler_result"]],"recursive stock compiler receipt differs")
     return rows[0],read_members(output)
 

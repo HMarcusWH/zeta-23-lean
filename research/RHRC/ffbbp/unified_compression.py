@@ -25,7 +25,7 @@ def recover(graph, name, module):
     validate_telescope(row["type_expression"],row["outer_telescope"])
     return row
 
-def select(graph,root,excluded,limit,*,kind="type",preferred=()):
+def select(graph,root,excluded,limit,*,kind="type",preferred=(),providers=()):
     require(0<limit<=1024,"bounded menu required")
     expected=graph.target_statement(root,kind);require(expected is not None,"unknown target type")
     constants=expected.get("type_constants") if kind=="value" else None
@@ -34,7 +34,8 @@ def select(graph,root,excluded,limit,*,kind="type",preferred=()):
                 for n,m,s in graph.ranked_contacts(root,limit*8,family=family_,constants=constants)}
     from research.RHRC.integration.opica_round7_unified_compression.common import HERE,load
     support=set(load(HERE/"LOGICAL_SUPPORT.json")["names"])
-    preferred=set(preferred)|support
+    providers=set(providers)
+    preferred=set(preferred)|support|providers
     # Explicit value children from the actual theorem body get a separate
     # retrieval lane; similarity alone can miss the load-bearing arithmetic.
     for n in sorted(preferred):
@@ -43,7 +44,7 @@ def select(graph,root,excluded,limit,*,kind="type",preferred=()):
             candidates.setdefault(n,(n,r["module"],0))
     for name,module,overlap in sorted(candidates.values(),key=lambda x:(x[0] not in preferred,-x[2],x[0])):
         row=graph.statement(name)
-        allowed=(local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))) or name in support
+        allowed=(local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))) or name in support or name in providers
         eligible=allowed and name not in excluded and row is not None and set(row["axioms"])<=AXIOMS
         if eligible:
             try:lean_name(name);lean_name(module)

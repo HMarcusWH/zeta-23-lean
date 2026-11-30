@@ -77,8 +77,12 @@ private def checkResult (n : Name) (target : Expr) (forbidden : Array String)
   liftIO <| IO.println ("R7_CANDIDATE\t" ++ payload)
 
 /-- Stock kernel checks addDecl before any result is emitted. -/
-def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : String) (writeMembers : Bool) :
-    CommandElabM Unit := do
+def runNamedAttempt (resultName targetName : Name) (kind plan table denied deniedPrefixes : String)
+    (writeMembers : Bool) : CommandElabM Unit := do
+  unless resultName == `OpicaAttempt.result ||
+      (resultName.toString.startsWith "R8Provider_" && resultName.toString.endsWith ".result") do
+    throwError "R8 unreviewed result namespace"
+  if (← getEnv).contains resultName then throwError "R8 existing result name"
   let p ← ofExcept (parsePlan (← json plan))
   let constants ← ofExcept (parseConstants (← json table))
   let forbidden ← ofExcept (fromJson? (α := Array String) (← json denied))
@@ -89,9 +93,13 @@ def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : Stri
     return (t, proof)
   let targetInfo ← getConstInfo targetName
   liftTermElabM <| addDecl <| .thmDecl {
-    name := `OpicaAttempt.result, levelParams := targetInfo.levelParams,
+    name := resultName, levelParams := targetInfo.levelParams,
     type := target, value := proof}
-  checkResult `OpicaAttempt.result target forbidden prefixes writeMembers
+  checkResult resultName target forbidden prefixes writeMembers
+
+def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : String) (writeMembers : Bool) :
+    CommandElabM Unit :=
+  runNamedAttempt `OpicaAttempt.result targetName kind plan table denied deniedPrefixes writeMembers
 
 /-- Import a freshly rebuilt attempt, check its exact type independently and
 re-audit its real proof, not an alleged receipt. -/

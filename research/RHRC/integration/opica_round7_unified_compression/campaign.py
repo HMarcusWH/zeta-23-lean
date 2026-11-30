@@ -142,17 +142,17 @@ def shared_core(graph,out):
     result["supplier_costs"]=costs
     return result
 
-def discover(graph,epoch,selected=None):
+def discover(graph,epoch,selected=None,providers=()):
     from .target_freeze import base_targets,freeze
     from .retrieval import retrieve
     from ..opica_composition.contracts import TargetSpec
     contacts=[];frontier=[];results=[]
-    for target in base_targets():
+    for target in base_targets(epoch.get("generation",0)):
         if selected is not None and target["id"] not in selected:continue
         if graph.target_statement(target["root"],target.get("kind","type")) is None:
             results.append({"id":target["id"],"status":"MISSING_TARGET_TYPE"});continue
         try:
-            frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target)
+            frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target,providers)
             spec=TargetSpec.from_dict(frozen["target"])
             proposed,complete,provenance=retrieve(inventory,spec,grammar,budget,frozen["expected_expression"])
         except (ValueError,KeyError,TypeError,RuntimeError) as exc:

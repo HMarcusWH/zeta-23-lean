@@ -51,11 +51,19 @@ case "$phase" in
     args=("$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-execution" "$native" "$target")
     limit=9600
     ;;
+  generation)
+    module=research.RHRC.integration.opica_round7_unified_compression.research_controller
+    products="${4:?generation products}"; result="${5:?generation result}"
+    case "$products" in "$RUNNER_TEMP"/*) ;; *) exit 2;; esac
+    case "$result" in "$RUNNER_TEMP"/*) ;; *) exit 2;; esac
+    args=("$stage" "$RUNNER_TEMP/result/r7-stage.json" "$products" "$result" "$native" "$target")
+    limit=1800
+    ;;
   recompose)
     module=research.RHRC.integration.opica_round7_unified_compression.recursive_stock
     wall="${4:?wall seconds}"
     [[ "$wall" =~ ^[0-9]+$ ]] && (( wall > 0 && wall <= 240 ))
-    args=("$stage" "$target" "$native" "$wall")
+    args=("$stage" "$target" "$native" "$wall" "${5:-OpicaAttempt}")
     limit=$(( wall + 300 ))
     ;;
   *) exit 2;;
