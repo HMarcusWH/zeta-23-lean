@@ -279,3 +279,7 @@ For a new application, first choose an exact declaration and read its full type.
 The existing [examples](EXAMPLES.md) demonstrate the intended scale of a first consumer. Suggested uses in this catalogue are possible applications, not completed transfers. The final arithmetic-frontier and Round 6 source restrictions remain open even where the finite transfer lemma is proved.
 
 Retain [LICENSE](../LICENSE), [NOTICE](../NOTICE), applicable file headers and upstream attribution. Cite the exact code revision and the particular manuscript result separately; [citation instructions](REPRODUCIBILITY.md#citation) explain the distinction. None of the reusable results is a blanket claim that the accompanying PDF, the whole repository or the RH attempt has been fully verified.
+
+## Unified discovery successor (Round 7)
+
+[Round 7 implementation](../research/RHRC/integration/opica_round7_unified_compression/README.md) extends the discovery system to the attributed arithmetic and native proof graphs. It preserves historical compiler epochs and the original 77-product contract. This source implementation is not a completed campaign or new theorem receipt. Launch is an explicit exact-head action after native preflight; release and RH admission remain separate.

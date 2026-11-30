@@ -260,3 +260,7 @@ RESEARCH / CONTROL FIREWALL
 <!-- RHRC_CURRENT_STATE_END -->
 
 </details>
+
+## Unified OPICA Round 7
+
+[Unified proof-chain compression](research/RHRC/integration/opica_round7_unified_compression/README.md) is a separate discovery and qualification campaign over the integrated mathematical source. Preflight and exact-source launch are distinct. No candidate is admitted by the existence of this implementation.

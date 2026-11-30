@@ -43,8 +43,8 @@ class Graph:
             for row in rows(path):
                 require(expression_hash(row["type_expression"])==row["type_sha256"],"atlas type hash differs")
                 validate_telescope(row["type_expression"],row["outer_telescope"])
-                name=row["name"];found=self.db.execute("SELECT module,type_hash FROM atlas WHERE name=?",(name,)).fetchone()
-                require(not found or found==(row["module"],row["type_sha256"]),"same-epoch type conflict: "+name)
+                name=row["name"];found=self.db.execute("SELECT raw FROM atlas WHERE name=?",(name,)).fetchone()
+                require(not found or found[0]==canonical(row),"same-epoch type conflict: "+name)
                 if not found:
                     self.db.execute("INSERT INTO atlas VALUES(?,?,?,?)",
                                     (name,row["module"],row["type_sha256"],canonical(row)))
@@ -77,7 +77,7 @@ class Graph:
         return self.reverse(bad | self.missing())
     def type_constants(self,name):
         return {r[0] for r in self.db.execute("SELECT dst FROM edge WHERE src=? AND channel='type_refs'",(name,))}
-    def ranked_contacts(self,root,limit):
+    def ranked_contacts(self,root,limit,*,family=None):
         """Use indexed type-constant incidence, not quadratic all-pairs comparison."""
         constants=self.type_constants(root)
         if not constants:return []
@@ -85,11 +85,16 @@ class Graph:
             self.db.execute("DROP TABLE IF EXISTS contact_seed")
             self.db.execute("CREATE TEMP TABLE contact_seed(name TEXT PRIMARY KEY)")
             self.db.executemany("INSERT INTO contact_seed VALUES(?)",((x,) for x in sorted(constants)))
+            clauses={"native":"(n.module='Zeta23' OR n.module LIKE 'Zeta23.%')",
+                     "arithmetic":"(n.module='Zeta23Arithmetic' OR n.module LIKE 'Zeta23Arithmetic.%')",
+                     "direct":"(n.module='Zeta23WindowArithmetic' OR n.module LIKE 'Zeta23WindowArithmetic.%')"}
+            require(family is None or family in clauses,"unknown contact family")
+            where=" AND "+clauses[family] if family else ""
             return list(self.db.execute("""
             SELECT n.name,n.module,COUNT(*) AS overlap
             FROM contact_seed s JOIN edge e ON s.name=e.dst AND e.channel='type_refs'
             JOIN node n ON e.src=n.name JOIN atlas a ON n.name=a.name
-            WHERE n.kind='THEOREM' AND n.visible=1 AND n.name<>?
+            WHERE n.kind='THEOREM' AND n.visible=1 AND n.name<>?"""+where+"""
             GROUP BY n.name,n.module ORDER BY overlap DESC,n.name LIMIT ?
             """,(root,limit)))
     def origin(self,name):

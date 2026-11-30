@@ -1,37 +1,57 @@
 # OPICA Round 7 — Unified Proof Chain Compression
 
-Profile: OPICA_UNIFIED_COMPRESSION_R7_V1. Distinct from the November 11
-arithmetic-frontier Round 7. The original OPICA 462-declaration atlas and
-all historical source/receipt policies remain authoritative at their own scope.
+Profile: OPICA_UNIFIED_COMPRESSION_R7_V1. This is distinct from the November
+11 arithmetic-frontier round7. Existing proof sources and historical OPICA
+contracts remain unchanged. No source-only, graph or bounded-search result
+promotes RH, C1 or Step 4.
 
-This initial implementation provides the new compiler inventory/export lane,
-authenticated historical receipt intake, bounded data products and candidate
-planning. It does not yet qualify a shorter proof. The full independent
-governed campaign and all terminal qualification gates must complete before
-release. RH/C1/Step 4 remain OPEN under manual admission.
+## Execution boundary
 
-## Reproduce the source and compiler inventory
+Publication on the maintenance PR branch runs the Round 7 exact source controls
+and a real isolated cross-library preflight, alongside the original repository
+CI. It does not authorize overnight research. After reviewing the preflight
+on the exact intended commit, the maintainer explicitly creates the ref
+`run/opica-r7-<40-character-commit>` at that commit. The workflow verifies
+this identity before its research jobs. Candidate sources stay read-only.
 
-From the full-history reviewed repository, use the native-three-proof stage
-action to reconstruct the pinned Lean 4.35.0 common environment. Keep outputs
-outside the checkout. Run the Round 7 workflow on an exact head; do not mix
-host Lean 4.33.0-rc2 or original-source Lean 4.33.1 objects with that stage.
+## Implementation
 
-The source inventory reports all tracked local mathematical files separately
-from effective staged modules. Compatibility overlays have their own hashes.
-The module census cannot silently drop unavailable or failed modules.
-Type DAG exports preserve dependent telescopes and explicit serialization failures.
-External boundaries must be expanded before a full closure reduction is accepted.
+- `compiler_export.py` and the audit-only Lean exporter enumerate module
+  declarations, complete structural dependencies, public exact type DAGs and
+  complete proof-root closures in the reconstructed Lean 4.35 environment.
+- `receipt_intake.py` downloads, hashes and checks historical strict/compact
+  and generalized proof artifacts. Historical evidence keeps its exact epoch.
+- `dependency_graph.py`, `transport.py` assemble a disk-backed index and
+  lossless canonical shards with independent reconstruction.
+- FFBBP's unified adapter retrieves cross-library contacts with full-contract
+  recovery; OoL records explicit obligations. Neither asserts new theorems.
+- `target_freeze.py` derives bounded menus under the sealed reconstruction
+  policy. Independent type export and exact menu recomputation precede
+  `research_controller.py`'s restricted Lean proof-plan execution.
+- `CandidateAudit.lean` checks actual compiler proof values, axioms and full
+  type/value/recursor closure; fresh execution compares exact closure sets.
+  `alternate.py` requires a real Nanoda/default-kernel comparator on the
+  exact target and restricted proof recipe before calling a candidate compressed.
+- `harvest.py` preserves the actual dispositions, qualified reconstructions,
+  feedback leads, extraction inventory and morning handover.
 
-Historical receipt intake verifies the exact ZIP digest and complete root
-reachability. Receipt origin and compiler epoch remain separate from current
-compiler inventory. The existing 77-product regeneration is independent.
+The current target policy covers immutable existing theorem-type
+reconstructions. It is not an unconstrained theorem-inventing engine. New
+statement families and reusable proof-provider overlays require a separately
+reviewed successor. Feedback currently ranks leads for follow-up; no unverified
+proof object is injected into the compiler environment.
 
-The five reconstruction targets in TARGETS.json require reviewed exact type
-freezes before governed proof execution. Ranked contacts and restricted retrieval
-plans are discovery only. Use the acceptance contract to identify missing
-requirements; an exhausted search or a successful export is not theorem authority.
+## Remaining release boundaries
 
-See [historical scalar target consolidation](../opica_round4/arithmetic_frontier/round7/TARGET_CONSOLIDATION.md)
-for the U/F/E, rate-squaring and empty-predecessor corrections that remain
-mandatory falsification context.
+The principal stage is a compact/native source projection; the historical host
+and large original direct-window source are separate epochs. Incompatible or
+unavailable modules, missing exports, interrupted jobs, incomplete graph
+closures and budget exhaustion remain visible as incomplete coverage. The
+external original full run needs the separately provisioned large runner.
+The R7 implementation does not change the earlier original-source or
+eleven-lane acceptance contracts. Full campaign acceptance and final
+repository freshness require actual independently checked evidence.
+Large artifacts require durable archival review beyond the Actions retention
+window. The final manuscripts are deliberately not in this PR.
+
+See [historical scalar target consolidation](../opica_round4/arithmetic_frontier/round7/TARGET_CONSOLIDATION.md).

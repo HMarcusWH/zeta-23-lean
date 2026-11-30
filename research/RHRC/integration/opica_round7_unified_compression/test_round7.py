@@ -55,4 +55,30 @@ class GraphControls(unittest.TestCase):
             safe_zip(path,self.root/"unpack")
         self.assertFalse((self.root.parent/"escape").exists())
 
+class TransportControls(unittest.TestCase):
+    def test_journal_detects_tampering(self):
+        from .journal_adapter import Journal,replay
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"journal.jsonl";j=Journal(path)
+            j.append("START",{"target":"a"});j.append("DONE",{"status":"OPEN"});j.close()
+            self.assertEqual(replay(path)["events"],2)
+            path.write_bytes(path.read_bytes().replace(b'"OPEN"',b'"PASS"'))
+            with self.assertRaisesRegex(ValueError,"journal replay"):
+                replay(path)
+    def test_transport_rejects_changed_bytes(self):
+        from .transport import seal,verify
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp);(path/"data").write_bytes(b"a");seal(path);verify(path)
+            (path/"data").write_bytes(b"b")
+            with self.assertRaisesRegex(ValueError,"transport mismatch"):
+                verify(path)
+    def test_mixed_compiler_membership_refused(self):
+        from .research_controller import read_members
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/"closure-0.jsonl").write_bytes(b'"a"\n"b"\n')
+            self.assertEqual(read_members(root),{"a","b"})
+            (root/"closure-1.jsonl").write_bytes(b'"b"\n')
+            with self.assertRaisesRegex(ValueError,"unsorted or duplicate"):
+                read_members(root)
+
 if __name__=="__main__":unittest.main()

@@ -29,7 +29,9 @@ def select(graph,root,excluded,limit):
     require(0<limit<=1024,"bounded menu required")
     expected=graph.statement(root);require(expected is not None,"unknown target type")
     contacts=[];by_family=defaultdict(list);fibers=defaultdict(list)
-    for name,module,overlap in graph.ranked_contacts(root,limit*16):
+    candidates={n:(n,m,s) for family_ in ("native","arithmetic","direct")
+                for n,m,s in graph.ranked_contacts(root,limit*8,family=family_)}
+    for name,module,overlap in sorted(candidates.values(),key=lambda x:(-x[2],x[0])):
         row=graph.statement(name)
         allowed=local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))
         eligible=allowed and name not in excluded and row is not None and set(row["axioms"])<=AXIOMS

@@ -1,6 +1,7 @@
 """Review-only relay for a same-run canonical artifact. No remote writes here."""
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,7 +18,9 @@ def main(artifact, head):
     source = scope.validate_descendant(repo, require_clean=True)
     require(source["checked_commit"] == head and source.get("maintenance_base") == maintenance.BASE,
             "Not the exact maintenance checkout")
-    receipt = json.loads((artifact / "canonical-freshness.json").read_bytes())
+    from ..opica_round7_unified_compression.common import load
+    receipt = load(artifact / "canonical-freshness.json")
+    require(receipt["run_id"]==os.environ["GITHUB_RUN_ID"] and receipt["run_attempt"]==os.environ["GITHUB_RUN_ATTEMPT"],"mixed canonical run attempt")
     require((receipt["schema"], receipt["checked_commit"], receipt["checked_tree"], receipt["path_policy"])
             == ("INTEGRATED_PROOF_STACK_CANONICAL_FRESHNESS_V1", head, source["checked_tree"], source["path_policy"]),
             "Canonical receipt belongs to another source")

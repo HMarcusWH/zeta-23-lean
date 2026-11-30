@@ -36,6 +36,36 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_ci_workflow",
+      "pattern": "\\A(?:\\.github/workflows/opica-round7-unified-compression\\.yml)\\Z",
+      "file_class": "CI_WORKFLOW",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_research_executable",
+      "pattern": "\\A(?:research/RHRC/ffbbp/unified_compression\\.py|research/RHRC/integration/documentation_combined/round7_scope\\.py|research/RHRC/integration/documentation_combined/test_round7_scope\\.py|research/RHRC/integration/opica_round7_unified_compression/__init__\\.py|research/RHRC/integration/opica_round7_unified_compression/alternate\\.py|research/RHRC/integration/opica_round7_unified_compression/campaign\\.py|research/RHRC/integration/opica_round7_unified_compression/common\\.py|research/RHRC/integration/opica_round7_unified_compression/compiler_export\\.py|research/RHRC/integration/opica_round7_unified_compression/dependency_graph\\.py|research/RHRC/integration/opica_round7_unified_compression/harvest\\.py|research/RHRC/integration/opica_round7_unified_compression/journal_adapter\\.py|research/RHRC/integration/opica_round7_unified_compression/preflight\\.py|research/RHRC/integration/opica_round7_unified_compression/prepare_worker\\.py|research/RHRC/integration/opica_round7_unified_compression/qualification\\.py|research/RHRC/integration/opica_round7_unified_compression/receipt_intake\\.py|research/RHRC/integration/opica_round7_unified_compression/research_controller\\.py|research/RHRC/integration/opica_round7_unified_compression/target_freeze\\.py|research/RHRC/integration/opica_round7_unified_compression/test_round7\\.py|research/RHRC/integration/opica_round7_unified_compression/transport\\.py|research/RHRC/ool/unified_discovery_frontier\\.py|verification/opica-round7/isolated_worker\\.sh)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_research_fixture",
+      "pattern": "\\A(?:research/RHRC/integration/opica_round7_unified_compression/ACCEPTANCE\\.json|research/RHRC/integration/opica_round7_unified_compression/BUILD_CONTRACT\\.json|research/RHRC/integration/opica_round7_unified_compression/PROFILE\\.json|research/RHRC/integration/opica_round7_unified_compression/RECEIPTS\\.json|research/RHRC/integration/opica_round7_unified_compression/ROOTS\\.json|research/RHRC/integration/opica_round7_unified_compression/SEARCH_BUDGETS\\.json|research/RHRC/integration/opica_round7_unified_compression/TARGETS\\.json|research/RHRC/integration/opica_round7_unified_compression/historical_regressions\\.json|verification/native-three-proof/ROOT_CONTRACTS_V2\\.json|verification/opica-round7/Calibration\\.lean|verification/opica-round7/CandidateAudit\\.lean|verification/opica-round7/ComparatorTarget\\.lean|verification/opica-round7/UnifiedExport\\.lean)\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_documentation",
+      "pattern": "\\A(?:research/RHRC/integration/opica_round7_unified_compression/README\\.md)\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_external_source_manifest",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/ROUND7_SOURCE_SCOPE\\.json)\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "research_archive_2026_11_29_papers",
       "pattern": "\\A(?:papers/2026-11-29/Paper_XXXIII_Compact_Arithmetic_and_Native_Terminal_Closure_v0_2_1_PROOFREAD_CANDIDATE\\.pdf|papers/2026-11-29/Paper_XXXII_Principal_Character_Arithmetic_Supply_Terminal_Composition_v0_3_1_PROOFREAD_CANDIDATE\\.pdf|papers/2026-11-29/Paper_XXXIV_Fixed_Twist_Positive_Energy_Zero_Confinement_v1_0_1_PROOFREAD\\.pdf|papers/2026-11-29/Paper_XXXI_Both_Parity_Power_Comparison_Cofinal_Moment_Slice_Closure_v0_3_1_PROOFREAD\\.pdf|papers/2026-11-29/Paper_XXXV_Compact_Weil_Tests_Weighted_Literal_Rate_Transfer_v1_0_1_PROOFREAD\\.pdf|papers/2026-11-29/Paper_XXX_Literal_Prime_Ramp_Normalization_Positive_Energy_Localization_v0_3_1_PROOFREAD\\.pdf)\\Z",
       "file_class": "RESEARCH_FIXTURE",

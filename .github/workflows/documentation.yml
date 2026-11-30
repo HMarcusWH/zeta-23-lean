@@ -44,6 +44,10 @@ jobs:
               if git --no-replace-objects merge-base --is-ancestor 24895bed922d8a24ed8937c1cac56547260d4ddf HEAD; then
                 python3 -B -m unittest research.RHRC.integration.documentation_combined.test_maintenance_scope 2>&1 | tee "$out/maintenance-tests.log"
                 python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_maintenance_scope 2>&1 | tee "$out/maintenance-tests-optimized.log"
+                if git --no-replace-objects merge-base --is-ancestor 683918d8c41408128371e9af492c5d7de6323005 HEAD; then
+                  python3 -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope 2>&1 | tee "$out/round7-scope-tests.log"
+                  python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope 2>&1 | tee "$out/round7-scope-tests-optimized.log"
+                fi
               fi
               for mode in normal optimized; do
                 flags=(-B)
@@ -411,6 +415,8 @@ jobs:
               'schema': schema,
               'checked_commit': head, 'checked_tree': source['checked_tree'],
               'path_policy': source['path_policy'],
+              'run_id': __import__('os').environ['GITHUB_RUN_ID'],
+              'run_attempt': __import__('os').environ['GITHUB_RUN_ATTEMPT'],
               'candidate_regeneration': 'PASS', 'candidate_check': 'PASS',
               'current_head_freshness': 'PASS' if not changed else 'STALE_REVIEWED_PATCH_REQUIRED',
               'changed_generated_paths': changed,
@@ -507,7 +513,7 @@ jobs:
           # A normal create-only push; never write to main or the PR branch.
           # Authentication is scoped to this last command, not to proof execution.
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
-            push origin "HEAD:$ref"
+            push --force-with-lease="$ref:" origin "HEAD:$ref"
           git rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

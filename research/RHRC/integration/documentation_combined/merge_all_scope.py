@@ -223,6 +223,17 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # The first authored R7 commit is an immutable ancestry boundary. A
+    # descendant cannot drop the new policy and fall back to maintenance V1.
+    r7_anchor = "683918d8c41408128371e9af492c5d7de6323005"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",r7_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        r7 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",r7_anchor,head])
+        require(r7.returncode in (0,1),"Cannot authenticate R7 ancestry")
+        if r7.returncode == 0:
+            from . import round7_scope
+            return round7_scope.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_SOURCE_SCOPE.json" not in tree(repo,head),"Unreviewed R7 marker")
     result = subprocess.run(["git", "--no-replace-objects", "-C", str(repo),
                              "merge-base", "--is-ancestor", maintenance_scope.BASE, head],
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
