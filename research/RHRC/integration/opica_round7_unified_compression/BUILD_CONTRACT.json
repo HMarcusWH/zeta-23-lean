@@ -1,12 +1,13 @@
 {
   "schema": "OPICA_R7_BUILD_CONTRACT_V1",
-  "source_policy": "ROUND7_OVERNIGHT_SCOPE_V4",
+  "source_policy": "ROUND7_HARDENED_SCOPE_V5",
   "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
   "preflight": {
     "branch": "repair/post331-consolidation-20261130",
     "required": [
       "contracts",
-      "native-preflight"
+      "native-preflight",
+      "target-preflight"
     ]
   },
   "launch": {
@@ -42,7 +43,8 @@
     "HISTORICAL_REOPENING.json",
     "RECURSIVE_GENERATIONS.json",
     "POST_GREEN_RESEARCH.md",
-    "FRONTIER_DISPOSITION.json"
+    "FRONTIER_DISPOSITION.json",
+    "TARGET_PREFLIGHT.json"
   ],
   "required_independent_checks": [
     "full_type",

@@ -248,4 +248,18 @@ def exportPropositions (requested : Array String) : CommandElabM Unit := do
     liftIO <| IO.println ("R7_PROPOSITION\t" ++ payload)
   liftIO <| IO.println ("R7_PROPOSITION_END\t" ++ (toJson requested).compress)
 
+/-- Preflight checks actual compiler name, defining module and theorem kind
+without printing large dependent types or exporting a full proof closure. -/
+def checkRootIdentities (requested : Array (String × String)) : CommandElabM Unit := do
+  let env := (← getEnv).setExporting false
+  let mut found : Std.HashMap (String × String) Nat := {}
+  for (n, c) in env.constants do
+    if let some m := origin env n then
+      let key := (n.toString, m)
+      if requested.contains key && kind c == "THEOREM" then
+        found := found.insert key (found.getD key 0 + 1)
+  for key in requested do
+    unless found.getD key 0 == 1 do throwError "R7 missing or ambiguous target root {key.1} ({key.2})"
+  liftIO <| IO.println ("R7_TARGET_ROOTS\t" ++ (toJson requested).compress)
+
 end OPICAUnifiedR7

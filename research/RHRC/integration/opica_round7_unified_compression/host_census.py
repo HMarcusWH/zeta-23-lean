@@ -24,7 +24,9 @@ def pins(repo):
             "toolchain_sha256":sha(repo/"lean-toolchain")}
 
 def census(out,lane,groups,repo=REPO):
-    out=safe_output(out);deadline=time.monotonic()+15000
+    out=safe_output(out)
+    from .resource_guard import remaining
+    deadline=time.monotonic()+remaining(15000)
     require(0<=lane<groups==2,"fixed host partition required")
     from .provenance import baseline
     policy,_=baseline()

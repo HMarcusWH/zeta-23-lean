@@ -125,7 +125,9 @@ def qualify_path(stage,graph,provider,downstream,recipe,work,deadline):
 
 def run_generations(stage,products,plans,qualified,out):
     out=safe_output(out);verify(products);epoch=load(products/"EPOCH_MANIFEST.json")
-    cfg=load(HERE/"SEARCH_BUDGETS.json");deadline=time.monotonic()+cfg["provider_seconds"]
+    cfg=load(HERE/"SEARCH_BUDGETS.json")
+    from .resource_guard import remaining
+    deadline=time.monotonic()+remaining(cfg["provider_seconds"])
     working=out/"graph.sqlite";shutil.copyfile(products/"graph.sqlite",working);graph=Graph(working,existing=True)
     eligible={p["frozen"]["target"]["declaration"]:p for p in plans.values() if "frozen" in p and p["frozen"]["target"]["target_kind"]=="type"}
     forbidden=set(load(HERE/"TARGETS.json")["forbidden_exact"])

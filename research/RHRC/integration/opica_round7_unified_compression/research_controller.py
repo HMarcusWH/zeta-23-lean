@@ -132,7 +132,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
     selected=[p for p in results if p["id"]==lane] if lane!="all" else results
     require(selected,"unknown research lane")
     config=load(HERE/"SEARCH_BUDGETS.json")
-    deadline=time.monotonic()+config["qualification_seconds"]
+    from .resource_guard import remaining
+    deadline=time.monotonic()+remaining(config["qualification_seconds"])
     outcomes=[];attempts=0
     from .journal_adapter import Journal,replay as replay_journal
     journal=Journal(out/"RESEARCH_JOURNAL.jsonl")

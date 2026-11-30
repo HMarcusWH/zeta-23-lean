@@ -50,23 +50,31 @@ def checked_modules(modules):
     return sorted(modules)
 
 def run(stage, command, log, timeout):
-    # A Lake timeout must also retire its compiler children.
+    # Retire the entire process group on resource stop; keep the raw log.
+    from .resource_guard import remaining,stop_reason
+    timeout=remaining(timeout)
     with log.open("xb") as stream:
-        proc = subprocess.Popen(command, cwd=stage, stdout=stream,
-                                stderr=subprocess.STDOUT, start_new_session=True)
-        try:
-            return proc.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            proc.wait()
-            stream.write(b"\nR7_RESOURCE_TIMEOUT\n")
+        reason=stop_reason(stage,log) if timeout else "JOB_DEADLINE"
+        if reason:
+            stream.write(("\nR7_RESOURCE_"+reason+"\n").encode())
             return 124
+        proc=subprocess.Popen(command,cwd=stage,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+        deadline=time.monotonic()+timeout
+        try:
+            while proc.poll() is None:
+                reason=stop_reason(stage,log)
+                if reason or time.monotonic()>=deadline:
+                    try:os.killpg(proc.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    proc.wait()
+                    stream.write(("\nR7_RESOURCE_"+(reason or "TIMEOUT")+"\n").encode())
+                    return 124
+                time.sleep(1)
+            return proc.returncode
         except BaseException:
             if proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGKILL)
+                try:os.killpg(proc.pid,signal.SIGKILL)
+                except ProcessLookupError:pass
             proc.wait()
             raise
 
@@ -253,7 +261,8 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
     result = []
     closure=None
     propositions=None
-    deadline=time.monotonic()+min(float(os.environ.get("R7_EXPORT_SECONDS","17400")),load(HERE/"SEARCH_BUDGETS.json")["export_seconds"])
+    from .resource_guard import remaining
+    deadline=time.monotonic()+remaining(min(float(os.environ.get("R7_EXPORT_SECONDS","17400")),load(HERE/"SEARCH_BUDGETS.json")["export_seconds"]))
     if lane in {"roots","frontier"}:
         root_data=load(HERE/"ROOTS.json")["roots"]
         if lane=="frontier":

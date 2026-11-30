@@ -45,7 +45,9 @@ def qualify(stage,products,executions,out):
                 outcomes.append(row)
     # Strict bounded schedule, smaller comparable closures first.
     outcomes.sort(key=lambda r:(not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
-    results=[];deadline=time.monotonic()+profile["qualification_seconds"]
+    results=[]
+    from .resource_guard import remaining
+    deadline=time.monotonic()+remaining(profile["qualification_seconds"])
     for i,row in enumerate(outcomes):
         if i>=profile.get("maximum_alternate_candidates",4) or deadline-time.monotonic()<300:
             results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False});continue
