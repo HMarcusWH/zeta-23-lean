@@ -1152,8 +1152,92 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  early-alternate:
+    needs: [discovery, frontier-search]
+    if: always() && needs.discovery.result == 'success'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reserve hosted-runner disk and deadline before preparation
+        run: bash verification/opica-round7/runner_budget.sh 360
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-products
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: round7-early-execution-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-executions
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-early-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-products
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-early-global-freeze-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-authority
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Qualify early frontier against its independent freeze and full graph
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap util-linux
+          fi
+          stage="$RUNNER_TEMP/native_epoch"
+          export PATH="$(cd "$stage" && lean --print-prefix)/bin:$PATH"
+          export COMPARATOR_BWRAP=/usr/bin/bwrap
+          (
+            cd "$stage"
+            bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker"
+          )
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.alternate \
+            "$stage" "$RUNNER_TEMP/r7-early-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternate" --group "$GROUP" --no-specialized --full-products "$RUNNER_TEMP/r7-products" --authority "$RUNNER_TEMP/r7-early-authority/GLOBAL_FREEZE.json"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-early-qualified-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r7-alternate/
+            ${{ runner.temp }}/r7-checker/
+          if-no-files-found: error
+          retention-days: 90
+
   provider-generation:
-    needs: [discovery, governed-search, alternate-kernel]
+    needs: [discovery, governed-search, alternate-kernel, early-alternate]
     if: always() && needs.discovery.result == 'success'
     runs-on: ubuntu-22.04
     timeout-minutes: 360
@@ -1187,6 +1271,23 @@ jobs:
           pattern: round7-alternate-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r7-alternate-groups
           merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: round7-early-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-products
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-early-execution-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-executions
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-early-qualified-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-alternates
+          merge-multiple: false
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
@@ -1216,7 +1317,7 @@ jobs:
             bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker"
           )
           python -B -m research.RHRC.integration.opica_round7_unified_compression.generation_controller \
-            "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternate-groups" "$RUNNER_TEMP/r7-general-generations"
+            "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternate-groups" "$RUNNER_TEMP/r7-general-generations" --early-products "$RUNNER_TEMP/r7-early-products" --early-executions "$RUNNER_TEMP/r7-early-executions" --early-alternates "$RUNNER_TEMP/r7-early-alternates"
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -1229,7 +1330,7 @@ jobs:
           retention-days: 90
 
   morning-harvest:
-    needs: [launch, historical-receipts, compiler, historical-host, preimport-host, frontier-compiler, frontier-discovery, frontier-capsules, frontier-search, discovery, target-capsules, governed-search, alternate-kernel, provider-generation]
+    needs: [launch, historical-receipts, compiler, historical-host, preimport-host, frontier-compiler, frontier-discovery, frontier-capsules, frontier-search, discovery, target-capsules, governed-search, alternate-kernel, early-alternate, provider-generation]
     if: always() && startsWith(github.ref_name, 'run/opica-r7-')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -1283,6 +1384,17 @@ jobs:
         with:
           name: round7-global-freeze-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r7-harvest-authority
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: round7-early-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-products
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-early-qualified-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-alternates
+          merge-multiple: false
       - name: Harvest exact-head historical workflow and separate epoch dispositions
         continue-on-error: true
         env:
@@ -1306,7 +1418,7 @@ jobs:
             python -B -m research.RHRC.integration.opica_round7_unified_compression.alternate_merge "$RUNNER_TEMP/r7-alternate-transport" "$RUNNER_TEMP/r7-products" "$alt" || true
           fi
           if test -f "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json" && python -B -m research.RHRC.integration.opica_round7_unified_compression.harvest \
-              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest" --general "$general" --canonical "$RUNNER_TEMP/r7-canonical-intake" --authority "$RUNNER_TEMP/r7-harvest-authority/GLOBAL_FREEZE.json"; then
+              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest" --general "$general" --canonical "$RUNNER_TEMP/r7-canonical-intake" --authority "$RUNNER_TEMP/r7-harvest-authority/GLOBAL_FREEZE.json" --raw-alternate "$RUNNER_TEMP/r7-alternate-transport" --early-products "$RUNNER_TEMP/r7-early-products" --early-alternate "$RUNNER_TEMP/r7-early-alternates"; then
             :
           else
             if test -d "$RUNNER_TEMP/r7-morning"; then mv "$RUNNER_TEMP/r7-morning" "$RUNNER_TEMP/r7-morning-partial"; fi

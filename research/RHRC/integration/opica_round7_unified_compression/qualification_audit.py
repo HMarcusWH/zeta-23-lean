@@ -64,7 +64,8 @@ def actual_verdict(graph,stock,verdict,plan,work):
     check_log(work/"comparator.log")
     return {"target":stock["target"],"candidate":stock["candidate"],"verdict_sha256":digest(verdict),
             "proof_identity":list(proof_key(verdict)),"fresh_receipt_sha256":sha(work/"fresh-stock/STOCK_REPLAY.json"),
-            "comparator_log_sha256":sha(work/"comparator.log"),"closure":comparison}
+            "comparator_log_sha256":sha(work/"comparator.log"),
+            "compiler_seeds":{k:result[k] for k in ("type_refs","value_refs","structural_refs")},"closure":comparison}
 
 def groups(directory):
     if directory is None or not directory.is_dir():return []
@@ -166,6 +167,7 @@ def audit_specialized(graph,plans,path,alternate):
                 "recursive expanded membership differs")
         check_log(work/"comparator.log");accepted[digest(q)]=q
         out.append({"record":q,"record_sha256":digest(q),"closure":comp,"compiler_receipt_sha256":digest(a),
+                    "compiler_seeds":{k:a[k] for k in ("type_refs","value_refs","structural_refs")},
                     "comparator_log_sha256":sha(work/"comparator.log")})
     return out
 

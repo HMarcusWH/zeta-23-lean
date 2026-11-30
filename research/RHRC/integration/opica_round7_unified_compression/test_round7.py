@@ -491,7 +491,8 @@ class V9ReliabilityControls(unittest.TestCase):
 
     def test_general_provider_partial_is_not_complete(self):
         from .research_products import general_complete
-        self.assertTrue(general_complete({"stopping_reason":"NO_QUALIFIED_PROVIDERS","registry":[],"waves":[]}))
+        self.assertTrue(general_complete({"stopping_reason":"NO_QUALIFIED_PROVIDERS","registry":[],"waves":[],
+            "independent_assurance":{"status":"PASS_EXACT_GENERATION_RECONCILIATION"}}))
         self.assertFalse(general_complete({"stopping_reason":"NOT_RECEIVED"}))
         self.assertFalse(general_complete({"stopping_reason":"BOUNDED_GENERATIONS","waves":[{"status":"BOUNDED_PROVIDER_GENERATION_EXECUTED","rejected":[{"reason":"fixture"}]}]}))
 

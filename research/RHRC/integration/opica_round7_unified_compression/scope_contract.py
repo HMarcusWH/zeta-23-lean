@@ -41,7 +41,9 @@ def audit(graph,epoch,scope,inventory=None):
         if statement is None and (kind=="value" or graph.origin(name) is None):
             results.append({"id":label,"declaration":name,"status":"MISSING_ROOT"});continue
         seeds=statement["type_constants"] if kind=="value" else [name]
-        members=graph.closure_many(seeds)
+        try:members=graph.closure_many(seeds)
+        except (ValueError,KeyError) as exc:
+            results.append({"id":label,"declaration":name,"status":"BLOCKED","reason":str(exc)[:1000]});continue
         hits=sorted(members&blocked)
         complete=graph.check_closed(members)
         results.append({"id":label,"declaration":name,"kind":kind,"members":len(members),

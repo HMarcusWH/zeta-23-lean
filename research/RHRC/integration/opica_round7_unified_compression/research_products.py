@@ -26,7 +26,10 @@ def general_receipt(general,epoch,products=None,executions=None,alternates=None,
                 r={**r,"independent_assurance":verify_generations(general,r,products,executions,alternates,
                                                                    early_products,early_executions,early_alternates)}
             gener=r
-        except (ValueError,OSError,KeyError,TypeError) as exc:gener["stopping_reason"]="REJECTED_GENERATION_TRANSPORT";gener["reason"]=str(exc)[:1200]
+        except (ValueError,OSError,KeyError,TypeError) as exc:
+            gener["stopping_reason"]="REJECTED_GENERATION_TRANSPORT"
+            gener["reason"]=str(exc)[:1200]
+            if (general/"PROVIDER_GENERATIONS.json").is_file():gener["raw_unreviewed_report_sha256"]=sha(general/"PROVIDER_GENERATIONS.json")
     return gener
 
 def general_complete(gener):
@@ -65,4 +68,7 @@ def produce(products,out,epoch,qualified,summary,general=None,generation_receipt
         "external_original":"OPTIONAL_HISTORICAL_NOT_EXECUTED","cross_epoch_proof_identity":"OPEN_NO_TRANSPORT_CLAIM",
         "RH":"OPEN","C1":"OPEN","Step4":"OPEN","mathematical_exhaustiveness":False}
     write(out/"UNRESOLVED_RESEARCH.json",unresolved)
+    if (out/"QUALIFIED_PROOF_UNION.json").is_file():
+        from .cut_frontier import build
+        build(products,out,epoch)
     return gener

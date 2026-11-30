@@ -47,6 +47,11 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
         from .common import digest
         require({r["target"]:r["plan_sha256"] for r in a["targets"]}=={n:digest(r) for n,r in plans.items()},
                 "early independent menu population differs")
+    from .dependency_graph import Graph
+    from .transport import graph_fingerprint
+    graph=Graph(full/"graph.sqlite",existing=True)
+    try:require(graph_fingerprint(graph)==load(full/"GRAPH_FINGERPRINT.json")["sha256"],"qualification graph identity differs")
+    finally:graph.db.close()
     target_ids=sorted(plans)
     require(group is None or type(group)is int and 0<=group<groups,"invalid alternate group")
     assigned=set(target_ids if group is None else [t for i,t in enumerate(target_ids) if i%groups==group])
@@ -134,7 +139,6 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
             from .transport import graph_fingerprint
             graph=Graph(full/"graph.sqlite",existing=True)
             try:
-                require(graph_fingerprint(graph)==load(full/"GRAPH_FINGERPRINT.json")["sha256"],"qualification graph identity differs")
                 comparison=full_closure(graph,fresh,frozen,members)
                 require({k:v for k,v in comparison.items() if k not in {"added","removed"}}==row["closure"],
                         "full graph closure replay differs")

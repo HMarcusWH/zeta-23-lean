@@ -42,12 +42,15 @@ def execute(stage,products,executions,alternates,out,early_products=None,early_e
     recipes,rejected=candidates(products,executions,alternates);registry=[];waves=[]
     if early_products is not None:
         from .qualification_audit import groups
-        more,errors=candidates(early_products,early_executions,groups(early_alternates),products)
-        rejected.extend(errors)
-        seen_proofs={(r["type_sha256"],r["proof_expression_sha256"],r["membership_sha256"]) for r in recipes}
-        for r in more:
-            k=(r["type_sha256"],r["proof_expression_sha256"],r["membership_sha256"])
-            if k not in seen_proofs:recipes.append(r);seen_proofs.add(k)
+        try:
+            more,errors=candidates(early_products,early_executions,groups(early_alternates),products)
+            rejected.extend(errors)
+            seen_proofs={(r["type_sha256"],r["proof_expression_sha256"],r["membership_sha256"]) for r in recipes}
+            for r in more:
+                k=(r["type_sha256"],r["proof_expression_sha256"],r["membership_sha256"])
+                if k not in seen_proofs:recipes.append(r);seen_proofs.add(k)
+        except (ValueError,OSError,KeyError,TypeError) as exc:
+            rejected.append({"stage":"early-provider-intake","reason":str(exc)[:1200]})
     initial_recipes=list(recipes)
     write(out/"INITIAL_PROVIDER_RECIPES.json",{"epoch":base_epoch,"recipes":initial_recipes,"RH":"OPEN"})
     config=stage/"lakefile.toml";original=config.read_bytes()
