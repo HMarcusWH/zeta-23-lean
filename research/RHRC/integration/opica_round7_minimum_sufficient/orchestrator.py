@@ -112,7 +112,8 @@ def load_providers(stage,graph,overlay_path,archives,out,deadline,epoch):
     result=[];pending=list(candidates);out.mkdir()
     while pending:
         available={r["target"] for r in result}
-        ready=[(a,r) for a,r in pending if set(r["target"].get("prerequisites",[]))<=available]
+        available_decls={r["declaration"] for r in result}
+        ready=[(a,r) for a,r in pending if set(r["target"].get("prerequisites",[]))<=available and set(r["provider"]["parents"])<=available_decls]
         require(ready,"provider prerequisite cycle or missing source")
         for a,r in sorted(ready,key=lambda v:(v[1]["provider"]["generation"],v[1]["id"])):
             require(r["id"] not in available,"duplicate imported provider target")

@@ -21,7 +21,7 @@ def discover(shared,out):
                 t=by.get(tid)
                 if t is None:
                     records.append({"template":template["template_id"],"target":tid,"status":"SOURCE_MAPPING_REQUIRED"});continue
-                s=g.target_statement(t["root"],t["kind"])
+                s=g.target_statement(t["root"],t.get("kind","type"))
                 records.append({"template":template["template_id"],"target":tid,"root":t["root"],
                     "type":s,"type_sha256":s["type_sha256"] if s else None,
                     "obligations":template["prerequisite_proofs"],"guard":template["telescope_guard"],
@@ -31,7 +31,7 @@ def discover(shared,out):
             matches=[]
             for path in lead.get("paths",[]):
                 mod=path.removesuffix(".lean").replace("/",".")
-                for name,kind,complete in g.db.execute("SELECT name,kind,value_complete FROM node WHERE module=? ORDER BY name",(mod,)):
+                for name,kind,complete in g.db.execute("SELECT name,kind,complete FROM node WHERE module=? ORDER BY name",(mod,)):
                     if kind!="THEOREM" or not complete:continue
                     s=g.statement(name)
                     if s:matches.append({"name":name,"module":mod,"type_sha256":s["type_sha256"]})

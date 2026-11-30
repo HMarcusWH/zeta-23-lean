@@ -65,7 +65,7 @@ def choices(plan,providers):
 
 def build_imports(stage,f,work,deadline):
     spec=TargetSpec.from_dict(f["target"])
-    imports=[m for m in spec.imports if m.startswith(("Zeta23","R7Prop_MSM_","R8Provider_","R7MSM_"))]
+    imports=[m for m in spec.imports if m.startswith(("Zeta23","R7Prop_","R8Provider_","R7MSM_"))]
     require(run(stage,["lake","build",*sorted(set(imports)),"MSMNamedAudit","CandidateAudit","ComparatorTarget","UnifiedExport"],
                 work/"imports.log",max(1,min(10800,int(deadline-time.monotonic()))))==0,"MSM proof imports blocked")
 
