@@ -78,6 +78,7 @@ def execute(stage,receipt,out):
     require(any(r.get("generation")==2 and r.get("status")=="PROVED_RECOMPOSED_COMPRESSED" and r.get("alternate_kernel")=="PASS"
                 for r in gen["records"]),"canary two-generation provider reconstruction missing")
     verify(out/"morning")
+    require(load(out/"morning/WORKFLOW_HARVEST.json")["recursive_research"]["qualified_recursive_compressions"]>=1,"recursive harvest failed to accept a valid parent chain")
     write(out/"PIPELINE_CANARY.json",{"schema":"OPICA_R7_PIPELINE_CANARY_V1",**identity(),"epoch":epoch,
           "status":"PASS_PRODUCTION_PIPELINE_CANARY_ONLY","targets":len(plans),"qualified":len(q),
           "two_generation_replay":True,"RH":"OPEN"})

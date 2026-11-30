@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
-from .common import HERE, REPO, load, require, safe_output, sha, write
+from .common import local, HERE, REPO, load, require, safe_output, sha, write
 from .research_controller import source,lean_json
 from ..opica_composition.executor import lean_name,lean_string
 from ..opica_composition.contracts import TargetSpec
@@ -99,7 +99,7 @@ def qualify(stage,products,executions,out,group=None,groups=6):
             from ..opica_composition.inventory import expression_hash
             imports=[m for m in target.imports if m!=target.module or target.target_kind!="value"]
             if target.target_kind=="value":imports+=load(HERE/"TARGETS.json")["proposition_modules"][target.module]["imports"]+[target.module]
-            require(run(stage,["lake","build",*sorted(set(imports)),"CandidateAudit","ComparatorTarget"],work/"imports.log",
+            require(run(stage,["lake","build",*sorted(m for m in set(imports) if local(m) or m=="Calibration" or m.startswith("R7Prop_")),"CandidateAudit","ComparatorTarget"],work/"imports.log",
                         max(1,min(3600,int(deadline-time.monotonic()))))==0,"alternate imports failed")
             fresh,members=stock(stage,work/"fresh-stock",source(frozen,row["plan"]),deadline)
             require(digest(fresh)==row["compiler_result_sha256"] and

@@ -292,5 +292,47 @@ class GoalFirstControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             scope.check_tree(authored,{**current,"production.lean":regular("5")},{"generated.json"})
 
+
+class V7ReliabilityControls(unittest.TestCase):
+    def test_marginal_cycles_and_shared_dependency(self):
+        from .supplier_costs import propagate
+        a={"x":["s","y"],"y":["x"],"z":["s"],"s":[],"w":["z"]}
+        r=propagate(a,["x","w"],["x","w"])
+        self.assertEqual(r["status"],"COMPLETE_SELECTED_MARGINALS")
+        self.assertEqual(r["union_count"],5)
+        self.assertEqual({x["name"]:(x["closure_count"],x["exclusive_among_all_direct_value_children"]) for x in r["measured"]},{"x":(3,2),"w":(3,2)})
+    def test_transport_exact_utf8_row_limit(self):
+        from .common import MAX_ROW
+        from .transport import shard_rows
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            self.assertEqual(shard_rows(p/"ok","x",["a"*(MAX_ROW-3)])[0]["bytes"],MAX_ROW)
+            with self.assertRaises(ValueError):shard_rows(p/"bad","x",["a"*(MAX_ROW-2)])
+            with self.assertRaises(ValueError):shard_rows(p/"utf8","x",["ä"*(MAX_ROW//2)])
+    def test_overlay_preimage_and_output(self):
+        from .stage_overlay import blob,replacement
+        row={"path":"test.lean","before":blob(b"abc"),"after":blob(b"adc"),"replacements":[{"before":"b","after":"d"}]}
+        self.assertEqual(replacement(b"abc",row),b"adc")
+        with self.assertRaises(ValueError):replacement(b"abd",row)
+        with self.assertRaises(ValueError):replacement(b"abc",{**row,"after":"0"*40})
+    def test_proposition_partitions_are_exact(self):
+        from .common import HERE,load
+        doc=load(HERE/"TARGETS.json")
+        modules=doc["proposition_modules"]
+        self.assertEqual(len(modules),11)
+        self.assertEqual({x["module"] for x in doc["targets"] if x.get("kind")=="value"},set(modules))
+    def test_launch_rejects_wrong_attempt_and_source(self):
+        from unittest.mock import patch
+        from .launch_guard import authorized,REQUIRED,REPAIR
+        ident={"head":"h","tree":"t"}
+        r={"schema":"OPICA_R7_CANARY_GATE_V1",**ident,"run":"1","attempt":"1","branch":REPAIR,
+           "status":"PASS","jobs":{k:{"result":"success"} for k in REQUIRED},"RH":"OPEN"}
+        with patch("research.RHRC.integration.opica_round7_unified_compression.launch_guard.identity",return_value=ident):
+            authorized(r,{"id":1,"run_attempt":1})
+            with self.assertRaises(ValueError):authorized(r,{"id":1,"run_attempt":2})
+            with self.assertRaises(ValueError):authorized({**r,"head":"old"},{"id":1,"run_attempt":1})
+            with self.assertRaises(ValueError):authorized({**r,"status":"BLOCKED"},{"id":1,"run_attempt":1})
+
 if __name__=="__main__":unittest.main()
+
 

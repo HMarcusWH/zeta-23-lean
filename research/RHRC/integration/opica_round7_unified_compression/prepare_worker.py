@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import subprocess
-from .common import REPO,load,require,safe_output,sha,write
+from .common import REPO,load,require,safe_output,sha,write,local
 from .compiler_export import run,checked_modules
 from ..opica_composition.executor import lean_name
 
@@ -29,7 +29,7 @@ def prepare(stage,products,out,lane):
                 modules.remove(name);modules.update(props[name]["imports"]);tools.append(name)
     modules.discard("Calibration")
     for m in modules:lean_name(m)
-    require(run(stage,["lake","build",*sorted(modules)],out/"import-build.log",10800)==0,
+    require(run(stage,["lake","build",*sorted(m for m in modules if local(m))],out/"import-build.log",10800)==0,
             "selected import build failed")
     src=out/"audit-source";src.mkdir()
     obj=stage/".lake/build/lib/lean";obj.mkdir(parents=True,exist_ok=True)

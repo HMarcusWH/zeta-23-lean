@@ -9,7 +9,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: opica-round7-${{ github.sha }}
+  group: opica-round7-${{ github.ref }}
   cancel-in-progress: false
 
 env:
@@ -44,8 +44,16 @@ jobs:
           python -O -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope_v2
           python -B verification/native-three-proof/controls.py
           python -O -B verification/native-three-proof/controls.py
+      - name: Seal exact attempt authorization
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard contracts "$RUNNER_TEMP/CONTRACT_ATTEMPT.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: round7-contracts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/CONTRACT_ATTEMPT.json
+          if-no-files-found: error
   native-preflight:
     needs: contracts
+    if: github.ref_name == 'repair/post331-consolidation-20261130'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -59,6 +67,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
@@ -95,12 +107,13 @@ jobs:
 
   target-preflight:
     needs: contracts
+    if: github.ref_name == 'repair/post331-consolidation-20261130'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
-        partition: [arithmetic, native-0, native-1, native-2, propositions]
+        partition: [arithmetic, native-0, native-1, native-2, propositions-0, propositions-1, propositions-2]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -112,6 +125,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
@@ -146,8 +163,140 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+
+  archive-canary:
+    needs: contracts
+    if: github.ref_name == 'repair/post331-consolidation-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
+      - name: Reserve hosted-runner disk and deadline
+        run: bash verification/opica-round7/runner_budget.sh 120
+      - name: Authenticate retained proof receipts and benchmark real historical graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.receipt_intake "$RUNNER_TEMP/r7-history"
+          python -B -c 'import json,os; from pathlib import Path; p=Path(os.environ["RUNNER_TEMP"])/"r7-history/RECEIPT_COMPATIBILITY.json"; r=json.loads(p.read_bytes()); print(json.dumps(r,indent=2)); raise SystemExit(0 if r["complete"] else 1)'
+          gh api repos/HMarcusWH/zeta-23-lean/actions/artifacts/15357604158/zip > "$RUNNER_TEMP/r7-support.zip"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.scale_canary "$RUNNER_TEMP/r7-history" "$RUNNER_TEMP/r7-support.zip" "$RUNNER_TEMP/r7-scale"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-archive-canary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r7-history/RECEIPT_COMPATIBILITY.json
+            ${{ runner.temp }}/r7-scale/
+          if-no-files-found: error
+          retention-days: 90
+
+  pipeline-canary:
+    needs: contracts
+    if: github.ref_name == 'repair/post331-consolidation-20261130'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      R7_CANARY: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
+      - name: Reserve hosted-runner disk and deadline
+        run: bash verification/opica-round7/runner_budget.sh 120
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Real producer, consumer, alternate checker, recursive replay, and harvest
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap util-linux
+          fi
+          stage="$RUNNER_TEMP/native_epoch"
+          export COMPARATOR_BWRAP=/usr/bin/bwrap
+          (
+            cd "$stage"
+            bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker"
+          )
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.pipeline_canary "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-pipeline-canary"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-pipeline-canary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r7-pipeline-canary/
+            ${{ runner.temp }}/r7-products/
+            ${{ runner.temp }}/r7-checker/
+            ${{ runner.temp }}/r7-execution/
+          if-no-files-found: error
+          retention-days: 90
+
+  canary-summary:
+    needs: [contracts, native-preflight, target-preflight, archive-canary, pipeline-canary]
+    if: always() && github.ref_name == 'repair/post331-consolidation-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record exact-head canary disposition
+        env:
+          UPSTREAM: ${{ toJSON(needs) }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard gate "$RUNNER_TEMP/CANARY_GATE.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-canary-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/CANARY_GATE.json
+          if-no-files-found: error
+          retention-days: 90
+
   launch:
-    needs: [contracts, native-preflight, target-preflight]
+    needs: contracts
     # Publishing authored code to the PR is not authority to spend the
     # overnight research budget. The maintainer must explicitly create this
     # exact-SHA launch ref after reviewing the preflight of the same commit.
@@ -161,10 +310,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Bind launch to exact source tree and campaign policy
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF_NAME" = "run/opica-r7-$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard launch
           python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
           git rev-parse HEAD 'HEAD^{tree}'
           sha256sum research/RHRC/integration/opica_round7_unified_compression/{PROFILE,TARGETS,SEARCH_BUDGETS,ACCEPTANCE}.json
@@ -184,6 +336,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - name: Authenticate retained exact historical ZIPs and graph closures
         env:
           GH_TOKEN: ${{ github.token }}
@@ -214,6 +370,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
@@ -236,8 +396,15 @@ jobs:
           stage="$RUNNER_TEMP/native_epoch"
           pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
-            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE"
+          if ! python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
+            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE"; then
+            test -f "$RUNNER_TEMP/r7-export/epoch.json"
+            test ! -f "$RUNNER_TEMP/r7-export/lane.json"
+            find "$RUNNER_TEMP/r7-export" -maxdepth 1 -name 'receipt-*.json' | grep -q .
+            mv "$RUNNER_TEMP/r7-export" "$RUNNER_TEMP/r7-export-checkpoint"
+            python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
+              "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE" --resume "$RUNNER_TEMP/r7-export-checkpoint"
+          fi
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -266,6 +433,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
@@ -289,8 +460,15 @@ jobs:
           stage="$RUNNER_TEMP/native_epoch"
           pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
-            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE"
+          if ! python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
+            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE"; then
+            test -f "$RUNNER_TEMP/r7-export/epoch.json"
+            test ! -f "$RUNNER_TEMP/r7-export/lane.json"
+            find "$RUNNER_TEMP/r7-export" -maxdepth 1 -name 'receipt-*.json' | grep -q .
+            mv "$RUNNER_TEMP/r7-export" "$RUNNER_TEMP/r7-export-checkpoint"
+            python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
+              "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE" --resume "$RUNNER_TEMP/r7-export-checkpoint"
+          fi
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -320,6 +498,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           auto-config: false
@@ -360,6 +542,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - name: Materialize exact pre-import worktree
         run: git worktree add --detach "$RUNNER_TEMP/r7-preimport" 2fe4a756e8576203cfb009314861616accdb6dde
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
@@ -399,6 +585,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: round7-early-compiler-*-${{ github.run_id }}-${{ github.run_attempt }}
@@ -439,6 +629,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: round7-early-discovery-${{ github.run_id }}-${{ github.run_attempt }}
@@ -503,6 +697,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: round7-lane-*-${{ github.run_id }}-${{ github.run_attempt }}
@@ -547,6 +745,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: round7-discovery-${{ github.run_id }}-${{ github.run_attempt }}
@@ -600,6 +802,10 @@ jobs:
     if: always() && needs.discovery.result == 'success'
     runs-on: ubuntu-22.04
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -611,6 +817,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+      - name: Require successful contracts in this exact attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: round7-discovery-${{ github.run_id }}-${{ github.run_attempt }}
@@ -635,6 +845,8 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: true
       - name: Run the actual alternate kernel against the bounded candidate population
+        env:
+          GROUP: ${{ matrix.group }}
         run: |
           set -euo pipefail
           if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
@@ -648,12 +860,12 @@ jobs:
             bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker"
           )
           python -B -m research.RHRC.integration.opica_round7_unified_compression.alternate \
-            "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternate"
+            "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternate" --group "$GROUP"
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: round7-alternate-${{ github.run_id }}-${{ github.run_attempt }}
+          name: round7-alternate-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/r7-alternate/
             ${{ runner.temp }}/r7-checker/
@@ -662,7 +874,7 @@ jobs:
 
   morning-harvest:
     needs: [launch, historical-receipts, compiler, historical-host, preimport-host, frontier-compiler, frontier-discovery, frontier-search, discovery, governed-search, alternate-kernel]
-    if: always() && needs.launch.result == 'success'
+    if: always() && startsWith(github.ref_name, 'run/opica-r7-')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -690,8 +902,9 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          name: round7-alternate-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: round7-alternate-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r7-alternate-transport
+          merge-multiple: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
@@ -705,6 +918,7 @@ jobs:
           path: ${{ runner.temp }}/r7-early-executions
           merge-multiple: false
       - name: Harvest exact-head historical workflow and separate epoch dispositions
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -B -m research.RHRC.integration.opica_round7_unified_compression.legacy_harvest "$RUNNER_TEMP/r7-legacy-harvest" "$RUNNER_TEMP/r7-host-lanes"
@@ -714,12 +928,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/r7-executions"
-          alt="$RUNNER_TEMP/r7-alternate-transport"
-          if test -d "$alt/r7-alternate"; then alt="$alt/r7-alternate"; fi
+          alt="$RUNNER_TEMP/r7-alternate-merged"
           if test -f "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json"; then
-            python -B -m research.RHRC.integration.opica_round7_unified_compression.harvest \
-              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest"
+            python -B -m research.RHRC.integration.opica_round7_unified_compression.alternate_merge "$RUNNER_TEMP/r7-alternate-transport" "$RUNNER_TEMP/r7-products" "$alt" || true
+          fi
+          if test -f "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json" && python -B -m research.RHRC.integration.opica_round7_unified_compression.harvest \
+              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest"; then
+            :
           else
+            if test -d "$RUNNER_TEMP/r7-morning"; then mv "$RUNNER_TEMP/r7-morning" "$RUNNER_TEMP/r7-morning-partial"; fi
             mkdir -p "$RUNNER_TEMP/r7-morning"
             printf '%s\n' '# Round 7 incomplete: compiler or discovery products unavailable' 'RH OPEN. Inspect the upstream job results; no mathematical negative inferred.' > "$RUNNER_TEMP/r7-morning/MORNING_HANDOVER.md"
             printf '%s\n' '{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","disposition":"PARTIAL_OR_BLOCKED_EXECUTION","release_acceptance":"OPEN","RH":"OPEN","reason":"DISCOVERY_PRODUCTS_UNAVAILABLE"}' > "$RUNNER_TEMP/r7-morning/CAMPAIGN_ACCEPTANCE.json"
@@ -727,6 +944,7 @@ jobs:
           if ! test -f "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"; then
             printf '%s\n' "$UPSTREAM" > "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"
           fi
+          if ! test -f "$RUNNER_TEMP/r7-morning/TRANSPORT_MANIFEST.json"; then python -B -m research.RHRC.integration.opica_round7_unified_compression.transport seal "$RUNNER_TEMP/r7-morning"; fi
           cat "$RUNNER_TEMP/r7-morning/MORNING_HANDOVER.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -735,6 +953,7 @@ jobs:
           path: |
             ${{ runner.temp }}/r7-morning/
             ${{ runner.temp }}/r7-legacy-harvest/
+            ${{ runner.temp }}/r7-morning-partial/
           if-no-files-found: error
           retention-days: 90
       - name: Require actual completed bounded campaign after evidence upload

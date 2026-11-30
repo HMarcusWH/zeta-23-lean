@@ -14,7 +14,7 @@ import subprocess
 import time
 import os
 import re
-from .common import HERE, REPO, digest, load, loads, require, safe_output, sha, write
+from .common import local, HERE, REPO, digest, load, loads, require, safe_output, sha, write
 from .dependency_graph import Graph
 from .research_controller import full_closure, lean_json, read_members
 from .compiler_export import run
@@ -99,7 +99,7 @@ def qualify_path(stage,graph,provider,downstream,recipe,work,deadline):
         if target.module=="Calibration":libraries.insert(0,"Calibration")
         with cfg.open("ab") as f:
             for n in libraries:f.write(("\n[[lean_lib]]\nname = \""+n+"\"\nsrcDir = \"r7_candidate_comparator\"\n").encode())
-        require(run(stage,["lake","build",*imports,"CandidateAudit","ComparatorTarget"],work/"imports.log",
+        require(run(stage,["lake","build",*[m for m in imports if local(m) or m=="Calibration" or m.startswith("R7Prop_")],"CandidateAudit","ComparatorTarget"],work/"imports.log",
                     max(1,min(1800,int(deadline-time.monotonic()))))==0,"provider imports failed")
         first,mem=stock(stage,work/"stock-first",body,deadline)
         second,mem2=stock(stage,work/"stock-independent",body,deadline)

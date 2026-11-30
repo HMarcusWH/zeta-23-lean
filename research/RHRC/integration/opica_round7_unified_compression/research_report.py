@@ -14,10 +14,22 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
     write(out/"RECURSIVE_GENERATIONS.json",recursive)
     from .common import digest
     initial={(q["target"],q["candidate"]):digest(q) for q in qualified}
-    rec=[]
-    for row in recursive["records"]:
-        require(initial.get((row["provider_target"],row["provider_candidate"]))==row["provider_receipt_sha256"],"unqualified recursive provider")
-        if row["status"]=="PROVED_RECOMPOSED_COMPRESSED" and row["alternate_kernel"]=="PASS":rec.append(row)
+    rec=[];accepted={};rejected=[]
+    for row in sorted(recursive["records"],key=lambda x:x.get("generation",0)):
+        try:
+            require(row["epoch"]==epoch and initial.get((row["provider_target"],row["provider_candidate"]))==row["provider_receipt_sha256"],"unqualified recursive provider")
+            require(row["generation"]>=1 and len(row["path"])>=2 and len(set(row["path"]))==len(row["path"]),"recursive path invalid")
+            if row["generation"]>1:
+                parent=accepted.get(row.get("qualified_parent_sha256"))
+                require(parent is not None and parent["generation"]+1==row["generation"]
+                        and row["path"][:len(parent["path"])]==parent["path"]
+                        and row["provider_receipt_sha256"]==parent["provider_receipt_sha256"],"recursive parent chain differs")
+            if row["status"]=="PROVED_RECOMPOSED_COMPRESSED" and row["alternate_kernel"]=="PASS":
+                require(row["independent_stock_replay"] and row["closure"]["strict_reduction"],"recursive acceptance incomplete")
+                accepted[digest(row)]=row;rec.append(row)
+        except (ValueError,KeyError,TypeError) as exc:rejected.append({"candidate":row.get("candidate"),"reason":str(exc)[:1000]})
+    if rejected:recursive["stopping_reason"]="PARTIAL_OR_BLOCKED_GENERATIONS"
+    write(out/"RECURSIVE_REJECTIONS.json",{"rejected":rejected,"authority":"DIAGNOSTIC_ONLY"})
     qualified_targets={q["target"] for q in qualified}
     reopened=[]
     for route in load(HERE/"HISTORICAL_REOPENING.json")["routes"]:

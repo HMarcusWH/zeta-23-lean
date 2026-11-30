@@ -174,6 +174,7 @@ def collect(out):
             item["status"]="BLOCKED_OR_REJECTED"
             item["reason"]=str(exc)[:1500]
         results.append(item)
+        if dest.is_dir(): shutil.rmtree(dest)
     by={x["kind"]:x for x in results}
     a,b=by["compact-common"],by["compact-independent"]
     agree=(a["status"]==b["status"]=="AUTHENTICATED_HISTORICAL"

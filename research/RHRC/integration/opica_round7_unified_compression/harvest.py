@@ -88,10 +88,11 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
         except (ValueError,OSError,KeyError,TypeError) as exc:
             rejected.append({"artifact":alternate.name,"status":"REJECTED_ALTERNATE_TRANSPORT","reason":str(exc)[:1500]})
     by_candidate={(r.get("target"),r.get("candidate")):r for r in outcomes if r.get("candidate")}
-    qualified=[]
+    qualified=[];seen_alternate=set()
     for row in alternate_rows:
-        k=(row["target"],row["candidate"]);base=by_candidate.get(k)
         try:
+            k=(row["target"],row["candidate"]);base=by_candidate.get(k)
+            require(k not in seen_alternate,"duplicate alternate candidate");seen_alternate.add(k)
             require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"]
                     and row["plan"]==base["plan"] and base["status"] in STOCK_REPLAY
                     and row.get("compiler_result_sha256")==base.get("compiler_result_sha256"),
