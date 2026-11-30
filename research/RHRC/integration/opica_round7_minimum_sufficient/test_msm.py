@@ -126,6 +126,14 @@ class MSMContracts(unittest.TestCase):
         self.assertFalse(accounted(reconcile_conditions({"c":conditional},expected)["c"]))
         self.assertFalse(accounted(reconcile_conditions({"p":{**negative,"bounded_menu_complete":False},"c":conditional},expected)["c"]))
         with self.assertRaises(ValueError):verify_context({**conditional,"qualified":True},child,[])
+    def test_checkpoint_rejects_other_attempt_and_context(self):
+        from .checkpoint_v4 import identity_for,begin,validate
+        plan={"frozen":{"epoch":{"head":"a","run":"1","attempt":"2"}},"freeze_sha256":"a"*64}
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);row=begin(root,plan,{"scheduled":[]},[])
+            self.assertEqual(validate(root,row),root.resolve())
+            with self.assertRaises(ValueError):validate(root,{**row,"provider_context_sha256":"other"})
+            with self.assertRaises(ValueError):validate(root,{**row,"epoch":{"head":"a","run":"1","attempt":"3"}})
     def test_incomplete_implementation_cannot_authorize_long_run(self):
         from .launch import implementation_blockers
         blockers=implementation_blockers()

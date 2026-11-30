@@ -11,6 +11,7 @@ from .freeze import menu,propose
 from .execution import choices,qualify,materialize,source,audit
 from .dispositions_v2 import summarize,NEGATIVE,qualification_schedule
 from .execution_context_v4 import provider_context,missing_prerequisites,conditional_record,CONDITIONAL,lane_targets
+from . import checkpoint_v4
 from ..opica_round7_unified_compression.common import identity,load,require,digest,sha,write,safe_output
 from ..opica_round7_unified_compression.transport import verify,seal,graph_fingerprint
 from ..opica_round7_unified_compression.dependency_graph import Graph
@@ -43,7 +44,8 @@ def independent_plan(graph,epoch,target,providers,work,cell=None,reference=None,
     finally:other.db.close();copy.unlink()
 
 def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,reference=None,
-                   restricted_modules=None,materialize_result=False,overlay_path=None,generation=1,retrieval_adapter=None):
+                   restricted_modules=None,materialize_result=False,overlay_path=None,generation=1,retrieval_adapter=None,resume_from=None,interrupt_after=None):
+    require(interrupt_after is None or epoch["msm_scope"]=="canary" and type(interrupt_after)is int and interrupt_after>0,"unreviewed checkpoint interrupt")
     work.mkdir();context=provider_context(providers)
     r={"id":target["id"],"scope":epoch["msm_scope"],"target":target,"status":"BLOCKED","claims":OPEN,
        "provider_context":context,"provider_context_sha256":digest(context)}
@@ -66,15 +68,21 @@ def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,
                     [x["id"] for x in all_candidates[schedule["cap"]:]]==schedule["not_scheduled"],
                     "qualification schedule differs from frozen candidates")
             write(work/"QUALIFICATION_SCHEDULE.json",schedule)
-            c=schedule["scheduled"];attempted=[]
+            checkpoint=checkpoint_v4.begin(work,p,schedule,context)
+            previous=checkpoint_v4.validate(resume_from,checkpoint) if resume_from is not None else None
+            c=schedule["scheduled"];attempted=[];recovered=[]
             for i,x in enumerate(c):
                 if deadline-time.monotonic()<300:
                     attempted.append({"candidate":x,"status":"DEFERRED_CONFIGURED_BUDGET"});continue
-                q=qualify(stage,graph,p,x,providers,work/f"attempt-{i:03d}",deadline,reference)
+                restored=checkpoint_v4.recover(previous,work,i,x,p,graph,reference,providers) if previous is not None else None
+                if restored is not None:
+                    q,receipt=restored;recovered.append(receipt)
+                else:q=qualify(stage,graph,p,x,providers,work/f"attempt-{i:03d}",deadline,reference)
+                if interrupt_after==i+1:raise checkpoint_v4.CheckpointInterrupted("intentional canary interruption after sealed candidate")
                 attempted.append({"candidate":x,"status":q["status"],"receipt_sha256":digest(q),"path":f"attempt-{i:03d}"})
                 if q["status"]=="QUALIFIED_EXACT_PROPOSITION" and chosen is None:
                     chosen=(x,q,f"attempt-{i:03d}")
-            r.update({"attempts":attempted,"planned_candidates":len(c),"qualification_schedule":schedule,
+            r.update({"attempts":attempted,"recovered_candidates":recovered,"planned_candidates":len(c),"qualification_schedule":schedule,
                       "retrieved_candidates":schedule["retrieved"],"bounded_menu_complete":p["bounded_menu_complete"],
                       "freeze_sha256":p["freeze_sha256"],"retrieval":p["provenance"],
                       "missing_prerequisites":sorted(set(target.get("prerequisites",[]))-{x["target"] for x in providers})})
@@ -142,7 +150,7 @@ def load_providers(stage,graph,overlay_path,archives,out,deadline,epoch):
             pending.remove((a,r))
     return result
 
-def lane(stage,result,shared,out,which,archives=()):
+def lane(stage,result,shared,out,which,archives=(),resume_from=None):
     e=check_graph(shared);actual=stage_epoch(stage,result,"research")
     for k in ("head","tree","compiler","package_lock_sha256","effective_source_digest","run","attempt","definition_sha256"):
         require(e[k]==actual[k],"MSM lane stage differs: "+k)
@@ -159,7 +167,8 @@ def lane(stage,result,shared,out,which,archives=()):
             for t in wanted:
                 mat=which in {"support","supplier","historical"} and not t.get("calibration")
                 row=execute_target(stage,graph,e,t,providers,out/"targets"/t["id"],deadline,
-                    materialize_result=mat,overlay_path=ov,generation=max([r["generation"] for r in providers]+[0])+1)
+                    materialize_result=mat,overlay_path=ov,generation=max([r["generation"] for r in providers]+[0])+1,
+                    resume_from=(resume_from/"targets"/t["id"]) if resume_from is not None and (resume_from/"targets"/t["id"]/"CHECKPOINT_PLAN.json").is_file() else None)
                 records.append(row)
                 if row.get("provider"):providers.append(row["provider"])
                 if row.get("fatal_materialization"):break
@@ -183,10 +192,21 @@ def canary(stage,result,out):
         gpath=out/"working.sqlite";shutil.copyfile(out/"definitions/extension.sqlite",gpath)
         graph=Graph(gpath,existing=True);(out/"targets").mkdir()
         try:
+            recovered_canary=False
             for t in targets("canary"):
-                row=execute_target(stage,graph,e,t,providers,out/"targets"/t["id"],deadline,
+                previous=None
+                if not recovered_canary:
+                    previous=out/"interrupted-target"
+                    try:execute_target(stage,graph,e,t,providers,previous,deadline,interrupt_after=1)
+                    except checkpoint_v4.CheckpointInterrupted:pass
+                    else:raise ValueError("actual candidate checkpoint interruption not exercised")
+                    require(not (previous/"TARGET_RESULT.json").exists(),"interrupted candidate completed target unexpectedly")
+                row=execute_target(stage,graph,e,t,providers,out/"targets"/t["id"],deadline,resume_from=previous,
                                    materialize_result=not t["terminal_candidate"],overlay_path=ov,generation=len(providers)+1)
                 records.append(row)
+                if previous is not None:
+                    require(len(row.get("recovered_candidates",[]))==1,"real interrupted candidate was not recovered")
+                    recovered_canary=True
                 require(row["status"]=="QUALIFIED_EXACT_PROPOSITION","real MSM implication/supplier/composition canary failed")
                 if row.get("provider"):providers.append(row["provider"])
             bad=out/"forbidden-control"
@@ -214,6 +234,7 @@ def canary(stage,result,out):
             finally:cap.db.close()
             write(out/"MSM_CANARY.json",{"schema":"OPICA_MSM_CANARY_V1","epoch":e,"records":records,
                   "actual_forbidden_rejection":True,"capsule_equal":True,"provider_count":len(providers),
+                  "same_attempt_candidate_resume":recovered_canary,
                   "status":"PASS_REAL_MSM_CANARY_ONLY","claims":OPEN})
         finally:graph.db.close();gpath.unlink(missing_ok=True)
     seal(out)
@@ -225,8 +246,8 @@ if __name__=="__main__":
     l=sub.add_parser("lane")
     for n in ("stage","result","shared","out"):l.add_argument(n,type=Path)
     l.add_argument("which",choices=["support","supplier","composition","historical","calibration"])
-    l.add_argument("--archives",type=Path)
+    l.add_argument("--archives",type=Path);l.add_argument("--resume",type=Path)
     x=a.parse_args()
     if x.mode=="canary":canary(x.stage,x.result,x.out)
     else:lane(x.stage,x.result,x.shared,x.out,x.which,
-              sorted(p for p in x.archives.iterdir() if (p/"MSM_LANE.json").is_file()) if x.archives else [])
+              sorted(p for p in x.archives.iterdir() if (p/"MSM_LANE.json").is_file()) if x.archives else [],x.resume)

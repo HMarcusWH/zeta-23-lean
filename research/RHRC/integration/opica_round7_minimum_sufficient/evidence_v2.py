@@ -45,6 +45,8 @@ def verify_attempts(folder,row,graph=None,reference=None,providers=()):
                 and row["planned_candidates"]==len(schedule["scheduled"])
                 and [a["candidate"] for a in row.get("attempts",[])]==schedule["scheduled"],
                 "qualification schedule or attempted candidate identities differ")
+        from .checkpoint_v4 import verify_recovered
+        verify_recovered(folder,row,p,schedule)
     if not row.get("attempts"):
         if complete_search(row):
             p=load(folder/"FROZEN_PLAN.json");f=p["frozen"]
@@ -65,57 +67,63 @@ def verify_attempts(folder,row,graph=None,reference=None,providers=()):
         if a["status"]=="DEFERRED_CONFIGURED_BUDGET":
             require("path" not in a,"deferred attempt has proof path")
             continue
-        path=(folder/a["path"]).resolve();require(path.is_relative_to(folder.resolve()),"attempt path escape")
-        verify(path);q=load(path/"QUALIFICATION.json")
-        require(digest(q)==a["receipt_sha256"] and q["candidate"]==a["candidate"]
-                and q["freeze_sha256"]==p["freeze_sha256"] and q["status"]==a["status"],
-                "attempt disposition or receipt differs")
-        if q["status"]=="REJECTED_SCOPED_APPLICATION":
-            body=source(f,a["candidate"],providers)
-            receipts={k:scoped_rejection(path/k,body) for k in ("producer","independent")}
-            require(all(receipts.values()) and receipts==q["negative_receipts"]
-                    and receipts["producer"]["diagnostic_sha256"]==receipts["independent"]["diagnostic_sha256"],
-                    "negative compiler receipt not independently established")
-        elif q["status"] in {"REJECTED_ARITHMETIC_OVER_CAP","QUALIFIED_EXACT_PROPOSITION"}:
-            body=source(f,a["candidate"],providers)
-            accepted=q["status"]=="QUALIFIED_EXACT_PROPOSITION"
-            names=("producer","independent","fresh-stock") if accepted else ("producer","independent")
-            first,m=verified_stock(path,body,names)
-            require(digest(first)==q["compiler_result_sha256"]
-                    and digest(sorted(m-{"OpicaAttempt.result"}))==q["membership_sha256"]
-                    and set(q["proof_receipts"])==set(names)
-                    and all(sha(path/k/"STOCK_REPLAY.json")==v for k,v in q["proof_receipts"].items()),
-                    "actual attempt receipt differs")
-            require(expression_hash(first["type_expression"])==f["target"]["expected_type_hash"],
-                    "actual attempt type differs")
-            require(graph is not None,"independent proof graph unavailable")
-            comp=audit(graph,first,m,f,reference,check_cap=False)
-            require(comp==q["closure"],"independently computed proof closure differs")
-            if accepted:
-                require(q["alternate_kernel"]=="PASS" and sha(path/"comparator.log")==q["alternate_log_sha256"],
-                        "nonselected proof alternate receipt differs")
-                check_log(path/"comparator.log")
-                if f.get("ablation"):
-                    require(graph is not None and comp["arithmetic_count"]<=f["ablation"]["cap"],"accepted proof exceeds arithmetic cap")
-                if f["epoch"].get("projection_source_digest"):
-                    require(graph is not None,"projected proof graph absent")
-                    exp=path/"projection-export";pr=load(exp/"PROJECTION_REPLAY.json")
-                    require(pr["status"]=="PASS_ACTUAL_PROJECTED_GRAPH_REPLAY"
-                            and pr["membership_sha256"]==digest(sorted(m)),"projected compiler receipt differs")
-                    actual=set()
-                    from ..opica_round7_unified_compression.common import canonical
-                    for item in rows(exp/"edges.jsonl"):
-                        name=item["name"];require(name not in actual,"duplicate projected dependency");actual.add(name)
-                        if name=="OpicaAttempt.result":continue
-                        old=graph.db.execute("SELECT raw FROM node WHERE name=?",(name,)).fetchone()
-                        require(old and old[0]==canonical(item),"projected proof dependency identity differs")
-                    require(actual==m,"projected proof membership differs")
-            else:
-                require(graph is not None and f["ablation"] and q["arithmetic_cap"]==f["ablation"]["cap"]
-                        and comp["arithmetic_count"]>q["arithmetic_cap"],"arithmetic rejection lacks exact closure evidence")
+        verify_candidate(folder,a,p,graph,reference,providers)
     if row["status"]=="QUALIFIED_EXACT_PROPOSITION":
         require(any(a["status"]==row["status"] and a["path"]==row["qualification_path"]
                     and a["candidate"]==row["selected_candidate"] for a in row["attempts"]),"selected proof not in attempt inventory")
+
+def verify_candidate(folder,a,p,graph,reference=None,providers=()):
+    """Reparse one exact scheduled candidate, including all raw proof receipts."""
+    f=p["frozen"]
+    path=(folder/a["path"]).resolve();require(path.is_relative_to(folder.resolve()),"attempt path escape")
+    verify(path);q=load(path/"QUALIFICATION.json")
+    require(digest(q)==a["receipt_sha256"] and q["candidate"]==a["candidate"]
+            and q["freeze_sha256"]==p["freeze_sha256"] and q["status"]==a["status"],
+            "attempt disposition or receipt differs")
+    if q["status"]=="REJECTED_SCOPED_APPLICATION":
+        body=source(f,a["candidate"],providers)
+        receipts={k:scoped_rejection(path/k,body) for k in ("producer","independent")}
+        require(all(receipts.values()) and receipts==q["negative_receipts"]
+                and receipts["producer"]["diagnostic_sha256"]==receipts["independent"]["diagnostic_sha256"],
+                "negative compiler receipt not independently established")
+    elif q["status"] in {"REJECTED_ARITHMETIC_OVER_CAP","QUALIFIED_EXACT_PROPOSITION"}:
+        body=source(f,a["candidate"],providers)
+        accepted=q["status"]=="QUALIFIED_EXACT_PROPOSITION"
+        names=("producer","independent","fresh-stock") if accepted else ("producer","independent")
+        first,m=verified_stock(path,body,names)
+        require(digest(first)==q["compiler_result_sha256"]
+                and digest(sorted(m-{"OpicaAttempt.result"}))==q["membership_sha256"]
+                and set(q["proof_receipts"])==set(names)
+                and all(sha(path/k/"STOCK_REPLAY.json")==v for k,v in q["proof_receipts"].items()),
+                "actual attempt receipt differs")
+        require(expression_hash(first["type_expression"])==f["target"]["expected_type_hash"],
+                "actual attempt type differs")
+        require(graph is not None,"independent proof graph unavailable")
+        comp=audit(graph,first,m,f,reference,check_cap=False)
+        require(comp==q["closure"],"independently computed proof closure differs")
+        if accepted:
+            require(q["alternate_kernel"]=="PASS" and sha(path/"comparator.log")==q["alternate_log_sha256"],
+                    "nonselected proof alternate receipt differs")
+            check_log(path/"comparator.log")
+            if f.get("ablation"):
+                require(graph is not None and comp["arithmetic_count"]<=f["ablation"]["cap"],"accepted proof exceeds arithmetic cap")
+            if f["epoch"].get("projection_source_digest"):
+                require(graph is not None,"projected proof graph absent")
+                exp=path/"projection-export";pr=load(exp/"PROJECTION_REPLAY.json")
+                require(pr["status"]=="PASS_ACTUAL_PROJECTED_GRAPH_REPLAY"
+                        and pr["membership_sha256"]==digest(sorted(m)),"projected compiler receipt differs")
+                actual=set()
+                from ..opica_round7_unified_compression.common import canonical
+                for item in rows(exp/"edges.jsonl"):
+                    name=item["name"];require(name not in actual,"duplicate projected dependency");actual.add(name)
+                    if name=="OpicaAttempt.result":continue
+                    old=graph.db.execute("SELECT raw FROM node WHERE name=?",(name,)).fetchone()
+                    require(old and old[0]==canonical(item),"projected proof dependency identity differs")
+                require(actual==m,"projected proof membership differs")
+        else:
+            require(graph is not None and f["ablation"] and q["arithmetic_cap"]==f["ablation"]["cap"]
+                    and comp["arithmetic_count"]>q["arithmetic_cap"],"arithmetic rejection lacks exact closure evidence")
+    return q
 
 def verify_lane_provider(folder,row,graph,providers,*,provider_work=None):
     """Admit only named proofs with rederived recipes, raw replays and exact compiler graph."""
