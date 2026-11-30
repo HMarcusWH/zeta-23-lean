@@ -12,4 +12,9 @@ def crossLibraryTarget : Prop :=
     (IsEmpty α ↔ IsVoid α) ∧
     (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x))
 
+/-- Deliberately trivial fixture for the provider replacement mechanics. -/
+theorem providerOriginal (p : Prop) (hp : p) : p := hp
+
+theorem downstreamOriginal (p : Prop) (hp : p) : p := providerOriginal p hp
+
 end OPICAUnifiedR7.Calibration

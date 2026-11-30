@@ -16,7 +16,7 @@ from .common import HERE, REPO, AXIOMS, EDGES, digest, identity, load, loads, re
 from .dependency_graph import Graph
 from .target_freeze import base_targets,freeze
 from ..opica_composition.contracts import TargetSpec,WorkerConfig,SearchBudget
-from ..opica_composition.executor import lean_name,lean_string,run_worker,worker_capability,worker_environment
+from ..opica_composition.executor import lean_name,lean_string,run_worker,worker_capability,worker_environment,native_resource_failure,_lean_error_messages
 from ..opica_composition.inventory import expression_hash
 from ..opica_composition.proposals import validate_plan,used_constant_ids
 from ..opica_composition.canonical import ContractError
@@ -56,7 +56,16 @@ def checked_run(worker,output,filename,body,budget,marker):
     (output/filename).write_text(body,encoding="utf-8",newline="\n")
     native=run_worker(worker,output,filename,filename.removesuffix(".lean")+".olean",budget)
     if native["exit_code"]!=0 or native["resource_status"]:
-        return {"status":"RESOURCE_EXHAUSTED" if native["resource_status"] else "TYPE_OR_ENVIRONMENT_REJECTED","native":native}
+        # Only a source-positioned diagnostic from the trusted worker can
+        # classify an application rejection. Never label an OOM/import/ABI
+        # failure as a mathematical negative.
+        status="RESOURCE_EXHAUSTED" if native["resource_status"] else "TYPE_OR_ENVIRONMENT_REJECTED"
+        if not native_resource_failure(native):
+            messages=_lean_error_messages((output/(filename+".log")).read_text(encoding="utf-8",errors="replace"),output,filename)
+            if any(x.startswith(("TYPE_REJECTED_THIS_APPLICATION:","R7 forbidden transitive dependency",
+                    "R7 hidden unconditional RH dependency","R7 forbidden axiom","R7 forbidden structural axiom")) for x in messages):
+                status="SCOPED_APPLICATION_REJECTED"
+        return {"status":status,"native":native}
     values=[]
     with (output/(filename+".log")).open("rb") as stream:
         for line in stream:
@@ -99,7 +108,7 @@ def full_closure(graph,record,frozen,compiler_members):
     if target.target_kind=="value":
         return {"baseline_count":None,"candidate_count":len(members)+1,"removed":[],"added":[],
                 "strict_reduction":False,"candidate_membership_sha256":digest(sorted(members)),
-                "comparison":"NEW_CONDITIONAL_NO_BASELINE"}
+                "comparison":"NEW_PROPOSITION_NO_BASELINE"}
     baseline=graph.closure(target.declaration)
     require(graph.check_closed(baseline),"incomplete comparable baseline")
     return {"baseline_count":len(baseline),"candidate_count":len(members)+1,
@@ -198,7 +207,9 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                             compare=full_closure(graph,replay["result"],frozen,actual)
                             item["closure"]={k:v for k,v in compare.items() if k not in {"removed","added"}}
                             write(work/"closure.json",compare)
-                            item["status"]=("STOCK_REPLAY_NEW_CONDITIONAL" if target.target_kind=="value" else
+                            item["status"]=(("STOCK_REPLAY_ALTERNATIVE_TERMINAL" if frozen["target_policy"].get("terminal_candidate") else
+                                "STOCK_REPLAY_NEW_CONDITIONAL" if frozen["target_policy"]["objective"].startswith("new-conditional") or frozen["target_policy"]["objective"] in {"new-source-independent-generalization","reopen-r002-conditional"} else
+                                "STOCK_REPLAY_NEW_PROPOSITION") if target.target_kind=="value" else
                                 "STOCK_REPLAY_COMPRESSED_CANDIDATE" if compare["strict_reduction"] else "STOCK_REPLAY_NO_COMPRESSION")
                             item["alternate_kernel"]="PENDING"
                             item["proof_acceptance"]=False

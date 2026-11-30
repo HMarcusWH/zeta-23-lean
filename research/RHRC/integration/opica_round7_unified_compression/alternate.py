@@ -41,7 +41,7 @@ def qualify(stage,products,executions,out):
         execution=load(receipt)
         require(execution["epoch"]==load(products/"EPOCH_MANIFEST.json"),"stale alternate execution epoch")
         for row in execution["outcomes"]:
-            if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL"}:
+            if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
     # Strict bounded schedule, smaller comparable closures first.
     outcomes.sort(key=lambda r:(not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
@@ -81,7 +81,8 @@ def qualify(stage,products,executions,out):
             require(code==0,"alternate comparator did not complete")
             check_log(work/"comparator.log")
             item["alternate_kernel"]="PASS";item["accepted_compression"]=row["closure"]["strict_reduction"]
-            item["status"]=("PROVED_NEW_CONDITIONAL" if target.target_kind=="value" else
+            item["status"]=(("PROVED_ALTERNATIVE_TERMINAL_CANDIDATE" if row["status"]=="STOCK_REPLAY_ALTERNATIVE_TERMINAL" else
+                "PROVED_NEW_CONDITIONAL" if row["status"]=="STOCK_REPLAY_NEW_CONDITIONAL" else "PROVED_NEW_PROPOSITION") if target.target_kind=="value" else
                 "PROVED_COMPRESSED" if item["accepted_compression"] else "PROVED_NO_COMPRESSION")
             item["authority"]="EXACT_INDEPENDENT_PROPOSITION_ONLY" if target.target_kind=="value" else "EXACT_RECONSTRUCTION_TARGET_ONLY"
         except (ValueError,OSError,subprocess.SubprocessError) as e:
@@ -96,6 +97,10 @@ def qualify(stage,products,executions,out):
         write(work/"verdict.json",item);results.append(item)
     write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,
           "qualified_compressions":[r for r in results if r.get("accepted_compression")],"RH":"OPEN"})
+    # The next generation receives only exact alternate-qualified recipes.
+    # Actual recomposition stock/alternate evidence is separately sealed.
+    from .recursive_provider import run_generations
+    run_generations(stage,products,plans,results,out/"generations")
     from .transport import seal
     seal(out)
 

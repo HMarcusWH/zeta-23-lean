@@ -47,6 +47,28 @@ def run(stage,out,tmpfs):
                 require({"isEmpty_iff_isVoid",table[2]["declaration"]}<=members,"calibration did not use both libraries")
                 result.append({"record":row["result"],"members":sorted(members)})
         require(result[0]==result[1],"independent calibration replay differs")
+        # Rebuild a direct theorem body using the closed provider recipe.
+        # Both positive replays must remove the provider and downstream names.
+        provider="OPICAUnifiedR7.Calibration.providerOriginal"
+        downstream="OPICAUnifiedR7.Calibration.downstreamOriginal"
+        provider_plan={"tag":"local","binder_slot":1}
+        recomposed=[]
+        for label,path in (("provider-first",[downstream]),("provider-replay",[downstream]),("provider-bad",[provider])):
+            dest=work/label;dest.mkdir()
+            command="run_cmd OPICAUnifiedR7.Candidate.runRecompose `"+provider+" #["+", ".join("`"+n for n in path)+"] "
+            actual=checked_run(worker,dest,"OpicaAttempt.lean",imports+command+
+                lean_json(provider_plan)+" "+lean_json([])+" "+lean_json([provider,downstream])+" "+lean_json([])+" true\n",budget,b"R7_CANDIDATE")
+            if label=="provider-bad":
+                require(actual["status"]!="STOCK_KERNEL_PASS" and "R7 cyclic recomposition path" in
+                    (dest/"OpicaAttempt.lean.log").read_text(errors="replace"),"cyclic provider control failed")
+            else:
+                require(actual["status"]=="STOCK_KERNEL_PASS","actual provider replacement failed")
+                members=read_members(dest)
+                require(not {provider,downstream}&members,"provider proof alias was retained")
+                recomposed.append((actual["result"],sorted(members)))
+        require(recomposed[0]==recomposed[1],"provider replacement replay differs")
+        write(out/"provider-calibration.json",{"status":"PASS_CALIBRATION_ONLY","independent_replay":True,
+              "no_provider_alias":True,"cycle_rejected":True,"closure_count":len(recomposed[0][1])})
         # Exercise the actual exporter and graph/atlas transport before launching
         # the much larger compiler partitions. Keep the manual proof calibration
         # separate from retrieval and graph controls.
@@ -109,7 +131,7 @@ def run(stage,out,tmpfs):
           "compiler_type_sha256":expression_hash(expected["result"]),"closure_count":len(result[0]["members"]),
           "cross_library":True,"independent_replay":True,"forbidden_donor_refused":True,
           "actual_compiler_graph":True,"independent_graph_reconstruction":True,
-          "automatic_cross_library_retrieval":True,
+          "automatic_cross_library_retrieval":True,"provider_recomposition":True,
           "authority":"CALIBRATION_ONLY","RH":"OPEN"})
     from .transport import seal
     seal(out)

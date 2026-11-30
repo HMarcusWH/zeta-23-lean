@@ -102,6 +102,55 @@ def runConsumer (targetName : Name) (kind denied deniedPrefixes : String) :
   let prefixes ← ofExcept (fromJson? (α := Array String) (← json deniedPrefixes))
   checkResult `OpicaAttempt.result target forbidden prefixes true
 
+/-- Rebuild downstream theorem values by replacing an exact direct proof
+reference with a freshly elaborated closed provider proof. Each intermediate
+is kernel type-checked and only the final rebuilt theorem is added. No
+archived .olean or original provider proof is injected into the environment. -/
+def runRecompose (provider : Name) (path : Array Name)
+    (plan table denied deniedPrefixes : String) (writeMembers : Bool) : CommandElabM Unit := do
+  unless 0 < path.size && path.size ≤ 6 do throwError "R7 recomposition path budget"
+  let p ← ofExcept (parsePlan (← json plan))
+  let constants ← ofExcept (parseConstants (← json table))
+  let forbidden ← ofExcept (fromJson? (α := Array String) (← json denied))
+  let prefixes ← ofExcept (fromJson? (α := Array String) (← json deniedPrefixes))
+  let providerInfo ← getConstInfo provider
+  let .thmInfo _ := providerInfo | throwError "R7 provider is not a theorem"
+  let initial ← liftTermElabM (elaborateClosed constants p providerInfo.type)
+  let mut prev := provider
+  let mut levels := providerInfo.levelParams
+  let mut proof := initial
+  let mut visited : Array Name := #[provider]
+  for n in path do
+    if visited.contains n then throwError "R7 cyclic recomposition path"
+    let info ← getConstInfo n
+    let .thmInfo _ := info | throwError "R7 downstream is not a theorem"
+    let some body := info.value? (allowOpaque := true) | throwError "R7 missing theorem body"
+    unless body.getUsedConstantsAsSet.contains prev do
+      throwError "R7 missing direct proof-body edge"
+    let oldName := prev
+    let oldLevels := levels
+    let oldProof := proof
+    proof := body.replace fun e =>
+      match e with
+      | .const name ls =>
+        if name == oldName then some (oldProof.instantiateLevelParams oldLevels ls) else none
+      | _ => none
+    if proof.hasFVar || proof.hasMVar || proof.hasLooseBVars then
+      throwError "R7 recomposed proof is open"
+    liftTermElabM do
+      check proof
+      unless ← isDefEq (← inferType proof) info.type do
+        throwError "R7 recomposed intermediate type differs"
+    prev := n
+    levels := info.levelParams
+    visited := visited.push n
+  let resultInfo ← getConstInfo prev
+  liftTermElabM <| addDecl <| .thmDecl {
+    name := `OpicaAttempt.result, levelParams := levels,
+    type := resultInfo.type, value := proof}
+  checkResult `OpicaAttempt.result resultInfo.type
+    (forbidden ++ visited.map Name.toString) prefixes writeMembers
+
 def exportFrozenTarget (targetName : Name) (kind : String) : CommandElabM Unit := do
   exportTarget targetName kind
 

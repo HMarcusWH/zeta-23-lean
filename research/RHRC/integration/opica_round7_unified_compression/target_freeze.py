@@ -44,7 +44,7 @@ def freeze(graph,epoch,target):
             "target":spec.to_dict(),"constant_table":table,"budget":budget.to_dict(),
             "expected_expression":expected["type_expression"],"statement_digest":digest(expected),
             "eligibility":"FROZEN_BY_REVIEWED_POLICY_REQUIRES_COMPILER_TYPE_REPLAY",
-            "reduction":reduction,"comparison":"BASELINE_RECONSTRUCTION" if kind=="type" else "NEW_CONDITIONAL_NO_BASELINE"}
+            "reduction":reduction,"comparison":"BASELINE_RECONSTRUCTION" if kind=="type" else "NEW_PROPOSITION_NO_BASELINE"}
     statements=[{"declaration":r["name"],"module":r["module"],"type_expression":r["type_expression"],
                  "type_sha256":r["type_sha256"]} for r in admitted]
     return record,SimpleNamespace(statements=statements),grammar,budget,contacts,route(root,target,contacts,graph)

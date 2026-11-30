@@ -10,8 +10,8 @@ from .journal_adapter import replay
 from .dependency_graph import Graph
 
 REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","discovery","governed-search","alternate-kernel"}
-STOCK_REPLAY = {"STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION"}
-COMPLETE_OUTCOME = STOCK_REPLAY | {"NO_MATCH_IN_GRAMMAR"}
+STOCK_REPLAY = {"STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}
+COMPLETE_OUTCOME = STOCK_REPLAY | {"NO_MATCH_IN_GRAMMAR","SCOPED_APPLICATION_REJECTED"}
 
 def execution_disposition(expected,actual,qualified):
     require(set(actual)<=set(expected),"unexpected execution lane")
@@ -74,7 +74,7 @@ def harvest(products,executions,alternate,out):
         k=(row["target"],row["candidate"]);base=by_candidate.get(k)
         require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"],
                 "alternate receipt does not bind actual replay")
-        if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION","PROVED_NEW_CONDITIONAL"}:
+        if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION","PROVED_NEW_CONDITIONAL","PROVED_NEW_PROPOSITION","PROVED_ALTERNATIVE_TERMINAL_CANDIDATE"}:
             qualified.append(row)
     hist=load(products/"ROUND7_STATUS.json")["historical_receipts"]
     gates={"SOURCE_SCOPE":"REQUIRES_FINAL_SOURCE_RECEIPT",
