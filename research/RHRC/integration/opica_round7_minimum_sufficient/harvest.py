@@ -7,6 +7,8 @@ from .benchmark import trial_keys,measurement
 from .dispositions_v2 import complete_search,summarize
 from .evidence_v2 import verify_attempts,reference_measure,cell_disposition,verify_lane_provider
 from .compiler import check_graph
+from .execution_context_v4 import reconcile_conditions,accounted,verify_context
+from .ordinary_audit_v4 import reconcile_ordinary
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.common import identity,load,loads,require,write,sha,digest,canonical,safe_output
 from ..opica_round7_unified_compression.transport import verify,seal
@@ -42,7 +44,7 @@ def proof(folder,row,graph=None,reference=None,providers=()):
 def collect(root,out):
     out=safe_output(out);gates={k:{"status":"OPEN"} for k in read("ACCEPTANCE.json")["required"]}
     errors=[];target_rows={};cells={};bench={};proofs=[];waves=[];contacts=None;corpus=None;historical=None
-    cell_ok={};bench_ok={};graph=None;reference=None;lane_rows={};providers=[]
+    cell_ok={};bench_ok={};graph=None;reference=None;lane_folders={};ordinary_origins={}
     graph_copy=out/"working-harvest.sqlite"
     try:
         ep=check_graph(root/"graph")
@@ -58,15 +60,16 @@ def collect(root,out):
         try:
             if (folder/"MSM_LANE.json").is_file():
                 q=checked(folder,"MSM_LANE.json")
-                for r in q["records"]:
-                    require(r["id"] not in lane_rows,"duplicate target")
-                    lane_rows[r["id"]]=(folder/"targets"/r["id"],r)
+                require(q["lane"] not in lane_folders,"duplicate ordinary lane")
+                lane_folders[q["lane"]]=(folder,q)
             elif (folder/"MSM_ABLATION_PARTITION.json").is_file():
                 q=checked(folder,"MSM_ABLATION_PARTITION.json")
                 for r in q["records"]:
                     cid=r["cell"]["id"];require(cid not in cells,"duplicate cell")
                     if (folder/cid).is_dir():
                         require(graph is not None and reference is not None,"ablation graph unavailable")
+                        from .ablation import cell_target
+                        verify_context(r["result"],cell_target(r["cell"]),[])
                         p=proof(folder/cid,r["result"],graph,reference)
                         if p:proofs.append(p)
                     else:require(not complete_search(r["result"]) and r["result"]["status"]!="QUALIFIED_EXACT_PROPOSITION","completed ablation artifact absent")
@@ -82,6 +85,7 @@ def collect(root,out):
                         work=folder/(str(r["rep"])+"-"+r["cache"])
                         require(r["result"]["id"]=="benchmark-"+r["target"] and r["status"]==r["result"]["status"],
                                 "benchmark trial target differs")
+                        verify_context(r["result"],r["result"]["target"],[])
                         proof(work/"trial",r["result"],graph)
                         actual=measurement(work,r["result"])
                         require(actual==r["measurements"] and actual["trial_elapsed_ms"]==r["elapsed_ms"],
@@ -103,29 +107,12 @@ def collect(root,out):
                         set(r["types"])=={x["root"] for x in targets()},"independent definition denominator differs")
                 accept("MSM_S1_TYPES",sha(folder/"MSM_GRAPH_RECEIPT.json"))
         except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":folder.name,"reason":str(exc)[:1500]})
-    # Ordinary lanes have named providers which are not present in the base
-    # compiler graph. Reconcile them in dependency order on a disposable copy.
+    # Reconstruct each ordinary lane on its own pristine graph; only its
+    # independently verified predecessors are imported into composition.
     try:
         require(graph is not None,"independent target graph unavailable")
-        wanted={t["id"]:t for t in targets()}
-        pending=dict(lane_rows)
-        while pending:
-            ready=[]
-            for key,(folder,row) in pending.items():
-                require(key in wanted and row["target"]==wanted[key],"unreviewed lane target")
-                plan=load(folder/"FROZEN_PLAN.json") if (folder/"FROZEN_PLAN.json").is_file() else {}
-                f=plan.get("frozen",{})
-                donors={r["declaration"] for r in f.get("constant_table",[]) if r["declaration"].startswith("R8Provider_")}
-                if donors<={p["declaration"] for p in providers}:ready.append(key)
-            require(ready,"unverified named supplier or dependency cycle")
-            for key in sorted(ready):
-                folder,row=pending.pop(key)
-                if folder.is_dir():
-                    p=proof(folder,row,graph,providers=providers)
-                    if p:proofs.append(p)
-                    if row.get("provider"):providers.append(verify_lane_provider(folder,row,graph,providers))
-                else:require(not complete_search(row) and row["status"]!="QUALIFIED_EXACT_PROPOSITION","completed target artifact absent")
-                target_rows[key]=row
+        target_rows,ordinary_proofs,ordinary_origins=reconcile_ordinary(root/"graph/graph.sqlite",lane_folders,proof)
+        proofs.extend(ordinary_proofs)
     except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":"ordinary-lane-reconciliation","reason":str(exc)[:1500]})
     finally:
         if graph is not None:graph.db.close()
@@ -140,10 +127,12 @@ def collect(root,out):
         "MSM_SCIENTIFIC_HARVEST":"Independent post-green review and claim admission required"}.items():
         if gates[key]["status"]=="OPEN":gates[key]["reason"]=reason
     wanted={r["id"]:r for r in targets()};require(set(target_rows)<=set(wanted),"unreviewed target")
+    target_accounting=reconcile_conditions(target_rows,wanted)
+    write(out/"MSM_CONDITIONAL_EXECUTION.json",{"records":target_accounting,"claims":OPEN})
     results=[target_rows.get(k,{"id":k,"status":"NOT_EXECUTED_OR_ARTIFACT_MISSING"}) for k in wanted]
     s1=[*read("TARGETS.json")["mandatory_s1"],"s1-composed-rh"]
-    if all(k in target_rows and complete_search(target_rows[k]) for k in s1):
-        accept("MSM_S1_CAMPAIGN","complete bounded execution of five separate goals and terminal composition")
+    if all(k in target_accounting and accounted(target_accounting[k]) for k in s1):
+        accept("MSM_S1_CAMPAIGN","bounded execution and independently reconciled conditional downstream dispositions; no proof implied")
     if corpus and corpus["complete"]:accept("MSM_CORPUS","all required source bytes indexed")
     if corpus and contacts and historical:
         binding=all(x["corpus_manifest_sha256"]==corpus["manifest_sha256"] and
@@ -178,7 +167,7 @@ def collect(root,out):
     # They remain OPEN, never manufacture a proof or hold archival transport hostage.
     execution_gates=set(gates)-{"MSM_DURABLE_EVIDENCE","MSM_SCIENTIFIC_HARVEST","MSM_EXTRACTION"}
     missing_targets=sorted(set(wanted)-set(target_rows))
-    incomplete_targets=sorted(k for k,r in target_rows.items() if not complete_search(r))
+    incomplete_targets=sorted(k for k in target_rows if not accounted(target_accounting[k]))
     complete=(not errors and not missing_targets and not incomplete_targets and set(cells)==set(cell_policy)
               and set(bench)==set(trial_keys()) and required_jobs<=set(upstream)
               and all(upstream[k]["result"]=="success" for k in required_jobs)

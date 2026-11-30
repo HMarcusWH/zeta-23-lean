@@ -27,6 +27,18 @@ def verify_attempts(folder,row,graph=None,reference=None,providers=()):
                 and statement["type_expression"]==f["expected_expression"]
                 and f["target_policy"]==row["target"] and spec["target_id"]==row["id"],
                 "independent exact target identity differs")
+        from .freeze import menu
+        # Freeze again against the actual independent graph and provider
+        # population. Retrieval's operational stop remains a separate receipt.
+        ablation=f.get("ablation")
+        if ablation and reference is not None and "pressure" not in reference:
+            from ..opica_round7_unified_compression.provenance import first_donor_edges
+            reference={**reference,"pressure":sorted({x["to"] for x in first_donor_edges(graph,reference["root"])})}
+        frozen=menu(graph,f["epoch"],row["target"],providers,
+                    ablation["cell"] if ablation else None,reference,f.get("projected_native_modules"))
+        require(frozen=={k:v for k,v in p.items() if k not in
+                         {"candidates","bounded_menu_complete","provenance","kernel_qualification","independent_replay_sha256"}},
+                "independently frozen donor menu differs")
         schedule=qualification_schedule(p)
         require(load(folder/"QUALIFICATION_SCHEDULE.json")==schedule==row["qualification_schedule"]
                 and row["retrieved_candidates"]==schedule["retrieved"]

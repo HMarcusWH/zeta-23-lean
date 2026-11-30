@@ -48,9 +48,9 @@ def forbidden(graph,target,providers,scope):
     permitted=set(target.get("prerequisites",[]))
     # Materialized but not yet admitted wave providers must not leak via the
     # ordinary compiler atlas. They become visible only in the next wave.
-    available={r["declaration"] for r in providers}
-    names.update(n for n, in graph.db.execute("SELECT name FROM node WHERE module LIKE 'R8Provider_%'")
-                 if n not in available)
+    available_modules={r["module"] for r in providers}
+    names.update(n for n,m in graph.db.execute("SELECT name,module FROM node WHERE substr(module,1,11)='R8Provider_'")
+                 if m not in available_modules)
     for r in providers:
         # Only the reviewed composition may use a terminal-producing conditional.
         if r["target"]==target["id"] or r.get("calibration") and scope!="canary" or r.get("terminal_candidate") and r["target"] not in permitted:
