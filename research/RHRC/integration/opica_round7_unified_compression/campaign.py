@@ -123,56 +123,24 @@ def shared_core(graph,out):
     return result
 
 def discover(graph,epoch):
-    from ..opica_composition.contracts import TargetSpec,GrammarProfile,SearchBudget,PER_ATTEMPT_GATES
+    from .target_freeze import base_targets,freeze
     from ..opica_composition.composition_search import retrieve
-    from ..opica_composition.executor import lean_name
-    from ..opica_composition.canonical import ContractError
-    config=load(HERE/"TARGETS.json");budget_config=load(HERE/"SEARCH_BUDGETS.json")
-    names=[r[0] for r in graph.db.execute("SELECT name FROM node")]
-    forbidden=set(config["forbidden_exact"])|{n for n in names if any(n.startswith(p) for p in config["forbidden_prefixes"])}
-    # All unavailable dependencies and nonstandard axioms exclude affected
-    # candidates, including indirect aliases. This is a discovery filter, not
-    # an independent kernel qualification or complete semantic RH detector.
-    globally_excluded=graph.excluded()|graph.reverse(forbidden)
-    all_contacts=[];frontier=[];results=[]
-    for target in config["targets"]:
-        root=target["root"];expected=graph.statement(root)
-        if expected is None:
+    from ..opica_composition.contracts import TargetSpec
+    contacts=[];frontier=[];results=[]
+    for target in base_targets():
+        if graph.statement(target["root"]) is None:
             results.append({"id":target["id"],"status":"MISSING_TARGET_TYPE"});continue
-        banned={root,target["exclude_supplier"]}|forbidden
-        excluded=globally_excluded|graph.reverse({root,target["exclude_supplier"]})
-        contacts=[];admitted=[]
-        limit=budget_config["maximum_candidate_menu"]
-        for name,module,score in graph.ranked_contacts(root,limit*8):
-            typ=graph.statement(name)
-            eligible=(local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))
-                      and name not in excluded and typ is not None and set(typ["axioms"])<=AXIOMS)
-            if eligible:
-                try: lean_name(name); lean_name(module)
-                except ContractError: eligible=False
-            row={"target":target["id"],"name":name,"module":module,"overlapping_type_constants":score,
-                 "disposition":"ELIGIBLE_FOR_RETRIEVAL" if eligible else "EXCLUDED_OR_INCOMPLETE",
-                 "authority":"HEURISTIC_CONTACT_NOT_THEOREM"}
-            contacts.append(row)
-            if eligible and len(admitted)<limit:
-                admitted.append({"declaration":name,"module":module,"type_expression":typ["type_expression"],
-                                 "type_sha256":typ["type_sha256"]})
-        all_contacts.extend(contacts)
-        cid={digest({"epoch":epoch,"target":target["id"],"name":r["declaration"],"module":r["module"]}):r["declaration"] for r in admitted}
-        spec=TargetSpec(target["id"],root,expected["module"],expected["type_sha256"],cid,sorted(AXIOMS),
-                        sorted({expected["module"],*(r["module"] for r in admitted)}),list(PER_ATTEMPT_GATES),"type",sorted(banned))
-        grammar=GrammarProfile(sorted(banned),[])
-        budget=SearchBudget(**budget_config["search"])
-        candidates,complete,provenance=retrieve(SimpleNamespace(statements=admitted),spec,grammar,budget,expected["type_expression"])
+        frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target)
+        spec=TargetSpec.from_dict(frozen["target"])
+        proposed,complete,provenance=retrieve(inventory,spec,grammar,budget,frozen["expected_expression"])
+        contacts.extend({"target":target["id"],**r} for r in rows_)
+        frontier.append(route_)
         results.append({"id":target["id"],"status":"DISCOVERY_RETRIEVAL_ONLY",
-                        "target_type_sha256":expected["type_sha256"],"target_review":"PENDING_INDEPENDENT_FREEZE",
-                        "menu_count":len(admitted),"menu":sorted(cid.items()),"target":spec.to_dict(),
-                        "candidates":candidates,"bounded_menu_complete":complete,"provenance":provenance,
-                        "kernel_qualification":"NOT_EXECUTED"})
-        frontier.append({"target":target["id"],"open_obligation":target["exclude_supplier"],
-                         "candidate_contacts":sum(x["disposition"]=="ELIGIBLE_FOR_RETRIEVAL" for x in contacts),
-                         "plans":len(candidates),"phase":"DISCOVERY","proof_authority":False})
-    return all_contacts,frontier,results
+                        "target_type_sha256":spec.expected_type_hash,"target":spec.to_dict(),
+                        "frozen":frozen,"freeze_sha256":digest(frozen),
+                        "candidates":proposed,"bounded_menu_complete":complete,
+                        "provenance":provenance,"kernel_qualification":"NOT_EXECUTED"})
+    return contacts,frontier,results
 
 def run(inputs,out,history):
     out=safe_output(out);graph=Graph(out/"graph.sqlite")
@@ -195,7 +163,7 @@ def run(inputs,out,history):
             for r in contacts:stream.write(canonical(r))
         write(out/"OOL_DISCOVERY_FRONTIER.json",frontier)
         write(out/"CAMPAIGN_RESULTS.json",results)
-        write(out/"FALSIFICATION_LEDGER.json",{"excluded_contacts":[r for r in contacts if r["disposition"]!="ELIGIBLE_FOR_RETRIEVAL"],
+        write(out/"FALSIFICATION_LEDGER.json",{"excluded_contacts":[r for r in contacts if not r["eligible"]],
                "historical_controls":["U/F/E equivalence","empty predecessor","rate squaring","post-202 parity gap","post-214 sign indefiniteness","K3 finite scope"],
                "scientific_replay":"PENDING","proof_acceptance":False})
         write(out/"QUALIFIED_COMPOSITIONS.json",{"compositions":[],"status":"NOT_QUALIFIED"})

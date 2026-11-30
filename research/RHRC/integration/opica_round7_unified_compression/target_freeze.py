@@ -1,0 +1,49 @@
+"""Deterministic target/menu freeze under the sealed R7 reconstruction policy."""
+from __future__ import annotations
+from types import SimpleNamespace
+from .common import HERE,AXIOMS,digest,load,require
+from ..opica_composition.contracts import TargetSpec,GrammarProfile,SearchBudget,PER_ATTEMPT_GATES
+from ..opica_composition.executor import CALIBRATION_GOLD
+from research.RHRC.ffbbp.unified_compression import select
+from research.RHRC.ool.unified_discovery_frontier import route
+
+def forbidden_names(graph):
+    policy=load(HERE/"TARGETS.json")
+    names=[r[0] for r in graph.db.execute("SELECT name FROM node")]
+    # Do not assume a namespace is a proof identity. Reverse closure also
+    # excludes aliases, and the compiler checks unconditional RH types.
+    return (set(policy["forbidden_exact"])|set(CALIBRATION_GOLD)|
+            {n for n in names if any(n.startswith(p) for p in policy["forbidden_prefixes"])})
+
+def base_targets():
+    doc=load(HERE/"TARGETS.json")
+    require(doc["status"]=="FROZEN_ROOT_RECONSTRUCTION_POLICY","unfrozen target policy")
+    return doc["targets"]
+
+def freeze(graph,epoch,target):
+    approved={r["id"]:r for r in base_targets()}
+    require(approved.get(target["id"])==target,"target outside reviewed reconstruction policy")
+    root=target["root"];expected=graph.statement(root)
+    require(expected is not None and graph.origin(root) is not None,"missing target type")
+    require(set(expected["axioms"])<=AXIOMS,"target baseline has unadmitted axiom")
+    forbidden=forbidden_names(graph)|{root,target["exclude_supplier"]}
+    exclusions=graph.excluded()|graph.reverse(forbidden)
+    config=load(HERE/"SEARCH_BUDGETS.json")
+    contacts,admitted,reduction=select(graph,root,exclusions,config["maximum_candidate_menu"])
+    table=[{"id":digest({"epoch":epoch,"target":target["id"],"name":r["name"],"module":r["module"]}),
+            "declaration":r["name"],"module":r["module"],"role":"constant"} for r in admitted]
+    table.sort(key=lambda r:r["id"])
+    spec=TargetSpec(target["id"],root,expected["module"],expected["type_sha256"],
+           {r["id"]:r["declaration"] for r in table},sorted(AXIOMS),
+           sorted({expected["module"],*(r["module"] for r in table)}),
+           list(PER_ATTEMPT_GATES),"type",sorted(forbidden))
+    grammar=GrammarProfile(sorted(forbidden),[])
+    budget=SearchBudget(**config["search"])
+    record={"schema":"OPICA_R7_FROZEN_MENU_V1","epoch":epoch,"target_policy":target,
+            "target":spec.to_dict(),"constant_table":table,"budget":budget.to_dict(),
+            "expected_expression":expected["type_expression"],"statement_digest":digest(expected),
+            "eligibility":"FROZEN_BY_REVIEWED_POLICY_REQUIRES_COMPILER_TYPE_REPLAY",
+            "reduction":reduction}
+    statements=[{"declaration":r["name"],"module":r["module"],"type_expression":r["type_expression"],
+                 "type_sha256":r["type_sha256"]} for r in admitted]
+    return record,SimpleNamespace(statements=statements),grammar,budget,contacts,route(root,target,contacts,graph)

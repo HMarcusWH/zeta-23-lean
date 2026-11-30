@@ -1,0 +1,89 @@
+import Zeta23.RHRC.OpicaComposition.Elaborate
+import Zeta23.RHRC.OpicaComposition.Export
+import Zeta23.OPICANativeTerminal.AuditCore
+
+/-! Audit-only R7 evaluator. The restricted plan codec/elaborator is the
+historical OPICA implementation. The successor performs the full structural
+closure audit instead of the historical 100,000-node type/value traversal.
+Only evaluator-generated data and reviewed target constants enter commands. -/
+open Lean Elab Command Meta
+open Zeta23.RHRC.OpicaComposition
+
+namespace OPICAUnifiedR7.Candidate
+
+private def json (s : String) : CommandElabM Json := ofExcept (Json.parse s)
+private def sortedNames (xs : List Name) : Json :=
+  toJson ((xs.map Name.toString).mergeSort (· < ·))
+
+private def checkResult (n : Name) (target : Expr) (forbidden : Array String)
+    (prefixes : Array String) : CommandElabM Unit := do
+  let env := (← getEnv).setExporting false
+  let some info := env.find? n | throwError "candidate missing"
+  liftTermElabM do
+    check (mkConst n (info.levelParams.map Level.param))
+    unless ← isDefEq info.type target do throwError "candidate type differs"
+  let axioms ← Lean.collectAxioms n
+  for ax in axioms do
+    unless OPICANativeTerminalAudit.allowedAxiom ax do
+      throwError "R7 forbidden axiom {ax}"
+  let members ← liftTermElabM (OPICANativeTerminalAudit.closure n)
+  for member in members do
+    let name := member.toString
+    if member != n then
+      if forbidden.contains name || prefixes.any (fun p => name.startsWith p) then
+        throwError "R7 forbidden transitive dependency {member}"
+      let some c := env.find? member | throwError "R7 absent dependency {member}"
+      if let .axiomInfo _ := c then
+        unless OPICANativeTerminalAudit.allowedAxiom member do
+          throwError "R7 forbidden structural axiom {member}"
+      if env.contains (Name.mkSimple "RiemannHypothesis") then
+        let isRH ← liftTermElabM (Meta.withNewMCtxDepth
+          (Meta.isDefEq c.type (mkConst (Name.mkSimple "RiemannHypothesis"))))
+        if isRH then throwError "R7 hidden unconditional RH dependency {member}"
+  let some value := info.value? (allowOpaque := true) | throwError "R7 proof absent"
+  let dag ← liftIO <| OpicaTypeExprExport.exportType info.type
+  let proof ← liftIO <| OpicaTypeExprExport.exportType value
+  let row := Json.mkObj [
+    ("schema", .str "OPICA_R7_CANDIDATE_V1"),
+    ("name", .str n.toString),
+    ("type_expression", ← ofExcept (Json.parse dag)),
+    ("proof_expression", ← ofExcept (Json.parse proof)),
+    ("axioms", sortedNames axioms.toList),
+    ("count", toJson members.size),
+    ("type_refs", sortedNames info.type.getUsedConstantsAsSet.toList),
+    ("value_refs", sortedNames value.getUsedConstantsAsSet.toList),
+    ("structural_refs", sortedNames (OPICANativeTerminalAudit.structural info))]
+  let payload := row.compress
+  if payload.utf8ByteSize > 7000000 then throwError "RESOURCE_EXHAUSTED: candidate expression export"
+  liftIO <| IO.println ("R7_CANDIDATE\t" ++ payload)
+
+/-- Stock kernel checks addDecl before any result is emitted. -/
+def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : String) :
+    CommandElabM Unit := do
+  let p ← ofExcept (parsePlan (← json plan))
+  let constants ← ofExcept (parseConstants (← json table))
+  let forbidden ← ofExcept (fromJson? (α := Array String) (← json denied))
+  let prefixes ← ofExcept (fromJson? (α := Array String) (← json deniedPrefixes))
+  let (target, proof) ← liftTermElabM do
+    let t ← expectedTarget targetName kind
+    let proof ← elaborateClosed constants p t
+    return (t, proof)
+  let targetInfo ← getConstInfo targetName
+  liftTermElabM <| addDecl <| .thmDecl {
+    name := `OpicaAttempt.result, levelParams := targetInfo.levelParams,
+    type := target, value := proof}
+  checkResult `OpicaAttempt.result target forbidden prefixes
+
+/-- Import a freshly rebuilt attempt, check its exact type independently and
+re-audit its real proof, not an alleged receipt. -/
+def runConsumer (targetName : Name) (kind denied deniedPrefixes : String) :
+    CommandElabM Unit := do
+  let target ← liftTermElabM (expectedTarget targetName kind)
+  let forbidden ← ofExcept (fromJson? (α := Array String) (← json denied))
+  let prefixes ← ofExcept (fromJson? (α := Array String) (← json deniedPrefixes))
+  checkResult `OpicaAttempt.result target forbidden prefixes
+
+def exportFrozenTarget (targetName : Name) (kind : String) : CommandElabM Unit := do
+  exportTarget targetName kind
+
+end OPICAUnifiedR7.Candidate

@@ -1,0 +1,183 @@
+"""Autonomous bounded R7 execution using the existing isolated OPICA worker.
+
+Plans are data. Targets and menus are reproduced from the sealed policy, never
+approved by a proposal. Compiler acceptance and complete closure checks are
+separate from alternate-kernel qualification and project admission.
+"""
+from __future__ import annotations
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+from .common import HERE, REPO, AXIOMS, EDGES, digest, identity, load, loads, require, safe_output, sha, write, canonical
+from .dependency_graph import Graph
+from .target_freeze import base_targets,freeze
+from ..opica_composition.contracts import TargetSpec,WorkerConfig,SearchBudget
+from ..opica_composition.executor import lean_name,lean_string,run_worker,worker_capability,worker_environment
+from ..opica_composition.inventory import expression_hash
+from ..opica_composition.proposals import validate_plan,used_constant_ids
+from ..opica_composition.canonical import ContractError
+
+def worker_config(stage,budget):
+    prefix=Path(subprocess.check_output(["lean","--print-prefix"],cwd=stage,text=True).strip()).resolve()
+    paths=[str((stage/Path(x)).resolve()) for x in subprocess.check_output(
+        ["lake","env","printenv","LEAN_PATH"],cwd=stage,text=True).strip().split(os.pathsep) if x]
+    require(paths and all(Path(x).is_dir() for x in paths),"invalid worker import paths")
+    data={k:v for k,v in budget.to_dict().items() if k!="schema"}
+    return WorkerConfig(str(prefix/"bin/lean"),str(prefix),list(dict.fromkeys(paths)),production=True,budget=data)
+
+def lean_json(x):
+    return lean_string(canonical(x).decode().rstrip("\n"))
+
+def source(frozen,plan,*,consumer=False):
+    target=TargetSpec.from_dict(frozen["target"])
+    validate_plan(plan,SearchBudget.from_dict(frozen["budget"]))
+    require(set(used_constant_ids(plan))<=set(target.allowed_constants),"plan escaped frozen menu")
+    imports=target.imports
+    for n in imports:lean_name(n)
+    lean_name(target.declaration)
+    table=frozen["constant_table"]
+    require({r["id"]:r["declaration"] for r in table}==target.allowed_constants,"constant table drift")
+    for r in table:lean_name(r["declaration"]);lean_name(r["module"])
+    prefixes=load(HERE/"TARGETS.json")["forbidden_prefixes"]
+    args="`"+target.declaration+" "+lean_string(target.target_kind)
+    if consumer:
+        return ("import OpicaAttempt\nimport CandidateAudit\nrun_cmd OPICAUnifiedR7.Candidate.runConsumer "
+            +args+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+"\n")
+    return ("".join("import "+n+"\n" for n in imports)+"import CandidateAudit\n"
+            +"run_cmd OPICAUnifiedR7.Candidate.runAttempt "+args+" "+lean_json(plan)+" "
+            +lean_json(table)+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+"\n")
+
+def checked_run(worker,output,filename,body,budget,marker):
+    (output/filename).write_text(body,encoding="utf-8",newline="\n")
+    native=run_worker(worker,output,filename,filename.removesuffix(".lean")+".olean",budget)
+    if native["exit_code"]!=0 or native["resource_status"]:
+        return {"status":"RESOURCE_EXHAUSTED" if native["resource_status"] else "TYPE_OR_ENVIRONMENT_REJECTED","native":native}
+    values=[]
+    with (output/(filename+".log")).open("rb") as stream:
+        for line in stream:
+            if line.startswith(marker+b"\t"):
+                values.append(loads(line.split(b"\t",1)[1]))
+    require(len(values)==1 and (output/(filename.removesuffix(".lean")+".olean")).is_file(),
+            "missing actual compiler result")
+    return {"status":"STOCK_KERNEL_PASS","native":native,"result":values[0]}
+
+def full_closure(graph,record,frozen):
+    require(record["schema"]=="OPICA_R7_CANDIDATE_V1" and record["name"]=="OpicaAttempt.result","wrong result identity")
+    target=TargetSpec.from_dict(frozen["target"])
+    require(expression_hash(record["type_expression"])==target.expected_type_hash
+            and set(record["axioms"])<=AXIOMS,"candidate type/axioms differ")
+    expression_hash(record["proof_expression"])
+    members=set()
+    for channel in EDGES:
+        for n in record[channel]:
+            require(graph.origin(n) is not None,"unexported candidate dependency: "+n)
+            members.update(graph.closure(n))
+    require(graph.check_closed(members),"candidate closure incomplete")
+    denied=set(target.forbidden_constants)
+    prefixes=load(HERE/"TARGETS.json")["forbidden_prefixes"]
+    require(not members&denied and not any(n.startswith(p) for n in members for p in prefixes),
+            "forbidden transitive proof dependency")
+    require(len(members)+1==record["count"],"compiler closure and indexed closure disagree")
+    baseline=graph.closure(target.declaration)
+    require(graph.check_closed(baseline),"incomplete comparable baseline")
+    return {"baseline_count":len(baseline),"candidate_count":len(members)+1,
+            "removed":sorted(baseline-{target.declaration}-members),
+            "added":sorted(members-baseline),"strict_reduction":len(members)+1<len(baseline),
+            "candidate_membership_sha256":digest(sorted(members))}
+
+def run(stage,stage_receipt,products,out,tmpfs,lane):
+    stage=stage.resolve();out=safe_output(out);tmpfs=tmpfs.resolve()
+    frozen_epoch=load(products/"EPOCH_MANIFEST.json")
+    receipt=load(stage_receipt)
+    require(frozen_epoch["head"]==identity()["head"] and frozen_epoch["tree"]==identity()["tree"]
+            and frozen_epoch["effective_source_digest"]==digest(receipt["files"]),"execution stage differs from compiler atlas")
+    graph=Graph(products/"graph.sqlite",existing=True)
+    results=load(products/"CAMPAIGN_RESULTS.json")
+    policies={r["id"]:r for r in base_targets()}
+    selected=[p for p in results if p["id"]==lane] if lane!="all" else results
+    require(selected,"unknown research lane")
+    config=load(HERE/"SEARCH_BUDGETS.json")
+    deadline=time.monotonic()+config["qualification_seconds"]
+    outcomes=[];attempts=0
+    try:
+        for plan_record in selected:
+            task=plan_record["id"]
+            if "frozen" not in plan_record:
+                outcomes.append({"target":task,"status":"BLOCKED_TARGET_EXPORT"});continue
+            recomputed,_,_,budget,_,_=freeze(graph,frozen_epoch,policies[task])
+            require(digest(recomputed)==plan_record["freeze_sha256"] and recomputed==plan_record["frozen"],
+                    "menu recomputation differs")
+            frozen=recomputed;target=TargetSpec.from_dict(frozen["target"])
+            worker=worker_config(stage,budget);worker_capability(worker)
+            env_before=worker_environment(worker)
+            write(out/f"{task}-freeze.json",{"frozen":frozen,"worker":env_before})
+            # The independent compiler type export happens before any plan
+            # executes, so the proposer never chooses its own goal.
+            scratch=tmpfs/task;scratch.mkdir(exist_ok=False)
+            freeze_dir=scratch/"freeze";freeze_dir.mkdir()
+            frozen_source="import "+lean_name(target.module)+"\nimport CandidateAudit\nrun_cmd OPICAUnifiedR7.Candidate.exportFrozenTarget `"+lean_name(target.declaration)+" "+lean_string(target.target_kind)+"\n"
+            frozen_result=checked_run(worker,freeze_dir,"TargetFreeze.lean",frozen_source,budget,b"OPICA_TARGET")
+            shutil.copytree(freeze_dir,out/f"{task}-type-freeze")
+            if frozen_result["status"]!="STOCK_KERNEL_PASS" or expression_hash(frozen_result["result"])!=target.expected_type_hash:
+                outcomes.append({"target":task,"status":"BLOCKED_INDEPENDENT_TYPE_FREEZE"});continue
+            candidates=plan_record["candidates"]
+            if not candidates:
+                outcomes.append({"target":task,"status":"NO_MATCH_IN_GRAMMAR" if plan_record["bounded_menu_complete"] else "RESOURCE_EXHAUSTED",
+                                 "scope":"BOUNDED_RETRIEVAL_ONLY","provenance":plan_record["provenance"]});continue
+            for i,candidate in enumerate(candidates):
+                if i>=config["maximum_attempts_per_target"] or time.monotonic()+budget.wall_seconds*3+60>=deadline:
+                    outcomes.append({"target":task,"status":"DEADLINE_OR_ATTEMPT_BUDGET","remaining":len(candidates)-i});break
+                attempts+=1
+                cid=candidate["action_id"];plan=candidate["term_plan"]
+                item={"target":task,"candidate":cid,"plan":plan,"freeze_sha256":digest(frozen)}
+                work=scratch/f"attempt-{i:04d}";work.mkdir()
+                try:
+                    body=source(frozen,plan)
+                    first=work/"producer";first.mkdir()
+                    result=checked_run(worker,first,"OpicaAttempt.lean",body,budget,b"R7_CANDIDATE")
+                    item["producer_status"]=result["status"]
+                    if result["status"]!="STOCK_KERNEL_PASS":
+                        item["status"]=result["status"]
+                    else:
+                        # Fresh worker process and fresh output; no inherited
+                        # candidate .olean. A third process imports this result.
+                        second=work/"independent";second.mkdir()
+                        replay=checked_run(worker,second,"OpicaAttempt.lean",body,budget,b"R7_CANDIDATE")
+                        item["independent_status"]=replay["status"]
+                        if replay["status"]!="STOCK_KERNEL_PASS":
+                            item["status"]="BLOCKED_INDEPENDENT_REPLAY"
+                        else:
+                            require(result["result"]==replay["result"],"independent proof export differs")
+                            consumer=checked_run(worker,second,"OpicaConsumer.lean",source(frozen,plan,consumer=True),budget,b"R7_CANDIDATE")
+                            require(consumer["status"]=="STOCK_KERNEL_PASS" and consumer["result"]==replay["result"],
+                                    "independent expected-type consumer differs")
+                            compare=full_closure(graph,replay["result"],frozen)
+                            item["closure"]={k:v for k,v in compare.items() if k not in {"removed","added"}}
+                            write(work/"closure.json",compare)
+                            item["status"]="STOCK_REPLAY_COMPRESSED_CANDIDATE" if compare["strict_reduction"] else "STOCK_REPLAY_NO_COMPRESSION"
+                            item["alternate_kernel"]="PENDING"
+                            item["proof_acceptance"]=False
+                    require(worker_environment(worker)==env_before,"worker imports changed")
+                except (ValueError,OSError,KeyError,ContractError,subprocess.SubprocessError) as exc:
+                    item["status"]="UNRESOLVED_OR_REJECTED";item["reason"]=str(exc)[:1200]
+                # Every outcome is durably checkpointed before reclaiming tmpfs.
+                artifact=out/f"{task}-attempt-{i:04d}"
+                shutil.copytree(work,artifact)
+                item["artifact"]=artifact.name
+                write(artifact/"result.json",item)
+                outcomes.append(item)
+                shutil.rmtree(work)
+            shutil.rmtree(scratch)
+    finally:
+        graph.db.close()
+        write(out/"EXECUTION_RESULTS.json",{"schema":"OPICA_R7_EXECUTION_V1","epoch":frozen_epoch,
+             "lane":lane,"attempts":attempts,"outcomes":outcomes,"accepted_compressions":[],
+             "project_admission":"OPEN","alternate_kernel_required":True})
+if __name__=="__main__":
+    ap=argparse.ArgumentParser()
+    for key in ("stage","stage_receipt","products","out","tmpfs"):ap.add_argument(key,type=Path)
+    ap.add_argument("lane");a=ap.parse_args();run(a.stage,a.stage_receipt,a.products,a.out,a.tmpfs,a.lane)
