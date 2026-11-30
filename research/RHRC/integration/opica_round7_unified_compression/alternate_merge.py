@@ -12,7 +12,8 @@ def merge(inputs,products,out):
         path=folder/"r7-alternate" if (folder/"r7-alternate").is_dir() else folder
         try:
             verify_first_generation(path);a=load(path/"ALTERNATE_RESULTS.json");g=a["group"]
-            require(type(g)is int and 0<=g<6 and g not in seen and a["epoch"]==epoch,"alternate group identity mismatch")
+            require(a.get("schema")=="OPICA_R7_ALTERNATE_RESULTS_V1" and a.get("RH")=="OPEN"
+                    and type(g)is int and 0<=g<6 and g not in seen and a["epoch"]==epoch,"alternate group identity mismatch")
             assigned={t for i,t in enumerate(ids) if i%6==g}
             require(set(a["assigned_targets"])==assigned,"alternate group denominator mismatch")
             local={(r["target"],r["candidate"]) for r in a["results"]}

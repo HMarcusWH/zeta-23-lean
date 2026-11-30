@@ -427,7 +427,8 @@ class V8ExecutionControls(unittest.TestCase):
             epoch={"head":"fixture"};write(products/"EPOCH_MANIFEST.json",epoch);write(products/"CAMPAIGN_RESULTS.json",[{"id":"a"}]);seal(products)
             inputs=root/"inputs";inputs.mkdir();group=inputs/"g0";group.mkdir()
             result={"target":"a","candidate":"c","status":"FIXTURE_ONLY"}
-            write(group/"ALTERNATE_RESULTS.json",{"epoch":epoch,"group":0,"assigned_targets":["a"],"results":[result],"rejected_executions":[]})
+            write(group/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","RH":"OPEN",
+                  "epoch":epoch,"group":0,"assigned_targets":["a"],"results":[result],"rejected_executions":[]})
             seal_first_generation(group);seal(group);merge(inputs,products,root/"merged");verify(root/"merged")
             self.assertEqual(load(root/"merged/ALTERNATE_RESULTS.json")["results"],[result])
             self.assertEqual(load(root/"merged/generations/RECURSIVE_GENERATIONS.json")["stopping_reason"],"PARTIAL_OR_BLOCKED_GENERATIONS")
@@ -448,6 +449,14 @@ class V8ExecutionControls(unittest.TestCase):
         self.assertEqual(len(load(HERE/"ACCEPTANCE.json")["required"]),15)
 
 class V9ReliabilityControls(unittest.TestCase):
+    def test_v9_scope_preserves_protected_math_and_old_seals(self):
+        from ..documentation_combined.round7_scope_v9 import check_tree,SELF,POLICY
+        fixture={"old.lean":("100644","blob","a"),"legacy.json":("100644","blob","b")}
+        final={**fixture,SELF:("100644","blob","c"),POLICY:("100644","blob","d")}
+        self.assertEqual(check_tree(fixture,final,{"legacy.json"}),set())
+        with self.assertRaises(ValueError):check_tree(fixture,{**final,"old.lean":("100644","blob","x")},{"legacy.json"})
+        with self.assertRaises(ValueError):check_tree(fixture,{k:v for k,v in final.items() if k!=POLICY},{"legacy.json"})
+
     def test_strict_phase_identity_and_source_chain(self):
         from .receipt_intake import phase_receipt
         from .common import sha

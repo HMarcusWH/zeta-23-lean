@@ -42,9 +42,31 @@
     "shared_source_and_inherited_source_match": true,
     "common_independent_audit_files_equal": true,
     "reported_v7_identity_mismatch": "NOT_REPRODUCED_ON_DOWNLOADED_PINNED_BYTES",
-    "authority": "HISTORICAL_BYTE_AUDIT_NOT_CURRENT_COMPILER_QUALIFICATION"
+    "authority": "HISTORICAL_BYTE_AUDIT_NOT_CURRENT_COMPILER_QUALIFICATION",
+    "strict_checker_environment_match": true,
+    "strict_checker_preflight_marker_match": true
   },
   "current_v8_run": 46424542104,
   "current_v8_observation": "PENDING_AT_REPAIR_INSPECTION",
-  "RH": "OPEN"
+  "RH": "OPEN",
+  "independent_compact_byte_recheck": {
+    "run": 46167574354,
+    "attempt": 1,
+    "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+    "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+    "roles": [
+      "source",
+      "common",
+      "independent",
+      "alternate-windows",
+      "alternate-displacement"
+    ],
+    "all_role_zip_digests_match": true,
+    "all_job_file_manifests_match": true,
+    "aggregate_role_links_match": true,
+    "shared_source_and_inherited_source_match": true,
+    "checker_preflight_and_command_match": true,
+    "independent_replay_markers_match": true,
+    "authority": "HISTORICAL_BYTE_AUDIT_NOT_CURRENT_COMPILER_QUALIFICATION"
+  }
 }

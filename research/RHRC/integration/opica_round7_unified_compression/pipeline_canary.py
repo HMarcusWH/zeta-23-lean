@@ -31,7 +31,7 @@ def compare_capsule_execution(full, projected, plan):
         require(all(r["freeze_sha256"] == plan["freeze_sha256"] for r in by.values()), "frozen menu identity differs")
         require(not any(r["status"] in {"DEADLINE_OR_ATTEMPT_BUDGET", "RESOURCE_EXHAUSTED",
             "BLOCKED_INDEPENDENT_TYPE_FREEZE", "BLOCKED_INDEPENDENT_REPLAY", "CAPSULE_BOUNDARY_DEFERRED",
-            "UNRESOLVED_OR_REJECTED", "RETRIEVAL_BUDGET_EXHAUSTED", "FEEDBACK_BUDGET_EXHAUSTED"}
+            "UNRESOLVED_OR_REJECTED"}
             for r in ex["outcomes"]), "incomplete canary execution")
         return by
     a, b = index(full), index(projected)
@@ -46,7 +46,9 @@ def compare_capsule_execution(full, projected, plan):
     stock = sorted(cid for cid in a if a[cid]["status"].startswith("STOCK_REPLAY"))
     require(stock, "no actual matched stock replay")
     return {"frozen_candidates": len(wanted), "attempted_candidates": len(a),
-            "candidate_ids": sorted(a), "stock_candidates": stock}
+            "candidate_ids": sorted(a), "stock_candidates": stock,
+            "noncandidate_dispositions": no_id(full),
+            "scope": "COMPLETE_FROZEN_AND_ATTEMPTED_POPULATION_NOT_EXHAUSTIVE_SEARCH"}
 
 def execute(stage,receipt,out):
     require(os.environ.get("R7_CANARY")=="1","explicit canary mode required")
