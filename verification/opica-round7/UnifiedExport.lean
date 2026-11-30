@@ -1,4 +1,5 @@
 import Lean
+import Lean.Meta
 import Lean.PrivateName
 import Lean.Util.FoldConsts
 import Zeta23.RHRC.OpicaTypeExprExport
@@ -54,6 +55,40 @@ private def needsValue : ConstantInfo → Bool
   | .thmInfo _ | .defnInfo _ | .opaqueInfo _ => true
   | _ => false
 
+private def emitType (n : Name) (c : ConstantInfo) (m : String) : CommandElabM Unit := do
+  try
+    let raw ← liftIO <| Zeta23.RHRC.OpicaTypeExprExport.exportType c.type
+    let dag ← match Json.parse raw with
+      | .ok d => pure d
+      | .error err => throwError "R7 DAG JSON: {err}"
+    let (binders, conclusion) ← liftTermElabM do
+      Meta.forallTelescope (outerType c.type) fun xs result => do
+        let mut rows := #[]
+        for i in [:xs.size] do
+          let d ← xs[i]!.fvarId!.getDecl
+          let cl ← Meta.isClass? d.type
+          rows := rows.push <| Json.mkObj [
+            ("position", toJson i), ("name", .str d.userName.toString),
+            ("binder_info", .str (binderKind d.binderInfo)),
+            ("domain_text", .str (← pretty d.type)),
+            ("domain_is_prop", .bool (← Meta.isProp d.type)),
+            ("typeclass_binder", .bool (d.binderInfo == .instImplicit)),
+            ("class_name", match cl with | some k => .str k.toString | none => .null)]
+        return (rows, ← pretty result)
+    let axs ← Lean.collectAxioms n
+    let row := Json.mkObj [
+      ("name", .str n.toString), ("module", .str m),
+      ("type_expression", dag), ("universe_parameters", toJson (c.levelParams.map Name.toString)),
+      ("outer_telescope", .arr binders), ("conclusion_text", .str conclusion),
+      ("axioms", names axs.toList)]
+    let payload := row.compress
+    if payload.utf8ByteSize > 8388608 then throwError "R7 atlas row exceeds byte budget"
+    liftIO <| IO.println ("R7_TYPE\t" ++ payload)
+  catch _ =>
+    liftIO <| IO.println ("R7_TYPE_FAILURE\t" ++ (Json.mkObj [
+      ("name", .str n.toString), ("module", .str m),
+      ("reason", .str "EXPORT_OR_RESOURCE_FAILURE")]).compress)
+
 /-- Complete local-module census with all three channels; optional public
 theorem type DAGs. Every row has its exact defining module and visibility.
 Missing values or serialization failures are explicit failures of coverage. -/
@@ -71,50 +106,69 @@ def exportModules (modules : Array String) (withTypes : Bool) : CommandElabM Uni
     let some m := origin env n | continue
     if requested.contains m then
       let v := c.value? (allowOpaque := true)
-      let public := !(n.isInternal || isPrivateName n)
+      let visible := !(n.isInternal || isPrivateName n)
       let row := Json.mkObj [
         ("name", .str n.toString), ("module", .str m),
-        ("kind", .str (kind c)), ("public", .bool public),
+        ("kind", .str (kind c)), ("public", .bool visible),
         ("value_complete", .bool (!needsValue c || v.isSome)),
         ("type_refs", names c.type.getUsedConstantsAsSet.toList),
         ("value_refs", names ((v.map (·.getUsedConstantsAsSet.toList)).getD [])),
         ("structural_refs", names (structural c))]
       liftIO <| IO.println ("R7_EDGE\t" ++ row.compress)
       count := count + 1
-      if withTypes && public && kind c == "THEOREM" then
-        try
-          let raw ← liftIO <| Zeta23.RHRC.OpicaTypeExprExport.exportType c.type
-          let dag ← match Json.parse raw with
-            | .ok d => pure d
-            | .error err => throwError "R7 DAG JSON: {err}"
-          let (binders, conclusion) ← liftTermElabM do
-            Meta.forallTelescope (outerType c.type) fun xs result => do
-              let mut rows := #[]
-              for i in [:xs.size] do
-                let d ← xs[i]!.fvarId!.getDecl
-                let cl ← Meta.isClass? d.type
-                rows := rows.push <| Json.mkObj [
-                  ("position", toJson i), ("name", .str d.userName.toString),
-                  ("binder_info", .str (binderKind d.binderInfo)),
-                  ("domain_text", .str (← pretty d.type)),
-                  ("domain_is_prop", .bool (← Meta.isProp d.type)),
-                  ("typeclass_binder", .bool (d.binderInfo == .instImplicit)),
-                  ("class_name", match cl with | some k => .str k.toString | none => .null)]
-              return (rows, ← pretty result)
-          let axs ← Lean.collectAxioms n
-          let row := Json.mkObj [
-            ("name", .str n.toString), ("module", .str m),
-            ("type_expression", dag), ("universe_parameters", toJson (c.levelParams.map Name.toString)),
-            ("outer_telescope", .arr binders), ("conclusion_text", .str conclusion),
-            ("axioms", names axs.toList)]
-          let payload := row.compress
-          if payload.utf8ByteSize > 8388608 then throwError "R7 atlas row exceeds byte budget"
-          liftIO <| IO.println ("R7_TYPE\t" ++ payload)
-        catch _ =>
-          liftIO <| IO.println ("R7_TYPE_FAILURE\t" ++ (Json.mkObj [
-            ("name", .str n.toString), ("module", .str m),
-            ("reason", .str "EXPORT_OR_RESOURCE_FAILURE")]).compress)
+      if withTypes && visible && kind c == "THEOREM" then
+        emitType n c m
   liftIO <| IO.println ("R7_END\t" ++ (Json.mkObj [
     ("modules", toJson modules), ("count", toJson count), ("with_types", .bool withTypes)]).compress)
+
+/-- Complete transitive closure for a frozen root population, including standard
+library declarations. The pending set is shared across all roots. -/
+def exportRootClosure (requested : Array (String × String)) : CommandElabM Unit := do
+  let env := (← getEnv).setExporting false
+  let mut index : Std.HashMap String (Array Name) := {}
+  let mut keys : Std.HashSet String := {}
+  for (n, m) in requested do
+    let key := n ++ "\u001f" ++ m
+    if keys.contains key then throwError "duplicate root"
+    keys := keys.insert key
+  for (n, _) in env.constants do
+    if let some m := origin env n then
+      let key := n.toString ++ "\u001f" ++ m
+      if keys.contains key then
+        index := index.insert key ((index.getD key #[]).push n)
+  let mut pending : Array Name := #[]
+  let mut seen : NameSet := {}
+  for (n, m) in requested do
+    let candidates := index.getD (n ++ "\u001f" ++ m) #[]
+    unless candidates.size == 1 do throwError "missing or ambiguous root {n}"
+    let root := candidates[0]!
+    let some c := env.find? root | throwError "missing root {n}"
+    unless kind c == "THEOREM" do throwError "non-theorem root {n}"
+    pending := pending.push root
+    seen := seen.insert root
+    emitType root c m
+  let mut i := 0
+  while i < pending.size do
+    let n := pending[i]!
+    i := i + 1
+    let some c := env.find? n | throwError "missing dependency {n}"
+    let some m := origin env n | throwError "missing dependency origin {n}"
+    let value := c.value? (allowOpaque := true)
+    if needsValue c && value.isNone then throwError "uninspectable dependency {n}"
+    let types := c.type.getUsedConstantsAsSet.toList
+    let values := (value.map (·.getUsedConstantsAsSet.toList)).getD []
+    let structure := structural c
+    let row := Json.mkObj [
+      ("name", .str n.toString), ("module", .str m), ("kind", .str (kind c)),
+      ("public", .bool (!(n.isInternal || isPrivateName n))),
+      ("value_complete", .bool true), ("type_refs", names types),
+      ("value_refs", names values), ("structural_refs", names structure)]
+    liftIO <| IO.println ("R7_EDGE\t" ++ row.compress)
+    for child in types ++ values ++ structure do
+      unless seen.contains child do
+        seen := seen.insert child
+        pending := pending.push child
+  liftIO <| IO.println ("R7_ROOT_END\t" ++ (Json.mkObj [
+    ("roots", toJson requested), ("count", toJson pending.size)]).compress)
 
 end OPICAUnifiedR7

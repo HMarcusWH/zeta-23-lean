@@ -1,0 +1,179 @@
+"""Execute deterministic module batches and a complete root-closure lane.
+
+All compiler inputs are reconstructed by the existing pinned native stage.
+A failed build or incomplete row export is preserved, never silently skipped.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from .common import (HERE, REPO, canonical, digest, git, identity, load, loads, local,
+                     require, safe_output, sha, validate_edges, write, MAX_ROW)
+from ..opica_composition.inventory import expression_hash, validate_telescope
+
+def source_inventory(stage):
+    files = {}
+    tracked = git("ls-tree", "-r", "-z", "HEAD")
+    for entry in tracked.split(b"\0"):
+        if not entry:
+            continue
+        attrs, path = entry.decode().split("\t", 1)
+        mode, kind, blob = attrs.split()
+        if kind == "blob" and path.endswith(".lean"):
+            module = path[:-5].replace("/", ".")
+            if local(module):
+                require(mode == "100644", "unexpected mathematical file mode")
+                files[module] = {"path": path, "git_blob": blob,
+                                 "source_sha256": sha(REPO / path)}
+    effective = {}
+    for module, row in sorted(files.items()):
+        path = stage / row["path"]
+        if path.is_file() and not path.is_symlink():
+            effective[module] = {**row, "effective_sha256": sha(path),
+                "disposition": "EXACT" if sha(path) == row["source_sha256"] else "COMPATIBILITY_OVERLAY"}
+        else:
+            effective[module] = {**row, "effective_sha256": None, "disposition": "ABSENT_FROM_EPOCH"}
+    return effective
+
+def checked_modules(modules):
+    require(modules and len(modules) == len(set(modules)), "empty/duplicate module request")
+    require(all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", m) and local(m) for m in modules),
+            "unsupported module spelling")
+    return sorted(modules)
+
+def run(stage, command, log, timeout):
+    with log.open("wb") as stream:
+        try:
+            result = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT,
+                                    timeout=timeout, check=False)
+            return result.returncode
+        except subprocess.TimeoutExpired:
+            stream.write(b"\nR7_RESOURCE_TIMEOUT\n")
+            return 124
+
+def parse_log(log, out, expected, root_lane):
+    edge_path, type_path, fail_path = (out / p for p in ("edges.jsonl", "types.jsonl", "type-failures.jsonl"))
+    seen, types, failures, end, n = set(), set(), set(), None, 0
+    with edge_path.open("xb") as edges, type_path.open("xb") as atlas, fail_path.open("xb") as rejected:
+        with log.open("rb") as stream:
+            for line in stream:
+                tag, sep, body = line.partition(b"\t")
+                if not sep or tag not in {b"R7_EDGE", b"R7_TYPE", b"R7_TYPE_FAILURE", b"R7_END", b"R7_ROOT_END"}:
+                    continue
+                require(len(body) <= MAX_ROW, "compiler row exceeds budget")
+                row = loads(body)
+                if tag == b"R7_EDGE":
+                    validate_edges(row)
+                    key = (row["name"], row["module"])
+                    require(key not in seen, "duplicate compiler identity")
+                    seen.add(key); n += 1
+                    require(root_lane or row["module"] in expected, "unexpected module row")
+                    edges.write(canonical(row))
+                elif tag == b"R7_TYPE":
+                    key = (row["name"], row["module"])
+                    require(key not in types and key not in failures, "duplicate type result")
+                    row["type_sha256"] = expression_hash(row["type_expression"])
+                    validate_telescope(row["type_expression"], row["outer_telescope"])
+                    types.add(key); atlas.write(canonical(row))
+                elif tag == b"R7_TYPE_FAILURE":
+                    key = (row["name"], row["module"])
+                    require(key not in types and key not in failures, "duplicate failed type result")
+                    failures.add(key); rejected.write(canonical(row))
+                else:
+                    require(end is None, "duplicate terminal compiler marker")
+                    end = row
+    require(end is not None and end["count"] == n, "incomplete compiler population")
+    require((types | failures) <= seen, "type result not in compiler census")
+    if root_lane:
+        require({tuple(x) for x in end["roots"]} == set(expected), "root request identity differs")
+        require(types | failures == set(expected), "root type inventory differs")
+    else:
+        require(set(end["modules"]) == set(expected) and end["with_types"] is True,
+                "compiler module request differs")
+        # Check public theorem denominator independently of the exported type stream.
+        from .common import rows
+        wanted = {(r["name"], r["module"]) for r in rows(edge_path)
+                  if r["kind"] == "THEOREM" and r["public"]}
+        require(wanted == types | failures, "unaccounted public theorem")
+    return {"declarations": n, "types": len(types), "type_failures": len(failures),
+            "products": {p.name: sha(p) for p in (edge_path,type_path,fail_path)}}
+
+def batch(stage, out, modules, roots=None):
+    out.mkdir()
+    modules = checked_modules(modules)
+    if run(stage, ["lake", "build", *modules], out / "build.log", 3600):
+        return {"status": "BLOCKED_BUILD_OR_RESOURCE", "modules": modules}
+    driver = out / "Driver.lean"
+    with driver.open("x", encoding="utf-8") as s:
+        s.write("import UnifiedExport\n")
+        s.write("".join("import " + m + "\n" for m in modules))
+        s.write("set_option maxHeartbeats 0\nset_option maxRecDepth 4096\n")
+        if roots is None:
+            s.write("run_cmd OPICAUnifiedR7.exportModules #[" + ", ".join(json.dumps(m) for m in modules) + "] true\n")
+        else:
+            s.write("run_cmd OPICAUnifiedR7.exportRootClosure #[" +
+                    ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "]\n")
+    code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", 1800)
+    if code:
+        return {"status":"BLOCKED_EXPORT_OR_RESOURCE", "modules":modules, "exit":code}
+    parsed = parse_log(out / "compiler.log", out, modules if roots is None else roots, roots is not None)
+    return {"status":"COMPLETE" if parsed["type_failures"] == 0 else "PARTIAL_TYPE_FAILURES",
+            "modules":modules, **parsed}
+
+def export(stage, stage_receipt, out, lane, groups):
+    stage = stage.resolve()
+    out = safe_output(out)
+    source = load(stage_receipt)
+    ident = identity()
+    require(source["head"] == ident["head"] and source["tree"] == ident["tree"],
+            "stage receipt belongs to another source")
+    require((stage/"lean-toolchain").read_text().strip()=="leanprover/lean4:v4.35.0","wrong compiler epoch")
+    packages = load(stage/"lake-manifest.json")["packages"]
+    require([x["rev"] for x in packages if x["name"]=="mathlib"]==["56a005855ea17e0b0958f73ec801ae140b0a1679"], "wrong Mathlib epoch")
+    compiler = subprocess.check_output(["lake","env","lean","--version"], cwd=stage, text=True).strip()
+    require("version 4.35.0," in compiler, "wrong actual compiler")
+    inventory = source_inventory(stage)
+    write(out/"source-coverage.json", inventory)
+    epoch = {"schema":"OPICA_R7_EFFECTIVE_EPOCH_V1",**ident,"compiler":compiler,
+             "package_lock_sha256":sha(stage/"lake-manifest.json"),"stage_receipt_sha256":sha(stage_receipt),
+             "effective_source_digest":digest(source["files"])}
+    write(out/"epoch.json",epoch)
+    verifier = REPO/"verification/opica-round7/UnifiedExport.lean"
+    driver_dir = out/"audit-tool";driver_dir.mkdir()
+    export_copy=driver_dir/"UnifiedExport.lean";export_copy.write_bytes(verifier.read_bytes())
+    objects=stage/".lake/build/lib/lean";objects.mkdir(parents=True,exist_ok=True)
+    require(run(stage,["lake","build","Zeta23.RHRC.OpicaTypeExprExport"],out/"codec-build.log",1800)==0,"type codec build failed")
+    require(run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/"UnifiedExport.olean"),str(export_copy)],out/"exporter-build.log",600)==0,"unified exporter compilation failed")
+    result = []
+    if lane == "roots":
+        root_data=load(HERE/"ROOTS.json")["roots"]
+        requested=[(r["declaration"],r["module"]) for r in root_data]
+        result.append({"batch":"roots", **batch(stage,out/"roots",sorted({m for _,m in requested}),requested)})
+    else:
+        index=int(lane)
+        require(0 <= index < groups,"invalid census lane")
+        selected=[m for i,m in enumerate(sorted(inventory)) if i%groups==index]
+        absent=[m for m in selected if inventory[m]["effective_sha256"] is None]
+        for m in absent:
+            result.append({"batch":None,"status":"ABSENT_FROM_EPOCH","modules":[m]})
+        present=[m for m in selected if m not in absent]
+        size=load(HERE/"SEARCH_BUDGETS.json")["type_batch_modules"]
+        for i in range(0,len(present),size):
+            label=f"batch-{i//size:05d}"
+            result.append({"batch":label,**batch(stage,out/label,present[i:i+size])})
+            write(out/f"receipt-{i//size:05d}.json",result[-1])
+    write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,
+                          "batches":result,"complete":all(x["status"]=="COMPLETE" for x in result),
+                          "proof_acceptance":False})
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("stage",type=Path);p.add_argument("stage_receipt",type=Path)
+    p.add_argument("out",type=Path);p.add_argument("lane");p.add_argument("--groups",type=int,default=4)
+    a=p.parse_args();export(a.stage,a.stage_receipt,a.out,a.lane,a.groups)
+
+if __name__=="__main__":main()
