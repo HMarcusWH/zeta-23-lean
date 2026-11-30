@@ -230,7 +230,8 @@ def exportPropositions (requested : Array String) : CommandElabM Unit := do
         found := found.push (n, c)
     unless found.size == 1 do throwError "missing or ambiguous proposition {wanted}"
     let (n, c) := found[0]!
-    unless (origin env n) == some "R7ResearchTargets" do
+    let some m := origin env n | throwError "missing proposition origin"
+    unless m.startsWith "R7Prop_" do
       throwError "wrong proposition source {wanted}"
     let some e := c.value? (allowOpaque := false) |
       throwError "target proposition is not transparent"
@@ -240,7 +241,7 @@ def exportPropositions (requested : Array String) : CommandElabM Unit := do
     let dag ← ofExcept (Json.parse raw)
     let axs ← Lean.collectAxioms n
     let row := Json.mkObj [
-      ("name", .str wanted), ("module", .str "R7ResearchTargets"),
+      ("name", .str wanted), ("module", .str m),
       ("type_expression", dag), ("type_constants", names e.getUsedConstantsAsSet.toList),
       ("axioms", names axs.toList)]
     let payload := row.compress

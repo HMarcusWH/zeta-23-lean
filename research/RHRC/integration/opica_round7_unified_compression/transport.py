@@ -2,7 +2,7 @@
 from __future__ import annotations
 from pathlib import Path
 import argparse
-from .common import canonical,load,require,sha,write,rows
+from .common import canonical,load,require,sha,write,rows,MAX_ROW
 
 LIMIT=40*1024*1024
 def shard_rows(output, prefix, values):
@@ -10,7 +10,7 @@ def shard_rows(output, prefix, values):
     try:
         for row in values:
             raw=canonical(row)
-            require(len(raw)<=LIMIT,"oversize transport row")
+            require(len(raw)<=MAX_ROW,"oversize transport row")
             if stream is None or size+len(raw)>LIMIT:
                 if stream is not None:
                     stream.close();result.append({"path":path.name,"bytes":size,"count":count,"sha256":sha(path)})

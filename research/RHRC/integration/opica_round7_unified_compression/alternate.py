@@ -69,14 +69,14 @@ def qualify(stage,products,executions,out):
             for name in ("CandidateAudit.lean","ComparatorTarget.lean"):
                 shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
             if target.target_kind=="value":
-                shutil.copyfile(REPO/"verification/opica-round7/R7ResearchTargets.lean",overlay/"R7ResearchTargets.lean")
+                shutil.copyfile(REPO/load(HERE/"TARGETS.json")["proposition_modules"][target.module]["path"],overlay/(target.module+".lean"))
             (overlay/"OpicaAttempt.lean").write_text(source(frozen,row["plan"],write_members=False),encoding="utf-8")
             args="`"+lean_name(target.declaration)+" "+lean_string(target.target_kind)
             (overlay/"R7Challenge.lean").write_text("import "+lean_name(target.module)+"\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.challenge "+args+"\n")
             (overlay/"R7Solution.lean").write_text("import OpicaAttempt\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.solution "+args+"\n")
             with cfg.open("ab") as stream:
                 libraries=["CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"]
-                if target.target_kind=="value":libraries.insert(0,"R7ResearchTargets")
+                if target.target_kind=="value":libraries.insert(0,target.module)
                 for name in libraries:
                     stream.write(('\n[[lean_lib]]\nname = "'+name+'"\nsrcDir = "r7_candidate_comparator"\n').encode())
             config=overlay/"comparator.json"
@@ -99,7 +99,7 @@ def qualify(stage,products,executions,out):
             # Never reuse candidate-local compiled objects across different goals.
             obj=stage/".lake/build"
             for path in obj.rglob("*") if obj.exists() else ():
-                if path.is_file() and path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution","R7ResearchTargets"}:
+                if path.is_file() and (path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"} or path.name.startswith("R7Prop_")):
                     path.unlink()
         write(work/"verdict.json",item);results.append(item)
     write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,

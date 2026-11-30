@@ -61,7 +61,7 @@
       "objective": "new-conditional-regional-confinement",
       "root": "OPICAUnifiedR7.ResearchTargets.regional_from_pointwise_upper",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_regional_from_pointwise_upper",
       "exclude_supplier": "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper"
     },
     {
@@ -69,7 +69,7 @@
       "objective": "new-conditional-fixed-twist-transfer",
       "root": "OPICAUnifiedR7.ResearchTargets.fixed_twist_cofinal_windows",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_fixed_twist_cofinal_windows",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows"
     },
     {
@@ -77,7 +77,7 @@
       "objective": "new-source-independent-generalization",
       "root": "OPICAUnifiedR7.ResearchTargets.generic_cofinal_growth_to_envelope",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_generic_cofinal_growth_to_envelope",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
     },
     {
@@ -181,7 +181,7 @@
       "objective": "reopen-r001",
       "root": "OPICAUnifiedR7.ResearchTargets.r001_growth",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_r001_growth",
       "exclude_supplier": "Zeta23Arithmetic.Principal.principal_fixed_strip"
     },
     {
@@ -189,7 +189,7 @@
       "objective": "reopen-path-b",
       "root": "OPICAUnifiedR7.ResearchTargets.path_b_damping",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_path_b_damping",
       "exclude_supplier": "Zeta23Arithmetic.Principal.principal_fixed_strip"
     },
     {
@@ -197,7 +197,7 @@
       "objective": "reopen-native-step4",
       "root": "OPICAUnifiedR7.ResearchTargets.native_literal_subpower",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_native_literal_subpower",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
       "exclude_suppliers": [
         "Zeta23Arithmetic.Principal.principal_fixed_strip",
@@ -210,7 +210,7 @@
       "objective": "alternative-independent-cut",
       "root": "OPICAUnifiedR7.ResearchTargets.cofinal_weighted_cut",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_cofinal_weighted_cut",
       "exclude_supplier": "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
       "exclude_suppliers": [
         "Zeta23Arithmetic.Principal.principal_fixed_strip",
@@ -222,7 +222,7 @@
       "objective": "alternative-terminal",
       "root": "OPICAUnifiedR7.ResearchTargets.stock_rh_alternative",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_stock_rh_alternative",
       "exclude_supplier": "Zeta23Arithmetic.Principal.principal_fixed_strip",
       "exclude_suppliers": [
         "Zeta23.RHReference.NativeDirect.native_literal_windows",
@@ -236,7 +236,7 @@
       "objective": "reopen-path-d",
       "root": "OPICAUnifiedR7.ResearchTargets.path_d_original_schur",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_path_d_original_schur",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
     },
     {
@@ -244,7 +244,7 @@
       "objective": "reopen-round6",
       "root": "OPICAUnifiedR7.ResearchTargets.round6_growing_native_raw_energy",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_round6_growing_native_raw_energy",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
     },
     {
@@ -252,7 +252,7 @@
       "objective": "reopen-r002-conditional",
       "root": "OPICAUnifiedR7.ResearchTargets.r002_same_witness_bulk_bridge",
       "kind": "value",
-      "module": "R7ResearchTargets",
+      "module": "R7Prop_r002_same_witness_bulk_bridge",
       "exclude_supplier": "Zeta23.ExceptionalZero.dotProduct_pairBlock_orthoWitness_neg"
     }
   ],
@@ -290,5 +290,97 @@
       "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer",
       "Zeta23.ExceptionalZero.ProbeGramNegativity"
     ]
+  },
+  "proposition_modules": {
+    "R7Prop_regional_from_pointwise_upper": {
+      "name": "R7Prop_regional_from_pointwise_upper",
+      "path": "verification/opica-round7/R7Prop_regional_from_pointwise_upper.lean",
+      "imports": [
+        "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper",
+        "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.regional_from_pointwise_upper"
+    },
+    "R7Prop_fixed_twist_cofinal_windows": {
+      "name": "R7Prop_fixed_twist_cofinal_windows",
+      "path": "verification/opica-round7/R7Prop_fixed_twist_cofinal_windows.lean",
+      "imports": [
+        "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+        "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.fixed_twist_cofinal_windows"
+    },
+    "R7Prop_generic_cofinal_growth_to_envelope": {
+      "name": "R7Prop_generic_cofinal_growth_to_envelope",
+      "path": "verification/opica-round7/R7Prop_generic_cofinal_growth_to_envelope.lean",
+      "imports": [
+        "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.generic_cofinal_growth_to_envelope"
+    },
+    "R7Prop_r001_growth": {
+      "name": "R7Prop_r001_growth",
+      "path": "verification/opica-round7/R7Prop_r001_growth.lean",
+      "imports": [
+        "Zeta23.ExceptionalZero.ArithmeticReduction"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.r001_growth"
+    },
+    "R7Prop_path_b_damping": {
+      "name": "R7Prop_path_b_damping",
+      "path": "verification/opica-round7/R7Prop_path_b_damping.lean",
+      "imports": [
+        "Zeta23.OPICARound2.NativeCuts"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.path_b_damping"
+    },
+    "R7Prop_native_literal_subpower": {
+      "name": "R7Prop_native_literal_subpower",
+      "path": "verification/opica-round7/R7Prop_native_literal_subpower.lean",
+      "imports": [
+        "Zeta23.RHReference.NativeDirect.WindowSupply"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.native_literal_subpower"
+    },
+    "R7Prop_cofinal_weighted_cut": {
+      "name": "R7Prop_cofinal_weighted_cut",
+      "path": "verification/opica-round7/R7Prop_cofinal_weighted_cut.lean",
+      "imports": [
+        "Zeta23.OPICATerminal.Analytic.Weighted.WeightedArithmeticUpper"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.cofinal_weighted_cut"
+    },
+    "R7Prop_stock_rh_alternative": {
+      "name": "R7Prop_stock_rh_alternative",
+      "path": "verification/opica-round7/R7Prop_stock_rh_alternative.lean",
+      "imports": [
+        "Zeta23.RHReference.NativeWeightedDisplacementAdapter"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.stock_rh_alternative"
+    },
+    "R7Prop_path_d_original_schur": {
+      "name": "R7Prop_path_d_original_schur",
+      "path": "verification/opica-round7/R7Prop_path_d_original_schur.lean",
+      "imports": [
+        "Zeta23.CCM.OriginalDetectorSchurLoss"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.path_d_original_schur"
+    },
+    "R7Prop_round6_growing_native_raw_energy": {
+      "name": "R7Prop_round6_growing_native_raw_energy",
+      "path": "verification/opica-round7/R7Prop_round6_growing_native_raw_energy.lean",
+      "imports": [
+        "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.round6_growing_native_raw_energy"
+    },
+    "R7Prop_r002_same_witness_bulk_bridge": {
+      "name": "R7Prop_r002_same_witness_bulk_bridge",
+      "path": "verification/opica-round7/R7Prop_r002_same_witness_bulk_bridge.lean",
+      "imports": [
+        "Zeta23.ExceptionalZero.ProbeGramNegativity"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.r002_same_witness_bulk_bridge"
+    }
   }
 }

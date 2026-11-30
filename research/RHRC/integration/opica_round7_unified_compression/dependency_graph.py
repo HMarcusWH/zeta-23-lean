@@ -71,7 +71,10 @@ class Graph:
         with self.db:
             for row in rows(path):
                 require(set(row)=={"name","module","type_expression","type_constants","axioms","type_sha256"}
-                        and row["module"]=="R7ResearchTargets","invalid independent proposition row")
+                        and row["module"].startswith("R7Prop_"),"invalid independent proposition row")
+                from .common import HERE,load
+                m=load(HERE/"TARGETS.json")["proposition_modules"].get(row["module"])
+                require(m is not None and m["root"]==row["name"],"unreviewed proposition origin")
                 require(expression_hash(row["type_expression"])==row["type_sha256"],"proposition expression hash differs")
                 require(row["type_constants"]==sorted(set(row["type_constants"])) and
                         set(row["axioms"])<=AXIOMS,"invalid proposition dependency/axiom inventory")

@@ -40,7 +40,9 @@ def source_inventory(stage,*,repo=REPO):
             effective[module] = {**row, "effective_sha256": sha(path),
                 "disposition": "EXACT" if sha(path) == row["source_sha256"] else "COMPATIBILITY_OVERLAY"}
         else:
-            effective[module] = {**row, "effective_sha256": None, "disposition": "ABSENT_FROM_EPOCH"}
+            excluded=module.startswith("Zeta23WindowArithmetic.") or module in {
+                "Zeta23.RHReference.DirectDisplacementAdapter","Zeta23.RHReference.DirectWindowAdapter","Zeta23.RHReference.DirectWindowSource"}
+            effective[module] = {**row, "effective_sha256": None, "disposition": "EXCLUDED_SEPARATE_EPOCH" if excluded else "UNEXPECTED_MISSING"}
     return effective
 
 def checked_modules(modules):
@@ -109,7 +111,10 @@ def parse_log(log, out, expected, root_lane):
                     require(key not in types and key not in failures, "duplicate type result")
                     row["type_sha256"] = expression_hash(row["type_expression"])
                     validate_telescope(row["type_expression"], row["outer_telescope"])
-                    types.add(key); atlas.write(canonical(row))
+                    raw=canonical(row)
+                    if len(raw)>MAX_ROW:
+                        failures.add(key);rejected.write(canonical({"name":row["name"],"module":row["module"],"reason":"FINAL_SERIALIZED_ROW_TOO_LARGE"}))
+                    else:types.add(key);atlas.write(raw)
                 elif tag == b"R7_TYPE_FAILURE":
                     key = (row["name"], row["module"])
                     require(key not in types and key not in failures, "duplicate failed type result")
@@ -193,39 +198,44 @@ def closure_batch(stage, out, modules, timeout):
             "declarations":len(seen),"local_declarations":local_count,
             "uninspectable_values":incomplete,"products":{"edges.jsonl":sha(edge_path)}}
 
-def proposition_export(stage,out,driver_dir,objects):
-    policy=load(HERE/"TARGETS.json")
-    module=policy["proposition_module"]
-    wanted=sorted(t["root"] for t in policy["targets"] if t.get("kind")=="value")
-    out.mkdir()
-    source=REPO/module["path"]
-    copy=driver_dir/(module["name"]+".lean")
-    copy.write_bytes(source.read_bytes())
-    if run(stage,["lake","build",*module["imports"]],out/"imports.log",15000):
-        return {"status":"BLOCKED_PROPOSITION_IMPORTS","wanted":wanted}
-    if run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/(module["name"]+".olean")),str(copy)],
-           out/"build.log",600):
-        return {"status":"BLOCKED_PROPOSITION_BUILD","wanted":wanted}
-    driver=out/"Propositions.lean"
-    driver.write_text("import UnifiedExport\nimport "+module["name"]+"\n"
-        +"run_cmd OPICAUnifiedR7.exportPropositions #["+ ", ".join(json.dumps(x) for x in wanted)+"]\n",
-        encoding="utf-8")
-    if run(stage,["lake","env","lean","-R",str(out),str(driver)],out/"compiler.log",600):
-        return {"status":"BLOCKED_PROPOSITION_EXPORT","wanted":wanted}
-    seen=set(); end=None; output=out/"propositions.jsonl"
-    with output.open("xb") as stream,(out/"compiler.log").open("rb") as log:
-        for line in bounded_log_lines(log):
-            tag,_,body=line.partition(b"\t")
-            if tag==b"R7_PROPOSITION":
-                row=loads(body)
-                require(row["name"] in wanted and row["name"] not in seen and row["module"]==module["name"],
-                        "unexpected proposition")
-                row["type_sha256"]=expression_hash(row["type_expression"])
-                seen.add(row["name"]);stream.write(canonical(row))
-            elif tag==b"R7_PROPOSITION_END":
-                require(end is None,"duplicate proposition terminal");end=loads(body)
-    require(seen==set(wanted) and end==wanted,"incomplete proposition inventory")
-    return {"status":"COMPLETE","wanted":wanted,"sha256":sha(output),"source_sha256":sha(source)}
+def proposition_export(stage,out,driver_dir,objects,selected=None):
+    modules=load(HERE/"TARGETS.json")["proposition_modules"]
+    wanted=sorted(m["root"] for m in modules.values() if selected is None or m["name"] in selected)
+    out.mkdir();records=[];accepted=[]
+    from .common import MAX_ROW
+    for name,m in sorted(modules.items()):
+        if m["root"] not in wanted:continue
+        dest=out/name;dest.mkdir()
+        result={"module":name,"root":m["root"],"status":"BLOCKED"}
+        try:
+            source=REPO/m["path"];copy=driver_dir/(name+".lean")
+            copy.write_bytes(source.read_bytes())
+            require(run(stage,["lake","build",*m["imports"]],dest/"imports.log",15000)==0,"proposition imports blocked")
+            require(run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/(name+".olean")),str(copy)],dest/"build.log",600)==0,"proposition build blocked")
+            driver=dest/"Propositions.lean"
+            driver.write_text("import UnifiedExport\nimport "+name+"\nrun_cmd OPICAUnifiedR7.exportPropositions #["+json.dumps(m["root"])+"]\n",encoding="utf-8")
+            require(run(stage,["lake","env","lean","-R",str(dest),str(driver)],dest/"compiler.log",600)==0,"proposition export blocked")
+            values=[];ends=[]
+            with (dest/"compiler.log").open("rb") as log:
+                for line in bounded_log_lines(log):
+                    tag,_,body=line.partition(b"\t")
+                    if tag==b"R7_PROPOSITION":values.append(loads(body))
+                    elif tag==b"R7_PROPOSITION_END":ends.append(loads(body))
+            require(len(values)==1 and ends==[[m["root"]]],"incomplete proposition receipt")
+            row=values[0];require(row["name"]==m["root"] and row["module"]==name,"wrong proposition identity")
+            row["type_sha256"]=expression_hash(row["type_expression"])
+            require(len(canonical(row))<=MAX_ROW,"oversized final proposition")
+            write(dest/"row.json",row);accepted.append(row)
+            result.update({"status":"COMPLETE","source_sha256":sha(source),"row_sha256":sha(dest/"row.json")})
+        except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+            result["reason"]=str(exc)[:1200]
+        records.append(result)
+        write(dest/"receipt.json",result)
+    output=out/"propositions.jsonl"
+    with output.open("xb") as f:
+        for r in sorted(accepted,key=lambda r:r["name"]):f.write(canonical(r))
+    return {"status":"COMPLETE" if len(accepted)==len(wanted) and bool(wanted) else "PARTIAL_PROPOSITION_EXPORT",
+            "wanted":wanted,"received":sorted(r["name"] for r in accepted),"sha256":sha(output),"records":records}
 
 def root_requests(lane):
     root_data=load(HERE/"ROOTS.json")["roots"]
@@ -295,7 +305,7 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
         selected=[m for i,m in enumerate(sorted(inventory)) if i%groups==index]
         absent=[m for m in selected if inventory[m]["effective_sha256"] is None]
         for m in absent:
-            result.append({"batch":None,"status":"ABSENT_FROM_EPOCH","modules":[m]})
+            result.append({"batch":None,"status":inventory[m]["disposition"],"modules":[m]})
         present=[m for m in selected if m not in absent]
         size=load(HERE/"SEARCH_BUDGETS.json")["type_batch_modules"]
         for i in range(0,len(present),size):
@@ -317,7 +327,7 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
             closure={"status":"DEADLINE_OR_NO_BUILT_MODULES","modules":built}
     write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,
                           "batches":result,"closure":closure,"propositions":propositions,"complete":(propositions["status"]=="COMPLETE" if lane=="propositions" else
-                           bool(result) and all(x["status"]=="COMPLETE" for x in result) and
+                           bool(result) and all(x["status"] in {"COMPLETE","EXCLUDED_SEPARATE_EPOCH"} for x in result) and
                            (lane in {"roots","frontier"} or closure["status"]=="COMPLETE")),
                           "proof_acceptance":False})
 

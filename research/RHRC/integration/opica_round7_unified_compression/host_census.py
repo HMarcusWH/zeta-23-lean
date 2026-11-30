@@ -35,10 +35,23 @@ def census(out,lane,groups,repo=REPO):
     if is_preimport:require(source_id=={"head":policy["head"],"tree":policy["tree"]},"wrong preimport checkout")
     initial=pins(repo)
     inv=source_inventory(repo,repo=repo)
-    chosen=[m for m in sorted(inv) if m=="Zeta23" or m.startswith("Zeta23.")]
-    excluded=[m for m in sorted(inv) if m not in chosen]
+    import re
+    chosen={m for m in inv if m=="Zeta23" or m.startswith("Zeta23.")}
+    excluded=set(inv)-chosen
+    # Imports are source classification only. The compiler remains authoritative.
+    imports={}
+    for m in chosen:
+        text=(repo/inv[m]["path"]).read_text(encoding="utf-8")
+        imports[m]={x for line in text.splitlines() if re.match(r"^\s*(?:public |private )?import\s+",line)
+                    for x in re.sub(r"^\s*(?:public |private )?import\s+","",line).split()
+                    if x.startswith(("Zeta23Arithmetic","Zeta23WindowArithmetic","Zeta23."))}
+    while True:
+        bad={m for m in chosen if any(x in excluded or x not in inv for x in imports[m])}
+        if not bad:break
+        excluded|=bad;chosen-=bad
+    chosen=sorted(chosen);excluded=sorted(excluded)
     selected=[m for i,m in enumerate(chosen) if i%groups==lane]
-    ident={**identity(),**initial,"id":"preimport-host" if is_preimport else "historical-host","source_head":source_id["head"],"source_tree":source_id["tree"],"source_digest":digest(inv)}
+    ident={**identity(),**initial,"id":"preimport-host" if is_preimport else "historical-host","source_head":source_id["head"],"source_tree":source_id["tree"],"source_digest":digest(inv),"run":__import__("os").environ.get("GITHUB_RUN_ID"),"attempt":__import__("os").environ.get("GITHUB_RUN_ATTEMPT")}
     write(out/"EPOCH_MANIFEST.json",ident)
     write(out/"SOURCE_INVENTORY.json",{"selected":selected,"other_partitions":sorted(set(chosen)-set(selected)),
           "not_in_host_library":excluded,"local_source_files":len(inv)})

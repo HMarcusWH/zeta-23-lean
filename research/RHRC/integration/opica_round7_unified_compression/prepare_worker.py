@@ -18,15 +18,15 @@ def prepare(stage,products,out,lane):
     out=safe_output(out)
     modules=set(CALIBRATION_IMPORTS)
     tools=list(TOOLS)
-    prop=load(REPO/"research/RHRC/integration/opica_round7_unified_compression/TARGETS.json")["proposition_module"]
+    props=load(REPO/"research/RHRC/integration/opica_round7_unified_compression/TARGETS.json")["proposition_modules"]
     if lane!="calibration":
         data=load(products/"CAMPAIGN_RESULTS.json")
         found=[r for r in data if r["id"]==lane]
         require(len(found)==1,"unknown governed target lane")
         if "frozen" in found[0]:
             modules.update(found[0]["frozen"]["target"]["imports"])
-            if prop["name"] in modules:
-                modules.remove(prop["name"]);modules.update(prop["imports"]);tools.append(prop["name"])
+            for name in sorted(modules & set(props)):
+                modules.remove(name);modules.update(props[name]["imports"]);tools.append(name)
     for m in modules:lean_name(m)
     require(run(stage,["lake","build",*sorted(modules)],out/"import-build.log",10800)==0,
             "selected import build failed")

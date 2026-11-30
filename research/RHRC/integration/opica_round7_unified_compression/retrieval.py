@@ -66,7 +66,7 @@ def retrieve(inventory,target,grammar,budget,expected_expression,statements=(),p
             require(rows[name]["type_sha256"]==row["type_sha256"] and rows[name]["module"]==row["module"],"conflicting retrieval contracts")
         rows[name]=row
     start=time.monotonic()
-    short=replace(budget,term_depth=min(12,budget.term_depth),term_nodes=min(4096,budget.term_nodes),
+    short=replace(budget,term_depth=min(12,budget.term_depth),term_nodes=max(1,min(4096,budget.term_nodes//3)),
                   wall_seconds=max(1,budget.wall_seconds//3),cpu_seconds=min(budget.cpu_seconds,max(1,budget.wall_seconds//3)))
     total_work=min(4000000,budget.term_nodes*2048)
     guard={"used":0,"maximum":max(1,total_work//3),"deadline":start+short.wall_seconds}
@@ -98,7 +98,7 @@ def retrieve(inventory,target,grammar,budget,expected_expression,statements=(),p
     # The historical packet search remains a second bounded lane. Its
     # exhaustion cannot erase candidates obtained by the goal-first lane.
     left=int(budget.wall_seconds-(time.monotonic()-start))
-    states_left=budget.term_nodes-(search.states if search else short.term_nodes)
+    states_left=max(0,budget.term_nodes-(search.states if search else short.term_nodes))
     fallback={"stopping_reason":"NOT_RUN_BUDGET"};complete=False
     if left>0 and states_left>0 and len(candidates)<budget.candidates:
         rest=replace(budget,wall_seconds=left,cpu_seconds=min(budget.cpu_seconds,left),

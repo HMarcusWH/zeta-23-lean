@@ -52,10 +52,11 @@ def load_lanes(inputs, graph):
         if name=="propositions":
             require(not lane["batches"] and lane["closure"] is None,"unexpected proposition lane graph products")
             prop=lane.get("propositions")
-            if prop and prop["status"]=="COMPLETE":
+            if prop and prop["status"] in {"COMPLETE","PARTIAL_PROPOSITION_EXPORT"}:
                 path=directory/"propositions/propositions.jsonl"
                 wanted=sorted(r["root"] for r in load(HERE/"TARGETS.json")["targets"] if r.get("kind")=="value")
                 require(prop["wanted"]==wanted and sha(path)==prop["sha256"],"proposition inventory/product hash differs")
+                require(sorted(r["name"] for r in rows(path))==prop["received"],"proposition received denominator differs")
                 graph.add_propositions(path)
         lanes[name]=lane
     require(epoch is not None and inventory is not None,"no authenticated compiler lane")
@@ -176,10 +177,12 @@ def run(inputs,out,history,scope="full"):
         needed={"roots","propositions","0","1","2","3"}
         coverage.update({"modules":len(inventory),"lanes":{k:{"complete":v["complete"],"batches":v["batches"]} for k,v in sorted(lanes.items())},
                          "absent_modules":[m for m,r in inventory.items() if r["effective_sha256"] is None],
+                         "expected_separate_epoch":[m for m,r in inventory.items() if r["disposition"]=="EXCLUDED_SEPARATE_EPOCH"],
+                         "unexpected_missing":[m for m,r in inventory.items() if r["disposition"]=="UNEXPECTED_MISSING"],
                          "complete_local_census":set(lanes)==needed and all(lanes[k]["complete"] for k in needed),
                          "external_original":"SEPARATE_RESOURCE_GATED_EPOCH","proof_acceptance":False})
         coverage["proposition_export_complete"]=graph.coverage()["independent_propositions"]==sum(t.get("kind")=="value" for t in load(HERE/"TARGETS.json")["targets"])
-        coverage["complete_graph"]=coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
+        coverage["complete_graph"]=not coverage["unexpected_missing"] and coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
         write(out/"SOURCE_COVERAGE.json",coverage)
         from .transport import export_graph
         export_graph(graph,out,epoch)

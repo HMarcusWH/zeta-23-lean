@@ -31,8 +31,10 @@ def check(stage,receipt,out,partition):
         exporter.write_bytes((REPO/"verification/opica-round7/UnifiedExport.lean").read_bytes())
         require(run(stage,["lake","env","lean","-R",str(src),"-o",str(obj/"UnifiedExport.olean"),str(exporter)],
                     out/"exporter.log",600)==0,"target exporter compilation failed")
-        if partition=="propositions":
-            prop=proposition_export(stage,out/"propositions",src,obj)
+        if partition.startswith("propositions-"):
+            modules=sorted(load(HERE/"TARGETS.json")["proposition_modules"])
+            chosen={m for i,m in enumerate(modules) if i%3==int(partition[-1])}
+            prop=proposition_export(stage,out/"propositions",src,obj,chosen)
             result["propositions"]=prop
             require(prop["status"]=="COMPLETE","independent proposition compilation/export failed")
         else:
@@ -57,5 +59,5 @@ def check(stage,receipt,out,partition):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for name in ("stage","receipt","out"):a.add_argument(name,type=Path)
-    a.add_argument("partition",choices=["arithmetic","native-0","native-1","native-2","propositions"])
+    a.add_argument("partition",choices=["arithmetic","native-0","native-1","native-2","propositions-0","propositions-1","propositions-2"])
     x=a.parse_args();check(x.stage,x.receipt,x.out,x.partition)
