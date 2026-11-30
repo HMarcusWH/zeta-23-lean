@@ -227,9 +227,16 @@
       "exclude_suppliers": [
         "Zeta23.RHReference.NativeDirect.native_literal_windows",
         "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
-        "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper"
+        "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper",
+        "star_inequality",
+        "eventually_primeError_le_rpow",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper"
       ],
-      "terminal_candidate": true
+      "terminal_candidate": true,
+      "cut_claim": "ALTERNATIVE_RECONSTRUCTION_UNDER_EXACT_EXCLUDED_CUT_NOT_NEW_ARITHMETIC_PROOF"
     },
     {
       "id": "path-d-schur",

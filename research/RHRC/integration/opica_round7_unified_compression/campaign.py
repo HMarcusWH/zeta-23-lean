@@ -132,14 +132,10 @@ def shared_core(graph,out):
     for key in ("N6","G13","N12-windows","G25",*[r["id"] for r in roots if r["role"]=="RESEARCH_BASELINE"]):
         r=next((x for x in roots if x["id"]==key),None)
         if not r or reports[key]["status"]!="COMPLETE_GRAPH_CLOSURE":continue
-        direct=[x[0] for x in graph.db.execute("SELECT dst FROM edge WHERE src=? AND channel='value_refs' ORDER BY dst",(r["declaration"],))]
-        # Bound marginal calculations; report any omitted obligations explicitly.
-        if len(direct)>32:
-            costs[key]={"status":"RESOURCE_GUARD","direct_count":len(direct),"unmeasured":direct};continue
-        closures={n:graph.closure(n) for n in direct if graph.db.execute("SELECT 1 FROM node WHERE name=?",(n,)).fetchone()}
-        costs[key]={"status":"COMPLETE_DIRECT_VALUE_CONTACTS","direct_count":len(direct),"costs":[
-            {"name":n,"closure_count":len(s),"exclusive_among_direct_value_children":len(s-set.union(set(),*(v for k,v in closures.items() if k!=n)))}
-            for n,s in sorted(closures.items(),key=lambda kv:(-len(kv[1]),kv[0]))]}
+        from .supplier_costs import costs as measure_costs
+        try:costs[key]=measure_costs(graph,r["declaration"])
+        except (ValueError,OSError,KeyError) as exc:
+            costs[key]={"status":"BLOCKED_COST_MEASUREMENT","reason":str(exc)[:1000]}
     result["supplier_costs"]=costs
     return result
 

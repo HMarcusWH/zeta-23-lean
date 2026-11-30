@@ -25,12 +25,14 @@ from .transport import verify,seal
 
 def path_routes(graph,start,targets,max_hops,cap,forbidden):
     """Bounded value-edge paths; no type-only contact or aliases as evidence."""
-    queue=deque([(start,)]);seen={(start,)};found=[];steps=0
+    queue=deque([(start,)]);seen={(start,)};found=[];steps=0;truncated=False
     while queue and len(found)<cap and steps<512:
         path=queue.popleft();steps+=1
         if len(path)>1 and path[-1] in targets:found.append(path)
         if len(path)-1>=max_hops:continue
-        for n, in graph.db.execute("SELECT e.src FROM edge e JOIN node n ON n.name=e.src WHERE e.dst=? AND e.channel='value_refs' AND n.kind='THEOREM' AND n.complete=1 AND n.visible=1 ORDER BY e.src LIMIT 256",(path[-1],)):
+        neighbors=list(graph.db.execute("SELECT e.src FROM edge e JOIN node n ON n.name=e.src WHERE e.dst=? AND e.channel='value_refs' AND n.kind='THEOREM' AND n.complete=1 AND n.visible=1 ORDER BY e.src LIMIT 257",(path[-1],)))
+        if len(neighbors)>256:truncated=True
+        for n, in neighbors[:256]:
             if n in path or n in forbidden:continue
             origin=graph.origin(n)
             if not origin or not origin[0].startswith(("Zeta23.","Zeta23Arithmetic.","Zeta23WindowArithmetic.")):continue
@@ -38,7 +40,7 @@ def path_routes(graph,start,targets,max_hops,cap,forbidden):
             except ValueError:continue
             nxt=(*path,n)
             if nxt not in seen:seen.add(nxt);queue.append(nxt)
-    return found,{"visited_paths":steps,"unvisited_paths":len(queue),"scope":"BOUNDED_DIRECT_VALUE_PATHS","complete":not queue}
+    return found,{"visited_paths":steps,"unvisited_paths":len(queue),"scope":"BOUNDED_DIRECT_VALUE_PATHS","adjacency_truncated":truncated,"complete":not queue and not truncated}
 
 def source(graph,provider,downstream,plan,path,*,write_members):
     first=TargetSpec.from_dict(provider["target"]);last=TargetSpec.from_dict(downstream["target"])
@@ -130,7 +132,10 @@ def run_generations(stage,products,plans,qualified,out):
     from .resource_guard import remaining
     deadline=time.monotonic()+remaining(cfg["provider_seconds"])
     working=out/"graph.sqlite";shutil.copyfile(products/"graph.sqlite",working);graph=Graph(working,existing=True)
-    eligible={p["frozen"]["target"]["declaration"]:p for p in plans.values() if "frozen" in p and p["frozen"]["target"]["target_kind"]=="type"}
+    eligible={}
+    for p in plans.values():
+        if "frozen" in p and p["frozen"]["target"]["target_kind"]=="type":
+            eligible.setdefault(p["frozen"]["target"]["declaration"],[]).append(p)
     forbidden=set(load(HERE/"TARGETS.json")["forbidden_exact"])
     prefixes=load(HERE/"TARGETS.json")["forbidden_prefixes"]
     forbidden|={n for n, in graph.db.execute("SELECT name FROM node") if any(n.startswith(p) for p in prefixes)}
@@ -149,15 +154,14 @@ def run_generations(stage,products,plans,qualified,out):
             for parent in frontier:
                 routes,receipt=path_routes(graph,parent["path"][-1],eligible,cfg["provider_max_hops"],cfg["provider_max_routes"],forbidden|set(parent["path"][:-1]))
                 search_receipts.append({"generation":generation,"parent":digest(parent),**receipt})
-                for route in routes:
+                for route,target in [(r,p) for r in routes for p in eligible[r[-1]]]:
                     if attempted>=cfg["provider_max_routes"] or deadline-time.monotonic()<300:
                         stopping="RESOURCE_BUDGET_REACHED";break
                     path=parent["path"]+list(route[1:])
                     if len(path)>7 or len(path)!=len(set(path)):continue
-                    key=digest({"provider":parent["provider_candidate"],"path":path})
+                    key=digest({"provider":parent["provider_candidate"],"path":path,"destination":target["id"],"freeze":target["freeze_sha256"]})
                     if key in seen:continue
                     seen.add(key);attempted+=1
-                    target=eligible[path[-1]]
                     recipe={**parent,"path":path,"parent":digest(parent),"generation":generation,"candidate":key,
                             "target":target["id"],"target_freeze_sha256":target["freeze_sha256"],"epoch":epoch}
                     work=out/f"generation-{generation}-{attempted:03d}";work.mkdir();write(work/"recipe.json",recipe)
@@ -176,5 +180,5 @@ def run_generations(stage,products,plans,qualified,out):
         stopping="PARTIAL_OR_BLOCKED_GENERATIONS"
     write(out/"RECURSIVE_GENERATIONS.json",{"schema":"OPICA_R7_RECURSIVE_GENERATIONS_V1","epoch":epoch,
           "initial_qualified_providers":initial_count,"attempted":attempted,"records":records,"search_receipts":search_receipts,
-          "stopping_reason":stopping,"authority":"EXACT_RECONSTRUCTION_ONLY","RH":"OPEN"})
+          "stopping_reason":stopping,"authority":"EXACT_RECONSTRUCTION_ONLY","new_proposition_provider_overlay":"NOT_IMPLEMENTED_REQUIRES_SEPARATE_TYPE_AND_CLOSURE_TRANSPORT","RH":"OPEN"})
     seal(out)

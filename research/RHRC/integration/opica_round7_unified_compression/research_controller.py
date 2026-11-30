@@ -93,11 +93,8 @@ def full_closure(graph,record,frozen,compiler_members):
     require(expression_hash(record["type_expression"])==target.expected_type_hash
             and set(record["axioms"])<=AXIOMS,"candidate type/axioms differ")
     expression_hash(record["proof_expression"])
-    members=set()
-    for channel in EDGES:
-        for n in record[channel]:
-            require(graph.origin(n) is not None,"unexported candidate dependency: "+n)
-            members.update(graph.closure(n))
+    seeds={n for channel in EDGES for n in record[channel]}
+    members=graph.closure_many(seeds)
     require(graph.check_closed(members),"candidate closure incomplete")
     denied=set(target.forbidden_constants)
     prefixes=load(HERE/"TARGETS.json")["forbidden_prefixes"]

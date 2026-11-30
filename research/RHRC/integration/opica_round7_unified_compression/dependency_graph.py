@@ -8,6 +8,8 @@ from .common import canonical, loads, rows, require, validate_edges, EDGES, loca
 class Graph:
     def __init__(self,path,*,existing=False):
         self.db=sqlite3.connect(path)
+        self._bad_nodes=None
+        self._present=None
         if existing:
             # Temporary indices used in graph queries require writes; open the
             # verified copy, never the archived original.
@@ -25,6 +27,7 @@ class Graph:
         CREATE TABLE proposition(name TEXT PRIMARY KEY,module TEXT NOT NULL,type_hash TEXT NOT NULL,raw BLOB NOT NULL);
         """)
     def add_edges(self,path):
+        self._bad_nodes=None;self._present=None
         with self.db:
             for row in rows(path):
                 validate_edges(row)
@@ -93,13 +96,25 @@ class Graph:
         row=self.db.execute("SELECT raw FROM atlas WHERE name=?",(name,)).fetchone()
         return loads(row[0]) if row else None
     def closure(self,root,channels=EDGES):
+        return self.closure_many({root},channels)
+    def closure_many(self,roots,channels=EDGES):
         require(bool(channels) and set(channels)<=set(EDGES),"unknown edge channel")
-        require(self.db.execute("SELECT 1 FROM node WHERE name=?",(root,)).fetchone(),"missing proof root "+root)
-        marks=",".join("?" for _ in channels)
-        sql="WITH RECURSIVE reached(name) AS (SELECT ? UNION SELECT edge.dst FROM edge JOIN reached ON edge.src=reached.name WHERE edge.channel IN ("+marks+")) SELECT name FROM reached"
-        return {x[0] for x in self.db.execute(sql,(root,*channels))}
+        roots=set(roots)
+        if not roots:return set()
+        if self._present is None:self._present={n for n, in self.db.execute("SELECT name FROM node")}
+        require(roots<=self._present,"missing proof roots "+repr(sorted(roots-self._present)[:4]))
+        with self.db:
+            self.db.execute("DROP TABLE IF EXISTS forward_seed")
+            self.db.execute("CREATE TEMP TABLE forward_seed(name TEXT PRIMARY KEY)")
+            self.db.executemany("INSERT INTO forward_seed VALUES(?)",((n,) for n in roots))
+            marks=",".join("?" for _ in channels)
+            sql="WITH RECURSIVE reached(name) AS (SELECT name FROM forward_seed UNION SELECT edge.dst FROM edge JOIN reached ON edge.src=reached.name WHERE edge.channel IN ("+marks+")) SELECT name FROM reached"
+            return {x[0] for x in self.db.execute(sql,tuple(channels))}
     def missing(self):
-        return {x[0] for x in self.db.execute("SELECT DISTINCT edge.dst FROM edge LEFT JOIN node ON node.name=edge.dst WHERE node.name IS NULL")}
+        if self._bad_nodes is None:
+            self._bad_nodes=({x[0] for x in self.db.execute("SELECT DISTINCT edge.dst FROM edge LEFT JOIN node ON node.name=edge.dst WHERE node.name IS NULL")},
+                {n for n, in self.db.execute("SELECT name FROM node WHERE complete=0")})
+        return set(self._bad_nodes[0])
     def reverse(self,roots):
         with self.db:
             self.db.execute("DROP TABLE IF EXISTS seed")
@@ -138,9 +153,9 @@ class Graph:
         return row
 
     def check_closed(self, members):
-        missing=members & self.missing()
-        incomplete={n for n, in self.db.execute("SELECT name FROM node WHERE complete=0")} & members
-        return not missing and not incomplete
+        if self._present is None:self._present={n for n, in self.db.execute("SELECT name FROM node")}
+        if self._bad_nodes is None:self.missing()
+        return set(members)<=self._present and not (members & self._bad_nodes[1])
 
     def coverage(self):
         q=lambda s:self.db.execute(s).fetchone()[0]
