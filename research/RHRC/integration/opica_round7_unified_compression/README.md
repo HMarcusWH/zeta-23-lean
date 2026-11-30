@@ -84,3 +84,7 @@ closure targets are distinct scopes. A successful support reconstruction does
 not close its associated historical obstruction. The stock RH goal is a
 separate candidate and cannot be promoted by discovery or by a proof of an
 RH-equivalent implication with its antecedent unproved.
+
+### Overnight extension
+
+The 36 exact target contracts include independent arithmetic pressure points, historical reopening probes and a separately authored alternative-terminal goal. The six-target early frontier executes independently of the full census. Early stock results are not merged into the full qualification denominator. Pre-import host compilation is pinned to the actual native ancestor; source matches do not imply cross-compiler proof identity. Alternate-qualified strict compressions may seed bounded, freshly reconstructed proof-body substitutions, never unchecked provider objects. The morning report binds observations to exact receipts and keeps all historical route and RH admissions open.

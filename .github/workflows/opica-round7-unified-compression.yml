@@ -184,6 +184,55 @@ jobs:
           path: ${{ runner.temp }}/r7-export/
           if-no-files-found: error
           retention-days: 30
+  frontier-compiler:
+    needs: launch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ['frontier']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Export compiler graph and type DAGs in a fixed partition
+        env:
+          LANE: ${{ matrix.lane }}
+          R7_EXPORT_SECONDS: '7200'
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/native_epoch"
+          pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
+          python -B "$pin" --out "$stage" --verify-pins
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
+            "$stage" "$RUNNER_TEMP/result/frontier-source.json" "$RUNNER_TEMP/r7-export" "$LANE"
+          python -B "$pin" --out "$stage" --verify-pins
+          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-early-compiler-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-export/
+          if-no-files-found: error
+          retention-days: 30
   historical-host:
     name: Historical host compiler inventory (${{ matrix.lane }})
     needs: launch
@@ -221,6 +270,145 @@ jobs:
           path: ${{ runner.temp }}/r7-host/
           if-no-files-found: error
           retention-days: 90
+
+  preimport-host:
+    name: Pre-import host compiler inventory (${{ matrix.lane }})
+    needs: launch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize exact pre-import worktree
+        run: git worktree add --detach "$RUNNER_TEMP/r7-preimport" 2fe4a756e8576203cfb009314861616accdb6dde
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/r7-preimport
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Export historical host declarations in a separate compiler epoch
+        env:
+          LANE: ${{ matrix.lane }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.host_census "$RUNNER_TEMP/r7-host" "$LANE" --repo "$RUNNER_TEMP/r7-preimport"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-host-preimport-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-host/
+          if-no-files-found: error
+          retention-days: 90
+
+  frontier-discovery:
+    needs: [launch, frontier-compiler]
+    if: always() && needs.launch.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: round7-early-compiler-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-lanes
+          merge-multiple: false
+      - name: Compute exact closures, cross-library contacts and bounded discovery menus
+        run: |
+          set -euo pipefail
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.campaign \
+            "$RUNNER_TEMP/r7-lanes" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-history/RECEIPT_COMPATIBILITY.json" --scope frontier
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.transport verify "$RUNNER_TEMP/r7-products"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.transport reconstruct "$RUNNER_TEMP/r7-products" --output "$RUNNER_TEMP/r7-independent.sqlite"
+          cat "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-early-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-products/
+          if-no-files-found: error
+          retention-days: 90
+
+  frontier-search:
+    needs: frontier-discovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [principal-upper, weighted-upper-at, prime-error-upper, star-lower, star-upper, weighted-upper]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-early-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-products
+      - name: Verify discovery transport before preparing the selected worker
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.transport verify "$RUNNER_TEMP/r7-products"
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Run the frozen target in the isolated production worker
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/native_epoch"
+          pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
+          python -B "$pin" --out "$stage" --verify-pins
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.prepare_worker \
+            "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-worker-build" "$TARGET"
+          bash verification/opica-round7/isolated_worker.sh campaign "$stage" "$TARGET"
+          python -B "$pin" --out "$stage" --verify-pins
+          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-early-execution-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-execution/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-early-worker-build-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-worker-build/
+          if-no-files-found: error
+          retention-days: 30
 
   discovery:
     needs: [launch, historical-receipts, compiler]
@@ -268,7 +456,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [weighted-upper, generalized-upper, shared-supplier, literal-transfer, regional, arithmetic-upper-interface, direct-weighted-confinement, growth-invariant, historical-cofinal-energy, regional-envelope, fixed-twist-cofinal, generic-envelope]
+        target: [weighted-upper, generalized-upper, shared-supplier, literal-transfer, regional, arithmetic-upper-interface, direct-weighted-confinement, growth-invariant, historical-cofinal-energy, regional-envelope, fixed-twist-cofinal, generic-envelope, principal-upper, weighted-upper-at, prime-error-upper, star-lower, star-upper, short-covolume, long-covolume, height-per-row, polar-window, one-sided-criterion, r001-bounded-profile, r002-transverse, r003-native-floor, path-b-window, path-c-descent, round6-native-transfer, r001-growth, path-b-damping, native-literal-subpower, native-weighted-cut, proof-iv, path-d-schur, round6-growing-energy, r002-bulk-bridge]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -386,7 +574,7 @@ jobs:
           retention-days: 90
 
   morning-harvest:
-    needs: [launch, historical-receipts, compiler, historical-host, discovery, governed-search, alternate-kernel]
+    needs: [launch, historical-receipts, compiler, historical-host, preimport-host, frontier-compiler, frontier-discovery, frontier-search, discovery, governed-search, alternate-kernel]
     if: always() && needs.launch.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -421,6 +609,12 @@ jobs:
           pattern: round7-host-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r7-host-lanes
           merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-early-execution-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-early-executions
+          merge-multiple: false
       - name: Harvest exact-head historical workflow and separate epoch dispositions
         env:
           GH_TOKEN: ${{ github.token }}
@@ -435,7 +629,7 @@ jobs:
           if test -d "$alt/r7-alternate"; then alt="$alt/r7-alternate"; fi
           if test -f "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json"; then
             python -B -m research.RHRC.integration.opica_round7_unified_compression.harvest \
-              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning"
+              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest"
           else
             mkdir -p "$RUNNER_TEMP/r7-morning"
             printf '%s\n' '# Round 7 incomplete: compiler or discovery products unavailable' 'RH OPEN. Inspect the upstream job results; no mathematical negative inferred.' > "$RUNNER_TEMP/r7-morning/MORNING_HANDOVER.md"

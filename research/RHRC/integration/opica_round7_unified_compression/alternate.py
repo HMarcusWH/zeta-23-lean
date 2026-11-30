@@ -100,7 +100,10 @@ def qualify(stage,products,executions,out):
     # The next generation receives only exact alternate-qualified recipes.
     # Actual recomposition stock/alternate evidence is separately sealed.
     from .recursive_provider import run_generations
-    run_generations(stage,products,plans,results,out/"generations")
+    try:
+        run_generations(stage,products,plans,results,out/"generations")
+    except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
+        write(out/"RECURSION_BLOCKER.json",{"status":"BLOCKED_RECURSIVE_EXECUTION","reason":str(exc)[:1500],"RH":"OPEN"})
     from .transport import seal
     seal(out)
 

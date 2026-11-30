@@ -33,41 +33,33 @@ def classify(module,old,new,effective):
     if row.get("disposition")!="EXACT":return "N0_SOURCE_MATCH_EFFECTIVE_OVERLAY_OR_ABSENT"
     return "N0_IDENTICAL_SOURCE_MODULE"
 
-def first_donor_edges(graph,root,classes):
-    # Exact first crossings from a root into attributed module origin.
-    # These are not a minimal cut or sufficient independent theorem.
-    closure=graph.closure(root);seen=set();queue=[root];cross=set()
-    while queue:
-        src=queue.pop()
-        if src in seen:continue
-        seen.add(src)
-        for dst,channel in graph.db.execute("SELECT dst,channel FROM edge WHERE src=?",(src,)):
-            row=graph.origin(dst)
-            if row is None:continue
-            if classes.get(row[0],"").startswith("A_ATTRIBUTED"):
-                cross.add((src,dst,channel));continue
-            if dst not in seen:queue.append(dst)
-    return [{"from":a,"to":b,"channel":c} for a,b,c in sorted(cross)],len(closure)
+def first_donor_edges(graph,root):
+    # Stop at the first attributed dependency; do not traverse its subgraph.
+    donor="(module='Zeta23Arithmetic' OR module LIKE 'Zeta23Arithmetic.%' OR module='Zeta23WindowArithmetic' OR module LIKE 'Zeta23WindowArithmetic.%')"
+    if graph.db.execute("SELECT 1 FROM node WHERE name=? AND "+donor,(root,)).fetchone():
+        return []
+    sql=("WITH RECURSIVE reach(name) AS (SELECT ? UNION SELECT e.dst FROM reach r "
+         "JOIN edge e ON e.src=r.name JOIN node n ON n.name=e.dst WHERE NOT "+donor+") "
+         "SELECT DISTINCT e.src,e.dst,e.channel FROM reach r JOIN edge e ON e.src=r.name "
+         "JOIN node n ON n.name=e.dst WHERE "+donor+" ORDER BY e.src,e.dst,e.channel")
+    return [{"from":a,"to":b,"channel":c} for a,b,c in graph.db.execute(sql,(root,))]
 
 def report(graph,inventory,out):
     policy,old=baseline();new=module_blobs("HEAD")
-    modules={m for m, in graph.db.execute("SELECT DISTINCT module FROM node")}
-    classes={m:classify(m,old,new,inventory) for m in modules}
+    origins=dict(graph.db.execute("SELECT name,module FROM node"))
+    classes={m:classify(m,old,new,inventory) for m in set(origins.values())}
     rows=[{"module":m,"population":classes[m],"preimport_blob":old.get(m),
-           "current_blob":new.get(m),"effective":inventory.get(m)} for m in sorted(modules)]
+           "current_blob":new.get(m),"effective":inventory.get(m)} for m in sorted(classes)]
     roots={}
     for r in load(HERE/"ROOTS.json")["roots"]:
         n=r["declaration"]
-        if graph.origin(n) is None:
+        if n not in origins:
             roots[r["id"]]={"status":"MISSING"};continue
         members=graph.closure(n)
-        counts=Counter()
-        for name in members:
-            origin=graph.origin(name)
-            counts[classes[origin[0]] if origin else "MISSING_COMPILER_IDENTITY"]+=1
-        donor,number=first_donor_edges(graph,n,classes)
-        roots[r["id"]]={"declaration":n,"closure_count":number,"populations":dict(counts),
-                        "first_attributed_edges":donor,
+        counts=Counter(classes[origins[name]] if name in origins else "MISSING_COMPILER_IDENTITY" for name in members)
+        donor=first_donor_edges(graph,n)
+        roots[r["id"]]={"declaration":n,"closure_count":len(members),"populations":dict(counts),
+                        "root_population":classes[origins[n]],"first_attributed_edges":donor,
                         "complete":graph.check_closed(members)}
     write(out/"PREIMPORT_PROVENANCE.json",{"schema":"OPICA_R7_PREIMPORT_PROVENANCE_V1",
           "baseline":policy,"current":identity(),"baseline_module_count":len(old),

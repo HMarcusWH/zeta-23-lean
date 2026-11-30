@@ -9,7 +9,7 @@ from .transport import verify,seal
 from .journal_adapter import replay
 from .dependency_graph import Graph
 
-REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","discovery","governed-search","alternate-kernel"}
+REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","preimport-host","frontier-compiler","frontier-discovery","frontier-search","discovery","governed-search","alternate-kernel"}
 STOCK_REPLAY = {"STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}
 COMPLETE_OUTCOME = STOCK_REPLAY | {"NO_MATCH_IN_GRAMMAR","SCOPED_APPLICATION_REJECTED"}
 
@@ -48,7 +48,7 @@ def bounded_gate(directory):
     require({k:result["epoch"][k] for k in ("head","tree")}==identity(),"bounded gate source differs")
     print("PASS_BOUNDED_EXECUTION_ONLY; RELEASE_OPEN; RH_OPEN")
 
-def harvest(products,executions,alternate,out):
+def harvest(products,executions,alternate,out,early=None,legacy=None):
     out=safe_output(out)
     verify(products)
     epoch=load(products/"EPOCH_MANIFEST.json")
@@ -92,8 +92,13 @@ def harvest(products,executions,alternate,out):
            "DURABLE_PRODUCTS":"AWAITING_PUBLICATION",
            "LEGACY_FRESHNESS":"SEPARATE_REQUIRED_GATE",
            "POST_GREEN_HARVEST":"PARTIAL"}
+    from .research_report import research_pass
+    research=research_pass(products,alternate,out,epoch,qualified,early,legacy)
+    gates["POST_GREEN_HARVEST"]="SCOPED_EVIDENCE_HARVEST_ONLY"
     statuses=Counter(r["status"] for r in outcomes)
     disposition=execution_disposition(expected,actual,qualified)
+    if research["recursive_disposition"] not in {"NO_QUALIFIED_PROVIDERS","BOUNDED_GENERATIONS"}:
+        disposition["disposition"]="PARTIAL_OR_BLOCKED_EXECUTION"
     campaign_disposition=disposition["disposition"]
     gates["GOVERNED_CAMPAIGN"]="PASS_BOUNDED_EXECUTION" if campaign_disposition=="COMPLETE_BOUNDED_EXECUTION" else "OPEN"
     if campaign_disposition=="COMPLETE_BOUNDED_EXECUTION":
@@ -103,7 +108,7 @@ def harvest(products,executions,alternate,out):
              "expected_lanes":sorted(expected),"received_lanes":sorted(actual),"missing_lanes":sorted(expected-set(actual)),
              "outcomes":dict(statuses),"qualified_compositions":len(qualified),"qualified_new_conditionals":sum(r["status"]=="PROVED_NEW_CONDITIONAL" for r in qualified),
              "qualified_compressions":sum(r.get("accepted_compression",False) for r in qualified),
-             "gates":gates,"acceptance":"OPEN","RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
+             "recursive_research":research,"gates":gates,"acceptance":"OPEN","RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
     write(out/"WORKFLOW_HARVEST.json",summary)
     write(out/"CAMPAIGN_ACCEPTANCE.json",{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","epoch":epoch,
           **disposition,
@@ -161,4 +166,5 @@ def harvest(products,executions,alternate,out):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for k in ("products","executions","alternate","out"):a.add_argument(k,type=Path)
-    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out)
+    a.add_argument("--early",type=Path);a.add_argument("--legacy",type=Path)
+    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out,x.early,x.legacy)

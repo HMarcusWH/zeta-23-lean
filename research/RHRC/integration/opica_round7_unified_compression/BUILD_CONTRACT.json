@@ -1,6 +1,6 @@
 {
   "schema": "OPICA_R7_BUILD_CONTRACT_V1",
-  "source_policy": "ROUND7_SOURCE_SCOPE_V1",
+  "source_policy": "ROUND7_OVERNIGHT_SCOPE_V4",
   "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
   "preflight": {
     "branch": "repair/post331-consolidation-20261130",
@@ -55,5 +55,5 @@
   ],
   "external_epoch": "RESOURCE_GATED_NOT_SUBSTITUTABLE",
   "claim": "RH_OPEN",
-  "scope": "Bounded discovery and separately authored conditional propositions; no compression claim for a new proposition without a comparable baseline."
+  "scope": "36 bounded research targets, distinct early arithmetic frontier, pre-import and current provenance, qualified recursive proof-body recomposition; no claim promotion."
 }

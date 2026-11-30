@@ -144,9 +144,12 @@ def discover(graph,epoch,selected=None):
         if selected is not None and target["id"] not in selected:continue
         if graph.target_statement(target["root"],target.get("kind","type")) is None:
             results.append({"id":target["id"],"status":"MISSING_TARGET_TYPE"});continue
-        frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target)
-        spec=TargetSpec.from_dict(frozen["target"])
-        proposed,complete,provenance=retrieve(inventory,spec,grammar,budget,frozen["expected_expression"])
+        try:
+            frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target)
+            spec=TargetSpec.from_dict(frozen["target"])
+            proposed,complete,provenance=retrieve(inventory,spec,grammar,budget,frozen["expected_expression"])
+        except (ValueError,KeyError,TypeError,RuntimeError) as exc:
+            results.append({"id":target["id"],"status":"BLOCKED_TARGET_FREEZE_OR_RETRIEVAL","reason":str(exc)[:1500]});continue
         contacts.extend({"target":target["id"],**r} for r in rows_)
         frontier.append(route_)
         results.append({"id":target["id"],"status":"DISCOVERY_RETRIEVAL_ONLY",
