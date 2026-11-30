@@ -151,7 +151,10 @@ def execute(stage,receipt,out):
     early=reconcile(products,executions,[early_alt],products)
     require(early["records"] and not early["errors"],"actual early qualification fixture failed")
     united=combine(primary,early)
-    require(len(united)==len(primary["records"]) and any(len(v["origins"])>1 for v in united),
+    from .qualification_audit import proof_key
+    expected={proof_key(v["record"]) for a in (primary,early) for v in a["records"]}
+    require({proof_key(v["record"]) for v in united}==expected
+            and len(united)==len(expected) and any(len(v["origins"])>1 for v in united),
             "early proof deduplication differs")
     write(out/"EARLY_QUALIFICATION_CANARY.json",{"status":"PASS_ACTUAL_EARLY_INTERFACE_SAME_GRAPH_FIXTURE",
         "primary":len(primary["records"]),"early":len(early["records"]),"union":len(united),"RH":"OPEN"})

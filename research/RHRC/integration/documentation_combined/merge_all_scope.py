@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # V10 is the final planned completion successor, dispatched by ancestry.
+    v10_anchor = "1b38ce1fdfa62ab6d5a13e27321daf303cbfbdf9"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",v10_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        v10 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",v10_anchor,head])
+        require(v10.returncode in (0,1),"Cannot authenticate R10 completion ancestry")
+        if v10.returncode == 0:
+            from . import round7_scope_v10
+            return round7_scope_v10.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_COMPLETION_V10_SCOPE.json" not in tree(repo,head),"Unreviewed R10 completion marker")
     # V9 is an immutable descendant of V8, never a marker-only downgrade.
     v9_anchor = "6d448e0c1f0b0051e480402ca7a06d3310a3cb0b"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",v9_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
