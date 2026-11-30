@@ -121,6 +121,11 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             and frozen_epoch["effective_source_digest"]==digest(receipt["files"]),"execution stage differs from compiler atlas")
     from .transport import verify
     verify(products)
+    capsule=(products/"CAPSULE.json").is_file()
+    if capsule:
+        from .graph_capsule import verify_capsule
+        require(lane!="all","capsule is target-specific")
+        verify_capsule(products,products.parent/"r7-authority/GLOBAL_FREEZE.json",lane)
     working=out/"working-graph.sqlite"
     shutil.copyfile(products/"graph.sqlite",working)
     graph=Graph(working,existing=True)
@@ -140,7 +145,11 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             task=plan_record["id"]
             if "frozen" not in plan_record:
                 outcomes.append({"target":task,"status":"BLOCKED_TARGET_EXPORT"});continue
-            recomputed,inventory,grammar,budget,_,_=freeze(graph,frozen_epoch,policies[task])
+            if capsule:
+                from .graph_capsule import frozen_inputs
+                recomputed,inventory,grammar,budget=frozen_inputs(graph,plan_record,frozen_epoch,policies[task])
+            else:
+                recomputed,inventory,grammar,budget,_,_=freeze(graph,frozen_epoch,policies[task])
             require(digest(recomputed)==plan_record["freeze_sha256"] and recomputed==plan_record["frozen"],
                     "menu recomputation differs")
             frozen=recomputed;target=TargetSpec.from_dict(frozen["target"])
@@ -205,6 +214,11 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                             require(consumer["status"]=="STOCK_KERNEL_PASS" and consumer["result"]==replay["result"],
                                     "independent expected-type consumer differs")
                             require(read_members(second)==actual,"consumer closure differs")
+                            if capsule and any(graph.origin(n) is None for n in actual-{"OpicaAttempt.result"}):
+                                missing=sorted(n for n in actual-{"OpicaAttempt.result"} if graph.origin(n) is None)
+                                write(work/"CAPSULE_BOUNDARY.json",{"status":"REQUIRES_FULL_GRAPH_REPLAY","missing":missing,
+                                      "candidate":cid,"authority":"COMPILER_CLOSURE_OBSERVED_NOT_QUALIFIED"})
+                                raise ValueError("CAPSULE_BOUNDARY_REQUIRES_FULL_GRAPH_REPLAY")
                             compare=full_closure(graph,replay["result"],frozen,actual)
                             item["closure"]={k:v for k,v in compare.items() if k not in {"removed","added"}}
                             item["compiler_result_sha256"]=digest(replay["result"])
@@ -219,7 +233,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                             item["proof_acceptance"]=False
                     require(worker_environment(worker)==env_before,"worker imports changed")
                 except (ValueError,OSError,KeyError,ContractError,subprocess.SubprocessError) as exc:
-                    item["status"]="UNRESOLVED_OR_REJECTED";item["reason"]=str(exc)[:1200]
+                    item["status"]="CAPSULE_BOUNDARY_DEFERRED" if str(exc)=="CAPSULE_BOUNDARY_REQUIRES_FULL_GRAPH_REPLAY" else "UNRESOLVED_OR_REJECTED"
+                    item["reason"]=str(exc)[:1200]
                 # Every outcome is durably checkpointed before reclaiming tmpfs.
                 artifact=out/f"{task}-attempt-{i:04d}"
                 shutil.copytree(work,artifact)
@@ -252,7 +267,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
         journal.close()
         replay_receipt=replay_journal(out/"RESEARCH_JOURNAL.jsonl")
         write(out/"EXECUTION_RESULTS.json",{"schema":"OPICA_R7_EXECUTION_V1","epoch":frozen_epoch,
-             "lane":lane,"attempts":attempts,"outcomes":outcomes,"journal_replay":replay_receipt,"accepted_compressions":[],
+             "lane":lane,"attempts":attempts,"outcomes":outcomes,"journal_replay":replay_receipt,
+             "input_scope":"TARGET_CAPSULE" if capsule else "FULL_GRAPH","accepted_compressions":[],
              "project_admission":"OPEN","alternate_kernel_required":True})
         from .transport import seal
         seal(out)

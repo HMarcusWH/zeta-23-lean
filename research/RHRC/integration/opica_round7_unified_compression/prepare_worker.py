@@ -20,6 +20,9 @@ def prepare(stage,products,out,lane):
     tools=list(TOOLS)
     props=load(REPO/"research/RHRC/integration/opica_round7_unified_compression/TARGETS.json")["proposition_modules"]
     if lane!="calibration":
+        if (products/"CAPSULE.json").is_file():
+            from .graph_capsule import verify_capsule
+            verify_capsule(products,products.parent/"r7-authority/GLOBAL_FREEZE.json",lane)
         data=load(products/"CAMPAIGN_RESULTS.json")
         found=[r for r in data if r["id"]==lane]
         require(len(found)==1,"unknown governed target lane")

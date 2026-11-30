@@ -17,11 +17,17 @@ def merge(inputs,products,out):
             require(set(a["assigned_targets"])==assigned,"alternate group denominator mismatch")
             local={(r["target"],r["candidate"]) for r in a["results"]}
             require(len(local)==len(a["results"]) and not keys&local and {r["target"] for r in a["results"]}<=assigned,"duplicate or escaped alternate result")
-            sub=path/"generations";verify(sub);r=load(sub/"RECURSIVE_GENERATIONS.json")
-            require(r["epoch"]==epoch,"recursive group epoch differs")
             seen.add(g);keys|=local;records.extend(a["results"]);rejected.extend(a.get("rejected_executions",[]))
-            generations.extend(r["records"]);stops.append(r["stopping_reason"]);attempted+=r["attempted"];initial+=r["initial_qualified_providers"]
-            sources.append({"group":g,"manifest":sha(path/"TRANSPORT_MANIFEST.json"),"generation_manifest":sha(sub/"TRANSPORT_MANIFEST.json")})
+            source={"group":g,"manifest":sha(path/"TRANSPORT_MANIFEST.json"),"generation_status":"BLOCKED"}
+            sub=path/"generations"
+            try:
+                verify(sub);r=load(sub/"RECURSIVE_GENERATIONS.json")
+                require(r["epoch"]==epoch,"recursive group epoch differs")
+                generations.extend(r["records"]);stops.append(r["stopping_reason"]);attempted+=r["attempted"];initial+=r["initial_qualified_providers"]
+                source.update({"generation_status":"RECEIVED","generation_manifest":sha(sub/"TRANSPORT_MANIFEST.json")})
+            except (ValueError,OSError,KeyError,TypeError) as exc:
+                stops.append("BLOCKED_RECURSIVE_GROUP");rejected.append({"group":g,"stage":"recursive","reason":str(exc)[:1200]})
+            sources.append(source)
         except (ValueError,OSError,KeyError,TypeError) as exc:rejected.append({"artifact":folder.name,"reason":str(exc)[:1200]})
     missing=sorted(set(range(6))-seen)
     if missing:rejected.append({"missing_alternate_groups":missing})
