@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -130,7 +131,8 @@ def export(stage, stage_receipt, out, lane, groups):
     out = safe_output(out)
     source = load(stage_receipt)
     ident = identity()
-    require(source["head"] == ident["head"] and source["tree"] == ident["tree"],
+    require(source["head"] == ident["head"] and source["tree"] == ident["tree"]
+            and source["schema"] == "NATIVE_RATE_TRANSFER_FRONTIER_V1",
             "stage receipt belongs to another source")
     require((stage/"lean-toolchain").read_text().strip()=="leanprover/lean4:v4.35.0","wrong compiler epoch")
     packages = load(stage/"lake-manifest.json")["packages"]
@@ -141,7 +143,10 @@ def export(stage, stage_receipt, out, lane, groups):
     write(out/"source-coverage.json", inventory)
     epoch = {"schema":"OPICA_R7_EFFECTIVE_EPOCH_V1",**ident,"compiler":compiler,
              "package_lock_sha256":sha(stage/"lake-manifest.json"),"stage_receipt_sha256":sha(stage_receipt),
-             "effective_source_digest":digest(source["files"])}
+             "effective_source_digest":digest(source["files"]),
+             "run":os.environ.get("GITHUB_RUN_ID"),"attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
+             "exporter_sha256":sha(REPO/"verification/opica-round7/UnifiedExport.lean"),
+             "codec_sha256":sha(stage/"Zeta23/RHRC/OpicaTypeExprExport.lean")}
     write(out/"epoch.json",epoch)
     verifier = REPO/"verification/opica-round7/UnifiedExport.lean"
     driver_dir = out/"audit-tool";driver_dir.mkdir()

@@ -62,7 +62,7 @@ def verify_root(audit, root, schema):
         validate_edges(row,compiler=False)
         require(row["name"] not in graph,"duplicate historical declaration")
         graph[row["name"]]=row
-    require(root in graph and len(graph)==data["count"] and graph[root]["module"]==data["module"],
+    require(root in graph and len(graph)==data["count"] and graph[root]["module"]==data.get("module",graph[root]["module"]),
             "historical closure count/origin differs")
     require(set(data["required"])<=graph.keys() and set(data["forbidden"]).isdisjoint(graph)
             and set(data["direct"])<=set(graph[root]["value_refs"]),"historical dependency policy differs")
@@ -134,7 +134,9 @@ def collect(out):
                 item["source_receipt_sha256"]=sha(dest/"source.json")
             else:
                 packet=load(dest/"review-packet.json")
-                require(packet["head"]==spec["head"] and packet["tree"]==spec["tree"]
+                require(packet["schema"]=="COMPACT_WINDOW_REVIEW_PACKET_V1"
+                        and packet["head"]==spec["head"] and packet["tree"]==spec["tree"]
+                        and str(packet["run"])==str(spec["run"]) and str(packet["attempt"])==str(spec["attempt"])
                         and packet["formal_validation"]=="PASS","compact aggregate differs")
                 item["packet_sha256"]=sha(dest/"review-packet.json")
             item["status"]="AUTHENTICATED_HISTORICAL"

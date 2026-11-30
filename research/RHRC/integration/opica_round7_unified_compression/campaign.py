@@ -5,10 +5,11 @@ governed executor is invoked only by a later source/worker-qualified successor.
 """
 from __future__ import annotations
 import argparse
+import os
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
-from .common import HERE, AXIOMS, digest, local, load, rows, require, safe_output, sha, write, canonical
+from .common import HERE, AXIOMS, digest, local, load, rows, require, safe_output, sha, write, canonical, identity
 from .dependency_graph import Graph
 
 TERMINALS=("P1","P2","P3","D3","F2","F3")
@@ -19,8 +20,10 @@ def load_lanes(inputs, graph):
         if not (directory/"lane.json").is_file():continue
         lane=load(directory/"lane.json")
         require(lane["schema"]=="OPICA_R7_COMPILER_LANE_V1" and lane["proof_acceptance"] is False,"unexpected compiler lane")
-        name=lane["lane"];require(name not in lanes,"duplicate compiler lane")
+        name=lane["lane"];require(name in {"roots","0","1","2","3"} and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
         e=load(directory/"epoch.json");require(e==lane["epoch"],"lane epoch mismatch")
+        require(all(e[k]==v for k,v in identity().items()),"lane source differs from checked-out source")
+        require(e["run"]==os.environ.get("GITHUB_RUN_ID") and e["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),"mixed run/attempt")
         inv=load(directory/"source-coverage.json")
         if epoch is None:epoch,inventory=e,inv
         require(epoch==e and inventory==inv,"mixed compiler epochs or effective source")
@@ -118,6 +121,8 @@ def shared_core(graph,out):
 def discover(graph,epoch):
     from ..opica_composition.contracts import TargetSpec,GrammarProfile,SearchBudget,PER_ATTEMPT_GATES
     from ..opica_composition.composition_search import retrieve
+    from ..opica_composition.executor import lean_name
+    from ..opica_composition.canonical import ContractError
     config=load(HERE/"TARGETS.json");budget_config=load(HERE/"SEARCH_BUDGETS.json")
     names=[r[0] for r in graph.db.execute("SELECT name FROM node")]
     forbidden=set(config["forbidden_exact"])|{n for n in names if any(n.startswith(p) for p in config["forbidden_prefixes"])}
@@ -138,6 +143,9 @@ def discover(graph,epoch):
             typ=graph.statement(name)
             eligible=(local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))
                       and name not in excluded and typ is not None and set(typ["axioms"])<=AXIOMS)
+            if eligible:
+                try: lean_name(name); lean_name(module)
+                except ContractError: eligible=False
             row={"target":target["id"],"name":name,"module":module,"overlapping_type_constants":score,
                  "disposition":"ELIGIBLE_FOR_RETRIEVAL" if eligible else "EXCLUDED_OR_INCOMPLETE",
                  "authority":"HEURISTIC_CONTACT_NOT_THEOREM"}
@@ -184,6 +192,12 @@ def run(inputs,out,history):
                "historical_controls":["U/F/E equivalence","empty predecessor","rate squaring","post-202 parity gap","post-214 sign indefiniteness","K3 finite scope"],
                "scientific_replay":"PENDING","proof_acceptance":False})
         write(out/"QUALIFIED_COMPOSITIONS.json",{"compositions":[],"status":"NOT_QUALIFIED"})
+        # Data products are not claim registries; record the exact inputs to the
+        # later independently reviewed freeze/qualification transaction.
+        write(out/"TARGET_FREEZE_CANDIDATES.json",{"schema":"OPICA_R7_FREEZE_CANDIDATES_V1",
+             "epoch":epoch,"targets":[{"id":r["id"],"type_sha256":r["target_type_sha256"],
+             "plan_sha256":digest(r),"target":r["target"]} for r in results if "target" in r],
+             "approval":"PENDING"})
         write(out/"ROUND7_STATUS.json",{"schema":"OPICA_R7_INITIAL_CAMPAIGN_V1","epoch":epoch,
               "historical_receipts":load(history) if history.is_file() else {"complete":False},
               "source_coverage_complete":coverage["complete_local_census"],"discovery_targets":len(results),

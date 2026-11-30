@@ -1,0 +1,153 @@
+name: OPICA Round 7 unified compiler inventory and discovery
+
+on:
+  push:
+    branches: [repair/post331-consolidation-20261130]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: opica-round7-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate reviewed source and run adversarial controls
+        run: |
+          set -euo pipefail
+          python -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
+          python -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
+          python -B -m unittest research.RHRC.integration.opica_round7_unified_compression.test_round7
+          python -O -B -m unittest research.RHRC.integration.opica_round7_unified_compression.test_round7
+          python -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope
+          python -O -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope
+          python -B verification/native-three-proof/controls.py
+          python -O -B verification/native-three-proof/controls.py
+  historical-receipts:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate retained exact historical ZIPs and graph closures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.receipt_intake "$RUNNER_TEMP/r7-history"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-history/
+          if-no-files-found: error
+          retention-days: 90
+  compiler:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ['roots', '0', '1', '2', '3']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/native-three-proof-stage
+        with:
+          head: ${{ github.sha }}
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Export compiler graph and type DAGs in a fixed partition
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/native_epoch"
+          pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
+          python -B "$pin" --out "$stage" --verify-pins
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
+            "$stage" "$RUNNER_TEMP/result/frontier-source.json" "$RUNNER_TEMP/r7-export" "$LANE"
+          python -B "$pin" --out "$stage" --verify-pins
+          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-lane-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-export/
+          if-no-files-found: error
+          retention-days: 30
+  discovery:
+    needs: [contracts, historical-receipts, compiler]
+    if: always() && needs.contracts.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: round7-lane-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-lanes
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-history
+      - name: Compute exact closures, cross-library contacts and bounded discovery menus
+        run: |
+          set -euo pipefail
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.campaign \
+            "$RUNNER_TEMP/r7-lanes" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-history/RECEIPT_COMPATIBILITY.json"
+          cat "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-products/
+          if-no-files-found: error
+          retention-days: 90
