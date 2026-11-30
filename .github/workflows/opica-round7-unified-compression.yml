@@ -153,13 +153,22 @@ jobs:
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.target_preflight \
             "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-target-preflight" "$PARTITION"
+          if test "$PARTITION" = arithmetic; then
+            if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
+              sudo apt-get update
+              sudo apt-get install -y bubblewrap util-linux
+            fi
+            python -B -m research.RHRC.integration.opica_round7_unified_compression.large_kernel_canary "$stage" "$RUNNER_TEMP/r7-large-kernel"
+          fi
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: round7-target-preflight-${{ matrix.partition }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/r7-target-preflight/
+          path: |
+            ${{ runner.temp }}/r7-target-preflight/
+            ${{ runner.temp }}/r7-large-kernel/
           if-no-files-found: error
           retention-days: 90
 
@@ -285,7 +294,6 @@ jobs:
           UPSTREAM: ${{ toJSON(needs) }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
           python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard gate "$RUNNER_TEMP/CANARY_GATE.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

@@ -118,3 +118,9 @@ lane ahead of the historical packet search, preserving qualified search
 contracts and exact automatic cross-library calibration. No hard-coded answer
 plan or relaxation of the compiler acceptance gate is used. Both lanes remain
 proposers, not proof authority. Hosted validation is still required.
+
+## V7 reliability successor
+
+The repair branch runs independent target/proposition preflights, an archive and scale replay, and a real production pipeline canary. Full research requires the successful same-head canary workflow and its authenticated gate artifact, then an explicit exact-SHA launch ref. A partial Actions attempt cannot reuse old producer authority; rerun all jobs. Same-attempt compiler continuation independently reparses sealed completed batches. The arithmetic preflight also runs the real large supplier closure twice in the bounded stock worker. Canary receipts have no RH or release admission authority.
+
+The four Lean compatibility fixes are applied only to an R7 stage authenticated against the existing native projection. The production sources and historic proof receipts are not edited. Proposition targets are isolated and root-local atlas coverage is bounded. Alternate qualification is split into six fair groups. Newly authored propositions cannot become arbitrary new provider objects yet; recursive qualification is exact proof-body substitution only. Full graph products are still transported to governed workers pending verified target-slice support. Canonical legacy regeneration remains a separate generated-only successor after source stabilization. All hosted canaries must actually execute before a new full run.

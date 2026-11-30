@@ -40,9 +40,12 @@ def attempt():
             "full same-attempt contract rerun required")
 def gate(out):
     statuses=loads(os.environ["UPSTREAM"])
-    passed=set(statuses)==REQUIRED and all(statuses[k]["result"]=="success" for k in REQUIRED)
+    reason=None
+    try:attempt()
+    except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:reason=str(exc)[:1200]
+    passed=reason is None and set(statuses)==REQUIRED and all(statuses[k]["result"]=="success" for k in REQUIRED)
     write(out,{"schema":"OPICA_R7_CANARY_GATE_V1",**run_identity(),"branch":REPAIR,
-              "status":"PASS" if passed else "BLOCKED","jobs":statuses,"RH":"OPEN",
+              "status":"PASS" if passed else "BLOCKED","jobs":statuses,"attempt_error":reason,"RH":"OPEN",
               "authority":"EXACT_HEAD_HOSTED_PREFLIGHT_ONLY"})
     require(passed,"at least one canary or preflight is incomplete")
 def authorized(row,run):

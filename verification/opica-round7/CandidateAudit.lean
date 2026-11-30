@@ -151,6 +151,19 @@ def runRecompose (provider : Name) (path : Array Name)
   checkResult `OpicaAttempt.result resultInfo.type
     (forbidden ++ visited.map Name.toString) prefixes writeMembers
 
+/-- Real large-closure replay for the resource canary; not a search result.
+The supplier is deliberately retained and the result cannot be admitted as a
+compression. The same complete CandidateAudit checks and worker run. -/
+def runLargeCalibration : CommandElabM Unit := do
+  let n := `Zeta23Arithmetic.Principal.principal_weighted_upper
+  let info ← getConstInfo n
+  let .thmInfo _ := info | throwError "large calibration theorem absent"
+  liftTermElabM <| addDecl <| .thmDecl {
+    name := `OpicaAttempt.result, levelParams := info.levelParams,
+    type := info.type, value := mkConst n (info.levelParams.map Level.param)}
+  checkResult `OpicaAttempt.result info.type #["sorryAx","riemannHypothesis"]
+    #["Zeta23.RHReference.riemannHypothesis_", "UpperTheory.", "OPICATerminalSupplier."] true
+
 def exportFrozenTarget (targetName : Name) (kind : String) : CommandElabM Unit := do
   exportTarget targetName kind
 
