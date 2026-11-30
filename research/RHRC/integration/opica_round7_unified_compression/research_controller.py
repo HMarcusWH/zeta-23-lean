@@ -25,14 +25,15 @@ def worker_config(stage,budget):
     prefix=Path(subprocess.check_output(["lean","--print-prefix"],cwd=stage,text=True).strip()).resolve()
     paths=[str((stage/Path(x)).resolve()) for x in subprocess.check_output(
         ["lake","env","printenv","LEAN_PATH"],cwd=stage,text=True).strip().split(os.pathsep) if x]
-    require(paths and all(Path(x).is_dir() for x in paths),"invalid worker import paths")
+    paths=[x for x in paths if Path(x).is_dir()]
+    require(paths and str((stage/".lake/build/lib/lean").resolve()) in paths,"invalid worker import paths")
     data={k:v for k,v in budget.to_dict().items() if k!="schema"}
     return WorkerConfig(str(prefix/"bin/lean"),str(prefix),list(dict.fromkeys(paths)),production=True,budget=data)
 
 def lean_json(x):
     return lean_string(canonical(x).decode().rstrip("\n"))
 
-def source(frozen,plan,*,consumer=False):
+def source(frozen,plan,*,consumer=False,write_members=True):
     target=TargetSpec.from_dict(frozen["target"])
     validate_plan(plan,SearchBudget.from_dict(frozen["budget"]))
     require(set(used_constant_ids(plan))<=set(target.allowed_constants),"plan escaped frozen menu")
@@ -49,7 +50,7 @@ def source(frozen,plan,*,consumer=False):
             +args+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+"\n")
     return ("".join("import "+n+"\n" for n in imports)+"import CandidateAudit\n"
             +"run_cmd OPICAUnifiedR7.Candidate.runAttempt "+args+" "+lean_json(plan)+" "
-            +lean_json(table)+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+"\n")
+            +lean_json(table)+" "+lean_json(target.forbidden_constants)+" "+lean_json(prefixes)+" "+("true" if write_members else "false")+"\n")
 
 def checked_run(worker,output,filename,body,budget,marker):
     (output/filename).write_text(body,encoding="utf-8",newline="\n")
@@ -65,7 +66,19 @@ def checked_run(worker,output,filename,body,budget,marker):
             "missing actual compiler result")
     return {"status":"STOCK_KERNEL_PASS","native":native,"result":values[0]}
 
-def full_closure(graph,record,frozen):
+def read_members(directory,*,prefix="closure-"):
+    files=sorted(directory.glob(prefix+"*.jsonl"),key=lambda p:int(p.stem.removeprefix(prefix)))
+    require(files and [p.name for p in files]==[prefix+str(i)+".jsonl" for i in range(len(files))],
+            "incomplete closure shard inventory")
+    seen=set();previous=""
+    from .common import rows
+    for path in files:
+        for n in rows(path):
+            require(isinstance(n,str) and previous<n,"unsorted or duplicate compiler closure member")
+            seen.add(n);previous=n
+    return seen
+
+def full_closure(graph,record,frozen,compiler_members):
     require(record["schema"]=="OPICA_R7_CANDIDATE_V1" and record["name"]=="OpicaAttempt.result","wrong result identity")
     target=TargetSpec.from_dict(frozen["target"])
     require(expression_hash(record["type_expression"])==target.expected_type_hash
@@ -81,7 +94,8 @@ def full_closure(graph,record,frozen):
     prefixes=load(HERE/"TARGETS.json")["forbidden_prefixes"]
     require(not members&denied and not any(n.startswith(p) for n in members for p in prefixes),
             "forbidden transitive proof dependency")
-    require(len(members)+1==record["count"],"compiler closure and indexed closure disagree")
+    require(compiler_members==members|{"OpicaAttempt.result"} and len(compiler_members)==record["count"],
+            "actual compiler closure membership and indexed closure disagree")
     baseline=graph.closure(target.declaration)
     require(graph.check_closed(baseline),"incomplete comparable baseline")
     return {"baseline_count":len(baseline),"candidate_count":len(members)+1,
@@ -112,6 +126,7 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             require(digest(recomputed)==plan_record["freeze_sha256"] and recomputed==plan_record["frozen"],
                     "menu recomputation differs")
             frozen=recomputed;target=TargetSpec.from_dict(frozen["target"])
+            require(plan_record["target"]==target.to_dict(),"target policy drift")
             worker=worker_config(stage,budget);worker_capability(worker)
             env_before=worker_environment(worker)
             write(out/f"{task}-freeze.json",{"frozen":frozen,"worker":env_before})
@@ -123,16 +138,18 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             frozen_result=checked_run(worker,freeze_dir,"TargetFreeze.lean",frozen_source,budget,b"OPICA_TARGET")
             shutil.copytree(freeze_dir,out/f"{task}-type-freeze")
             if frozen_result["status"]!="STOCK_KERNEL_PASS" or expression_hash(frozen_result["result"])!=target.expected_type_hash:
-                outcomes.append({"target":task,"status":"BLOCKED_INDEPENDENT_TYPE_FREEZE"});continue
+                outcomes.append({"target":task,"status":"BLOCKED_INDEPENDENT_TYPE_FREEZE"});shutil.rmtree(scratch);continue
             candidates=plan_record["candidates"]
             if not candidates:
                 outcomes.append({"target":task,"status":"NO_MATCH_IN_GRAMMAR" if plan_record["bounded_menu_complete"] else "RESOURCE_EXHAUSTED",
-                                 "scope":"BOUNDED_RETRIEVAL_ONLY","provenance":plan_record["provenance"]});continue
+                                 "scope":"BOUNDED_RETRIEVAL_ONLY","provenance":plan_record["provenance"]});shutil.rmtree(scratch);continue
             for i,candidate in enumerate(candidates):
                 if i>=config["maximum_attempts_per_target"] or time.monotonic()+budget.wall_seconds*3+60>=deadline:
                     outcomes.append({"target":task,"status":"DEADLINE_OR_ATTEMPT_BUDGET","remaining":len(candidates)-i});break
                 attempts+=1
                 cid=candidate["action_id"];plan=candidate["term_plan"]
+                from ..opica_composition.canonical import digest as opica_digest
+                require(cid==opica_digest(plan,domain="OPICA_BOUNDED_COMPOSITION_PLAN_V1"),"candidate plan identity differs")
                 item={"target":task,"candidate":cid,"plan":plan,"freeze_sha256":digest(frozen)}
                 work=scratch/f"attempt-{i:04d}";work.mkdir()
                 try:
@@ -152,10 +169,15 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                             item["status"]="BLOCKED_INDEPENDENT_REPLAY"
                         else:
                             require(result["result"]==replay["result"],"independent proof export differs")
+                            actual=read_members(second)
+                            require(read_members(first)==actual,"fresh compiler closure differs")
+                            # The consumer writes its own closure files in the same directory.
+                            for file in second.glob("closure-*.jsonl"):file.rename(second/("replay-"+file.name))
                             consumer=checked_run(worker,second,"OpicaConsumer.lean",source(frozen,plan,consumer=True),budget,b"R7_CANDIDATE")
                             require(consumer["status"]=="STOCK_KERNEL_PASS" and consumer["result"]==replay["result"],
                                     "independent expected-type consumer differs")
-                            compare=full_closure(graph,replay["result"],frozen)
+                            require(read_members(second)==actual,"consumer closure differs")
+                            compare=full_closure(graph,replay["result"],frozen,actual)
                             item["closure"]={k:v for k,v in compare.items() if k not in {"removed","added"}}
                             write(work/"closure.json",compare)
                             item["status"]="STOCK_REPLAY_COMPRESSED_CANDIDATE" if compare["strict_reduction"] else "STOCK_REPLAY_NO_COMPRESSION"
@@ -177,6 +199,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
         write(out/"EXECUTION_RESULTS.json",{"schema":"OPICA_R7_EXECUTION_V1","epoch":frozen_epoch,
              "lane":lane,"attempts":attempts,"outcomes":outcomes,"accepted_compressions":[],
              "project_admission":"OPEN","alternate_kernel_required":True})
+        from .transport import seal
+        seal(out)
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
     for key in ("stage","stage_receipt","products","out","tmpfs"):ap.add_argument(key,type=Path)

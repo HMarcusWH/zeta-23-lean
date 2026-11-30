@@ -16,7 +16,7 @@ private def sortedNames (xs : List Name) : Json :=
   toJson ((xs.map Name.toString).mergeSort (· < ·))
 
 private def checkResult (n : Name) (target : Expr) (forbidden : Array String)
-    (prefixes : Array String) : CommandElabM Unit := do
+    (prefixes : Array String) (writeMembers : Bool) : CommandElabM Unit := do
   let env := (← getEnv).setExporting false
   let some info := env.find? n | throwError "candidate missing"
   liftTermElabM do
@@ -40,9 +40,28 @@ private def checkResult (n : Name) (target : Expr) (forbidden : Array String)
         let isRH ← liftTermElabM (Meta.withNewMCtxDepth
           (Meta.isDefEq c.type (mkConst (Name.mkSimple "RiemannHypothesis"))))
         if isRH then throwError "R7 hidden unconditional RH dependency {member}"
+  if writeMembers then
+    -- Fixed, evaluator-owned shard paths in the worker's fresh /out volume.
+    -- Bound individual files below the historical 8 MiB file cap.
+    let sorted := members.qsort (fun a b => a.toString < b.toString)
+    let mut index : Nat := 0
+    let mut shard : Nat := 0
+    while index < sorted.size do
+      let filename := "closure-" ++ toString shard ++ ".jsonl"
+      let handle ← liftIO <| IO.FS.Handle.mk filename .write
+      let mut bytes : Nat := 0
+      while index < sorted.size && bytes < 2000000 do
+        let n := sorted[index]!
+        let row := (Json.str n.toString).compress
+        if row.utf8ByteSize > 100000 then throwError "oversized declaration name"
+        liftIO <| handle.putStrLn row
+        bytes := bytes + row.utf8ByteSize + 1
+        index := index + 1
+      liftIO <| handle.flush
+      shard := shard + 1
   let some value := info.value? (allowOpaque := true) | throwError "R7 proof absent"
-  let dag ← liftIO <| OpicaTypeExprExport.exportType info.type
-  let proof ← liftIO <| OpicaTypeExprExport.exportType value
+  let dag ← liftIO <| Zeta23.RHRC.OpicaTypeExprExport.exportType info.type
+  let proof ← liftIO <| Zeta23.RHRC.OpicaTypeExprExport.exportType value
   let row := Json.mkObj [
     ("schema", .str "OPICA_R7_CANDIDATE_V1"),
     ("name", .str n.toString),
@@ -58,7 +77,7 @@ private def checkResult (n : Name) (target : Expr) (forbidden : Array String)
   liftIO <| IO.println ("R7_CANDIDATE\t" ++ payload)
 
 /-- Stock kernel checks addDecl before any result is emitted. -/
-def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : String) :
+def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : String) (writeMembers : Bool) :
     CommandElabM Unit := do
   let p ← ofExcept (parsePlan (← json plan))
   let constants ← ofExcept (parseConstants (← json table))
@@ -72,7 +91,7 @@ def runAttempt (targetName : Name) (kind plan table denied deniedPrefixes : Stri
   liftTermElabM <| addDecl <| .thmDecl {
     name := `OpicaAttempt.result, levelParams := targetInfo.levelParams,
     type := target, value := proof}
-  checkResult `OpicaAttempt.result target forbidden prefixes
+  checkResult `OpicaAttempt.result target forbidden prefixes writeMembers
 
 /-- Import a freshly rebuilt attempt, check its exact type independently and
 re-audit its real proof, not an alleged receipt. -/
@@ -81,7 +100,7 @@ def runConsumer (targetName : Name) (kind denied deniedPrefixes : String) :
   let target ← liftTermElabM (expectedTarget targetName kind)
   let forbidden ← ofExcept (fromJson? (α := Array String) (← json denied))
   let prefixes ← ofExcept (fromJson? (α := Array String) (← json deniedPrefixes))
-  checkResult `OpicaAttempt.result target forbidden prefixes
+  checkResult `OpicaAttempt.result target forbidden prefixes true
 
 def exportFrozenTarget (targetName : Name) (kind : String) : CommandElabM Unit := do
   exportTarget targetName kind

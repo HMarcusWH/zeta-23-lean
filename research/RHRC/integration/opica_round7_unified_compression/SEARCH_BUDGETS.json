@@ -22,5 +22,6 @@
   "census_partitions": 4,
   "export_seconds": 17400,
   "qualification_seconds": 9000,
-  "minimum_reserve_seconds": 300
+  "minimum_reserve_seconds": 300,
+  "maximum_alternate_candidates": 4
 }

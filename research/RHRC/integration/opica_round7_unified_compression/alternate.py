@@ -1,0 +1,96 @@
+"""Run a real isolated alternate-kernel check for independently replayed candidates.
+
+A fresh candidate-specific staged overlay is made from the authenticated source.
+Only the trusted evaluator constructs Lean files. The old math sources and
+historical comparator contracts are not edited. Failure never promotes a proof.
+"""
+from __future__ import annotations
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+from .common import HERE, REPO, load, require, safe_output, sha, write
+from .research_controller import source,lean_json
+from ..opica_composition.executor import lean_name,lean_string
+from ..opica_composition.contracts import TargetSpec
+from .compiler_export import run
+from .transport import verify
+
+def check_log(path):
+    lines=[x.strip() for x in path.read_text(encoding="utf-8",errors="replace").splitlines()]
+    marks=["Running nanoda kernel on solution","nanoda kernel accepts the solution",
+           "Running Lean default kernel on solution","Lean default kernel accepts the solution",
+           "Your solution is okay!"]
+    hits=[next((i for i,x in enumerate(lines) if x==m),-1) for m in marks]
+    require(all(i>=0 for i in hits) and hits==sorted(hits),"alternate kernel verdict incomplete")
+    require(any("Exporting #[" in x and "r7_candidate" in x and "R7Solution" in x for x in lines),"wrong comparator export")
+    require(not any("kernel rejected the solution" in x or "Illegal axiom detected" in x for x in lines),"kernel rejection")
+
+def qualify(stage,products,executions,out):
+    out=safe_output(out);stage=stage.resolve();verify(products)
+    profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
+    outcomes=[]
+    for folder in sorted(executions.iterdir()):
+        receipt=folder/"EXECUTION_RESULTS.json"
+        if not receipt.is_file():continue
+        verify(folder)
+        for row in load(receipt)["outcomes"]:
+            if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION"}:
+                outcomes.append(row)
+    # Strict bounded schedule, smaller comparable closures first.
+    outcomes.sort(key=lambda r:(not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
+    results=[];deadline=time.monotonic()+profile["qualification_seconds"]
+    for i,row in enumerate(outcomes):
+        if i>=profile.get("maximum_alternate_candidates",4) or deadline-time.monotonic()<300:
+            results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False});continue
+        target=TargetSpec.from_dict(plans[row["target"]]["frozen"]["target"])
+        frozen=plans[row["target"]]["frozen"]
+        require(row["freeze_sha256"]==plans[row["target"]]["freeze_sha256"],"stale candidate menu")
+        work=out/f"candidate-{i:03d}";work.mkdir()
+        # The stage is disposable and source-locked by the surrounding workflow.
+        # Only one candidate-specific overlay exists at a time.
+        overlay=stage/"r7_candidate_comparator";overlay.mkdir(exist_ok=False)
+        cfg=stage/"lakefile.toml";original=cfg.read_bytes()
+        item={**row,"alternate_kernel":"FAILED_OR_BLOCKED","accepted_compression":False}
+        try:
+            for name in ("CandidateAudit.lean","ComparatorTarget.lean"):
+                shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
+            (overlay/"OpicaAttempt.lean").write_text(source(frozen,row["plan"],write_members=False),encoding="utf-8")
+            args="`"+lean_name(target.declaration)+" "+lean_string(target.target_kind)
+            (overlay/"R7Challenge.lean").write_text("import "+lean_name(target.module)+"\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.challenge "+args+"\n")
+            (overlay/"R7Solution.lean").write_text("import OpicaAttempt\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.solution "+args+"\n")
+            with cfg.open("ab") as stream:
+                for name in ("CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"):
+                    stream.write(('\n[[lean_lib]]\nname = "'+name+'"\nsrcDir = "r7_candidate_comparator"\n').encode())
+            config=overlay/"comparator.json"
+            write(config,{"challenge_module":"R7Challenge","solution_module":"R7Solution",
+                   "theorem_names":["r7_candidate"],"permitted_axioms":sorted(target.allowed_axioms),"enable_nanoda":True})
+            write(work/"overlay.json",{p.name:sha(p) for p in sorted(overlay.iterdir())})
+            code=run(stage,["lake","comparator","--config",str(config.relative_to(stage))],work/"comparator.log",
+                     max(1,int(deadline-time.monotonic())))
+            require(code==0,"alternate comparator did not complete")
+            check_log(work/"comparator.log")
+            item["alternate_kernel"]="PASS";item["accepted_compression"]=row["closure"]["strict_reduction"]
+            item["status"]="PROVED_COMPRESSED" if item["accepted_compression"] else "PROVED_NO_COMPRESSION"
+            item["authority"]="EXACT_RECONSTRUCTION_TARGET_ONLY"
+        except (ValueError,OSError,subprocess.SubprocessError) as e:
+            item["reason"]=str(e)[:1200]
+        finally:
+            cfg.write_bytes(original);shutil.rmtree(overlay)
+            # Never reuse candidate-local compiled objects across different goals.
+            obj=stage/".lake/build"
+            for path in obj.rglob("*") if obj.exists() else ():
+                if path.is_file() and path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"}:
+                    path.unlink()
+        write(work/"verdict.json",item);results.append(item)
+    write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,
+          "qualified_compressions":[r for r in results if r.get("accepted_compression")],"RH":"OPEN"})
+    from .transport import seal
+    seal(out)
+
+if __name__=="__main__":
+    a=argparse.ArgumentParser()
+    for key in ("stage","products","executions","out"):a.add_argument(key,type=Path)
+    x=a.parse_args();qualify(x.stage,x.products,x.executions,x.out)

@@ -155,6 +155,8 @@ def run(inputs,out,history):
                          "external_original":"SEPARATE_RESOURCE_GATED_EPOCH","proof_acceptance":False})
         coverage["complete_graph"]=coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
         write(out/"SOURCE_COVERAGE.json",coverage)
+        from .transport import export_graph
+        export_graph(graph,out,epoch)
         core=shared_core(graph,out)
         write(out/"SHARED_CORE.json",core)
         write(out/"SUPPLIER_COSTS.json",core["supplier_costs"])
@@ -180,6 +182,8 @@ def run(inputs,out,history):
               "acceptance":"OPEN","RH":"OPEN","Step4":"OPEN"})
     finally:
         graph.db.close()
+    from .transport import seal
+    seal(out)
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("inputs",type=Path);ap.add_argument("out",type=Path)
