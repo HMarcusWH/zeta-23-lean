@@ -123,7 +123,7 @@ def exportModules (modules : Array String) (withTypes : Bool) : CommandElabM Uni
 
 /-- Complete transitive closure for a frozen root population, including standard
 library declarations. The pending set is shared across all roots. -/
-def exportRootClosure (requested : Array (String × String)) : CommandElabM Unit := do
+def exportRootClosure (requested : Array (String × String)) (calibration : Bool := false) : CommandElabM Unit := do
   let env := (← getEnv).setExporting false
   let mut index : Std.HashMap (String × String) (Array Name) := {}
   let mut keys : Std.HashSet (String × String) := {}
@@ -143,7 +143,8 @@ def exportRootClosure (requested : Array (String × String)) : CommandElabM Unit
     unless candidates.size == 1 do throwError "missing or ambiguous root {n}"
     let root := candidates[0]!
     let some c := env.find? root | throwError "missing root {n}"
-    unless kind c == "THEOREM" do throwError "non-theorem root {n}"
+    unless kind c == "THEOREM" || (calibration && n == "And.intro" && kind c == "CONSTRUCTOR") do
+      throwError "non-theorem root {n}"
     pending := pending.push root
     seen := seen.insert root
     emitType root c m

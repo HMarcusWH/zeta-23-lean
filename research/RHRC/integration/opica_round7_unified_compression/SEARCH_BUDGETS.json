@@ -17,7 +17,7 @@
   },
   "complete_search_claim": false,
   "max_research_targets": 64,
-  "maximum_attempts_per_target": 12,
+  "maximum_attempts_per_target": 16,
   "maximum_feedback_rounds": 3,
   "census_partitions": 4,
   "export_seconds": 17400,

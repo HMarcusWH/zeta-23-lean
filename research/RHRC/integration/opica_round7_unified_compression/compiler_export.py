@@ -118,10 +118,14 @@ def parse_log(log, out, expected, root_lane):
     return {"declarations": n, "types": len(types), "type_failures": len(failures), "uninspectable_values": incomplete,
             "products": {p.name: sha(p) for p in (edge_path,type_path,fail_path)}}
 
-def batch(stage, out, modules, roots=None):
+def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False):
     out.mkdir()
     modules = checked_modules(modules)
-    if run(stage, ["lake", "build", *modules], out / "build.log", 12000 if roots is not None else 5400):
+    def cap(limit,reserve=60):
+        return limit if deadline is None else min(limit,max(1,int(deadline-time.monotonic()-reserve)))
+    if deadline is not None and deadline-time.monotonic()<120:
+        return {"status":"DEADLINE_NOT_RUN","modules":modules}
+    if run(stage, ["lake", "build", *modules], out / "build.log", cap(12000 if roots is not None else 5400,1200)):
         return {"status": "BLOCKED_BUILD_OR_RESOURCE", "modules": modules}
     driver = out / "Driver.lean"
     with driver.open("x", encoding="utf-8") as s:
@@ -132,11 +136,14 @@ def batch(stage, out, modules, roots=None):
             s.write("run_cmd OPICAUnifiedR7.exportModules #[" + ", ".join(json.dumps(m) for m in modules) + "] true\n")
         else:
             s.write("run_cmd OPICAUnifiedR7.exportRootClosure #[" +
-                    ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "]\n")
-    code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", 5400 if roots is not None else 2400)
+                    ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "]" + (" true" if calibration else "") + "\n")
+    code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", cap(5400 if roots is not None else 2400))
     if code:
         return {"status":"BLOCKED_EXPORT_OR_RESOURCE", "modules":modules, "exit":code}
-    parsed = parse_log(out / "compiler.log", out, modules if roots is None else roots, roots is not None)
+    try:
+        parsed = parse_log(out / "compiler.log", out, modules if roots is None else roots, roots is not None)
+    except (ValueError,KeyError,TypeError,RuntimeError) as error:
+        return {"status":"BLOCKED_EXPORT_VALIDATION","modules":modules,"reason":str(error)[:1200]}
     return {"status":"COMPLETE" if parsed["type_failures"] == 0 and parsed["uninspectable_values"] == 0 else "PARTIAL_TYPE_FAILURES",
             "modules":modules, **parsed}
 
@@ -234,11 +241,11 @@ def export(stage, stage_receipt, out, lane, groups):
     result = []
     closure=None
     propositions=None
-    deadline=time.monotonic()+float(os.environ.get("R7_EXPORT_SECONDS","17400"))
+    deadline=time.monotonic()+min(float(os.environ.get("R7_EXPORT_SECONDS","17400")),load(HERE/"SEARCH_BUDGETS.json")["export_seconds"])
     if lane == "roots":
         root_data=load(HERE/"ROOTS.json")["roots"]
         requested=[(r["declaration"],r["module"]) for r in root_data]
-        result.append({"batch":"roots", **batch(stage,out/"roots",sorted({m for _,m in requested}),requested)})
+        result.append({"batch":"roots", **batch(stage,out/"roots",sorted({m for _,m in requested}),requested,deadline=deadline-1200)})
         propositions=proposition_export(stage,out/"propositions",driver_dir,objects) if time.monotonic()+1200<deadline else {"status":"DEADLINE_NOT_RUN"}
     else:
         index=int(lane)
@@ -252,15 +259,18 @@ def export(stage, stage_receipt, out, lane, groups):
         for i in range(0,len(present),size):
             label=f"batch-{i//size:05d}"
             group=present[i:i+size]
-            if time.monotonic()+3600>=deadline:
+            if time.monotonic()+600>=deadline-1200:
                 result.append({"batch":None,"status":"DEADLINE_NOT_RUN","modules":group})
             else:
-                result.append({"batch":label,**batch(stage,out/label,group)})
+                result.append({"batch":label,**batch(stage,out/label,group,deadline=deadline-1200)})
             write(out/f"receipt-{i//size:05d}.json",result[-1])
         built=sorted(m for b in result if b["status"] in {"COMPLETE","PARTIAL_TYPE_FAILURES"}
                      for m in b["modules"])
         if built and time.monotonic()+60<deadline:
-            closure=closure_batch(stage,out/"closure",built,max(1,int(deadline-time.monotonic())))
+            try:
+                closure=closure_batch(stage,out/"closure",built,max(1,int(deadline-time.monotonic())))
+            except (ValueError,KeyError,RuntimeError) as error:
+                closure={"status":"BLOCKED_CLOSURE_VALIDATION","modules":built,"reason":str(error)[:1200]}
         else:
             closure={"status":"DEADLINE_OR_NO_BUILT_MODULES","modules":built}
     write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,

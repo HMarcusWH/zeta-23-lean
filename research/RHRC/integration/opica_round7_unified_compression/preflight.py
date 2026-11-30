@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import shutil
-from .common import AXIOMS,digest,require,safe_output,write
+from .common import AXIOMS,digest,require,safe_output,write,sha
 from .research_controller import checked_run,worker_config,read_members,lean_json
 from ..opica_composition.contracts import SearchBudget
 from ..opica_composition.executor import worker_environment
@@ -46,11 +46,51 @@ def run(stage,out,tmpfs):
             require({"isEmpty_iff_isVoid",table[2]["declaration"]}<=members,"calibration did not use both libraries")
             result.append({"record":row["result"],"members":sorted(members)})
     require(result[0]==result[1],"independent calibration replay differs")
+    # Exercise the actual exporter and graph/atlas transport before launching
+    # the much larger compiler partitions. Keep the manual proof calibration
+    # separate from retrieval and graph controls.
+    from .compiler_export import batch
+    from .dependency_graph import Graph
+    from .transport import export_graph,reconstruct
+    from ..opica_composition.contracts import TargetSpec,GrammarProfile,PER_ATTEMPT_GATES
+    from ..opica_composition.composition_search import retrieve
+    from types import SimpleNamespace
+    import time
+    roots=[(t["declaration"],t["module"]) for t in table[1:]]
+    b=batch(stage,out/"calibration-export",sorted({m for _,m in roots}),roots,
+            deadline=time.monotonic()+600)
+    require(b["status"]=="COMPLETE","actual calibration compiler export incomplete")
+    graph=Graph(out/"calibration.sqlite")
+    try:
+        graph.add_edges(out/"calibration-export/edges.jsonl")
+        graph.add_types(out/"calibration-export/types.jsonl")
+        graph.add_failures(out/"calibration-export/type-failures.jsonl")
+        for name,module in roots:
+            require(graph.statement(name)["module"]==module and graph.check_closed(graph.closure(name)),
+                    "actual calibration root graph differs")
+        # An independent, small, exact theorem-type reconstruction search
+        # checks the real retrieval interface. The target constant is not
+        # admitted in the search; a no-match here is honestly recorded.
+        n,m=roots[1];other=graph.statement(roots[0][0]);goal=graph.statement(n)
+        spec=TargetSpec("calibration-retrieval",n,m,goal["type_sha256"],
+             {table[1]["id"]:other["name"]},sorted(AXIOMS),[m,other["module"]],
+             list(PER_ATTEMPT_GATES),"type",[n])
+        proposals,complete,receipt=retrieve(SimpleNamespace(statements=[{
+             "declaration":other["name"],"module":other["module"],"type_expression":other["type_expression"],
+             "type_sha256":other["type_sha256"]}]),spec,GrammarProfile([n],[]),budget,goal["type_expression"])
+        write(out/"calibration-retrieval.json",{"candidate_count":len(proposals),"complete":complete,
+             "provenance":receipt,"scope":"CALIBRATION_RETRIEVAL_ONLY"})
+        export_graph(graph,out,{"epoch":"CALIBRATION_ONLY"})
+    finally:graph.db.close()
+    reconstruction=reconstruct(out,out/"calibration-independent.sqlite")
+    require(reconstruction["declarations"]>0 and reconstruction["atlas"]==2
+            and not reconstruction["missing_dependency_nodes"],"independent calibration graph transport differs")
     require(worker_environment(worker)==before,"calibration import objects changed")
     shutil.copytree(work,out/"native-evidence");shutil.rmtree(work)
     write(out/"PREFLIGHT.json",{"schema":"OPICA_R7_NATIVE_PREFLIGHT_V1","status":"PASS",
           "compiler_type_sha256":expression_hash(expected["result"]),"closure_count":len(result[0]["members"]),
           "cross_library":True,"independent_replay":True,"forbidden_donor_refused":True,
+          "actual_compiler_graph":True,"independent_graph_reconstruction":True,
           "authority":"CALIBRATION_ONLY","RH":"OPEN"})
     from .transport import seal
     seal(out)

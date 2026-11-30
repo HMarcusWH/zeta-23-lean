@@ -72,7 +72,15 @@ def harvest(products,executions,alternate,out):
         feedback.append({"target":r["target"],"candidate":r["candidate"],"closure":r["closure"],
                          "next":"Re-evaluate downstream supplier/root interfaces under the same frozen target policy",
                          "admission":"REQUIRES_SEALED_PROVIDER_OVERLAY_BEFORE_REUSE"})
-    write(out/"POST_GREEN_FEEDBACK.json",{"verified_leads":feedback,"policy":"NO_UNREVIEWED_OBJECT_INJECTION"})
+    from .feedback import cross_target_leads
+    # Use a disposable copy for temporary SQL indices.
+    import shutil
+    working=out/"harvest-graph.sqlite";shutil.copyfile(products/"graph.sqlite",working)
+    graph=Graph(working,existing=True)
+    try: cross=cross_target_leads(qualified,planned,graph)
+    finally:graph.db.close();working.unlink()
+    write(out/"POST_GREEN_FEEDBACK.json",{"verified_leads":feedback,"cross_target_contacts":cross,
+          "policy":"NO_UNREVIEWED_OBJECT_INJECTION"})
     # Inventory actual reusable engine code and its source hashes; mathematical
     # extraction still needs verified import cuts and a separate boundary review.
     components=[]

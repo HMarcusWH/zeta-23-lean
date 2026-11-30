@@ -81,4 +81,16 @@ class TransportControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"unsorted or duplicate"):
                 read_members(root)
 
+class FeedbackControls(unittest.TestCase):
+    def test_feedback_cannot_expand_allowlist(self):
+        from .feedback import next_menu
+        from ..opica_composition.contracts import TargetSpec,SearchBudget,GrammarProfile,PER_ATTEMPT_GATES
+        from types import SimpleNamespace
+        target=TargetSpec("fixture","Test.goal","Zeta23.Example","0"*64,{"a":"Test.fact"},
+             sorted(["propext","Classical.choice","Quot.sound"]),["Zeta23.Example"],
+             list(PER_ATTEMPT_GATES),"type",["Test.goal"])
+        frozen={"target":target.to_dict(),"expected_expression":{}}
+        with self.assertRaisesRegex(ValueError,"escaped"):
+            next_menu(frozen,SimpleNamespace(statements=[]),GrammarProfile([],[]),SearchBudget(),{"x"},{},set(),0)
+
 if __name__=="__main__":unittest.main()

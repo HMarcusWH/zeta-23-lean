@@ -133,7 +133,7 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             task=plan_record["id"]
             if "frozen" not in plan_record:
                 outcomes.append({"target":task,"status":"BLOCKED_TARGET_EXPORT"});continue
-            recomputed,_,_,budget,_,_=freeze(graph,frozen_epoch,policies[task])
+            recomputed,inventory,grammar,budget,_,_=freeze(graph,frozen_epoch,policies[task])
             require(digest(recomputed)==plan_record["freeze_sha256"] and recomputed==plan_record["frozen"],
                     "menu recomputation differs")
             frozen=recomputed;target=TargetSpec.from_dict(frozen["target"])
@@ -150,12 +150,16 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             shutil.copytree(freeze_dir,out/f"{task}-type-freeze")
             if frozen_result["status"]!="STOCK_KERNEL_PASS" or expression_hash(frozen_result["result"])!=target.expected_type_hash:
                 outcomes.append({"target":task,"status":"BLOCKED_INDEPENDENT_TYPE_FREEZE"});shutil.rmtree(scratch);continue
-            candidates=plan_record["candidates"]
+            candidates=list(plan_record["candidates"])
             require(len(candidates)<=budget.candidates,"oversized frozen candidate menu")
             require(len({row["action_id"] for row in candidates})==len(candidates),"duplicate candidate plan")
             if not candidates:
                 outcomes.append({"target":task,"status":"NO_MATCH_IN_GRAMMAR" if plan_record["bounded_menu_complete"] else "RESOURCE_EXHAUSTED",
                                  "scope":"BOUNDED_RETRIEVAL_ONLY","provenance":plan_record["provenance"]});shutil.rmtree(scratch);continue
+            seen={c["action_id"] for c in candidates}
+            feedback_round=0
+            # Python list iteration includes newly appended restricted plans.
+            # The original exact target and menu remain unchanged.
             for i,candidate in enumerate(candidates):
                 if i>=config["maximum_attempts_per_target"] or time.monotonic()+budget.wall_seconds*3+60>=deadline:
                     outcomes.append({"target":task,"status":"DEADLINE_OR_ATTEMPT_BUDGET","remaining":len(candidates)-i});break
@@ -209,6 +213,17 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                 outcomes.append(item)
                 journal.append("ATTEMPT_FINISHED",{"target":task,"candidate":cid,"status":item["status"],"receipt":sha(artifact/"result.json")})
                 shutil.rmtree(work)
+                if item["status"].startswith("STOCK_REPLAY") and feedback_round<config["maximum_feedback_rounds"] \
+                        and i+1<config["maximum_attempts_per_target"] and time.monotonic()+budget.wall_seconds*4+60<deadline:
+                    from .feedback import next_menu
+                    used=set(used_constant_ids(plan))
+                    costs={cid:len(graph.closure(target.allowed_constants[cid])) for cid in used}
+                    extra,feedback=next_menu(frozen,inventory,grammar,budget,used,costs,seen,feedback_round)
+                    feedback_round+=1
+                    journal.append("ADAPTIVE_SUBMENU",{"target":task,"parent_candidate":cid,
+                                   "round":feedback_round,"receipt":feedback})
+                    write(out/f"{task}-feedback-{feedback_round:02d}.json",{"parent":cid,"receipt":feedback,"plans":extra})
+                    candidates.extend(extra)
             shutil.rmtree(scratch)
     finally:
         graph.db.close()
