@@ -36,37 +36,44 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
-      "pattern": "^verification/opica-round7/R7ResearchTargets\\.lean$",
+      "id": "round7_launch_exact_0",
+      "pattern": "\\Averification/opica-round7/R7ResearchTargets\\.lean\\Z",
       "file_class": "RESEARCH_FIXTURE",
       "trust_zone": "AUDIT_ONLY"
     },
     {
-      "pattern": "^research/RHRC/integration/opica_round7_unified_compression/feedback\\.py$",
+      "id": "round7_launch_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/feedback\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
       "trust_zone": "AUDIT_ONLY"
     },
     {
-      "pattern": "^research/RHRC/integration/opica_round7_unified_compression/host_census\\.py$",
+      "id": "round7_launch_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/host_census\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
       "trust_zone": "AUDIT_ONLY"
     },
     {
-      "pattern": "^research/RHRC/integration/opica_round7_unified_compression/legacy_harvest\\.py$",
+      "id": "round7_launch_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/legacy_harvest\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
       "trust_zone": "AUDIT_ONLY"
     },
     {
-      "pattern": "^research/RHRC/integration/documentation_combined/round7_scope_v2\\.py$",
+      "id": "round7_launch_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v2\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
       "trust_zone": "AUDIT_ONLY"
     },
     {
-      "pattern": "^research/RHRC/integration/documentation_combined/test_round7_scope_v2\\.py$",
+      "id": "round7_launch_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/test_round7_scope_v2\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
       "trust_zone": "AUDIT_ONLY"
     },
     {
-      "pattern": "^research/RHRC/integration/documentation_combined/ROUND7_LAUNCH_SCOPE\\.json$",
+      "id": "round7_launch_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_LAUNCH_SCOPE\\.json\\Z",
       "file_class": "EXTERNAL_SOURCE_MANIFEST",
       "trust_zone": "AUDIT_ONLY"
     },
