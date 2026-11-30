@@ -36,6 +36,30 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_msm_v3_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/V3_REPAIR_EVIDENCE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v3_exact_2",
+      "pattern": "\\Averification/opica-round7/COMPATIBILITY_V2\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v3_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_minimum_sufficient_scope_v3\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v3_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_MINIMUM_SUFFICIENT_V3_SCOPE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_msm_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/ABLATION_POLICY\\.json\\Z",
       "file_class": "RESEARCH_FIXTURE",

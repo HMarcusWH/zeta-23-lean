@@ -56,7 +56,8 @@ def summary(root,out):
     write(out,{"schema":"OPICA_MSM_PREFLIGHT_V1",**r,"policy_sha256":policy_digest(),"jobs":jobs,
        "types":defs[0]["types"],"definition_graph_sha256":defs[0]["graph_sha256"],"canary_sha256":digest(v),
        "corpus_complete":i["complete"],"corpus_manifest_sha256":i["manifest_sha256"],
-       "corpus_input_transport":i["input_transport"],"status":"PASS_PREFLIGHT_ONLY","claims":OPEN})
+       "corpus_input_transport":i["input_transport"],"implementation_blockers":implementation_blockers(),
+       "status":"PASS_PREFLIGHT_ONLY","claims":OPEN})
 
 def implementation_blockers():
     """Fail closed before long work, not only after expensive harvest."""
