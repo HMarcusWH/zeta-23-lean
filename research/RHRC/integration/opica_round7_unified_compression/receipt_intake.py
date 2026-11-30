@@ -81,6 +81,124 @@ def verify_root(audit, root, schema):
     return {"count":len(graph),"receipt_sha256":sha(audit/f"{root}.json"),
             "edges_sha256":sha(edge_path)}
 
+STRICT_ROOT = "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+STRICT_ROOT_FILES = {
+    "audit/Zeta23.OPICATerminal.bothParityPowerComparison_proved.json",
+    "audit/Zeta23.RHReference.native_literal_ramp_fixed_gap_transfer.json",
+    "audit/Zeta23.RHReference.riemannHypothesis_of_c1_through_generated_pair.json",
+    f"audit/{STRICT_ROOT}.json", f"audit/{STRICT_ROOT}.edges.jsonl",
+}
+STRICT_ROLES = {
+    "source": (), "perron": ("lean-version.log", "perron.log", "stock-kernel.log"),
+    "native": ("lean-version.log", "native.log", "witness.log"),
+    "arithmetic": ("lean-version.log", "arithmetic.log", "arithmetic-roots.log",
+                   "stock-kernel.log", "arithmetic-audit/eventually_primeError_le_rpow.json",
+                   "arithmetic-audit/eventually_primeError_le_rpow.edges.jsonl"),
+    "checker": ("checker-environment.json", "checker-preflight-pass.txt", "preflight-forbidden.log",
+                "preflight-forbidden-exit.txt", "preflight-fresh.log", "preflight-stock.log"),
+    "alternate": ("alternate.log", "checker-environment.json"),
+    "common": ("terminal.log", "expected-type.log", "dependency-audit.log", "stock-kernel.log"),
+    "independent": ("terminal.log", "expected-type.log", "dependency-audit.log", "stock-kernel.log",
+                    "fresh-kernel.log"),
+}
+COMPACT_ROLES = {"source", "common", "independent", "alternate-windows", "alternate-displacement"}
+
+
+def phase_receipt(dest, spec):
+    """Authenticate original producer-specific schema, role, source and file inventory."""
+    family, role = spec["kind"].split("-", 1)
+    require(family in {"strict", "compact"}, "unknown historical receipt family")
+    strict = family == "strict"
+    require(role in (STRICT_ROLES if strict else COMPACT_ROLES), "unknown historical phase")
+    prefix = "STRICT_STEP4" if strict else "COMPACT_WINDOW"
+    job, src = load(dest / "job.json"), load(dest / "source.json")
+    def field(obj, name, expected, origin):
+        require(name in obj and obj[name] == expected,
+                f"{family}/{role} {origin}.{name}: expected {expected!r}; got {obj.get(name)!r}")
+    for name, value in {"schema": prefix + "_JOB_V1", "role": role, "result": "PASS",
+                        "head": spec["head"], "tree": spec["tree"],
+                        "run": str(spec["run"]), "attempt": str(spec["attempt"])}.items():
+        field(job, name, value, "job")
+    for name, value in {"schema": prefix + "_STAGE_V1", "head": spec["head"],
+                        "tree": spec["tree"]}.items():
+        field(src, name, value, "source")
+    if strict:
+        field(src, "claim", "RH_OPEN", "source")
+    present = {x.relative_to(dest).as_posix(): sha(x) for x in dest.rglob("*")
+               if x.is_file() and x != dest / "job.json"}
+    require(present == job["files"], f"{family}/{role} historical job file hash mismatch")
+    if strict:
+        inherited = ("source.json", "r7-source.json")
+        required = {*inherited, *STRICT_ROLES[role]}
+        if role in {"common", "independent"}:
+            required |= STRICT_ROOT_FILES
+    else:
+        inherited = ("source.json", "strict/source.json", "strict/r7-source.json")
+        required = {*inherited, "commands.log"}
+        if role != "source":
+            required |= {"pins-before.log", "pins-after.log", "lean-version.log"}
+        if role in {"common", "independent"}:
+            required |= {"terminal.log", "expected.log", "audit.log", "smoke.log", "stock-kernel.log"}
+            required |= {f"audit/{root}.{ext}" for root in COMPACT_ROOTS for ext in ("json", "edges.jsonl")}
+            if role == "independent":
+                required.add("fresh-kernel.log")
+        if role.startswith("alternate-"):
+            required |= {"checker/checker-preflight-pass.txt", "checker/checker-environment.json",
+                         role.removeprefix("alternate-") + "-comparator.log"}
+    require(required <= present.keys(), f"{family}/{role} missing phase files: {sorted(required - present.keys())}")
+    if strict and role == "independent":
+        require("STRICT_FRESH_KERNEL_PASS" in (dest / "fresh-kernel.log").read_text(),
+                "strict independent replay missing")
+    if strict and role == "checker":
+        require((dest / "checker-preflight-pass.txt").read_text().strip() == "NATIVE_CHECKER_PREFLIGHT_PASS",
+                "strict checker preflight missing")
+    if not strict and role in {"common", "independent"}:
+        require("COMPACT_WINDOW_AUDIT_CONTROLS_PASS" in (dest / "smoke.log").read_text(),
+                "compact audit controls missing")
+        if role == "independent":
+            require((dest / "fresh-kernel.log").read_text().count("COMPACT_FRESH_KERNEL_PASS") == 2,
+                    "compact independent replay missing")
+    if not strict and role.startswith("alternate-"):
+        route = role.removeprefix("alternate-")
+        require((dest / "checker/checker-preflight-pass.txt").read_text().strip() == "NATIVE_CHECKER_PREFLIGHT_PASS",
+                "compact checker preflight missing")
+        commands = [s.strip() for s in (dest / "commands.log").read_text().splitlines()
+                    if s.startswith("lake comparator ")]
+        require(commands == [f"lake comparator --config compact_comparator/{route}.json"],
+                "compact alternate command differs")
+    result = {"job_sha256": sha(dest / "job.json"), "source_receipt_sha256": present["source.json"],
+              "source_chain": {n: present[n] for n in inherited},
+              "validated_phase": {"schema": job["schema"], "role": role, "head": job["head"],
+                                  "tree": job["tree"], "run": job["run"], "attempt": job["attempt"]}}
+    if strict and role in {"checker", "alternate"}:
+        result["checker_environment_sha256"] = present["checker-environment.json"]
+    if strict and role in {"common", "independent"}:
+        result["strict_audit_inventory"] = {n: present[n] for n in sorted(STRICT_ROOT_FILES)}
+    return result
+
+
+def historical_links(by, name, prefix, key, roles):
+    packet = by[name].get("packet", {})
+    links = packet.get(key, {})
+    if not (set(links) == roles and all(by[prefix + role].get("status") == "AUTHENTICATED_HISTORICAL"
+            and links[role] == by[prefix + role].get("job_sha256") for role in roles)):
+        return False
+    if prefix in {"strict-", "compact-"}:
+        source = by[prefix + "source"]
+        if not (packet.get("source_sha256") == source.get("source_receipt_sha256")
+                and all(by[prefix + role].get("source_chain") == source.get("source_chain") for role in roles)):
+            return False
+        if prefix == "strict-":
+            a, b = by["strict-common"], by["strict-independent"]
+            return (packet.get("claim") == "RH_OPEN" and packet.get("strict_target") == STRICT_ROOT
+                    and a["strict_audit_inventory"] == b["strict_audit_inventory"]
+                    and packet.get("proof_sha256") == a["strict_audit_inventory"][f"audit/{STRICT_ROOT}.json"]
+                    and by["strict-checker"]["checker_environment_sha256"] ==
+                        by["strict-alternate"]["checker_environment_sha256"])
+        return packet.get("roots") == list(COMPACT_ROOTS) and packet.get("project_admission") == "PENDING"
+    return True
+
+
 def gh_json(path):
     return loads(subprocess.check_output(["gh","api",path]))
 
@@ -127,14 +245,7 @@ def collect(out):
                         and str(packet["run"])==str(spec["run"]) and str(packet["attempt"])==str(spec["attempt"]),"native historical review differs")
                 item.update({"packet":packet,"packet_sha256":sha(dest/"review-packet.json")})
             elif label.startswith(("compact-","strict-")) and not label.endswith("-aggregate"):
-                job=load(dest/"job.json"); src=load(dest/"source.json")
-                require(job["result"]=="PASS" and job["head"]==src["head"]==spec["head"]
-                        and job["tree"]==src["tree"]==spec["tree"]
-                        and str(job["run"])==str(spec["run"]) and str(job["attempt"])==str(spec["attempt"]),
-                        "historical compact job mismatch")
-                present={x.relative_to(dest).as_posix():sha(x) for x in dest.rglob("*")
-                         if x.is_file() and x != dest/"job.json"}
-                require(present==job["files"],"historical job file hash mismatch")
+                item.update(phase_receipt(dest, spec))
                 if label in {"compact-common","compact-independent"}:
                     item["roots"]={root:verify_root(dest/"audit",root,"COMPACT_WINDOW_AUDIT_V1") for root in COMPACT_ROOTS}
                 elif label in {"strict-common","strict-independent"}:
@@ -170,7 +281,7 @@ def collect(out):
                         and (packet.get("disposition")=="READY_FOR_MANUAL_STRICT_CANDIDATE_REVIEW" if strict else packet.get("formal_validation")=="PASS"),"aggregate differs")
                 item["packet_sha256"]=sha(packets[0]);item["packet"]=packet
             item["status"]="AUTHENTICATED_HISTORICAL"
-        except (OSError,ValueError,KeyError,zipfile.BadZipFile,subprocess.SubprocessError) as exc:
+        except (OSError,ValueError,KeyError,TypeError,zipfile.BadZipFile,subprocess.SubprocessError) as exc:
             item["status"]="BLOCKED_OR_REJECTED"
             item["reason"]=str(exc)[:1500]
         results.append(item)
@@ -187,8 +298,7 @@ def collect(out):
     for route in ("windows","displacement"):
         required_roles["native-"+route+"-aggregate"]=("native-"+route+"-","phases",{"source","common","independent","alternate"})
     for name,(prefix,key,roles) in required_roles.items():
-        p=by[name].get("packet",{}).get(key,{})
-        packet_checks[name]=set(p)==roles and all(by[prefix+role].get("status")=="AUTHENTICATED_HISTORICAL" and p[role]==by[prefix+role].get("job_sha256") for role in roles)
+        packet_checks[name]=historical_links(by, name, prefix, key, roles)
         if prefix.startswith("native-"):
             common,independent=by[prefix+"common"],by[prefix+"independent"]
             packet_checks[name]=packet_checks[name] and common.get("audit_inventory")==independent.get("audit_inventory") and len({by[prefix+r].get("stage") for r in roles})==4
