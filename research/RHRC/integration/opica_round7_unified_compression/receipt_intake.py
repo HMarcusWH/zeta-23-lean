@@ -211,7 +211,7 @@ def collect(out):
     for spec in catalog["artifacts"]:
         h=spec["head"]
         if h not in checked:
-            obj=gh_json("git/commits/"+h)
+            obj=gh_json("repos/HMarcusWH/zeta-23-lean/git/commits/"+h)
             require(obj["sha"]==h,"historical commit identity differs")
             checked[h]=obj["tree"]["sha"]
         require(checked[h]==spec["tree"],"historical commit/tree pair differs")

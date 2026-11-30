@@ -5,6 +5,7 @@ from .dependency_graph import Graph
 from .provider_registry import candidates,provider_identity,verify_inventory
 from .qualification_audit import groups, reconcile, stock_receipt
 from .research_controller import source
+from .named_replay import check_named_replay
 from ..opica_composition.inventory import expression_hash
 
 def recipe_pool(products,executions,alternates,early_products=None,early_executions=None,early_alternates=None):
@@ -50,11 +51,12 @@ def verify_generations(general,report,products,executions,alternates,early_produ
                 a,m=stock_receipt(work/"producer",body,r["module"])
                 b,n=stock_receipt(work/"independent",body,r["module"])
                 require(a==b and m==n and digest(a)==r["fresh_stock_receipt_sha256"]
-                        and digest({**a,"name":"OpicaAttempt.result"})==recipe["compiler_result_sha256"]
-                        and expression_hash(a["type_expression"])==recipe["type_sha256"]
-                        and expression_hash(a["proof_expression"])==recipe["proof_expression_sha256"]
                         and digest(sorted(m-{r["declaration"]}))==recipe["membership_sha256"]
                         and g.closure(r["declaration"])==m,"materialized provider proof/closure differs")
+                transport=check_named_replay(a,r["declaration"],recipe["compiler_result_sha256"],
+                                             recipe["proof_expression_sha256"],recipe["type_sha256"])
+                require(transport==r["named_replay_transport"]==load(work/"NAMED_REPLAY_TRANSPORT.json"),
+                        "named replay transport receipt differs")
         finally:g.db.close()
         audit=reconcile(prod,folder/"executions",[folder/"alternate"])
         require(not audit["errors"],"generation qualification artifacts differ")

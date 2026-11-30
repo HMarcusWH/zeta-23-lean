@@ -23,7 +23,10 @@ def reference(graph,out):
     a=arithmetic_members(graph,members);require(a,"empty D3 attributed reference")
     edges=first_donor_edges(graph,root)
     pressure=sorted({x["to"] for x in edges})
+    baseline=graph.target_statement(root,"type")
+    require(baseline and baseline.get("type_sha256"),"D3 reference type absent")
     r={"root":root,"count":len(a),"sha256":digest(sorted(a)),"closure_count":len(members),
+       "reference_type_sha256":baseline["type_sha256"],
        "closure_sha256":digest(sorted(members)),"pressure":pressure,"first_attributed_edges":edges,
        "scope":"CURRENT_COMBINED_D3_REFERENCE","claims":OPEN}
     write(out/"REFERENCE.json",r)
@@ -61,7 +64,16 @@ def execute(stage,result,shared,out,group):
                     t=cell_target(c)
                     row=execute_target(stage,graph,ex,t,[],out/c["id"],deadline,cell=c,reference=ref,
                                        restricted_modules=allowed)
-                    records.append({"cell":c,"result":row,"comparison":"NONCOMPARABLE_PROJECTED_REFERENCE" if projection else "EXACT_CURRENT_REFERENCE"})
+                    target=graph.target_statement(t["root"],t["kind"])
+                    same_type=bool(target and target["type_sha256"]==ref["reference_type_sha256"])
+                    comparison=("PROJECTED_D3_BUDGET_ONLY" if projection else
+                                "EXACT_CURRENT_REFERENCE" if same_type else "CURRENT_D3_BUDGET_ONLY")
+                    records.append({"cell":c,"result":row,"comparison":comparison,
+                                    "target_type_sha256":target["type_sha256"] if target else None,
+                                    "reference_type_sha256":ref["reference_type_sha256"],
+                                    "projection_source_digest":ex.get("projection_source_digest"),
+                                    "reference_sha256":ref["sha256"],
+                                    "same_type":same_type,"cross_epoch_compression":False})
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
         write(out/"ABORTED.json",{"reason":str(exc)[:1500],"claims":OPEN})
     finally:graph.db.close();path.unlink(missing_ok=True)

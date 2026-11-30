@@ -9,6 +9,7 @@ from .policy import OPEN,read,targets,target_by_id,policy_digest
 from .compiler import epoch as stage_epoch,overlay,export,check_graph,source_files,run
 from .freeze import menu,propose
 from .execution import choices,qualify,materialize,source,audit
+from .dispositions_v2 import summarize,NEGATIVE
 from ..opica_round7_unified_compression.common import identity,load,require,digest,sha,write,safe_output
 from ..opica_round7_unified_compression.transport import verify,seal,graph_fingerprint
 from ..opica_round7_unified_compression.dependency_graph import Graph
@@ -72,12 +73,15 @@ def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,
             elif r["missing_prerequisites"]:r["status"]="BLOCKED_PREREQUISITE"
             elif not c and p["bounded_menu_complete"]:r["status"]="NO_MATCH_BOUNDED"
             elif not c:r["status"]="RESOURCE_EXHAUSTED_OR_PARTIAL_RETRIEVAL"
+            elif p["bounded_menu_complete"] and len(attempted)==len(c) and all(a["status"] in NEGATIVE for a in attempted):
+                r["status"]="NO_QUALIFIED_PROOF_BOUNDED"
             else:r["status"]="OPEN_NO_QUALIFIED_PROOF"
             if target["id"]=="s1-independent-supplier" and not chosen:r["supplier"]="OPEN_SUPPLIER"
             if target.get("calibration"):r["authority"]="CALIBRATION_ONLY_NO_DONOR"
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
         r["status"]="BLOCKED_TARGET_EXECUTION";r["reason"]=str(exc)[:1500]
         if (work/"provider").is_dir():r["fatal_materialization"]=True
+    r["execution_disposition"]=summarize(r)
     write(work/"TARGET_RESULT.json",r);seal(work)
     return r
 

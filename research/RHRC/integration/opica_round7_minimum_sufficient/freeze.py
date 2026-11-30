@@ -125,7 +125,8 @@ def menu(graph,epoch,target,providers=(),cell=None,reference=None,restricted_mod
             "constant_table":table,"budget":budget.to_dict(),"expected_expression":expected["type_expression"],
             "statement_digest":digest(expected),"policy_sha256":policy_digest(),"denial_prefixes":read("TARGETS.json")["forbidden_prefixes"],
             "prerequisite_receipts":{r["target"]:r["receipt_sha256"] for r in providers if r["target"] in target.get("prerequisites",[])},
-            "ablation":budget_record,"type_floor_sha256":digest(sorted(floor))}
+            "ablation":budget_record,"type_floor_sha256":digest(sorted(floor)),
+            "projected_native_modules":sorted(restricted_modules) if restricted_modules is not None else None}
     s=script(target["id"])
     if s and cell is None:
         row,path=s

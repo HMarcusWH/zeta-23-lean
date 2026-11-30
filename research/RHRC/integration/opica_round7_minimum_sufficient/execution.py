@@ -9,6 +9,7 @@ from pathlib import Path
 from .policy import REPO,OPEN,read,script,policy_digest,PROFILE,VERIFICATION
 from .compiler import register,cleanup_objects
 from .freeze import arithmetic_members
+from .dispositions_v2 import scoped_rejection
 from ..opica_round7_unified_compression.named_replay import check_named_replay
 from ..opica_round7_unified_compression.common import HERE as BASE,AXIOMS,EDGES,canonical,digest,load,loads,require,sha,write,rows
 from ..opica_round7_unified_compression.compiler_export import run,parse_log
@@ -70,15 +71,22 @@ def build_imports(stage,f,work,deadline):
     require(run(stage,["lake","build",*sorted(set(imports)),"MSMNamedAudit","CandidateAudit","ComparatorTarget","UnifiedExport"],
                 work/"imports.log",max(1,min(10800,int(deadline-time.monotonic()))))==0,"MSM proof imports blocked")
 
-def audit(graph,a,mem,f,reference=None):
+def audit(graph,a,mem,f,reference=None,*,check_cap=True):
     comp=full_closure(graph,a,f,mem)
     members=mem-{"OpicaAttempt.result"};denied=set(TargetSpec.from_dict(f["target"]).forbidden_constants)
     require(not members&denied and not any(n.startswith(p) for n in members for p in f["denial_prefixes"]),
             "MSM forbidden dependency")
     arith=arithmetic_members(graph,members)
-    if f.get("ablation"):
+    if f.get("ablation") and check_cap:
         require(len(arith)<=f["ablation"]["cap"],"REJECTED_ARITHMETIC_OVER_CAP")
+    if f["epoch"].get("projection_source_digest"):
+        allowed=set(f.get("projected_native_modules",[]))
+        require(allowed,"projected native membership policy absent")
+        require(all(not (graph.origin(n)[0]=="Zeta23" or graph.origin(n)[0].startswith("Zeta23."))
+                    or graph.origin(n)[0] in allowed for n in members),"projected proof uses excluded native mathematics")
     return {**comp,"arithmetic_count":len(arith),"arithmetic_sha256":digest(sorted(arith)),
+            "native_count":sum(graph.origin(n)[0]=="Zeta23" or graph.origin(n)[0].startswith("Zeta23.") for n in members),
+            "proof_dag_nodes":len(a["proof_expression"]["nodes"]),
             "outside_reference_count":len(arith-reference["members"]) if reference else None,
             "proof_dag_bytes":len(canonical(a["proof_expression"])),"type_sha256":expression_hash(a["type_expression"]),
             "proof_sha256":expression_hash(a["proof_expression"]),"axioms":a["axioms"],
@@ -137,11 +145,34 @@ def qualify(stage,graph,plan,candidate,providers,work,deadline,reference=None):
     try:
         build_imports(stage,f,work,deadline)
         body=source(f,candidate,providers)
-        first,m=stock(stage,work/"producer",body,deadline)
+        try:
+            first,m=stock(stage,work/"producer",body,deadline)
+        except (ValueError,OSError,subprocess.SubprocessError):
+            negative=scoped_rejection(work/"producer",body)
+            if negative is None:raise
+            try:stock(stage,work/"independent",body,deadline)
+            except (ValueError,OSError,subprocess.SubprocessError):pass
+            other=scoped_rejection(work/"independent",body)
+            require(other and other["diagnostic_sha256"]==negative["diagnostic_sha256"],
+                    "scoped negative did not independently replay")
+            result.update({"status":"REJECTED_SCOPED_APPLICATION","negative_receipts":{"producer":negative,"independent":other},
+                           "elapsed_ms":int((time.monotonic()-start)*1000)})
+            write(work/"QUALIFICATION.json",result);seal(work);return result
         second,n=stock(stage,work/"independent",body,deadline)
         require(first==second and m==n,"independent stock proof differs")
-        comp=audit(graph,first,m,f,reference)
+        comp=audit(graph,first,m,f,reference,check_cap=False)
         result["stock_status"]="PASS_EXACT_STOCK";result["closure"]=comp
+        if f.get("ablation") and comp["arithmetic_count"]>f["ablation"]["cap"]:
+            for folder in ("producer","independent"):
+                a,b=stock_receipt(work/folder,body)
+                require(a==first and b==m,"arithmetic rejection stock receipt differs")
+            result.update({"status":"REJECTED_ARITHMETIC_OVER_CAP",
+                           "compiler_result_sha256":digest(first),
+                           "membership_sha256":comp["candidate_membership_sha256"],
+                           "arithmetic_cap":f["ablation"]["cap"],
+                           "proof_receipts":{k:sha(work/k/"STOCK_REPLAY.json") for k in ("producer","independent")},
+                           "elapsed_ms":int((time.monotonic()-start)*1000)})
+            write(work/"QUALIFICATION.json",result);seal(work);return result
         fresh,n=alternate(stage,f,candidate,providers,work,deadline,graph)
         require(first==fresh and m==n and audit(graph,fresh,n,f,reference)==comp,"alternate fresh proof/closure differs")
         # Independent actual evidence consumer, not merely a checker return code.
