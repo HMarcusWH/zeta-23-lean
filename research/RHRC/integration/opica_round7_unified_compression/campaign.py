@@ -121,7 +121,7 @@ def shared_core(graph,out):
             result["exclusive"][k]={"count":len(exclusive),"shards":write_set(out,"exclusive-"+k,exclusive)}
         result["union_count"]=len(set.union(*sets.values()))
     costs={}
-    for key in ("N6","G13","N12-windows","G25"):
+    for key in ("N6","G13","N12-windows","G25",*[r["id"] for r in roots if r["role"]=="RESEARCH_BASELINE"]):
         r=next((x for x in roots if x["id"]==key),None)
         if not r or reports[key]["status"]!="COMPLETE_GRAPH_CLOSURE":continue
         direct=[x[0] for x in graph.db.execute("SELECT dst FROM edge WHERE src=? AND channel='value_refs' ORDER BY dst",(r["declaration"],))]

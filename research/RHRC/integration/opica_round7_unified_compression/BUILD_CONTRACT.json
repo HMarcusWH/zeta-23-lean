@@ -13,7 +13,7 @@
     "ref_template": "run/opica-r7-{exact_commit_sha}",
     "explicit_maintainer_action": true,
     "automatic_merge": false,
-    "feedback": "bounded adaptive same-target submenus, cross-target qualified dependency leads; no automatic unreviewed provider injection"
+    "feedback": "bounded same-target search and independently qualified proof-body substitution generations; no unverified provider injection"
   },
   "products": [
     "SOURCE_COVERAGE.json",
@@ -37,7 +37,12 @@
     "GRAPH_FINGERPRINT.json",
     "CAMPAIGN_ACCEPTANCE.json",
     "EPOCH_COVERAGE.json",
-    "LEGACY_WORKFLOW_HARVEST.json"
+    "LEGACY_WORKFLOW_HARVEST.json",
+    "PREIMPORT_PROVENANCE.json",
+    "HISTORICAL_REOPENING.json",
+    "RECURSIVE_GENERATIONS.json",
+    "POST_GREEN_RESEARCH.md",
+    "FRONTIER_DISPOSITION.json"
   ],
   "required_independent_checks": [
     "full_type",

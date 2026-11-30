@@ -2,6 +2,11 @@ import Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper
 import Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement
 import Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer
 import Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer
+import Zeta23.ExceptionalZero.ArithmeticReduction
+import Zeta23.OPICARound2.NativeCuts
+import Zeta23.RHReference.NativeDirect.WindowSupply
+import Zeta23.RHReference.NativeWeightedDisplacementAdapter
+import Zeta23Arithmetic.NativePrincipal
 
 /-! Independently specified conditional research propositions. No proofs or
 axioms are supplied. These targets have no established compression baseline. -/
@@ -45,5 +50,23 @@ def generic_cofinal_growth_to_envelope : Prop :=
     (∀ d, Allowed d → ∀ B : ℝ, ∃ Y : ℝ, max B 2 ≤ Y ∧ E d Y ≤ C * Y ^ κ) →
     ∃ d, Allowed d ∧ ∀ B : ℝ, ∃ Y : ℝ, max B 2 ≤ Y ∧
       ∀ x ∈ Icc Y (Y ^ U), |F x| ≤ x ^ (b + t)
+
+/-- R001's original scalar obligation, without supplying RH as a premise. -/
+def r001_growth : Prop := Zeta23.ExceptionalZero.ArithmeticSideSubexponential
+
+/-- Path B's actual native damping/range input, not a synthetic surrogate. -/
+def path_b_damping : Prop := Zeta23.OPICAFollowup.NativeOriginalPrimeFieldAllDampedL2
+
+/-- Original native subpower criterion with the actual literal energy. -/
+def native_literal_subpower : Prop :=
+  ∀ η : ℝ, 0 < η → ∀ B : ℝ, ∃ Y : ℝ, max B 2 ≤ Y ∧ literalGEnergy Y ≤ Y ^ η
+
+/-- Weaker cofinal weighted supplier; no eventual upper is assumed. -/
+def cofinal_weighted_cut : Prop :=
+  ∀ (d : Nat.Primes), AllowedPrime d → ∀ ε : ℝ, 0 < ε →
+    ∃ C : ℝ, ∀ B : ℝ, ∃ Y : ℝ, max B 2 ≤ Y ∧ weightedEnergy d Y ≤ C * Y ^ ε
+
+/-- Distinct terminal search goal. A definition is not an RH proof. -/
+def stock_rh_alternative : Prop := RiemannHypothesis
 
 end OPICAUnifiedR7.ResearchTargets

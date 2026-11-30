@@ -26,10 +26,11 @@ def freeze(graph,epoch,target):
     root=target["root"];kind=target.get("kind","type");expected=graph.target_statement(root,kind)
     require(expected is not None and (kind=="value" or graph.origin(root) is not None),"missing target type")
     require(set(expected["axioms"])<=AXIOMS,"target baseline has unadmitted axiom")
-    forbidden=forbidden_names(graph)|{root,target["exclude_supplier"]}
+    forbidden=forbidden_names(graph)|{root,target["exclude_supplier"],*target.get("exclude_suppliers",[])}
     exclusions=graph.excluded()|graph.reverse(forbidden)
     config=load(HERE/"SEARCH_BUDGETS.json")
-    contacts,admitted,reduction=select(graph,root,exclusions,config["maximum_candidate_menu"],kind=kind)
+    contacts,admitted,reduction=select(graph,root,exclusions,config["maximum_candidate_menu"],kind=kind,
+        preferred=graph.value_contacts(root) if kind=="type" else ())
     table=[{"id":digest({"epoch":epoch,"target":target["id"],"name":r["name"],"module":r["module"]}),
             "declaration":r["name"],"module":r["module"],"role":"constant"} for r in admitted]
     table.sort(key=lambda r:r["id"])

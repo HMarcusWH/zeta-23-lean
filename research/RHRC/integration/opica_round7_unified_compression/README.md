@@ -75,3 +75,12 @@ bounded gate is not release acceptance; original-source resource limits,
 scientific regression harvest, durable publication and canonical freshness
 remain separate. Primary-triple exclusivity is explicitly distinct from
 exclusivity among all six terminal/benchmark/fallback roots.
+
+### Overnight expansion
+
+Deep attributed arithmetic pressure-point targets, native historical-support
+reconstructions and independently authored historical reopening/alternative
+closure targets are distinct scopes. A successful support reconstruction does
+not close its associated historical obstruction. The stock RH goal is a
+separate candidate and cannot be promoted by discovery or by a proof of an
+RH-equivalent implication with its antecedent unproved.

@@ -287,6 +287,111 @@
       "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
       "role": "GENERALIZED",
       "source": "master-paper"
+    },
+    {
+      "id": "R7-principal-upper",
+      "declaration": "Zeta23Arithmetic.Principal.principal_weighted_upper",
+      "module": "Zeta23Arithmetic.NativePrincipal",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-weighted-upper-at",
+      "declaration": "Zeta23Arithmetic.Principal.weighted_upper_at",
+      "module": "Zeta23Arithmetic.NativePrincipal",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-prime-error-upper",
+      "declaration": "eventually_primeError_le_rpow",
+      "module": "Zeta23Arithmetic.New.ArithmeticOnly",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-star-lower",
+      "declaration": "star_inequality",
+      "module": "Zeta23Arithmetic.New.ArithmeticOnly",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-short-covolume",
+      "declaration": "Data.exists_family_covolumeSq_le",
+      "module": "Zeta23Arithmetic.New.Endgame.LongForms",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-long-covolume",
+      "declaration": "Data.integral_forms_long",
+      "module": "Zeta23Arithmetic.New.Endgame.LongForms",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-height-per-row",
+      "declaration": "Data.heightPerRow_le",
+      "module": "Zeta23Arithmetic.New.Endgame.ShortAndEnough",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-polar-window",
+      "declaration": "IsPolar.exists_window_sub_mul_le",
+      "module": "Zeta23Arithmetic.New.Endgame.OneSidedCriterion",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-one-sided-criterion",
+      "declaration": "entireL_ne_zero_of_primeError_le",
+      "module": "Zeta23Arithmetic.New.Endgame.OneSidedCriterion",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-r001-bounded-profile",
+      "declaration": "Zeta23.ExceptionalZero.subexponential_of_bounded",
+      "module": "Zeta23.ExceptionalZero.ArithmeticReduction",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-r002-transverse",
+      "declaration": "Zeta23.ExceptionalZero.dotProduct_pairBlock_orthoWitness_neg",
+      "module": "Zeta23.ExceptionalZero.ProbeGramNegativity",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-r003-native-floor",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.evenFixedRateMomentSliceBound_of_zeroStrip",
+      "module": "Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-path-b-window",
+      "declaration": "Zeta23.OPICARound2.nativeWindowEnergy_le_damped_total",
+      "module": "Zeta23.OPICARound2.NativeCuts",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-path-c-descent",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.evenFixedRateMomentSliceBound_of_delayDescent",
+      "module": "Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-round6-native-transfer",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer.native_raw_energy_upper",
+      "module": "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
     }
   ]
 }

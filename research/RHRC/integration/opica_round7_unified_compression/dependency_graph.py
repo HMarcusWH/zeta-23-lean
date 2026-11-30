@@ -106,6 +106,8 @@ class Graph:
     def excluded(self):
         bad={n for n,k,c in self.db.execute("SELECT name,kind,complete FROM node") if not c or (k=="AXIOM" and n not in AXIOMS)}
         return self.reverse(bad | self.missing())
+    def value_contacts(self,name):
+        return {r[0] for r in self.db.execute("SELECT dst FROM edge WHERE src=? AND channel='value_refs'",(name,))}
     def type_constants(self,name):
         return {r[0] for r in self.db.execute("SELECT dst FROM edge WHERE src=? AND channel='type_refs'",(name,))}
     def ranked_contacts(self,root,limit,*,family=None,constants=None):

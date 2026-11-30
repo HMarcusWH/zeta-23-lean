@@ -4,9 +4,9 @@
   "type_batch_modules": 12,
   "max_row_bytes": 8388608,
   "shard_max_bytes": 41943040,
-  "maximum_candidate_menu": 128,
+  "maximum_candidate_menu": 96,
   "search": {
-    "candidates": 32,
+    "candidates": 16,
     "term_nodes": 2048,
     "term_depth": 64,
     "heartbeats": 800000,
@@ -17,11 +17,25 @@
   },
   "complete_search_claim": false,
   "max_research_targets": 64,
-  "maximum_attempts_per_target": 16,
+  "maximum_attempts_per_target": 24,
   "maximum_feedback_rounds": 3,
   "census_partitions": 4,
   "export_seconds": 17400,
   "qualification_seconds": 9000,
   "minimum_reserve_seconds": 300,
-  "maximum_alternate_candidates": 4
+  "maximum_alternate_candidates": 24,
+  "maximum_research_targets": 64,
+  "frontier_targets": [
+    "principal-upper",
+    "prime-error-upper",
+    "star-lower",
+    "star-upper",
+    "weighted-upper",
+    "native-weighted-cut",
+    "proof-iv"
+  ],
+  "provider_max_hops": 3,
+  "provider_max_routes": 12,
+  "provider_generations": 2,
+  "provider_seconds": 7200
 }

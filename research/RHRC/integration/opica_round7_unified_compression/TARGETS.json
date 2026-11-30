@@ -79,6 +79,157 @@
       "kind": "value",
       "module": "R7ResearchTargets",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
+    },
+    {
+      "id": "principal-upper",
+      "objective": "arithmetic-decomposition",
+      "root": "Zeta23Arithmetic.Principal.principal_weighted_upper",
+      "exclude_supplier": "Zeta23Arithmetic.Principal.weighted_upper_at"
+    },
+    {
+      "id": "weighted-upper-at",
+      "objective": "arithmetic-decomposition",
+      "root": "Zeta23Arithmetic.Principal.weighted_upper_at",
+      "exclude_supplier": "eventually_primeError_le_rpow"
+    },
+    {
+      "id": "prime-error-upper",
+      "objective": "arithmetic-decomposition",
+      "root": "eventually_primeError_le_rpow",
+      "exclude_supplier": "star_inequality"
+    },
+    {
+      "id": "star-lower",
+      "objective": "arithmetic-decomposition",
+      "root": "star_inequality",
+      "exclude_supplier": "Data.integral_forms_long"
+    },
+    {
+      "id": "star-upper",
+      "objective": "arithmetic-decomposition",
+      "root": "star_inequality",
+      "exclude_supplier": "Data.exists_family_covolumeSq_le"
+    },
+    {
+      "id": "short-covolume",
+      "objective": "arithmetic-decomposition",
+      "root": "Data.exists_family_covolumeSq_le",
+      "exclude_supplier": "Data.short_forms"
+    },
+    {
+      "id": "long-covolume",
+      "objective": "arithmetic-decomposition",
+      "root": "Data.integral_forms_long",
+      "exclude_supplier": "Data.heightLe_volume_rows"
+    },
+    {
+      "id": "height-per-row",
+      "objective": "arithmetic-decomposition",
+      "root": "Data.heightPerRow_le",
+      "exclude_supplier": "Data.le_of_hasLogBound"
+    },
+    {
+      "id": "polar-window",
+      "objective": "arithmetic-decomposition",
+      "root": "IsPolar.exists_window_sub_mul_le",
+      "exclude_supplier": "IsPolar.eventually_moment_le"
+    },
+    {
+      "id": "one-sided-criterion",
+      "objective": "arithmetic-decomposition",
+      "root": "entireL_ne_zero_of_primeError_le",
+      "exclude_supplier": "IsPolar.landau"
+    },
+    {
+      "id": "r001-bounded-profile",
+      "objective": "historical-support",
+      "root": "Zeta23.ExceptionalZero.subexponential_of_bounded",
+      "exclude_supplier": "Zeta23.ExceptionalZero.arithmeticSideSubexponential_of_criticalLine"
+    },
+    {
+      "id": "r002-transverse",
+      "objective": "historical-support",
+      "root": "Zeta23.ExceptionalZero.dotProduct_pairBlock_orthoWitness_neg",
+      "exclude_supplier": "Zeta23.ExceptionalZero.dotProduct_pairBlock_orthoWitness"
+    },
+    {
+      "id": "r003-native-floor",
+      "objective": "historical-support",
+      "root": "Zeta23.OPICARound4.ArithmeticFrontier.evenFixedRateMomentSliceBound_of_zeroStrip",
+      "exclude_supplier": "Zeta23.OPICARound4.ArithmeticFrontier.evenMomentSliceLowerBound_of_zeroStrip"
+    },
+    {
+      "id": "path-b-window",
+      "objective": "historical-support",
+      "root": "Zeta23.OPICARound2.nativeWindowEnergy_le_damped_total",
+      "exclude_supplier": "Zeta23.OPICARound2.native_theta_le_of_damped_memLp"
+    },
+    {
+      "id": "path-c-descent",
+      "objective": "historical-support",
+      "root": "Zeta23.OPICARound4.ArithmeticFrontier.evenFixedRateMomentSliceBound_of_delayDescent",
+      "exclude_supplier": "Zeta23.OPICARound4.ArithmeticFrontier.fixed_rate_of_delay_descent"
+    },
+    {
+      "id": "round6-native-transfer",
+      "objective": "historical-support",
+      "root": "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer.native_raw_energy_upper",
+      "exclude_supplier": "Zeta23.OPICARound6.PrimeFactorPaths.ParityDeficitProduct.weighted_absolute_remainder"
+    },
+    {
+      "id": "r001-growth",
+      "objective": "reopen-r001",
+      "root": "OPICAUnifiedR7.ResearchTargets.r001_growth",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23Arithmetic.Principal.principal_fixed_strip"
+    },
+    {
+      "id": "path-b-damping",
+      "objective": "reopen-path-b",
+      "root": "OPICAUnifiedR7.ResearchTargets.path_b_damping",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23Arithmetic.Principal.principal_fixed_strip"
+    },
+    {
+      "id": "native-literal-subpower",
+      "objective": "reopen-native-step4",
+      "root": "OPICAUnifiedR7.ResearchTargets.native_literal_subpower",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows"
+      ]
+    },
+    {
+      "id": "native-weighted-cut",
+      "objective": "alternative-independent-cut",
+      "root": "OPICAUnifiedR7.ResearchTargets.cofinal_weighted_cut",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper"
+      ]
+    },
+    {
+      "id": "proof-iv",
+      "objective": "alternative-terminal",
+      "root": "OPICAUnifiedR7.ResearchTargets.stock_rh_alternative",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23Arithmetic.Principal.principal_fixed_strip",
+      "exclude_suppliers": [
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper"
+      ],
+      "terminal_candidate": true
     }
   ],
   "forbidden_prefixes": [
@@ -97,7 +248,7 @@
     "Zeta23Arithmetic.New.zeta_zeros_on_line",
     "sorryAx"
   ],
-  "note": "Baseline reconstruction types and independently authored transparent Prop definitions are distinct targets. New propositions have no established compression baseline. The deterministic target policy is sealed before launch; exact type replay and independent qualification remain mandatory.",
+  "note": "Baseline reconstruction types and independently authored transparent Prop definitions are distinct targets. New propositions have no established compression baseline. The deterministic target policy is sealed before launch; exact type replay and independent qualification remain mandatory. Additional pressure-point and historical-support targets search exact existing types; historical reopening propositions and the separate stock RH proposition are independent goal definitions, not known proofs. Proof IV must not use prior unconditional RH terminals or their hidden dependencies.",
   "proposition_module": {
     "name": "R7ResearchTargets",
     "path": "verification/opica-round7/R7ResearchTargets.lean",
@@ -105,7 +256,12 @@
       "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper",
       "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement",
       "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
-      "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer"
+      "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer",
+      "Zeta23.ExceptionalZero.ArithmeticReduction",
+      "Zeta23.OPICARound2.NativeCuts",
+      "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "Zeta23.RHReference.NativeWeightedDisplacementAdapter",
+      "Zeta23Arithmetic.NativePrincipal"
     ]
   }
 }
