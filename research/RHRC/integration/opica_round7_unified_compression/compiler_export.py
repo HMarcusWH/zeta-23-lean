@@ -78,12 +78,19 @@ def run(stage, command, log, timeout):
             proc.wait()
             raise
 
+def bounded_log_lines(stream):
+    # Fail the affected export rather than allocating an unbounded diagnostic.
+    # The raw file remains available for investigation.
+    while line:=stream.readline(MAX_ROW+64):
+        require(len(line)<MAX_ROW+64 and line.endswith(b"\n"),"incomplete or oversized compiler log row")
+        yield line
+
 def parse_log(log, out, expected, root_lane):
     edge_path, type_path, fail_path = (out / p for p in ("edges.jsonl", "types.jsonl", "type-failures.jsonl"))
     seen, types, failures, end, n, incomplete = set(), set(), set(), None, 0, 0
     with edge_path.open("xb") as edges, type_path.open("xb") as atlas, fail_path.open("xb") as rejected:
         with log.open("rb") as stream:
-            for line in stream:
+            for line in bounded_log_lines(stream):
                 tag, sep, body = line.partition(b"\t")
                 if not sep or tag not in {b"R7_EDGE", b"R7_TYPE", b"R7_TYPE_FAILURE", b"R7_END", b"R7_ROOT_END"}:
                     continue
@@ -168,7 +175,7 @@ def closure_batch(stage, out, modules, timeout):
         return {"status":"BLOCKED_EXPORT_OR_RESOURCE","modules":modules,"exit":code}
     edge_path=out/"edges.jsonl"; seen=set(); local_count=0; incomplete=0; marker=None
     with edge_path.open("xb") as dest,(out/"compiler.log").open("rb") as log:
-        for line in log:
+        for line in bounded_log_lines(log):
             tag,_,body=line.partition(b"\t")
             if tag not in {b"R7_EDGE",b"R7_CLOSURE_END"}:continue
             require(len(body)<=MAX_ROW,"oversize closure row")
@@ -207,7 +214,7 @@ def proposition_export(stage,out,driver_dir,objects):
         return {"status":"BLOCKED_PROPOSITION_EXPORT","wanted":wanted}
     seen=set(); end=None; output=out/"propositions.jsonl"
     with output.open("xb") as stream,(out/"compiler.log").open("rb") as log:
-        for line in log:
+        for line in bounded_log_lines(log):
             tag,_,body=line.partition(b"\t")
             if tag==b"R7_PROPOSITION":
                 row=loads(body)

@@ -68,7 +68,15 @@ def harvest(out,host):
         try:
             verify(folder);row=load(folder/"HOST_COVERAGE.json")
             require({k:row["epoch"][k] for k in ident}==ident,"host epoch source mismatch")
-            host_rows.append(row)
+            inv=load(folder/"SOURCE_INVENTORY.json")
+            expected=load(HERE/"PREIMPORT_BASELINE.json") if row["epoch"]["id"]=="preimport-host" else ident
+            require(row["epoch"]["source_head"]==expected["head"] and row["epoch"]["source_tree"]==expected["tree"],
+                    "historical host baseline identity differs")
+            require(row["epoch"]["id"] in {"historical-host","preimport-host"} and row["groups"]==2 and row["lane"] in {0,1},
+                    "historical host partition identity differs")
+            require(not set(inv["selected"])&set(inv["other_partitions"]) and
+                    len(inv["selected"])==len(set(inv["selected"])),"overlapping or repeated host inventory")
+            host_rows.append({**row,"source_inventory":inv})
         except (ValueError,OSError,KeyError) as exc:errors.append(str(exc)[:1500])
     profile=load(HERE/"PROFILE.json")
     original={"status":"BLOCKED_RESOURCE_UNTIL_PROVISIONED","source_lock":"verification/direct-arithmetic-window/SOURCE_LOCK.json",
@@ -81,7 +89,12 @@ def harvest(out,host):
     current_host=[r for r in host_rows if r["epoch"]["id"]=="historical-host"]
     preimport_host=[r for r in host_rows if r["epoch"]["id"]=="preimport-host"]
     def complete(rows):
-        return len(rows)==2 and {x["lane"] for x in rows}=={0,1} and all(x["complete_partition"] for x in rows) and rows[0]["epoch"]==rows[1]["epoch"]
+        if not (len(rows)==2 and {x["lane"] for x in rows}=={0,1} and all(x["complete_partition"] for x in rows) and rows[0]["epoch"]==rows[1]["epoch"]):
+            return False
+        a,b=(r["source_inventory"] for r in rows)
+        return (set(a["selected"])==set(b["other_partitions"]) and set(b["selected"])==set(a["other_partitions"])
+                and a["not_in_host_library"]==b["not_in_host_library"] and
+                len(a["selected"])+len(b["selected"])+len(a["not_in_host_library"])==a["local_source_files"]==b["local_source_files"])
     write(out/"EPOCH_COVERAGE.json",{"identity":ident,"historical_host":current_host,"preimport_host":preimport_host,"original_direct":original,
           "historical_host_complete":complete(current_host),"preimport_host_complete":complete(preimport_host),
           "epoch_join":"NOT_PERFORMED","proof_acceptance":False})

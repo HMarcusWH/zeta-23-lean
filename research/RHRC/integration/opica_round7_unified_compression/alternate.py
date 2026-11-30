@@ -33,12 +33,16 @@ def check_log(path):
 def qualify(stage,products,executions,out):
     out=safe_output(out);stage=stage.resolve();verify(products)
     profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
-    outcomes=[]
+    outcomes=[];rejected=[]
     for folder in sorted(executions.iterdir()):
         receipt=folder/"EXECUTION_RESULTS.json"
         if not receipt.is_file():continue
         from .journal_adapter import verify_execution
-        execution=verify_execution(folder,load(products/"EPOCH_MANIFEST.json"))
+        try:
+            execution=verify_execution(folder,load(products/"EPOCH_MANIFEST.json"))
+        except (ValueError,OSError,KeyError,TypeError) as exc:
+            rejected.append({"artifact":folder.name,"status":"REJECTED_EXECUTION_TRANSPORT","reason":str(exc)[:1500]})
+            continue
         for row in execution["outcomes"]:
             if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
@@ -98,7 +102,7 @@ def qualify(stage,products,executions,out):
                 if path.is_file() and path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution","R7ResearchTargets"}:
                     path.unlink()
         write(work/"verdict.json",item);results.append(item)
-    write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,
+    write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,
           "qualified_compressions":[r for r in results if r.get("accepted_compression")],"RH":"OPEN"})
     # The next generation receives only exact alternate-qualified recipes.
     # Actual recomposition stock/alternate evidence is separately sealed.

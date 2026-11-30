@@ -30,8 +30,11 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
     if early and early.is_dir():
         for folder in sorted(early.iterdir()):
             if not (folder/"EXECUTION_RESULTS.json").is_file():continue
-            verify(folder);row=load(folder/"EXECUTION_RESULTS.json")
-            require(row["epoch"]==epoch,"early frontier mixed epoch")
+            from .journal_adapter import verify_execution
+            try:row=verify_execution(folder,epoch)
+            except (ValueError,OSError,KeyError,TypeError) as exc:
+                early_rows.append({"artifact":folder.name,"status":"REJECTED_EARLY_EVIDENCE","reason":str(exc)[:1500]})
+                continue
             early_rows.append({"lane":row["lane"],"outcomes":row["outcomes"],"authority":"EARLY_STOCK_ONLY_NOT_FULL_MENU_OR_ALTERNATE"})
     write(out/"FRONTIER_DISPOSITION.json",{"executions":early_rows,"scope":"SEPARATE_EARLY_FRONTIER","RH":"OPEN"})
     epochs={}
@@ -57,5 +60,9 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
               "- Prioritize independently qualified pressure-point reductions and unresolved first-donor edges.",
               "- Revisit resource-exhausted and incomplete lanes; bounded failure is not global impossibility."]
     (out/"POST_GREEN_RESEARCH.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    expected_early=set(load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"])
+    observed_early={r["lane"] for r in early_rows if "lane" in r}
     return {"recursive_disposition":recursive["stopping_reason"],"qualified_recursive_compressions":len(rec),
-            "early_frontier_lanes":len(early_rows),"preimport_compiler_complete":epochs.get("preimport_host_complete",False)}
+            "early_frontier_lanes":len(observed_early),"early_missing_lanes":sorted(expected_early-observed_early),
+            "early_rejected_evidence":sum("lane" not in r for r in early_rows),
+            "preimport_compiler_complete":epochs.get("preimport_host_complete",False)}

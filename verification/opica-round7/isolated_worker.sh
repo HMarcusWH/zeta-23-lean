@@ -53,7 +53,12 @@ case "$phase" in
     ;;
   *) exit 2;;
 esac
-sudo systemd-run --wait --pipe --collect --unit="opica-r7-$phase-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$(basename "$native")" \
+if [[ -n "${R7_JOB_DEADLINE_UNIX:-}" ]]; then
+  remaining=$(( R7_JOB_DEADLINE_UNIX - $(date +%s) - ${R7_JOB_RESERVE_SECONDS:-900} ))
+  (( remaining > 0 ))
+  if (( limit > remaining )); then limit=$remaining; fi
+fi
+sudo systemd-run --wait --pipe --collect --unit="opica-r7-$phase-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$(basename "$native").service" \
   --uid="$(id -u)" --gid="$(id -g)" \
   -p MemoryMax=4294967296 -p MemorySwapMax=0 -p TasksMax=64 -p CPUQuota=200% \
   -p "RuntimeMaxSec=$limit" -p "WorkingDirectory=$PWD" /usr/bin/env \

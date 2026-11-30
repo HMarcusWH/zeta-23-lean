@@ -172,6 +172,8 @@ def run_generations(stage,products,plans,qualified,out):
             frontier=nxt
             if not frontier or stopping=="RESOURCE_BUDGET_REACHED":break
     finally:graph.db.close();working.unlink()
+    if stopping=="BOUNDED_GENERATIONS" and any(r["status"]=="UNRESOLVED_RECOMPOSITION" for r in records):
+        stopping="PARTIAL_OR_BLOCKED_GENERATIONS"
     write(out/"RECURSIVE_GENERATIONS.json",{"schema":"OPICA_R7_RECURSIVE_GENERATIONS_V1","epoch":epoch,
           "initial_qualified_providers":initial_count,"attempted":attempted,"records":records,"search_receipts":search_receipts,
           "stopping_reason":stopping,"authority":"EXACT_RECONSTRUCTION_ONLY","RH":"OPEN"})
