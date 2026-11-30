@@ -171,6 +171,38 @@ def closure_batch(stage, out, modules, timeout):
             "declarations":len(seen),"local_declarations":local_count,
             "uninspectable_values":incomplete,"products":{"edges.jsonl":sha(edge_path)}}
 
+def proposition_export(stage,out,driver_dir,objects):
+    policy=load(HERE/"TARGETS.json")
+    module=policy["proposition_module"]
+    wanted=sorted(t["root"] for t in policy["targets"] if t.get("kind")=="value")
+    out.mkdir()
+    source=REPO/module["path"]
+    copy=driver_dir/(module["name"]+".lean")
+    copy.write_bytes(source.read_bytes())
+    if run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/(module["name"]+".olean")),str(copy)],
+           out/"build.log",600):
+        return {"status":"BLOCKED_PROPOSITION_BUILD","wanted":wanted}
+    driver=out/"Propositions.lean"
+    driver.write_text("import UnifiedExport\nimport "+module["name"]+"\n"
+        +"run_cmd OPICAUnifiedR7.exportPropositions #["+ ", ".join(json.dumps(x) for x in wanted)+"]\n",
+        encoding="utf-8")
+    if run(stage,["lake","env","lean","-R",str(out),str(driver)],out/"compiler.log",600):
+        return {"status":"BLOCKED_PROPOSITION_EXPORT","wanted":wanted}
+    seen=set(); end=None; output=out/"propositions.jsonl"
+    with output.open("xb") as stream,(out/"compiler.log").open("rb") as log:
+        for line in log:
+            tag,_,body=line.partition(b"\t")
+            if tag==b"R7_PROPOSITION":
+                row=loads(body)
+                require(row["name"] in wanted and row["name"] not in seen and row["module"]==module["name"],
+                        "unexpected proposition")
+                row["type_sha256"]=expression_hash(row["type_expression"])
+                seen.add(row["name"]);stream.write(canonical(row))
+            elif tag==b"R7_PROPOSITION_END":
+                require(end is None,"duplicate proposition terminal");end=loads(body)
+    require(seen==set(wanted) and end==wanted,"incomplete proposition inventory")
+    return {"status":"COMPLETE","wanted":wanted,"sha256":sha(output),"source_sha256":sha(source)}
+
 def export(stage, stage_receipt, out, lane, groups):
     stage = stage.resolve()
     out = safe_output(out)
@@ -201,11 +233,13 @@ def export(stage, stage_receipt, out, lane, groups):
     require(run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/"UnifiedExport.olean"),str(export_copy)],out/"exporter-build.log",600)==0,"unified exporter compilation failed")
     result = []
     closure=None
+    propositions=None
     deadline=time.monotonic()+float(os.environ.get("R7_EXPORT_SECONDS","17400"))
     if lane == "roots":
         root_data=load(HERE/"ROOTS.json")["roots"]
         requested=[(r["declaration"],r["module"]) for r in root_data]
         result.append({"batch":"roots", **batch(stage,out/"roots",sorted({m for _,m in requested}),requested)})
+        propositions=proposition_export(stage,out/"propositions",driver_dir,objects)
     else:
         index=int(lane)
         require(0 <= index < groups,"invalid census lane")
@@ -230,7 +264,7 @@ def export(stage, stage_receipt, out, lane, groups):
         else:
             closure={"status":"DEADLINE_OR_NO_BUILT_MODULES","modules":built}
     write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,
-                          "batches":result,"closure":closure,"complete":all(x["status"]=="COMPLETE" for x in result) and (lane=="roots" or closure["status"]=="COMPLETE"),
+                          "batches":result,"closure":closure,"propositions":propositions,"complete":all(x["status"]=="COMPLETE" for x in result) and (lane=="roots" or closure["status"]=="COMPLETE"),
                           "proof_acceptance":False})
 
 def main():

@@ -215,4 +215,36 @@ def exportModuleClosure (modules : Array String) : CommandElabM Unit := do
     ("modules", toJson modules), ("local_count", toJson localCount),
     ("count", toJson pending.size)]).compress)
 
+/-- Export the body of independently authored transparent Prop definitions.
+Keep these records separate from the proved theorem atlas. -/
+def exportPropositions (requested : Array String) : CommandElabM Unit := do
+  let env := (← getEnv).setExporting false
+  let mut seen : Std.HashSet String := {}
+  for wanted in requested do
+    if seen.contains wanted then throwError "duplicate proposition target {wanted}"
+    seen := seen.insert wanted
+    let mut found : Array (Name × ConstantInfo) := #[]
+    for (n, c) in env.constants do
+      if n.toString == wanted then
+        found := found.push (n, c)
+    unless found.size == 1 do throwError "missing or ambiguous proposition {wanted}"
+    let (n, c) := found[0]!
+    unless (origin env n) == some "R7ResearchTargets" do
+      throwError "wrong proposition source {wanted}"
+    let some e := c.value? (allowOpaque := false) |
+      throwError "target proposition is not transparent"
+    unless ← liftTermElabM (Meta.isProp e) do throwError "target is not a proposition"
+    if e.hasFVar || e.hasMVar || e.hasLooseBVars then throwError "open proposition target"
+    let raw ← liftIO <| Zeta23.RHRC.OpicaTypeExprExport.exportType e
+    let dag ← ofExcept (Json.parse raw)
+    let axs ← Lean.collectAxioms n
+    let row := Json.mkObj [
+      ("name", .str wanted), ("module", .str "R7ResearchTargets"),
+      ("type_expression", dag), ("type_constants", names e.getUsedConstantsAsSet.toList),
+      ("axioms", names axs.toList)]
+    let payload := row.compress
+    if payload.utf8ByteSize > 7000000 then throwError "proposition export budget"
+    liftIO <| IO.println ("R7_PROPOSITION\t" ++ payload)
+  liftIO <| IO.println ("R7_PROPOSITION_END\t" ++ (toJson requested).compress)
+
 end OPICAUnifiedR7

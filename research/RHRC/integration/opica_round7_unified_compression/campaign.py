@@ -44,6 +44,12 @@ def load_lanes(inputs, graph):
                 graph.add_edges(directory/"closure/edges.jsonl")
             wanted=[m for i,m in enumerate(sorted(inv)) if i%lane["groups"]==int(name)]
             require(len(modules)==len(set(modules)) and set(modules)==set(wanted),"module partition incomplete")
+        if name=="roots":
+            prop=lane.get("propositions")
+            if prop and prop["status"]=="COMPLETE":
+                path=directory/"propositions/propositions.jsonl"
+                require(sha(path)==prop["sha256"],"proposition product hash differs")
+                graph.add_propositions(path)
         lanes[name]=lane
     require(epoch is not None and inventory is not None,"no authenticated compiler lane")
     return epoch,inventory,lanes
@@ -128,7 +134,7 @@ def discover(graph,epoch):
     from ..opica_composition.contracts import TargetSpec
     contacts=[];frontier=[];results=[]
     for target in base_targets():
-        if graph.statement(target["root"]) is None:
+        if graph.target_statement(target["root"],target.get("kind","type")) is None:
             results.append({"id":target["id"],"status":"MISSING_TARGET_TYPE"});continue
         frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target)
         spec=TargetSpec.from_dict(frozen["target"])
@@ -153,6 +159,7 @@ def run(inputs,out,history):
                          "absent_modules":[m for m,r in inventory.items() if r["effective_sha256"] is None],
                          "complete_local_census":set(lanes)==needed and all(lanes[k]["complete"] for k in needed),
                          "external_original":"SEPARATE_RESOURCE_GATED_EPOCH","proof_acceptance":False})
+        coverage["proposition_export_complete"]=graph.coverage()["independent_propositions"]==sum(t.get("kind")=="value" for t in load(HERE/"TARGETS.json")["targets"])
         coverage["complete_graph"]=coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
         write(out/"SOURCE_COVERAGE.json",coverage)
         from .transport import export_graph

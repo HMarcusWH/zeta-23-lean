@@ -22,6 +22,7 @@ class Graph:
         CREATE INDEX edge_dst ON edge(dst);
         CREATE TABLE atlas(name TEXT PRIMARY KEY,module TEXT NOT NULL,type_hash TEXT NOT NULL,raw BLOB NOT NULL);
         CREATE TABLE type_failure(name TEXT PRIMARY KEY,module TEXT NOT NULL,reason TEXT NOT NULL);
+        CREATE TABLE proposition(name TEXT PRIMARY KEY,module TEXT NOT NULL,type_hash TEXT NOT NULL,raw BLOB NOT NULL);
         """)
     def add_edges(self,path):
         with self.db:
@@ -55,6 +56,26 @@ class Graph:
                 require(old is None or old==(row["module"],row["reason"]),"conflicting failed type row")
                 if old is None:
                     self.db.execute("INSERT INTO type_failure VALUES(?,?,?)",(row["name"],row["module"],row["reason"]))
+    def add_propositions(self,path):
+        from ..opica_composition.inventory import expression_hash
+        with self.db:
+            for row in rows(path):
+                require(set(row)=={"name","module","type_expression","type_constants","axioms","type_sha256"}
+                        and row["module"]=="R7ResearchTargets","invalid independent proposition row")
+                require(expression_hash(row["type_expression"])==row["type_sha256"],"proposition expression hash differs")
+                require(row["type_constants"]==sorted(set(row["type_constants"])) and
+                        set(row["axioms"])<=AXIOMS,"invalid proposition dependency/axiom inventory")
+                require(not self.db.execute("SELECT 1 FROM proposition WHERE name=?",(row["name"],)).fetchone(),
+                        "duplicate independent proposition")
+                self.db.execute("INSERT INTO proposition VALUES(?,?,?,?)",
+                                (row["name"],row["module"],row["type_sha256"],canonical(row)))
+
+    def target_statement(self,name,kind="type"):
+        require(kind in {"type","value"},"unknown target kind")
+        if kind=="type":return self.statement(name)
+        row=self.db.execute("SELECT raw FROM proposition WHERE name=?",(name,)).fetchone()
+        return loads(row[0]) if row else None
+
     def statement(self,name):
         row=self.db.execute("SELECT raw FROM atlas WHERE name=?",(name,)).fetchone()
         return loads(row[0]) if row else None
@@ -77,9 +98,9 @@ class Graph:
         return self.reverse(bad | self.missing())
     def type_constants(self,name):
         return {r[0] for r in self.db.execute("SELECT dst FROM edge WHERE src=? AND channel='type_refs'",(name,))}
-    def ranked_contacts(self,root,limit,*,family=None):
+    def ranked_contacts(self,root,limit,*,family=None,constants=None):
         """Use indexed type-constant incidence, not quadratic all-pairs comparison."""
-        constants=self.type_constants(root)
+        constants=self.type_constants(root) if constants is None else set(constants)
         if not constants:return []
         with self.db:
             self.db.execute("DROP TABLE IF EXISTS contact_seed")
@@ -109,6 +130,6 @@ class Graph:
     def coverage(self):
         q=lambda s:self.db.execute(s).fetchone()[0]
         return {"declarations":q("SELECT COUNT(*) FROM node"),"edges_by_channel":dict(self.db.execute("SELECT channel,SUM(multiplicity) FROM edge GROUP BY channel")),
-                "atlas":q("SELECT COUNT(*) FROM atlas"),"failed_type_exports":q("SELECT COUNT(*) FROM type_failure"),
+                "atlas":q("SELECT COUNT(*) FROM atlas"),"independent_propositions":q("SELECT COUNT(*) FROM proposition"),"failed_type_exports":q("SELECT COUNT(*) FROM type_failure"),
                 "missing_dependency_nodes":len(self.missing()),
                 "uninspectable_values":q("SELECT COUNT(*) FROM node WHERE complete=0")}

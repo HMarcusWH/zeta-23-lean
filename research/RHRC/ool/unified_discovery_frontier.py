@@ -4,9 +4,10 @@ from research.RHRC.integration.opica_round7_unified_compression.common import di
 def route(root,target,contacts,graph):
     # An existing proof dependency is evidence of one construction, not a
     # necessary premise for all proofs of its conclusion.
+    kind=target.get("kind","type")
     deps=[n for n, in graph.db.execute(
-        "SELECT dst FROM edge WHERE src=? AND channel='value_refs' ORDER BY dst",(root,))]
-    nodes=[{"id":root,"role":"TARGET","inputs":[],"status":"OPEN_RECONSTRUCTION"}]
+        "SELECT dst FROM edge WHERE src=? AND channel='value_refs' ORDER BY dst",(root,))] if kind=="type" else []
+    nodes=[{"id":root,"role":"TARGET","inputs":[],"status":"OPEN_RECONSTRUCTION" if kind=="type" else "OPEN_NEW_CONDITIONAL"}]
     for n in deps:
         if n!=root:
             nodes.append({"id":n,"role":"BASELINE_OBLIGATION","inputs":[],

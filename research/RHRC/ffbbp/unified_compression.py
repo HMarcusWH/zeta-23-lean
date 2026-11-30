@@ -25,12 +25,13 @@ def recover(graph, name, module):
     validate_telescope(row["type_expression"],row["outer_telescope"])
     return row
 
-def select(graph,root,excluded,limit):
+def select(graph,root,excluded,limit,*,kind="type"):
     require(0<limit<=1024,"bounded menu required")
-    expected=graph.statement(root);require(expected is not None,"unknown target type")
+    expected=graph.target_statement(root,kind);require(expected is not None,"unknown target type")
+    constants=expected.get("type_constants") if kind=="value" else None
     contacts=[];by_family=defaultdict(list);fibers=defaultdict(list)
     candidates={n:(n,m,s) for family_ in ("native","arithmetic","direct")
-                for n,m,s in graph.ranked_contacts(root,limit*8,family=family_)}
+                for n,m,s in graph.ranked_contacts(root,limit*8,family=family_,constants=constants)}
     for name,module,overlap in sorted(candidates.values(),key=lambda x:(-x[2],x[0])):
         row=graph.statement(name)
         allowed=local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))

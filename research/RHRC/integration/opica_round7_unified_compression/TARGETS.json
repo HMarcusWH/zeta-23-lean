@@ -55,6 +55,30 @@
       "objective": "reopen-historical",
       "root": "Zeta23.RHReference.NativeDirect.cofinal_abs_upper_windows_of_rate_transfer",
       "exclude_supplier": "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows"
+    },
+    {
+      "id": "regional-envelope",
+      "objective": "new-conditional-regional-confinement",
+      "root": "OPICAUnifiedR7.ResearchTargets.regional_from_pointwise_upper",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper"
+    },
+    {
+      "id": "fixed-twist-cofinal",
+      "objective": "new-conditional-fixed-twist-transfer",
+      "root": "OPICAUnifiedR7.ResearchTargets.fixed_twist_cofinal_windows",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows"
+    },
+    {
+      "id": "generic-envelope",
+      "objective": "new-source-independent-generalization",
+      "root": "OPICAUnifiedR7.ResearchTargets.generic_cofinal_growth_to_envelope",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
     }
   ],
   "forbidden_prefixes": [
@@ -73,5 +97,15 @@
     "Zeta23Arithmetic.New.zeta_zeros_on_line",
     "sorryAx"
   ],
-  "note": "Target propositions are exact types of immutable, independently compiler-exported baseline declarations. Search menus derive from the sealed policy and are independently recomputed. New propositions require separately reviewed definitions. No runtime self-approval."
+  "note": "Baseline reconstruction types and independently authored transparent Prop definitions are distinct targets. New propositions have no established compression baseline. The deterministic target policy is sealed before launch; exact type replay and independent qualification remain mandatory.",
+  "proposition_module": {
+    "name": "R7ResearchTargets",
+    "path": "verification/opica-round7/R7ResearchTargets.lean",
+    "imports": [
+      "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper",
+      "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement",
+      "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer"
+    ]
+  }
 }
