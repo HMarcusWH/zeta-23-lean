@@ -479,7 +479,7 @@
       "root": "OPICAMSM.ResearchTargets.composed_rh",
       "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_composed_rh.lean",
       "imports": [
-        "R7MSM_S1Definitions"
+        "Mathlib"
       ]
     },
     "R7Prop_MSM_calibration_existing_supplier": {

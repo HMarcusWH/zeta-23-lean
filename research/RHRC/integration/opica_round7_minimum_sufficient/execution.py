@@ -83,7 +83,7 @@ def audit(graph,a,mem,f,reference=None):
             "proof_sha256":expression_hash(a["proof_expression"]),"axioms":a["axioms"],
             "modules":len({graph.origin(n)[0] for n in members})}
 
-def alternate(stage,f,candidate,providers,work,deadline):
+def alternate(stage,f,candidate,providers,work,deadline,graph=None):
     spec=TargetSpec.from_dict(f["target"])
     from ..opica_round7_unified_compression.checker_environment import configure
     configure(stage,work/"CHECKER_ENVIRONMENT.json")
@@ -107,6 +107,23 @@ def alternate(stage,f,candidate,providers,work,deadline):
         require(run(stage,["lake","comparator","--config",str(conf.relative_to(stage))],work/"comparator.log",
                     max(1,int(deadline-time.monotonic())))==0,"MSM alternate comparator incomplete")
         check_log(work/"comparator.log")
+        if f["epoch"].get("projection_source_digest"):
+            require(graph is not None,"projected compiler graph consumer absent")
+            exp=work/"projection-export";exp.mkdir()
+            driver=exp/"ProjectionProofExport.lean"
+            driver.write_text("import UnifiedExport\nimport OpicaAttempt\nrun_cmd OPICAUnifiedR7.exportRootClosure #[(\"OpicaAttempt.result\", \"OpicaAttempt\")] false #[] 0\n",encoding="utf-8")
+            require(run(stage,["lake","env","lean","-R",str(exp),str(driver)],exp/"compiler.log",600)==0,
+                    "projected compiler proof export failed")
+            r=parse_log(exp/"compiler.log",exp,[("OpicaAttempt.result","OpicaAttempt")],True)
+            require(r["type_failures"]==0 and r["uninspectable_values"]==0,"projected actual proof closure incomplete")
+            observed=set()
+            for item in rows(exp/"edges.jsonl"):
+                name=item["name"];observed.add(name)
+                if name=="OpicaAttempt.result":continue
+                old=graph.db.execute("SELECT raw FROM node WHERE name=?",(name,)).fetchone()
+                require(old and old[0]==canonical(item),"projected proof dependency identity differs: "+name)
+            require(observed==mem,"projected compiler members differ")
+            write(exp/"PROJECTION_REPLAY.json",{"membership_sha256":digest(sorted(mem)),"status":"PASS_ACTUAL_PROJECTED_GRAPH_REPLAY","claims":OPEN})
         return fresh,mem
     finally:
         cfg.write_bytes(original);shutil.rmtree(path);cleanup_objects(stage,{"OpicaAttempt","R7Challenge","R7Solution"})
@@ -124,7 +141,7 @@ def qualify(stage,graph,plan,candidate,providers,work,deadline,reference=None):
         require(first==second and m==n,"independent stock proof differs")
         comp=audit(graph,first,m,f,reference)
         result["stock_status"]="PASS_EXACT_STOCK";result["closure"]=comp
-        fresh,n=alternate(stage,f,candidate,providers,work,deadline)
+        fresh,n=alternate(stage,f,candidate,providers,work,deadline,graph)
         require(first==fresh and m==n and audit(graph,fresh,n,f,reference)==comp,"alternate fresh proof/closure differs")
         # Independent actual evidence consumer, not merely a checker return code.
         for folder in ("producer","independent","fresh-stock"):
