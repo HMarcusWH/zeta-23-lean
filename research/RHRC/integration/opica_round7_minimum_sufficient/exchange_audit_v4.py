@@ -29,7 +29,7 @@ def wave_goals(generation):
         base.append({**t,"id":"exchange-v10-"+t["id"],"kind":t.get("kind","type"),
                      "prerequisites":[],"exclude_suppliers":sorted(set(t.get("exclude_suppliers",[]))|{t["exclude_supplier"]}),
                      "required_denials":[],"calibration":False,"terminal_candidate":False})
-    msm=[t for t in targets() if not t["calibration"] and not t["terminal_candidate"] and not t["prerequisites"]]
+    msm=[{**t,"id":"exchange-msm-"+t["id"],"origin_target":t["id"]} for t in targets() if not t["calibration"] and not t["terminal_candidate"] and not t["prerequisites"]]
     return (base[(generation-1)*3:generation*3]+msm[(generation-1)*3:generation*3])[:cfg["targets_per_generation"]]
 
 def base_recipe_pool(base,executions,alternates):

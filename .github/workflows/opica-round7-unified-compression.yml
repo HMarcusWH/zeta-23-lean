@@ -2114,8 +2114,71 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  msm-exchange-audit:
+    needs: [msm-exchange]
+    if: always() && github.ref_name == format('run/opica-r7-{0}', github.sha) && needs.msm-exchange.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reserve runner resources before preparation
+        run: bash verification/opica-round7/runner_budget.sh 180
+      - name: Require this exact attempt's contracts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-discovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-products
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-execution-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-executions
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-alternate-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-alternates
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: round7-msm-lanes-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-parents
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-msm-graph-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-shared
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-msm-exchange-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-exchange
+      - name: Independently reconstruct both provider exchange generations
+        run: |
+          set -euo pipefail
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.exchange_audit_v4 "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternates" "$RUNNER_TEMP/msm-parents" "$RUNNER_TEMP/msm-exchange" "$RUNNER_TEMP/msm-exchange-audit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-msm-exchange-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-exchange-audit/
+          if-no-files-found: error
+          retention-days: 90
+
+
   msm-harvest:
-    needs: [msm-intake, msm-discovery, msm-lanes, msm-composition, msm-ablation, msm-benchmark, msm-exchange]
+    needs: [msm-intake, msm-discovery, msm-lanes, msm-composition, msm-ablation, msm-benchmark, msm-exchange, msm-exchange-audit]
     if: always() && github.ref_name == format('run/opica-r7-{0}', github.sha)
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -2173,6 +2236,11 @@ jobs:
         with:
           name: round7-msm-exchange-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/msm-artifacts/exchange
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: round7-msm-exchange-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-artifacts/exchange-audit
       - name: Account for every target, cell, trial and missing receipt
         env:
           UPSTREAM: ${{ toJSON(needs) }}

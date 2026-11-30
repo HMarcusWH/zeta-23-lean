@@ -179,7 +179,7 @@ def collect(root,out):
     if errors:
         for k in gates:gates[k]={"status":"OPEN","reason":"artifact reconciliation errors"}
     upstream=loads(os.environ.get("UPSTREAM","{}"))
-    required_jobs={"msm-intake","msm-discovery","msm-lanes","msm-composition","msm-ablation","msm-benchmark","msm-exchange"}
+    required_jobs={"msm-intake","msm-discovery","msm-lanes","msm-composition","msm-ablation","msm-benchmark","msm-exchange","msm-exchange-audit"}
     # Extraction and scientific interpretation follow the bounded execution.
     # They remain OPEN, never manufacture a proof or hold archival transport hostage.
     execution_gates=set(gates)-{"MSM_DURABLE_EVIDENCE","MSM_SCIENTIFIC_HARVEST","MSM_EXTRACTION"}

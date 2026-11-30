@@ -53,7 +53,7 @@ def forbidden(graph,target,providers,scope):
                  if m not in available_modules)
     for r in providers:
         # Only the reviewed composition may use a terminal-producing conditional.
-        if r["target"]==target["id"] or r.get("calibration") and scope!="canary" or r.get("terminal_candidate") and r["target"] not in permitted:
+        if r["target"] in {target["id"],target.get("origin_target")} or r.get("calibration") and scope!="canary" or r.get("terminal_candidate") and r["target"] not in permitted:
             names.add(r["declaration"])
     return sorted(names)
 
