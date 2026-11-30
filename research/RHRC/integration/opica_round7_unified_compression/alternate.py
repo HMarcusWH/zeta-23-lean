@@ -30,9 +30,13 @@ def check_log(path):
     require(any("Exporting #[" in x and "r7_candidate" in x and "R7Solution" in x for x in lines),"wrong comparator export")
     require(not any("kernel rejected the solution" in x or "Illegal axiom detected" in x for x in lines),"kernel rejection")
 
-def qualify(stage,products,executions,out):
+def qualify(stage,products,executions,out,group=None,groups=6):
     out=safe_output(out);stage=stage.resolve();verify(products)
     profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
+    epoch=load(products/"EPOCH_MANIFEST.json")
+    target_ids=sorted(plans)
+    require(group is None or type(group)is int and 0<=group<groups,"invalid alternate group")
+    assigned=set(target_ids if group is None else [t for i,t in enumerate(target_ids) if i%groups==group])
     outcomes=[];rejected=[]
     for folder in sorted(executions.iterdir()):
         receipt=folder/"EXECUTION_RESULTS.json"
@@ -43,6 +47,7 @@ def qualify(stage,products,executions,out):
         except (ValueError,OSError,KeyError,TypeError) as exc:
             rejected.append({"artifact":folder.name,"status":"REJECTED_EXECUTION_TRANSPORT","reason":str(exc)[:1500]})
             continue
+        if execution["lane"] not in assigned:continue
         for row in execution["outcomes"]:
             if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
@@ -126,7 +131,7 @@ def qualify(stage,products,executions,out):
                 if path.is_file() and (path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"} or path.name.startswith("R7Prop_") or (target.module=="Calibration" and path.name.split(".")[0]=="Calibration")):
                     path.unlink()
         write(work/"verdict.json",item);results.append(item)
-    write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,
+    write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,"epoch":epoch,"group":group,"assigned_targets":sorted(assigned),
           "qualified_compressions":[r for r in results if r.get("accepted_compression")],"RH":"OPEN"})
     # The next generation receives only exact alternate-qualified recipes.
     # Actual recomposition stock/alternate evidence is separately sealed.
@@ -141,4 +146,4 @@ def qualify(stage,products,executions,out):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for key in ("stage","products","executions","out"):a.add_argument(key,type=Path)
-    x=a.parse_args();qualify(x.stage,x.products,x.executions,x.out)
+    a.add_argument("--group",type=int);x=a.parse_args();qualify(x.stage,x.products,x.executions,x.out,x.group)

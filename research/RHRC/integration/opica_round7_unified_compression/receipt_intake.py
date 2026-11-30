@@ -108,7 +108,25 @@ def collect(out):
                                stdout=stream,check=True,timeout=900)
             require(sha(archive)==spec["sha256"],"artifact ZIP digest differs")
             safe_zip(archive,dest)
-            if label in {"compact-common","compact-independent","strict-common","strict-independent","strict-alternate","compact-alternate-windows","compact-alternate-displacement"}:
+            if label.startswith("native-") and not label.endswith("-aggregate"):
+                route,phase=label.split("-")[1:]
+                job=load(dest/"job.json");src=load(dest/"frontier-source.json")
+                require(job["schema"]=="NATIVE_THREE_PROOF_PHASE_V1" and job["route"]==route and job["phase"]==phase
+                    and job["result"]=="PASS" and job["head"]==src["head"]==spec["head"] and job["tree"]==src["tree"]==spec["tree"]
+                    and str(job["run"])==str(spec["run"]) and str(job["attempt"])==str(spec["attempt"]),"native historical job identity differs")
+                present={x.relative_to(dest).as_posix():sha(x) for x in dest.rglob("*") if x.is_file() and x!=dest/"job.json"}
+                require(job["files"]==present and job["source"]==sha(dest/"frontier-source.json"),"native historical manifest differs")
+                if phase in {"common","independent"}:
+                    item["audit_inventory"]={k:v for k,v in present.items() if k.startswith("audit/")}
+                    require(bool(item["audit_inventory"]),"native historical audit missing")
+                item.update({"job_sha256":sha(dest/"job.json"),"source_receipt_sha256":sha(dest/"frontier-source.json"),"stage":job["stage"]})
+            elif label.startswith("native-") and label.endswith("-aggregate"):
+                packet=load(dest/"review-packet.json");route=label.split("-")[1]
+                require(packet["schema"]=="NATIVE_THREE_PROOF_REVIEW_V1" and packet["route"]==route and packet["formal_validation"]=="PASS"
+                        and packet["project_admission"]=="PENDING" and packet["head"]==spec["head"] and packet["tree"]==spec["tree"]
+                        and str(packet["run"])==str(spec["run"]) and str(packet["attempt"])==str(spec["attempt"]),"native historical review differs")
+                item.update({"packet":packet,"packet_sha256":sha(dest/"review-packet.json")})
+            elif label.startswith(("compact-","strict-")) and not label.endswith("-aggregate"):
                 job=load(dest/"job.json"); src=load(dest/"source.json")
                 require(job["result"]=="PASS" and job["head"]==src["head"]==spec["head"]
                         and job["tree"]==src["tree"]==spec["tree"]
@@ -122,7 +140,7 @@ def collect(out):
                 elif label in {"strict-common","strict-independent"}:
                     root="Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
                     item["roots"]={root:verify_root(dest/"audit",root,"STRICT_STEP4_ROOT_V1")}
-                else:
+                elif "alternate" in label:
                     log=(dest/"alternate.log") if label=="strict-alternate" else (dest/(label.removeprefix("compact-alternate-")+"-comparator.log"))
                     s=log.read_text(errors="replace")
                     require("Running nanoda kernel on solution" in s and "Your solution is okay!" in s,"historical alternate kernel marker missing")
@@ -163,10 +181,16 @@ def collect(out):
     a,b=by["strict-common"],by["strict-independent"]
     strict_agree=(a["status"]==b["status"]=="AUTHENTICATED_HISTORICAL" and a["roots"]==b["roots"] and a["source_receipt_sha256"]==b["source_receipt_sha256"])
     packet_checks={}
-    for name,prefix,key in (("strict-aggregate","strict-","per_gate_receipts"),("compact-aggregate","compact-","jobs")):
+    required_roles={"strict-aggregate":("strict-","per_gate_receipts",{"source","perron","native","arithmetic","common","independent","checker","alternate"}),
+                    "compact-aggregate":("compact-","jobs",{"source","common","independent","alternate-windows","alternate-displacement"})}
+    for route in ("windows","displacement"):
+        required_roles["native-"+route+"-aggregate"]=("native-"+route+"-","phases",{"source","common","independent","alternate"})
+    for name,(prefix,key,roles) in required_roles.items():
         p=by[name].get("packet",{}).get(key,{})
-        roles=[x.removeprefix(prefix) for x in by if x.startswith(prefix) and "job_sha256" in by[x]]
-        packet_checks[name]=bool(roles) and all(p.get(role)==by[prefix+role]["job_sha256"] for role in roles)
+        packet_checks[name]=set(p)==roles and all(by[prefix+role].get("status")=="AUTHENTICATED_HISTORICAL" and p[role]==by[prefix+role].get("job_sha256") for role in roles)
+        if prefix.startswith("native-"):
+            common,independent=by[prefix+"common"],by[prefix+"independent"]
+            packet_checks[name]=packet_checks[name] and common.get("audit_inventory")==independent.get("audit_inventory") and len({by[prefix+r].get("stage") for r in roles})==4
     write(out/"RECEIPT_COMPATIBILITY.json",{"schema":"OPICA_R7_RECEIPT_COMPATIBILITY_V1",
           "results":results,"compact_independent_edges_equal":agree,"strict_independent_edges_equal":strict_agree,"aggregate_receipt_links":packet_checks,
           "current_epoch_reuse":"REQUIRES_EFFECTIVE_SOURCE_AND_COMPILER_OBJECT_AUTHENTICATION",

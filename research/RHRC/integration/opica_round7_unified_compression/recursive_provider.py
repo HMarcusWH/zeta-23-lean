@@ -162,7 +162,7 @@ def run_generations(stage,products,plans,qualified,out):
                         stopping="RESOURCE_BUDGET_REACHED";break
                     path=parent["path"]+list(route[1:])
                     if len(path)>7 or len(path)!=len(set(path)):continue
-                    key=digest({"provider":parent["provider_candidate"],"path":path,"destination":target["id"],"freeze":target["freeze_sha256"]})
+                    key=digest({"provider":parent["provider_candidate"],"provider_target":parent["provider_target"],"path":path,"destination":target["id"],"freeze":target["freeze_sha256"]})
                     if key in seen:continue
                     seen.add(key);attempted+=1
                     recipe={**parent,"path":path,"parent":digest(parent),"generation":generation,"candidate":key,
