@@ -52,7 +52,7 @@ def bounded_gate(directory):
     require({k:result["epoch"][k] for k in ("head","tree")}==identity(),"bounded gate source differs")
     print("PASS_BOUNDED_EXECUTION_ONLY; RELEASE_OPEN; RH_OPEN")
 
-def harvest(products,executions,alternate,out,early=None,legacy=None,general=None,canonical=None):
+def harvest(products,executions,alternate,out,early=None,legacy=None,general=None,canonical=None,authority=None):
     out=safe_output(out)
     verify(products)
     epoch=load(products/"EPOCH_MANIFEST.json")
@@ -128,7 +128,13 @@ def harvest(products,executions,alternate,out,early=None,legacy=None,general=Non
         rejected.append({"stage":"research-pass","reason":str(exc)[:1200]})
     gates["POST_GREEN_HARVEST"]="SCOPED_EVIDENCE_HARVEST_ONLY"
     statuses=Counter(r["status"] for r in outcomes)
+    from .research_products import general_receipt,general_complete
+    gen=general_receipt(general,epoch)
+    research["general_provider_disposition"]=gen["stopping_reason"]
+    canary=epoch.get("scope")=="PRODUCTION_CANARY_ONLY"
     disposition=execution_disposition(expected,actual,qualified)
+    if not canary and not general_complete(gen):
+        rejected.append({"stage":"general-provider","status":gen["stopping_reason"]})
     if rejected or research["early_missing_lanes"] or research["early_rejected_evidence"] or research["recursive_disposition"] not in {"NO_QUALIFIED_PROVIDERS","BOUNDED_GENERATIONS"}:
         disposition["disposition"]="PARTIAL_OR_BLOCKED_EXECUTION"
     campaign_disposition=disposition["disposition"]
@@ -197,13 +203,13 @@ def harvest(products,executions,alternate,out,early=None,legacy=None,general=Non
         write(out/"UPSTREAM_JOB_STATUS.json",loads(upstream))
     from .research_products import produce
     from .acceptance import evaluate
-    produce(products,out,epoch,qualified,summary,general)
-    evaluate(products,out,epoch,summary,disposition,legacy,canonical)
+    produce(products,out,epoch,qualified,summary,general,gen)
+    evaluate(products,out,epoch,summary,disposition,legacy,canonical,authority)
     seal(out)
 
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for k in ("products","executions","alternate","out"):a.add_argument(k,type=Path)
     a.add_argument("--early",type=Path);a.add_argument("--legacy",type=Path)
-    a.add_argument("--general",type=Path);a.add_argument("--canonical",type=Path)
-    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out,x.early,x.legacy,x.general,x.canonical)
+    a.add_argument("--general",type=Path);a.add_argument("--canonical",type=Path);a.add_argument("--authority",type=Path)
+    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out,x.early,x.legacy,x.general,x.canonical,x.authority)

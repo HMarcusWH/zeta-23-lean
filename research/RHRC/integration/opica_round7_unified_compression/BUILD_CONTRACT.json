@@ -1,6 +1,6 @@
 {
   "schema": "OPICA_R7_BUILD_CONTRACT_V1",
-  "source_policy": "ROUND7_EXECUTION_SCOPE_V8",
+  "source_policy": "ROUND7_REPAIR_V9_SCOPE",
   "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
   "preflight": {
     "branch": "repair/post331-consolidation-20261130",
@@ -20,7 +20,9 @@
       "propositions-0",
       "propositions-1",
       "propositions-2"
-    ]
+    ],
+    "independent_discovery": "PASS_EXACT_RECONSTRUCTED_DISCOVERY",
+    "qualification_transport": "OPICA_R9_FIRST_GENERATION_V1"
   },
   "launch": {
     "ref_template": "run/opica-r7-{exact_commit_sha}",
@@ -69,7 +71,9 @@
     "MINIMAL_KNOWN_CUTS.json",
     "HISTORICAL_ROUTE_DISPOSITIONS.json",
     "UNRESOLVED_RESEARCH.json",
-    "ROUND7_ACCEPTANCE.json"
+    "ROUND7_ACCEPTANCE.json",
+    "DISCOVERY_REPLAY_RECEIPT.json",
+    "FINAL_REVIEW_REQUIREMENTS.json"
   ],
   "required_independent_checks": [
     "full_type",

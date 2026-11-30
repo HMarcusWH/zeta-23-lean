@@ -305,6 +305,7 @@ jobs:
           name: round7-pipeline-canary-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/r7-pipeline-canary/
+            ${{ runner.temp }}/r7-authority/
             ${{ runner.temp }}/r7-products/
             ${{ runner.temp }}/r7-checker/
             ${{ runner.temp }}/r7-execution/
@@ -1277,6 +1278,11 @@ jobs:
         with:
           name: round7-general-generations-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r7-general-transport
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: round7-global-freeze-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-harvest-authority
       - name: Harvest exact-head historical workflow and separate epoch dispositions
         continue-on-error: true
         env:
@@ -1300,7 +1306,7 @@ jobs:
             python -B -m research.RHRC.integration.opica_round7_unified_compression.alternate_merge "$RUNNER_TEMP/r7-alternate-transport" "$RUNNER_TEMP/r7-products" "$alt" || true
           fi
           if test -f "$RUNNER_TEMP/r7-products/ROUND7_STATUS.json" && python -B -m research.RHRC.integration.opica_round7_unified_compression.harvest \
-              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest" --general "$general" --canonical "$RUNNER_TEMP/r7-canonical-intake"; then
+              "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$alt" "$RUNNER_TEMP/r7-morning" --early "$RUNNER_TEMP/r7-early-executions" --legacy "$RUNNER_TEMP/r7-legacy-harvest" --general "$general" --canonical "$RUNNER_TEMP/r7-canonical-intake" --authority "$RUNNER_TEMP/r7-harvest-authority/GLOBAL_FREEZE.json"; then
             :
           else
             if test -d "$RUNNER_TEMP/r7-morning"; then mv "$RUNNER_TEMP/r7-morning" "$RUNNER_TEMP/r7-morning-partial"; fi

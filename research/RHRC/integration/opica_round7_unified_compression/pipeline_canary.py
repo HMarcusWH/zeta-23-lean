@@ -128,7 +128,7 @@ def execute(stage,receipt,out):
     from .alternate import qualify
     qualify(stage,products,executions,out/"alternate")
     from .harvest import harvest
-    harvest(products,executions,out/"alternate",out/"morning")
+    harvest(products,executions,out/"alternate",out/"morning",authority=authfile)
     from .journal_adapter import verify_execution
     for folder in executions.iterdir():
         row=verify_execution(folder,epoch)
@@ -150,7 +150,8 @@ def execute(stage,receipt,out):
             "general provider was not used in an independently qualified distinct consequence")
     write(out/"PIPELINE_CANARY.json",{"schema":"OPICA_R7_PIPELINE_CANARY_V1",**identity(),"epoch":epoch,
           "status":"PASS_PRODUCTION_PIPELINE_CANARY_ONLY","targets":len(plans),"qualified":len(q),
-          "two_generation_replay":True,"general_provider_consequence":True,"actual_compiler_join":True,"capsule_equivalence":True,"RH":"OPEN"})
+          "two_generation_replay":True,"general_provider_consequence":True,"actual_compiler_join":True,"capsule_equivalence":True,
+          "independent_discovery":load(authfile)["independent_discovery"]["status"]=="PASS_EXACT_RECONSTRUCTED_DISCOVERY","RH":"OPEN"})
     seal(out)
 if __name__=="__main__":
     a=argparse.ArgumentParser()

@@ -23,8 +23,11 @@ def emit(name,out):
     elif name=="pipeline-canary":
         path=temp/"r7-pipeline-canary/PIPELINE_CANARY.json";r=load(path)
         require(r["status"]=="PASS_PRODUCTION_PIPELINE_CANARY_ONLY" and all(r[k]==v for k,v in ident.items())
-                and all(r.get(k) is True for k in ("two_generation_replay","general_provider_consequence","actual_compiler_join","capsule_equivalence")),"full pipeline canary incomplete")
-        files=[path]
+                and all(r.get(k) is True for k in ("two_generation_replay","general_provider_consequence","actual_compiler_join","capsule_equivalence","independent_discovery")),"full pipeline canary incomplete")
+        capsule=temp/"r7-pipeline-canary/CAPSULE_CANARY.json";c=load(capsule)
+        require(c["status"]=="PASS_ACTUAL_COMPLETE_CANDIDATE_EQUIVALENCE" and c["frozen_candidates"]>0
+                and c["attempted_candidates"]==len(c["candidate_ids"])>=c["frozen_candidates"],"capsule population receipt incomplete")
+        files=[path,capsule,temp/"r7-authority/GLOBAL_FREEZE.json"]
     else:
         path=temp/"r7-target-preflight/TARGET_PREFLIGHT.json";r=load(path)
         part=name.removeprefix("target-")

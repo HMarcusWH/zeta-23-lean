@@ -480,6 +480,12 @@ class V9ReliabilityControls(unittest.TestCase):
             (root/"candidate-000/verdict.json").write_text("{}")
             with self.assertRaises(ValueError):verify_first_generation(root)
 
+    def test_general_provider_partial_is_not_complete(self):
+        from .research_products import general_complete
+        self.assertTrue(general_complete({"stopping_reason":"NO_QUALIFIED_PROVIDERS","registry":[],"waves":[]}))
+        self.assertFalse(general_complete({"stopping_reason":"NOT_RECEIVED"}))
+        self.assertFalse(general_complete({"stopping_reason":"BOUNDED_GENERATIONS","waves":[{"status":"BOUNDED_PROVIDER_GENERATION_EXECUTED","rejected":[{"reason":"fixture"}]}]}))
+
     def test_capsule_requires_complete_candidate_population(self):
         from .pipeline_canary import compare_capsule_execution
         plan={"id":"t","freeze_sha256":"f","candidates":[{"action_id":x} for x in ("a","b")]}

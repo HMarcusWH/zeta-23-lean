@@ -113,6 +113,9 @@ def execute(stage,products,executions,alternates,out):
             seal(prod)
             results=folder/"executions";results.mkdir();attempted=[]
             for plan in plans:
+                if plan.get("status")!="DISCOVERY_RETRIEVAL_ONLY" or not plan.get("bounded_menu_complete"):
+                    stop_rows.append({"target":plan["id"],"reason":"GENERATION_DISCOVERY_INCOMPLETE"})
+                    continue
                 if not plan.get("candidates"):continue
                 if deadline-time.monotonic()<600:
                     stopping="GENERATION_DEADLINE"
