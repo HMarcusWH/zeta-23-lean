@@ -32,9 +32,13 @@ def verify_execution(folder,epoch):
     from .transport import verify
     verify(folder)
     record=load(folder/"EXECUTION_RESULTS.json")
-    require(record["schema"]=="OPICA_R7_EXECUTION_V1" and record["epoch"]==epoch,"execution epoch/schema differs")
+    require(record["schema"] in {"OPICA_R7_EXECUTION_V1","OPICA_R8_EXECUTION_V1"} and record["epoch"]==epoch,"execution epoch/schema differs")
     path=folder/"RESEARCH_JOURNAL.jsonl"
     require(replay(path)==record["journal_replay"],"journal receipt drift")
+    if record["schema"]=="OPICA_R8_EXECUTION_V1":
+        from .work_ledger import validate
+        require(validate(path,epoch,record["lane"])==record["work_ledger"],"work ledger differs")
+        require(record["work_ledger"]["reported_outcomes"]==len(record["outcomes"]),"work ledger outcome denominator differs")
     finished={}
     for line in path.open("rb"):
         e=loads(line)

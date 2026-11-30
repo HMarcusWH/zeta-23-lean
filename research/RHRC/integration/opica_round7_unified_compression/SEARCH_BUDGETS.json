@@ -42,5 +42,6 @@
     "generations": 2,
     "providers_per_generation": 4,
     "targets_per_generation": 6
-  }
+  },
+  "maximum_qualification_per_target": 4
 }

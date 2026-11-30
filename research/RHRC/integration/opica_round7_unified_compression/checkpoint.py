@@ -5,8 +5,10 @@ from .common import load,write,require,sha
 from .compiler_export import parse_log
 
 def continuation(previous,epoch,inventory):
-    root=Path(previous).resolve()
-    require(load(root/"epoch.json")==epoch,"checkpoint epoch/run/attempt mismatch")
+    root=Path(previous).resolve();prior=load(root/"epoch.json")
+    if prior!=epoch:
+        from .checkpoint_transport import verify_authorization
+        verify_authorization(root,prior,epoch)
     require(load(root/"source-coverage.json")==inventory,"checkpoint module inventory mismatch")
     return root
 
@@ -32,5 +34,7 @@ def recover(previous,out,label,modules,roots=None):
     parsed=parse_log(out/"compiler.log",out,modules if roots is None else roots,roots is not None)
     require(all(parsed[k]==record[k] for k in parsed),"checkpoint independently reparsed compiler output differs")
     seal(out)
-    result={**record,"checkpoint":"REPARSED_SAME_EPOCH_AND_ATTEMPT","transport_sha256":sha(out/"TRANSPORT_MANIFEST.json")}
+    prior=load(previous/"epoch.json")
+    result={**record,"checkpoint":"REPARSED_AUTHENTICATED_PRODUCER","producer_epoch":record.get("producer_epoch",prior),
+            "transport_sha256":sha(out/"TRANSPORT_MANIFEST.json")}
     return result

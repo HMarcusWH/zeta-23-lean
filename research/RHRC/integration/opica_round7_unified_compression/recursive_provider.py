@@ -86,6 +86,8 @@ def stock(stage,work,body,deadline,module="OpicaAttempt"):
 
 def qualify_path(stage,graph,provider,downstream,recipe,work,deadline):
     from .alternate import check_log
+    from .checker_environment import configure
+    configure(stage,work/"CHECKER_ENVIRONMENT.json")
     path=recipe["path"];plan=recipe["plan"]
     imports,body,denied=source(graph,provider,downstream,plan,path,write_members=True)
     target=TargetSpec.from_dict(downstream["target"])

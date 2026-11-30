@@ -32,6 +32,8 @@ def check_log(path):
 
 def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True,time_limit=None):
     out=safe_output(out);stage=stage.resolve();verify(products)
+    from .checker_environment import configure
+    configure(stage,out/"CHECKER_ENVIRONMENT.json")
     profile=load(HERE/"SEARCH_BUDGETS.json");plans={p["id"]:p for p in load(products/"CAMPAIGN_RESULTS.json")}
     epoch=load(products/"EPOCH_MANIFEST.json")
     target_ids=sorted(plans)
@@ -51,14 +53,11 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
         for row in execution["outcomes"]:
             if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
-    # Strict bounded schedule, smaller comparable closures first.
-    outcomes.sort(key=lambda r:(r["target"]!="proof-iv",not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
-    # Fair bounded queue: one candidate per target per pass, not global smallest-first starvation.
-    by_target={}
-    for row in outcomes:by_target.setdefault(row["target"],[]).append(row)
-    order=sorted(by_target,key=lambda t:(t!="proof-iv",t))
-    outcomes=[by_target[t][i] for i in range(max(map(len,by_target.values()),default=0)) for t in order if i<len(by_target[t])]
-    results=[]
+    from .qualification_queue import schedule
+    outcomes,deferred,queue=schedule(outcomes,profile["maximum_alternate_candidates"],profile["maximum_qualification_per_target"])
+    write(out/"QUALIFICATION_QUEUE.json",queue)
+    results=[{**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False,
+              "qualification_disposition":"DEFERRED_CONFIGURED_BUDGET"} for row in deferred]
     from .resource_guard import remaining
     deadline=time.monotonic()+remaining(profile["qualification_seconds"] if time_limit is None else min(time_limit,profile["qualification_seconds"]))
     for i,row in enumerate(outcomes):

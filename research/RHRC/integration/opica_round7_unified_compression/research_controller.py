@@ -276,7 +276,9 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
         journal.append("LANE_HARVEST",{"outcomes":len(outcomes),"attempts":attempts})
         journal.close()
         replay_receipt=replay_journal(out/"RESEARCH_JOURNAL.jsonl")
-        write(out/"EXECUTION_RESULTS.json",{"schema":"OPICA_R7_EXECUTION_V1","epoch":frozen_epoch,
+        from .work_ledger import validate
+        ledger=validate(out/"RESEARCH_JOURNAL.jsonl",frozen_epoch,lane)
+        write(out/"EXECUTION_RESULTS.json",{"schema":"OPICA_R8_EXECUTION_V1","epoch":frozen_epoch,"work_ledger":ledger,
              "lane":lane,"attempts":attempts,"outcomes":outcomes,"journal_replay":replay_receipt,
              "input_scope":"TARGET_CAPSULE" if capsule else "FULL_GRAPH","accepted_compressions":[],
              "project_admission":"OPEN","alternate_kernel_required":True})
