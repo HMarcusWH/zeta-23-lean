@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # V6 retains every earlier source seal and authenticates retrieval repair.
+    retrieval_anchor = "88651576495a51083607fe24983b66c4f1837f17"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",retrieval_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        retrieval = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",retrieval_anchor,head])
+        require(retrieval.returncode in (0,1),"Cannot authenticate R7 retrieval ancestry")
+        if retrieval.returncode == 0:
+            from . import round7_scope_v6
+            return round7_scope_v6.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_RETRIEVAL_SCOPE.json" not in tree(repo,head),"Unreviewed R7 retrieval marker")
     # V5 authenticates the exact historical-CI hardening successor.
     hardened_anchor = "ddace679ab981045cb27db4e214b8a91f065269c"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",hardened_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
