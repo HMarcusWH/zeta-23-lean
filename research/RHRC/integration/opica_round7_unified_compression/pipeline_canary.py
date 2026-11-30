@@ -63,6 +63,36 @@ def execute(stage,receipt,out):
         command=["bash",str(REPO/"verification/opica-round7/isolated_worker.sh"),"campaign",str(stage),target]
         subprocess.run(command,cwd=REPO,check=True,timeout=1800)
         shutil.move(str(temp/"r7-execution"),executions/("round7-execution-"+target))
+    # Real same-plan execution against a globally authorized slice.
+    from .graph_capsule import authority,build,verify_capsule
+    auth=temp/"r7-authority";auth.mkdir()
+    authfile=auth/"GLOBAL_FREEZE.json"
+    authority(products,out/"independent.sqlite",authfile)
+    build(products,authfile,out/"capsules",0,1)
+    target=plans[0]["id"];capsule=out/"capsules"/target
+    verify_capsule(capsule,authfile,target)
+    full=temp/"r7-full-products";products.rename(full)
+    try:
+        shutil.copytree(capsule,products)
+        subprocess.run(["bash",str(REPO/"verification/opica-round7/isolated_worker.sh"),
+                        "campaign",str(stage),target],cwd=REPO,check=True,timeout=1800)
+        shutil.move(str(temp/"r7-execution"),out/"capsule-execution")
+    finally:
+        if products.is_dir():shutil.rmtree(products)
+        full.rename(products)
+    from .journal_adapter import verify_execution
+    a=verify_execution(executions/("round7-execution-"+target),epoch)
+    b=verify_execution(out/"capsule-execution",epoch)
+    require(b["input_scope"]=="TARGET_CAPSULE","wrong capsule execution scope")
+    first={r["candidate"]:r for r in a["outcomes"] if r["status"].startswith("STOCK_REPLAY")}
+    second={r["candidate"]:r for r in b["outcomes"] if r["status"].startswith("STOCK_REPLAY")}
+    shared=sorted(first.keys()&second.keys());require(bool(shared),"no common actual qualified plan")
+    for key in shared:
+        require(all(first[key][field]==second[key][field] for field in
+            ("freeze_sha256","compiler_result_sha256","proof_expression_sha256","type_expression_sha256","closure","status")),
+            "actual capsule and global proof identity differs")
+    write(out/"CAPSULE_CANARY.json",{"status":"PASS_ACTUAL_STOCK_REPLAY_EQUIVALENCE","target":target,
+        "common_candidates":shared,"projection":load(capsule/"CAPSULE.json"),"RH":"OPEN"})
     # A real alternate checker runs on the host selected by the existing workflow.
     from .alternate import qualify
     qualify(stage,products,executions,out/"alternate")

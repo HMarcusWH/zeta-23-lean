@@ -74,8 +74,14 @@ def authority(products,independent,out):
     g=Graph(independent,existing=True);records=[]
     try:
         require(graph_fingerprint(g)==expected["sha256"],"independent global graph differs")
+        from .target_freeze import base_targets,freeze
+        policies={p["id"]:p for p in base_targets()}
         for plan in load(products/"CAMPAIGN_RESULTS.json"):
-            try:records.append(record(g,plan))
+            try:
+                if "frozen" in plan:
+                    f,*_=freeze(g,epoch,policies[plan["id"]])
+                    require(f==plan["frozen"] and digest(f)==plan["freeze_sha256"],"independent global freeze differs")
+                records.append(record(g,plan))
             except (ValueError,KeyError,TypeError,sqlite3.Error) as exc:
                 records.append({"target":plan["id"],"plan_sha256":digest(plan),
                     "status":"BLOCKED_CAPSULE_COVERAGE","reason":str(exc)[:1000]})

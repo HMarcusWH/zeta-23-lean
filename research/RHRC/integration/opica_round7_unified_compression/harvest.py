@@ -9,7 +9,7 @@ from .transport import verify,seal
 from .journal_adapter import replay
 from .dependency_graph import Graph
 
-REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","preimport-host","frontier-compiler","frontier-discovery","frontier-search","discovery","governed-search","alternate-kernel"}
+REQUIRED_UPSTREAM = {"launch","historical-receipts","compiler","historical-host","preimport-host","frontier-compiler","frontier-discovery","frontier-capsules","frontier-search","discovery","target-capsules","governed-search","alternate-kernel"}
 STOCK_REPLAY = {"STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}
 COMPLETE_OUTCOME = STOCK_REPLAY | {"NO_MATCH_IN_GRAMMAR","SCOPED_APPLICATION_REJECTED"}
 
