@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # V3 preserves the V2 launch seal and authenticates its exact repair delta.
+    repair_anchor = "e49f665ad3f040a8d087346257fb18424fcf39f9"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",repair_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        repair = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",repair_anchor,head])
+        require(repair.returncode in (0,1),"Cannot authenticate R7 repair ancestry")
+        if repair.returncode == 0:
+            from . import round7_scope_v3
+            return round7_scope_v3.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_REPAIR_SCOPE.json" not in tree(repo,head),"Unreviewed R7 repair marker")
     # V2 is a separately sealed additive successor, not a rewrite of V1.
     launch_anchor = "b86cdf23d259db8977eef0c364eac3d1a92c24ca"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",launch_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
