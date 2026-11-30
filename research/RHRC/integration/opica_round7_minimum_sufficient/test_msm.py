@@ -111,6 +111,21 @@ class MSMContracts(unittest.TestCase):
         self.assertEqual(scope.check_tree(authored,{**current,"generated.json":regular("6")},{"generated.json"}),{"generated.json"})
         with self.assertRaises(ValueError):scope.check_tree(authored,{**current,"math.lean":regular("6")},{"generated.json"})
         with self.assertRaises(ValueError):scope.check_tree(authored,{k:v for k,v in current.items() if k!=scope.POLICY},{"generated.json"})
+    def test_conditional_parent_reconciliation(self):
+        from .execution_context_v4 import conditional_record,reconcile_conditions,accounted,CONDITIONAL,provider_context,verify_context
+        parent={"id":"p","prerequisites":[]};child={"id":"c","prerequisites":["p"]}
+        negative={"id":"p","target":parent,"status":"NO_MATCH_BOUNDED","planned_candidates":0,
+                  "attempts":[],"bounded_menu_complete":True}
+        from ..opica_round7_unified_compression.common import digest
+        context=provider_context([])
+        conditional={"id":"c","target":child,"status":CONDITIONAL,"conditional":conditional_record(child,[]),
+                     "provider_context":context,"provider_context_sha256":digest(context),"execution_disposition":"CONDITIONAL_NOT_EXECUTED"}
+        self.assertTrue(verify_context(conditional,child,[]))
+        expected={"p":parent,"c":child}
+        self.assertTrue(accounted(reconcile_conditions({"p":negative,"c":conditional},expected)["c"]))
+        self.assertFalse(accounted(reconcile_conditions({"c":conditional},expected)["c"]))
+        self.assertFalse(accounted(reconcile_conditions({"p":{**negative,"bounded_menu_complete":False},"c":conditional},expected)["c"]))
+        with self.assertRaises(ValueError):verify_context({**conditional,"qualified":True},child,[])
     def test_incomplete_implementation_cannot_authorize_long_run(self):
         from .launch import implementation_blockers
         blockers=implementation_blockers()

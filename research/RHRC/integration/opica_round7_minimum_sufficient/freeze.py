@@ -46,6 +46,11 @@ def forbidden(graph,target,providers,scope):
     names.update(p["forbidden_exact"]);names.update(target.get("exclude_suppliers",[]));names.add(target["root"])
     require(all(graph.origin(n) is not None for n in target.get("required_denials",[])),"unresolved mandatory independence exclusion")
     permitted=set(target.get("prerequisites",[]))
+    # Materialized but not yet admitted wave providers must not leak via the
+    # ordinary compiler atlas. They become visible only in the next wave.
+    available={r["declaration"] for r in providers}
+    names.update(n for n, in graph.db.execute("SELECT name FROM node WHERE module LIKE 'R8Provider_%'")
+                 if n not in available)
     for r in providers:
         # Only the reviewed composition may use a terminal-producing conditional.
         if r["target"]==target["id"] or r.get("calibration") and scope!="canary" or r.get("terminal_candidate") and r["target"] not in permitted:

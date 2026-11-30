@@ -105,7 +105,7 @@ def verify_attempts(folder,row,graph=None,reference=None,providers=()):
         require(any(a["status"]==row["status"] and a["path"]==row["qualification_path"]
                     and a["candidate"]==row["selected_candidate"] for a in row["attempts"]),"selected proof not in attempt inventory")
 
-def verify_lane_provider(folder,row,graph,providers):
+def verify_lane_provider(folder,row,graph,providers,*,provider_work=None):
     """Admit only named proofs with rederived recipes, raw replays and exact compiler graph."""
     import tempfile
     from pathlib import Path
@@ -119,7 +119,7 @@ def verify_lane_provider(folder,row,graph,providers):
     candidate=row["selected_candidate"]
     pid=digest({"epoch":f["epoch"],"target":row["id"],"candidate":candidate,"proof":q["proof_sha256"]})
     module="R8Provider_"+pid[:32];decl=module+".result"
-    work=folder/"provider";verify(work)
+    work=provider_work if provider_work is not None else folder/"provider";verify(work)
     require(load(work/"PROVIDER.json")==p and p["id"]==pid and p["module"]==module
             and p["declaration"]==decl and p["status"]=="QUALIFIED_MATERIALIZED"
             and p["target"]==row["id"] and p["epoch"]==f["epoch"] and p["frozen"]==f

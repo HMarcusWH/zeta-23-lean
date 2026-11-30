@@ -10,6 +10,7 @@ from .compiler import epoch as stage_epoch,overlay,export,check_graph,source_fil
 from .freeze import menu,propose
 from .execution import choices,qualify,materialize,source,audit
 from .dispositions_v2 import summarize,NEGATIVE,qualification_schedule
+from .execution_context_v4 import provider_context,missing_prerequisites,conditional_record,CONDITIONAL,lane_targets
 from ..opica_round7_unified_compression.common import identity,load,require,digest,sha,write,safe_output
 from ..opica_round7_unified_compression.transport import verify,seal,graph_fingerprint
 from ..opica_round7_unified_compression.dependency_graph import Graph
@@ -40,7 +41,13 @@ def independent_plan(graph,epoch,target,providers,work,cell=None,reference=None,
 
 def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,reference=None,
                    restricted_modules=None,materialize_result=False,overlay_path=None,generation=1):
-    work.mkdir();r={"id":target["id"],"scope":epoch["msm_scope"],"target":target,"status":"BLOCKED","claims":OPEN}
+    work.mkdir();context=provider_context(providers)
+    r={"id":target["id"],"scope":epoch["msm_scope"],"target":target,"status":"BLOCKED","claims":OPEN,
+       "provider_context":context,"provider_context_sha256":digest(context)}
+    if missing_prerequisites(target,providers):
+        r.update({"status":CONDITIONAL,"conditional":conditional_record(target,providers),
+                  "execution_disposition":"CONDITIONAL_NOT_EXECUTED"})
+        write(work/"TARGET_RESULT.json",r);seal(work);return r
     chosen=None
     try:
         require(deadline-time.monotonic()>300,"resource deadline before target")
@@ -144,13 +151,7 @@ def lane(stage,result,shared,out,which,archives=()):
             require(run(stage,["lake","build",*sorted(source_files("research"))],out/"definitions-build.log",15000)==0,
                     "MSM lane definitions failed")
             if archives:providers=load_providers(stage,graph,ov,archives,out/"imported-providers",deadline,e)
-            ts=targets()
-            if which=="support":wanted=[t for t in ts if t["id"] in read("TARGETS.json")["mandatory_s1"][:4]]
-            elif which=="supplier":wanted=[target_by_id("s1-independent-supplier")]
-            elif which=="composition":wanted=[target_by_id("s1-composed-rh")]
-            elif which=="historical":wanted=[t for t in ts if t["generic"]]
-            elif which=="calibration":wanted=[target_by_id("calibration-existing-supplier")]
-            else:raise ValueError("unreviewed MSM research lane")
+            wanted=lane_targets(which)
             (out/"targets").mkdir()
             for t in wanted:
                 mat=which in {"support","supplier","historical"} and not t.get("calibration")
