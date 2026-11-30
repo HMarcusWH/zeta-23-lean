@@ -38,24 +38,30 @@ def attempt():
     row=artifact(r["run"],f"round7-contracts-{r['run']}-{r['attempt']}")
     require(row=={"schema":"OPICA_R7_CONTRACT_ATTEMPT_V1",**r,"status":"PASS"},
             "full same-attempt contract rerun required")
-def gate(out):
+def gate(out,receipts_path):
     statuses=loads(os.environ["UPSTREAM"])
     reason=None
-    try:attempt()
+    receipts={}
+    try:
+        attempt()
+        from .gate_receipts import collect
+        receipts=collect(receipts_path)
     except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:reason=str(exc)[:1200]
     passed=reason is None and set(statuses)==REQUIRED and all(statuses[k]["result"]=="success" for k in REQUIRED)
-    write(out,{"schema":"OPICA_R7_CANARY_GATE_V1",**run_identity(),"branch":REPAIR,
-              "status":"PASS" if passed else "BLOCKED","jobs":statuses,"attempt_error":reason,"RH":"OPEN",
+    write(out,{"schema":"OPICA_R8_CANARY_GATE_V1",**run_identity(),"branch":REPAIR,
+              "status":"PASS" if passed else "BLOCKED","jobs":statuses,"receipts":receipts,"attempt_error":reason,"RH":"OPEN",
               "authority":"EXACT_HEAD_HOSTED_PREFLIGHT_ONLY"})
     require(passed,"at least one canary or preflight is incomplete")
 def authorized(row,run):
     ident=identity()
-    require(row["schema"]=="OPICA_R7_CANARY_GATE_V1" and row["status"]=="PASS" and row["RH"]=="OPEN"
+    require(row["schema"]=="OPICA_R8_CANARY_GATE_V1" and row["status"]=="PASS" and row["RH"]=="OPEN"
         and row["branch"]==REPAIR and all(row[k]==v for k,v in ident.items())
         and row["run"]==str(run["id"]) and row["attempt"]==str(run["run_attempt"])
         and set(row["jobs"])==REQUIRED and all(x["result"]=="success" for x in row["jobs"].values()),
         "canary gate does not authorize this source")
-def launch():
+    from .gate_receipts import check
+    check(row["receipts"],{**ident,"run":str(run["id"]),"attempt":str(run["run_attempt"])})
+def launch(out=None):
     attempt()
     ident=identity()
     require(os.environ["GITHUB_REF_NAME"]=="run/opica-r7-"+ident["head"],"explicit launch ref required")
@@ -70,11 +76,12 @@ def launch():
     wanted={"contracts","native-preflight","archive-canary","pipeline-canary","canary-summary"}|{"target-preflight ("+x+")" for x in PARTITIONS}
     for name in wanted:
         require(sum(j["name"]==name and j["conclusion"]=="success" for j in jobs)==1,"missing successful canary job: "+name)
+    if out is not None:write(out,{"schema":"OPICA_R8_LAUNCH_AUTHORIZATION_V1",**run_identity(),"canary_run":run["id"],"canary_attempt":run["run_attempt"],"canary_gate_sha256":digest(row),"RH":"OPEN","status":"PASS"})
     print("PASS_EXACT_HEAD_CANARY_AUTHORIZATION",ident,run["id"],run["run_attempt"])
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["contracts","attempt","gate","launch"]);p.add_argument("output",type=Path,nargs="?")
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["contracts","attempt","gate","launch"]);p.add_argument("output",type=Path,nargs="?");p.add_argument("--receipts",type=Path)
     a=p.parse_args()
     if a.mode=="contracts":contracts(a.output)
     elif a.mode=="attempt":attempt()
-    elif a.mode=="gate":gate(a.output)
-    else:launch()
+    elif a.mode=="gate":gate(a.output,a.receipts)
+    else:launch(a.output)

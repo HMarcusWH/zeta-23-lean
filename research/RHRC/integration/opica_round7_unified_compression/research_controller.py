@@ -140,6 +140,9 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
         from .provider_registry import verify_inventory
         providers=load(products/"PROVIDER_REGISTRY.json")["records"]
         verify_inventory(graph,frozen_epoch,providers)
+        for r in providers:
+            file=stage/"r8_provider_overlay"/(r["module"]+".lean")
+            require(file.is_file() and sha(file)==r["source_sha256"] and file.read_text(encoding="utf-8")==source(r["recipe"]["frozen"],r["recipe"]["plan"],result_name=r["declaration"],write_members=False),"materialized provider source differs")
     policies={r["id"]:r for r in base_targets(frozen_epoch.get("generation",0))}
     selected=[p for p in results if p["id"]==lane] if lane!="all" else results
     require(selected,"unknown research lane")
