@@ -75,8 +75,17 @@ def authority(products,independent,out):
     try:
         require(graph_fingerprint(g)==expected["sha256"],"independent global graph differs")
         from .target_freeze import base_targets,freeze
+        from .campaign import discover
+        from .common import rows
         policies={p["id"]:p for p in base_targets()}
-        for plan in load(products/"CAMPAIGN_RESULTS.json"):
+        original=load(products/"CAMPAIGN_RESULTS.json")
+        selected={p["id"] for p in original}
+        require(len(selected)==len(original) and selected<=policies.keys(),"discovery target denominator differs")
+        contacts,frontier,replayed=discover(g,epoch,selected)
+        require(replayed==original,"independent complete retrieval differs")
+        require(contacts==list(rows(products/"FFBBP_CONTACTS.jsonl")),"independent FFBBP contact replay differs")
+        require(frontier==load(products/"OOL_DISCOVERY_FRONTIER.json"),"independent OoL frontier replay differs")
+        for plan in original:
             try:
                 if "frozen" in plan:
                     f,*_=freeze(g,epoch,policies[plan["id"]])
@@ -90,7 +99,10 @@ def authority(products,independent,out):
     require(len({r["target"] for r in records})==len(records),"duplicate capsule target")
     write(out,{"schema":"OPICA_R8_GLOBAL_FREEZE_V1","epoch":epoch,"graph_sha256":expected["sha256"],
         "products_manifest_sha256":sha(products/"TRANSPORT_MANIFEST.json"),"targets":records,
-        "population":population,"authority":"GLOBAL_FREEZE_NOT_PROOF"})
+        "population":population,"independent_discovery":{"status":"PASS_EXACT_RECONSTRUCTED_DISCOVERY",
+            "targets":len(original),"plans_sha256":digest(original),"contacts_sha256":sha(products/"FFBBP_CONTACTS.jsonl"),
+            "frontier_sha256":sha(products/"OOL_DISCOVERY_FRONTIER.json")},
+        "authority":"GLOBAL_FREEZE_NOT_PROOF"})
 
 def make_projection(source,dest,sets):
     # Read only the verified original rows. A new SQLite file receives the

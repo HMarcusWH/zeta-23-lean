@@ -5,7 +5,7 @@ import os
 from collections import Counter
 from pathlib import Path
 from .common import HERE,REPO,identity,load,require,safe_output,sha,write
-from .transport import verify,seal
+from .transport import verify,seal,verify_first_generation
 from .journal_adapter import replay
 from .dependency_graph import Graph
 
@@ -83,7 +83,8 @@ def harvest(products,executions,alternate,out,early=None,legacy=None,general=Non
     alternate_rows=[]
     if (alternate/"ALTERNATE_RESULTS.json").is_file():
         try:
-            verify(alternate);alt=load(alternate/"ALTERNATE_RESULTS.json")
+            verify_first_generation(alternate);alt=load(alternate/"ALTERNATE_RESULTS.json")
+            require(alt["epoch"]==epoch,"alternate harvest epoch differs")
             alternate_rows=alt["results"];rejected.extend(alt.get("rejected_executions",[]))
         except (ValueError,OSError,KeyError,TypeError) as exc:
             rejected.append({"artifact":alternate.name,"status":"REJECTED_ALTERNATE_TRANSPORT","reason":str(exc)[:1500]})
@@ -95,7 +96,8 @@ def harvest(products,executions,alternate,out,early=None,legacy=None,general=Non
             require(k not in seen_alternate,"duplicate alternate candidate");seen_alternate.add(k)
             require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"]
                     and row["plan"]==base["plan"] and base["status"] in STOCK_REPLAY
-                    and row.get("compiler_result_sha256")==base.get("compiler_result_sha256"),
+                    and all(row.get(k)==base.get(k) for k in ("compiler_result_sha256",
+                        "proof_expression_sha256","type_expression_sha256")),
                     "alternate receipt does not bind actual replay")
             if row.get("alternate_kernel")=="PASS":require(row.get("fresh_stock_identity")=="PASS_EXACT","missing fresh alternate proof identity")
         except (ValueError,KeyError,TypeError) as exc:

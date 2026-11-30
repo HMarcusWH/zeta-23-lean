@@ -1,6 +1,6 @@
 """Evidence-linked historical reopening and post-green research harvest."""
 from .common import HERE,load,write,require
-from .transport import verify
+from .transport import verify,verify_recursive
 
 def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None):
     provenance=load(products/"PREIMPORT_PROVENANCE.json")
@@ -9,7 +9,7 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
     path=alternate/"generations"
     recursive={"records":[],"stopping_reason":"BLOCKED_RECURSIVE_RECEIPT_UNAVAILABLE","RH":"OPEN"}
     if (path/"RECURSIVE_GENERATIONS.json").is_file():
-        verify(path);recursive=load(path/"RECURSIVE_GENERATIONS.json")
+        recursive=verify_recursive(alternate)
         require(recursive["epoch"]==epoch and recursive["RH"]=="OPEN","recursive receipt epoch differs")
     write(out/"RECURSIVE_GENERATIONS.json",recursive)
     from .common import digest

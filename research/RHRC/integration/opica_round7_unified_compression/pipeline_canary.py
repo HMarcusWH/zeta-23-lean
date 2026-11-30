@@ -16,6 +16,38 @@ from .prepare_worker import prepare
 from .campaign import discover,shared_core
 from .transport import export_graph,reconstruct,seal,verify
 
+def compare_capsule_execution(full, projected, plan):
+    require(full["lane"] == projected["lane"] == plan["id"] and full["epoch"] == projected["epoch"],
+            "capsule execution source/lane differs")
+    require(full["input_scope"] == "FULL_GRAPH" and projected["input_scope"] == "TARGET_CAPSULE",
+            "wrong capsule execution scope")
+    wanted = {r["action_id"] for r in plan["candidates"]}
+    require(len(wanted) == len(plan["candidates"]) and wanted, "invalid canary menu denominator")
+    def index(ex):
+        by = {r["candidate"]: r for r in ex["outcomes"] if r.get("candidate")}
+        require(len(by) == ex["attempts"] and len(by) == sum(bool(r.get("candidate")) for r in ex["outcomes"]),
+                "capsule attempt denominator differs")
+        require(wanted <= by.keys(), "frozen candidate not attempted")
+        require(all(r["freeze_sha256"] == plan["freeze_sha256"] for r in by.values()), "frozen menu identity differs")
+        require(not any(r["status"] in {"DEADLINE_OR_ATTEMPT_BUDGET", "RESOURCE_EXHAUSTED",
+            "BLOCKED_INDEPENDENT_TYPE_FREEZE", "BLOCKED_INDEPENDENT_REPLAY", "CAPSULE_BOUNDARY_DEFERRED",
+            "UNRESOLVED_OR_REJECTED", "RETRIEVAL_BUDGET_EXHAUSTED", "FEEDBACK_BUDGET_EXHAUSTED"}
+            for r in ex["outcomes"]), "incomplete canary execution")
+        return by
+    a, b = index(full), index(projected)
+    require(a.keys() == b.keys(), "full and capsule candidate populations differ")
+    fields = ("target","candidate","plan","freeze_sha256","status","producer_status","independent_status",
+              "compiler_result_sha256","proof_expression_sha256","type_expression_sha256","closure","reason")
+    for cid in a:
+        require(all(a[cid].get(k) == b[cid].get(k) for k in fields),
+                "full/capsule proof or disposition differs: " + cid)
+    no_id = lambda ex: [r for r in ex["outcomes"] if not r.get("candidate")]
+    require(no_id(full) == no_id(projected), "noncandidate dispositions differ")
+    stock = sorted(cid for cid in a if a[cid]["status"].startswith("STOCK_REPLAY"))
+    require(stock, "no actual matched stock replay")
+    return {"frozen_candidates": len(wanted), "attempted_candidates": len(a),
+            "candidate_ids": sorted(a), "stock_candidates": stock}
+
 def execute(stage,receipt,out):
     require(os.environ.get("R7_CANARY")=="1","explicit canary mode required")
     out=safe_output(out);stage=stage.resolve()
@@ -73,6 +105,9 @@ def execute(stage,receipt,out):
     build(products,authfile,out/"capsules",0,1)
     target=plans[0]["id"];capsule=out/"capsules"/target
     verify_capsule(capsule,authfile,target)
+    require(load(capsule/"CAMPAIGN_RESULTS.json")==[plans[0]],"capsule changed global plan")
+    full_bytes=sum(x.stat().st_size for x in products.rglob("*") if x.is_file())
+    capsule_bytes=sum(x.stat().st_size for x in capsule.rglob("*") if x.is_file())
     full=temp/"r7-full-products";products.rename(full)
     try:
         shutil.copytree(capsule,products)
@@ -85,16 +120,10 @@ def execute(stage,receipt,out):
     from .journal_adapter import verify_execution
     a=verify_execution(executions/("round7-execution-"+target),epoch)
     b=verify_execution(out/"capsule-execution",epoch)
-    require(b["input_scope"]=="TARGET_CAPSULE","wrong capsule execution scope")
-    first={r["candidate"]:r for r in a["outcomes"] if r["status"].startswith("STOCK_REPLAY")}
-    second={r["candidate"]:r for r in b["outcomes"] if r["status"].startswith("STOCK_REPLAY")}
-    shared=sorted(first.keys()&second.keys());require(bool(shared),"no common actual qualified plan")
-    for key in shared:
-        require(all(first[key][field]==second[key][field] for field in
-            ("freeze_sha256","compiler_result_sha256","proof_expression_sha256","type_expression_sha256","closure","status")),
-            "actual capsule and global proof identity differs")
-    write(out/"CAPSULE_CANARY.json",{"status":"PASS_ACTUAL_STOCK_REPLAY_EQUIVALENCE","target":target,
-        "common_candidates":shared,"projection":load(capsule/"CAPSULE.json"),"RH":"OPEN"})
+    compared=compare_capsule_execution(a,b,plans[0])
+    write(out/"CAPSULE_CANARY.json",{"status":"PASS_ACTUAL_COMPLETE_CANDIDATE_EQUIVALENCE","target":target,
+        **compared,"full_bytes":full_bytes,"capsule_bytes":capsule_bytes,
+        "projection":load(capsule/"CAPSULE.json"),"RH":"OPEN"})
     # A real alternate checker runs on the host selected by the existing workflow.
     from .alternate import qualify
     qualify(stage,products,executions,out/"alternate")

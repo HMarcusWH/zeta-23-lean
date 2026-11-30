@@ -67,6 +67,64 @@ def verify(directory):
     require(data["schema"]=="OPICA_R7_TRANSPORT_V1" and data["files"]==manifest(directory),"transport mismatch")
     return data
 
+FIRST_GENERATION = "FIRST_GENERATION_MANIFEST.json"
+_RECURSION_PATHS = {"generations", "RECURSION_BLOCKER.json", FIRST_GENERATION, "TRANSPORT_MANIFEST.json"}
+
+def first_generation_manifest(directory):
+    directory = Path(directory)
+    require(directory.is_dir() and not directory.is_symlink(), "invalid qualification evidence directory")
+    result = {}
+    for entry in sorted(directory.iterdir()):
+        if entry.name in _RECURSION_PATHS:
+            continue
+        require(not entry.is_symlink(), "linked qualification evidence refused")
+        paths = entry.rglob("*") if entry.is_dir() else (entry,)
+        for path in sorted(paths):
+            require(not path.is_symlink(), "linked qualification evidence refused")
+            if path.is_file():
+                result[path.relative_to(directory).as_posix()] = {"bytes": path.stat().st_size, "sha256": sha(path)}
+    require("ALTERNATE_RESULTS.json" in result, "qualification results absent")
+    return result
+
+def seal_first_generation(directory):
+    directory = Path(directory)
+    write(directory / FIRST_GENERATION, {"schema": "OPICA_R9_FIRST_GENERATION_V1",
+                                         "files": first_generation_manifest(directory)})
+
+def verify_first_generation(directory):
+    directory = Path(directory)
+    path = directory / FIRST_GENERATION
+    require(not path.is_symlink(), "linked first generation seal")
+    data = load(path)
+    require(data == {"schema": "OPICA_R9_FIRST_GENERATION_V1",
+                     "files": first_generation_manifest(directory)}, "first-generation transport mismatch")
+    return data
+
+def recursive_parent(directory):
+    directory = Path(directory)
+    verify_first_generation(directory)
+    root = load(directory / "ALTERNATE_RESULTS.json")
+    return {"schema": "OPICA_R9_RECURSIVE_PARENT_V1", "epoch": root["epoch"],
+            "group": root.get("group"), "first_generation_sha256": sha(directory / FIRST_GENERATION)}
+
+def bind_recursive(directory):
+    directory = Path(directory)
+    sub = directory / "generations"
+    require(sub.is_dir() and not sub.is_symlink(), "invalid recursive evidence directory")
+    verify(sub)
+    write(sub / "RECURSIVE_PARENT.json", recursive_parent(directory))
+    (sub / "TRANSPORT_MANIFEST.json").unlink()
+    seal(sub)
+
+def verify_recursive(directory):
+    directory = Path(directory)
+    sub = directory / "generations"
+    require(sub.is_dir() and not sub.is_symlink(), "invalid recursive evidence directory")
+    verify(sub)
+    require(load(sub / "RECURSIVE_PARENT.json") == recursive_parent(directory),
+            "recursive parent identity differs")
+    return load(sub / "RECURSIVE_GENERATIONS.json")
+
 def reconstruct(directory,output):
     from .dependency_graph import Graph
     graph=Graph(output)

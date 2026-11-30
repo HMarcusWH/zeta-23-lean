@@ -24,15 +24,16 @@ def materialize(stage,overlay,graph,recipe,out,generation,deadline):
             "materialized provider differs from qualified proof")
     # Only freshly compiled objects from this worker are installed. Lake may
     # rebuild from the exact retained source; no old archive object is trusted.
-    file=overlay/(module+".lean");file.write_text(source(recipe["frozen"],recipe["plan"],result_name=decl,write_members=False),encoding="utf-8")
+    file=overlay/(module+".lean")
     config=stage/"lakefile.toml";before=config.read_bytes()
     objects=stage/".lake/build/lib/lean";native=out/"independent/native"
     installed=[]
     try:
+        file.write_text(source(recipe["frozen"],recipe["plan"],result_name=decl,write_members=False),encoding="utf-8")
         with config.open("ab") as f:f.write(('\n[[lean_lib]]\nname = "'+module+'"\nsrcDir = "r8_provider_overlay"\n').encode())
         for obj in sorted(native.glob(module+".olean*")):
             dest=objects/obj.name;require(not dest.exists(),"provider object already present")
-            shutil.copyfile(obj,dest);installed.append(dest)
+            installed.append(dest);shutil.copyfile(obj,dest)
         require(installed,"provider compiler object absent")
         # Compiler export of the freshly imported declaration, not inferred rows.
         exp=out/"export";exp.mkdir()
@@ -55,4 +56,8 @@ def materialize(stage,overlay,graph,recipe,out,generation,deadline):
     except BaseException:
         config.write_bytes(before);file.unlink(missing_ok=True)
         for dest in installed:dest.unlink(missing_ok=True)
+        # Compilation can create additional objects; no failed provider module may remain.
+        for dest in (stage/".lake/build").rglob("*"):
+            if dest.is_file() and dest.name.split(".")[0]==module:
+                dest.unlink()
         raise

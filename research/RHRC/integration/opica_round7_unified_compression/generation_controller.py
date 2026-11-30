@@ -67,9 +67,20 @@ def execute(stage,products,executions,alternates,out):
                     tg=Graph(trial,existing=True)
                     try:record=materialize(stage,overlay,tg,recipe,work/"materialized",generation,deadline)
                     finally:tg.db.close()
-                    g.db.close();working.unlink();trial.rename(working);g=Graph(working,existing=True)
+                    g.db.close()
+                    # Atomic replacement preserves the previous graph until the trial is complete.
+                    try:
+                        os.replace(trial,working)
+                    finally:
+                        g=Graph(working,existing=True)
                     registry.append(record);accepted.append(record["declaration"]);types.add(record["type_sha256"])
                 except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+                    # Do not continue with a potentially installed but unregistered provider.
+                    failed_module="R8Provider_"+pid[:32]
+                    require(not (overlay/(failed_module+".lean")).exists()
+                            and not any(x.is_file() and x.name.split(".")[0]==failed_module
+                                        for x in (stage/".lake/build").rglob("*")),
+                            "failed provider overlay remains; generation must abort")
                     stop_rows.append({"provider":pid,"reason":str(exc)[:1500]})
                     (work/"trial.sqlite").unlink(missing_ok=True)
             if not accepted:
@@ -103,7 +114,10 @@ def execute(stage,products,executions,alternates,out):
             results=folder/"executions";results.mkdir();attempted=[]
             for plan in plans:
                 if not plan.get("candidates"):continue
-                if deadline-time.monotonic()<600:stopping="GENERATION_DEADLINE";break
+                if deadline-time.monotonic()<600:
+                    stopping="GENERATION_DEADLINE"
+                    stop_rows.append({"target":plan["id"],"reason":"GENERATION_DEADLINE"})
+                    break
                 target=plan["id"];work=folder/("build-"+target);work.mkdir()
                 try:
                     prepare_imports(stage,overlay,plan["frozen"]["target"]["imports"],work/"imports.log",deadline)

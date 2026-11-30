@@ -141,11 +141,16 @@ def qualify(stage,products,executions,out,group=None,groups=6,*,specialized=True
         write(work/"verdict.json",item);results.append(item)
     write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,"epoch":epoch,"group":group,"assigned_targets":sorted(assigned),
           "qualified_compressions":[r for r in results if r.get("accepted_compression")],"RH":"OPEN"})
+    # The completed first generation must survive interruption or corruption of recursion.
+    from .transport import seal_first_generation,bind_recursive
+    seal_first_generation(out)
     # The next generation receives only exact alternate-qualified recipes.
     # Actual recomposition stock/alternate evidence is separately sealed.
     from .recursive_provider import run_generations
     try:
-        if specialized:run_generations(stage,products,plans,results,out/"generations")
+        if specialized:
+            run_generations(stage,products,plans,results,out/"generations")
+            bind_recursive(out)
     except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
         write(out/"RECURSION_BLOCKER.json",{"status":"BLOCKED_RECURSIVE_EXECUTION","reason":str(exc)[:1500],"RH":"OPEN"})
     from .transport import seal

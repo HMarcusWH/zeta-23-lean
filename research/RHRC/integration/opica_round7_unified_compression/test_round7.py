@@ -420,7 +420,7 @@ class V8ExecutionControls(unittest.TestCase):
             with self.assertRaises(ValueError):verify_authorization(payload,prior,current)
     def test_alternate_merge_keeps_valid_group_without_recursion(self):
         from .alternate_merge import merge
-        from .transport import seal,verify
+        from .transport import seal,verify,seal_first_generation
         from .common import load
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);products=root/"products";products.mkdir()
@@ -428,7 +428,7 @@ class V8ExecutionControls(unittest.TestCase):
             inputs=root/"inputs";inputs.mkdir();group=inputs/"g0";group.mkdir()
             result={"target":"a","candidate":"c","status":"FIXTURE_ONLY"}
             write(group/"ALTERNATE_RESULTS.json",{"epoch":epoch,"group":0,"assigned_targets":["a"],"results":[result],"rejected_executions":[]})
-            seal(group);merge(inputs,products,root/"merged");verify(root/"merged")
+            seal_first_generation(group);seal(group);merge(inputs,products,root/"merged");verify(root/"merged")
             self.assertEqual(load(root/"merged/ALTERNATE_RESULTS.json")["results"],[result])
             self.assertEqual(load(root/"merged/generations/RECURSIVE_GENERATIONS.json")["stopping_reason"],"PARTIAL_OR_BLOCKED_GENERATIONS")
     def test_exact_canary_denominator(self):
@@ -442,10 +442,54 @@ class V8ExecutionControls(unittest.TestCase):
         from .common import HERE,load
         from .gate_receipts import NAMES
         c=load(HERE/"BUILD_CONTRACT.json")
-        self.assertEqual(c["source_policy"],"ROUND7_EXECUTION_SCOPE_V8")
+        self.assertEqual(c["source_policy"],"ROUND7_REPAIR_V9_SCOPE")
         self.assertEqual({"target-"+n for n in c["preflight"]["partitions"]}|{"native-preflight","archive-canary","pipeline-canary"},NAMES)
         self.assertEqual(len(load(HERE/"TARGETS.json")["targets"]),36)
         self.assertEqual(len(load(HERE/"ACCEPTANCE.json")["required"]),15)
+
+class V9ReliabilityControls(unittest.TestCase):
+    def test_strict_phase_identity_and_source_chain(self):
+        from .receipt_intake import phase_receipt
+        from .common import sha
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);spec={"kind":"strict-source","head":"h","tree":"t","run":1,"attempt":2}
+            src={"schema":"STRICT_STEP4_STAGE_V1","head":"h","tree":"t","claim":"RH_OPEN"}
+            write(root/"source.json",src);write(root/"r7-source.json",{"head":"old"})
+            hashes={p.name:sha(p) for p in root.iterdir()}
+            job={"schema":"STRICT_STEP4_JOB_V1","role":"source","head":"h","tree":"t",
+                 "run":"1","attempt":"2","result":"PASS","files":hashes}
+            path=root/"job.json";write(path,job)
+            self.assertEqual(phase_receipt(root,spec)["source_chain"],hashes)
+            for k,v in (("role","native"),("schema","COMPACT_WINDOW_JOB_V1"),("attempt","3"),("tree","other")):
+                path.unlink();write(path,{**job,k:v})
+                with self.assertRaisesRegex(ValueError,"job."+k):phase_receipt(root,spec)
+
+    def test_first_generation_survives_corrupt_recursive_child(self):
+        from .transport import seal,seal_first_generation,verify_first_generation,bind_recursive,verify_recursive,verify
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);write(root/"ALTERNATE_RESULTS.json",{"epoch":{"head":"h"},"group":0,"results":[]})
+            write(root/"candidate-000/verdict.json",{"fixture":True})
+            seal_first_generation(root);sub=root/"generations";sub.mkdir()
+            write(sub/"RECURSIVE_GENERATIONS.json",{"epoch":{"head":"h"},"records":[]})
+            seal(sub);bind_recursive(root);seal(root)
+            verify_recursive(root)
+            (sub/"RECURSIVE_GENERATIONS.json").write_text("{}")
+            verify_first_generation(root)
+            with self.assertRaises(ValueError):verify_recursive(root)
+            with self.assertRaises(ValueError):verify(root)
+            (root/"candidate-000/verdict.json").write_text("{}")
+            with self.assertRaises(ValueError):verify_first_generation(root)
+
+    def test_capsule_requires_complete_candidate_population(self):
+        from .pipeline_canary import compare_capsule_execution
+        plan={"id":"t","freeze_sha256":"f","candidates":[{"action_id":x} for x in ("a","b")]}
+        rows=[{"target":"t","candidate":x,"freeze_sha256":"f","status":"STOCK_REPLAY_NO_COMPRESSION",
+               "closure":{"candidate_count":1},"plan":{"fixture":x}} for x in ("a","b")]
+        a={"epoch":{"head":"h"},"lane":"t","attempts":2,"outcomes":rows,"input_scope":"FULL_GRAPH"}
+        b={**a,"input_scope":"TARGET_CAPSULE"}
+        self.assertEqual(compare_capsule_execution(a,b,plan)["attempted_candidates"],2)
+        with self.assertRaises(ValueError):compare_capsule_execution(a,{**b,"attempts":1,"outcomes":rows[:1]},plan)
+        with self.assertRaises(ValueError):compare_capsule_execution(a,{**b,"outcomes":[rows[0],{**rows[1],"closure":{"candidate_count":2}}]},plan)
 
 if __name__=="__main__":unittest.main()
 

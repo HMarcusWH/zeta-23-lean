@@ -8,7 +8,7 @@ from __future__ import annotations
 import os
 import re
 from .common import HERE,AXIOMS,load,require,digest,sha
-from .transport import verify
+from .transport import verify,verify_first_generation
 from .journal_adapter import verify_execution
 from ..opica_composition.canonical import digest as plan_digest
 from ..opica_composition.proposals import used_constant_ids,validate_plan
@@ -58,7 +58,7 @@ def candidates(products,executions,alternate_dirs):
     for path in alternate_dirs:
         path=path/"r7-alternate" if (path/"r7-alternate").is_dir() else path
         try:
-            verify(path);a=load(path/"ALTERNATE_RESULTS.json")
+            verify_first_generation(path);a=load(path/"ALTERNATE_RESULTS.json")
             require(a["epoch"]==epoch,"provider alternate epoch differs")
             raw={}
             for folder in path.glob("candidate-*"):
