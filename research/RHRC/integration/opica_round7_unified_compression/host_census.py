@@ -8,41 +8,46 @@ from .common import REPO, HERE, git, identity, load, require, safe_output, sha, 
 from .compiler_export import source_inventory, batch, closure_batch, run
 from .transport import seal
 
-def pins():
-    require((REPO/"lean-toolchain").read_text().strip()=="leanprover/lean4:v4.33.0-rc2",
+def pins(repo):
+    require((repo/"lean-toolchain").read_text().strip()=="leanprover/lean4:v4.33.0-rc2",
             "historical host toolchain changed")
-    lock=load(REPO/"lake-manifest.json")["packages"]
+    lock=load(repo/"lake-manifest.json")["packages"]
     require([x["rev"] for x in lock if x["name"]=="mathlib"]==["51e6992efd06126df61a496bebf8f49482a4e129"],
             "historical host Mathlib changed")
     for entry in lock:
-        dep=REPO/".lake/packages"/entry["name"]
+        dep=repo/".lake/packages"/entry["name"]
         require(git("rev-parse","HEAD",repo=dep).decode().strip()==entry["rev"],"host dependency drift")
         require(not git("status","--porcelain","--untracked-files=no",repo=dep).strip(),"dirty host dependency")
-    version=subprocess.check_output(["lake","env","lean","--version"],cwd=REPO,text=True).strip()
+    version=subprocess.check_output(["lake","env","lean","--version"],cwd=repo,text=True).strip()
     require("version 4.33.0-rc2" in version,"actual host compiler changed")
-    return {"compiler":version,"lock_sha256":sha(REPO/"lake-manifest.json"),
-            "toolchain_sha256":sha(REPO/"lean-toolchain")}
+    return {"compiler":version,"lock_sha256":sha(repo/"lake-manifest.json"),
+            "toolchain_sha256":sha(repo/"lean-toolchain")}
 
-def census(out,lane,groups):
+def census(out,lane,groups,repo=REPO):
     out=safe_output(out);deadline=time.monotonic()+15000
     require(0<=lane<groups==2,"fixed host partition required")
-    initial=pins()
-    inv=source_inventory(REPO)
+    from .provenance import baseline
+    policy,_=baseline()
+    is_preimport=repo.resolve()!=REPO.resolve()
+    source_id=identity(repo)
+    if is_preimport:require(source_id=={"head":policy["head"],"tree":policy["tree"]},"wrong preimport checkout")
+    initial=pins(repo)
+    inv=source_inventory(repo,repo=repo)
     chosen=[m for m in sorted(inv) if m=="Zeta23" or m.startswith("Zeta23.")]
     excluded=[m for m in sorted(inv) if m not in chosen]
     selected=[m for i,m in enumerate(chosen) if i%groups==lane]
-    ident={**identity(),**initial,"id":"historical-host","source_digest":digest(inv)}
+    ident={**identity(),**initial,"id":"preimport-host" if is_preimport else "historical-host","source_head":source_id["head"],"source_tree":source_id["tree"],"source_digest":digest(inv)}
     write(out/"EPOCH_MANIFEST.json",ident)
     write(out/"SOURCE_INVENTORY.json",{"selected":selected,"other_partitions":sorted(set(chosen)-set(selected)),
           "not_in_host_library":excluded,"local_source_files":len(inv)})
     rows=[];closure=None
     try:
-        require(run(REPO,["lake","build","Zeta23.RHRC.OpicaTypeExprExport"],out/"codec.log",1800)==0,
+        require(run(repo,["lake","build","Zeta23.RHRC.OpicaTypeExprExport"],out/"codec.log",1800)==0,
                 "host codec failed")
         src=out/"audit-tool";src.mkdir();copy=src/"UnifiedExport.lean"
         copy.write_bytes((REPO/"verification/opica-round7/UnifiedExport.lean").read_bytes())
-        obj=REPO/".lake/build/lib/lean";obj.mkdir(parents=True,exist_ok=True)
-        require(run(REPO,["lake","env","lean","-R",str(src),"-o",str(obj/"UnifiedExport.olean"),str(copy)],
+        obj=repo/".lake/build/lib/lean";obj.mkdir(parents=True,exist_ok=True)
+        require(run(repo,["lake","env","lean","-R",str(src),"-o",str(obj/"UnifiedExport.olean"),str(copy)],
                     out/"exporter.log",600)==0,"host exporter failed")
         size=load(HERE/"SEARCH_BUDGETS.json")["type_batch_modules"]
         for i in range(0,len(selected),size):
@@ -50,14 +55,14 @@ def census(out,lane,groups):
             if time.monotonic()+1800>=deadline:
                 record={"status":"DEADLINE_NOT_RUN","modules":group}
             else:
-                record=batch(REPO,out/label,group,deadline=deadline-1200)
+                record=batch(repo,out/label,group,deadline=deadline-1200)
             rows.append({"batch":label,**record})
             write(out/f"receipt-{i//size:04d}.json",rows[-1])
         built=[m for b in rows if b["status"] in {"COMPLETE","PARTIAL_TYPE_FAILURES"} for m in b["modules"]]
         if built and time.monotonic()+120<deadline:
-            closure=closure_batch(REPO,out/"closure",built,max(1,int(deadline-time.monotonic()-60)))
-        require(pins()==initial,"historical host pins changed")
-        require(source_inventory(REPO)==inv,"historical host source changed")
+            closure=closure_batch(repo,out/"closure",built,max(1,int(deadline-time.monotonic()-60)))
+        require(pins(repo)==initial,"historical host pins changed")
+        require(source_inventory(repo,repo=repo)==inv,"historical host source changed")
     except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
         write(out/"BLOCKER.json",{"status":"BLOCKED_HOST_EXPORT","reason":str(exc)[:1800]})
     finally:
@@ -72,4 +77,4 @@ def census(out,lane,groups):
 
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("out",type=Path);a.add_argument("lane",type=int)
-    x=a.parse_args();census(x.out,x.lane,2)
+    a.add_argument("--repo",type=Path,default=REPO);x=a.parse_args();census(x.out,x.lane,2,x.repo)

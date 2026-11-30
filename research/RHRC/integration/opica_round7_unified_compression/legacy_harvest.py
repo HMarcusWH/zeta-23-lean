@@ -50,9 +50,12 @@ def harvest(out,host):
     write(out/"LEGACY_WORKFLOW_HARVEST.json",{"identity":ident,"runs":runs,"errors":errors,
           "historical_regression_contract":load(HERE/"historical_regressions.json"),
           "scientific_dispositions":"REQUIRES_JOB_LOG_AND_EVIDENCE_REVIEW","RH":"OPEN"})
-    write(out/"EPOCH_COVERAGE.json",{"identity":ident,"historical_host":host_rows,"original_direct":original,
-          "historical_host_complete":len(host_rows)==2 and {x["lane"] for x in host_rows}=={0,1}
-              and all(x["complete_partition"] for x in host_rows),
+    current_host=[r for r in host_rows if r["epoch"]["id"]=="historical-host"]
+    preimport_host=[r for r in host_rows if r["epoch"]["id"]=="preimport-host"]
+    def complete(rows):
+        return len(rows)==2 and {x["lane"] for x in rows}=={0,1} and all(x["complete_partition"] for x in rows) and rows[0]["epoch"]==rows[1]["epoch"]
+    write(out/"EPOCH_COVERAGE.json",{"identity":ident,"historical_host":current_host,"preimport_host":preimport_host,"original_direct":original,
+          "historical_host_complete":complete(current_host),"preimport_host_complete":complete(preimport_host),
           "epoch_join":"NOT_PERFORMED","proof_acceptance":False})
     seal(out)
 

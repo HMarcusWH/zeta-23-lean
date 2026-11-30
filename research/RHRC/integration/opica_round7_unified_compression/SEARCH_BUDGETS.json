@@ -27,12 +27,11 @@
   "maximum_research_targets": 64,
   "frontier_targets": [
     "principal-upper",
+    "weighted-upper-at",
     "prime-error-upper",
     "star-lower",
     "star-upper",
-    "weighted-upper",
-    "native-weighted-cut",
-    "proof-iv"
+    "weighted-upper"
   ],
   "provider_max_hops": 3,
   "provider_max_routes": 12,

@@ -1,0 +1,113 @@
+{
+  "schema": "OPICA_R7_HISTORICAL_REOPENING_V1",
+  "routes": [
+    {
+      "id": "R001",
+      "blocker": "Translated pole-killed explicit-formula subexponential bound is RH-equivalent.",
+      "changed_premise": "Attributed weighted prime-error upper and native energy/rate transfer are now available as candidate source; neither gives the scalar bound by definition.",
+      "targets": [
+        "r001-growth",
+        "r001-bounded-profile",
+        "principal-upper"
+      ],
+      "control": "UFE",
+      "closure": "r001-growth"
+    },
+    {
+      "id": "R002",
+      "blocker": "Negative pair block may be masked by the complete positive on-line bulk; R002/CCM are only specialization-equivalent.",
+      "changed_premise": "Imported one-sided weighted upper and native localization may supply a bulk estimate, but actual matched-window sign is not established.",
+      "targets": [
+        "r002-transverse",
+        "r002-bulk-bridge"
+      ],
+      "control": "P214",
+      "closure": null,
+      "remaining": "Exact actual-window bulk/isolation bound; conditional same-witness bridge is insufficient."
+    },
+    {
+      "id": "R003",
+      "blocker": "Independent arithmetic floor for the generated native first-bad state; whole-space positivity alone is circular.",
+      "changed_premise": "Weighted bound and new literal-energy supplier can meet exact native energy interface.",
+      "targets": [
+        "r003-native-floor",
+        "native-literal-subpower",
+        "shared-supplier"
+      ],
+      "control": "EMPTY_PREDECESSOR",
+      "closure": "native-literal-subpower"
+    },
+    {
+      "id": "PATH_A",
+      "blocker": "Independent signed arithmetic upper, not its reformulation.",
+      "changed_premise": "Closed-source arithmetic candidate supplies genuine prime-error upper; new cofinal weaker target tests independent alternative.",
+      "targets": [
+        "star-lower",
+        "star-upper",
+        "principal-upper",
+        "native-weighted-cut"
+      ],
+      "control": "UFE",
+      "closure": "native-weighted-cut"
+    },
+    {
+      "id": "PATH_B",
+      "blocker": "Actual-input range or signed observation; positive completion alone is insufficient.",
+      "changed_premise": "Native weighted rate and imported arithmetic pressure may constrain exact damping.",
+      "targets": [
+        "path-b-damping",
+        "path-b-window"
+      ],
+      "control": "UFE",
+      "closure": "path-b-damping"
+    },
+    {
+      "id": "PATH_C",
+      "blocker": "Generic finite descent/positive base does not exclude actual growing-horizon state.",
+      "changed_premise": "New signed upper might pay explicit delay/descent costs.",
+      "targets": [
+        "path-c-descent",
+        "native-literal-subpower"
+      ],
+      "control": "P202",
+      "closure": null,
+      "remaining": "Actual delay-descent premises, noncircular full branch coverage."
+    },
+    {
+      "id": "PATH_D",
+      "blocker": "Local negative witness may be lost in global aggregation or Schur loss.",
+      "changed_premise": "Actual native original-detector source and new arithmetic rate transfer can be compared without identifying witnesses.",
+      "targets": [
+        "path-d-schur"
+      ],
+      "control": "K3",
+      "closure": "path-d-schur"
+    },
+    {
+      "id": "ROUND6",
+      "blocker": "Finite survivor, opposed-product and stopping identities do not establish growing-horizon arithmetic.",
+      "changed_premise": "Prime-error upper is independent new arithmetic input; test raw whole-cell energy on fixed actual objects.",
+      "targets": [
+        "round6-native-transfer",
+        "round6-growing-energy"
+      ],
+      "control": "ROUND6",
+      "closure": null,
+      "remaining": "ACTUAL_UPPER/P303/N20 and PAPER_ROUTE_VALIDATION retain their own complete scopes."
+    },
+    {
+      "id": "UFE",
+      "blocker": "Three equivalent norms do not give a new independent upper; squared-rate and cofinal alignment matter.",
+      "changed_premise": "New arithmetic pressure points and literal/weighted energy bridge.",
+      "targets": [
+        "native-literal-subpower",
+        "native-weighted-cut",
+        "historical-cofinal-energy"
+      ],
+      "control": "UFE",
+      "closure": "native-literal-subpower"
+    }
+  ],
+  "claim": "RH_OPEN",
+  "note": "Closure fields name only the specified exact target, never imply closure of an entire historical programme. Scientific regression checks remain separately required."
+}

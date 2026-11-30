@@ -20,7 +20,7 @@ def load_lanes(inputs, graph):
         if not (directory/"lane.json").is_file():continue
         lane=load(directory/"lane.json")
         require(lane["schema"]=="OPICA_R7_COMPILER_LANE_V1" and lane["proof_acceptance"] is False,"unexpected compiler lane")
-        name=lane["lane"];require(name in {"roots","0","1","2","3"} and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
+        name=lane["lane"];require(name in {"roots","frontier","0","1","2","3"} and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
         e=load(directory/"epoch.json");require(e==lane["epoch"],"lane epoch mismatch")
         require(all(e[k]==v for k,v in identity().items()),"lane source differs from checked-out source")
         require(e["run"]==os.environ.get("GITHUB_RUN_ID") and e["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),"mixed run/attempt")
@@ -37,14 +37,14 @@ def load_lanes(inputs, graph):
             for path,h in batch["products"].items():
                 require(sha(base/path)==h,"compiler product hash mismatch")
             graph.add_edges(base/"edges.jsonl");graph.add_types(base/"types.jsonl");graph.add_failures(base/"type-failures.jsonl")
-        if name!="roots":
+        if name not in {"roots","frontier"}:
             closure=lane.get("closure")
             if closure and closure["status"] in {"COMPLETE","PARTIAL_VALUES"}:
                 require(set(closure["products"])=={"edges.jsonl"} and sha(directory/"closure/edges.jsonl")==closure["products"]["edges.jsonl"],"closure product mismatch")
                 graph.add_edges(directory/"closure/edges.jsonl")
             wanted=[m for i,m in enumerate(sorted(inv)) if i%lane["groups"]==int(name)]
             require(len(modules)==len(set(modules)) and set(modules)==set(wanted),"module partition incomplete")
-        if name=="roots":
+        if name in {"roots","frontier"}:
             prop=lane.get("propositions")
             if prop and prop["status"]=="COMPLETE":
                 path=directory/"propositions/propositions.jsonl"
@@ -135,12 +135,13 @@ def shared_core(graph,out):
     result["supplier_costs"]=costs
     return result
 
-def discover(graph,epoch):
+def discover(graph,epoch,selected=None):
     from .target_freeze import base_targets,freeze
     from ..opica_composition.composition_search import retrieve
     from ..opica_composition.contracts import TargetSpec
     contacts=[];frontier=[];results=[]
     for target in base_targets():
+        if selected is not None and target["id"] not in selected:continue
         if graph.target_statement(target["root"],target.get("kind","type")) is None:
             results.append({"id":target["id"],"status":"MISSING_TARGET_TYPE"});continue
         frozen,inventory,grammar,budget,rows_,route_=freeze(graph,epoch,target)
@@ -155,11 +156,12 @@ def discover(graph,epoch):
                         "provenance":provenance,"kernel_qualification":"NOT_EXECUTED"})
     return contacts,frontier,results
 
-def run(inputs,out,history):
+def run(inputs,out,history,scope="full"):
     out=safe_output(out);graph=Graph(out/"graph.sqlite")
     try:
         epoch,inventory,lanes=load_lanes(inputs,graph)
         write(out/"EPOCH_MANIFEST.json",epoch)
+        require(scope in {"full","frontier"} and ("frontier" not in lanes if scope=="full" else set(lanes)=={"frontier"}),"mixed discovery scope")
         coverage=graph.coverage()
         needed={"roots","0","1","2","3"}
         coverage.update({"modules":len(inventory),"lanes":{k:{"complete":v["complete"],"batches":v["batches"]} for k,v in sorted(lanes.items())},
@@ -174,7 +176,11 @@ def run(inputs,out,history):
         core=shared_core(graph,out)
         write(out/"SHARED_CORE.json",core)
         write(out/"SUPPLIER_COSTS.json",core["supplier_costs"])
-        contacts,frontier,results=discover(graph,epoch)
+        from .provenance import report as provenance_report
+        provenance_report(graph,inventory,out)
+        selected=set(load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"]) if scope=="frontier" else None
+        contacts,frontier,results=discover(graph,epoch,selected)
+        write(out/"FRONTIER_DISPOSITION.json",{"scope":scope,"early":scope=="frontier","targets":[r["id"] for r in results],"full_census":coverage["complete_local_census"],"authority":"BOUNDED_DISCOVERY_ONLY"})
         with (out/"FFBBP_CONTACTS.jsonl").open("xb") as stream:
             for r in contacts:stream.write(canonical(r))
         write(out/"OOL_DISCOVERY_FRONTIER.json",frontier)
@@ -201,4 +207,4 @@ def run(inputs,out,history):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("inputs",type=Path);ap.add_argument("out",type=Path)
-    ap.add_argument("history",type=Path);a=ap.parse_args();run(a.inputs,a.out,a.history)
+    ap.add_argument("history",type=Path);ap.add_argument("--scope",choices=["full","frontier"],default="full");a=ap.parse_args();run(a.inputs,a.out,a.history,a.scope)

@@ -19,9 +19,9 @@ from .common import (HERE, REPO, canonical, digest, git, identity, load, loads, 
                      require, safe_output, sha, validate_edges, write, MAX_ROW)
 from ..opica_composition.inventory import expression_hash, validate_telescope
 
-def source_inventory(stage):
+def source_inventory(stage,*,repo=REPO):
     files = {}
-    tracked = git("ls-tree", "-r", "-z", "HEAD")
+    tracked = git("ls-tree", "-r", "-z", "HEAD",repo=repo)
     for entry in tracked.split(b"\0"):
         if not entry:
             continue
@@ -32,7 +32,7 @@ def source_inventory(stage):
             if local(module):
                 require(mode == "100644", "unexpected mathematical file mode")
                 files[module] = {"path": path, "git_blob": blob,
-                                 "source_sha256": sha(REPO / path)}
+                                 "source_sha256": sha(repo / path)}
     effective = {}
     for module, row in sorted(files.items()):
         path = stage / row["path"]
@@ -186,6 +186,8 @@ def proposition_export(stage,out,driver_dir,objects):
     source=REPO/module["path"]
     copy=driver_dir/(module["name"]+".lean")
     copy.write_bytes(source.read_bytes())
+    if run(stage,["lake","build",*module["imports"]],out/"imports.log",3600):
+        return {"status":"BLOCKED_PROPOSITION_IMPORTS","wanted":wanted}
     if run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/(module["name"]+".olean")),str(copy)],
            out/"build.log",600):
         return {"status":"BLOCKED_PROPOSITION_BUILD","wanted":wanted}
@@ -242,11 +244,22 @@ def export(stage, stage_receipt, out, lane, groups):
     closure=None
     propositions=None
     deadline=time.monotonic()+min(float(os.environ.get("R7_EXPORT_SECONDS","17400")),load(HERE/"SEARCH_BUDGETS.json")["export_seconds"])
-    if lane == "roots":
+    if lane in {"roots","frontier"}:
         root_data=load(HERE/"ROOTS.json")["roots"]
+        if lane=="frontier":
+            target_policy=load(HERE/"TARGETS.json")["targets"]
+            wanted={r["root"] for r in target_policy if r["id"] in load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"]}
+            # Small root-first proof frontier; includes direct supplier/support
+            # roots without pretending to cover the full local theorem census.
+            root_data=[r for r in root_data if r["declaration"] in wanted or r["role"]=="RESEARCH_BASELINE" and r["source"]=="attributed-arithmetic" or r["id"] in {"N5","N6","N10","N11","N12-windows","D3-growth","G08","G13"}]
+        # A single incompatible historical module must not discard every
+        # other root. Keep each bounded group and its own raw diagnostics.
         requested=[(r["declaration"],r["module"]) for r in root_data]
-        result.append({"batch":"roots", **batch(stage,out/"roots",sorted({m for _,m in requested}),requested,deadline=deadline-1200)})
-        propositions=proposition_export(stage,out/"propositions",driver_dir,objects) if time.monotonic()+1200<deadline else {"status":"DEADLINE_NOT_RUN"}
+        for i in range(0,len(requested),8):
+            group=requested[i:i+8];label=f"batch-{i//8:05d}"
+            record={"batch":label,**batch(stage,out/label,sorted({m for _,m in group}),group,deadline=deadline-1500)}
+            result.append(record);write(out/f"receipt-{i//8:05d}.json",record)
+        propositions=proposition_export(stage,out/"propositions",driver_dir,objects) if lane=="roots" and time.monotonic()+4500<deadline else {"status":"DEADLINE_OR_FRONTIER_SCOPE"}
     else:
         index=int(lane)
         require(0 <= index < groups,"invalid census lane")
@@ -274,7 +287,7 @@ def export(stage, stage_receipt, out, lane, groups):
         else:
             closure={"status":"DEADLINE_OR_NO_BUILT_MODULES","modules":built}
     write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,
-                          "batches":result,"closure":closure,"propositions":propositions,"complete":all(x["status"]=="COMPLETE" for x in result) and (lane=="roots" or closure["status"]=="COMPLETE"),
+                          "batches":result,"closure":closure,"propositions":propositions,"complete":all(x["status"]=="COMPLETE" for x in result) and (lane in {"roots","frontier"} or closure["status"]=="COMPLETE"),
                           "proof_acceptance":False})
 
 def main():

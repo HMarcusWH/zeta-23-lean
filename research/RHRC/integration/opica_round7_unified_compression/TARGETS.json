@@ -230,6 +230,30 @@
         "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper"
       ],
       "terminal_candidate": true
+    },
+    {
+      "id": "path-d-schur",
+      "objective": "reopen-path-d",
+      "root": "OPICAUnifiedR7.ResearchTargets.path_d_original_schur",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
+    },
+    {
+      "id": "round6-growing-energy",
+      "objective": "reopen-round6",
+      "root": "OPICAUnifiedR7.ResearchTargets.round6_growing_native_raw_energy",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.native_literal_windows"
+    },
+    {
+      "id": "r002-bulk-bridge",
+      "objective": "reopen-r002-conditional",
+      "root": "OPICAUnifiedR7.ResearchTargets.r002_same_witness_bulk_bridge",
+      "kind": "value",
+      "module": "R7ResearchTargets",
+      "exclude_supplier": "Zeta23.ExceptionalZero.dotProduct_pairBlock_orthoWitness_neg"
     }
   ],
   "forbidden_prefixes": [
@@ -261,7 +285,10 @@
       "Zeta23.OPICARound2.NativeCuts",
       "Zeta23.RHReference.NativeDirect.WindowSupply",
       "Zeta23.RHReference.NativeWeightedDisplacementAdapter",
-      "Zeta23Arithmetic.NativePrincipal"
+      "Zeta23Arithmetic.NativePrincipal",
+      "Zeta23.CCM.OriginalDetectorSchurLoss",
+      "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer",
+      "Zeta23.ExceptionalZero.ProbeGramNegativity"
     ]
   }
 }

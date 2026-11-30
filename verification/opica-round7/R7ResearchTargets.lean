@@ -1,3 +1,6 @@
+import Zeta23.CCM.OriginalDetectorSchurLoss
+import Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer
+import Zeta23.ExceptionalZero.ProbeGramNegativity
 import Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper
 import Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement
 import Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer
@@ -10,7 +13,8 @@ import Zeta23Arithmetic.NativePrincipal
 
 /-! Independently specified conditional research propositions. No proofs or
 axioms are supplied. These targets have no established compression baseline. -/
-open Filter Set
+open Filter Set Matrix
+open scoped BigOperators
 open scoped Topology
 open Zeta23 Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
 open Zeta23.OPICARound6.PrimeDeficit
@@ -55,7 +59,7 @@ def generic_cofinal_growth_to_envelope : Prop :=
 def r001_growth : Prop := Zeta23.ExceptionalZero.ArithmeticSideSubexponential
 
 /-- Path B's actual native damping/range input, not a synthetic surrogate. -/
-def path_b_damping : Prop := Zeta23.OPICAFollowup.NativeOriginalPrimeFieldAllDampedL2
+def path_b_damping : Prop := Zeta23.CCM.NativeOriginalPrimeFieldAllDampedL2
 
 /-- Original native subpower criterion with the actual literal energy. -/
 def native_literal_subpower : Prop :=
@@ -68,5 +72,30 @@ def cofinal_weighted_cut : Prop :=
 
 /-- Distinct terminal search goal. A definition is not an RH proof. -/
 def stock_rh_alternative : Prop := RiemannHypothesis
+
+/-- The original detector's complete Schur loss, not a replacement vector. -/
+def path_d_original_schur : Prop := Zeta23.CCM.NativeOriginalDetectorSchurSubexponential
+
+open Zeta23.OPICARound6.PrimeFactorPaths
+open Zeta23.OPICARound6.PrimeFactorPaths.NativeCells
+
+/-- A growing-horizon raw native upper; the separate stopped-cut and paper
+transfer obligations remain distinct. No changing polarity or partial shells. -/
+def round6_growing_native_raw_energy : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ B : ℕ, ∃ X : ℕ,
+    max B 2 ≤ X ∧
+      (∑ j ∈ wholeCoarseKeys X,
+        weight j * (max (RoughNodeCharges.charge (roughCutoff X) (rawLabels X j)) 0)^2)
+        ≤ C * (X : ℝ)^ε
+
+/-- A necessary same-witness interface for the R002 masking problem. The
+signed bulk bound is explicit; this generic bridge does not supply that bound
+for the actual zero population. -/
+def r002_same_witness_bulk_bridge : Prop :=
+  ∀ (d : Type) [Fintype d] (B P : Matrix d d ℂ) (w : d → ℂ) (δ : ℝ),
+    0 < δ →
+    (star w ⬝ᵥ (P *ᵥ w)).re ≤ -δ →
+    (star w ⬝ᵥ (B *ᵥ w)).re < δ →
+    (star w ⬝ᵥ ((P+B) *ᵥ w)).re < 0
 
 end OPICAUnifiedR7.ResearchTargets

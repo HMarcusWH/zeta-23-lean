@@ -1,0 +1,10 @@
+{
+  "schema": "OPICA_R7_PREIMPORT_BASELINE_V1",
+  "head": "2fe4a756e8576203cfb009314861616accdb6dde",
+  "tree": "4571fe6cc82466115beae5bea5037071ebec3524",
+  "historical_host_lean": "leanprover/lean4:v4.33.0-rc2",
+  "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "meaning": "Native integrated support checkpoint used as the parent of PR #318, before the attributed compact arithmetic supplier. Includes upstream Zeta23 and prior native historical support; not a claim of original authorship of every declaration.",
+  "source_check": "Exact ancestor, tree, absent arithmetic source families, source inventory; compiler identity separately verified.",
+  "authority": "SOURCE_PROVENANCE_NOT_PROOF"
+}
