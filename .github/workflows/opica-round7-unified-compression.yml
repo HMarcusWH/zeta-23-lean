@@ -2225,3 +2225,7 @@ jobs:
           path: ${{ runner.temp }}/combined-harvest/
           if-no-files-found: error
           retention-days: 90
+      - name: Require actual completed combined bounded execution after evidence upload
+        if: always()
+        run: |
+          python -B -c 'from pathlib import Path; import os; from research.RHRC.integration.opica_round7_minimum_sufficient.harvest import bounded_gate; bounded_gate(Path(os.environ["RUNNER_TEMP"])/"combined-harvest")'
