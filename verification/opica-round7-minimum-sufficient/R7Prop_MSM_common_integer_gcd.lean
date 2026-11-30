@@ -1,7 +1,8 @@
 import R7MSM_GenericDefinitions
 
 noncomputable section
-open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted Set Filter BigOperators OPICAMSM
+open Set Filter OPICAMSM
+open scoped BigOperators
 namespace OPICAMSM.ResearchTargets
 
 def common_integer_gcd : Prop :=

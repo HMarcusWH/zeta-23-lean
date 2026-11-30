@@ -1,0 +1,1 @@
+theorem @RESULT@ : ∃ d : ℕ, ∀ B : ℕ, d = 0 ∧ B ≤ B := @CONSUMER@ @SUPPLIER@

@@ -1,0 +1,26 @@
+noncomputable section
+open OPICAMSM
+open Set Filter Zeta23.OPICATerminal.Weighted
+
+theorem @RESULT@ : ∀ (G : Set Nat.Primes), (∀ d ∈ G, AllowedPrime d) →
+    MassInf G → ∀ b T : ℝ, 1/2 < b → 0 ≤ T → ∃ d ∈ G, TwistsAvoid d b T := by
+  intro G hG hmass b T hb hT
+  classical
+  by_contra hn
+  have hsub : G ⊆ Bad b T := by
+    intro d hd
+    exact ⟨hG d hd, fun h => hn ⟨d,hd,h⟩⟩
+  apply hmass
+  apply Summable.of_nonneg_of_le (g := MassWeight (Bad b T))
+  · intro d
+    unfold MassWeight
+    split
+    · exact div_nonneg (Real.log_nonneg (by exact_mod_cast d.2.one_lt.le)) (by positivity)
+    · exact le_rfl
+  · intro d
+    by_cases h : d ∈ G
+    · simp [MassWeight, h, hsub h]
+    · have hlog : 0 ≤ Real.log (d.1:ℝ) / (d.1:ℝ) :=
+        div_nonneg (Real.log_nonneg (by exact_mod_cast d.2.one_lt.le)) (by positivity)
+      by_cases h' : d ∈ Bad b T <;> simp [MassWeight, h, h', hlog]
+  · exact @P1@ b T hb hT

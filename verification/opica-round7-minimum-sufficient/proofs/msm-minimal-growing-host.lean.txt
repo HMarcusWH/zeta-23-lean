@@ -1,0 +1,9 @@
+noncomputable section
+theorem @RESULT@ : ∀ x ε m k n : ℝ, 0 < x → 0 ≤ n →
+    x^(1/2-ε) ≤ m → x*m ≤ k → k ≤ n^2*x^(1/2-ε) → Real.sqrt x ≤ n := by
+  intro x ε m k n hx hn hm hk hn'
+  have hp : 0 < x^(1/2-ε) := Real.rpow_pos_of_pos hx _
+  have h : x * x^(1/2-ε) ≤ n^2 * x^(1/2-ε) :=
+    (mul_le_mul_of_nonneg_left hm hx.le).trans (hk.trans hn')
+  have hxn : x ≤ n^2 := (mul_le_mul_right hp).mp h
+  nlinarith [Real.sq_sqrt hx.le, Real.sqrt_nonneg x]

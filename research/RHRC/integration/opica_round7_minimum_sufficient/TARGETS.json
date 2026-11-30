@@ -555,7 +555,8 @@
     "Zeta23.RHReference.riemannHypothesis_",
     "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_iff_",
     "UpperTheory.",
-    "OPICATerminalSupplier."
+    "OPICATerminalSupplier.",
+    "OPICAMSM.Controls."
   ],
   "strict_independence": [
     "Zeta23Arithmetic.Principal.principal_fixed_strip",
@@ -579,5 +580,164 @@
   ],
   "composition": "s1-composed-rh",
   "calibration": "calibration-existing-supplier",
-  "status": "REVIEWED_SOURCE_TARGETS_AWAIT_COMPILER"
+  "status": "REVIEWED_SOURCE_TARGETS_AWAIT_COMPILER",
+  "canary_targets": [
+    {
+      "id": "msm-canary-supplier",
+      "root": "OPICAMSM.Canary.supplier",
+      "module": "R7Prop_MSM_canary_supplier",
+      "kind": "value",
+      "objective": "calibration-only",
+      "terminal_candidate": false,
+      "calibration": true,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.Canary.supplier",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": false
+    },
+    {
+      "id": "msm-canary-consumer",
+      "root": "OPICAMSM.Canary.consumer",
+      "module": "R7Prop_MSM_canary_consumer",
+      "kind": "value",
+      "objective": "calibration-only",
+      "terminal_candidate": false,
+      "calibration": true,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.Canary.consumer",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": false
+    },
+    {
+      "id": "msm-canary-composed",
+      "root": "OPICAMSM.Canary.composed",
+      "module": "R7Prop_MSM_canary_composed",
+      "kind": "value",
+      "objective": "calibration-only",
+      "terminal_candidate": true,
+      "calibration": true,
+      "prerequisites": [
+        "msm-canary-supplier",
+        "msm-canary-consumer"
+      ],
+      "exclude_supplier": "OPICAMSM.Canary.composed",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": false
+    }
+  ],
+  "canary_modules": {
+    "R7Prop_MSM_canary_supplier": {
+      "name": "R7Prop_MSM_canary_supplier",
+      "root": "OPICAMSM.Canary.supplier",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_supplier.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "R7Prop_MSM_canary_consumer": {
+      "name": "R7Prop_MSM_canary_consumer",
+      "root": "OPICAMSM.Canary.consumer",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_consumer.lean",
+      "imports": [
+        "R7Prop_MSM_canary_supplier"
+      ]
+    },
+    "R7Prop_MSM_canary_composed": {
+      "name": "R7Prop_MSM_canary_composed",
+      "root": "OPICAMSM.Canary.composed",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_composed.lean",
+      "imports": [
+        "R7Prop_MSM_canary_consumer"
+      ]
+    }
+  },
+  "sealed_support_scripts": {
+    "s1-bad-weight-summable": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-bad-weight-summable.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-population-selection": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-population-selection.lean.txt",
+      "prerequisites": [
+        "s1-bad-weight-summable"
+      ],
+      "tokens": [
+        "P1"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-quantitative-confinement": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-quantitative-confinement.lean.txt",
+      "prerequisites": [
+        "s1-population-selection"
+      ],
+      "tokens": [
+        "P2"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-conditional-closure": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-conditional-closure.lean.txt",
+      "prerequisites": [
+        "s1-quantitative-confinement"
+      ],
+      "tokens": [
+        "P3"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-composed-rh": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-composed-rh.lean.txt",
+      "prerequisites": [
+        "s1-conditional-closure",
+        "s1-independent-supplier"
+      ],
+      "tokens": [
+        "P4",
+        "P5"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "msm-minimal-growing-host": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-minimal-growing-host.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "msm-canary-supplier": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-canary-supplier.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "CANARY_ONLY"
+    },
+    "msm-canary-consumer": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-canary-consumer.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "CANARY_ONLY"
+    },
+    "msm-canary-composed": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-canary-composed.lean.txt",
+      "prerequisites": [
+        "msm-canary-supplier",
+        "msm-canary-consumer"
+      ],
+      "tokens": [
+        "SUPPLIER",
+        "CONSUMER"
+      ],
+      "status": "CANARY_ONLY"
+    }
+  },
+  "canary_definitions": [
+    "R7MSM_Controls"
+  ]
 }
