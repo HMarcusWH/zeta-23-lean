@@ -19,6 +19,7 @@
     "EPOCH_MANIFEST.json",
     "DEPENDENCY_INDEX.json",
     "TYPE_ATLAS_INDEX.json",
+    "PROPOSITION_INDEX.json",
     "RECEIPT_COMPATIBILITY.json",
     "SHARED_CORE.json",
     "SUPPLIER_COSTS.json",
@@ -43,5 +44,6 @@
     "alternate_kernel"
   ],
   "external_epoch": "RESOURCE_GATED_NOT_SUBSTITUTABLE",
-  "claim": "RH_OPEN"
+  "claim": "RH_OPEN",
+  "scope": "Bounded discovery and separately authored conditional propositions; no compression claim for a new proposition without a comparable baseline."
 }

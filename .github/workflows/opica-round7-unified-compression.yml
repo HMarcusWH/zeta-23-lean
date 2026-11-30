@@ -228,7 +228,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [weighted-upper, generalized-upper, shared-supplier, literal-transfer, regional, arithmetic-upper-interface, direct-weighted-confinement, growth-invariant, historical-cofinal-energy]
+        target: [weighted-upper, generalized-upper, shared-supplier, literal-transfer, regional, arithmetic-upper-interface, direct-weighted-confinement, growth-invariant, historical-cofinal-energy, regional-envelope, fixed-twist-cofinal, generic-envelope]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

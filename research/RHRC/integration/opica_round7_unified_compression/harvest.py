@@ -35,14 +35,14 @@ def harvest(products,executions,alternate,out):
         k=(row["target"],row["candidate"]);base=by_candidate.get(k)
         require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"],
                 "alternate receipt does not bind actual replay")
-        if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION"}:
+        if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION","PROVED_NEW_CONDITIONAL"}:
             qualified.append(row)
     hist=load(products/"ROUND7_STATUS.json")["historical_receipts"]
     gates={"SOURCE_SCOPE":"REQUIRES_FINAL_SOURCE_RECEIPT",
            "HISTORICAL_RECEIPTS":"PASS" if hist.get("complete") else "OPEN",
            "EPOCH_COVERAGE":"OPEN" if coverage.get("absent_modules") else "REQUIRES_EXTERNAL_EPOCH_DISPOSITION",
            "COMPILER_GRAPH":"PASS" if coverage.get("complete_graph") else "OPEN",
-           "TYPE_ATLAS":"PASS" if coverage.get("complete_graph") else "OPEN",
+           "TYPE_ATLAS":"PASS" if coverage.get("complete_graph") and coverage.get("proposition_export_complete") else "OPEN",
            "FFBBP_CONTACTS":"EXECUTED_DISCOVERY_ONLY",
            "OOL_FRONTIER":"EXECUTED_DISCOVERY_ONLY",
            "SHARED_CORE":"PASS" if all(r["status"]=="COMPLETE_GRAPH_CLOSURE" for r in load(products/"SHARED_CORE.json")["roots"].values()) else "OPEN",
@@ -57,7 +57,7 @@ def harvest(products,executions,alternate,out):
     # A bounded stop is a research result, not a global mathematical negative.
     summary={"schema":"OPICA_R7_MORNING_HANDOVER_V1","epoch":epoch,"coverage":coverage,
              "expected_lanes":sorted(expected),"received_lanes":sorted(actual),"missing_lanes":sorted(expected-set(actual)),
-             "outcomes":dict(statuses),"qualified_compositions":len(qualified),
+             "outcomes":dict(statuses),"qualified_compositions":len(qualified),"qualified_new_conditionals":sum(r["status"]=="PROVED_NEW_CONDITIONAL" for r in qualified),
              "qualified_compressions":sum(r.get("accepted_compression",False) for r in qualified),
              "gates":gates,"acceptance":"OPEN","RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
     write(out/"WORKFLOW_HARVEST.json",summary)

@@ -23,8 +23,10 @@ def check_log(path):
     marks=["Running nanoda kernel on solution","nanoda kernel accepts the solution",
            "Running Lean default kernel on solution","Lean default kernel accepts the solution",
            "Your solution is okay!"]
-    hits=[next((i for i,x in enumerate(lines) if x==m),-1) for m in marks]
-    require(all(i>=0 for i in hits) and hits==sorted(hits),"alternate kernel verdict incomplete")
+    positions=[[i for i,x in enumerate(lines) if x==m] for m in marks]
+    require(all(len(p)==1 for p in positions),"missing or repeated alternate kernel verdict")
+    hits=[p[0] for p in positions]
+    require(hits==sorted(hits),"alternate kernel verdict out of order")
     require(any("Exporting #[" in x and "r7_candidate" in x and "R7Solution" in x for x in lines),"wrong comparator export")
     require(not any("kernel rejected the solution" in x or "Illegal axiom detected" in x for x in lines),"kernel rejection")
 
@@ -36,8 +38,10 @@ def qualify(stage,products,executions,out):
         receipt=folder/"EXECUTION_RESULTS.json"
         if not receipt.is_file():continue
         verify(folder)
-        for row in load(receipt)["outcomes"]:
-            if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION"}:
+        execution=load(receipt)
+        require(execution["epoch"]==load(products/"EPOCH_MANIFEST.json"),"stale alternate execution epoch")
+        for row in execution["outcomes"]:
+            if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL"}:
                 outcomes.append(row)
     # Strict bounded schedule, smaller comparable closures first.
     outcomes.sort(key=lambda r:(not r["closure"]["strict_reduction"],r["closure"]["candidate_count"],r["target"],r["candidate"]))
@@ -57,12 +61,16 @@ def qualify(stage,products,executions,out):
         try:
             for name in ("CandidateAudit.lean","ComparatorTarget.lean"):
                 shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
+            if target.target_kind=="value":
+                shutil.copyfile(REPO/"verification/opica-round7/R7ResearchTargets.lean",overlay/"R7ResearchTargets.lean")
             (overlay/"OpicaAttempt.lean").write_text(source(frozen,row["plan"],write_members=False),encoding="utf-8")
             args="`"+lean_name(target.declaration)+" "+lean_string(target.target_kind)
             (overlay/"R7Challenge.lean").write_text("import "+lean_name(target.module)+"\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.challenge "+args+"\n")
             (overlay/"R7Solution.lean").write_text("import OpicaAttempt\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.solution "+args+"\n")
             with cfg.open("ab") as stream:
-                for name in ("CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"):
+                libraries=["CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"]
+                if target.target_kind=="value":libraries.insert(0,"R7ResearchTargets")
+                for name in libraries:
                     stream.write(('\n[[lean_lib]]\nname = "'+name+'"\nsrcDir = "r7_candidate_comparator"\n').encode())
             config=overlay/"comparator.json"
             write(config,{"challenge_module":"R7Challenge","solution_module":"R7Solution",
@@ -73,8 +81,9 @@ def qualify(stage,products,executions,out):
             require(code==0,"alternate comparator did not complete")
             check_log(work/"comparator.log")
             item["alternate_kernel"]="PASS";item["accepted_compression"]=row["closure"]["strict_reduction"]
-            item["status"]="PROVED_COMPRESSED" if item["accepted_compression"] else "PROVED_NO_COMPRESSION"
-            item["authority"]="EXACT_RECONSTRUCTION_TARGET_ONLY"
+            item["status"]=("PROVED_NEW_CONDITIONAL" if target.target_kind=="value" else
+                "PROVED_COMPRESSED" if item["accepted_compression"] else "PROVED_NO_COMPRESSION")
+            item["authority"]="EXACT_INDEPENDENT_PROPOSITION_ONLY" if target.target_kind=="value" else "EXACT_RECONSTRUCTION_TARGET_ONLY"
         except (ValueError,OSError,subprocess.SubprocessError) as e:
             item["reason"]=str(e)[:1200]
         finally:
@@ -82,7 +91,7 @@ def qualify(stage,products,executions,out):
             # Never reuse candidate-local compiled objects across different goals.
             obj=stage/".lake/build"
             for path in obj.rglob("*") if obj.exists() else ():
-                if path.is_file() and path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"}:
+                if path.is_file() and path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution","R7ResearchTargets"}:
                     path.unlink()
         write(work/"verdict.json",item);results.append(item)
     write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,

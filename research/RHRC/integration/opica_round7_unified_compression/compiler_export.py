@@ -239,7 +239,7 @@ def export(stage, stage_receipt, out, lane, groups):
         root_data=load(HERE/"ROOTS.json")["roots"]
         requested=[(r["declaration"],r["module"]) for r in root_data]
         result.append({"batch":"roots", **batch(stage,out/"roots",sorted({m for _,m in requested}),requested)})
-        propositions=proposition_export(stage,out/"propositions",driver_dir,objects)
+        propositions=proposition_export(stage,out/"propositions",driver_dir,objects) if time.monotonic()+1200<deadline else {"status":"DEADLINE_NOT_RUN"}
     else:
         index=int(lane)
         require(0 <= index < groups,"invalid census lane")

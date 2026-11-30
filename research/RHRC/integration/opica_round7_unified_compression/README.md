@@ -55,3 +55,7 @@ Large artifacts require durable archival review beyond the Actions retention
 window. The final manuscripts are deliberately not in this PR.
 
 See [historical scalar target consolidation](../opica_round4/arithmetic_frontier/round7/TARGET_CONSOLIDATION.md).
+
+### Independent conditional research targets
+
+`verification/opica-round7/R7ResearchTargets.lean` contains three transparent Prop definitions, not proofs. Their bodies are exported to `PROPOSITION_INDEX.json` and independently checked before candidate execution. These targets have no pre-existing proof baseline: an accepted result is `PROVED_NEW_CONDITIONAL`, never a measured compression. All original target reconstruction and forbidden-dependency policies remain in effect.

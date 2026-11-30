@@ -96,6 +96,10 @@ def full_closure(graph,record,frozen,compiler_members):
             "forbidden transitive proof dependency")
     require(compiler_members==members|{"OpicaAttempt.result"} and len(compiler_members)==record["count"],
             "actual compiler closure membership and indexed closure disagree")
+    if target.target_kind=="value":
+        return {"baseline_count":None,"candidate_count":len(members)+1,"removed":[],"added":[],
+                "strict_reduction":False,"candidate_membership_sha256":digest(sorted(members)),
+                "comparison":"NEW_CONDITIONAL_NO_BASELINE"}
     baseline=graph.closure(target.declaration)
     require(graph.check_closed(baseline),"incomplete comparable baseline")
     return {"baseline_count":len(baseline),"candidate_count":len(members)+1,
@@ -109,7 +113,11 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
     receipt=load(stage_receipt)
     require(frozen_epoch["head"]==identity()["head"] and frozen_epoch["tree"]==identity()["tree"]
             and frozen_epoch["effective_source_digest"]==digest(receipt["files"]),"execution stage differs from compiler atlas")
-    graph=Graph(products/"graph.sqlite",existing=True)
+    from .transport import verify
+    verify(products)
+    working=out/"working-graph.sqlite"
+    shutil.copyfile(products/"graph.sqlite",working)
+    graph=Graph(working,existing=True)
     results=load(products/"CAMPAIGN_RESULTS.json")
     policies={r["id"]:r for r in base_targets()}
     selected=[p for p in results if p["id"]==lane] if lane!="all" else results
@@ -143,6 +151,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             if frozen_result["status"]!="STOCK_KERNEL_PASS" or expression_hash(frozen_result["result"])!=target.expected_type_hash:
                 outcomes.append({"target":task,"status":"BLOCKED_INDEPENDENT_TYPE_FREEZE"});shutil.rmtree(scratch);continue
             candidates=plan_record["candidates"]
+            require(len(candidates)<=budget.candidates,"oversized frozen candidate menu")
+            require(len({row["action_id"] for row in candidates})==len(candidates),"duplicate candidate plan")
             if not candidates:
                 outcomes.append({"target":task,"status":"NO_MATCH_IN_GRAMMAR" if plan_record["bounded_menu_complete"] else "RESOURCE_EXHAUSTED",
                                  "scope":"BOUNDED_RETRIEVAL_ONLY","provenance":plan_record["provenance"]});shutil.rmtree(scratch);continue
@@ -184,7 +194,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                             compare=full_closure(graph,replay["result"],frozen,actual)
                             item["closure"]={k:v for k,v in compare.items() if k not in {"removed","added"}}
                             write(work/"closure.json",compare)
-                            item["status"]="STOCK_REPLAY_COMPRESSED_CANDIDATE" if compare["strict_reduction"] else "STOCK_REPLAY_NO_COMPRESSION"
+                            item["status"]=("STOCK_REPLAY_NEW_CONDITIONAL" if target.target_kind=="value" else
+                                "STOCK_REPLAY_COMPRESSED_CANDIDATE" if compare["strict_reduction"] else "STOCK_REPLAY_NO_COMPRESSION")
                             item["alternate_kernel"]="PENDING"
                             item["proof_acceptance"]=False
                     require(worker_environment(worker)==env_before,"worker imports changed")
@@ -201,6 +212,7 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             shutil.rmtree(scratch)
     finally:
         graph.db.close()
+        working.unlink()
         journal.append("LANE_HARVEST",{"outcomes":len(outcomes),"attempts":attempts})
         journal.close()
         replay_receipt=replay_journal(out/"RESEARCH_JOURNAL.jsonl")
