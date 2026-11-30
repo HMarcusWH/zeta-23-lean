@@ -61,7 +61,7 @@ def collect(root,out):
                     if tdir.is_dir():
                         p=proof(tdir,r)
                         if p:proofs.append(p)
-                    else:require(r["status"]!="QUALIFIED_EXACT_PROPOSITION","qualified proof artifact absent")
+                    else:require(not complete_search(r) and r["status"]!="QUALIFIED_EXACT_PROPOSITION","completed target artifact absent")
                     target_rows[r["id"]]=r
             elif (folder/"MSM_ABLATION_PARTITION.json").is_file():
                 q=checked(folder,"MSM_ABLATION_PARTITION.json")
@@ -71,7 +71,7 @@ def collect(root,out):
                         require(graph is not None and reference is not None,"ablation graph unavailable")
                         p=proof(folder/cid,r["result"],graph,reference)
                         if p:proofs.append(p)
-                    else:require(r["result"]["status"]!="QUALIFIED_EXACT_PROPOSITION","ablation proof missing")
+                    else:require(not complete_search(r["result"]) and r["result"]["status"]!="QUALIFIED_EXACT_PROPOSITION","completed ablation artifact absent")
                     cells[cid]=r
                     require(graph is not None and reference is not None,"ablation reference unavailable")
                     cell_ok[cid]=cell_disposition(folder,r,graph,reference)
@@ -95,6 +95,15 @@ def collect(root,out):
                 accept("MSM_S1_TYPES",sha(folder/"MSM_GRAPH_RECEIPT.json"))
         except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":folder.name,"reason":str(exc)[:1500]})
     if graph is not None:graph.db.close()
+    # The currently unimplemented or externally blocked gates are never hidden.
+    for key,reason in {
+        "MSM_PROVIDER_GENERATIONS":"Independent exchange-wave replay and origin qualification still required",
+        "MSM_BENCHMARK":"Historical/V9/V10 comparable trials and complete measurement receipts still required",
+        "MSM_FALSIFICATION":"Full source-bound historical control replay still required",
+        "MSM_EXTRACTION":"Scientific extraction review still required",
+        "MSM_DURABLE_EVIDENCE":"Post-execution immutable archive and independent readback required",
+        "MSM_SCIENTIFIC_HARVEST":"Independent post-green review and claim admission required"}.items():
+        if gates[key]["status"]=="OPEN":gates[key]["reason"]=reason
     wanted={r["id"]:r for r in targets()};require(set(target_rows)<=set(wanted),"unreviewed target")
     results=[target_rows.get(k,{"id":k,"status":"NOT_EXECUTED_OR_ARTIFACT_MISSING"}) for k in wanted]
     s1=[*read("TARGETS.json")["mandatory_s1"],"s1-composed-rh"]
@@ -128,7 +137,9 @@ def collect(root,out):
         for k in gates:gates[k]={"status":"OPEN","reason":"artifact reconciliation errors"}
     upstream=loads(os.environ.get("UPSTREAM","{}"))
     required_jobs={"msm-intake","msm-discovery","msm-lanes","msm-composition","msm-ablation","msm-benchmark","msm-exchange"}
-    execution_gates=set(gates)-{"MSM_DURABLE_EVIDENCE","MSM_SCIENTIFIC_HARVEST"}
+    # Extraction and scientific interpretation follow the bounded execution.
+    # They remain OPEN, never manufacture a proof or hold archival transport hostage.
+    execution_gates=set(gates)-{"MSM_DURABLE_EVIDENCE","MSM_SCIENTIFIC_HARVEST","MSM_EXTRACTION"}
     missing_targets=sorted(set(wanted)-set(target_rows))
     incomplete_targets=sorted(k for k,r in target_rows.items() if not complete_search(r))
     complete=(not errors and not missing_targets and not incomplete_targets and set(cells)==set(cell_policy)

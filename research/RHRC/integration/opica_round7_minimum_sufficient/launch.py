@@ -43,6 +43,16 @@ def summary(root,out):
             b,n=stock_receipt(q/f,body);require(a==b and m==n,"canary proof replay mismatch")
         require(digest(a)==rec["compiler_result_sha256"] and sha(q/"comparator.log")==rec["alternate_log_sha256"],"canary proof evidence differs")
         check_log(q/"comparator.log")
+        if x.get("provider"):
+            from ..opica_round7_unified_compression.named_replay import check_named_replay
+            p=x["provider"];w=folder/"provider";verify(w)
+            require(load(w/"PROVIDER.json")==p,"canary named provider wrapper differs")
+            body=(w/"producer/REQUEST.lean").read_text(encoding="utf-8")
+            a,m=stock_receipt(w/"producer",body,p["module"])
+            b,n=stock_receipt(w/"independent",body,p["module"])
+            require(a==b and m==n and digest(sorted(m-{p["declaration"]}))==rec["membership_sha256"],"canary provider membership differs")
+            t=check_named_replay(a,p["declaration"],rec["compiler_result_sha256"],rec["proof_sha256"],rec["type_sha256"])
+            require(t==p["named_replay_transport"]==load(w/"NAMED_REPLAY_TRANSPORT.json"),"canary named transport differs")
     write(out,{"schema":"OPICA_MSM_PREFLIGHT_V1",**r,"policy_sha256":policy_digest(),"jobs":jobs,
        "types":defs[0]["types"],"definition_graph_sha256":defs[0]["graph_sha256"],"canary_sha256":digest(v),
        "corpus_complete":i["complete"],"corpus_manifest_sha256":i["manifest_sha256"],

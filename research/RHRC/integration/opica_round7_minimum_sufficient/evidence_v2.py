@@ -19,10 +19,19 @@ def verified_stock(folder,body,names):
 
 def verify_attempts(folder,row,graph=None,reference=None):
     if not row.get("attempts"):
+        if complete_search(row):
+            p=load(folder/"FROZEN_PLAN.json");f=p["frozen"]
+            require(p["status"]=="FROZEN" and row["status"]=="NO_MATCH_BOUNDED" and
+                    digest(f)==p["freeze_sha256"]==row["freeze_sha256"] and
+                    p["bounded_menu_complete"] is True and not p["candidates"] and
+                    p["independent_replay_sha256"]==digest({k:v for k,v in p.items() if k!="independent_replay_sha256"}),
+                    "empty-search negative lacks independent bounded retrieval receipt")
         return
     p=load(folder/"FROZEN_PLAN.json");f=p["frozen"]
     require(digest(f)==p["freeze_sha256"]==row["freeze_sha256"],"attempt freeze differs")
-    require(len(row["attempts"])==row["planned_candidates"],"attempt denominator differs")
+    require(len(row["attempts"])==row["planned_candidates"] and row["bounded_menu_complete"]==p["bounded_menu_complete"]
+            and p["independent_replay_sha256"]==digest({k:v for k,v in p.items() if k!="independent_replay_sha256"}),
+            "attempt denominator or independent menu differs")
     seen=set()
     for a in row["attempts"]:
         cid=a["candidate"]["id"];require(cid not in seen,"duplicate candidate attempt");seen.add(cid)

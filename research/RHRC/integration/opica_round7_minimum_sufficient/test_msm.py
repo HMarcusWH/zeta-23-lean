@@ -2,6 +2,14 @@ import unittest
 from .policy import check_contract,read,targets
 from .freeze import choose_union
 from .benchmark import trial_keys
+from .dispositions_v2 import complete_search
+from .corpus_input_v2 import checked_path
+from ..opica_round7_unified_compression.receipt_catalog_v2 import effective_catalog,CORRECTIONS,ACTUAL_TREE,BAD_TREE
+from ..opica_round7_unified_compression.named_replay import original_expression
+from ..opica_round7_unified_compression.common import HERE as BASE,load
+from pathlib import Path
+import tempfile
+import copy
 
 class MSMContracts(unittest.TestCase):
     def test_exact_source(self):
@@ -30,5 +38,48 @@ class MSMContracts(unittest.TestCase):
     def test_original_optional(self):
         self.assertFalse(read("BUILD_CONTRACT.json")["original_direct_required"])
         self.assertEqual(len(read("ACCEPTANCE.json")["required"]),13)
+
+    def test_receipt_pin_successor(self):
+        old=load(BASE/"RECEIPTS.json");new=effective_catalog(old)
+        self.assertEqual(len(old["artifacts"]),len(new["artifacts"]))
+        self.assertEqual(len(CORRECTIONS),5)
+        for a,b in zip(old["artifacts"],new["artifacts"]):
+            if a["id"] in CORRECTIONS:
+                self.assertEqual(a["tree"],BAD_TREE)
+                self.assertEqual(b,{**a,"tree":ACTUAL_TREE})
+            else:self.assertEqual(a,b)
+        bad=copy.deepcopy(old)
+        next(a for a in bad["artifacts"] if a["id"] in CORRECTIONS)["tree"]="0"*40
+        with self.assertRaises(ValueError):effective_catalog(bad)
+    def test_named_hygiene_scope(self):
+        module="R8Provider_"+"a"*32
+        def name(parts):
+            out=["anonymous"]
+            for x in parts:out=["num" if isinstance(x,int) else "str",out,x]
+            return out
+        parts=["a","_@","_internal",0,module,2313463286,"_hygCtx","_hyg",54]
+        e={"format":"LEAN_EXPR_DAG_V1","nodes":[["lam",name(parts),"1","2","default"],
+                    ["const",name(parts),[]],["lam",name([module]),"1","2","default"]]}
+        result=original_expression(e,module)
+        expected=copy.deepcopy(e);parts[4]="OpicaAttempt";expected["nodes"][0][1]=name(parts)
+        self.assertEqual(result,expected)
+        self.assertNotEqual(e,result)
+        self.assertEqual(result["nodes"][1:],e["nodes"][1:])
+    def test_bounded_dispositions(self):
+        row={"status":"NO_QUALIFIED_PROOF_BOUNDED","planned_candidates":1,
+             "attempts":[{"candidate":{"id":"a"},"status":"REJECTED_SCOPED_APPLICATION"}],
+             "bounded_menu_complete":True}
+        self.assertTrue(complete_search(row))
+        self.assertFalse(complete_search({**row,"bounded_menu_complete":False}))
+        self.assertFalse(complete_search({**row,"planned_candidates":2}))
+        self.assertFalse(complete_search({**row,"attempts":[{"candidate":{"id":"a"},"status":"BLOCKED_OR_REJECTED"}]}))
+        self.assertFalse(complete_search({**row,"missing_prerequisites":["unproved"]}))
+    def test_corpus_path_escape(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/"file").write_text("data")
+            self.assertEqual(checked_path(root,"file",set()),root/"file")
+            for p in ("../file","/file","./file","dir\\\\file"):
+                with self.assertRaises(ValueError):checked_path(root,p,set())
+            with self.assertRaises(ValueError):checked_path(root,"file",{"file"})
 
 if __name__=="__main__":unittest.main()

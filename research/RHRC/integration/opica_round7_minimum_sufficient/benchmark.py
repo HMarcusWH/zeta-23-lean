@@ -5,7 +5,7 @@ from pathlib import Path
 from .policy import OPEN,read
 from .compiler import check_graph,epoch as stage_epoch,overlay,source_files,run
 from .orchestrator import execute_target
-from ..opica_round7_unified_compression.common import HERE as BASE,load,require,write,safe_output,digest
+from ..opica_round7_unified_compression.common import HERE as BASE,load,require,write,safe_output,digest,sha
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.generation_controller import prepare_imports
 from ..opica_round7_unified_compression.transport import seal
@@ -15,6 +15,32 @@ def trial_keys():
     p=read("BENCHMARK_POLICY.json")
     return [(tid,system,cache,rep) for tid in p["calibration"]+p["held_out"]
              for system in p["reference_systems"] for rep in range(1,p["repetitions"]+1) for cache in p["cache_modes"]]
+
+def measurement(work,row):
+    """Report observed measurements only; no inferred resource or reference numbers."""
+    metrics={k:None for k in read("BENCHMARK_POLICY.json")["required_metrics"]}
+    sources={}
+    if row["status"]=="QUALIFIED_EXACT_PROPOSITION":
+        q=work/"trial"/row["qualification_path"];r=load(q/"QUALIFICATION.json")
+        require(r==row["qualified"],"benchmark qualification mismatch")
+        closure=r["closure"]
+        for k,field in {"raw_closure":"candidate_count","expanded_closure":"expanded_candidate_count",
+                        "arithmetic_closure":"arithmetic_count","proof_dag_bytes":"proof_dag_bytes",
+                        "proof_dag_nodes":"proof_dag_nodes","module_footprint":"modules"}.items():
+            metrics[k]=closure[field]
+        sources["qualification"]=sha(q/"QUALIFICATION.json")
+        # These are observed end-to-end stock worker timings, not Lean-only CPU time.
+        for phase,k in (("producer","compile_ms"),("fresh-stock","fresh_replay_ms")):
+            p=q/phase/"STOCK_REPLAY.json";receipt=load(p)
+            metrics[k]=receipt["worker"].get("elapsed_milliseconds")
+            sources[phase]=sha(p)
+        metrics["disk_bytes"]=sum(p.stat().st_size for p in work.rglob("*") if p.is_file() and not p.is_symlink())
+    return {"values":metrics,"sources":sources,
+            "missing":sorted(k for k,v in metrics.items() if v is None),
+            "timing_scope":"OBSERVED_ISOLATED_STOCK_WORKER_ELAPSED",
+            "disk_scope":"RETAINED_TRIAL_FILES_NOT_PEAK_DISK",
+            "complete":all(v is not None for v in metrics.values()),
+            "comparison":"NO_DOMINANCE_UNTIL_COMPLETE_COMPARABLE_MEASUREMENTS"}
 
 def execute(stage,result,shared,out,index):
     p=read("BENCHMARK_POLICY.json");ids=p["calibration"]+p["held_out"]
@@ -53,7 +79,7 @@ def execute(stage,result,shared,out,index):
                         records.append({**key,"status":row["status"],"result":row,
                             "elapsed_ms":int((time.monotonic()-start)*1000),
                             "cache_scope":"PROJECT_BUILD_RESET" if cache=="COLD" else "IMMEDIATELY_FOLLOWING_REPETITION",
-                            "metrics_scope":"ACTUAL_AVAILABLE_METRICS_ONLY"})
+                            "metrics_scope":"ACTUAL_AVAILABLE_METRICS_ONLY","measurements":measurement(work,row)})
                     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
                         records.append({**key,"status":"BLOCKED_MEASUREMENT","reason":str(exc)[:1000]})
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:errors.append(str(exc)[:1500])
