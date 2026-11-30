@@ -1979,6 +1979,7 @@ jobs:
       max-parallel: 3
       matrix:
         index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        system: [PINNED_HISTORICAL_OPICA, V9, V10, MSM]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -2023,12 +2024,12 @@ jobs:
           export PATH="$(cd "$stage" && lean --print-prefix)/bin:$PATH"
           export COMPARATOR_BWRAP=/usr/bin/bwrap
           (cd "$stage"; bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker")
-          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.benchmark "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" ${{ matrix.index }}
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.benchmark "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" ${{ matrix.index }} --system ${{ matrix.system }}
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: round7-msm-benchmark-${{ matrix.index }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: round7-msm-benchmark-${{ matrix.system }}-${{ matrix.index }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/msm-output/
           if-no-files-found: error
           retention-days: 90

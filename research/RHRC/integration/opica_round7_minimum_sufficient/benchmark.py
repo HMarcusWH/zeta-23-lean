@@ -63,12 +63,9 @@ def measurement(work,row):
             "complete":complete_search(row) and not missing,
             "comparison":"NO_DOMINANCE_UNTIL_COMPLETE_COMPARABLE_MEASUREMENTS"}
 
-def execute(stage,result,shared,out,index):
-    p=read("BENCHMARK_POLICY.json");ids=p["calibration"]+p["held_out"]
-    require(type(index)is int and 0<=index<len(ids),"benchmark index outside manifest")
-    tid=ids[index];e=check_graph(shared);actual=stage_epoch(stage,result,"research")
-    for k in ("head","tree","compiler","effective_source_digest","package_lock_sha256","run","attempt","definition_sha256"):
-        require(e[k]==actual[k],"benchmark epoch differs")
+def target_for(tid):
+    p=read("BENCHMARK_POLICY.json")
+    require(tid in p["calibration"]+p["held_out"],"unreviewed benchmark target")
     t=next(t for t in load(BASE/"TARGETS.json")["targets"] if t["id"]==tid)
     t={**t,"id":"benchmark-"+tid,"kind":t.get("kind","type"),"prerequisites":[],
        "exclude_suppliers":sorted(set(t.get("exclude_suppliers",[]))|{t["exclude_supplier"]}),
@@ -77,6 +74,18 @@ def execute(stage,result,shared,out,index):
     # No provider or gold recipe enters this benchmark.
     if tid in p["held_out"]:
         t["exclude_suppliers"]=sorted(set(t["exclude_suppliers"])|{x["root"] for x in load(BASE/"TARGETS.json")["targets"] if x["id"] in p["held_out"]})
+    return t
+
+def execute(stage,result,shared,out,index,system="MSM"):
+    p=read("BENCHMARK_POLICY.json");ids=p["calibration"]+p["held_out"]
+    require(type(index)is int and 0<=index<len(ids),"benchmark index outside manifest")
+    tid=ids[index];e=check_graph(shared);actual=stage_epoch(stage,result,"research")
+    for k in ("head","tree","compiler","effective_source_digest","package_lock_sha256","run","attempt","definition_sha256"):
+        require(e[k]==actual[k],"benchmark epoch differs")
+    require(system in p["reference_systems"],"unreviewed benchmark system")
+    t=target_for(tid)
+    from .historical_retrieval_v4 import Adapter,SCOPE
+    adapter=None if system=="MSM" else Adapter(system)
     out=safe_output(out);deadline=time.monotonic()+remaining(17400)
     working=out/"benchmark.sqlite";shutil.copyfile(shared/"graph.sqlite",working)
     graph=Graph(working,existing=True);records=[];errors=[]
@@ -84,7 +93,7 @@ def execute(stage,result,shared,out,index):
         with overlay(stage,"research",result) as ov:
             for rep in range(1,p["repetitions"]+1):
                 for cache in p["cache_modes"]:
-                    key={"target":tid,"system":"MSM","cache":cache,"rep":rep}
+                    key={"target":tid,"system":system,"cache":cache,"rep":rep}
                     if time.monotonic()>=deadline-300:
                         records.append({**key,"status":"DEFERRED_CONFIGURED_BUDGET"});continue
                     start=time.monotonic()
@@ -96,7 +105,7 @@ def execute(stage,result,shared,out,index):
                     try:
                         require(root,"benchmark target not exported")
                         prepare_imports(stage,ov,[root["module"]],work/"imports.log",deadline)
-                        row=execute_target(stage,graph,e,t,[],work/"trial",deadline)
+                        row=execute_target(stage,graph,e,t,[],work/"trial",deadline,retrieval_adapter=adapter)
                         elapsed=int((time.monotonic()-start)*1000)
                         write(work/"TRIAL_RESOURCE.json",{"schema":"OPICA_MSM_TRIAL_RESOURCE_V1",
                               "target":row["id"],"elapsed_ms":elapsed,
@@ -104,22 +113,23 @@ def execute(stage,result,shared,out,index):
                         records.append({**key,"status":row["status"],"result":row,
                             "elapsed_ms":elapsed,
                             "cache_scope":"PROJECT_BUILD_RESET" if cache=="COLD" else "IMMEDIATELY_FOLLOWING_REPETITION",
-                            "metrics_scope":"ACTUAL_AVAILABLE_METRICS_ONLY","measurements":measurement(work,row)})
+                            "metrics_scope":"ACTUAL_AVAILABLE_METRICS_ONLY","comparison_scope":"CURRENT_MSM" if system=="MSM" else SCOPE,
+                            "measurements":measurement(work,row)})
                     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
                         records.append({**key,"status":"BLOCKED_MEASUREMENT","reason":str(exc)[:1000]})
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:errors.append(str(exc)[:1500])
     finally:graph.db.close();working.unlink(missing_ok=True)
     observed={(r["target"],r["system"],r["cache"],r["rep"]) for r in records}
-    for target,system,cache,rep in trial_keys():
-        if target!=tid or (target,system,cache,rep) in observed:continue
-        records.append({"target":target,"system":system,"cache":cache,"rep":rep,
-            "status":"BLOCKED_HISTORICAL_OR_BASELINE_REPLAY_NOT_AVAILABLE" if system!="MSM" else "BLOCKED_MEASUREMENT",
+    for target,system_name,cache,rep in trial_keys():
+        if target!=tid or (target,system_name,cache,rep) in observed or system_name!=system:continue
+        records.append({"target":target,"system":system_name,"cache":cache,"rep":rep,
+            "status":"BLOCKED_MEASUREMENT",
             "comparison":"NO_CROSS_EPOCH_OR_UNMEASURED_COMPARISON"})
     write(out/"MSM_BENCHMARK_PARTITION.json",{"schema":"OPICA_MSM_BENCHMARK_PARTITION_V1","epoch":e,
-          "index":index,"records":records,"errors":errors,"claims":OPEN})
+          "index":index,"system":system,"records":records,"errors":errors,"claims":OPEN})
     seal(out)
 
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for n in ("stage","result","shared","out"):a.add_argument(n,type=Path)
-    a.add_argument("index",type=int);x=a.parse_args();execute(x.stage,x.result,x.shared,x.out,x.index)
+    a.add_argument("index",type=int);a.add_argument("--system",default="MSM");x=a.parse_args();execute(x.stage,x.result,x.shared,x.out,x.index,x.system)

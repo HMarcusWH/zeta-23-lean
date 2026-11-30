@@ -22,7 +22,7 @@ def proof_ref(path):
     verify(path)
     return load(path/"QUALIFICATION.json")
 
-def independent_plan(graph,epoch,target,providers,work,cell=None,reference=None,restricted_modules=None):
+def independent_plan(graph,epoch,target,providers,work,cell=None,reference=None,restricted_modules=None,retrieval_adapter=None):
     f=menu(graph,epoch,target,providers,cell,reference,restricted_modules)
     if f["status"]!="FROZEN":return f
     copy=work/"independent-menu.sqlite"
@@ -31,7 +31,10 @@ def independent_plan(graph,epoch,target,providers,work,cell=None,reference=None,
     try:
         g=menu(other,epoch,target,providers,cell,reference,restricted_modules)
         require(f==g,"independent MSM menu differs")
-        a=propose(f,graph,epoch["msm_scope"]);b=propose(g,other,epoch["msm_scope"])
+        if retrieval_adapter is None:
+            a=propose(f,graph,epoch["msm_scope"]);b=propose(g,other,epoch["msm_scope"])
+        else:
+            a=retrieval_adapter(f,graph,work/"historical-producer");b=retrieval_adapter(g,other,work/"historical-independent")
         if a!=b:
             write(work/"DISCOVERY_REPLAY_BLOCKER.json",{"producer":a,"independent":b,
                   "status":"BLOCKED_OPERATIONAL_OR_RETRIEVAL_MISMATCH","claims":OPEN})
@@ -40,7 +43,7 @@ def independent_plan(graph,epoch,target,providers,work,cell=None,reference=None,
     finally:other.db.close();copy.unlink()
 
 def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,reference=None,
-                   restricted_modules=None,materialize_result=False,overlay_path=None,generation=1):
+                   restricted_modules=None,materialize_result=False,overlay_path=None,generation=1,retrieval_adapter=None):
     work.mkdir();context=provider_context(providers)
     r={"id":target["id"],"scope":epoch["msm_scope"],"target":target,"status":"BLOCKED","claims":OPEN,
        "provider_context":context,"provider_context_sha256":digest(context)}
@@ -51,7 +54,7 @@ def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,
     chosen=None
     try:
         require(deadline-time.monotonic()>300,"resource deadline before target")
-        p=independent_plan(graph,epoch,target,providers,work,cell,reference,restricted_modules)
+        p=independent_plan(graph,epoch,target,providers,work,cell,reference,restricted_modules,retrieval_adapter)
         write(work/"FROZEN_PLAN.json",p)
         if p["status"]!="FROZEN":
             r["status"]=p["status"]

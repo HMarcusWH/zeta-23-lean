@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse,os,shutil
 from pathlib import Path
 from .policy import OPEN,read,targets,policy_digest,check_contract
-from .benchmark import trial_keys,measurement
+from .benchmark import trial_keys,measurement,target_for
 from .dispositions_v2 import complete_search,summarize
 from .evidence_v2 import verify_attempts,reference_measure,cell_disposition,verify_lane_provider
 from .compiler import check_graph
@@ -81,17 +81,25 @@ def collect(root,out):
                 q=checked(folder,"MSM_BENCHMARK_PARTITION.json")
                 for r in q["records"]:
                     k=(r["target"],r["system"],r["cache"],r["rep"]);require(k not in bench,"duplicate trial");bench[k]=r
-                    if r["system"]=="MSM" and "result" in r:
+                    if "result" in r:
                         require(graph is not None,"benchmark graph unavailable")
                         work=folder/(str(r["rep"])+"-"+r["cache"])
                         require(r["result"]["id"]=="benchmark-"+r["target"] and r["status"]==r["result"]["status"],
                                 "benchmark trial target differs")
-                        verify_context(r["result"],r["result"]["target"],[])
+                        verify_context(r["result"],target_for(r["target"]),[])
                         proof(work/"trial",r["result"],graph)
+                        if r["system"]!="MSM" and (work/"trial/FROZEN_PLAN.json").is_file():
+                            from .historical_retrieval_v4 import verify_pair,SCOPE
+                            plan=load(work/"trial/FROZEN_PLAN.json")
+                            if plan["status"]=="FROZEN":
+                                base_plan={k:v for k,v in plan.items() if k not in {"candidates","bounded_menu_complete","provenance","kernel_qualification","independent_replay_sha256"}}
+                                proposed,resources=verify_pair(work/"trial",base_plan,graph,r["system"])
+                                require(proposed=={k:v for k,v in plan.items() if k!="independent_replay_sha256"}
+                                        and r["comparison_scope"]==SCOPE,"historical benchmark retrieval replay differs")
                         actual=measurement(work,r["result"])
                         require(actual==r["measurements"] and actual["trial_elapsed_ms"]==r["elapsed_ms"],
                                 "benchmark raw measurements differ")
-                        bench_ok[k]=actual["complete"]
+                        bench_ok[k]=actual["complete"] and r["system"]=="MSM" # Historical common-interface comparisons are not full historical end-to-end trials.
                     else:bench_ok[k]=False
             elif (folder/"MSM_PROVIDER_EXCHANGE.json").is_file():
                 require(exchange_source is None,"duplicate provider exchange artifact")
