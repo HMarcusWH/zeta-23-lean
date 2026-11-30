@@ -1,7 +1,8 @@
 import R7MSM_S1Definitions
 
 noncomputable section
-open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted Set Filter BigOperators OPICAMSM
+open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted Set Filter OPICAMSM
+open scoped BigOperators
 namespace OPICAMSM.ResearchTargets
 
 def quantitative_confinement : Prop :=

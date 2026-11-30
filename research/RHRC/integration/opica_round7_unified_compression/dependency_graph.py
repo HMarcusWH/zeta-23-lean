@@ -69,14 +69,14 @@ class Graph:
                 require(old is None or old==(row["module"],row["reason"]),"conflicting failed type row")
                 if old is None:
                     self.db.execute("INSERT INTO type_failure VALUES(?,?,?)",(row["name"],row["module"],row["reason"]))
-    def add_propositions(self,path):
+    def add_propositions(self,path,*,module_policy=None):
         from ..opica_composition.inventory import expression_hash
         with self.db:
             for row in rows(path):
                 require(set(row)=={"name","module","type_expression","type_constants","axioms","type_sha256"}
                         and row["module"].startswith("R7Prop_"),"invalid independent proposition row")
                 from .provider_registry import proposition_modules
-                m=proposition_modules().get(row["module"])
+                m=(proposition_modules() if module_policy is None else module_policy).get(row["module"])
                 require(m is not None and m["root"]==row["name"],"unreviewed proposition origin")
                 require(expression_hash(row["type_expression"])==row["type_sha256"],"proposition expression hash differs")
                 require(row["type_constants"]==sorted(set(row["type_constants"])) and

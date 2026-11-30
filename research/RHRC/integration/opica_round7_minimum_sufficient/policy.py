@@ -1,0 +1,84 @@
+"""Immutable successor policy. Legacy policy defaults are never overridden."""
+from __future__ import annotations
+from pathlib import Path
+import re
+from ..opica_round7_unified_compression.common import REPO,load,sha,digest,require,identity,git,AXIOMS
+from ..opica_round7_unified_compression import common as base
+HERE=Path(__file__).resolve().parent
+PROFILE="OPICA_R7_MINIMUM_SUFFICIENT_V1"
+VERIFICATION=REPO/"verification/opica-round7-minimum-sufficient"
+OPEN={"RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
+POLICY_FILES=("PROFILE.json","TARGETS.json","SEARCH_BUDGETS.json","INTERFACE_TEMPLATES.json",
+              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json")
+
+def read(name):
+    require(name in POLICY_FILES,"unreviewed MSM policy path")
+    return load(HERE/name)
+
+def policy_digest():
+    return digest({n:sha(HERE/n) for n in POLICY_FILES})
+
+def targets(scope="research"):
+    t=read("TARGETS.json")
+    require(scope in {"research","canary"},"unknown MSM target scope")
+    return t["canary_targets"] if scope=="canary" else t["targets"]
+
+def modules(scope="research"):
+    t=read("TARGETS.json")
+    return t["canary_modules"] if scope=="canary" else t["proposition_modules"]
+
+def target_by_id(name,scope="research"):
+    rows=[t for t in targets(scope) if t["id"]==name]
+    require(len(rows)==1,"unreviewed MSM goal")
+    return rows[0]
+
+def script(name):
+    r=read("TARGETS.json")["sealed_support_scripts"].get(name)
+    if r is None:return None
+    p=REPO/r["path"]
+    require(p.is_relative_to(VERIFICATION/"proofs") and p.is_file() and not p.is_symlink(),"unreviewed support proof source")
+    return r,p
+
+def check_contract():
+    p=read("PROFILE.json");t=read("TARGETS.json");b=read("BUILD_CONTRACT.json")
+    a=read("ABLATION_POLICY.json");budget=read("SEARCH_BUDGETS.json")
+    require(p["schema"]==PROFILE and p["claims"]==OPEN and set(p["axioms"])==AXIOMS,
+            "MSM profile or axiom policy differs")
+    require(p["original_direct"]=="OPTIONAL_HISTORICAL_NO_IMPORT" and not b["original_direct_required"],
+            "external original is not mandatory")
+    require(git("rev-parse",p["predecessor"]+"^{tree}").decode().strip()==p["predecessor_tree"],"V10 predecessor differs")
+    git("merge-base","--is-ancestor",p["predecessor"],"HEAD")
+    require(len(t["targets"])==b["initial_goal_bodies"]<=budget["max_new_goals_per_batch"]==16,"new body denominator differs")
+    ids={x["id"] for x in t["targets"]}
+    require(len(ids)==len(t["targets"]) and len(t["mandatory_s1"])==5 and set(t["mandatory_s1"])<=ids,
+            "S1 target denominator differs")
+    require(len(a["cells"])==b["ablation_cells"]==120 and len({c["id"] for c in a["cells"]})==120,
+            "ablation denominator differs")
+    require(len(a["lanes"])==5 and len(a["caps"])==8 and len(a["policies"])==3,"ablation dimensions differ")
+    for l in a["lanes"]:
+        require(sum(c["lane"]==l["id"] for c in a["cells"])==24,"ablation lane denominator differs")
+    require(len(read("ACCEPTANCE.json")["required"])==13 and len(load(base.HERE/"ACCEPTANCE.json")["required"])==15,
+            "combined acceptance gates differ")
+    original=load(base.HERE/"TARGETS.json")
+    require(len(original["targets"])==36,"V10 target population changed")
+    for n in ("TARGETS.json","ROOTS.json","RECEIPTS.json","PREIMPORT_BASELINE.json","SEARCH_BUDGETS.json","BUILD_CONTRACT.json","ACCEPTANCE.json"):
+        path=(base.HERE/n).relative_to(REPO).as_posix()
+        require(git("show",p["predecessor"]+":"+path)==(REPO/path).read_bytes(),"V10 contract changed: "+n)
+    for scope in ("research","canary"):
+        ms=modules(scope);ts=targets(scope);seen=set()
+        require(set(ms)=={x["module"] for x in ts},"MSM goal module population differs")
+        for trow in ts:
+            require(set(trow["prerequisites"])<=seen,"invalid prerequisite order")
+            seen.add(trow["id"])
+            require(ms[trow["module"]]["root"]==trow["root"],"MSM target root mismatch")
+            path=REPO/ms[trow["module"]]["path"]
+            require(path.is_relative_to(VERIFICATION) and path.is_file() and not path.is_symlink(),"goal source missing")
+            data=path.read_text()
+            require(not re.search(r"\b(?:sorry|admit|axiom|run_cmd)\b",data),"goal definitions may not contain proof authority")
+    anchor=read("ANCHORS.json")
+    require(anchor["base"]==p["predecessor"] and anchor["tree"]==p["predecessor_tree"],"anchor epoch differs")
+    for row in anchor["repository"]:
+        require(git("rev-parse",anchor["base"]+":"+row["path"]).decode().strip()==row["blob"],"pinned anchor blob differs")
+    return {"schema":"OPICA_MSM_SOURCE_CONTRACT_V1",**identity(),"profile":PROFILE,
+            "policy_sha256":policy_digest(),"source_anchors":len(anchor["repository"]),
+            "target_count":len(ids),"ablation_count":len(a["cells"]),"status":"PASS_POLICY_ONLY","claims":OPEN}
