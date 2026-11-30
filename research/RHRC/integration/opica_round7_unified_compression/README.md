@@ -90,3 +90,20 @@ RH-equivalent implication with its antecedent unproved.
 The 36 exact target contracts include independent arithmetic pressure points, historical reopening probes and a separately authored alternative-terminal goal. The six-target early frontier executes independently of the full census. Early stock results are not merged into the full qualification denominator. Pre-import host compilation is pinned to the actual native ancestor; source matches do not imply cross-compiler proof identity. Alternate-qualified strict compressions may seed bounded, freshly reconstructed proof-body substitutions, never unchecked provider objects. The morning report binds observations to exact receipts and keeps all historical route and RH admissions open.
 
 Compiler batches retain raw output, exact requested roots and product hashes. `compiler_export --resume <previous-output>` independently reparses only completed batches from the identical epoch, run and attempt into a fresh directory; it never transfers proof authority across attempts. Job-log harvesting is bounded and captures actual bytes without upgrading wrapper success to a scientific conclusion. Separate host/direct-resource gates remain open.
+
+### Historical-CI hardening (V5)
+
+The #295/#297 compiler-output and transport failures, #298 missing independent
+transport parent and six-hour job limits, #299 disk exhaustion (b1320c9b),
+#300 sealed-policy, #302 native runtime ABI, #319/#322 exact cross-epoch type
+mismatches, #325/#326 runner resource gates, #328 compiler fixtures and
+#330/#331 generated freshness are distinct failure classes. V5 adds guarded
+hosted SDK space reclamation, process-group timeout/disk/log reserves, a real
+five-partition target-source preflight before launch, an independently
+scheduled proposition export, isolated recursive stock replay, exact journal
+artifact binding, nested transport-manifest binding, and explicit rejected
+or budget-exhausted outcomes. The historical acceptance contracts and
+77 active/16 protected shard/4 frozen product policy are not relaxed. Exact
+cross-epoch proof identity, the full original large-runner supplier, complete
+scientific interpretation and canonical regeneration remain separate gates.
+All added controls still require actual hosted execution; no claim is promoted.

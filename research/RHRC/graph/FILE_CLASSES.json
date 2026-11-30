@@ -36,6 +36,42 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_hardened_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/resource_guard\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_hardened_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/target_preflight\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_hardened_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/recursive_stock\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_hardened_exact_3",
+      "pattern": "\\Averification/opica-round7/runner_budget\\.sh\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_hardened_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v5\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_hardened_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_HARDENED_SCOPE\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_overnight_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/provenance\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",

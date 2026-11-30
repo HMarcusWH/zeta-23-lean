@@ -197,4 +197,64 @@ class OvernightControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             scope.check_tree(authored,{k:v for k,v in current.items() if k!=scope.POLICY},{"generated.json"})
 
+
+class CIHistoryControls(unittest.TestCase):
+    def test_real_target_preflight_partition(self):
+        from .target_preflight import selected_roots
+        from .common import HERE,load
+        wanted={(x["declaration"],x["module"]) for x in load(HERE/"ROOTS.json")["roots"]}
+        actual=[(x["declaration"],x["module"]) for partition in ("arithmetic","native-0","native-1","native-2")
+                for x in selected_roots(partition)]
+        self.assertEqual(set(actual),wanted)
+        self.assertEqual(len(actual),len(wanted))
+    def test_nested_manifest_is_bound(self):
+        from .transport import seal,verify
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);child=root/"child";child.mkdir()
+            (child/"data").write_bytes(b"x")
+            seal(child);seal(root);verify(root)
+            (child/"TRANSPORT_MANIFEST.json").write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError,"transport mismatch"):verify(root)
+    def test_attempt_artifact_cannot_be_resealed_as_a_new_result(self):
+        from .journal_adapter import Journal,replay,verify_execution
+        from .transport import seal
+        from .common import sha
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);artifact=root/"a-attempt-0000";artifact.mkdir()
+            row={"target":"a","candidate":"x","status":"SCOPED_APPLICATION_REJECTED","artifact":artifact.name}
+            write(artifact/"result.json",row)
+            journal=Journal(root/"RESEARCH_JOURNAL.jsonl")
+            journal.append("ATTEMPT_FINISHED",{"target":"a","candidate":"x","status":row["status"],"receipt":sha(artifact/"result.json")})
+            journal.close()
+            epoch={"head":"fixture"}
+            record={"schema":"OPICA_R7_EXECUTION_V1","epoch":epoch,"lane":"a","outcomes":[row],"attempts":1,
+                    "journal_replay":replay(root/"RESEARCH_JOURNAL.jsonl")}
+            write(root/"EXECUTION_RESULTS.json",record);seal(root)
+            self.assertEqual(verify_execution(root,epoch),record)
+            (root/"TRANSPORT_MANIFEST.json").unlink()
+            (artifact/"result.json").unlink()
+            write(artifact/"result.json",{**row,"status":"STOCK_REPLAY_NO_COMPRESSION"});seal(root)
+            with self.assertRaisesRegex(ValueError,"candidate receipt/journal mismatch"):verify_execution(root,epoch)
+    def test_resource_reserve_is_not_extra_wall_time(self):
+        import os,time
+        from unittest.mock import patch
+        from .resource_guard import remaining
+        with patch.dict(os.environ,{"R7_JOB_DEADLINE_UNIX":str(time.time()+30),"R7_JOB_RESERVE_SECONDS":"900"}):
+            self.assertEqual(remaining(1000),0)
+    def test_oversized_log_row_rejected(self):
+        from .compiler_export import bounded_log_lines
+        from .common import MAX_ROW
+        from io import BytesIO
+        self.assertEqual(list(bounded_log_lines(BytesIO(b"ok\n"))),[b"ok\n"])
+        with self.assertRaisesRegex(ValueError,"oversized compiler log row"):
+            list(bounded_log_lines(BytesIO(b"x"*(MAX_ROW+64))))
+    def test_v5_scope_preserves_protected_source(self):
+        from ..documentation_combined import round7_scope_v5 as scope
+        regular=lambda n:("100644","blob",n*40)
+        authored={"production.lean":regular("1"),"generated.json":regular("2")}
+        current={**authored,scope.SELF:regular("3"),scope.POLICY:regular("4")}
+        scope.check_tree(authored,current,{"generated.json"})
+        with self.assertRaises(ValueError):
+            scope.check_tree(authored,{**current,"production.lean":regular("5")},{"generated.json"})
+
 if __name__=="__main__":unittest.main()
