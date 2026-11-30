@@ -13,7 +13,8 @@ def challenge (targetName : Name) (kind : String) : CommandElabM Unit := do
   liftTermElabM do
     let target ← expectedTarget targetName kind
     let value ← mkSorry target false
-    addDecl <| .thmDecl {name := `r7_candidate, levelParams := c.levelParams,
+    addDecl <| .thmDecl {
+      name := `r7_candidate, levelParams := c.levelParams,
       type := target, value := value}
 
 def solution (targetName : Name) (kind : String) : CommandElabM Unit := do
@@ -22,7 +23,8 @@ def solution (targetName : Name) (kind : String) : CommandElabM Unit := do
     let target ← expectedTarget targetName kind
     let result ← getConstInfo `OpicaAttempt.result
     unless ← isDefEq result.type target do throwError "R7 comparator statement mismatch"
-    addDecl <| .thmDecl {name := `r7_candidate, levelParams := c.levelParams,
+    addDecl <| .thmDecl {
+      name := `r7_candidate, levelParams := c.levelParams,
       type := target, value := mkConst `OpicaAttempt.result (result.levelParams.map Level.param)}
 
 end OPICAUnifiedR7.Comparator

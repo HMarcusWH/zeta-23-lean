@@ -20,7 +20,7 @@ case "$phase" in
   preflight)
     module=research.RHRC.integration.opica_round7_unified_compression.preflight
     args=("$stage" "$RUNNER_TEMP/r7-preflight" "$native")
-    limit=1200
+    limit=2400
     ;;
   campaign)
     module=research.RHRC.integration.opica_round7_unified_compression.research_controller

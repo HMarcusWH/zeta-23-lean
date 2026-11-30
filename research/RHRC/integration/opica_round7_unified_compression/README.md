@@ -59,3 +59,7 @@ See [historical scalar target consolidation](../opica_round4/arithmetic_frontier
 ### Independent conditional research targets
 
 `verification/opica-round7/R7ResearchTargets.lean` contains three transparent Prop definitions, not proofs. Their bodies are exported to `PROPOSITION_INDEX.json` and independently checked before candidate execution. These targets have no pre-existing proof baseline: an accepted result is `PROVED_NEW_CONDITIONAL`, never a measured compression. All original target reconstruction and forbidden-dependency policies remain in effect.
+
+### Launch hardening
+
+Preflight now checks actual compiler edge/type exports, lossless graph reconstruction, and automatic cross-library retrieval followed by stock kernel execution. An authored comparator syntax correction addresses the exact failed preflight of `bf187b03` (artifact 15337903467). Search feedback tries bounded smaller submenus of the same sealed target; no proof object is injected into another target without a separately qualified overlay. A different type or missing graph boundary never creates a compression claim.

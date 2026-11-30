@@ -45,7 +45,17 @@ class Graph:
                 require(expression_hash(row["type_expression"])==row["type_sha256"],"atlas type hash differs")
                 validate_telescope(row["type_expression"],row["outer_telescope"])
                 name=row["name"];found=self.db.execute("SELECT raw FROM atlas WHERE name=?",(name,)).fetchone()
-                require(not found or found[0]==canonical(row),"same-epoch type conflict: "+name)
+                if found:
+                    # Pretty printing can depend on imported notation. Exact
+                    # compiler DAG, universe, binder and axiom identity cannot.
+                    prior=loads(found[0])
+                    def semantic(r):
+                        return {**{k:v for k,v in r.items() if k not in {"conclusion_text","outer_telescope"}},
+                                "outer_telescope":[{k:v for k,v in x.items() if k!="domain_text"}
+                                                   for x in r["outer_telescope"]]}
+                    require(semantic(prior)==semantic(row),"same-epoch exact type conflict: "+name)
+                    if canonical(row)<found[0]:
+                        self.db.execute("UPDATE atlas SET raw=? WHERE name=?",(canonical(row),name))
                 if not found:
                     self.db.execute("INSERT INTO atlas VALUES(?,?,?,?)",
                                     (name,row["module"],row["type_sha256"],canonical(row)))

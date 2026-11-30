@@ -125,7 +125,7 @@ def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False):
         return limit if deadline is None else min(limit,max(1,int(deadline-time.monotonic()-reserve)))
     if deadline is not None and deadline-time.monotonic()<120:
         return {"status":"DEADLINE_NOT_RUN","modules":modules}
-    if run(stage, ["lake", "build", *modules], out / "build.log", cap(12000 if roots is not None else 5400,1200)):
+    if run(stage, ["lake", "build", *modules], out / "build.log", cap(12000 if roots is not None else 5400,120)):
         return {"status": "BLOCKED_BUILD_OR_RESOURCE", "modules": modules}
     driver = out / "Driver.lean"
     with driver.open("x", encoding="utf-8") as s:

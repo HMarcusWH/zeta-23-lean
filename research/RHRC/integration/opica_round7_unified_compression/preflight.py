@@ -56,9 +56,9 @@ def run(stage,out,tmpfs):
     from ..opica_composition.composition_search import retrieve
     from types import SimpleNamespace
     import time
-    roots=[(t["declaration"],t["module"]) for t in table[1:]]
-    b=batch(stage,out/"calibration-export",sorted({m for _,m in roots}),roots,
-            deadline=time.monotonic()+600)
+    roots=[(t["declaration"],t["module"]) for t in table]
+    b=batch(stage,out/"calibration-export",sorted({m for _,m in roots[1:]}),roots,
+            deadline=time.monotonic()+900,calibration=True)
     require(b["status"]=="COMPLETE","actual calibration compiler export incomplete")
     graph=Graph(out/"calibration.sqlite")
     try:
@@ -68,22 +68,36 @@ def run(stage,out,tmpfs):
         for name,module in roots:
             require(graph.statement(name)["module"]==module and graph.check_closed(graph.closure(name)),
                     "actual calibration root graph differs")
-        # An independent, small, exact theorem-type reconstruction search
-        # checks the real retrieval interface. The target constant is not
-        # admitted in the search; a no-match here is honestly recorded.
-        n,m=roots[1];other=graph.statement(roots[0][0]);goal=graph.statement(n)
-        spec=TargetSpec("calibration-retrieval",n,m,goal["type_sha256"],
-             {table[1]["id"]:other["name"]},sorted(AXIOMS),[m,other["module"]],
-             list(PER_ATTEMPT_GATES),"type",[n])
-        proposals,complete,receipt=retrieve(SimpleNamespace(statements=[{
-             "declaration":other["name"],"module":other["module"],"type_expression":other["type_expression"],
-             "type_sha256":other["type_sha256"]}]),spec,GrammarProfile([n],[]),budget,goal["type_expression"])
+        # Actually retrieve and execute a cross-library plan from compiler
+        # DAGs; the known manual calibration above remains a separate control.
+        statement="OPICAUnifiedR7.Calibration.crossLibraryTarget"
+        spec=TargetSpec("calibration-retrieval",statement,"Calibration",expression_hash(expected["result"]),
+             {t["id"]:t["declaration"] for t in table},sorted(AXIOMS),["Calibration"],
+             list(PER_ATTEMPT_GATES),"value",[statement])
+        statements=[{"declaration":name,"module":module,
+             "type_expression":graph.statement(name)["type_expression"],
+             "type_sha256":graph.statement(name)["type_sha256"]} for name,module in roots]
+        retrieval_budget=SearchBudget(candidates=8,term_nodes=16384,wall_seconds=120)
+        proposals,complete,receipt=retrieve(SimpleNamespace(statements=statements),
+            spec,GrammarProfile([statement],[]),retrieval_budget,expected["result"])
+        attempts=[];success=False
+        for i,p in enumerate(proposals[:4]):
+            dest=work/f"retrieved-{i:02d}";dest.mkdir()
+            body=imports+"run_cmd OPICAUnifiedR7.Candidate.runAttempt "+target+" "+lean_json(p["term_plan"])+" "+lean_json(table)+" "+lean_json([statement])+" \"[]\" true\n"
+            actual=checked_run(worker,dest,"OpicaAttempt.lean",body,budget,b"R7_CANDIDATE")
+            attempts.append({"candidate":p["action_id"],"status":actual["status"]})
+            if actual["status"]=="STOCK_KERNEL_PASS" and expression_hash(actual["result"]["type_expression"])==spec.expected_type_hash:
+                members=read_members(dest)
+                if {table[1]["declaration"],table[2]["declaration"]}<=members:
+                    success=True;break
         write(out/"calibration-retrieval.json",{"candidate_count":len(proposals),"complete":complete,
-             "provenance":receipt,"scope":"CALIBRATION_RETRIEVAL_ONLY"})
+             "provenance":receipt,"attempts":attempts,"cross_library_kernel_pass":success,
+             "scope":"CALIBRATION_ONLY"})
+        require(success,"automatic cross-library retrieval calibration did not pass")
         export_graph(graph,out,{"epoch":"CALIBRATION_ONLY"})
     finally:graph.db.close()
     reconstruction=reconstruct(out,out/"calibration-independent.sqlite")
-    require(reconstruction["declarations"]>0 and reconstruction["atlas"]==2
+    require(reconstruction["declarations"]>0 and reconstruction["atlas"]==3
             and not reconstruction["missing_dependency_nodes"],"independent calibration graph transport differs")
     require(worker_environment(worker)==before,"calibration import objects changed")
     shutil.copytree(work,out/"native-evidence");shutil.rmtree(work)
@@ -91,6 +105,7 @@ def run(stage,out,tmpfs):
           "compiler_type_sha256":expression_hash(expected["result"]),"closure_count":len(result[0]["members"]),
           "cross_library":True,"independent_replay":True,"forbidden_donor_refused":True,
           "actual_compiler_graph":True,"independent_graph_reconstruction":True,
+          "automatic_cross_library_retrieval":True,
           "authority":"CALIBRATION_ONLY","RH":"OPEN"})
     from .transport import seal
     seal(out)
