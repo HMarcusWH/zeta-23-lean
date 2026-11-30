@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # MSM is an additive audited successor; it cannot downgrade to V10.
+    msm_anchor = "2458350c07f7d8fc6c15dddc7e4a129b2171f446"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_anchor,head])
+        require(msm.returncode in (0,1),"Cannot authenticate MSM successor ancestry")
+        if msm.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v1
+            return round7_minimum_sufficient_scope_v1.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V1_SCOPE.json" not in tree(repo,head),"Unreviewed MSM marker")
     # V10 is the final planned completion successor, dispatched by ancestry.
     v10_anchor = "1b38ce1fdfa62ab6d5a13e27321daf303cbfbdf9"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",v10_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)

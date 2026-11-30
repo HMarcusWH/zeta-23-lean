@@ -36,6 +36,342 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_msm_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/ABLATION_POLICY\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/ACCEPTANCE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/ANCHORS\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/BENCHMARK_POLICY\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/BUILD_CONTRACT\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/HISTORICAL_LEADS\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/INTERFACE_TEMPLATES\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_7",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/PROFILE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_8",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/README\\.md\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_9",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/SEARCH_BUDGETS\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_10",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/TARGETS\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_11",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/__init__\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_12",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/ablation\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_13",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/benchmark\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_14",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/compiler\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_15",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/corpus\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_16",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/exchange\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_17",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/execution\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_18",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/freeze\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_19",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/harvest\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_20",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/historical_projection\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_21",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/launch\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_22",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/orchestrator\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_23",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/policy\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_24",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/requirements\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_25",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/test_msm\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_26",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/MSMNamedAudit\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_27",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7MSM_Controls\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_28",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7MSM_GenericDefinitions\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_29",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7MSM_S1Definitions\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_30",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_bad_weight_summable\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_31",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_calibration_existing_supplier\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_32",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_composed\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_33",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_consumer\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_34",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_supplier\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_35",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_common_integer_gcd\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_36",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_composed_rh\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_37",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_conditional_closure\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_38",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_independent_supplier\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_39",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_mean_slope_spread\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_40",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_minimal_growing_host\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_41",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_minimal_spectral_transport\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_42",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_population_selection\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_43",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_quantitative_confinement\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_44",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_sharp_rank_three_trace\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_45",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/msm-canary-composed\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_46",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/msm-canary-consumer\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_47",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/msm-canary-supplier\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_48",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/msm-minimal-growing-host\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_49",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/s1-bad-weight-summable\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_50",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/s1-composed-rh\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_51",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/s1-conditional-closure\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_52",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/s1-population-selection\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_53",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/proofs/s1-quantitative-confinement\\.lean\\.txt\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_54",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_minimum_sufficient_scope_v1\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_exact_55",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_MINIMUM_SUFFICIENT_V1_SCOPE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_completion_v10_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/MANDATORY_SCOPE\\.json\\Z",
       "file_class": "RESEARCH_FIXTURE",
