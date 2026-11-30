@@ -1,0 +1,43 @@
+"""Build only evaluator-selected imports and audit modules in the pinned stage."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+import subprocess
+from .common import REPO,load,require,safe_output,sha,write
+from .compiler_export import run,checked_modules
+from ..opica_composition.executor import lean_name
+
+TOOLS=("UnifiedExport","CandidateAudit","ComparatorTarget","Calibration")
+CALIBRATION_IMPORTS=("Zeta23Arithmetic.Lib.General.LinearAlgebra.Base",
+                    "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel",
+                    "Zeta23.RHRC.OpicaComposition.Elaborate",
+                    "Zeta23.RHRC.OpicaComposition.Export",
+                    "Zeta23.OPICANativeTerminal.AuditCore")
+
+def prepare(stage,products,out,lane):
+    out=safe_output(out)
+    modules=set(CALIBRATION_IMPORTS)
+    if lane!="calibration":
+        data=load(products/"CAMPAIGN_RESULTS.json")
+        found=[r for r in data if r["id"]==lane]
+        require(len(found)==1,"unknown governed target lane")
+        if "frozen" in found[0]:
+            modules.update(found[0]["frozen"]["target"]["imports"])
+    for m in modules:lean_name(m)
+    require(run(stage,["lake","build",*sorted(modules)],out/"import-build.log",10800)==0,
+            "selected import build failed")
+    src=out/"audit-source";src.mkdir()
+    obj=stage/".lake/build/lib/lean";obj.mkdir(parents=True,exist_ok=True)
+    for name in TOOLS:
+        path=REPO/"verification/opica-round7"/(name+".lean")
+        copy=src/path.name;copy.write_bytes(path.read_bytes())
+        require(run(stage,["lake","env","lean","-R",str(src),"-o",str(obj/(name+".olean")),str(copy)],
+                    out/(name+".log"),600)==0,"R7 evaluator compile failed: "+name)
+    write(out/"WORKER_BUILD.json",{"modules":sorted(modules),
+          "audit_sources":{p.name:sha(p) for p in sorted(src.iterdir())},
+          "compiler":subprocess.check_output(["lake","env","lean","--version"],cwd=stage,text=True).strip(),
+          "scope":"SELECTED_IMPORTS_AND_AUDIT_TOOLS_NOT_CANDIDATE_PROOF"})
+if __name__=="__main__":
+    a=argparse.ArgumentParser()
+    for k in ("stage","products","out"):a.add_argument(k,type=Path)
+    a.add_argument("lane");x=a.parse_args();prepare(x.stage,x.products,x.out,x.lane)

@@ -117,6 +117,9 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
     config=load(HERE/"SEARCH_BUDGETS.json")
     deadline=time.monotonic()+config["qualification_seconds"]
     outcomes=[];attempts=0
+    from .journal_adapter import Journal,replay as replay_journal
+    journal=Journal(out/"RESEARCH_JOURNAL.jsonl")
+    journal.append("CAMPAIGN_LANE_STARTED",{"epoch":frozen_epoch,"lane":lane})
     try:
         for plan_record in selected:
             task=plan_record["id"]
@@ -151,6 +154,7 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                 from ..opica_composition.canonical import digest as opica_digest
                 require(cid==opica_digest(plan,domain="OPICA_BOUNDED_COMPOSITION_PLAN_V1"),"candidate plan identity differs")
                 item={"target":task,"candidate":cid,"plan":plan,"freeze_sha256":digest(frozen)}
+                journal.append("ATTEMPT_STARTED",{"target":task,"candidate":cid,"freeze":digest(frozen)})
                 work=scratch/f"attempt-{i:04d}";work.mkdir()
                 try:
                     body=source(frozen,plan)
@@ -192,12 +196,16 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                 item["artifact"]=artifact.name
                 write(artifact/"result.json",item)
                 outcomes.append(item)
+                journal.append("ATTEMPT_FINISHED",{"target":task,"candidate":cid,"status":item["status"],"receipt":sha(artifact/"result.json")})
                 shutil.rmtree(work)
             shutil.rmtree(scratch)
     finally:
         graph.db.close()
+        journal.append("LANE_HARVEST",{"outcomes":len(outcomes),"attempts":attempts})
+        journal.close()
+        replay_receipt=replay_journal(out/"RESEARCH_JOURNAL.jsonl")
         write(out/"EXECUTION_RESULTS.json",{"schema":"OPICA_R7_EXECUTION_V1","epoch":frozen_epoch,
-             "lane":lane,"attempts":attempts,"outcomes":outcomes,"accepted_compressions":[],
+             "lane":lane,"attempts":attempts,"outcomes":outcomes,"journal_replay":replay_receipt,"accepted_compressions":[],
              "project_admission":"OPEN","alternate_kernel_required":True})
         from .transport import seal
         seal(out)

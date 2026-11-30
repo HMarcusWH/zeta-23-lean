@@ -1,0 +1,83 @@
+{
+  "schema": "OPICA_R7_HISTORICAL_REGRESSION_V1",
+  "entries": [
+    {
+      "id": "R2_ENDPOINTS",
+      "origin": "#295/#296",
+      "required": "actual 256/512-bit producer/schema/checker round trips",
+      "scope": "legacy Round2"
+    },
+    {
+      "id": "R4_TRANSPORT",
+      "origin": "#298",
+      "required": "fresh directory and lossless independent group transport",
+      "scope": "legacy Round4"
+    },
+    {
+      "id": "DISK_LIMITS",
+      "origin": "#299",
+      "required": "guarded runner resource setup",
+      "scope": "runtime"
+    },
+    {
+      "id": "RUNTIME_ABI",
+      "origin": "#302",
+      "required": "approved exact runtime compatibility and no V2 authority promotion",
+      "scope": "legacy Round4"
+    },
+    {
+      "id": "PUBLIC_TYPES",
+      "origin": "#319/#322",
+      "required": "preserve exact 34/355 cross-epoch comparison failure",
+      "scope": "historical only"
+    },
+    {
+      "id": "NATIVE_FIXTURES",
+      "origin": "#328",
+      "required": "complete independent type and pole-data fixtures",
+      "scope": "native proof"
+    },
+    {
+      "id": "CANONICAL",
+      "origin": "#330/#331",
+      "required": "actual current generated freshness",
+      "scope": "maintenance"
+    },
+    {
+      "id": "UFE",
+      "origin": "2026-11-11 scalar target",
+      "required": "no substitution of RH-equivalent U/F/E premise",
+      "scope": "mathematical"
+    },
+    {
+      "id": "EMPTY_PREDECESSOR",
+      "origin": "2026-11-11 scalar target",
+      "required": "degenerate predecessor countercontrol",
+      "scope": "mathematical"
+    },
+    {
+      "id": "P202",
+      "origin": "post-202",
+      "required": "preserve composite parity gap falsifier",
+      "scope": "mathematical"
+    },
+    {
+      "id": "P214",
+      "origin": "post-214",
+      "required": "full-space sign indefiniteness",
+      "scope": "mathematical"
+    },
+    {
+      "id": "K3",
+      "origin": "post287 WP4",
+      "required": "finite boxes never continuous positivity",
+      "scope": "mathematical"
+    },
+    {
+      "id": "ROUND6",
+      "origin": "#303",
+      "required": "finite arithmetic is not growing-horizon estimate",
+      "scope": "mathematical"
+    }
+  ]
+}

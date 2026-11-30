@@ -50,7 +50,7 @@ private def checkResult (n : Name) (target : Expr) (forbidden : Array String)
       let filename := "closure-" ++ toString shard ++ ".jsonl"
       let handle ← liftIO <| IO.FS.Handle.mk filename .write
       let mut bytes : Nat := 0
-      while index < sorted.size && bytes < 2000000 do
+      while index < sorted.size ∧ bytes < 2000000 do
         let n := sorted[index]!
         let row := (Json.str n.toString).compress
         if row.utf8ByteSize > 100000 then throwError "oversized declaration name"

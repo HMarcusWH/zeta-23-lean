@@ -1,0 +1,101 @@
+"""Morning handover and fail-closed campaign acceptance from actual receipts."""
+from __future__ import annotations
+import argparse
+from collections import Counter
+from pathlib import Path
+from .common import HERE,REPO,identity,load,require,safe_output,sha,write
+from .transport import verify,seal
+from .journal_adapter import replay
+from .dependency_graph import Graph
+
+def harvest(products,executions,alternate,out):
+    out=safe_output(out)
+    verify(products)
+    epoch=load(products/"EPOCH_MANIFEST.json")
+    require({k:epoch[k] for k in ("head","tree")}==identity(),"harvest source differs")
+    coverage=load(products/"SOURCE_COVERAGE.json");planned=load(products/"CAMPAIGN_RESULTS.json")
+    expected={r["id"] for r in load(HERE/"TARGETS.json")["targets"]}
+    actual={};outcomes=[];journal_index={}
+    for folder in sorted(executions.iterdir()):
+        if not (folder/"EXECUTION_RESULTS.json").is_file():continue
+        verify(folder);record=load(folder/"EXECUTION_RESULTS.json")
+        lane=record["lane"];require(lane in expected and lane not in actual and record["epoch"]==epoch,
+                                   "unexpected/mixed execution lane")
+        j=replay(folder/"RESEARCH_JOURNAL.jsonl")
+        require(j==record["journal_replay"],"journal receipt drift")
+        journal_index[lane]=j;actual[lane]=record
+        outcomes.extend(record["outcomes"])
+    alternate_rows=[]
+    if (alternate/"ALTERNATE_RESULTS.json").is_file():
+        verify(alternate);alternate_rows=load(alternate/"ALTERNATE_RESULTS.json")["results"]
+    by_candidate={(r.get("target"),r.get("candidate")):r for r in outcomes if r.get("candidate")}
+    qualified=[]
+    for row in alternate_rows:
+        k=(row["target"],row["candidate"]);base=by_candidate.get(k)
+        require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"],
+                "alternate receipt does not bind actual replay")
+        if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION"}:
+            qualified.append(row)
+    hist=load(products/"ROUND7_STATUS.json")["historical_receipts"]
+    gates={"SOURCE_SCOPE":"REQUIRES_FINAL_SOURCE_RECEIPT",
+           "HISTORICAL_RECEIPTS":"PASS" if hist.get("complete") else "OPEN",
+           "EPOCH_COVERAGE":"OPEN" if coverage.get("absent_modules") else "REQUIRES_EXTERNAL_EPOCH_DISPOSITION",
+           "COMPILER_GRAPH":"PASS" if coverage.get("complete_graph") else "OPEN",
+           "TYPE_ATLAS":"PASS" if coverage.get("complete_graph") else "OPEN",
+           "FFBBP_CONTACTS":"EXECUTED_DISCOVERY_ONLY",
+           "OOL_FRONTIER":"EXECUTED_DISCOVERY_ONLY",
+           "SHARED_CORE":"PASS" if all(r["status"]=="COMPLETE_GRAPH_CLOSURE" for r in load(products/"SHARED_CORE.json")["roots"].values()) else "OPEN",
+           "TARGET_FREEZE":"EXECUTED_PER_LANE",
+           "GOVERNED_CAMPAIGN":"PASS" if set(actual)==expected and all(actual[k]["outcomes"] for k in expected) else "OPEN",
+           "INDEPENDENT_QUALIFICATION":"OPEN",
+           "FALSIFICATION":"HISTORICAL_AND_COMPILER_CONTROLS_REQUIRE_FULL_HARVEST",
+           "DURABLE_PRODUCTS":"AWAITING_PUBLICATION",
+           "LEGACY_FRESHNESS":"SEPARATE_REQUIRED_GATE",
+           "POST_GREEN_HARVEST":"PARTIAL"}
+    statuses=Counter(r["status"] for r in outcomes)
+    # A bounded stop is a research result, not a global mathematical negative.
+    summary={"schema":"OPICA_R7_MORNING_HANDOVER_V1","epoch":epoch,"coverage":coverage,
+             "expected_lanes":sorted(expected),"received_lanes":sorted(actual),"missing_lanes":sorted(expected-set(actual)),
+             "outcomes":dict(statuses),"qualified_compositions":len(qualified),
+             "qualified_compressions":sum(r.get("accepted_compression",False) for r in qualified),
+             "gates":gates,"acceptance":"OPEN","RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
+    write(out/"WORKFLOW_HARVEST.json",summary)
+    write(out/"QUALIFIED_COMPOSITIONS.json",{"records":qualified,"scope":"EXACT_TARGET_ONLY","project_admission":"OPEN"})
+    write(out/"RESEARCH_JOURNAL_INDEX.json",journal_index)
+    write(out/"FALSIFICATION_LEDGER.json",{"historical":load(HERE/"historical_regressions.json"),
+            "observed":[r for r in outcomes if not r.get("status","").startswith("STOCK_REPLAY")],
+            "authority":"SCOPED_REJECTIONS_NOT_GLOBAL_IMPOSSIBILITY"})
+    feedback=[]
+    for r in qualified:
+        if not r.get("accepted_compression"):continue
+        feedback.append({"target":r["target"],"candidate":r["candidate"],"closure":r["closure"],
+                         "next":"Re-evaluate downstream supplier/root interfaces under the same frozen target policy",
+                         "admission":"REQUIRES_SEALED_PROVIDER_OVERLAY_BEFORE_REUSE"})
+    write(out/"POST_GREEN_FEEDBACK.json",{"verified_leads":feedback,"policy":"NO_UNREVIEWED_OBJECT_INJECTION"})
+    # Inventory actual reusable engine code and its source hashes; mathematical
+    # extraction still needs verified import cuts and a separate boundary review.
+    components=[]
+    for path in sorted(HERE.glob("*.py")):
+        components.append({"path":path.relative_to(REPO).as_posix(),"sha256":sha(path),
+                           "role":"DISCOVERY_OR_VERIFICATION_ENGINE","extraction":"REVIEW_REQUIRED"})
+    write(out/"ENGINE_EXTRACTION_INVENTORY.json",{"components":components,"mathematical_cuts":load(products/"SHARED_CORE.json"),
+          "boundary_decision":"PENDING_USER_REVIEW","attribution":load(HERE/"PROFILE.json")["attributed_port"]})
+    lines=["# OPICA Round 7 — morning handover","","Exact source: "+epoch["head"],"",
+           "RH / C1 / Step 4: OPEN. This is an execution harvest, not claim admission.","",
+           f"Received research lanes: {len(actual)}/{len(expected)}.",
+           f"Independently alternate-kernel checked compositions: {len(qualified)}.",
+           f"Measured qualified compressions: {summary['qualified_compressions']}.","",
+           "## Actual outcomes",""]
+    lines += [f"- {k}: {v}" for k,v in sorted(statuses.items())]
+    lines += ["","## Acceptance dispositions",""]+[f"- {k}: {v}" for k,v in gates.items()]
+    lines += ["","## Highest-leverage follow-up","",
+              "Inspect qualified supplier cuts and their complete dependency differences. Preserve historical countermodels.",
+              "Review missing/blocked epochs and any resource-exhausted lanes. A no-match is not mathematical impossibility.",
+              "Verify the full repository freshness and formal admission gates separately."]
+    (out/"MORNING_HANDOVER.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    seal(out)
+
+if __name__=="__main__":
+    a=argparse.ArgumentParser()
+    for k in ("products","executions","alternate","out"):a.add_argument(k,type=Path)
+    x=a.parse_args();harvest(x.products,x.executions,x.alternate,x.out)
