@@ -25,7 +25,7 @@ def verify_attempts(folder,row,graph=None,reference=None,providers=()):
         statement=graph.target_statement(spec["declaration"],spec["target_kind"])
         require(statement and statement["type_sha256"]==spec["expected_type_hash"]
                 and statement["type_expression"]==f["expected_expression"]
-                and f["target_policy"]==row["target"] and spec["id"]==row["id"],
+                and f["target_policy"]==row["target"] and spec["target_id"]==row["id"],
                 "independent exact target identity differs")
         schedule=qualification_schedule(p)
         require(load(folder/"QUALIFICATION_SCHEDULE.json")==schedule==row["qualification_schedule"]

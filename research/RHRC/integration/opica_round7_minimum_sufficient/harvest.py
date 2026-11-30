@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse,os,shutil
 from pathlib import Path
 from .policy import OPEN,read,targets,policy_digest,check_contract
-from .benchmark import trial_keys
+from .benchmark import trial_keys,measurement
 from .dispositions_v2 import complete_search,summarize
 from .evidence_v2 import verify_attempts,reference_measure,cell_disposition,verify_lane_provider
 from .compiler import check_graph
@@ -42,7 +42,7 @@ def proof(folder,row,graph=None,reference=None,providers=()):
 def collect(root,out):
     out=safe_output(out);gates={k:{"status":"OPEN"} for k in read("ACCEPTANCE.json")["required"]}
     errors=[];target_rows={};cells={};bench={};proofs=[];waves=[];contacts=None;corpus=None;historical=None
-    cell_ok={};graph=None;reference=None;lane_rows={};providers=[]
+    cell_ok={};bench_ok={};graph=None;reference=None;lane_rows={};providers=[]
     graph_copy=out/"working-harvest.sqlite"
     try:
         ep=check_graph(root/"graph")
@@ -77,6 +77,17 @@ def collect(root,out):
                 q=checked(folder,"MSM_BENCHMARK_PARTITION.json")
                 for r in q["records"]:
                     k=(r["target"],r["system"],r["cache"],r["rep"]);require(k not in bench,"duplicate trial");bench[k]=r
+                    if r["system"]=="MSM" and "result" in r:
+                        require(graph is not None,"benchmark graph unavailable")
+                        work=folder/(str(r["rep"])+"-"+r["cache"])
+                        require(r["result"]["id"]=="benchmark-"+r["target"] and r["status"]==r["result"]["status"],
+                                "benchmark trial target differs")
+                        proof(work/"trial",r["result"],graph)
+                        actual=measurement(work,r["result"])
+                        require(actual==r["measurements"] and actual["trial_elapsed_ms"]==r["elapsed_ms"],
+                                "benchmark raw measurements differ")
+                        bench_ok[k]=actual["complete"]
+                    else:bench_ok[k]=False
             elif (folder/"MSM_PROVIDER_EXCHANGE.json").is_file():waves.append(checked(folder,"MSM_PROVIDER_EXCHANGE.json"))
             elif (folder/"MSM_MINIMAL_SUFFICIENT_INTERFACES.json").is_file():
                 contacts=checked(folder,"MSM_MINIMAL_SUFFICIENT_INTERFACES.json")
@@ -154,6 +165,8 @@ def collect(root,out):
     if set(cell_ok)==set(cell_policy) and all(cell_ok.values()):
         accept("MSM_ABLATION","all 120 frozen cells independently accounted for in their own comparison scope")
     require(set(bench)<=set(trial_keys()),"unreviewed benchmark trial")
+    if set(bench_ok)==set(trial_keys()) and all(bench_ok.values()):
+        accept("MSM_BENCHMARK","all frozen trials independently reconstructed and measured")
     trials=[bench.get(k,{"target":k[0],"system":k[1],"cache":k[2],"rep":k[3],"status":"NOT_EXECUTED_OR_ARTIFACT_MISSING"}) for k in trial_keys()]
     # Do not infer metrics, historical equivalence or dominance from missing measurements.
     pareto={"records":proofs,"dominance":"NOT_ASSERTED_UNTIL_COMPLETE_SAME_TYPE_EPOCH_METRICS","claims":OPEN}

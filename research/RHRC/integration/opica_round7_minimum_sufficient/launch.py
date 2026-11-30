@@ -58,7 +58,25 @@ def summary(root,out):
        "corpus_complete":i["complete"],"corpus_manifest_sha256":i["manifest_sha256"],
        "corpus_input_transport":i["input_transport"],"status":"PASS_PREFLIGHT_ONLY","claims":OPEN})
 
+def implementation_blockers():
+    """Fail closed before long work, not only after expensive harvest."""
+    from .policy import read,targets
+    from ..opica_round7_unified_compression.common import HERE as BASE
+    ids={t["id"] for t in targets()}|{t["id"] for t in load(BASE/"TARGETS.json")["targets"]}
+    missing=[r["id"] for r in read("HISTORICAL_LEADS.json")["leads"] if r["mandatory"] and r["target"] not in ids]
+    blockers=[{"kind":"MISSING_HISTORICAL_TARGET","id":name} for name in sorted(missing)]
+    # Only the MSM producer currently has an execution adapter. An actual
+    # historical adapter and independently reconciled production canary must
+    # supersede this explicit incomplete implementation inventory.
+    blockers.extend({"kind":"MISSING_BENCHMARK_EXECUTION_ADAPTER","id":name}
+                    for name in read("BENCHMARK_POLICY.json")["reference_systems"] if name!="MSM")
+    blockers.extend({"kind":"UNIMPLEMENTED_PRODUCTION_ACCEPTANCE","id":name} for name in
+                    ("MSM_PROVIDER_GENERATIONS","MSM_FALSIFICATION","MSM_CHECKPOINT_RESUME"))
+    return blockers
+
 def authorize(base_launch,out,corpus_path):
+    blockers=implementation_blockers()
+    require(not blockers,"mandatory implementation incomplete: "+repr(blockers))
     r=run_identity();base=load(base_launch)
     require(base["status"]=="PASS" and all(base[k]==v for k,v in r.items()),"base launch differs")
     run=base["canary_run"];attempt=base["canary_attempt"]

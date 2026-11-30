@@ -90,6 +90,13 @@ class MSMContracts(unittest.TestCase):
         self.assertFalse(complete_search(wrong))
         wrong=copy.deepcopy(row);wrong["attempts"][0]["candidate"]={"id":"replacement"}
         self.assertFalse(complete_search(wrong))
+    def test_incomplete_implementation_cannot_authorize_long_run(self):
+        from .launch import implementation_blockers
+        blockers=implementation_blockers()
+        self.assertEqual({x["id"] for x in blockers if x["kind"]=="MISSING_HISTORICAL_TARGET"},
+                         {"B-batch-local-reconstruction","modern-D","R004"})
+        self.assertEqual(len([x for x in blockers if x["kind"]=="MISSING_BENCHMARK_EXECUTION_ADAPTER"]),3)
+        self.assertTrue(blockers)
     def test_corpus_path_escape(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/"file").write_text("data")

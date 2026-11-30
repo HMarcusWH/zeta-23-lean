@@ -3,12 +3,13 @@ from __future__ import annotations
 import argparse, shutil, time, subprocess
 from pathlib import Path
 from .policy import OPEN,read
+from .dispositions_v2 import complete_search
 from .compiler import check_graph,epoch as stage_epoch,overlay,source_files,run
 from .orchestrator import execute_target
 from ..opica_round7_unified_compression.common import HERE as BASE,load,require,write,safe_output,digest,sha
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.generation_controller import prepare_imports
-from ..opica_round7_unified_compression.transport import seal
+from ..opica_round7_unified_compression.transport import seal,verify
 from ..opica_round7_unified_compression.resource_guard import remaining
 
 def trial_keys():
@@ -19,7 +20,12 @@ def trial_keys():
 def measurement(work,row):
     """Report observed measurements only; no inferred resource or reference numbers."""
     metrics={k:None for k in read("BENCHMARK_POLICY.json")["required_metrics"]}
-    sources={}
+    sources={};inapplicable={};resource=load(work/"TRIAL_RESOURCE.json")
+    require(resource["schema"]=="OPICA_MSM_TRIAL_RESOURCE_V1"
+            and resource["target"]==row["id"] and resource["result_sha256"]==sha(work/"trial/TARGET_RESULT.json")
+            and type(resource["elapsed_ms"]) is int and resource["elapsed_ms"]>=0,
+            "benchmark trial resource identity differs")
+    sources["trial_resource"]=sha(work/"TRIAL_RESOURCE.json")
     if row["status"]=="QUALIFIED_EXACT_PROPOSITION":
         q=work/"trial"/row["qualification_path"];r=load(q/"QUALIFICATION.json")
         require(r==row["qualified"],"benchmark qualification mismatch")
@@ -34,12 +40,27 @@ def measurement(work,row):
             p=q/phase/"STOCK_REPLAY.json";receipt=load(p)
             metrics[k]=receipt["worker"].get("elapsed_milliseconds")
             sources[phase]=sha(p)
-        metrics["disk_bytes"]=sum(p.stat().st_size for p in work.rglob("*") if p.is_file() and not p.is_symlink())
-    return {"values":metrics,"sources":sources,
-            "missing":sorted(k for k,v in metrics.items() if v is None),
+        cp=q/"COMPARATOR_RESOURCE.json";cr=load(cp)
+        require(cr["schema"]=="OPICA_MSM_COMPARATOR_RESOURCE_V1" and cr["exit_code"]==0
+                and cr["log_sha256"]==sha(q/"comparator.log")
+                and type(cr["elapsed_ms"]) is int and cr["elapsed_ms"]>=0
+                and cr["scope"]=="OBSERVED_COMPARATOR_WALL_TIME","comparator metric differs")
+        metrics["alternate_ms"]=cr["elapsed_ms"];sources["comparator_resource"]=sha(cp)
+    elif complete_search(row):
+        for k in ("raw_closure","expanded_closure","arithmetic_closure","proof_dag_bytes","proof_dag_nodes",
+                  "module_footprint","compile_ms","fresh_replay_ms","alternate_ms"):
+            inapplicable[k]="NO_SELECTED_QUALIFIED_PROOF"
+    # This benchmark deliberately has no provider materialization phase.
+    # Do not call a missing measurement a zero-cost provider construction.
+    inapplicable["provider_construction_ms"]="NO_PROVIDER_CONSTRUCTION_IN_THIS_TRIAL"
+    metrics["disk_bytes"]=sum(p.stat().st_size for p in work.rglob("*") if p.is_file() and not p.is_symlink())
+    require(all(v is None or type(v) is int and v>=0 for v in metrics.values()),"invalid benchmark measurement")
+    missing=sorted(k for k,v in metrics.items() if v is None and k not in inapplicable)
+    return {"values":metrics,"sources":sources,"trial_elapsed_ms":resource["elapsed_ms"],
+            "inapplicable":inapplicable,"missing":missing,
             "timing_scope":"OBSERVED_ISOLATED_STOCK_WORKER_ELAPSED",
             "disk_scope":"RETAINED_TRIAL_FILES_NOT_PEAK_DISK",
-            "complete":all(v is not None for v in metrics.values()),
+            "complete":complete_search(row) and not missing,
             "comparison":"NO_DOMINANCE_UNTIL_COMPLETE_COMPARABLE_MEASUREMENTS"}
 
 def execute(stage,result,shared,out,index):
@@ -76,8 +97,12 @@ def execute(stage,result,shared,out,index):
                         require(root,"benchmark target not exported")
                         prepare_imports(stage,ov,[root["module"]],work/"imports.log",deadline)
                         row=execute_target(stage,graph,e,t,[],work/"trial",deadline)
+                        elapsed=int((time.monotonic()-start)*1000)
+                        write(work/"TRIAL_RESOURCE.json",{"schema":"OPICA_MSM_TRIAL_RESOURCE_V1",
+                              "target":row["id"],"elapsed_ms":elapsed,
+                              "result_sha256":sha(work/"trial/TARGET_RESULT.json")})
                         records.append({**key,"status":row["status"],"result":row,
-                            "elapsed_ms":int((time.monotonic()-start)*1000),
+                            "elapsed_ms":elapsed,
                             "cache_scope":"PROJECT_BUILD_RESET" if cache=="COLD" else "IMMEDIATELY_FOLLOWING_REPETITION",
                             "metrics_scope":"ACTUAL_AVAILABLE_METRICS_ONLY","measurements":measurement(work,row)})
                     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:

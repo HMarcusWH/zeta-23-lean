@@ -113,8 +113,13 @@ def alternate(stage,f,candidate,providers,work,deadline,graph=None):
         write(conf,{"challenge_module":"R7Challenge","solution_module":"R7Solution","theorem_names":["r7_candidate"],
                     "permitted_axioms":spec.allowed_axioms,"enable_nanoda":True})
         write(work/"overlay.json",{p.name:sha(p) for p in sorted(path.iterdir())})
-        require(run(stage,["lake","comparator","--config",str(conf.relative_to(stage))],work/"comparator.log",
-                    max(1,int(deadline-time.monotonic())))==0,"MSM alternate comparator incomplete")
+        comparator_start=time.monotonic()
+        comparator_exit=run(stage,["lake","comparator","--config",str(conf.relative_to(stage))],work/"comparator.log",
+                    max(1,int(deadline-time.monotonic())))
+        write(work/"COMPARATOR_RESOURCE.json",{"schema":"OPICA_MSM_COMPARATOR_RESOURCE_V1",
+              "elapsed_ms":int((time.monotonic()-comparator_start)*1000),"exit_code":comparator_exit,
+              "log_sha256":sha(work/"comparator.log"),"scope":"OBSERVED_COMPARATOR_WALL_TIME"})
+        require(comparator_exit==0,"MSM alternate comparator incomplete")
         check_log(work/"comparator.log")
         if f["epoch"].get("projection_source_digest"):
             require(graph is not None,"projected compiler graph consumer absent")
