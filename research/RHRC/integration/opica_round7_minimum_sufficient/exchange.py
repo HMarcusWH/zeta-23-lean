@@ -5,6 +5,8 @@ from pathlib import Path
 from .policy import OPEN,read,targets
 from .compiler import check_graph,epoch as stage_epoch,overlay,source_files,run
 from .orchestrator import execute_target,load_providers
+from .exchange_audit_v4 import wave_goals,base_recipe_pool,imported_record
+from .execution_context_v4 import provider_context
 from ..opica_round7_unified_compression.common import HERE as BASE,load,require,digest,write,safe_output
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.transport import verify,seal
@@ -18,14 +20,13 @@ def exchange(stage,result,shared,base,executions,alternates,archives,out):
     for k in ("head","tree","compiler","package_lock_sha256","effective_source_digest","run","attempt","definition_sha256"):
         require(e[k]==actual[k],"exchange stage differs")
     out=safe_output(out);cfg=read("SEARCH_BUDGETS.json")["general_provider"]
-    deadline=time.monotonic()+remaining(cfg["seconds"]);rows=[];imported=[];errors=[]
+    deadline=time.monotonic()+remaining(cfg["seconds"]);rows=[];imported=[];errors=[];pool=None;recipes=[];initial=[];final=[]
     working=out/"exchange.sqlite";shutil.copyfile(shared/"graph.sqlite",working)
     graph=Graph(working,existing=True)
     try:
         verify(base);be=load(base/"EPOCH_MANIFEST.json")
         for k in ("head","tree","compiler","effective_source_digest","run","attempt"):require(be[k]==e[k],"exchange base epoch differs")
-        recipes,rejections=candidates(base,executions,sorted(p for p in alternates.iterdir() if p.is_dir()))
-        errors.extend(rejections)
+        recipes,pool=base_recipe_pool(base,executions,alternates)
         with overlay(stage,"research",result) as ov:
             require(run(stage,["lake","build",*sorted(source_files("research"))],out/"definitions.log",15000)==0,"exchange definitions blocked")
             ms=load_providers(stage,graph,ov,sorted(p for p in archives.iterdir() if (p/"MSM_LANE.json").is_file()),out/"msm-providers",deadline,e)
@@ -35,44 +36,46 @@ def exchange(stage,result,shared,base,executions,alternates,archives,out):
                 work=out/("base-"+recipe["candidate"][:20]);work.mkdir()
                 prepare_imports(stage,ov,recipe["frozen"]["target"]["imports"],work/"imports.log",deadline)
                 r=materialize(stage,ov,graph,recipe,work/"provider",1,deadline)
-                p={**r,"target":"v10-"+r["origin_target"],"calibration":False,"terminal_candidate":False,
-                    "receipt_sha256":recipe["qualification_sha256"],"proof_sha256":recipe["proof_expression_sha256"],
-                    "membership_sha256":recipe["membership_sha256"],"epoch":e,"authority":"FRESH_V10_RECONSTRUCTION"}
+                p=imported_record(r,recipe,e)
                 require(not p["parents"],"first generation provider unexpectedly dependent")
                 providers.append(p);imported.append(p)
-            base_goals=[]
-            for t in load(BASE/"TARGETS.json")["targets"]:
-                if t.get("terminal_candidate"):continue
-                base_goals.append({**t,"id":"exchange-v10-"+t["id"],"kind":t.get("kind","type"),
-                    "prerequisites":[],"exclude_suppliers":list(set(t.get("exclude_suppliers",[]))|{t["exclude_supplier"]}),
-                    "required_denials":[],"calibration":False,"terminal_candidate":False})
-            msm=[t for t in targets() if not t["calibration"] and not t["terminal_candidate"] and not t["prerequisites"]]
+            initial=provider_context(providers)
             for generation in range(1,cfg["generations"]+1):
-                wave=[]
-                # Frozen stable order; later waves have separate denominators.
-                goals=(base_goals[(generation-1)*3:generation*3]+msm[(generation-1)*3:generation*3])[:cfg["targets_per_generation"]]
+                wave=[];context=provider_context(providers);goals=wave_goals(generation)
                 if not providers:
-                    for t in goals:wave.append({"id":t["id"],"status":"BLOCKED_NO_QUALIFIED_PROVIDERS"})
-                    rows.append({"generation":generation,"records":wave});continue
+                    for t in goals:wave.append({"id":t["id"],"target":t,"status":"CONDITIONAL_NO_QUALIFIED_PROVIDERS","claims":OPEN})
+                    rows.append({"generation":generation,"input_context":context,"records":wave,"new_providers":[]});continue
                 new=[]
                 for t in goals:
                     if time.monotonic()>=deadline-300:
-                        wave.append({"id":t["id"],"status":"DEFERRED_CONFIGURED_BUDGET"});continue
+                        wave.append({"id":t["id"],"target":t,"status":"DEFERRED_CONFIGURED_BUDGET","claims":OPEN});continue
                     if t["id"].startswith("exchange-v10-"):
                         root=graph.target_statement(t["root"],t["kind"])
                         if root:prepare_imports(stage,ov,[root["module"]],out/("imports-"+t["id"]+".log"),deadline)
-                    row=execute_target(stage,graph,e,t,providers,out/(str(generation)+"-"+t["id"]),deadline,
-                       materialize_result=len(new)<cfg["providers_per_generation"],overlay_path=ov,
-                       generation=max([r["generation"] for r in providers]+[0])+1)
+                    # A materialized provider is kept in a disposable graph
+                    # until every target in this wave has used the same menu.
+                    graph.db.commit();snapshot=out/"wave-target.sqlite";shutil.copyfile(working,snapshot)
+                    local=Graph(snapshot,existing=True)
+                    try:
+                        row=execute_target(stage,local,e,t,providers,out/(str(generation)+"-"+t["id"]),deadline,
+                           materialize_result=len(new)<cfg["providers_per_generation"],overlay_path=ov,
+                           generation=max([r["generation"] for r in providers]+[0])+1)
+                    finally:local.db.close();snapshot.unlink(missing_ok=True)
                     wave.append(row)
                     if row.get("provider"):new.append(row["provider"])
                     if row.get("fatal_materialization"):raise ValueError("provider materialization aborted")
-                providers.extend(new);rows.append({"generation":generation,"records":wave})
+                for p in new:
+                    folder=out/(str(generation)+"-"+p["target"])/"provider"/"export"
+                    graph.add_edges(folder/"edges.jsonl");graph.add_types(folder/"types.jsonl");graph.add_failures(folder/"type-failures.jsonl")
+                providers.extend(new);rows.append({"generation":generation,"input_context":context,"records":wave,
+                                                    "new_providers":[p["declaration"] for p in new]})
+            final=provider_context(providers)
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
         errors.append({"reason":str(exc)[:1500]})
     finally:graph.db.close();working.unlink(missing_ok=True)
     write(out/"MSM_PROVIDER_EXCHANGE.json",{"schema":"OPICA_MSM_PROVIDER_EXCHANGE_V1","epoch":e,"waves":rows,
-          "v10_imported":imported,"errors":errors,"status":"EVIDENCE_ONLY","claims":OPEN})
+          "v10_imported":imported,"base_pool":pool,"base_recipes_sha256":digest(recipes),
+          "initial_context":initial,"final_context":final,"errors":errors,"status":"EVIDENCE_ONLY","claims":OPEN})
     seal(out)
 
 if __name__=="__main__":

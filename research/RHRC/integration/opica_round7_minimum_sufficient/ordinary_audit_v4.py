@@ -11,12 +11,13 @@ from ..opica_round7_unified_compression.transport import verify
 
 LANES=("support","supplier","historical","calibration","composition")
 
-def reconcile_ordinary(base_graph,folders,proof):
+def reconcile_ordinary(base_graph,folders,proof,*,include_composition=True):
     """No later or unrelated lane's providers are visible to an earlier search."""
-    require(set(folders)==set(LANES),"ordinary lane artifact denominator differs")
+    lanes=LANES if include_composition else LANES[:-1]
+    require(set(folders)==set(lanes),"ordinary lane artifact denominator differs")
     rows={};proofs=[];origin={}
     with tempfile.TemporaryDirectory(prefix="msm-lane-audit-") as tmp:
-        for which in LANES:
+        for which in lanes:
             root,report=folders[which];verify(root)
             require(load(root/"MSM_LANE.json")==report and report["lane"]==which,"lane wrapper differs")
             wanted=lane_targets(which)

@@ -45,6 +45,7 @@ def collect(root,out):
     out=safe_output(out);gates={k:{"status":"OPEN"} for k in read("ACCEPTANCE.json")["required"]}
     errors=[];target_rows={};cells={};bench={};proofs=[];waves=[];contacts=None;corpus=None;historical=None
     cell_ok={};bench_ok={};graph=None;reference=None;lane_folders={};ordinary_origins={}
+    exchange_audit=None;exchange_source=None
     graph_copy=out/"working-harvest.sqlite"
     try:
         ep=check_graph(root/"graph")
@@ -92,7 +93,12 @@ def collect(root,out):
                                 "benchmark raw measurements differ")
                         bench_ok[k]=actual["complete"]
                     else:bench_ok[k]=False
-            elif (folder/"MSM_PROVIDER_EXCHANGE.json").is_file():waves.append(checked(folder,"MSM_PROVIDER_EXCHANGE.json"))
+            elif (folder/"MSM_PROVIDER_EXCHANGE.json").is_file():
+                require(exchange_source is None,"duplicate provider exchange artifact")
+                exchange_source=folder;waves.append(checked(folder,"MSM_PROVIDER_EXCHANGE.json"))
+            elif (folder/"EXCHANGE_AUDIT.json").is_file():
+                require(exchange_audit is None,"duplicate independent exchange audit")
+                exchange_audit=checked(folder,"EXCHANGE_AUDIT.json")
             elif (folder/"MSM_MINIMAL_SUFFICIENT_INTERFACES.json").is_file():
                 contacts=checked(folder,"MSM_MINIMAL_SUFFICIENT_INTERFACES.json")
                 historical=checked(folder,"MSM_HISTORICAL_CONTACTS.json")
@@ -117,6 +123,17 @@ def collect(root,out):
     finally:
         if graph is not None:graph.db.close()
         graph_copy.unlink(missing_ok=True)
+    if exchange_audit is not None and exchange_source is not None:
+        try:
+            require(exchange_audit["schema"]=="OPICA_MSM_EXCHANGE_AUDIT_V1" and exchange_audit["claims"]==OPEN
+                    and exchange_audit["exchange_sha256"]==sha(exchange_source/"TRANSPORT_MANIFEST.json")
+                    and exchange_audit["graph_sha256"]==sha(root/"graph/TRANSPORT_MANIFEST.json")
+                    and exchange_audit["parent_sha256"]=={k:sha(v[0]/"TRANSPORT_MANIFEST.json") for k,v in sorted(lane_folders.items()) if k!="composition"}
+                    and exchange_audit["pool_sha256"]==digest(waves[0]["base_pool"])
+                    and exchange_audit["complete"] is True,
+                    "independent exchange receipt differs or incomplete")
+            accept("MSM_PROVIDER_GENERATIONS",exchange_audit)
+        except (ValueError,OSError,KeyError,TypeError) as exc:errors.append({"artifact":"exchange-audit","reason":str(exc)[:1500]})
     # The currently unimplemented or externally blocked gates are never hidden.
     for key,reason in {
         "MSM_PROVIDER_GENERATIONS":"Independent exchange-wave replay and origin qualification still required",
