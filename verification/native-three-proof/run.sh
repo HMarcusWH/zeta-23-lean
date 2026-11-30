@@ -93,8 +93,11 @@ if [[ "$phase" == alternate ]]; then
   grep -F 'Running nanoda kernel on solution' "$out/terminal-comparator.log"
   grep -F 'Your solution is okay!' "$out/terminal-comparator.log"
 else
-  record /usr/bin/time -v lake build "$module" Zeta23.OPICANativeTerminal.AuditCore \
+  record /usr/bin/time -v lake build "$module" Zeta23.RHReference.NativeDirectWindowAdapter \
+    Zeta23.RHReference.NativeDirectDisplacementAdapter Zeta23.OPICANativeTerminal.AuditCore \
     2>&1 | tee "$out/build.log"
+  record lake env lean "$verify_dir/ExpectedTypes.lean" 2>&1 | tee "$out/expected-types.log"
+  record lake env lean "$verify_dir/PoleDataControls.lean" 2>&1 | tee "$out/pole-controls.log"
   audit_src="$out/checker-source"
   mkdir -p "$audit_src" "$project_objects"
   cp "$verify_dir/RouteAudit.lean" "$verify_dir/RouteRoots.lean" "$audit_src/"

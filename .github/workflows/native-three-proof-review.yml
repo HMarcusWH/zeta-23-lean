@@ -2,7 +2,7 @@ name: Native literal-window formal qualification
 
 on:
   push:
-    branches: [qualify/native-rate-transfer-v2]
+    branches: [qualify/native-rate-transfer-v2, repair/post331-consolidation-20261130]
   workflow_dispatch:
 
 permissions:
@@ -50,7 +50,7 @@ jobs:
             --stage "$RUNNER_TEMP/native_epoch" --out "$RUNNER_TEMP/result" --head "$GITHUB_SHA"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: native-${{ matrix.route }}-source
+          name: native-${{ matrix.route }}-source-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/result/
           if-no-files-found: error
 
@@ -77,7 +77,7 @@ jobs:
           head: ${{ github.sha }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: native-${{ matrix.route }}-source
+          name: native-${{ matrix.route }}-source-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/source-lock
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
@@ -107,7 +107,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-${{ matrix.route }}-${{ matrix.phase }}
+          name: native-${{ matrix.route }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/result/
           if-no-files-found: error
 
@@ -139,9 +139,18 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: native-${{ matrix.route }}-*
+          pattern: native-${{ matrix.route }}-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/route
           merge-multiple: false
+      - name: Normalize the exact run-attempt receipt directory names
+        shell: bash
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          set -euo pipefail
+          for phase in source common independent alternate; do
+            mv "$RUNNER_TEMP/route/native-$ROUTE-$phase-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/route/native-$ROUTE-$phase"
+          done
       - name: Validate the same-run proof packet
         env:
           ROUTE: ${{ matrix.route }}
@@ -150,6 +159,6 @@ jobs:
           --stage "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/route" --head "$GITHUB_SHA"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: native-${{ matrix.route }}-review-packet
+          name: native-${{ matrix.route }}-review-packet-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/route/review-packet.json
           if-no-files-found: error
