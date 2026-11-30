@@ -58,7 +58,7 @@ def produce(products,out,epoch,qualified,summary,general=None,generation_receipt
     write(out/"PROVIDER_GENERATIONS.json",gener)
     unresolved={"epoch":epoch,"missing_lanes":summary["missing_lanes"],"outcomes":summary["outcomes"],
         "rejected_evidence":summary.get("rejected_evidence",[]),"provider_stopping_reason":gener["stopping_reason"],
-        "external_original":"BLOCKED_RESOURCE_UNTIL_PROVISIONED","cross_epoch_proof_identity":"OPEN",
+        "external_original":"OPTIONAL_HISTORICAL_NOT_EXECUTED","cross_epoch_proof_identity":"OPEN_NO_TRANSPORT_CLAIM",
         "RH":"OPEN","C1":"OPEN","Step4":"OPEN","mathematical_exhaustiveness":False}
     write(out/"UNRESOLVED_RESEARCH.json",unresolved)
     return gener

@@ -40,9 +40,12 @@ def source_inventory(stage,*,repo=REPO):
             effective[module] = {**row, "effective_sha256": sha(path),
                 "disposition": "EXACT" if sha(path) == row["source_sha256"] else "COMPATIBILITY_OVERLAY"}
         else:
-            excluded=module.startswith("Zeta23WindowArithmetic.") or module in {
-                "Zeta23.RHReference.DirectDisplacementAdapter","Zeta23.RHReference.DirectWindowAdapter","Zeta23.RHReference.DirectWindowSource"}
+            from .scope_contract import policy
+            excluded=module in policy()["excluded_modules"]
             effective[module] = {**row, "effective_sha256": None, "disposition": "EXCLUDED_SEPARATE_EPOCH" if excluded else "UNEXPECTED_MISSING"}
+    if stage.resolve()!=repo.resolve():
+        from .scope_contract import validate_inventory
+        validate_inventory(effective)
     return effective
 
 def checked_modules(modules):

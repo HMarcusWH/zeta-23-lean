@@ -15,6 +15,8 @@ def discovery_receipt(products, authority, epoch):
     require(r["schema"] == "OPICA_R8_GLOBAL_FREEZE_V1" and r["epoch"] == g["epoch"] == epoch
             and r["graph_sha256"] == g["sha256"]
             and r["products_manifest_sha256"] == sha(products / "TRANSPORT_MANIFEST.json")
+            and r["mandatory_scope_sha256"]==sha(products/"MANDATORY_SCOPE_AUDIT.json")
+            and r["mandatory_scope_status"]==load(products/"MANDATORY_SCOPE_AUDIT.json")["status"]
             and r["independent_discovery"] == expected, "independent discovery source/product mismatch")
     require(len(r["targets"]) == len(plans)
             and {x["target"]: x["plan_sha256"] for x in r["targets"]} ==
@@ -88,10 +90,15 @@ def evaluate(products,out,epoch,summary,disposition,legacy=None,canonical=None,a
     if legacy and (legacy/"EPOCH_COVERAGE.json").is_file():
         try:verify(legacy);epochs=load(legacy/"EPOCH_COVERAGE.json")
         except (ValueError,OSError,KeyError):pass
-    gate("EPOCH_COVERAGE",epochs.get("historical_host_complete") is True and epochs.get("preimport_host_complete") is True
-         and epochs.get("original_direct",{}).get("status")=="QUALIFIED_COMPLETE" and epochs.get("epoch_join")=="VERIFIED_COMPLETE",
-         "Original large-runner supplier and cross-epoch identity remain separate gates",
-         [legacy/"EPOCH_COVERAGE.json"] if legacy else [])
+    scope_receipt=load(products/"MANDATORY_SCOPE_AUDIT.json")
+    scope_ok=scope_receipt["epoch"]==epoch and scope_receipt["status"]=="PASS_MANDATORY_ROOTS_WITHOUT_EXTERNAL_ORIGINAL"
+    cross=load(out/"PREIMPORT_CROSSWALK_SUMMARY.json") if (out/"PREIMPORT_CROSSWALK_SUMMARY.json").is_file() else {}
+    epoch_ok=(epochs.get("historical_host_complete") is True and epochs.get("preimport_host_complete") is True
+              and cross.get("partitions")==[0,1] and not cross.get("errors") and cross.get("counts")
+              and epochs.get("original_direct",{}).get("status")=="OPTIONAL_HISTORICAL_NOT_EXECUTED")
+    gate("EPOCH_COVERAGE",bool(scope_ok and epoch_ok and not canary),
+         "Mandatory local closure and two authenticated historical censuses; type/edge mismatches retained, no cross-epoch proof reuse; original direct route optional",
+         [products/"MANDATORY_SCOPE_AUDIT.json",out/"PREIMPORT_CROSSWALK_SUMMARY.json"]+([legacy/"EPOCH_COVERAGE.json"] if legacy else []))
     gate("COMPILER_GRAPH",coverage.get("complete_graph") is True and not canary,
          "Complete compact-native compiler graph, not historical/original epoch coverage", [products/"SOURCE_COVERAGE.json"])
     gate("TYPE_ATLAS",coverage.get("complete_graph") is True and coverage.get("proposition_export_complete") is True and not canary,

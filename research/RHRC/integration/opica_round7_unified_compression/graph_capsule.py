@@ -74,6 +74,9 @@ def authority(products,independent,out):
     g=Graph(independent,existing=True);records=[]
     try:
         require(graph_fingerprint(g)==expected["sha256"],"independent global graph differs")
+        from .scope_contract import audit
+        scope_audit=audit(g,epoch,load(products/"SOURCE_COVERAGE.json")["scope"])
+        require(scope_audit==load(products/"MANDATORY_SCOPE_AUDIT.json"),"independent mandatory closure scope differs")
         from .target_freeze import base_targets,freeze
         from .campaign import discover
         from .common import rows
@@ -99,7 +102,8 @@ def authority(products,independent,out):
     require(len({r["target"] for r in records})==len(records),"duplicate capsule target")
     write(out,{"schema":"OPICA_R8_GLOBAL_FREEZE_V1","epoch":epoch,"graph_sha256":expected["sha256"],
         "products_manifest_sha256":sha(products/"TRANSPORT_MANIFEST.json"),"targets":records,
-        "population":population,"independent_discovery":{"status":"PASS_EXACT_RECONSTRUCTED_DISCOVERY",
+        "population":population,"mandatory_scope_sha256":sha(products/"MANDATORY_SCOPE_AUDIT.json"),
+        "mandatory_scope_status":scope_audit["status"],"independent_discovery":{"status":"PASS_EXACT_RECONSTRUCTED_DISCOVERY",
             "targets":len(original),"plans_sha256":digest(original),"contacts_sha256":sha(products/"FFBBP_CONTACTS.jsonl"),
             "frontier_sha256":sha(products/"OOL_DISCOVERY_FRONTIER.json")},
         "authority":"GLOBAL_FREEZE_NOT_PROOF"})

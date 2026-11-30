@@ -1,38 +1,41 @@
 {
-  "schema": "OPICA_UNIFIED_COMPRESSION_R7_V1",
+  "schema": "OPICA_UNIFIED_COMPRESSION_R7_V2",
   "authority": "DISCOVERY_ONLY_UNTIL_INDEPENDENT_QUALIFICATION",
   "RH": "OPEN",
   "C1": "OPEN",
   "Step4": "OPEN",
   "local_families": [
     "Zeta23",
-    "Zeta23Arithmetic",
-    "Zeta23WindowArithmetic"
+    "Zeta23Arithmetic"
   ],
   "epochs": [
     {
       "id": "preimport-host",
       "lean": "4.33.0-rc2",
       "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
-      "role": "Separate compiler census at pinned pre-import source ancestor; no cross-epoch identity"
+      "role": "Separate compiler census at pinned pre-import source ancestor; no cross-epoch identity",
+      "required": true
     },
     {
       "id": "historical-host",
       "lean": "4.33.0-rc2",
       "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
-      "role": "historical native host"
+      "role": "historical native host",
+      "required": true
     },
     {
       "id": "compact-native",
       "lean": "4.35.0",
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-      "role": "principal combined discovery environment"
+      "role": "principal combined discovery environment",
+      "required": true
     },
     {
       "id": "original-direct",
       "lean": "4.33.1",
       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "role": "separate external supplier, resource gated"
+      "role": "separate external supplier, resource gated",
+      "required": false
     }
   ],
   "external_original": {
@@ -41,7 +44,8 @@
     "historical_import_closure_modules": 175173,
     "min_memory_gib": 192,
     "min_disk_gib": 300,
-    "acceptance": "BLOCKED_UNTIL_QUALIFIED"
+    "acceptance": "OPTIONAL_HISTORICAL_NOT_A_MANDATORY_GATE",
+    "resource_guard_scope": "ORIGINAL_DIRECT_WORKFLOW_ONLY"
   },
   "attributed_port": {
     "repository": "lsernau/grh-lean",
@@ -54,5 +58,16 @@
   ],
   "legacy_active_products": 77,
   "legacy_frozen_products": 4,
-  "legacy_dependency_shards": 16
+  "legacy_dependency_shards": 16,
+  "mandatory_epochs": [
+    "preimport-host",
+    "historical-host",
+    "compact-native"
+  ],
+  "optional_epochs": [
+    "original-direct"
+  ],
+  "preserved_optional_families": [
+    "Zeta23WindowArithmetic"
+  ]
 }

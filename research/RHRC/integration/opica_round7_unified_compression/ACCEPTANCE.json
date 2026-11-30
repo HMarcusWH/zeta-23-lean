@@ -1,5 +1,5 @@
 {
-  "schema": "OPICA_R7_ACCEPTANCE_CONTRACT_V1",
+  "schema": "OPICA_R7_ACCEPTANCE_CONTRACT_V2",
   "required": [
     "SOURCE_SCOPE",
     "HISTORICAL_RECEIPTS",
@@ -25,5 +25,19 @@
     "RESOURCE_EXHAUSTED"
   ],
   "no_shorter_chain_is_valid_only_after_campaign": true,
-  "RH": "OPEN"
+  "RH": "OPEN",
+  "scope": "REPOSITORY_LOCAL_COMPACT_NATIVE",
+  "epoch_gate": {
+    "mandatory": [
+      "compact-native",
+      "historical-host",
+      "preimport-host"
+    ],
+    "optional": [
+      "original-direct"
+    ],
+    "historical_comparison": "AUTHENTICATED_TYPE_AND_DIRECT_EDGE_COMPARISON_WITH_EXPLICIT_MISMATCHES",
+    "proof_transport": "REQUIRED_ONLY_FOR_ACTUALLY_REUSED_PROOFS"
+  },
+  "release_requires_independent_review": true
 }

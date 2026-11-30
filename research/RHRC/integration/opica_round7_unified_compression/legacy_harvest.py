@@ -80,7 +80,7 @@ def harvest(out,host):
             host_rows.append({**row,"source_inventory":inv})
         except (ValueError,OSError,KeyError) as exc:errors.append(str(exc)[:1500])
     profile=load(HERE/"PROFILE.json")
-    original={"status":"BLOCKED_RESOURCE_UNTIL_PROVISIONED","source_lock":"verification/direct-arithmetic-window/SOURCE_LOCK.json",
+    original={"status":"OPTIONAL_HISTORICAL_NOT_EXECUTED","mandatory":False,"qualification":"NOT_ESTABLISHED","source_lock":"verification/direct-arithmetic-window/SOURCE_LOCK.json",
               "guard":profile["external_original"],"full_workflow":".github/workflows/direct-arithmetic-window-review.yml",
               "no_claim":"Compact/native epoch is not the full original source."}
     write(out/"LEGACY_WORKFLOW_HARVEST.json",{"identity":ident,"runs":runs,"errors":errors,
@@ -98,7 +98,7 @@ def harvest(out,host):
                 len(a["selected"])+len(b["selected"])+len(a["not_in_host_library"])==a["local_source_files"]==b["local_source_files"])
     write(out/"EPOCH_COVERAGE.json",{"identity":ident,"historical_host":current_host,"preimport_host":preimport_host,"original_direct":original,
           "historical_host_complete":complete(current_host),"preimport_host_complete":complete(preimport_host),
-          "epoch_join":"NOT_PERFORMED","proof_acceptance":False})
+          "epoch_join":"NO_PROOF_TRANSPORT; COMPARE_TYPES_AND_EDGES_SEPARATELY","proof_acceptance":False})
     seal(out)
 
 if __name__=="__main__":

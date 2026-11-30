@@ -443,7 +443,7 @@ class V8ExecutionControls(unittest.TestCase):
         from .common import HERE,load
         from .gate_receipts import NAMES
         c=load(HERE/"BUILD_CONTRACT.json")
-        self.assertEqual(c["source_policy"],"ROUND7_REPAIR_V9_SCOPE")
+        self.assertEqual(c["source_policy"],"ROUND7_COMPLETION_V10_SCOPE")
         self.assertEqual({"target-"+n for n in c["preflight"]["partitions"]}|{"native-preflight","archive-canary","pipeline-canary"},NAMES)
         self.assertEqual(len(load(HERE/"TARGETS.json")["targets"]),36)
         self.assertEqual(len(load(HERE/"ACCEPTANCE.json")["required"]),15)

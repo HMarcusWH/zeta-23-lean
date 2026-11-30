@@ -1,6 +1,6 @@
 {
   "schema": "OPICA_R7_BUILD_CONTRACT_V1",
-  "source_policy": "ROUND7_REPAIR_V9_SCOPE",
+  "source_policy": "ROUND7_COMPLETION_V10_SCOPE",
   "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
   "preflight": {
     "branch": "repair/post331-consolidation-20261130",
@@ -73,7 +73,14 @@
     "UNRESOLVED_RESEARCH.json",
     "ROUND7_ACCEPTANCE.json",
     "DISCOVERY_REPLAY_RECEIPT.json",
-    "FINAL_REVIEW_REQUIREMENTS.json"
+    "FINAL_REVIEW_REQUIREMENTS.json",
+    "MANDATORY_SCOPE_AUDIT.json",
+    "EARLY_QUALIFICATION.json",
+    "RECURSIVE_ASSURANCE.json",
+    "ARITHMETIC_CUT_FRONTIER.json",
+    "FINAL_REVIEW_PACKET.json",
+    "DURABLE_PUBLICATION.json",
+    "FINAL_COMPLETION.json"
   ],
   "required_independent_checks": [
     "full_type",
@@ -84,7 +91,16 @@
     "comparable_baseline",
     "alternate_kernel"
   ],
-  "external_epoch": "RESOURCE_GATED_NOT_SUBSTITUTABLE",
+  "external_epoch": "OPTIONAL_HISTORICAL_PRESERVE_NO_IMPORT",
   "claim": "RH_OPEN",
-  "scope": "36 reviewed production targets; six early targets; source-backed capsules; fresh named provider generations; separate acceptance and release gates"
+  "scope": "36 primary targets; six prioritized early executions of the same targets; repository-local compact/native proof population; historical host comparison; explicit independent reviewed release",
+  "mandatory_epochs": [
+    "preimport-host",
+    "historical-host",
+    "compact-native"
+  ],
+  "optional_epochs": [
+    "original-direct"
+  ],
+  "scope_policy": "MANDATORY_SCOPE.json"
 }

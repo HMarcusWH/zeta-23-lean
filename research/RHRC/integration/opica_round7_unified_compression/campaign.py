@@ -193,11 +193,15 @@ def run(inputs,out,history,scope="full"):
                          "expected_separate_epoch":[m for m,r in inventory.items() if r["disposition"]=="EXCLUDED_SEPARATE_EPOCH"],
                          "unexpected_missing":[m for m,r in inventory.items() if r["disposition"]=="UNEXPECTED_MISSING"],
                          "complete_local_census":set(lanes)==needed and all(lanes[k]["complete"] for k in needed),
-                         "external_original":"SEPARATE_RESOURCE_GATED_EPOCH","proof_acceptance":False})
+                         "external_original":"OPTIONAL_HISTORICAL_EPOCH_NOT_EXECUTED","proof_acceptance":False})
         from .target_freeze import base_targets
         coverage["proposition_export_complete"]=graph.coverage()["independent_propositions"]==sum(t.get("kind")=="value" for t in base_targets())
         coverage["scope"]=scope
-        coverage["complete_graph"]=scope=="full" and not coverage["unexpected_missing"] and coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
+        from .scope_contract import audit
+        scope_audit=audit(graph,epoch,scope,inventory)
+        write(out/"MANDATORY_SCOPE_AUDIT.json",scope_audit)
+        coverage["mandatory_scope_audit"]=scope_audit["status"]
+        coverage["complete_graph"]=scope=="full" and scope_audit["status"]=="PASS_MANDATORY_ROOTS_WITHOUT_EXTERNAL_ORIGINAL" and not coverage["unexpected_missing"] and coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
         write(out/"SOURCE_COVERAGE.json",coverage)
         from .transport import export_graph
         export_graph(graph,out,epoch)

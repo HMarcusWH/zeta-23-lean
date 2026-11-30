@@ -65,13 +65,16 @@ def retrieve(inventory,target,grammar,budget,expected_expression,statements=(),p
         if name in rows:
             require(rows[name]["type_sha256"]==row["type_sha256"] and rows[name]["module"]==row["module"],"conflicting retrieval contracts")
         rows[name]=row
+    from .resource_guard import remaining
     start=time.monotonic()
+    operation_wall=remaining(budget.wall_seconds)
+    operation_deadline=start+operation_wall
     short=replace(budget,term_depth=min(12,budget.term_depth),term_nodes=max(1,min(4096,budget.term_nodes//3)),
                   wall_seconds=max(1,budget.wall_seconds//3),cpu_seconds=min(budget.cpu_seconds,max(1,budget.wall_seconds//3)))
     total_work=min(4000000,budget.term_nodes*2048)
-    guard={"used":0,"maximum":max(1,total_work//3),"deadline":start+short.wall_seconds}
+    guard={"used":0,"maximum":max(1,total_work//3),"deadline":min(operation_deadline,start+short.wall_seconds)}
     token=core._WORK.set(guard)
-    candidates=[];seen=set();search=None;stopped=False
+    candidates=[];seen=set();search=None;stopped=False;operational_stop=False
     proofs=set(proof_constants)|{p for row in rows.values() for p in row.get("proof_constants",[])}
     try:
         constants=[core._Fact({"tag":"const","constant_id":cid},("const",name),
@@ -91,19 +94,20 @@ def retrieve(inventory,target,grammar,budget,expected_expression,statements=(),p
             candidates.append({"action_id":key,"declaration":None,"term_plan":fact.plan,
                 "scientific_scope":"R7_GOAL_DIRECTED_RETRIEVAL_NOT_PROOF"})
             if len(candidates)>=budget.candidates:stopped=True;break
-    except (core._ResourceStop,RecursionError):stopped=True
+    except core._ResourceStop:
+        stopped=True;operational_stop=guard["used"]<=guard["maximum"]
+    except RecursionError:
+        stopped=True;operational_stop=True
     finally:core._WORK.reset(token)
     quick={"states":search.states if search else None,"type_work_units":guard["used"],
            "stopped":stopped or search is None or search.exhausted,"candidates":len(candidates)}
     # The historical packet search remains a second bounded lane. Its
     # exhaustion cannot erase candidates obtained by the goal-first lane.
-    left=int(budget.wall_seconds-(time.monotonic()-start))
     states_left=max(0,budget.term_nodes-(search.states if search else short.term_nodes))
     fallback={"stopping_reason":"NOT_RUN_BUDGET"};complete=False
-    if left>0 and states_left>0 and len(candidates)<budget.candidates:
-        rest=replace(budget,wall_seconds=left,cpu_seconds=min(budget.cpu_seconds,left),
-                     term_nodes=states_left,candidates=budget.candidates)
-        guard2={"used":0,"maximum":max(1,total_work-guard["used"]),"deadline":start+budget.wall_seconds}
+    if not operational_stop and states_left>0 and len(candidates)<budget.candidates:
+        rest=replace(budget,term_nodes=states_left,candidates=budget.candidates)
+        guard2={"used":0,"maximum":max(1,total_work-guard["used"]),"deadline":operation_deadline}
         token2=core._WORK.set(guard2);second=None;second_stopped=False;second_count=0
         try:
             constants=[core._Fact({"tag":"const","constant_id":cid},("const",name),
@@ -123,12 +127,17 @@ def retrieve(inventory,target,grammar,budget,expected_expression,statements=(),p
                 candidates.append({"action_id":key,"declaration":None,"term_plan":fact.plan,
                     "scientific_scope":"R7_BOUNDED_PACKET_RETRIEVAL_NOT_PROOF"})
                 if len(candidates)>=budget.candidates:second_stopped=True;break
-        except (core._ResourceStop,RecursionError):second_stopped=True
+        except core._ResourceStop:
+            second_stopped=True;operational_stop=guard2["used"]<=guard2["maximum"]
+        except RecursionError:
+            second_stopped=True;operational_stop=True
         finally:core._WORK.reset(token2)
         complete=not (second_stopped or second is None or second.exhausted)
         fallback={"states":second.states if second else None,"type_work_units":guard2["used"],
                   "candidates":second_count,"stopping_reason":"SEARCH_MENU_ENUMERATED" if complete else "RESOURCE_EXHAUSTED"}
-    return candidates,complete,{"algorithm":"R7_GOAL_FIRST_THEN_HISTORICAL_PACKETS_V1",
+    return candidates,complete and not operational_stop,{"algorithm":"R10_FIXED_LOGICAL_BUDGET_RETRIEVAL_V1",
         "goal_first":quick,"historical":fallback,"target_sha256":target.expected_type_hash,
-        "stopping_reason":"SEARCH_MENU_ENUMERATED" if complete else "RESOURCE_EXHAUSTED",
+        "logical_budget":{"states":budget.term_nodes,"type_work":total_work,"candidates":budget.candidates},
+        "operational_stop":operational_stop,
+        "stopping_reason":"OPERATIONAL_INTERRUPTION" if operational_stop else "SEARCH_MENU_ENUMERATED" if complete else "RESOURCE_EXHAUSTED",
         "mathematical_exhaustiveness":False,"kernel_acceptance":False}
