@@ -2,8 +2,10 @@
 from __future__ import annotations
 import argparse
 import subprocess
+import os
+import time
 from pathlib import Path
-from .common import HERE, identity, load, loads, require, safe_output, write
+from .common import HERE, identity, load, loads, require, safe_output, write, sha
 from .transport import seal,verify
 
 REPOSITORY="HMarcusWH/zeta-23-lean"
@@ -16,6 +18,31 @@ def pages(endpoint,key):
         part=raw[key];items.extend(part)
         if len(part)<100:return items
     raise ValueError("GitHub evidence pagination bound exceeded")
+
+def capture_logs(out,runs):
+    """Retain bounded, actual exact-head legacy job logs, not just green wrappers."""
+    deadline=time.monotonic()+900;records=[];attempts=0
+    for r in runs:
+        if "round7-unified-compression" in (r.get("path") or ""):continue
+        for job in r.get("jobs",[]):
+            if job.get("status")!="completed":continue
+            row={"run":r["id"],"attempt":r["run_attempt"],"job":job["id"],"workflow":r["name"],"job_name":job["name"],
+                 "conclusion":job["conclusion"],"head":r["head_sha"],"authority":"RAW_LOG_NOT_SCIENTIFIC_VERDICT"}
+            if attempts>=40 or time.monotonic()+30>=deadline:
+                records.append({**row,"status":"NOT_RUN_LOG_RESOURCE_BUDGET"});continue
+            attempts+=1
+            file=out/"job-logs"/f"{r['id']}-{r['run_attempt']}-{job['id']}.log";file.parent.mkdir(exist_ok=True)
+            try:
+                with file.open("xb") as stream:
+                    result=subprocess.run(["prlimit","--fsize=16777216","--","gh","api",f"repos/{REPOSITORY}/actions/jobs/{job['id']}/logs"],
+                                          stdout=stream,stderr=subprocess.PIPE,timeout=min(90,max(1,int(deadline-time.monotonic()))))
+                row.update({"status":"CAPTURED" if result.returncode==0 else "PARTIAL_OR_BLOCKED_LOG",
+                            "file":file.relative_to(out).as_posix(),"sha256":sha(file),"bytes":file.stat().st_size})
+            except (OSError,subprocess.SubprocessError) as exc:
+                row.update({"status":"BLOCKED_LOG","reason":str(exc)[:500]})
+                if file.is_file():row.update({"file":file.relative_to(out).as_posix(),"sha256":sha(file),"bytes":file.stat().st_size})
+            records.append(row)
+    return records
 
 def harvest(out,host):
     out=safe_output(out);ident=identity();runs=[];errors=[]
@@ -49,7 +76,8 @@ def harvest(out,host):
               "no_claim":"Compact/native epoch is not the full original source."}
     write(out/"LEGACY_WORKFLOW_HARVEST.json",{"identity":ident,"runs":runs,"errors":errors,
           "historical_regression_contract":load(HERE/"historical_regressions.json"),
-          "scientific_dispositions":"REQUIRES_JOB_LOG_AND_EVIDENCE_REVIEW","RH":"OPEN"})
+          "actual_job_logs":capture_logs(out,runs),
+          "scientific_dispositions":"RAW_LOGS_RETAINED_WHERE_AVAILABLE_REQUIRES_SCIENTIFIC_INTERPRETATION","RH":"OPEN"})
     current_host=[r for r in host_rows if r["epoch"]["id"]=="historical-host"]
     preimport_host=[r for r in host_rows if r["epoch"]["id"]=="preimport-host"]
     def complete(rows):

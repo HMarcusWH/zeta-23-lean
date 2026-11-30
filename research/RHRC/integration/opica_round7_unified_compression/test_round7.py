@@ -144,4 +144,57 @@ class RepairScopeControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             scope.check_tree(authored,{**current,"test.py":regular("7")},{"generated.json"})
 
+
+class OvernightControls(unittest.TestCase):
+    def test_target_matrices_and_reopening_contract(self):
+        from .common import HERE,REPO,load
+        import re
+        targets=[x["id"] for x in load(HERE/"TARGETS.json")["targets"]]
+        budget=load(HERE/"SEARCH_BUDGETS.json")
+        self.assertEqual(len(targets),len(set(targets)))
+        self.assertEqual(len(targets),36)
+        self.assertTrue(set(budget["frontier_targets"])<=set(targets))
+        workflow=(REPO/".github/workflows/opica-round7-unified-compression.yml").read_text()
+        matrices=[set(s.split(", ")) for s in re.findall(r"target: \[([^\n]+)\]",workflow)]
+        self.assertIn(set(targets),matrices)
+        self.assertIn(set(budget["frontier_targets"]),matrices)
+        for route in load(HERE/"HISTORICAL_REOPENING.json")["routes"]:
+            self.assertTrue(set(route["targets"])<=set(targets))
+            if route["closure"]:self.assertIn(route["closure"],route["targets"])
+    def test_first_donor_cut_stops_at_attributed_boundary(self):
+        from .provenance import first_donor_edges
+        from .recursive_provider import path_routes
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);graph=Graph(root/"g.sqlite")
+            try:
+                p=root/"edges.jsonl"
+                p.write_bytes(b"".join(canonical(r) for r in [row("n",values=["a"]),row("a","Zeta23Arithmetic.Test",values=["b"]),row("b","Zeta23Arithmetic.Test"),row("u",values=["n"])]))
+                graph.add_edges(p)
+                self.assertEqual(first_donor_edges(graph,"u"),[{"from":"n","to":"a","channel":"value_refs"}])
+                paths,_=path_routes(graph,"a",{"u"},3,3,set())
+                self.assertIn(("a","n","u"),paths)
+                denied,_=path_routes(graph,"a",{"u"},3,3,{"n"})
+                self.assertEqual(denied,[])
+            finally:graph.db.close()
+    def test_checkpoint_epoch_and_inventory_rejected(self):
+        from .checkpoint import continuation
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);write(root/"epoch.json",{"head":"old","attempt":"1"})
+            write(root/"source-coverage.json",{"m":"one"})
+            self.assertEqual(continuation(root,{"head":"old","attempt":"1"},{"m":"one"}),root.resolve())
+            with self.assertRaisesRegex(ValueError,"epoch/run/attempt"):
+                continuation(root,{"head":"old","attempt":"2"},{"m":"one"})
+            with self.assertRaisesRegex(ValueError,"inventory"):
+                continuation(root,{"head":"old","attempt":"1"},{"m":"two"})
+    def test_v4_scope_preserves_protected_source(self):
+        from ..documentation_combined import round7_scope_v4 as scope
+        regular=lambda n:("100644","blob",n*40)
+        authored={"production.lean":regular("1"),"generated.json":regular("2")}
+        current={**authored,scope.SELF:regular("3"),scope.POLICY:regular("4")}
+        scope.check_tree(authored,current,{"generated.json"})
+        with self.assertRaises(ValueError):
+            scope.check_tree(authored,{**current,"production.lean":regular("5")},{"generated.json"})
+        with self.assertRaises(ValueError):
+            scope.check_tree(authored,{k:v for k,v in current.items() if k!=scope.POLICY},{"generated.json"})
+
 if __name__=="__main__":unittest.main()

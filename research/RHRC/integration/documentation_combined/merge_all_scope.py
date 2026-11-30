@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # V4 seals the overnight implementation, never a mutable marker downgrade.
+    overnight_anchor = "9413920836ae071ec0de45faa70afda960567391"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",overnight_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        overnight = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",overnight_anchor,head])
+        require(overnight.returncode in (0,1),"Cannot authenticate R7 overnight ancestry")
+        if overnight.returncode == 0:
+            from . import round7_scope_v4
+            return round7_scope_v4.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_OVERNIGHT_SCOPE.json" not in tree(repo,head),"Unreviewed R7 overnight marker")
     # V3 preserves the V2 launch seal and authenticates its exact repair delta.
     repair_anchor = "e49f665ad3f040a8d087346257fb18424fcf39f9"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",repair_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)

@@ -212,7 +212,7 @@ def proposition_export(stage,out,driver_dir,objects):
     require(seen==set(wanted) and end==wanted,"incomplete proposition inventory")
     return {"status":"COMPLETE","wanted":wanted,"sha256":sha(output),"source_sha256":sha(source)}
 
-def export(stage, stage_receipt, out, lane, groups):
+def export(stage, stage_receipt, out, lane, groups, resume=None):
     stage = stage.resolve()
     out = safe_output(out)
     source = load(stage_receipt)
@@ -234,6 +234,16 @@ def export(stage, stage_receipt, out, lane, groups):
              "exporter_sha256":sha(REPO/"verification/opica-round7/UnifiedExport.lean"),
              "codec_sha256":sha(stage/"Zeta23/RHRC/OpicaTypeExprExport.lean")}
     write(out/"epoch.json",epoch)
+    from .checkpoint import continuation,recover
+    prior=continuation(resume,epoch,inventory) if resume else None
+    def perform(label,modules,roots=None,*,deadline):
+        saved=recover(prior,out/label,label,modules,roots) if prior else None
+        if saved is not None:return saved
+        result={"batch":label,**batch(stage,out/label,modules,roots,deadline=deadline)}
+        if roots is not None:result["requested_roots"]=[list(x) for x in roots]
+        log=out/label/"compiler.log"
+        if log.is_file():result["compiler_log_sha256"]=sha(log)
+        return result
     verifier = REPO/"verification/opica-round7/UnifiedExport.lean"
     driver_dir = out/"audit-tool";driver_dir.mkdir()
     export_copy=driver_dir/"UnifiedExport.lean";export_copy.write_bytes(verifier.read_bytes())
@@ -257,7 +267,7 @@ def export(stage, stage_receipt, out, lane, groups):
         requested=[(r["declaration"],r["module"]) for r in root_data]
         for i in range(0,len(requested),8):
             group=requested[i:i+8];label=f"batch-{i//8:05d}"
-            record={"batch":label,**batch(stage,out/label,sorted({m for _,m in group}),group,deadline=deadline-1500)}
+            record=perform(label,sorted({m for _,m in group}),group,deadline=deadline-1500)
             result.append(record);write(out/f"receipt-{i//8:05d}.json",record)
         propositions=proposition_export(stage,out/"propositions",driver_dir,objects) if lane=="roots" and time.monotonic()+4500<deadline else {"status":"DEADLINE_OR_FRONTIER_SCOPE"}
     else:
@@ -275,7 +285,7 @@ def export(stage, stage_receipt, out, lane, groups):
             if time.monotonic()+600>=deadline-1200:
                 result.append({"batch":None,"status":"DEADLINE_NOT_RUN","modules":group})
             else:
-                result.append({"batch":label,**batch(stage,out/label,group,deadline=deadline-1200)})
+                result.append(perform(label,group,deadline=deadline-1200))
             write(out/f"receipt-{i//size:05d}.json",result[-1])
         built=sorted(m for b in result if b["status"] in {"COMPLETE","PARTIAL_TYPE_FAILURES"}
                      for m in b["modules"])
@@ -293,6 +303,7 @@ def export(stage, stage_receipt, out, lane, groups):
 def main():
     p=argparse.ArgumentParser();p.add_argument("stage",type=Path);p.add_argument("stage_receipt",type=Path)
     p.add_argument("out",type=Path);p.add_argument("lane");p.add_argument("--groups",type=int,default=4)
-    a=p.parse_args();export(a.stage,a.stage_receipt,a.out,a.lane,a.groups)
+    p.add_argument("--resume",type=Path,help="reparse completed batches from the same source/run/attempt; never reuse across epochs")
+    a=p.parse_args();export(a.stage,a.stage_receipt,a.out,a.lane,a.groups,a.resume)
 
 if __name__=="__main__":main()

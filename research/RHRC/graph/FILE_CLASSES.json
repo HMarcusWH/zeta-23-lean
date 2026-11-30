@@ -36,6 +36,54 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_overnight_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/provenance\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/recursive_provider\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/research_report\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/checkpoint\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/HISTORICAL_REOPENING\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/PREIMPORT_BASELINE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v4\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_overnight_exact_7",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_OVERNIGHT_SCOPE\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_repair_scope_validator",
       "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v3\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
