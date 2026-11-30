@@ -41,7 +41,7 @@ case "$phase" in
     ;;
   campaign)
     module=research.RHRC.integration.opica_round7_unified_compression.research_controller
-    args=("$stage" "$RUNNER_TEMP/result/frontier-source.json" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-execution" "$native" "$target")
+    args=("$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-execution" "$native" "$target")
     limit=9600
     ;;
   recompose)

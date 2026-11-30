@@ -62,6 +62,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -81,7 +83,7 @@ jobs:
             "$stage" "$RUNNER_TEMP/unused" "$RUNNER_TEMP/r7-preflight-build" calibration
           bash verification/opica-round7/isolated_worker.sh preflight "$stage"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -113,6 +115,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -131,9 +135,9 @@ jobs:
           pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.target_preflight \
-            "$stage" "$RUNNER_TEMP/result/frontier-source.json" "$RUNNER_TEMP/r7-target-preflight" "$PARTITION"
+            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-target-preflight" "$PARTITION"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -213,6 +217,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -231,9 +237,9 @@ jobs:
           pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
-            "$stage" "$RUNNER_TEMP/result/frontier-source.json" "$RUNNER_TEMP/r7-export" "$LANE"
+            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -263,6 +269,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -282,9 +290,9 @@ jobs:
           pin="$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/epoch.py"
           python -B "$pin" --out "$stage" --verify-pins
           python -B -m research.RHRC.integration.opica_round7_unified_compression.compiler_export \
-            "$stage" "$RUNNER_TEMP/result/frontier-source.json" "$RUNNER_TEMP/r7-export" "$LANE"
+            "$stage" "$RUNNER_TEMP/result/r7-stage.json" "$RUNNER_TEMP/r7-export" "$LANE"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -440,6 +448,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -461,7 +471,7 @@ jobs:
             "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-worker-build" "$TARGET"
           bash verification/opica-round7/isolated_worker.sh campaign "$stage" "$TARGET"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -546,6 +556,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -567,7 +579,7 @@ jobs:
             "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-worker-build" "$TARGET"
           bash verification/opica-round7/isolated_worker.sh campaign "$stage" "$TARGET"
           python -B "$pin" --out "$stage" --verify-pins
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -611,6 +623,8 @@ jobs:
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}
+      - name: Apply exact Round 7 compatibility successor
+        run: python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay apply "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -635,7 +649,7 @@ jobs:
           )
           python -B -m research.RHRC.integration.opica_round7_unified_compression.alternate \
             "$stage" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternate"
-          python -B verification/native-three-proof/frontier.py verify "$stage" "$RUNNER_TEMP/result" "$GITHUB_SHA"
+          python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
