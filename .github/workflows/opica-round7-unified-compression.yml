@@ -358,7 +358,7 @@ jobs:
           retention-days: 90
 
   launch:
-    needs: [contracts, msm-contracts]
+    needs: [contracts, msm-contracts, msm-intake]
     # Publishing authored code to the PR is not authority to spend the
     # overnight research budget. The maintainer must explicitly create this
     # exact-SHA launch ref after reviewing the preflight of the same commit.
@@ -371,6 +371,10 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-msm-intake-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-launch-corpus
       - name: Bind launch to exact source tree and campaign policy
         env:
           GH_TOKEN: ${{ github.token }}
@@ -379,7 +383,7 @@ jobs:
           test "$GITHUB_REF_NAME" = "run/opica-r7-$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard launch "$RUNNER_TEMP/LAUNCH_AUTHORIZATION.json"
-          python3 -B -m research.RHRC.integration.opica_round7_minimum_sufficient.launch authorize "$RUNNER_TEMP/MSM_LAUNCH_AUTHORIZATION.json" --inputs "$RUNNER_TEMP/LAUNCH_AUTHORIZATION.json"
+          python3 -B -m research.RHRC.integration.opica_round7_minimum_sufficient.launch authorize "$RUNNER_TEMP/MSM_LAUNCH_AUTHORIZATION.json" --inputs "$RUNNER_TEMP/LAUNCH_AUTHORIZATION.json" --corpus "$RUNNER_TEMP/msm-launch-corpus"
           python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
           git rev-parse HEAD 'HEAD^{tree}'
           sha256sum research/RHRC/integration/opica_round7_unified_compression/{PROFILE,TARGETS,SEARCH_BUDGETS,ACCEPTANCE}.json
@@ -1501,7 +1505,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Inventory pinned local and explicitly unavailable historical sources
+      - name: Inventory pinned local and owner-approved historical sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSM_CORPUS_ARTIFACT_ID: ${{ vars.MSM_CORPUS_ARTIFACT_ID }}
+          MSM_CORPUS_ARTIFACT_SHA256: ${{ vars.MSM_CORPUS_ARTIFACT_SHA256 }}
+          MSM_CORPUS_PUBLIC_APPROVAL: ${{ vars.MSM_CORPUS_PUBLIC_APPROVAL }}
         run: |
           set -euo pipefail
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.corpus "$RUNNER_TEMP/msm-intake"
@@ -1715,7 +1724,7 @@ jobs:
           retention-days: 90
 
   msm-discovery:
-    needs: [launch, discovery, msm-definition-export]
+    needs: [launch, discovery, msm-definition-export, msm-intake]
     if: (github.ref_name == format('run/opica-r7-{0}', github.sha))
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -1739,11 +1748,15 @@ jobs:
           pattern: round7-msm-definition-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/msm-exports
           merge-multiple: false
-      - name: Reconstruct shared graph twice and enumerate typed contacts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: round7-msm-intake-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msm-discovery-corpus
+      - name: Reconstruct shared graph twice and enumerate source-bound typed contacts
         run: |
           set -euo pipefail
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.compiler augment "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/msm-exports" "$RUNNER_TEMP/msm-shared"
-          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.requirements "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-discovery"
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.requirements "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-discovery" --corpus "$RUNNER_TEMP/msm-discovery-corpus"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse, hashlib
 from pathlib import Path
 from .policy import REPO, OPEN, read, policy_digest
+from .corpus_input_v2 import artifact_input,validate
+from ..opica_round7_unified_compression.launch_guard import run_identity
 from ..opica_round7_unified_compression.common import git, identity, load, require, safe_output, write, canonical, sha
 from ..opica_round7_unified_compression.transport import seal
 
@@ -20,27 +22,25 @@ def intake(out, external=None):
         if path in seen or kind!="blob" or not path.startswith(("research/RHRC/","docs/","papers/")):continue
         if not path.lower().endswith((".md",".json",".jsonl",".txt",".lean",".py",".tex",".yaml",".yml")):continue
         rows.append({"path":path,"blob":blob,"mode":mode,"status":"PINNED_GIT_OBJECT","authority":"SOURCE_INDEX_ONLY"})
-    provided={}
+    transport=None;manifest_sha=None;mappings=[];verified=[]
     if external is not None:
-        external=external.resolve()
-        manifest=load(external/"manifest.json")
-        for r in manifest["records"]:
-            require(r["id"] not in provided,"duplicate external id")
-            path=external/r["path"]
-            require(path.resolve().is_relative_to(external) and path.is_file() and not path.is_symlink(),"external path escape")
-            require(sha(path)==r["sha256"] and path.stat().st_size==r["size"],"external bytes differ")
-            provided[r["id"]]=r
-    ext=[]
-    for r in a["external"]:
-        x=provided.pop(r["id"],None)
-        if x is None:ext.append({**r,"status":"SOURCE_MISSING","authority":"NONE"})
-        else:
-            require(x["uri"]==r["uri"],"external URI mismatch")
-            ext.append({**r,"sha256":x["sha256"],"size":x["size"],"status":"OPERATOR_BYTES_VERIFIED","authority":"SOURCE_ONLY"})
-    require(not provided,"unreviewed external sources")
+        verified,mappings,manifest_sha=validate(external,a)
+        transport={"authority":"OPERATOR_LOCAL_INPUT","manifest_sha256":manifest_sha}
+    else:
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="msm-corpus-input-") as tmp:
+            packet,transport=artifact_input(Path(tmp)/"source")
+            if packet is not None:verified,mappings,manifest_sha=validate(packet,a)
+    supplied={r["id"]:r for r in verified}
+    ext=[supplied.get(r["id"],{**r,"status":"SOURCE_MISSING","authority":"NONE"}) for r in a["external"]]
+    write(out/"MSM_HISTORICAL_MAPPING.json",{"schema":"OPICA_MSM_HISTORICAL_SOURCE_MAP_V2",
+           **run_identity(),"policy_sha256":policy_digest(),"manifest_sha256":manifest_sha,
+           "records":mappings,"claims":OPEN})
     with (out/"MSM_SOURCE_CROSSWALK.jsonl").open("xb") as f:
         for r in rows:f.write(canonical(r))
-    write(out/"MSM_CORPUS.json",{"schema":"OPICA_MSM_CORPUS_V1",**identity(),"policy_sha256":policy_digest(),
+    write(out/"MSM_CORPUS.json",{"schema":"OPICA_MSM_CORPUS_V2",**run_identity(),"policy_sha256":policy_digest(),
+         "input_transport":transport,"manifest_sha256":manifest_sha,
+         "source_mapping_sha256":sha(out/"MSM_HISTORICAL_MAPPING.json"),
          "repository_count":len(rows),"pinned_anchor_count":len(a["repository"]),"external":ext,
          "status":"PASS_INVENTORY_ONLY","complete":all(r["status"]=="OPERATOR_BYTES_VERIFIED" for r in ext if r["required"]),"claims":OPEN})
     seal(out)

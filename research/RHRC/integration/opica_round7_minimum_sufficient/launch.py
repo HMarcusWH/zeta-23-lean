@@ -24,7 +24,9 @@ def summary(root,out):
         defs.append(q)
     require(defs[0]["types"]==defs[1]["types"] and defs[0]["graph_sha256"]==defs[1]["graph_sha256"],"independent target exports differ")
     corpus=root/"intake";verify(corpus);i=load(corpus/"MSM_CORPUS.json")
-    require(i["status"]=="PASS_INVENTORY_ONLY" and all(i[k]==v for k,v in identity().items()) and i["policy_sha256"]==policy_digest(),"MSM corpus mismatch")
+    require(i["schema"]=="OPICA_MSM_CORPUS_V2" and i["status"]=="PASS_INVENTORY_ONLY"
+            and all(i[k]==v for k,v in r.items()) and i["policy_sha256"]==policy_digest()
+            and i["source_mapping_sha256"]==sha(corpus/"MSM_HISTORICAL_MAPPING.json"),"MSM corpus mismatch")
     can=root/"canary";verify(can);v=load(can/"MSM_CANARY.json")
     require(v["status"]=="PASS_REAL_MSM_CANARY_ONLY" and v["capsule_equal"] is True and v["actual_forbidden_rejection"] is True
             and all(v["epoch"][k]==x for k,x in r.items()) and v["epoch"]["msm_scope"]=="canary","MSM real canary absent")
@@ -43,9 +45,10 @@ def summary(root,out):
         check_log(q/"comparator.log")
     write(out,{"schema":"OPICA_MSM_PREFLIGHT_V1",**r,"policy_sha256":policy_digest(),"jobs":jobs,
        "types":defs[0]["types"],"definition_graph_sha256":defs[0]["graph_sha256"],"canary_sha256":digest(v),
-       "corpus_complete":i["complete"],"status":"PASS_PREFLIGHT_ONLY","claims":OPEN})
+       "corpus_complete":i["complete"],"corpus_manifest_sha256":i["manifest_sha256"],
+       "corpus_input_transport":i["input_transport"],"status":"PASS_PREFLIGHT_ONLY","claims":OPEN})
 
-def authorize(base_launch,out):
+def authorize(base_launch,out,corpus_path):
     r=run_identity();base=load(base_launch)
     require(base["status"]=="PASS" and all(base[k]==v for k,v in r.items()),"base launch differs")
     run=base["canary_run"];attempt=base["canary_attempt"]
@@ -53,14 +56,23 @@ def authorize(base_launch,out):
     require(row["schema"]=="OPICA_MSM_PREFLIGHT_V1" and row["status"]=="PASS_PREFLIGHT_ONLY"
        and all(row[k]==v for k,v in identity().items()) and row["run"]==str(run) and row["attempt"]==str(attempt)
        and row["policy_sha256"]==policy_digest() and row["claims"]==OPEN,"MSM exact-head preflight differs")
+    require(row["corpus_complete"] is True and row["corpus_manifest_sha256"],"mandatory historical corpus not available in preflight")
+    verify(corpus_path);current=load(corpus_path/"MSM_CORPUS.json")
+    require(current["complete"] is True and all(current[k]==v for k,v in r.items())
+            and current["policy_sha256"]==policy_digest() and current["manifest_sha256"]==row["corpus_manifest_sha256"]
+            and current["input_transport"]==row["corpus_input_transport"]
+            and current["source_mapping_sha256"]==sha(corpus_path/"MSM_HISTORICAL_MAPPING.json"),
+            "campaign historical corpus differs from exact preflight")
     jobs=api(f"actions/runs/{run}/attempts/{attempt}/jobs?per_page=100")["jobs"]
     wanted={"msm-contracts","msm-intake","msm-canary","msm-canary-summary","msm-target-preflight (0)","msm-target-preflight (1)"}
     for name in wanted:require(sum(j["name"]==name and j["conclusion"]=="success" for j in jobs)==1,"MSM preflight job missing: "+name)
     write(out,{"schema":"OPICA_MSM_LAUNCH_V1",**r,"base_launch_sha256":sha(base_launch),"preflight_sha256":digest(row),
-       "policy_sha256":policy_digest(),"status":"PASS_AUTHORIZED_RESEARCH_ONLY","claims":OPEN})
+       "policy_sha256":policy_digest(),"corpus_manifest_sha256":current["manifest_sha256"],
+       "corpus_receipt_sha256":sha(corpus_path/"MSM_CORPUS.json"),
+       "status":"PASS_AUTHORIZED_RESEARCH_ONLY","claims":OPEN})
 
 if __name__=="__main__":
-    a=argparse.ArgumentParser();a.add_argument("mode",choices=["contracts","summary","authorize"]);a.add_argument("out",type=Path);a.add_argument("--inputs",type=Path);x=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("mode",choices=["contracts","summary","authorize"]);a.add_argument("out",type=Path);a.add_argument("--inputs",type=Path);a.add_argument("--corpus",type=Path);x=a.parse_args()
     if x.mode=="contracts":write(x.out,{**check_contract(),"run":run_identity()["run"],"attempt":run_identity()["attempt"]})
     elif x.mode=="summary":summary(x.inputs,x.out)
-    else:authorize(x.inputs,x.out)
+    else:authorize(x.inputs,x.out,x.corpus)
