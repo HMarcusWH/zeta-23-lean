@@ -1,0 +1,58 @@
+{
+  "schema": "OPICA_R7_MINIMUM_SUFFICIENT_V1",
+  "repo": "HMarcusWH/zeta-23-lean",
+  "predecessor": "d52df865885364e4bf600a32db618e9f573df4b5",
+  "predecessor_tree": "a109b1fd57d1d8d0d89712620071fc562061f66e",
+  "spec_predecessor": "e6cf01dc22f1eb93aa00176a295e0416160790c9",
+  "epochs": [
+    {
+      "id": "preimport-host",
+      "lean": "4.33.0-rc2",
+      "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+      "role": "Separate compiler census at pinned pre-import source ancestor; no cross-epoch identity",
+      "required": true
+    },
+    {
+      "id": "historical-host",
+      "lean": "4.33.0-rc2",
+      "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+      "role": "historical native host",
+      "required": true
+    },
+    {
+      "id": "compact-native",
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "role": "principal combined discovery environment",
+      "required": true
+    },
+    {
+      "id": "original-direct",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "role": "separate external supplier, resource gated",
+      "required": false
+    }
+  ],
+  "mandatory_epochs": [
+    "preimport-host",
+    "historical-host",
+    "compact-native"
+  ],
+  "optional_epochs": [
+    "original-direct"
+  ],
+  "source_policy": "ROUND7_MINIMUM_SUFFICIENT_V1_SCOPE",
+  "launch": "SHARED_V10_EXACT_HEAD",
+  "original_direct": "OPTIONAL_HISTORICAL_NO_IMPORT",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  }
+}

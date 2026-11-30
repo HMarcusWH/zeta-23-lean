@@ -1,0 +1,1584 @@
+{
+  "schema": "OPICA_MSM_ABLATION_V1",
+  "reference_root": "Zeta23.RHReference.riemannHypothesis_native_weighted_displacement",
+  "reference_id": "D3",
+  "caps": [
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      20
+    ],
+    [
+      1,
+      100
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "policies": [
+    "MARGINAL_COST",
+    "DIVERSE_INTERFACE",
+    "PRESSURE_POINT"
+  ],
+  "lanes": [
+    {
+      "id": "D3_RECONSTRUCTION",
+      "target": "msm-d3-reconstruction",
+      "root": "OPICAMSM.ResearchTargets.composed_rh",
+      "module": "R7Prop_MSM_composed_rh",
+      "scope": "CURRENT_COMBINED",
+      "independence": "D3_CALIBRATION_ONLY_AT_FULL_CAP",
+      "exclude": []
+    },
+    {
+      "id": "S1_SUPPLIER",
+      "target": "s1-independent-supplier",
+      "root": "OPICAMSM.ResearchTargets.independent_supplier",
+      "module": "R7Prop_MSM_independent_supplier",
+      "scope": "CURRENT_COMBINED",
+      "exclude": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ]
+    },
+    {
+      "id": "ALTERNATIVE_TERMINAL",
+      "target": "msm-alternative-terminal",
+      "root": "OPICAMSM.ResearchTargets.composed_rh",
+      "module": "R7Prop_MSM_composed_rh",
+      "scope": "CURRENT_COMBINED",
+      "exclude": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+        "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper"
+      ]
+    },
+    {
+      "id": "STRICT_N0",
+      "target": "msm-strict-n0",
+      "root": "OPICAMSM.ResearchTargets.composed_rh",
+      "module": "R7Prop_MSM_composed_rh",
+      "scope": "PREIMPORT_STRICT",
+      "exclude": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ]
+    },
+    {
+      "id": "RELAXED_N0_GLUE",
+      "target": "msm-relaxed-n0",
+      "root": "OPICAMSM.ResearchTargets.composed_rh",
+      "module": "R7Prop_MSM_composed_rh",
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE",
+      "exclude": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "d3_reconstruction-1_1-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": true,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_1-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": true,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_1-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": true,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-3_4-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-3_4-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-3_4-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_2-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_2-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_2-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_4-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_4-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_4-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_10-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_10-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_10-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_20-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_20-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_20-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_100-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_100-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-1_100-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-0_1-marginal_cost",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-0_1-diverse_interface",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "d3_reconstruction-0_1-pressure_point",
+      "lane": "D3_RECONSTRUCTION",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_1-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_1-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_1-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-3_4-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-3_4-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-3_4-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_2-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_2-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_2-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_4-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_4-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_4-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_10-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_10-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_10-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_20-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_20-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_20-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_100-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_100-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-1_100-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-0_1-marginal_cost",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-0_1-diverse_interface",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "s1_supplier-0_1-pressure_point",
+      "lane": "S1_SUPPLIER",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_1-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_1-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_1-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-3_4-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-3_4-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-3_4-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_2-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_2-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_2-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_4-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_4-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_4-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_10-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_10-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_10-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_20-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_20-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_20-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_100-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_100-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-1_100-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-0_1-marginal_cost",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-0_1-diverse_interface",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "alternative_terminal-0_1-pressure_point",
+      "lane": "ALTERNATIVE_TERMINAL",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "CURRENT_COMBINED"
+    },
+    {
+      "id": "strict_n0-1_1-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_1-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_1-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-3_4-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-3_4-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-3_4-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_2-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_2-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_2-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_4-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_4-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_4-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_10-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_10-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_10-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_20-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_20-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_20-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_100-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_100-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-1_100-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-0_1-marginal_cost",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-0_1-diverse_interface",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "strict_n0-0_1-pressure_point",
+      "lane": "STRICT_N0",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_STRICT"
+    },
+    {
+      "id": "relaxed_n0_glue-1_1-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_1-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_1-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-3_4-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-3_4-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-3_4-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_2-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_2-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_2-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_4-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_4-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_4-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_10-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_10-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_10-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_20-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_20-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_20-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_100-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_100-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-1_100-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-0_1-marginal_cost",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "MARGINAL_COST",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-0_1-diverse_interface",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "DIVERSE_INTERFACE",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    },
+    {
+      "id": "relaxed_n0_glue-0_1-pressure_point",
+      "lane": "RELAXED_N0_GLUE",
+      "cap": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "selection": "PRESSURE_POINT",
+      "mandatory": true,
+      "calibration": false,
+      "scope": "PREIMPORT_PLUS_ENUMERATED_GLUE"
+    }
+  ],
+  "relaxed_glue_modules": [
+    "Zeta23.OPICATerminal.DisplacementCore",
+    "Zeta23.ExceptionalZero.NontrivialZeroConversion",
+    "Zeta23.OPICATerminal.Analytic.Weighted.PrimeErrorSource",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedPoleData",
+    "Zeta23.OPICATerminal.Analytic.Weighted.WeightedGrowth",
+    "Zeta23.OPICATerminal.Analytic.PositiveEnergyWindow"
+  ],
+  "historical_projection_policy": "REQUIRE_ACTUAL_REELABORATION_AND_COMPARABLE_REFERENCE_BEFORE_SEARCH",
+  "arithmetic_budget": "UNIQUE_ALL_CHANNEL_CLOSURE_INCLUDING_TYPE_AND_PROVIDER_BODIES"
+}

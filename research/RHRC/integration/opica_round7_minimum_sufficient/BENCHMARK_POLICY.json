@@ -1,0 +1,47 @@
+{
+  "schema": "OPICA_MSM_BENCHMARK_V1",
+  "reference_systems": [
+    "PINNED_HISTORICAL_OPICA",
+    "V9",
+    "V10",
+    "MSM"
+  ],
+  "calibration": [
+    "weighted-upper",
+    "generalized-upper",
+    "principal-upper",
+    "weighted-upper-at",
+    "star-lower",
+    "star-upper"
+  ],
+  "held_out": [
+    "growth-invariant",
+    "regional-envelope",
+    "fixed-twist-cofinal",
+    "path-b-window",
+    "r001-bounded-profile",
+    "r002-transverse"
+  ],
+  "source": "V10_TARGETS_FROZEN",
+  "repetitions": 3,
+  "cache_modes": [
+    "COLD",
+    "WARM"
+  ],
+  "holdout_exclusions": "NO_GOLD_RECIPES_OR_REVERSE_DEPENDENCIES; HELDOUT TYPES FROZEN BEFORE SEARCH",
+  "required_metrics": [
+    "raw_closure",
+    "expanded_closure",
+    "arithmetic_closure",
+    "proof_dag_bytes",
+    "proof_dag_nodes",
+    "module_footprint",
+    "compile_ms",
+    "fresh_replay_ms",
+    "alternate_ms",
+    "peak_rss_bytes",
+    "disk_bytes",
+    "provider_construction_ms"
+  ],
+  "status": "PROPOSED_EXACT_TARGETS_REQUIRE_INDEPENDENT_PREFLIGHT"
+}

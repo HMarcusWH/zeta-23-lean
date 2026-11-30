@@ -1,0 +1,374 @@
+{
+  "schema": "OPICA_MSM_TEMPLATES_V1",
+  "templates": [
+    {
+      "template_id": "COFINAL_WINDOW",
+      "targets": [
+        "historical-cofinal-energy",
+        "s1-quantitative-confinement"
+      ],
+      "anchors": [
+        "M05",
+        "M07",
+        "M17"
+      ],
+      "telescope_guard": "same fixed source and eventual opposing lower",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "S1-N2",
+        "S1-N5"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "FIXED_POPULATION",
+      "targets": [
+        "s1-independent-supplier",
+        "s1-population-selection",
+        "s1-conditional-closure"
+      ],
+      "anchors": [
+        "M01",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "telescope_guard": "summability selection and fixed prime",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "S1-N2",
+        "S1-N3",
+        "S1-N7"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "POINTWISE_TO_MEAN",
+      "targets": [
+        "msm-mean-slope-spread",
+        "height-per-row"
+      ],
+      "anchors": [
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "telescope_guard": "exact normalized weights and actual mean consumer",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "MEAN_SPREAD"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "POINTWISE_TO_ENERGY",
+      "targets": [
+        "weighted-upper",
+        "native-weighted-cut"
+      ],
+      "anchors": [
+        "M01",
+        "M02",
+        "M08"
+      ],
+      "telescope_guard": "same source norm/window and exponent",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "S1-N4",
+        "S1-N5"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "LOCAL_PARAMETER_CONSTANT",
+      "targets": [
+        "s1-independent-supplier",
+        "fixed-twist-cofinal"
+      ],
+      "anchors": [
+        "M05",
+        "M07"
+      ],
+      "telescope_guard": "constant before all horizons",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "S1-N2",
+        "S1-N5"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "INVARIANT_PROJECTION",
+      "targets": [
+        "msm-minimal-spectral-transport",
+        "growth-invariant"
+      ],
+      "anchors": [
+        "M11",
+        "H19"
+      ],
+      "telescope_guard": "exact transport, spanning, full caller replay",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "SPECTRAL_MASK"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "CORE_COMPLEMENT",
+      "targets": [
+        "path-d-schur",
+        "r002-bulk-bridge"
+      ],
+      "anchors": [
+        "H01",
+        "H08"
+      ],
+      "telescope_guard": "complete forcing and complement costs",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "R002_BULK",
+        "SCHUR_LOSS"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "APPROXIMATE_TRANSPORT",
+      "targets": [
+        "path-b-damping",
+        "path-b-window",
+        "path-c-descent"
+      ],
+      "anchors": [
+        "H01",
+        "H12"
+      ],
+      "telescope_guard": "actual margin and matching errors",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "FINITE_LIMIT"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "DECOMPOSE_BUDGET",
+      "targets": [
+        "star-lower",
+        "star-upper",
+        "msm-common-integer-gcd"
+      ],
+      "anchors": [
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "telescope_guard": "full cancellation and signed budgets",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "GCD_EDGE",
+        "STAR_CANCEL"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    },
+    {
+      "template_id": "GENERALIZE_MOMENT",
+      "targets": [
+        "regional",
+        "generalized-upper",
+        "generic-envelope"
+      ],
+      "anchors": [
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "telescope_guard": "same actual energy with exact p,L domain",
+      "allowed_constructors": [
+        "forall",
+        "app",
+        "const",
+        "lam",
+        "let",
+        "sort",
+        "bvar",
+        "lit",
+        "proj"
+      ],
+      "parameter_domain": "EXACT_PREAPPROVED_TARGET_BODIES_ONLY",
+      "max_instances": 4,
+      "prerequisite_proofs": [
+        "IMPLICATION",
+        "SUPPLIER",
+        "ALL_RESIDUALS",
+        "FULL_COMPOSITION"
+      ],
+      "controls": [
+        "S1-N4",
+        "S1-N5"
+      ],
+      "failure_disposition": "OPEN_OR_SOURCE_MAPPING_REQUIRED"
+    }
+  ]
+}

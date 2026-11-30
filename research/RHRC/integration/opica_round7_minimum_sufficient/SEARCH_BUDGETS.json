@@ -1,0 +1,32 @@
+{
+  "schema": "OPICA_MSM_BUDGET_V1",
+  "search": {
+    "candidates": 16,
+    "term_nodes": 2048,
+    "term_depth": 64,
+    "heartbeats": 800000,
+    "wall_seconds": 120,
+    "output_bytes": 8388608,
+    "memory_bytes": 4294967296,
+    "disk_bytes": 4294967296
+  },
+  "maximum_candidate_menu": 96,
+  "maximum_attempts_per_target": 24,
+  "maximum_feedback_rounds": 3,
+  "max_templates": 10,
+  "max_instances_per_template": 4,
+  "max_new_goals_per_batch": 16,
+  "ablation_candidates": 4,
+  "ablation_attempts": 1,
+  "general_provider": {
+    "seconds": 7200,
+    "generations": 2,
+    "providers_per_generation": 4,
+    "targets_per_generation": 6
+  },
+  "maximum_alternate_candidates": 24,
+  "maximum_qualification_per_target": 4,
+  "qualification_seconds": 9000,
+  "benchmark_repetitions": 3,
+  "complete_search_claim": false
+}
