@@ -1,0 +1,95 @@
+"""Disk-backed, epoch-specific graph; all three dependency channels are retained."""
+from __future__ import annotations
+from collections import Counter
+from pathlib import Path
+import sqlite3
+from .common import canonical, loads, rows, require, validate_edges, EDGES, local, AXIOMS
+
+class Graph:
+    def __init__(self,path):
+        self.db=sqlite3.connect(path)
+        self.db.executescript("""
+        PRAGMA foreign_keys=ON;
+        CREATE TABLE node(name TEXT PRIMARY KEY,module TEXT NOT NULL,kind TEXT NOT NULL,
+            visible INTEGER NOT NULL,complete INTEGER NOT NULL,raw BLOB NOT NULL);
+        CREATE TABLE edge(src TEXT NOT NULL,dst TEXT NOT NULL,channel TEXT NOT NULL,multiplicity INTEGER NOT NULL,
+            PRIMARY KEY(src,dst,channel),FOREIGN KEY(src) REFERENCES node(name));
+        CREATE INDEX edge_dst ON edge(dst);
+        CREATE TABLE atlas(name TEXT PRIMARY KEY,module TEXT NOT NULL,type_hash TEXT NOT NULL,raw BLOB NOT NULL);
+        CREATE TABLE type_failure(name TEXT PRIMARY KEY,module TEXT NOT NULL,reason TEXT NOT NULL);
+        """)
+    def add_edges(self,path):
+        with self.db:
+            for row in rows(path):
+                validate_edges(row)
+                raw=canonical(row);name=row["name"]
+                found=self.db.execute("SELECT raw FROM node WHERE name=?",(name,)).fetchone()
+                if found:
+                    require(found[0]==raw,"conflicting same-epoch compiler identity: "+name)
+                    continue
+                self.db.execute("INSERT INTO node VALUES(?,?,?,?,?,?)",
+                    (name,row["module"],row["kind"],int(row["public"]),int(row["value_complete"]),raw))
+                for channel in EDGES:
+                    self.db.executemany("INSERT INTO edge VALUES(?,?,?,?)",
+                        ((name,dep,channel,n) for dep,n in Counter(row[channel]).items()))
+    def add_types(self,path):
+        from ..opica_composition.inventory import expression_hash,validate_telescope
+        with self.db:
+            for row in rows(path):
+                require(expression_hash(row["type_expression"])==row["type_sha256"],"atlas type hash differs")
+                validate_telescope(row["type_expression"],row["outer_telescope"])
+                name=row["name"];found=self.db.execute("SELECT module,type_hash FROM atlas WHERE name=?",(name,)).fetchone()
+                require(not found or found==(row["module"],row["type_sha256"]),"same-epoch type conflict: "+name)
+                if not found:
+                    self.db.execute("INSERT INTO atlas VALUES(?,?,?,?)",
+                                    (name,row["module"],row["type_sha256"],canonical(row)))
+    def add_failures(self,path):
+        with self.db:
+            for row in rows(path):
+                old=self.db.execute("SELECT module,reason FROM type_failure WHERE name=?",(row["name"],)).fetchone()
+                require(old is None or old==(row["module"],row["reason"]),"conflicting failed type row")
+                if old is None:
+                    self.db.execute("INSERT INTO type_failure VALUES(?,?,?)",(row["name"],row["module"],row["reason"]))
+    def statement(self,name):
+        row=self.db.execute("SELECT raw FROM atlas WHERE name=?",(name,)).fetchone()
+        return loads(row[0]) if row else None
+    def closure(self,root,channels=EDGES):
+        require(bool(channels) and set(channels)<=set(EDGES),"unknown edge channel")
+        require(self.db.execute("SELECT 1 FROM node WHERE name=?",(root,)).fetchone(),"missing proof root "+root)
+        marks=",".join("?" for _ in channels)
+        sql="WITH RECURSIVE reached(name) AS (SELECT ? UNION SELECT edge.dst FROM edge JOIN reached ON edge.src=reached.name WHERE edge.channel IN ("+marks+")) SELECT name FROM reached"
+        return {x[0] for x in self.db.execute(sql,(root,*channels))}
+    def missing(self):
+        return {x[0] for x in self.db.execute("SELECT DISTINCT edge.dst FROM edge LEFT JOIN node ON node.name=edge.dst WHERE node.name IS NULL")}
+    def reverse(self,roots):
+        with self.db:
+            self.db.execute("DROP TABLE IF EXISTS seed")
+            self.db.execute("CREATE TEMP TABLE seed(name TEXT PRIMARY KEY)")
+            self.db.executemany("INSERT OR IGNORE INTO seed VALUES(?)",((r,) for r in roots))
+            return {x[0] for x in self.db.execute("WITH RECURSIVE reached(name) AS (SELECT name FROM seed UNION SELECT edge.src FROM edge JOIN reached ON edge.dst=reached.name) SELECT name FROM reached")}
+    def excluded(self):
+        bad={n for n,k,c in self.db.execute("SELECT name,kind,complete FROM node") if not c or (k=="AXIOM" and n not in AXIOMS)}
+        return self.reverse(bad | self.missing())
+    def type_constants(self,name):
+        return {r[0] for r in self.db.execute("SELECT dst FROM edge WHERE src=? AND channel='type_refs'",(name,))}
+    def ranked_contacts(self,root,limit):
+        """Use indexed type-constant incidence, not quadratic all-pairs comparison."""
+        constants=self.type_constants(root)
+        if not constants:return []
+        with self.db:
+            self.db.execute("DROP TABLE IF EXISTS contact_seed")
+            self.db.execute("CREATE TEMP TABLE contact_seed(name TEXT PRIMARY KEY)")
+            self.db.executemany("INSERT INTO contact_seed VALUES(?)",((x,) for x in sorted(constants)))
+            return list(self.db.execute("""
+            SELECT n.name,n.module,COUNT(*) AS overlap
+            FROM contact_seed s JOIN edge e ON s.name=e.dst AND e.channel='type_refs'
+            JOIN node n ON e.src=n.name JOIN atlas a ON n.name=a.name
+            WHERE n.kind='THEOREM' AND n.visible=1 AND n.name<>?
+            GROUP BY n.name,n.module ORDER BY overlap DESC,n.name LIMIT ?
+            """,(root,limit)))
+    def coverage(self):
+        q=lambda s:self.db.execute(s).fetchone()[0]
+        return {"declarations":q("SELECT COUNT(*) FROM node"),"edges_by_channel":dict(self.db.execute("SELECT channel,SUM(multiplicity) FROM edge GROUP BY channel")),
+                "atlas":q("SELECT COUNT(*) FROM atlas"),"failed_type_exports":q("SELECT COUNT(*) FROM type_failure"),
+                "missing_dependency_nodes":len(self.missing()),
+                "uninspectable_values":q("SELECT COUNT(*) FROM node WHERE complete=0")}

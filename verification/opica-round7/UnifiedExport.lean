@@ -157,18 +157,18 @@ def exportRootClosure (requested : Array (String × String)) : CommandElabM Unit
     if needsValue c && value.isNone then throwError "uninspectable dependency {n}"
     let types := c.type.getUsedConstantsAsSet.toList
     let values := (value.map (·.getUsedConstantsAsSet.toList)).getD []
-    let structure := structural c
+    let structuralRefs := structural c
     let row := Json.mkObj [
       ("name", .str n.toString), ("module", .str m), ("kind", .str (kind c)),
       ("public", .bool (!(n.isInternal || isPrivateName n))),
       ("value_complete", .bool true), ("type_refs", names types),
-      ("value_refs", names values), ("structural_refs", names structure)]
+      ("value_refs", names values), ("structural_refs", names structuralRefs)]
     liftIO <| IO.println ("R7_EDGE\t" ++ row.compress)
-    for child in types ++ values ++ structure do
+    for child in types ++ values ++ structuralRefs do
       unless seen.contains child do
         seen := seen.insert child
         pending := pending.push child
   liftIO <| IO.println ("R7_ROOT_END\t" ++ (Json.mkObj [
-    ("roots", toJson requested), ("count", toJson pending.size)]).compress)
+    ("roots", .arr (requested.map (fun (n, m) => .arr #[.str n, .str m]))), ("count", toJson pending.size)]).compress)
 
 end OPICAUnifiedR7

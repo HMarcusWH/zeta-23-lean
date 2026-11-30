@@ -106,7 +106,7 @@ def parse_log(log, out, expected, root_lane):
 def batch(stage, out, modules, roots=None):
     out.mkdir()
     modules = checked_modules(modules)
-    if run(stage, ["lake", "build", *modules], out / "build.log", 3600):
+    if run(stage, ["lake", "build", *modules], out / "build.log", 12000 if roots is not None else 5400):
         return {"status": "BLOCKED_BUILD_OR_RESOURCE", "modules": modules}
     driver = out / "Driver.lean"
     with driver.open("x", encoding="utf-8") as s:
@@ -118,7 +118,7 @@ def batch(stage, out, modules, roots=None):
         else:
             s.write("run_cmd OPICAUnifiedR7.exportRootClosure #[" +
                     ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "]\n")
-    code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", 1800)
+    code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", 5400 if roots is not None else 2400)
     if code:
         return {"status":"BLOCKED_EXPORT_OR_RESOURCE", "modules":modules, "exit":code}
     parsed = parse_log(out / "compiler.log", out, modules if roots is None else roots, roots is not None)
