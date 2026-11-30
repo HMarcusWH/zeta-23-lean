@@ -117,6 +117,13 @@ def required_names(run,attempt):
     names|={"round7-alternate-"+str(i) for i in range(6)}|{"round7-early-qualified-"+str(i) for i in range(6)}
     names|={prefix+t for t in targets for prefix in ("round7-capsule-","round7-execution-","round7-worker-build-")}
     names|={prefix+t for t in early for prefix in ("round7-early-capsule-","round7-early-execution-","round7-early-worker-build-")}
+    if (HERE.parent/"opica_round7_minimum_sufficient/PROFILE.json").is_file():
+        names|={"round7-msm-contracts","round7-msm-launch-authorization","round7-msm-intake","round7-msm-graph",
+                "round7-msm-discovery","round7-msm-composition","round7-msm-exchange","round7-msm-harvest","round7-msm-combined"}
+        names|={"round7-msm-definition-"+str(i) for i in range(2)}
+        names|={"round7-msm-lanes-"+x for x in ("support","supplier","historical","calibration")}
+        names|={"round7-msm-ablation-"+str(i) for i in range(30)}
+        names|={"round7-msm-benchmark-"+str(i) for i in range(12)}
     return {n+suffix for n in names}
 
 def artifact_inventory(run):
