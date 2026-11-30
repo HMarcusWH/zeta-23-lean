@@ -90,6 +90,27 @@ class MSMContracts(unittest.TestCase):
         self.assertFalse(complete_search(wrong))
         wrong=copy.deepcopy(row);wrong["attempts"][0]["candidate"]={"id":"replacement"}
         self.assertFalse(complete_search(wrong))
+    def test_compatibility_overlay_preserves_exact_source_preimages(self):
+        from ..opica_round7_unified_compression.stage_overlay import POLICY,LEGACY_POLICY,replacement,blob
+        from ..opica_round7_unified_compression.common import REPO
+        p=load(POLICY);old=load(LEGACY_POLICY)
+        self.assertEqual(p["parent_blob"],blob(LEGACY_POLICY.read_bytes()))
+        self.assertEqual(p["rows"][:4],old["rows"])
+        self.assertEqual(len(p["rows"]),9)
+        for row in p["rows"]:
+            raw=(REPO/row["path"]).read_bytes()
+            self.assertEqual(blob(raw),row["before"])
+            self.assertEqual(blob(replacement(raw,row)),row["after"])
+            self.assertNotEqual(row["before"],row["after"])
+    def test_v3_scope_rejects_protected_changes(self):
+        from ..documentation_combined import round7_minimum_sufficient_scope_v3 as scope
+        regular=lambda v:("100644","blob",v*40)
+        authored={"math.lean":regular("1"),"generated.json":regular("2"),"repair.py":regular("3")}
+        current={**authored,scope.SELF:regular("4"),scope.POLICY:regular("5")}
+        self.assertEqual(scope.check_tree(authored,current,{"generated.json"}),set())
+        self.assertEqual(scope.check_tree(authored,{**current,"generated.json":regular("6")},{"generated.json"}),{"generated.json"})
+        with self.assertRaises(ValueError):scope.check_tree(authored,{**current,"math.lean":regular("6")},{"generated.json"})
+        with self.assertRaises(ValueError):scope.check_tree(authored,{k:v for k,v in current.items() if k!=scope.POLICY},{"generated.json"})
     def test_incomplete_implementation_cannot_authorize_long_run(self):
         from .launch import implementation_blockers
         blockers=implementation_blockers()
