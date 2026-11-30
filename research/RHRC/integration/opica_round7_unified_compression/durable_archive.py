@@ -171,7 +171,10 @@ def collect(run,attempt,store,store_id,morning,harvest,out):
     try:
         a=campaign[f"round7-launch-authorization-{run}-{attempt}"]
         authorization=read_small(store,a,"LAUNCH_AUTHORIZATION.json")
-        require(authorization["status"]=="PASS" and authorization["head"]==ident["head"] and authorization["tree"]==ident["tree"]
+        require(authorization["schema"]=="OPICA_R10_LAUNCH_AUTHORIZATION_V1"
+                and authorization["canonical"]["status"]=="PASS_EXACT_HEAD_CANONICAL_FRESHNESS"
+                and authorization["canonical"]["identity"]==ident
+                and authorization["status"]=="PASS" and authorization["head"]==ident["head"] and authorization["tree"]==ident["tree"]
                 and str(authorization["run"])==str(run) and str(authorization["attempt"])==str(attempt),"launch authorization differs")
         pre=int(authorization["canary_run"]);pa=int(authorization["canary_attempt"])
         pr=run_attempt(pre,pa,ident["head"])

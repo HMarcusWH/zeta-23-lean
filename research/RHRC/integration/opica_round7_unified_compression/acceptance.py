@@ -138,12 +138,9 @@ def evaluate(products,out,epoch,summary,disposition,legacy=None,canonical=None,a
     fresh=False
     if canonical and (canonical/"canonical-freshness.json").is_file():
         try:
-            from ..documentation_combined import merge_all_scope as scope
-            _,active,_=scope.baseline(REPO);r=load(canonical/"canonical-freshness.json")
-            fresh=(r["checked_commit"]==epoch["head"] and r["checked_tree"]==epoch["tree"] and
-                   r["candidate_regeneration"]==r["candidate_check"]==r["current_head_freshness"]=="PASS"
-                   and not r["changed_generated_paths"] and len(active)==77 and r["frozen_product_count"]==4
-                   and r["generated_sha256"]=={p:sha(REPO/p) for p in sorted(active)})
+            from .canonical_intake import require_fresh
+            r=require_fresh(canonical,{k:epoch[k] for k in ("head","tree")})
+            fresh=r["status"]=="PASS_EXACT_HEAD_CANONICAL_FRESHNESS"
         except (ValueError,OSError,KeyError,RuntimeError):fresh=False
     gate("LEGACY_FRESHNESS",fresh,"Exact-head generated-only candidate replay and current committed hashes",
          [canonical/"canonical-freshness.json"] if canonical else [])

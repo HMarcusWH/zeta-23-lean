@@ -76,7 +76,13 @@ def launch(out=None):
     wanted={"contracts","native-preflight","archive-canary","pipeline-canary","canary-summary"}|{"target-preflight ("+x+")" for x in PARTITIONS}
     for name in wanted:
         require(sum(j["name"]==name and j["conclusion"]=="success" for j in jobs)==1,"missing successful canary job: "+name)
-    if out is not None:write(out,{"schema":"OPICA_R8_LAUNCH_AUTHORIZATION_V1",**run_identity(),"canary_run":run["id"],"canary_attempt":run["run_attempt"],"canary_gate_sha256":digest(row),"RH":"OPEN","status":"PASS"})
+    import tempfile
+    from .canonical_intake import collect,require_fresh
+    with tempfile.TemporaryDirectory(prefix="r10-canonical-launch-") as tmp:
+        path=Path(tmp)/"evidence";collect(path);canonical=require_fresh(path,ident)
+    if out is not None:write(out,{"schema":"OPICA_R10_LAUNCH_AUTHORIZATION_V1",**run_identity(),
+        "canary_run":run["id"],"canary_attempt":run["run_attempt"],"canary_gate_sha256":digest(row),
+        "canonical":canonical,"RH":"OPEN","status":"PASS"})
     print("PASS_EXACT_HEAD_CANARY_AUTHORIZATION",ident,run["id"],run["run_attempt"])
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["contracts","attempt","gate","launch"]);p.add_argument("output",type=Path,nargs="?");p.add_argument("--receipts",type=Path)
