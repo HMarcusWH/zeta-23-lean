@@ -9,6 +9,7 @@ from pathlib import Path
 from .policy import REPO,OPEN,read,script,policy_digest,PROFILE,VERIFICATION
 from .compiler import register,cleanup_objects
 from .freeze import arithmetic_members
+from ..opica_round7_unified_compression.named_replay import check_named_replay
 from ..opica_round7_unified_compression.common import HERE as BASE,AXIOMS,EDGES,canonical,digest,load,loads,require,sha,write,rows
 from ..opica_round7_unified_compression.compiler_export import run,parse_log
 from ..opica_round7_unified_compression.research_controller import lean_json,full_closure,source as base_source
@@ -174,8 +175,9 @@ def materialize(stage,overlay,graph,plan,candidate,qualified,providers,work,dead
     body=source(f,candidate,providers,result_name=decl)
     a,m=stock(stage,work/"producer",body,deadline,module)
     b,n=stock(stage,work/"independent",body,deadline,module)
-    require(a==b and m==n and digest({**a,"name":"OpicaAttempt.result"})==qualified["compiler_result_sha256"]
-            and digest(sorted(m-{decl}))==qualified["membership_sha256"],"fresh named proof differs")
+    require(a==b and m==n and digest(sorted(m-{decl}))==qualified["membership_sha256"],"fresh named proof membership differs")
+    transport=check_named_replay(a,decl,qualified["compiler_result_sha256"],qualified["proof_sha256"],qualified["type_sha256"])
+    write(work/"NAMED_REPLAY_TRANSPORT.json",transport)
     request=work/(module+".lean")
     request.write_text(source(f,candidate,providers,result_name=decl,write_members=False),encoding="utf-8")
     register(stage,overlay,module,request)
@@ -200,6 +202,7 @@ def materialize(stage,overlay,graph,plan,candidate,qualified,providers,work,dead
             "type_sha256":qualified["type_sha256"],"proof_sha256":qualified["proof_sha256"],
             "membership_sha256":qualified["membership_sha256"],"receipt_sha256":digest(qualified),
             "source_sha256":sha(request),"epoch":f["epoch"],"frozen":f,"candidate":candidate,
+            "named_replay_transport":transport,
             "status":"QUALIFIED_MATERIALIZED","claims":OPEN}
     write(work/"PROVIDER.json",result);seal(work)
     return result

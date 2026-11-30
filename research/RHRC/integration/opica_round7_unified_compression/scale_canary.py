@@ -1,6 +1,7 @@
 """Actual retained arithmetic closure and Round4 support serialization canary."""
 import argparse,zipfile,time,hashlib
 from pathlib import Path
+from .receipt_catalog_v2 import effective_catalog
 from .common import HERE,load,require,sha,write,safe_output
 from .supplier_costs import propagate
 from ..opica_composition.canonical import canonical_bytes,load_bytes,ContractError
@@ -12,7 +13,7 @@ PRESSURE=("star_inequality","eventually_primeError_le_rpow","Data.integral_forms
 
 def check(history,support,out):
     out=safe_output(out);t=time.monotonic()
-    spec=next(r for r in load(HERE/"RECEIPTS.json")["artifacts"] if r["kind"]=="compact-common")
+    spec=next(r for r in effective_catalog()["artifacts"] if r["kind"]=="compact-common")
     path=history/(str(spec["id"])+".zip");require(sha(path)==spec["sha256"],"scale archive digest differs")
     import json
     with zipfile.ZipFile(path) as z,z.open("audit/Zeta23.RHReference.compact_literal_eventual_upper.edges.jsonl") as f:

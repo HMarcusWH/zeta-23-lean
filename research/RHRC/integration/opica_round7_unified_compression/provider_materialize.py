@@ -6,6 +6,7 @@ import time
 import json
 from .common import REPO,require,sha,digest,write
 from .provider_registry import provider_identity
+from .named_replay import check_named_replay
 from .recursive_provider import stock
 from .research_controller import source
 from .compiler_export import run,parse_log
@@ -18,10 +19,9 @@ def materialize(stage,overlay,graph,recipe,out,generation,deadline):
     a,mem=stock(stage,out/"producer",body,deadline,module)
     b,mem2=stock(stage,out/"independent",body,deadline,module)
     require(a==b and mem==mem2 and a["name"]==decl,"named provider independent replay differs")
-    original={**a,"name":"OpicaAttempt.result"}
-    require(digest(original)==recipe["compiler_result_sha256"] and expression_hash(a["proof_expression"])==recipe["proof_expression_sha256"]
-            and expression_hash(a["type_expression"])==recipe["type_sha256"] and digest(sorted(mem-{decl}))==recipe["membership_sha256"],
-            "materialized provider differs from qualified proof")
+    require(digest(sorted(mem-{decl}))==recipe["membership_sha256"],"materialized provider membership differs")
+    transport=check_named_replay(a,decl,recipe["compiler_result_sha256"],recipe["proof_expression_sha256"],recipe["type_sha256"])
+    write(out/"NAMED_REPLAY_TRANSPORT.json",transport)
     # Only freshly compiled objects from this worker are installed. Lake may
     # rebuild from the exact retained source; no old archive object is trusted.
     file=overlay/(module+".lean")
@@ -50,6 +50,7 @@ def materialize(stage,overlay,graph,recipe,out,generation,deadline):
         record={"id":pid,"module":module,"declaration":decl,"generation":generation,"recipe":recipe,
           "origin_target":recipe["origin_target"],"type_sha256":recipe["type_sha256"],"parents":parents,
           "status":"QUALIFIED_MATERIALIZED","source_sha256":sha(file),"fresh_stock_receipt_sha256":digest(a),
+          "named_replay_transport":transport,
           "expanded_closure_count":len(members)-len(parents)-1,"proof_acceptance":"EXACT_PROVIDER_ONLY","RH":"OPEN"}
         write(out/"PROVIDER.json",record)
         return record

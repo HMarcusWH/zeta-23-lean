@@ -15,6 +15,7 @@ import stat
 import subprocess
 import tempfile
 import zipfile
+from .receipt_catalog_v2 import effective_catalog
 from .common import HERE,REPO,identity,load,loads,require,sha,digest,write,safe_output
 from .transport import verify
 from .legacy_harvest import pages,api,REPOSITORY
@@ -191,7 +192,7 @@ def collect(run,attempt,store,store_id,morning,harvest,out):
         gate=next(r for r in rows if r["origin"]=="EXACT_PREFLIGHT" and r["name"]==f"round7-canary-gate-{pre}-{pa}")
         require(digest(read_small(store,gate,"CANARY_GATE.json"))==authorization["canary_gate_sha256"],"preflight gate differs")
     except (ValueError,OSError,KeyError,TypeError,StopIteration,subprocess.SubprocessError) as exc:errors.append({"stage":"preflight-archive","reason":str(exc)[:1500]})
-    for spec in load(HERE/"RECEIPTS.json")["artifacts"]:
+    for spec in effective_catalog()["artifacts"]:
         retain({**spec,"origin":"PINNED_HISTORICAL","attempt_scope":str(spec["attempt"])})
     # Preserve exact-head legacy artifacts as historical data. An artifact name
     # without attempt identity is not silently rebound to the latest attempt.
@@ -240,7 +241,7 @@ def validate_complete_inventory(r,store):
     by={x["name"]:x for x in campaign}
     require(required_names(run,attempt)<=by.keys(),"durable campaign denominator differs")
     historical=[x for x in r["objects"] if x["origin"]=="PINNED_HISTORICAL"]
-    wanted={x["id"]:(x["run"],x["head"],str(x["attempt"]),x["sha256"]) for x in load(HERE/"RECEIPTS.json")["artifacts"]}
+    wanted={x["id"]:(x["run"],x["head"],str(x["attempt"]),x["sha256"]) for x in effective_catalog()["artifacts"]}
     require(len(historical)==len(wanted) and
             {x["artifact"]:(x["run"],x["head"],x["attempt_scope"],x["sha256"]) for x in historical}==wanted,
             "historical durable pin denominator differs")

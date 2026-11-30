@@ -9,6 +9,7 @@ import shutil
 import stat
 import subprocess
 import zipfile
+from .receipt_catalog_v2 import effective_catalog
 from .common import HERE, REPO, load, loads, require, safe_output, sha, write, rows, AXIOMS, EDGES, validate_edges
 
 COMPACT_ROOTS = (
@@ -204,7 +205,16 @@ def gh_json(path):
 
 def collect(out):
     out=safe_output(out)
-    catalog=load(HERE/"RECEIPTS.json")
+    catalog=effective_catalog()
+    # Independently resolve producer Git objects; do not infer tree from archive spelling.
+    checked={}
+    for spec in catalog["artifacts"]:
+        h=spec["head"]
+        if h not in checked:
+            obj=gh_json("git/commits/"+h)
+            require(obj["sha"]==h,"historical commit identity differs")
+            checked[h]=obj["tree"]["sha"]
+        require(checked[h]==spec["tree"],"historical commit/tree pair differs")
     results=[]
     repo="HMarcusWH/zeta-23-lean"
     for spec in catalog["artifacts"]:
