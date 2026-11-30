@@ -144,7 +144,7 @@ def shared_core(graph,out):
 
 def discover(graph,epoch,selected=None):
     from .target_freeze import base_targets,freeze
-    from ..opica_composition.composition_search import retrieve
+    from .retrieval import retrieve
     from ..opica_composition.contracts import TargetSpec
     contacts=[];frontier=[];results=[]
     for target in base_targets():

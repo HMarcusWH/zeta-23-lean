@@ -257,4 +257,40 @@ class CIHistoryControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             scope.check_tree(authored,{**current,"production.lean":regular("5")},{"generated.json"})
 
+
+class GoalFirstControls(unittest.TestCase):
+    def test_goal_directed_conjunction_uses_both_donors(self):
+        from .retrieval import GoalFirst
+        from ..opica_composition.composition_search import _Fact
+        from ..opica_composition.contracts import SearchBudget
+        from ..opica_composition.proposals import used_constant_ids
+        c=lambda n:("const",n)
+        ap=lambda f,x:("app",f,x)
+        f=lambda mode,t,b:("forall",mode,t,b)
+        prop=("sort",)
+        P,Q=c("P"),c("Q")
+        # And.intro's actual telescope shape; two donors are facts.
+        intro=f("implicit",prop,f("implicit",prop,f("default",("bvar",1),
+              f("default",("bvar",1),ap(ap(c("And"),("bvar",3)),("bvar",2))))))
+        facts=[_Fact({"tag":"const","constant_id":h*64},c(n),t)
+               for h,n,t in [("a","And.intro",intro),("b","donor1",P),("c","donor2",Q)]]
+        s=GoalFirst(facts,SearchBudget(term_nodes=128,term_depth=12))
+        result=next(s.solve(ap(ap(c("And"),P),Q),()),None)
+        self.assertIsNotNone(result)
+        self.assertEqual(used_constant_ids(result[0].plan),{"a"*64,"b"*64,"c"*64})
+    def test_goal_first_does_not_invent_missing_donor(self):
+        from .retrieval import GoalFirst
+        from ..opica_composition.contracts import SearchBudget
+        s=GoalFirst([],SearchBudget(term_nodes=32))
+        self.assertEqual(list(s.solve(("const","unavailable"),())),[])
+    def test_v6_scope_preserves_protected_source(self):
+        from ..documentation_combined import round7_scope_v6 as scope
+        regular=lambda n:("100644","blob",n*40)
+        authored={"production.lean":regular("1"),"generated.json":regular("2")}
+        current={**authored,scope.SELF:regular("3"),scope.POLICY:regular("4")}
+        scope.check_tree(authored,current,{"generated.json"})
+        with self.assertRaises(ValueError):
+            scope.check_tree(authored,{**current,"production.lean":regular("5")},{"generated.json"})
+
 if __name__=="__main__":unittest.main()
+

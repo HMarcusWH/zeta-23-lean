@@ -36,6 +36,24 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_retrieval_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/retrieval\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_retrieval_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v6\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_retrieval_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_RETRIEVAL_SCOPE\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_hardened_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/resource_guard\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",

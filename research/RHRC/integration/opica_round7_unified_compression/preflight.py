@@ -76,7 +76,7 @@ def run(stage,out,tmpfs):
         from .dependency_graph import Graph
         from .transport import export_graph,reconstruct
         from ..opica_composition.contracts import TargetSpec,GrammarProfile,PER_ATTEMPT_GATES
-        from ..opica_composition.composition_search import retrieve
+        from .retrieval import retrieve
         from types import SimpleNamespace
         import time
         roots=[(t["declaration"],t["module"]) for t in table]

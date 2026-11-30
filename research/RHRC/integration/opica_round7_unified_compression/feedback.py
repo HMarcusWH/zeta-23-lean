@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from .common import require
 from ..opica_composition.contracts import TargetSpec, SearchBudget, GrammarProfile
 from ..opica_composition.proposals import used_constant_ids
-from ..opica_composition.composition_search import retrieve
+from .retrieval import retrieve
 
 def next_menu(frozen, inventory, grammar, budget, used, costs, seen, round_index):
     target=TargetSpec.from_dict(frozen["target"])

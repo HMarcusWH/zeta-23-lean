@@ -107,3 +107,14 @@ or budget-exhausted outcomes. The historical acceptance contracts and
 cross-epoch proof identity, the full original large-runner supplier, complete
 scientific interpretation and canonical regeneration remain separate gates.
 All added controls still require actual hosted execution; no claim is promoted.
+
+### V6 pre-launch retrieval repair
+
+Historical run 46334488493, job 141576266691, artifact 15342025126:
+manual cross-library compiler replay and forbidden-donor control executed;
+automatic retrieval returned zero candidates after 16384 search states and
+2201201 type-work units. The successor adds a bounded goal-first application
+lane ahead of the historical packet search, preserving qualified search
+contracts and exact automatic cross-library calibration. No hard-coded answer
+plan or relaxation of the compiler acceptance gate is used. Both lanes remain
+proposers, not proof authority. Hosted validation is still required.

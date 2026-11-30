@@ -1,6 +1,6 @@
 {
   "schema": "OPICA_R7_BUILD_CONTRACT_V1",
-  "source_policy": "ROUND7_HARDENED_SCOPE_V5",
+  "source_policy": "ROUND7_RETRIEVAL_SCOPE_V6",
   "entry_workflow": ".github/workflows/opica-round7-unified-compression.yml",
   "preflight": {
     "branch": "repair/post331-consolidation-20261130",
