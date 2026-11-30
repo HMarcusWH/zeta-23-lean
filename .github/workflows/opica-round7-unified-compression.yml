@@ -439,6 +439,7 @@ jobs:
           else
             mkdir -p "$RUNNER_TEMP/r7-morning"
             printf '%s\n' '# Round 7 incomplete: compiler or discovery products unavailable' 'RH OPEN. Inspect the upstream job results; no mathematical negative inferred.' > "$RUNNER_TEMP/r7-morning/MORNING_HANDOVER.md"
+            printf '%s\n' '{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","disposition":"PARTIAL_OR_BLOCKED_EXECUTION","release_acceptance":"OPEN","RH":"OPEN","reason":"DISCOVERY_PRODUCTS_UNAVAILABLE"}' > "$RUNNER_TEMP/r7-morning/CAMPAIGN_ACCEPTANCE.json"
           fi
           if ! test -f "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"; then
             printf '%s\n' "$UPSTREAM" > "$RUNNER_TEMP/r7-morning/UPSTREAM_JOB_STATUS.json"
@@ -453,3 +454,7 @@ jobs:
             ${{ runner.temp }}/r7-legacy-harvest/
           if-no-files-found: error
           retention-days: 90
+      - name: Require actual completed bounded campaign after evidence upload
+        if: always()
+        run: |
+          python -B -c 'from pathlib import Path; from research.RHRC.integration.opica_round7_unified_compression.harvest import bounded_gate; import os; bounded_gate(Path(os.environ["RUNNER_TEMP"])/"r7-morning")'

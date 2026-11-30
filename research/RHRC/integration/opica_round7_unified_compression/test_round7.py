@@ -86,11 +86,62 @@ class FeedbackControls(unittest.TestCase):
         from .feedback import next_menu
         from ..opica_composition.contracts import TargetSpec,SearchBudget,GrammarProfile,PER_ATTEMPT_GATES
         from types import SimpleNamespace
-        target=TargetSpec("fixture","Test.goal","Zeta23.Example","0"*64,{"a":"Test.fact"},
+        target=TargetSpec("fixture","Test.goal","Zeta23.Example","0"*64,{"a"*64:"Test.fact"},
              sorted(["propext","Classical.choice","Quot.sound"]),["Zeta23.Example"],
              list(PER_ATTEMPT_GATES),"type",["Test.goal"])
         frozen={"target":target.to_dict(),"expected_expression":{}}
         with self.assertRaisesRegex(ValueError,"escaped"):
-            next_menu(frozen,SimpleNamespace(statements=[]),GrammarProfile([],[]),SearchBudget(),{"x"},{},set(),0)
+            next_menu(frozen,SimpleNamespace(statements=[]),GrammarProfile([],[]),SearchBudget(),{"b"*64},{},set(),0)
+        plans, receipt = next_menu(frozen,SimpleNamespace(statements=[]),GrammarProfile([],[]),
+                                   SearchBudget(),{"a"*64},{},set(),0)
+        self.assertEqual(plans,[])
+        self.assertEqual(receipt["status"],"EMPTY_RESTRICTED_SUBMENU")
+
+class HarvestControls(unittest.TestCase):
+    def test_bounded_completion_is_not_release_acceptance(self):
+        from .harvest import execution_disposition
+        expected={"a","b"}
+        actual={"a":{"outcomes":[{"target":"a","status":"NO_MATCH_IN_GRAMMAR"}]},
+                "b":{"outcomes":[{"target":"b","status":"STOCK_REPLAY_COMPRESSED_CANDIDATE","candidate":"c"}]}}
+        qualified=[{"target":"b","candidate":"c"}]
+        self.assertEqual(execution_disposition(expected,actual,qualified)["disposition"],"COMPLETE_BOUNDED_EXECUTION")
+        self.assertEqual(execution_disposition(expected,actual,[])["alternate_unqualified"],1)
+        self.assertEqual(execution_disposition(expected,{"a":actual["a"]},[])["missing_lanes"],["b"])
+        blocked={"a":actual["a"],"b":{"outcomes":[{"target":"b","status":"BLOCKED_TARGET_EXPORT"}]}}
+        self.assertEqual(execution_disposition(expected,blocked,[])["disposition"],"PARTIAL_OR_BLOCKED_EXECUTION")
+        unknown={"a":actual["a"],"b":{"outcomes":[{"target":"b","status":"NOT_A_REAL_RESULT"}]}}
+        self.assertEqual(execution_disposition(expected,unknown,[])["disposition"],"PARTIAL_OR_BLOCKED_EXECUTION")
+        mixed={"a":actual["b"],"b":actual["b"]}
+        with self.assertRaisesRegex(ValueError,"outcome target"):
+            execution_disposition(expected,mixed,qualified)
+
+    def test_final_workflow_gate_rejects_partial_or_missing_receipts(self):
+        from .harvest import bounded_gate, REQUIRED_UPSTREAM
+        from .transport import seal
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)
+            with self.assertRaises((ValueError,OSError)):
+                bounded_gate(path)
+            write(path/"CAMPAIGN_ACCEPTANCE.json",{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1",
+                "disposition":"PARTIAL_OR_BLOCKED_EXECUTION","missing_lanes":["a"],
+                "blocked_outcomes":1,"alternate_unqualified":0,"release_acceptance":"OPEN","RH":"OPEN"})
+            write(path/"UPSTREAM_JOB_STATUS.json",{k:{"result":"success"} for k in REQUIRED_UPSTREAM})
+            seal(path)
+            with self.assertRaisesRegex(ValueError,"bounded execution incomplete"):
+                bounded_gate(path)
+
+class RepairScopeControls(unittest.TestCase):
+    def test_v3_scope_is_exact_and_rejects_downgrade(self):
+        from ..documentation_combined import round7_scope_v3 as scope
+        regular=lambda n:("100644","blob",n*40)
+        authored={"production.lean":regular("1"),"test.py":regular("2"),"generated.json":regular("3")}
+        current={**authored,scope.SELF:regular("4"),scope.POLICY:regular("5")}
+        scope.check_tree(authored,current,{"generated.json"})
+        scope.check_tree(authored,{**current,"generated.json":regular("6")},{"generated.json"})
+        for name in (scope.SELF,scope.POLICY,"production.lean"):
+            with self.subTest(name=name),self.assertRaises(ValueError):
+                scope.check_tree(authored,{k:v for k,v in current.items() if k!=name},{"generated.json"})
+        with self.assertRaises(ValueError):
+            scope.check_tree(authored,{**current,"test.py":regular("7")},{"generated.json"})
 
 if __name__=="__main__":unittest.main()

@@ -107,6 +107,13 @@ def shared_core(graph,out):
         triple=[sets[x] for x in ("P1","P2","P3")]
         both=set.intersection(*triple)
         result["common_I_II_III"]={"count":len(both),"shards":write_set(out,"common-I-II-III",both)}
+        result["exclusive_I_II_III"]={}
+        for k in ("P1","P2","P3"):
+            exclusive=sets[k]-set.union(*(sets[j] for j in ("P1","P2","P3") if j!=k))
+            result["exclusive_I_II_III"][k]={"count":len(exclusive),"shards":write_set(out,"exclusive-primary-"+k,exclusive)}
+        result["union_I_II_III_count"]=len(set.union(*triple))
+    result["terminal_comparison_scope"]={"complete_roots":sorted(sets),"missing_or_incomplete":sorted(set(TERMINALS)-set(sets))}
+    if set(sets)==set(TERMINALS):
         result["exclusive"]={}
         for k,s in sets.items():
             others=set.union(*(v for j,v in sets.items() if j!=k))

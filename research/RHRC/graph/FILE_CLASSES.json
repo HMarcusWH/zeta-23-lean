@@ -36,6 +36,18 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_repair_scope_validator",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v3\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_repair_scope_manifest",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_REPAIR_SCOPE\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_launch_exact_0",
       "pattern": "\\Averification/opica-round7/R7ResearchTargets\\.lean\\Z",
       "file_class": "RESEARCH_FIXTURE",

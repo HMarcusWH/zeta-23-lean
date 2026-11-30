@@ -65,3 +65,13 @@ See [historical scalar target consolidation](../opica_round4/arithmetic_frontier
 Preflight now checks actual compiler edge/type exports, lossless graph reconstruction, and automatic cross-library retrieval followed by stock kernel execution. An authored comparator syntax correction addresses the exact failed preflight of `bf187b03` (artifact 15337903467). Search feedback tries bounded smaller submenus of the same sealed target; no proof object is injected into another target without a separately qualified overlay. A different type or missing graph boundary never creates a compression claim.
 
 The launch runs two independent historical-host census partitions alongside the compact/native lanes. Their compiler objects and graph populations are not joined. The original direct source remains explicitly resource-gated. Morning evidence includes a complete canonical graph fingerprint comparison, execution disposition, and exact-head legacy workflow metadata; scientific regression authority still requires actual job evidence and the original acceptance scopes.
+
+### Repair successor
+
+The exact preflight contract fixture uses a valid SHA-256 constant identifier.
+The bounded campaign gate now fails after uploading evidence if a mandatory
+lane is missing, empty, blocked or not independently checked. A successful
+bounded gate is not release acceptance; original-source resource limits,
+scientific regression harvest, durable publication and canonical freshness
+remain separate. Primary-triple exclusivity is explicitly distinct from
+exclusivity among all six terminal/benchmark/fallback roots.
