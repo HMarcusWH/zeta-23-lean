@@ -36,6 +36,41 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "pattern": "^verification/opica-round7/R7ResearchTargets\\.lean$",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "pattern": "^research/RHRC/integration/opica_round7_unified_compression/feedback\\.py$",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "pattern": "^research/RHRC/integration/opica_round7_unified_compression/host_census\\.py$",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "pattern": "^research/RHRC/integration/opica_round7_unified_compression/legacy_harvest\\.py$",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "pattern": "^research/RHRC/integration/documentation_combined/round7_scope_v2\\.py$",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "pattern": "^research/RHRC/integration/documentation_combined/test_round7_scope_v2\\.py$",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "pattern": "^research/RHRC/integration/documentation_combined/ROUND7_LAUNCH_SCOPE\\.json$",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_ci_workflow",
       "pattern": "\\A(?:\\.github/workflows/opica-round7-unified-compression\\.yml)\\Z",
       "file_class": "CI_WORKFLOW",

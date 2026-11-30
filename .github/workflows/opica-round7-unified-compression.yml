@@ -40,6 +40,8 @@ jobs:
           python -O -B -m unittest research.RHRC.integration.opica_round7_unified_compression.test_round7
           python -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope
           python -O -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope
+          python -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope_v2
+          python -O -B -m unittest research.RHRC.integration.documentation_combined.test_round7_scope_v2
           python -B verification/native-three-proof/controls.py
           python -O -B verification/native-three-proof/controls.py
   native-preflight:
