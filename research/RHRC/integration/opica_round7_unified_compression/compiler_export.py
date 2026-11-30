@@ -126,7 +126,9 @@ def parse_log(log, out, expected, root_lane):
     require((types | failures) <= seen, "type result not in compiler census")
     if root_lane:
         require({tuple(x) for x in end["roots"]} == set(expected), "root request identity differs")
-        require(types | failures == set(expected), "root type inventory differs")
+        extras=[tuple(x) for x in end.get("extra_types",[])]
+        require(len(extras)==len(set(extras)) and not (set(extras)&set(expected)),"extra type denominator differs")
+        require(types | failures == set(expected)|set(extras), "root type inventory differs")
     else:
         require(set(end["modules"]) == set(expected) and end["with_types"] is True,
                 "compiler module request differs")
@@ -138,14 +140,16 @@ def parse_log(log, out, expected, root_lane):
     return {"declarations": n, "types": len(types), "type_failures": len(failures), "uninspectable_values": incomplete,
             "products": {p.name: sha(p) for p in (edge_path,type_path,fail_path)}}
 
-def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False):
+def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False, frontier_types=0):
     out.mkdir()
-    modules = checked_modules(modules)
+    if calibration and "Calibration" in modules:
+        modules=checked_modules([m for m in modules if m!="Calibration"])+["Calibration"]
+    else:modules=checked_modules(modules)
     def cap(limit,reserve=60):
         return limit if deadline is None else min(limit,max(1,int(deadline-time.monotonic()-reserve)))
     if deadline is not None and deadline-time.monotonic()<120:
         return {"status":"DEADLINE_NOT_RUN","modules":modules}
-    if run(stage, ["lake", "build", *modules], out / "build.log", cap(12000 if roots is not None else 5400,120)):
+    if run(stage, ["lake", "build", *[m for m in modules if m!="Calibration"]], out / "build.log", cap(12000 if roots is not None else 5400,120)):
         return {"status": "BLOCKED_BUILD_OR_RESOURCE", "modules": modules}
     driver = out / "Driver.lean"
     with driver.open("x", encoding="utf-8") as s:
@@ -156,7 +160,9 @@ def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False):
             s.write("run_cmd OPICAUnifiedR7.exportModules #[" + ", ".join(json.dumps(m) for m in modules) + "] true\n")
         else:
             s.write("run_cmd OPICAUnifiedR7.exportRootClosure #[" +
-                    ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "]" + (" true" if calibration else "") + "\n")
+                    ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "] " + ("true" if calibration else "false") + " #[" +
+                    ", ".join(json.dumps(n) for n in (load(HERE/"LOGICAL_SUPPORT.json")["names"] if frontier_types else []))+
+                    "] "+str(frontier_types)+"\n")
     code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", cap(5400 if roots is not None else 2400))
     if code:
         return {"status":"BLOCKED_EXPORT_OR_RESOURCE", "modules":modules, "exit":code}
@@ -274,7 +280,7 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
     def perform(label,modules,roots=None,*,deadline):
         saved=recover(prior,out/label,label,modules,roots) if prior else None
         if saved is not None:return saved
-        result={"batch":label,**batch(stage,out/label,modules,roots,deadline=deadline)}
+        result={"batch":label,**batch(stage,out/label,modules,roots,deadline=deadline,frontier_types=(128 if lane=="frontier" else 32) if roots is not None else 0)}
         if roots is not None:result["requested_roots"]=[list(x) for x in roots]
         log=out/label/"compiler.log"
         if log.is_file():result["compiler_log_sha256"]=sha(log)

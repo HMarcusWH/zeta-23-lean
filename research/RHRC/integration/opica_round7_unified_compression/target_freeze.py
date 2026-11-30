@@ -28,6 +28,17 @@ def freeze(graph,epoch,target):
     require(set(expected["axioms"])<=AXIOMS,"target baseline has unadmitted axiom")
     forbidden=forbidden_names(graph)|{root,target["exclude_supplier"],*target.get("exclude_suppliers",[])}
     exclusions=graph.excluded()|graph.reverse(forbidden)
+    baseline=graph.closure(root) if kind=="type" else set()
+    supplier_checks=[]
+    for name in sorted({target["exclude_supplier"],*target.get("exclude_suppliers",[])}):
+        origin=graph.origin(name)
+        supplier_checks.append({"name":name,"origin":list(origin) if origin else None,"in_baseline":name in baseline,
+                                "direct_value":name in graph.value_contacts(root) if kind=="type" else None,
+                                "disposition":"RESOLVED" if origin else "NOT_EXPORTED_OR_MISSPELLED"})
+    # A missing cut is not a mathematical exclusion. Allow explicitly labelled
+    # policy-only exclusions without claiming that the baseline used them.
+    if kind=="type" and target.get("require_baseline_supplier",False):
+        require(all(x["origin"] is not None and x["in_baseline"] for x in supplier_checks),"unresolved baseline supplier")
     config=load(HERE/"SEARCH_BUDGETS.json")
     contacts,admitted,reduction=select(graph,root,exclusions,config["maximum_candidate_menu"],kind=kind,
         preferred=graph.value_contacts(root) if kind=="type" else ())
@@ -44,7 +55,7 @@ def freeze(graph,epoch,target):
             "target":spec.to_dict(),"constant_table":table,"budget":budget.to_dict(),
             "expected_expression":expected["type_expression"],"statement_digest":digest(expected),
             "eligibility":"FROZEN_BY_REVIEWED_POLICY_REQUIRES_COMPILER_TYPE_REPLAY",
-            "reduction":reduction,"comparison":"BASELINE_RECONSTRUCTION" if kind=="type" else "NEW_PROPOSITION_NO_BASELINE"}
+            "reduction":reduction,"supplier_checks":supplier_checks,"comparison":"BASELINE_RECONSTRUCTION" if kind=="type" else "NEW_PROPOSITION_NO_BASELINE"}
     statements=[{"declaration":r["name"],"module":r["module"],"type_expression":r["type_expression"],
                  "type_sha256":r["type_sha256"]} for r in admitted]
     return record,SimpleNamespace(statements=statements),grammar,budget,contacts,route(root,target,contacts,graph)

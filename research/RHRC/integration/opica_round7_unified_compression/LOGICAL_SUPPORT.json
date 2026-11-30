@@ -1,0 +1,15 @@
+{
+  "schema": "OPICA_R7_LOGICAL_SUPPORT_V1",
+  "names": [
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Iff.mp",
+    "Iff.mpr",
+    "Or.inl",
+    "Or.inr",
+    "Exists.intro",
+    "Eq.trans",
+    "Eq.symm"
+  ]
+}

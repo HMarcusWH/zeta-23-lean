@@ -103,11 +103,31 @@ def retrieve(inventory,target,grammar,budget,expected_expression,statements=(),p
     if left>0 and states_left>0 and len(candidates)<budget.candidates:
         rest=replace(budget,wall_seconds=left,cpu_seconds=min(budget.cpu_seconds,left),
                      term_nodes=states_left,candidates=budget.candidates)
-        extra,complete,fallback=core.retrieve(inventory,target,grammar,rest,expected_expression,statements,proof_constants)
-        for row in extra:
-            if row["action_id"] in seen:continue
-            if len(candidates)>=budget.candidates:complete=False;break
-            seen.add(row["action_id"]);candidates.append(row)
+        guard2={"used":0,"maximum":max(1,total_work-guard["used"]),"deadline":start+budget.wall_seconds}
+        token2=core._WORK.set(guard2);second=None;second_stopped=False;second_count=0
+        try:
+            constants=[core._Fact({"tag":"const","constant_id":cid},("const",name),
+                core.decode(rows[name]["type_expression"],proof_constants=proofs))
+                for cid,name in sorted(target.allowed_constants.items()) if name in rows]
+            ty=core.decode(expected_expression,proof_constants=proofs);locals_=[]
+            while ty[0]=="forall":
+                slot=len(locals_);local=core._Fact({"tag":"local","binder_slot":slot},("local",slot),ty[2])
+                locals_.append(local);ty=core.instantiate(ty[3],local.term)
+            second=core._Search(constants,rest)
+            for fact,_ in second.solve(ty,tuple(locals_)):
+                try:validate_plan(fact.plan,budget)
+                except ContractError:second_stopped=True;continue
+                key=digest(fact.plan,domain="OPICA_BOUNDED_COMPOSITION_PLAN_V1")
+                if key in seen:continue
+                seen.add(key);second_count+=1
+                candidates.append({"action_id":key,"declaration":None,"term_plan":fact.plan,
+                    "scientific_scope":"R7_BOUNDED_PACKET_RETRIEVAL_NOT_PROOF"})
+                if len(candidates)>=budget.candidates:second_stopped=True;break
+        except (core._ResourceStop,RecursionError):second_stopped=True
+        finally:core._WORK.reset(token2)
+        complete=not (second_stopped or second is None or second.exhausted)
+        fallback={"states":second.states if second else None,"type_work_units":guard2["used"],
+                  "candidates":second_count,"stopping_reason":"SEARCH_MENU_ENUMERATED" if complete else "RESOURCE_EXHAUSTED"}
     return candidates,complete,{"algorithm":"R7_GOAL_FIRST_THEN_HISTORICAL_PACKETS_V1",
         "goal_first":quick,"historical":fallback,"target_sha256":target.expected_type_hash,
         "stopping_reason":"SEARCH_MENU_ENUMERATED" if complete else "RESOURCE_EXHAUSTED",

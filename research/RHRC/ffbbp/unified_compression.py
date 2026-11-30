@@ -32,7 +32,9 @@ def select(graph,root,excluded,limit,*,kind="type",preferred=()):
     contacts=[];by_family=defaultdict(list);fibers=defaultdict(list)
     candidates={n:(n,m,s) for family_ in ("native","arithmetic","direct")
                 for n,m,s in graph.ranked_contacts(root,limit*8,family=family_,constants=constants)}
-    preferred=set(preferred)
+    from research.RHRC.integration.opica_round7_unified_compression.common import HERE,load
+    support=set(load(HERE/"LOGICAL_SUPPORT.json")["names"])
+    preferred=set(preferred)|support
     # Explicit value children from the actual theorem body get a separate
     # retrieval lane; similarity alone can miss the load-bearing arithmetic.
     for n in sorted(preferred):
@@ -41,7 +43,7 @@ def select(graph,root,excluded,limit,*,kind="type",preferred=()):
             candidates.setdefault(n,(n,r["module"],0))
     for name,module,overlap in sorted(candidates.values(),key=lambda x:(x[0] not in preferred,-x[2],x[0])):
         row=graph.statement(name)
-        allowed=local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))
+        allowed=(local(module) and not module.startswith(("Zeta23.RHRC.","Zeta23.OPICANativeTerminal."))) or name in support
         eligible=allowed and name not in excluded and row is not None and set(row["axioms"])<=AXIOMS
         if eligible:
             try:lean_name(name);lean_name(module)
@@ -57,7 +59,7 @@ def select(graph,root,excluded,limit,*,kind="type",preferred=()):
     # Stratified interleaving guarantees that available donor/native contacts
     # are not entirely displaced by generic high-frequency native constants.
     admitted=[];used=set()
-    strata=[by_family[k] for k in ("arithmetic","native","direct")]
+    strata=[by_family[k] for k in ("arithmetic","native","direct","external")]
     for i in range(max((len(s) for s in strata),default=0)):
         for s in strata:
             if i<len(s) and len(admitted)<limit:

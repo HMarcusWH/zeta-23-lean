@@ -123,7 +123,8 @@ def exportModules (modules : Array String) (withTypes : Bool) : CommandElabM Uni
 
 /-- Complete transitive closure for a frozen root population, including standard
 library declarations. The pending set is shared across all roots. -/
-def exportRootClosure (requested : Array (String × String)) (calibration : Bool := false) : CommandElabM Unit := do
+def exportRootClosure (requested : Array (String × String)) (calibration : Bool := false)
+    (support : Array String := #[]) (extraLimit : Nat := 0) : CommandElabM Unit := do
   let env := (← getEnv).setExporting false
   let mut index : Std.HashMap (String × String) (Array Name) := {}
   let mut keys : Std.HashSet (String × String) := {}
@@ -138,6 +139,9 @@ def exportRootClosure (requested : Array (String × String)) (calibration : Bool
         index := index.insert key ((index.getD key #[]).push n)
   let mut pending : Array Name := #[]
   let mut seen : NameSet := {}
+  let mut typed : NameSet := {}
+  let mut extras : Array (String × String) := #[]
+  let mut preferred : NameSet := {}
   for (n, m) in requested do
     let candidates := index.getD (n, m) #[]
     unless candidates.size == 1 do throwError "missing or ambiguous root {n}"
@@ -148,6 +152,36 @@ def exportRootClosure (requested : Array (String × String)) (calibration : Bool
     pending := pending.push root
     seen := seen.insert root
     emitType root c m
+    typed := typed.insert root
+    if let some v := c.value? (allowOpaque := true) then
+      for child in v.getUsedConstantsAsSet.toList do
+        preferred := preferred.insert child
+  for (n,c) in env.constants do
+    if support.contains n.toString && !typed.contains n then
+      let some m := origin env n | throwError "logical support origin missing"
+      emitType n c m
+      extras := extras.push (n.toString,m)
+      typed := typed.insert n
+      unless seen.contains n do
+        seen := seen.insert n
+        pending := pending.push n
+  unless support.all (fun s => extras.any (fun r => r.1 == s) || requested.any (fun r => r.1 == s)) do
+    throwError "missing reviewed logical support"
+  let candidates := preferred.toList.toArray.qsort (fun a b => a.toString < b.toString)
+  let mut nativeCount := 0
+  let mut arithmeticCount := 0
+  for n in candidates do
+    if typed.contains n || n.isInternal || isPrivateName n then continue
+    let some c := env.find? n | continue
+    let some m := origin env n | continue
+    if kind c != "THEOREM" then continue
+    let native := m.startsWith "Zeta23."
+    let arithmetic := m.startsWith "Zeta23Arithmetic."
+    unless (native && nativeCount < extraLimit) || (arithmetic && arithmeticCount < extraLimit) do continue
+    if native then nativeCount := nativeCount + 1 else arithmeticCount := arithmeticCount + 1
+    emitType n c m
+    extras := extras.push (n.toString,m)
+    typed := typed.insert n
   let mut i := 0
   while i < pending.size do
     let n := pending[i]!
@@ -170,7 +204,8 @@ def exportRootClosure (requested : Array (String × String)) (calibration : Bool
         seen := seen.insert child
         pending := pending.push child
   liftIO <| IO.println ("R7_ROOT_END\t" ++ (Json.mkObj [
-    ("roots", .arr (requested.map (fun (n, m) => .arr #[.str n, .str m]))), ("count", toJson pending.size)]).compress)
+    ("roots", .arr (requested.map (fun (n, m) => .arr #[.str n, .str m]))),
+    ("extra_types", toJson extras), ("count", toJson pending.size)]).compress)
 
 /-- Expand every dependency of every declaration in the independently selected
 module population. No theorem-type claim is made for external boundary rows.
