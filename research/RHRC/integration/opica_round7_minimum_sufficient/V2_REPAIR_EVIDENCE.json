@@ -1,0 +1,67 @@
+{
+  "schema": "OPICA_MSM_V2_REPAIR_EVIDENCE_V1",
+  "predecessor": {
+    "head": "760ea35ccf042a603c209d2999cdd1e2633329fe",
+    "tree": "df19a968bfbeb44b459f96cb5bf403c0606076f8"
+  },
+  "authority": "AUTHORED_REPAIR_ONLY_NOT_COMPILER_QUALIFICATION",
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  },
+  "observed": [
+    {
+      "workflow_run": 46458364124,
+      "gate": "archive-canary",
+      "disposition": "FIVE_HISTORICAL_TREE_PIN_ERRORS",
+      "historical_head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+      "incorrect_tree": "407055394277264c2a804ba42c2413fc375acea87",
+      "actual_tree": "407055394277264c2a804ba42c2413fc375cea87",
+      "repair": "ADDITIVE_PIN_CORRECTION_VALIDATE_ORIGINAL_ARTIFACT_BYTES"
+    },
+    {
+      "workflow_run": 46458364124,
+      "gate": "msm-canary",
+      "job": 142052316606,
+      "artifact": 15409165137,
+      "artifact_sha256": "03dedb6b21e7f00c23f2db2740043093eda341314841a445a67f5434036a6c6f",
+      "disposition": "QUALIFIED_CONSUMER_NAMED_REELABORATION_BINDER_HYGIENE_MISMATCH",
+      "consumer_type_sha256": "298928f05ccd4c9bc62f739447c3cd7ae54ec90a574dbb51e106fe432e105ba1",
+      "anonymous_compiler_result_sha256": "575faa1b01d2dd1393b1b6ed9dfbfb286821cb502ef7978d85cc74019d0d95c7",
+      "repair": "EXACT_BINDER_MODULE_TRANSPORT_ONLY",
+      "local_evidence": "ORIGINAL_RAW_RECORD_RECONSTRUCTED_AT_ONE_BINDER_NODE; FRESH_COMPILER_REPLAY_REQUIRED"
+    },
+    {
+      "workflow_run": 46458374179,
+      "job": 141992390378,
+      "artifact": 15407551310,
+      "artifact_sha256": "714618287fbce90bf6ecb72b7b4d400c6aa8b0bd41092c347d713a90289ae29a",
+      "disposition": "25_STALE_GENERATED_PRODUCTS",
+      "repair": "REGENERATE_AFTER_FINAL_AUTHORED_SEAL_NOT_REUSE_OLD_PATCH"
+    }
+  ],
+  "authored_repairs": [
+    "historical receipt intake, scale canary and durable archive share the effective immutable correction",
+    "named provider fresh stock replay and independent receipt consumer compare exact reconstructed original",
+    "source-bound external corpus transport and reviewed source locator digest binding",
+    "exact-head launch rejects absent or mismatched corpus",
+    "current and projected ablation scopes separately classified; actual dependency membership independently checked",
+    "negative outcomes distinguished from incomplete or resource-limited search",
+    "combined execution completeness gate fails closed after evidence upload",
+    "observed MSM benchmark measurements and explicit missing values",
+    "regression cases for malformed pins, binder hygiene, bounded negatives and path escape"
+  ],
+  "remaining_blockers": [
+    "OWNER_APPROVED_EXTERNAL_CORPUS_PACKET_NOT_PROVISIONED; NO_PRIVATE_SOURCE_PUBLICATION",
+    "MANDATORY_HISTORICAL_LEAD_MAPPINGS_AND_UNAUTHORED_TARGET_BODIES_OPEN",
+    "216_HISTORICAL_V9_V10_BENCHMARK_REPLAYS_NOT_IMPLEMENTED; REMAIN_BLOCKED",
+    "FULL_BENCHMARK_RESOURCE_METRICS_INCOMPLETE",
+    "INDEPENDENT_MSM_EXCHANGE_WAVE_AND_HISTORICAL_CONTROL_REPLAY_COMPLETION_GATES_OPEN",
+    "FULL_MSM_CHECKPOINT_RESUME_NOT_IMPLEMENTED",
+    "SUCCESSOR_FRESH_PREFLIGHT_AND_CANONICAL_FRESHNESS_NOT_ESTABLISHED",
+    "FINAL_SCIENTIFIC_EXTRACTION_DURABLE_EVIDENCE_AND_POST_GREEN_REVIEW_REQUIRED"
+  ],
+  "launch": "NOT_AUTHORIZED",
+  "math": "NO_LEAN_SOURCE_CHANGES"
+}

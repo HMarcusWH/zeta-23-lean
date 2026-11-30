@@ -9,7 +9,7 @@ PROFILE="OPICA_R7_MINIMUM_SUFFICIENT_V1"
 VERIFICATION=REPO/"verification/opica-round7-minimum-sufficient"
 OPEN={"RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
 POLICY_FILES=("PROFILE.json","TARGETS.json","SEARCH_BUDGETS.json","INTERFACE_TEMPLATES.json",
-              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json")
+              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json","V2_REPAIR_EVIDENCE.json")
 
 def read(name):
     require(name in POLICY_FILES,"unreviewed MSM policy path")

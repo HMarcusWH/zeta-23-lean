@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # V2 repair is identified by its immutable first commit, not a removable marker.
+    msm_v2_anchor = "5c01f500a620b416436be860cea1b20e6b74e56b"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v2_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v2 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v2_anchor,head])
+        require(msm_v2.returncode in (0,1),"Cannot authenticate MSM V2 ancestry")
+        if msm_v2.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v2
+            return round7_minimum_sufficient_scope_v2.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V2_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V2 marker")
     # MSM is an additive audited successor; it cannot downgrade to V10.
     msm_anchor = "2458350c07f7d8fc6c15dddc7e4a129b2171f446"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)

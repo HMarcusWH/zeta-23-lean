@@ -1702,6 +1702,54 @@
       "pattern": "\\A(?:verification/opica\\-native\\-terminal/admission\\.py|verification/opica\\-native\\-terminal/checker\\-preflight\\.sh|verification/opica\\-native\\-terminal/compare\\.py|verification/opica\\-native\\-terminal/compare_type_surfaces\\.py|verification/opica\\-native\\-terminal/compatibility_scan\\.py|verification/opica\\-native\\-terminal/epoch\\.py|verification/opica\\-native\\-terminal/extract_all\\.py|verification/opica\\-native\\-terminal/historical\\.sh|verification/opica\\-native\\-terminal/port\\.py|verification/opica\\-native\\-terminal/receipts\\.py|verification/opica\\-native\\-terminal/run\\.sh|verification/opica\\-native\\-terminal/stage_controls\\.py|verification/opica\\-strict\\-step4/compare\\.py|verification/opica\\-strict\\-step4/run\\.sh|verification/opica\\-strict\\-step4/stage\\.py)\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
       "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_MINIMUM_SUFFICIENT_V2_SCOPE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_minimum_sufficient_scope_v2\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/V2_REPAIR_EVIDENCE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/corpus_input_v2\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/dispositions_v2\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/evidence_v2\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/named_replay\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v2_exact_7",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/receipt_catalog_v2\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
     }
   ]
 }
