@@ -1,11 +1,11 @@
 """Independent accounting of actual MSM artifacts, including every absent lane."""
 from __future__ import annotations
-import argparse,os
+import argparse,os,shutil
 from pathlib import Path
 from .policy import OPEN,read,targets,policy_digest,check_contract
 from .benchmark import trial_keys
 from .dispositions_v2 import complete_search,summarize
-from .evidence_v2 import verify_attempts,reference_measure,cell_disposition
+from .evidence_v2 import verify_attempts,reference_measure,cell_disposition,verify_lane_provider
 from .compiler import check_graph
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.common import identity,load,loads,require,write,sha,digest,canonical,safe_output
@@ -19,15 +19,16 @@ def checked(path,name):
         and e["run"]==os.environ.get("GITHUB_RUN_ID") and e["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),"MSM artifact epoch differs")
     return r
 
-def proof(folder,row,graph=None,reference=None):
+def proof(folder,row,graph=None,reference=None,providers=()):
     verify(folder);require(load(folder/"TARGET_RESULT.json")==row,"target result differs")
-    verify_attempts(folder,row,graph,reference)
+    verify_attempts(folder,row,graph,reference,providers)
     if row["status"]!="QUALIFIED_EXACT_PROPOSITION":return None
     q=folder/row["qualification_path"]
     require(q.resolve().is_relative_to(folder.resolve()),"qualification path escape")
     verify(q);r=load(q/"QUALIFICATION.json");require(r==row["qualified"] and r["alternate_kernel"]=="PASS","qualification wrapper differs")
     p=load(folder/"FROZEN_PLAN.json");require(digest(p["frozen"])==p["freeze_sha256"]==r["freeze_sha256"],"freeze mismatch")
-    body=(q/"producer/REQUEST.lean").read_text(encoding="utf-8")
+    from .execution import source
+    body=source(p["frozen"],row["selected_candidate"],providers)
     a,m=stock_receipt(q/"producer",body)
     for f in ("independent","fresh-stock"):
         b,n=stock_receipt(q/f,body);require(a==b and m==n,"independent stock replay differs")
@@ -41,11 +42,13 @@ def proof(folder,row,graph=None,reference=None):
 def collect(root,out):
     out=safe_output(out);gates={k:{"status":"OPEN"} for k in read("ACCEPTANCE.json")["required"]}
     errors=[];target_rows={};cells={};bench={};proofs=[];waves=[];contacts=None;corpus=None;historical=None
-    cell_ok={};graph=None;reference=None
+    cell_ok={};graph=None;reference=None;lane_rows={};providers=[]
+    graph_copy=out/"working-harvest.sqlite"
     try:
         ep=check_graph(root/"graph")
         require(ep["run"]==os.environ.get("GITHUB_RUN_ID") and ep["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),"harvest graph attempt differs")
-        graph=Graph(root/"graph/graph.sqlite",existing=True)
+        shutil.copyfile(root/"graph/graph.sqlite",graph_copy)
+        graph=Graph(graph_copy,existing=True)
         reference=reference_measure(graph)
     except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":"graph","reason":str(exc)[:1500]})
     def accept(k,evidence):gates[k]={"status":"PASS","authority":"EXACT_SCOPE_ONLY","evidence":evidence}
@@ -56,13 +59,8 @@ def collect(root,out):
             if (folder/"MSM_LANE.json").is_file():
                 q=checked(folder,"MSM_LANE.json")
                 for r in q["records"]:
-                    require(r["id"] not in target_rows,"duplicate target")
-                    tdir=folder/"targets"/r["id"]
-                    if tdir.is_dir():
-                        p=proof(tdir,r)
-                        if p:proofs.append(p)
-                    else:require(not complete_search(r) and r["status"]!="QUALIFIED_EXACT_PROPOSITION","completed target artifact absent")
-                    target_rows[r["id"]]=r
+                    require(r["id"] not in lane_rows,"duplicate target")
+                    lane_rows[r["id"]]=(folder/"targets"/r["id"],r)
             elif (folder/"MSM_ABLATION_PARTITION.json").is_file():
                 q=checked(folder,"MSM_ABLATION_PARTITION.json")
                 for r in q["records"]:
@@ -94,7 +92,33 @@ def collect(root,out):
                         set(r["types"])=={x["root"] for x in targets()},"independent definition denominator differs")
                 accept("MSM_S1_TYPES",sha(folder/"MSM_GRAPH_RECEIPT.json"))
         except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":folder.name,"reason":str(exc)[:1500]})
-    if graph is not None:graph.db.close()
+    # Ordinary lanes have named providers which are not present in the base
+    # compiler graph. Reconcile them in dependency order on a disposable copy.
+    try:
+        require(graph is not None,"independent target graph unavailable")
+        wanted={t["id"]:t for t in targets()}
+        pending=dict(lane_rows)
+        while pending:
+            ready=[]
+            for key,(folder,row) in pending.items():
+                require(key in wanted and row["target"]==wanted[key],"unreviewed lane target")
+                plan=load(folder/"FROZEN_PLAN.json") if (folder/"FROZEN_PLAN.json").is_file() else {}
+                f=plan.get("frozen",{})
+                donors={r["declaration"] for r in f.get("constant_table",[]) if r["declaration"].startswith("R8Provider_")}
+                if donors<={p["declaration"] for p in providers}:ready.append(key)
+            require(ready,"unverified named supplier or dependency cycle")
+            for key in sorted(ready):
+                folder,row=pending.pop(key)
+                if folder.is_dir():
+                    p=proof(folder,row,graph,providers=providers)
+                    if p:proofs.append(p)
+                    if row.get("provider"):providers.append(verify_lane_provider(folder,row,graph,providers))
+                else:require(not complete_search(row) and row["status"]!="QUALIFIED_EXACT_PROPOSITION","completed target artifact absent")
+                target_rows[key]=row
+    except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":"ordinary-lane-reconciliation","reason":str(exc)[:1500]})
+    finally:
+        if graph is not None:graph.db.close()
+        graph_copy.unlink(missing_ok=True)
     # The currently unimplemented or externally blocked gates are never hidden.
     for key,reason in {
         "MSM_PROVIDER_GENERATIONS":"Independent exchange-wave replay and origin qualification still required",

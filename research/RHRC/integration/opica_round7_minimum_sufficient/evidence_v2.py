@@ -3,7 +3,7 @@ from __future__ import annotations
 from .policy import read,OPEN
 from .dispositions_v2 import complete_search,scoped_rejection,qualification_schedule
 from .freeze import arithmetic_members
-from .execution import audit
+from .execution import audit,source
 from ..opica_round7_unified_compression.common import load,require,digest,sha,rows
 from ..opica_round7_unified_compression.transport import verify
 from ..opica_round7_unified_compression.qualification_audit import stock_receipt
@@ -17,9 +17,16 @@ def verified_stock(folder,body,names):
         require(a==first and m==n,"independent stock receipt differs")
     return first,m
 
-def verify_attempts(folder,row,graph=None,reference=None):
+def verify_attempts(folder,row,graph=None,reference=None,providers=()):
     if row.get("qualification_schedule") is not None or row.get("attempts") or complete_search(row):
         p=load(folder/"FROZEN_PLAN.json")
+        require(graph is not None,"independent target graph unavailable")
+        f=p["frozen"];spec=f["target"]
+        statement=graph.target_statement(spec["declaration"],spec["target_kind"])
+        require(statement and statement["type_sha256"]==spec["expected_type_hash"]
+                and statement["type_expression"]==f["expected_expression"]
+                and f["target_policy"]==row["target"] and spec["id"]==row["id"],
+                "independent exact target identity differs")
         schedule=qualification_schedule(p)
         require(load(folder/"QUALIFICATION_SCHEDULE.json")==schedule==row["qualification_schedule"]
                 and row["retrieved_candidates"]==schedule["retrieved"]
@@ -52,13 +59,13 @@ def verify_attempts(folder,row,graph=None,reference=None):
                 and q["freeze_sha256"]==p["freeze_sha256"] and q["status"]==a["status"],
                 "attempt disposition or receipt differs")
         if q["status"]=="REJECTED_SCOPED_APPLICATION":
-            body=(path/"producer/REQUEST.lean").read_text(encoding="utf-8")
+            body=source(f,a["candidate"],providers)
             receipts={k:scoped_rejection(path/k,body) for k in ("producer","independent")}
             require(all(receipts.values()) and receipts==q["negative_receipts"]
                     and receipts["producer"]["diagnostic_sha256"]==receipts["independent"]["diagnostic_sha256"],
                     "negative compiler receipt not independently established")
         elif q["status"] in {"REJECTED_ARITHMETIC_OVER_CAP","QUALIFIED_EXACT_PROPOSITION"}:
-            body=(path/"producer/REQUEST.lean").read_text(encoding="utf-8")
+            body=source(f,a["candidate"],providers)
             accepted=q["status"]=="QUALIFIED_EXACT_PROPOSITION"
             names=("producer","independent","fresh-stock") if accepted else ("producer","independent")
             first,m=verified_stock(path,body,names)
@@ -69,9 +76,9 @@ def verify_attempts(folder,row,graph=None,reference=None):
                     "actual attempt receipt differs")
             require(expression_hash(first["type_expression"])==f["target"]["expected_type_hash"],
                     "actual attempt type differs")
-            if graph is not None:
-                comp=audit(graph,first,m,f,reference,check_cap=False)
-                require(comp==q["closure"],"independently computed proof closure differs")
+            require(graph is not None,"independent proof graph unavailable")
+            comp=audit(graph,first,m,f,reference,check_cap=False)
+            require(comp==q["closure"],"independently computed proof closure differs")
             if accepted:
                 require(q["alternate_kernel"]=="PASS" and sha(path/"comparator.log")==q["alternate_log_sha256"],
                         "nonselected proof alternate receipt differs")
@@ -97,6 +104,56 @@ def verify_attempts(folder,row,graph=None,reference=None):
     if row["status"]=="QUALIFIED_EXACT_PROPOSITION":
         require(any(a["status"]==row["status"] and a["path"]==row["qualification_path"]
                     and a["candidate"]==row["selected_candidate"] for a in row["attempts"]),"selected proof not in attempt inventory")
+
+def verify_lane_provider(folder,row,graph,providers):
+    """Admit only named proofs with rederived recipes, raw replays and exact compiler graph."""
+    import tempfile
+    from pathlib import Path
+    from ..opica_round7_unified_compression.compiler_export import parse_log
+    from ..opica_round7_unified_compression.named_replay import check_named_replay
+    f=load(folder/"FROZEN_PLAN.json")["frozen"];p=row["provider"];q=row["qualified"]
+    require(row["status"]=="QUALIFIED_EXACT_PROPOSITION" and q["alternate_kernel"]=="PASS"
+            and not f["target_policy"].get("calibration")
+            and (not f["target_policy"].get("terminal_candidate") or row["id"]=="s1-conditional-closure"),
+            "unqualified lane provider")
+    candidate=row["selected_candidate"]
+    pid=digest({"epoch":f["epoch"],"target":row["id"],"candidate":candidate,"proof":q["proof_sha256"]})
+    module="R8Provider_"+pid[:32];decl=module+".result"
+    work=folder/"provider";verify(work)
+    require(load(work/"PROVIDER.json")==p and p["id"]==pid and p["module"]==module
+            and p["declaration"]==decl and p["status"]=="QUALIFIED_MATERIALIZED"
+            and p["target"]==row["id"] and p["epoch"]==f["epoch"] and p["frozen"]==f
+            and p["candidate"]==candidate and p["receipt_sha256"]==digest(q)
+            and all(p[k]==q[k] for k in ("type_sha256","proof_sha256","membership_sha256"))
+            and p["calibration"]==f["target_policy"].get("calibration",False)
+            and p["terminal_candidate"]==f["target_policy"].get("terminal_candidate",False)
+            and p["claims"]==OPEN,"named provider identity differs")
+    prior={r["declaration"]:r for r in providers}
+    require(decl not in prior and graph.origin(decl) is None and type(p["generation"]) is int and p["generation"]>0,
+            "duplicate or invalid provider")
+    body=source(f,candidate,providers,result_name=decl)
+    a,mem=stock_receipt(work/"producer",body,module)
+    b,n=stock_receipt(work/"independent",body,module)
+    require(a==b and mem==n and digest(sorted(mem-{decl}))==q["membership_sha256"],"named proof membership differs")
+    parents=sorted(x for x in mem-{decl} if x.startswith("R8Provider_"))
+    require(parents==p["parents"] and set(parents)<=prior.keys()
+            and all(prior[x]["generation"]<p["generation"] for x in parents),"provider ancestry differs")
+    transport=check_named_replay(a,decl,q["compiler_result_sha256"],q["proof_sha256"],q["type_sha256"])
+    require(transport==p["named_replay_transport"]==load(work/"NAMED_REPLAY_TRANSPORT.json"),
+            "named provider transport differs")
+    request=work/(module+".lean")
+    require(request.read_text(encoding="utf-8")==source(f,candidate,providers,result_name=decl,write_members=False)
+            and sha(request)==p["source_sha256"],"named provider source differs")
+    exp=work/"export"
+    with tempfile.TemporaryDirectory(prefix="msm-independent-provider-") as tmp:
+        parsed=parse_log(exp/"compiler.log",Path(tmp),[(decl,module)],True)
+        require(parsed["type_failures"]==0 and parsed["uninspectable_values"]==0
+                and all(sha(exp/name)==value for name,value in parsed["products"].items()),
+                "independently reparsed named export differs")
+        graph.add_edges(Path(tmp)/"edges.jsonl");graph.add_types(Path(tmp)/"types.jsonl");graph.add_failures(Path(tmp)/"type-failures.jsonl")
+    require(graph.closure(decl)==mem and graph.check_closed(mem)
+            and graph.statement(decl)["type_sha256"]==q["type_sha256"],"named provider graph differs")
+    return p
 
 def reference_measure(graph):
     root=read("ABLATION_POLICY.json")["reference_root"]
