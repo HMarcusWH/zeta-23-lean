@@ -194,7 +194,7 @@ def proposition_export(stage,out,driver_dir,objects):
     source=REPO/module["path"]
     copy=driver_dir/(module["name"]+".lean")
     copy.write_bytes(source.read_bytes())
-    if run(stage,["lake","build",*module["imports"]],out/"imports.log",3600):
+    if run(stage,["lake","build",*module["imports"]],out/"imports.log",15000):
         return {"status":"BLOCKED_PROPOSITION_IMPORTS","wanted":wanted}
     if run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/(module["name"]+".olean")),str(copy)],
            out/"build.log",600):
@@ -219,6 +219,16 @@ def proposition_export(stage,out,driver_dir,objects):
                 require(end is None,"duplicate proposition terminal");end=loads(body)
     require(seen==set(wanted) and end==wanted,"incomplete proposition inventory")
     return {"status":"COMPLETE","wanted":wanted,"sha256":sha(output),"source_sha256":sha(source)}
+
+def root_requests(lane):
+    root_data=load(HERE/"ROOTS.json")["roots"]
+    if lane=="frontier":
+        target_policy=load(HERE/"TARGETS.json")["targets"]
+        wanted={r["root"] for r in target_policy if r["id"] in load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"]}
+        # Small root-first proof frontier; includes direct supplier/support
+        # roots without pretending to cover the full local theorem census.
+        root_data=[r for r in root_data if r["declaration"] in wanted or r["role"]=="RESEARCH_BASELINE" and r["source"]=="attributed-arithmetic" or r["id"] in {"N5","N6","N10","N11","N12-windows","D3-growth","G08","G13"}]
+    return [(r["declaration"],r["module"]) for r in root_data]
 
 def export(stage, stage_receipt, out, lane, groups, resume=None):
     stage = stage.resolve()
@@ -263,22 +273,15 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
     propositions=None
     from .resource_guard import remaining
     deadline=time.monotonic()+remaining(min(float(os.environ.get("R7_EXPORT_SECONDS","17400")),load(HERE/"SEARCH_BUDGETS.json")["export_seconds"]))
-    if lane in {"roots","frontier"}:
-        root_data=load(HERE/"ROOTS.json")["roots"]
-        if lane=="frontier":
-            target_policy=load(HERE/"TARGETS.json")["targets"]
-            wanted={r["root"] for r in target_policy if r["id"] in load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"]}
-            # Small root-first proof frontier; includes direct supplier/support
-            # roots without pretending to cover the full local theorem census.
-            root_data=[r for r in root_data if r["declaration"] in wanted or r["role"]=="RESEARCH_BASELINE" and r["source"]=="attributed-arithmetic" or r["id"] in {"N5","N6","N10","N11","N12-windows","D3-growth","G08","G13"}]
-        # A single incompatible historical module must not discard every
-        # other root. Keep each bounded group and its own raw diagnostics.
-        requested=[(r["declaration"],r["module"]) for r in root_data]
+    if lane=="propositions":
+        propositions=proposition_export(stage,out/"propositions",driver_dir,objects)
+    elif lane in {"roots","frontier"}:
+        requested=root_requests(lane)
         for i in range(0,len(requested),8):
             group=requested[i:i+8];label=f"batch-{i//8:05d}"
             record=perform(label,sorted({m for _,m in group}),group,deadline=deadline-1500)
             result.append(record);write(out/f"receipt-{i//8:05d}.json",record)
-        propositions=proposition_export(stage,out/"propositions",driver_dir,objects) if lane=="roots" and time.monotonic()+4500<deadline else {"status":"DEADLINE_OR_FRONTIER_SCOPE"}
+        propositions={"status":"SEPARATE_PROPOSITION_LANE"}
     else:
         index=int(lane)
         require(0 <= index < groups,"invalid census lane")
@@ -306,7 +309,9 @@ def export(stage, stage_receipt, out, lane, groups, resume=None):
         else:
             closure={"status":"DEADLINE_OR_NO_BUILT_MODULES","modules":built}
     write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,
-                          "batches":result,"closure":closure,"propositions":propositions,"complete":all(x["status"]=="COMPLETE" for x in result) and (lane in {"roots","frontier"} or closure["status"]=="COMPLETE"),
+                          "batches":result,"closure":closure,"propositions":propositions,"complete":(propositions["status"]=="COMPLETE" if lane=="propositions" else
+                           bool(result) and all(x["status"]=="COMPLETE" for x in result) and
+                           (lane in {"roots","frontier"} or closure["status"]=="COMPLETE")),
                           "proof_acceptance":False})
 
 def main():

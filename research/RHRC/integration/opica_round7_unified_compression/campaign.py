@@ -20,7 +20,7 @@ def load_lanes(inputs, graph):
         if not (directory/"lane.json").is_file():continue
         lane=load(directory/"lane.json")
         require(lane["schema"]=="OPICA_R7_COMPILER_LANE_V1" and lane["proof_acceptance"] is False,"unexpected compiler lane")
-        name=lane["lane"];require(name in {"roots","frontier","0","1","2","3"} and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
+        name=lane["lane"];require(name in {"roots","frontier","propositions","0","1","2","3"} and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
         e=load(directory/"epoch.json");require(e==lane["epoch"],"lane epoch mismatch")
         require(all(e[k]==v for k,v in identity().items()),"lane source differs from checked-out source")
         require(e["run"]==os.environ.get("GITHUB_RUN_ID") and e["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),"mixed run/attempt")
@@ -37,7 +37,7 @@ def load_lanes(inputs, graph):
             for path,h in batch["products"].items():
                 require(sha(base/path)==h,"compiler product hash mismatch")
             graph.add_edges(base/"edges.jsonl");graph.add_types(base/"types.jsonl");graph.add_failures(base/"type-failures.jsonl")
-        if name not in {"roots","frontier"}:
+        if name not in {"roots","frontier","propositions"}:
             closure=lane.get("closure")
             if closure and closure["status"] in {"COMPLETE","PARTIAL_VALUES"}:
                 require(set(closure["products"])=={"edges.jsonl"} and sha(directory/"closure/edges.jsonl")==closure["products"]["edges.jsonl"],"closure product mismatch")
@@ -45,10 +45,17 @@ def load_lanes(inputs, graph):
             wanted=[m for i,m in enumerate(sorted(inv)) if i%lane["groups"]==int(name)]
             require(len(modules)==len(set(modules)) and set(modules)==set(wanted),"module partition incomplete")
         if name in {"roots","frontier"}:
+            from .compiler_export import root_requests
+            requested=root_requests(name)
+            seen=[tuple(x) for b in lane["batches"] for x in b.get("requested_roots",[])]
+            require(len(seen)==len(set(seen)) and set(seen)==set(requested),"root lane exact request inventory differs")
+        if name=="propositions":
+            require(not lane["batches"] and lane["closure"] is None,"unexpected proposition lane graph products")
             prop=lane.get("propositions")
             if prop and prop["status"]=="COMPLETE":
                 path=directory/"propositions/propositions.jsonl"
-                require(sha(path)==prop["sha256"],"proposition product hash differs")
+                wanted=sorted(r["root"] for r in load(HERE/"TARGETS.json")["targets"] if r.get("kind")=="value")
+                require(prop["wanted"]==wanted and sha(path)==prop["sha256"],"proposition inventory/product hash differs")
                 graph.add_propositions(path)
         lanes[name]=lane
     require(epoch is not None and inventory is not None,"no authenticated compiler lane")
@@ -166,7 +173,7 @@ def run(inputs,out,history,scope="full"):
         write(out/"EPOCH_MANIFEST.json",epoch)
         require(scope in {"full","frontier"} and ("frontier" not in lanes if scope=="full" else set(lanes)=={"frontier"}),"mixed discovery scope")
         coverage=graph.coverage()
-        needed={"roots","0","1","2","3"}
+        needed={"roots","propositions","0","1","2","3"}
         coverage.update({"modules":len(inventory),"lanes":{k:{"complete":v["complete"],"batches":v["batches"]} for k,v in sorted(lanes.items())},
                          "absent_modules":[m for m,r in inventory.items() if r["effective_sha256"] is None],
                          "complete_local_census":set(lanes)==needed and all(lanes[k]["complete"] for k in needed),

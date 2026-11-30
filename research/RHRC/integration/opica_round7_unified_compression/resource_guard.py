@@ -15,7 +15,7 @@ MAX_LOG_BYTES=1024**3
 
 def remaining(requested):
     deadline=os.environ.get("R7_JOB_DEADLINE_UNIX")
-    if deadline is None:return max(0,int(requested))
+    if not deadline:return max(0,int(requested))
     reserve=int(os.environ.get("R7_JOB_RESERVE_SECONDS","900"))
     return max(0,min(int(requested),int(float(deadline)-time.time()-reserve)))
 

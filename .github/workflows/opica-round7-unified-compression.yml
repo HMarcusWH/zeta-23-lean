@@ -198,7 +198,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: ['roots', '0', '1', '2', '3']
+        lane: ['roots', 'propositions', '0', '1', '2', '3']
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -623,9 +623,9 @@ jobs:
       - name: Run the actual alternate kernel against the bounded candidate population
         run: |
           set -euo pipefail
-          if ! test -x /usr/bin/bwrap; then
+          if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
             sudo apt-get update
-            sudo apt-get install -y bubblewrap
+            sudo apt-get install -y bubblewrap util-linux
           fi
           stage="$RUNNER_TEMP/native_epoch"
           export COMPARATOR_BWRAP=/usr/bin/bwrap

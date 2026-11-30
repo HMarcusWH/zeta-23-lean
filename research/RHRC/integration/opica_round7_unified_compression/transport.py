@@ -54,7 +54,7 @@ def manifest(directory):
     directory=Path(directory);result={}
     for p in sorted(directory.rglob("*")):
         require(not p.is_symlink(),"linked evidence refused")
-        if p.is_file() and p.name!="TRANSPORT_MANIFEST.json":
+        if p.is_file() and p != directory/"TRANSPORT_MANIFEST.json":
             name=p.relative_to(directory).as_posix()
             result[name]={"bytes":p.stat().st_size,"sha256":sha(p)}
     return result

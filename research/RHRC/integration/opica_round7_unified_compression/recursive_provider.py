@@ -64,22 +64,23 @@ def source(graph,provider,downstream,plan,path,*,write_members):
     return imports,body,denied
 
 def stock(stage,work,body,deadline):
-    # The generated command is trusted evaluator code, not text from a
-    # proposal. Fresh compiler output and an explicit finite process budget.
-    work.mkdir();src=work/"OpicaAttempt.lean";src.write_text(body,encoding="utf-8")
-    prefix=Path(subprocess.check_output(["lean","--print-prefix"],cwd=stage,text=True).strip()).resolve()
-    paths=[str((stage/Path(x)).resolve()) for x in subprocess.check_output(
-        ["lake","env","printenv","LEAN_PATH"],cwd=stage,text=True).strip().split(os.pathsep) if x]
-    budget=max(1,min(240,int(deadline-time.monotonic())))
-    command=["prlimit","--as="+str(64*1024**3),"--cpu="+str(budget),"--fsize="+str(8*1024**2),"--",
-             "env","LEAN_PATH="+os.pathsep.join([str(work),*paths]),"LEAN_NUM_THREADS=2",
-             str(prefix/"bin/lean"),"-j2","-DmaxHeartbeats=2000000","--root="+str(work),
-             "-o",str(work/"OpicaAttempt.olean"),str(src)]
-    rc=run(work,command,work/"OpicaAttempt.log",budget)
-    require(rc==0 and (work/"OpicaAttempt.olean").is_file(),"fresh recomposition stock replay failed")
-    result=[loads(l.split(b"\t",1)[1]) for l in (work/"OpicaAttempt.log").read_bytes().splitlines() if l.startswith(b"R7_CANDIDATE\t")]
-    require(len(result)==1,"missing exact recomposition compiler receipt")
-    return result[0],read_members(work)
+    # No alternate-host exception to the historical production worker contract.
+    work.mkdir();src=work/"REQUEST.lean";src.write_text(body,encoding="utf-8")
+    from .resource_guard import remaining
+    wall=remaining(max(0,min(240,int(deadline-time.monotonic())-300)))
+    require(wall>0,"provider replay budget exhausted")
+    command=["bash",str(REPO/"verification/opica-round7/isolated_worker.sh"),
+             "recompose",str(stage),str(work),str(wall)]
+    require(run(REPO,command,work/"worker-wrapper.log",wall+300)==0,"isolated recomposition stock replay failed")
+    receipt=load(work/"STOCK_REPLAY.json");native=receipt["worker"]
+    require(receipt["status"]=="STOCK_KERNEL_PASS" and receipt["request_sha256"]==sha(src)
+            and native["capability"]=="LINUX_ISOLATED" and native["resource_scope"]["mode"]=="LINUX_CGROUP_V2_TMPFS",
+            "recursive stock replay lacks exact isolation/source receipt")
+    output=work/"native"
+    require((output/"OpicaAttempt.olean").is_file() and sha(output/"OpicaAttempt.lean")==sha(src),"recursive stock source/object missing")
+    rows=[loads(l.split(b"\t",1)[1]) for l in (output/"OpicaAttempt.lean.log").read_bytes().splitlines() if l.startswith(b"R7_CANDIDATE\t")]
+    require(rows==[receipt["compiler_result"]],"recursive stock compiler receipt differs")
+    return rows[0],read_members(output)
 
 def qualify_path(stage,graph,provider,downstream,recipe,work,deadline):
     from .alternate import check_log

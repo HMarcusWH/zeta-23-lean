@@ -163,6 +163,9 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
             candidates=list(plan_record["candidates"])
             require(len(candidates)<=budget.candidates,"oversized frozen candidate menu")
             require(len({row["action_id"] for row in candidates})==len(candidates),"duplicate candidate plan")
+            if candidates and not plan_record["bounded_menu_complete"]:
+                outcomes.append({"target":task,"status":"RETRIEVAL_BUDGET_EXHAUSTED","scope":"PARTIAL_MENU_NOT_GLOBAL_NEGATIVE",
+                                 "provenance":plan_record["provenance"]})
             if not candidates:
                 outcomes.append({"target":task,"status":"NO_MATCH_IN_GRAMMAR" if plan_record["bounded_menu_complete"] else "RESOURCE_EXHAUSTED",
                                  "scope":"BOUNDED_RETRIEVAL_ONLY","provenance":plan_record["provenance"]});shutil.rmtree(scratch);continue
@@ -236,6 +239,8 @@ def run(stage,stage_receipt,products,out,tmpfs,lane):
                                    "round":feedback_round,"receipt":feedback})
                     write(out/f"{task}-feedback-{feedback_round:02d}.json",{"parent":cid,"receipt":feedback,"plans":extra})
                     candidates.extend(extra)
+                    if feedback.get("complete_submenu") is False:
+                        outcomes.append({"target":task,"status":"FEEDBACK_BUDGET_EXHAUSTED","receipt":feedback})
             shutil.rmtree(scratch)
     finally:
         graph.db.close()

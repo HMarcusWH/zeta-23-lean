@@ -37,9 +37,8 @@ def qualify(stage,products,executions,out):
     for folder in sorted(executions.iterdir()):
         receipt=folder/"EXECUTION_RESULTS.json"
         if not receipt.is_file():continue
-        verify(folder)
-        execution=load(receipt)
-        require(execution["epoch"]==load(products/"EPOCH_MANIFEST.json"),"stale alternate execution epoch")
+        from .journal_adapter import verify_execution
+        execution=verify_execution(folder,load(products/"EPOCH_MANIFEST.json"))
         for row in execution["outcomes"]:
             if row.get("status") in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NO_COMPRESSION","STOCK_REPLAY_NEW_CONDITIONAL","STOCK_REPLAY_NEW_PROPOSITION","STOCK_REPLAY_ALTERNATIVE_TERMINAL"}:
                 outcomes.append(row)
@@ -53,7 +52,9 @@ def qualify(stage,products,executions,out):
             results.append({**row,"alternate_kernel":"NOT_RUN_BUDGET","accepted_compression":False});continue
         target=TargetSpec.from_dict(plans[row["target"]]["frozen"]["target"])
         frozen=plans[row["target"]]["frozen"]
-        require(row["freeze_sha256"]==plans[row["target"]]["freeze_sha256"],"stale candidate menu")
+        from ..opica_composition.canonical import digest as plan_digest
+        require(row["freeze_sha256"]==plans[row["target"]]["freeze_sha256"] and
+                row["candidate"]==plan_digest(row["plan"],domain="OPICA_BOUNDED_COMPOSITION_PLAN_V1"),"stale or changed candidate menu/plan")
         work=out/f"candidate-{i:03d}";work.mkdir()
         # The stage is disposable and source-locked by the surrounding workflow.
         # Only one candidate-specific overlay exists at a time.

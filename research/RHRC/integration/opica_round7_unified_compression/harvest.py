@@ -58,7 +58,8 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
     actual={};outcomes=[];journal_index={}
     for folder in sorted(executions.iterdir()):
         if not (folder/"EXECUTION_RESULTS.json").is_file():continue
-        verify(folder);record=load(folder/"EXECUTION_RESULTS.json")
+        from .journal_adapter import verify_execution
+        record=verify_execution(folder,epoch)
         lane=record["lane"];require(lane in expected and lane not in actual and record["epoch"]==epoch,
                                    "unexpected/mixed execution lane")
         j=replay(folder/"RESEARCH_JOURNAL.jsonl")
@@ -72,7 +73,8 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
     qualified=[]
     for row in alternate_rows:
         k=(row["target"],row["candidate"]);base=by_candidate.get(k)
-        require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"],
+        require(base is not None and row["closure"]==base["closure"] and row["freeze_sha256"]==base["freeze_sha256"]
+                and row["plan"]==base["plan"] and base["status"] in STOCK_REPLAY,
                 "alternate receipt does not bind actual replay")
         if row.get("alternate_kernel")=="PASS" and row.get("status") in {"PROVED_COMPRESSED","PROVED_NO_COMPRESSION","PROVED_NEW_CONDITIONAL","PROVED_NEW_PROPOSITION","PROVED_ALTERNATIVE_TERMINAL_CANDIDATE"}:
             qualified.append(row)
