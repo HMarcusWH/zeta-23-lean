@@ -1,0 +1,61 @@
+{
+  "schema": "OPICA_R7_CANARY_POLICY_V1",
+  "status": "FROZEN_ROOT_RECONSTRUCTION_POLICY",
+  "targets": [
+    {
+      "id": "canary-provider",
+      "root": "OPICAUnifiedR7.Calibration.crossLibraryProvider",
+      "objective": "production-pipeline-calibration-only",
+      "exclude_supplier": "OPICAUnifiedR7.Calibration.crossLibraryDonor",
+      "require_baseline_supplier": true,
+      "allowed_provider_names": [
+        "And.intro",
+        "isEmpty_iff_isVoid",
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder"
+      ]
+    },
+    {
+      "id": "canary-downstream",
+      "root": "OPICAUnifiedR7.Calibration.crossLibraryDownstream",
+      "objective": "production-pipeline-calibration-only",
+      "exclude_supplier": "OPICAUnifiedR7.Calibration.crossLibraryProvider",
+      "require_baseline_supplier": true,
+      "allowed_provider_names": [
+        "And.intro",
+        "isEmpty_iff_isVoid",
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder"
+      ]
+    },
+    {
+      "id": "canary-second",
+      "root": "OPICAUnifiedR7.Calibration.crossLibrarySecond",
+      "objective": "production-pipeline-calibration-only",
+      "exclude_supplier": "OPICAUnifiedR7.Calibration.crossLibraryDownstream",
+      "require_baseline_supplier": true,
+      "allowed_provider_names": [
+        "And.intro",
+        "isEmpty_iff_isVoid",
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder"
+      ]
+    }
+  ],
+  "fixture_roots": [
+    [
+      "OPICAUnifiedR7.Calibration.crossLibraryDonor",
+      "Calibration"
+    ],
+    [
+      "OPICAUnifiedR7.Calibration.crossLibraryProvider",
+      "Calibration"
+    ],
+    [
+      "OPICAUnifiedR7.Calibration.crossLibraryDownstream",
+      "Calibration"
+    ],
+    [
+      "OPICAUnifiedR7.Calibration.crossLibrarySecond",
+      "Calibration"
+    ]
+  ],
+  "authority": "CANARY_ONLY_NOT_RH_RESEARCH"
+}

@@ -16,11 +16,14 @@ def forbidden_names(graph):
             {n for n in names if any(n.startswith(p) for p in policy["forbidden_prefixes"])})
 
 def base_targets():
-    doc=load(HERE/"TARGETS.json")
+    import os
+    doc=load(HERE/("CANARY_TARGETS.json" if os.environ.get("R7_CANARY")=="1" else "TARGETS.json"))
     require(doc["status"]=="FROZEN_ROOT_RECONSTRUCTION_POLICY","unfrozen target policy")
     return doc["targets"]
 
 def freeze(graph,epoch,target):
+    import os
+    require((epoch.get("scope")=="PRODUCTION_CANARY_ONLY")== (os.environ.get("R7_CANARY")=="1"),"canary/production scope mismatch")
     approved={r["id"]:r for r in base_targets()}
     require(approved.get(target["id"])==target,"target outside reviewed reconstruction policy")
     root=target["root"];kind=target.get("kind","type");expected=graph.target_statement(root,kind)
@@ -42,6 +45,10 @@ def freeze(graph,epoch,target):
     config=load(HERE/"SEARCH_BUDGETS.json")
     contacts,admitted,reduction=select(graph,root,exclusions,config["maximum_candidate_menu"],kind=kind,
         preferred=graph.value_contacts(root) if kind=="type" else ())
+    if "allowed_provider_names" in target:
+        require(epoch.get("scope")=="PRODUCTION_CANARY_ONLY","restricted canary menu outside calibration")
+        admitted=[r for r in admitted if r["name"] in target["allowed_provider_names"]]
+        require({r["name"] for r in admitted}==set(target["allowed_provider_names"]),"actual FFBBP canary donors unavailable")
     table=[{"id":digest({"epoch":epoch,"target":target["id"],"name":r["name"],"module":r["module"]}),
             "declaration":r["name"],"module":r["module"],"role":"constant"} for r in admitted]
     table.sort(key=lambda r:r["id"])
@@ -51,6 +58,9 @@ def freeze(graph,epoch,target):
            list(PER_ATTEMPT_GATES),kind,sorted(forbidden))
     grammar=GrammarProfile(sorted(forbidden),[])
     budget=SearchBudget(**config["search"])
+    if epoch.get("scope")=="PRODUCTION_CANARY_ONLY":
+        from dataclasses import replace
+        budget=replace(budget,term_nodes=16384,candidates=4)
     record={"schema":"OPICA_R7_FROZEN_MENU_V1","epoch":epoch,"target_policy":target,
             "target":spec.to_dict(),"constant_table":table,"budget":budget.to_dict(),
             "expected_expression":expected["type_expression"],"statement_digest":digest(expected),

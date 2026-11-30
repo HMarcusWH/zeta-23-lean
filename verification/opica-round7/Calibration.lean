@@ -17,4 +17,26 @@ theorem providerOriginal (p : Prop) (hp : p) : p := hp
 
 theorem downstreamOriginal (p : Prop) (hp : p) : p := providerOriginal p hp
 
+
+theorem crossLibraryDonor (α : Type) (x : ℝ) (N : ℕ) (hx : x ≠ 1) :
+    (IsEmpty α ↔ IsVoid α) ∧
+    (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x)) :=
+  And.intro (isEmpty_iff_isVoid α)
+    (Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder x N hx)
+
+theorem crossLibraryProvider (α : Type) (x : ℝ) (N : ℕ) (hx : x ≠ 1) :
+    (IsEmpty α ↔ IsVoid α) ∧
+    (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x)) :=
+  crossLibraryDonor α x N hx
+
+theorem crossLibraryDownstream (α : Type) (x : ℝ) (N : ℕ) (hx : x ≠ 1) :
+    (IsEmpty α ↔ IsVoid α) ∧
+    (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x)) :=
+  crossLibraryProvider α x N hx
+
+theorem crossLibrarySecond (α : Type) (x : ℝ) (N : ℕ) (hx : x ≠ 1) :
+    (IsEmpty α ↔ IsVoid α) ∧
+    (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x)) :=
+  crossLibraryDownstream α x N hx
+
 end OPICAUnifiedR7.Calibration

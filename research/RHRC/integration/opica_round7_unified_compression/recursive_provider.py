@@ -35,7 +35,7 @@ def path_routes(graph,start,targets,max_hops,cap,forbidden):
         for n, in neighbors[:256]:
             if n in path or n in forbidden:continue
             origin=graph.origin(n)
-            if not origin or not origin[0].startswith(("Zeta23.","Zeta23Arithmetic.","Zeta23WindowArithmetic.")):continue
+            if not origin or not (origin[0].startswith(("Zeta23.","Zeta23Arithmetic.","Zeta23WindowArithmetic.")) or os.environ.get("R7_CANARY")=="1" and origin[0]=="Calibration"):continue
             try:lean_name(n);lean_name(origin[0])
             except ValueError:continue
             nxt=(*path,n)
@@ -92,9 +92,11 @@ def qualify_path(stage,graph,provider,downstream,recipe,work,deadline):
     overlay=stage/"r7_candidate_comparator";overlay.mkdir(exist_ok=False)
     cfg=stage/"lakefile.toml";original=cfg.read_bytes()
     try:
-        for name in ("CandidateAudit.lean","ComparatorTarget.lean"):
-            shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
+        names=["CandidateAudit.lean","ComparatorTarget.lean"]
+        if target.module=="Calibration":names.append("Calibration.lean")
+        for name in names:shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
         libraries=["CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"]
+        if target.module=="Calibration":libraries.insert(0,"Calibration")
         with cfg.open("ab") as f:
             for n in libraries:f.write(("\n[[lean_lib]]\nname = \""+n+"\"\nsrcDir = \"r7_candidate_comparator\"\n").encode())
         require(run(stage,["lake","build",*imports,"CandidateAudit","ComparatorTarget"],work/"imports.log",
@@ -129,6 +131,7 @@ def qualify_path(stage,graph,provider,downstream,recipe,work,deadline):
 def run_generations(stage,products,plans,qualified,out):
     out=safe_output(out);verify(products);epoch=load(products/"EPOCH_MANIFEST.json")
     cfg=load(HERE/"SEARCH_BUDGETS.json")
+    if epoch.get("scope")=="PRODUCTION_CANARY_ONLY":cfg["provider_max_hops"]=1
     from .resource_guard import remaining
     deadline=time.monotonic()+remaining(cfg["provider_seconds"])
     working=out/"graph.sqlite";shutil.copyfile(products/"graph.sqlite",working);graph=Graph(working,existing=True)

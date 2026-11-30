@@ -60,7 +60,7 @@ def research_pass(products,alternate,out,epoch,qualified,early=None,legacy=None)
               "- Prioritize independently qualified pressure-point reductions and unresolved first-donor edges.",
               "- Revisit resource-exhausted and incomplete lanes; bounded failure is not global impossibility."]
     (out/"POST_GREEN_RESEARCH.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-    expected_early=set(load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"])
+    expected_early=set() if epoch.get("scope")=="PRODUCTION_CANARY_ONLY" else set(load(HERE/"SEARCH_BUDGETS.json")["frontier_targets"])
     observed_early={r["lane"] for r in early_rows if "lane" in r}
     duplicate_early=len([r for r in early_rows if "lane" in r])!=len(observed_early)
     blocked_early=sum(1 for r in early_rows if "lane" in r and (not r["outcomes"] or any(x["status"].startswith(("BLOCKED","UNRESOLVED","RESOURCE","DEADLINE")) for x in r["outcomes"])))

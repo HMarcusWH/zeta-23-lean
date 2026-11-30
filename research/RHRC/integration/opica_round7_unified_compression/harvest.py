@@ -58,7 +58,8 @@ def harvest(products,executions,alternate,out,early=None,legacy=None):
     epoch=load(products/"EPOCH_MANIFEST.json")
     require({k:epoch[k] for k in ("head","tree")}==identity(),"harvest source differs")
     coverage=load(products/"SOURCE_COVERAGE.json");planned=load(products/"CAMPAIGN_RESULTS.json")
-    expected={r["id"] for r in load(HERE/"TARGETS.json")["targets"]}
+    from .target_freeze import base_targets
+    expected={r["id"] for r in base_targets()}
     actual={};outcomes=[];journal_index={};rejected=[];partial=[]
     for folder in sorted(executions.iterdir()) if executions.is_dir() else []:
         if not (folder/"EXECUTION_RESULTS.json").is_file():

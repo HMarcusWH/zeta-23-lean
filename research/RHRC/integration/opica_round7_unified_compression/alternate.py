@@ -71,7 +71,9 @@ def qualify(stage,products,executions,out):
         cfg=stage/"lakefile.toml";original=cfg.read_bytes()
         item={**row,"alternate_kernel":"FAILED_OR_BLOCKED","accepted_compression":False}
         try:
-            for name in ("CandidateAudit.lean","ComparatorTarget.lean"):
+            audit_names=["CandidateAudit.lean","ComparatorTarget.lean"]
+            if target.module=="Calibration":audit_names.append("Calibration.lean")
+            for name in audit_names:
                 shutil.copyfile(REPO/"verification/opica-round7"/name,overlay/name)
             if target.target_kind=="value":
                 shutil.copyfile(REPO/load(HERE/"TARGETS.json")["proposition_modules"][target.module]["path"],overlay/(target.module+".lean"))
@@ -81,7 +83,7 @@ def qualify(stage,products,executions,out):
             (overlay/"R7Solution.lean").write_text("import OpicaAttempt\nimport ComparatorTarget\nrun_cmd OPICAUnifiedR7.Comparator.solution "+args+"\n")
             with cfg.open("ab") as stream:
                 libraries=["CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"]
-                if target.target_kind=="value":libraries.insert(0,target.module)
+                if target.target_kind=="value" or target.module=="Calibration":libraries.insert(0,target.module)
                 for name in libraries:
                     stream.write(('\n[[lean_lib]]\nname = "'+name+'"\nsrcDir = "r7_candidate_comparator"\n').encode())
             # Replay actual source in the alternate environment before invoking Nanoda.
@@ -121,7 +123,7 @@ def qualify(stage,products,executions,out):
             # Never reuse candidate-local compiled objects across different goals.
             obj=stage/".lake/build"
             for path in obj.rglob("*") if obj.exists() else ():
-                if path.is_file() and (path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"} or path.name.startswith("R7Prop_")):
+                if path.is_file() and (path.name.split(".")[0] in {"CandidateAudit","ComparatorTarget","OpicaAttempt","R7Challenge","R7Solution"} or path.name.startswith("R7Prop_") or (target.module=="Calibration" and path.name.split(".")[0]=="Calibration")):
                     path.unlink()
         write(work/"verdict.json",item);results.append(item)
     write(out/"ALTERNATE_RESULTS.json",{"schema":"OPICA_R7_ALTERNATE_RESULTS_V1","results":results,"rejected_executions":rejected,

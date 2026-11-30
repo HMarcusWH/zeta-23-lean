@@ -27,6 +27,7 @@ def prepare(stage,products,out,lane):
             modules.update(found[0]["frozen"]["target"]["imports"])
             for name in sorted(modules & set(props)):
                 modules.remove(name);modules.update(props[name]["imports"]);tools.append(name)
+    modules.discard("Calibration")
     for m in modules:lean_name(m)
     require(run(stage,["lake","build",*sorted(modules)],out/"import-build.log",10800)==0,
             "selected import build failed")

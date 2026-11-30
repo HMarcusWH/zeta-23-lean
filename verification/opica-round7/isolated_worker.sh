@@ -7,11 +7,18 @@ test "${RUNNER_ENVIRONMENT:-}" = github-hosted
 test "$(id -u)" -ne 0
 # Keep the established Ubuntu 24.04 package sources for normal workers.
 # The Ubuntu 22.04 comparator job provisions its own pinned environment.
-if [[ "$phase" != recompose ]]; then
+if [[ "$phase" != recompose ]] && ! test -x /usr/bin/bwrap; then
+  if test -s /etc/apt/sources.list.d/ubuntu.sources; then
   test -s /etc/apt/sources.list.d/ubuntu.sources
   ubuntu_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
   sudo apt-get "${ubuntu_sources[@]}" update --error-on=any --no-list-cleanup -qq
   sudo apt-get "${ubuntu_sources[@]}" install -y bubblewrap util-linux
+  else
+    . /etc/os-release
+    test "$ID" = ubuntu && test "$VERSION_ID" = 22.04
+    sudo apt-get update -qq
+    sudo apt-get install -y bubblewrap util-linux
+  fi
 fi
 test -x /usr/bin/bwrap
 test -x /usr/bin/prlimit
@@ -64,6 +71,6 @@ sudo systemd-run --wait --pipe --collect --unit="opica-r7-$phase-$GITHUB_RUN_ID-
   -p "RuntimeMaxSec=$limit" -p "WorkingDirectory=$PWD" /usr/bin/env \
   "PATH=$PATH" "HOME=$HOME" PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=2 \
   "GITHUB_RUN_ID=$GITHUB_RUN_ID" "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT" \
-  "GITHUB_ACTIONS=${GITHUB_ACTIONS:-}" "R7_JOB_DEADLINE_UNIX=${R7_JOB_DEADLINE_UNIX:-}" \
+  "R7_CANARY=${R7_CANARY:-0}" "GITHUB_ACTIONS=${GITHUB_ACTIONS:-}" "R7_JOB_DEADLINE_UNIX=${R7_JOB_DEADLINE_UNIX:-}" \
   "R7_JOB_RESERVE_SECONDS=${R7_JOB_RESERVE_SECONDS:-900}" \
   "$python_bin" -B -m "$module" "${args[@]}"
