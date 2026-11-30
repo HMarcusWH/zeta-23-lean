@@ -15,5 +15,12 @@
     "memory_bytes": 4294967296,
     "disk_bytes": 4294967296
   },
-  "complete_search_claim": false
+  "complete_search_claim": false,
+  "max_research_targets": 64,
+  "maximum_attempts_per_target": 12,
+  "maximum_feedback_rounds": 3,
+  "census_partitions": 4,
+  "export_seconds": 17400,
+  "qualification_seconds": 9000,
+  "minimum_reserve_seconds": 300
 }

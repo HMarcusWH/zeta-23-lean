@@ -1,6 +1,6 @@
 {
   "schema": "OPICA_R7_TARGETS_V1",
-  "status": "PROPOSED_TARGET_INVENTORY_REQUIRES_FREEZE",
+  "status": "FROZEN_ROOT_RECONSTRUCTION_POLICY",
   "targets": [
     {
       "id": "weighted-upper",
@@ -31,6 +31,30 @@
       "objective": "generalization",
       "root": "Zeta23.OPICATerminal.Weighted.regional_abs_re_sub_half_le_of_cofinal_general_weighted_upper",
       "exclude_supplier": "Zeta23.OPICATerminal.Weighted.displacement_le_of_all_cofinal_general_weighted_upper"
+    },
+    {
+      "id": "arithmetic-upper-interface",
+      "objective": "dependency-compression",
+      "root": "Zeta23.OPICATerminal.Weighted.general_positive_energy_le_of_pointwise_upper",
+      "exclude_supplier": "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper"
+    },
+    {
+      "id": "direct-weighted-confinement",
+      "objective": "alternative-cut",
+      "root": "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper",
+      "exclude_supplier": "Zeta23.RHReference.riemannHypothesis_native_weighted_displacement"
+    },
+    {
+      "id": "growth-invariant",
+      "objective": "generalization",
+      "root": "Zeta23.OPICATerminal.Weighted.coe_displacement_mul_le_weightedEnergyGrowthInvariant",
+      "exclude_supplier": "Zeta23.OPICATerminal.Weighted.displacement_eq_zero_of_general_weighted_upper_sequence"
+    },
+    {
+      "id": "historical-cofinal-energy",
+      "objective": "reopen-historical",
+      "root": "Zeta23.RHReference.NativeDirect.cofinal_abs_upper_windows_of_rate_transfer",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows"
     }
   ],
   "forbidden_prefixes": [
@@ -49,5 +73,5 @@
     "Zeta23Arithmetic.New.zeta_zeros_on_line",
     "sorryAx"
   ],
-  "note": "Root types must be separately frozen and reviewed before governed candidate execution; these are baseline reconstruction targets, not new proof claims."
+  "note": "Target propositions are exact types of immutable, independently compiler-exported baseline declarations. Search menus derive from the sealed policy and are independently recomputed. New propositions require separately reviewed definitions. No runtime self-approval."
 }

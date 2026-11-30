@@ -38,6 +38,10 @@ def load_lanes(inputs, graph):
                 require(sha(base/path)==h,"compiler product hash mismatch")
             graph.add_edges(base/"edges.jsonl");graph.add_types(base/"types.jsonl");graph.add_failures(base/"type-failures.jsonl")
         if name!="roots":
+            closure=lane.get("closure")
+            if closure and closure["status"] in {"COMPLETE","PARTIAL_VALUES"}:
+                require(set(closure["products"])=={"edges.jsonl"} and sha(directory/"closure/edges.jsonl")==closure["products"]["edges.jsonl"],"closure product mismatch")
+                graph.add_edges(directory/"closure/edges.jsonl")
             wanted=[m for i,m in enumerate(sorted(inv)) if i%lane["groups"]==int(name)]
             require(len(modules)==len(set(modules)) and set(modules)==set(wanted),"module partition incomplete")
         lanes[name]=lane
@@ -88,7 +92,7 @@ def shared_core(graph,out):
             reports[row["id"]]={"root":name,"status":"MISSING"};continue
         members=graph.closure(name)
         report={"root":name,"count":len(members),"origins":origin_counts(graph,members),
-                "status":"INCOMPLETE" if members & missing else "COMPLETE_GRAPH_CLOSURE",
+                "status":"COMPLETE_GRAPH_CLOSURE" if graph.check_closed(members) else "INCOMPLETE",
                 "shards":write_set(out,row["id"],members)}
         reports[row["id"]]=report
         if row["id"] in TERMINALS and report["status"]=="COMPLETE_GRAPH_CLOSURE":sets[row["id"]]=members
@@ -181,8 +185,11 @@ def run(inputs,out,history):
                          "absent_modules":[m for m,r in inventory.items() if r["effective_sha256"] is None],
                          "complete_local_census":set(lanes)==needed and all(lanes[k]["complete"] for k in needed),
                          "external_original":"SEPARATE_RESOURCE_GATED_EPOCH","proof_acceptance":False})
+        coverage["complete_graph"]=coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
         write(out/"SOURCE_COVERAGE.json",coverage)
-        write(out/"SHARED_CORE.json",shared_core(graph,out))
+        core=shared_core(graph,out)
+        write(out/"SHARED_CORE.json",core)
+        write(out/"SUPPLIER_COSTS.json",core["supplier_costs"])
         contacts,frontier,results=discover(graph,epoch)
         with (out/"FFBBP_CONTACTS.jsonl").open("xb") as stream:
             for r in contacts:stream.write(canonical(r))

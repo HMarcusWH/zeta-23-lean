@@ -8,6 +8,8 @@ import argparse
 from collections import Counter
 import json
 import os
+import signal
+import time
 from pathlib import Path
 import re
 import subprocess
@@ -48,18 +50,29 @@ def checked_modules(modules):
     return sorted(modules)
 
 def run(stage, command, log, timeout):
-    with log.open("wb") as stream:
+    # A Lake timeout must also retire its compiler children.
+    with log.open("xb") as stream:
+        proc = subprocess.Popen(command, cwd=stage, stdout=stream,
+                                stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            result = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT,
-                                    timeout=timeout, check=False)
-            return result.returncode
+            return proc.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
             stream.write(b"\nR7_RESOURCE_TIMEOUT\n")
             return 124
+        except BaseException:
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+            raise
 
 def parse_log(log, out, expected, root_lane):
     edge_path, type_path, fail_path = (out / p for p in ("edges.jsonl", "types.jsonl", "type-failures.jsonl"))
-    seen, types, failures, end, n = set(), set(), set(), None, 0
+    seen, types, failures, end, n, incomplete = set(), set(), set(), None, 0, 0
     with edge_path.open("xb") as edges, type_path.open("xb") as atlas, fail_path.open("xb") as rejected:
         with log.open("rb") as stream:
             for line in stream:
@@ -73,6 +86,7 @@ def parse_log(log, out, expected, root_lane):
                     key = (row["name"], row["module"])
                     require(key not in seen, "duplicate compiler identity")
                     seen.add(key); n += 1
+                    incomplete += int(not row["value_complete"])
                     require(root_lane or row["module"] in expected, "unexpected module row")
                     edges.write(canonical(row))
                 elif tag == b"R7_TYPE":
@@ -101,7 +115,7 @@ def parse_log(log, out, expected, root_lane):
         wanted = {(r["name"], r["module"]) for r in rows(edge_path)
                   if r["kind"] == "THEOREM" and r["public"]}
         require(wanted == types | failures, "unaccounted public theorem")
-    return {"declarations": n, "types": len(types), "type_failures": len(failures),
+    return {"declarations": n, "types": len(types), "type_failures": len(failures), "uninspectable_values": incomplete,
             "products": {p.name: sha(p) for p in (edge_path,type_path,fail_path)}}
 
 def batch(stage, out, modules, roots=None):
@@ -123,8 +137,39 @@ def batch(stage, out, modules, roots=None):
     if code:
         return {"status":"BLOCKED_EXPORT_OR_RESOURCE", "modules":modules, "exit":code}
     parsed = parse_log(out / "compiler.log", out, modules if roots is None else roots, roots is not None)
-    return {"status":"COMPLETE" if parsed["type_failures"] == 0 else "PARTIAL_TYPE_FAILURES",
+    return {"status":"COMPLETE" if parsed["type_failures"] == 0 and parsed["uninspectable_values"] == 0 else "PARTIAL_TYPE_FAILURES",
             "modules":modules, **parsed}
+
+def closure_batch(stage, out, modules, timeout):
+    out.mkdir()
+    modules = checked_modules(modules)
+    driver=out/"ClosureDriver.lean"
+    driver.write_text("import UnifiedExport\n"+"".join("import "+m+"\n" for m in modules)
+        +"set_option maxHeartbeats 0\nset_option maxRecDepth 4096\n"
+        +"run_cmd OPICAUnifiedR7.exportModuleClosure #["+ ", ".join(json.dumps(m) for m in modules)+"]\n",
+        encoding="utf-8")
+    code=run(stage,["lake","env","lean","-R",str(out),str(driver)],out/"compiler.log",timeout)
+    if code:
+        return {"status":"BLOCKED_EXPORT_OR_RESOURCE","modules":modules,"exit":code}
+    edge_path=out/"edges.jsonl"; seen=set(); local_count=0; incomplete=0; marker=None
+    with edge_path.open("xb") as dest,(out/"compiler.log").open("rb") as log:
+        for line in log:
+            tag,_,body=line.partition(b"\t")
+            if tag not in {b"R7_EDGE",b"R7_CLOSURE_END"}:continue
+            require(len(body)<=MAX_ROW,"oversize closure row")
+            row=loads(body)
+            if tag==b"R7_CLOSURE_END":
+                require(marker is None,"duplicate closure marker");marker=row;continue
+            validate_edges(row)
+            require(row["name"] not in seen,"ambiguous compiler name in closure")
+            seen.add(row["name"]);local_count+=int(row["module"] in modules)
+            incomplete+=int(not row["value_complete"]);dest.write(canonical(row))
+    require(marker is not None and set(marker["modules"])==set(modules)
+            and marker["count"]==len(seen) and marker["local_count"]==local_count,
+            "closure census disagrees")
+    return {"status":"COMPLETE" if incomplete==0 else "PARTIAL_VALUES","modules":modules,
+            "declarations":len(seen),"local_declarations":local_count,
+            "uninspectable_values":incomplete,"products":{"edges.jsonl":sha(edge_path)}}
 
 def export(stage, stage_receipt, out, lane, groups):
     stage = stage.resolve()
@@ -155,6 +200,8 @@ def export(stage, stage_receipt, out, lane, groups):
     require(run(stage,["lake","build","Zeta23.RHRC.OpicaTypeExprExport"],out/"codec-build.log",1800)==0,"type codec build failed")
     require(run(stage,["lake","env","lean","-R",str(driver_dir),"-o",str(objects/"UnifiedExport.olean"),str(export_copy)],out/"exporter-build.log",600)==0,"unified exporter compilation failed")
     result = []
+    closure=None
+    deadline=time.monotonic()+float(os.environ.get("R7_EXPORT_SECONDS","17400"))
     if lane == "roots":
         root_data=load(HERE/"ROOTS.json")["roots"]
         requested=[(r["declaration"],r["module"]) for r in root_data]
@@ -170,10 +217,20 @@ def export(stage, stage_receipt, out, lane, groups):
         size=load(HERE/"SEARCH_BUDGETS.json")["type_batch_modules"]
         for i in range(0,len(present),size):
             label=f"batch-{i//size:05d}"
-            result.append({"batch":label,**batch(stage,out/label,present[i:i+size])})
+            group=present[i:i+size]
+            if time.monotonic()+3600>=deadline:
+                result.append({"batch":None,"status":"DEADLINE_NOT_RUN","modules":group})
+            else:
+                result.append({"batch":label,**batch(stage,out/label,group)})
             write(out/f"receipt-{i//size:05d}.json",result[-1])
+        built=sorted(m for b in result if b["status"] in {"COMPLETE","PARTIAL_TYPE_FAILURES"}
+                     for m in b["modules"])
+        if built and time.monotonic()+60<deadline:
+            closure=closure_batch(stage,out/"closure",built,max(1,int(deadline-time.monotonic())))
+        else:
+            closure={"status":"DEADLINE_OR_NO_BUILT_MODULES","modules":built}
     write(out/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","epoch":epoch,"lane":lane,"groups":groups,
-                          "batches":result,"complete":all(x["status"]=="COMPLETE" for x in result),
+                          "batches":result,"closure":closure,"complete":all(x["status"]=="COMPLETE" for x in result) and (lane=="roots" or closure["status"]=="COMPLETE"),
                           "proof_acceptance":False})
 
 def main():

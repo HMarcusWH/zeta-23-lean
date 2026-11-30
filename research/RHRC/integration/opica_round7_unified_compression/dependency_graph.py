@@ -6,8 +6,13 @@ import sqlite3
 from .common import canonical, loads, rows, require, validate_edges, EDGES, local, AXIOMS
 
 class Graph:
-    def __init__(self,path):
+    def __init__(self,path,*,existing=False):
         self.db=sqlite3.connect(path)
+        if existing:
+            # Temporary indices used in graph queries require writes; open the
+            # verified copy, never the archived original.
+            self.db.execute("PRAGMA foreign_keys=ON")
+            return
         self.db.executescript("""
         PRAGMA foreign_keys=ON;
         CREATE TABLE node(name TEXT PRIMARY KEY,module TEXT NOT NULL,kind TEXT NOT NULL,
@@ -87,6 +92,15 @@ class Graph:
             WHERE n.kind='THEOREM' AND n.visible=1 AND n.name<>?
             GROUP BY n.name,n.module ORDER BY overlap DESC,n.name LIMIT ?
             """,(root,limit)))
+    def origin(self,name):
+        row=self.db.execute("SELECT module,kind,complete FROM node WHERE name=?",(name,)).fetchone()
+        return row
+
+    def check_closed(self, members):
+        missing=members & self.missing()
+        incomplete={n for n, in self.db.execute("SELECT name FROM node WHERE complete=0")} & members
+        return not missing and not incomplete
+
     def coverage(self):
         q=lambda s:self.db.execute(s).fetchone()[0]
         return {"declarations":q("SELECT COUNT(*) FROM node"),"edges_by_channel":dict(self.db.execute("SELECT channel,SUM(multiplicity) FROM edge GROUP BY channel")),

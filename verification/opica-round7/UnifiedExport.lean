@@ -125,21 +125,21 @@ def exportModules (modules : Array String) (withTypes : Bool) : CommandElabM Uni
 library declarations. The pending set is shared across all roots. -/
 def exportRootClosure (requested : Array (String × String)) : CommandElabM Unit := do
   let env := (← getEnv).setExporting false
-  let mut index : Std.HashMap String (Array Name) := {}
-  let mut keys : Std.HashSet String := {}
+  let mut index : Std.HashMap (String × String) (Array Name) := {}
+  let mut keys : Std.HashSet (String × String) := {}
   for (n, m) in requested do
-    let key := n ++ "\u001f" ++ m
+    let key := (n, m)
     if keys.contains key then throwError "duplicate root"
     keys := keys.insert key
   for (n, _) in env.constants do
     if let some m := origin env n then
-      let key := n.toString ++ "\u001f" ++ m
+      let key := (n.toString, m)
       if keys.contains key then
         index := index.insert key ((index.getD key #[]).push n)
   let mut pending : Array Name := #[]
   let mut seen : NameSet := {}
   for (n, m) in requested do
-    let candidates := index.getD (n ++ "\u001f" ++ m) #[]
+    let candidates := index.getD (n, m) #[]
     unless candidates.size == 1 do throwError "missing or ambiguous root {n}"
     let root := candidates[0]!
     let some c := env.find? root | throwError "missing root {n}"
@@ -170,5 +170,49 @@ def exportRootClosure (requested : Array (String × String)) : CommandElabM Unit
         pending := pending.push child
   liftIO <| IO.println ("R7_ROOT_END\t" ++ (Json.mkObj [
     ("roots", .arr (requested.map (fun (n, m) => .arr #[.str n, .str m]))), ("count", toJson pending.size)]).compress)
+
+/-- Expand every dependency of every declaration in the independently selected
+module population. No theorem-type claim is made for external boundary rows.
+A partition is complete only if its full closure and local type census pass. -/
+def exportModuleClosure (modules : Array String) : CommandElabM Unit := do
+  let env := (← getEnv).setExporting false
+  let mut moduleSet : Std.HashSet String := {}
+  for m in modules do
+    if moduleSet.contains m then throwError "duplicate closure module {m}"
+    unless env.header.moduleNames.any (fun n => n.toString == m) do
+      throwError "closure module not imported {m}"
+    moduleSet := moduleSet.insert m
+  let mut pending : Array Name := #[]
+  let mut seen : NameSet := {}
+  for (n, _) in env.constants do
+    if let some m := origin env n then
+      if moduleSet.contains m then
+        pending := pending.push n
+        seen := seen.insert n
+  let localCount := pending.size
+  let mut i := 0
+  while i < pending.size do
+    let n := pending[i]!
+    i := i + 1
+    let some c := env.find? n | throwError "missing closure dependency {n}"
+    let some m := origin env n | throwError "missing closure origin {n}"
+    let v := c.value? (allowOpaque := true)
+    let types := c.type.getUsedConstantsAsSet.toList
+    let values := (v.map (·.getUsedConstantsAsSet.toList)).getD []
+    let st := structural c
+    let row := Json.mkObj [
+      ("name", .str n.toString), ("module", .str m), ("kind", .str (kind c)),
+      ("public", .bool (!(n.isInternal || isPrivateName n))),
+      ("value_complete", .bool (!needsValue c || v.isSome)),
+      ("type_refs", names types), ("value_refs", names values),
+      ("structural_refs", names st)]
+    liftIO <| IO.println ("R7_EDGE\t" ++ row.compress)
+    for child in types ++ values ++ st do
+      unless seen.contains child do
+        seen := seen.insert child
+        pending := pending.push child
+  liftIO <| IO.println ("R7_CLOSURE_END\t" ++ (Json.mkObj [
+    ("modules", toJson modules), ("local_count", toJson localCount),
+    ("count", toJson pending.size)]).compress)
 
 end OPICAUnifiedR7
