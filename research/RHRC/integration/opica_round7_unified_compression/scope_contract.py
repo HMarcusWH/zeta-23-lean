@@ -6,8 +6,8 @@ def policy():
     require(p["schema"]=="OPICA_R10_MANDATORY_SCOPE_V1" and p["RH"]=="OPEN","scope policy differs")
     return p
 
-def optional_module(name):
-    p=policy()
+def optional_module(name,p=None):
+    p=policy() if p is None else p
     return name in p["excluded_modules"] or any(name.startswith(x) or name==x.rstrip(".") for x in p["external_module_prefixes"])
 
 def validate_inventory(inventory):
@@ -29,7 +29,7 @@ def audit(graph,epoch,scope,inventory=None):
     if scope!="full":
         return {"schema":"OPICA_R10_SCOPE_AUDIT_V1","epoch":epoch,"scope":scope,
                 "status":"SCOPED_NOT_FULL_ROOT_AUDIT","policy_sha256":digest(p),"RH":"OPEN"}
-    blocked={n for n,m in graph.db.execute("SELECT name,module FROM node") if optional_module(m)}
+    blocked={n for n,m in graph.db.execute("SELECT name,module FROM node") if optional_module(m,p)}
     roots=[]
     for r in load(HERE/"ROOTS.json")["roots"]:
         roots.append((r["id"],r["declaration"],"type"))
