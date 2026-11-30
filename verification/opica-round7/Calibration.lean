@@ -39,4 +39,11 @@ theorem crossLibrarySecond (α : Type) (x : ℝ) (N : ℕ) (hx : x ≠ 1) :
     (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x)) :=
   crossLibraryDownstream α x N hx
 
+/-- Distinct downstream statement; its qualified reconstruction must use the
+freshly proved provider in the general generation canary. -/
+theorem crossLibraryConsequence (α : Type) (x : ℝ) (N : ℕ) (hx : x ≠ 1) :
+    ((IsEmpty α ↔ IsVoid α) ∧
+    (1 / (1 - x) = (∑ k ∈ Finset.range N, x^k) + x^N / (1 - x))) ∧ True :=
+  And.intro (crossLibrarySecond α x N hx) True.intro
+
 end OPICAUnifiedR7.Calibration

@@ -16,12 +16,16 @@ TERMINALS=("P1","P2","P3","D3","F2","F3")
 
 def load_lanes(inputs, graph):
     lanes={};epoch=None;inventory=None
+    canary=os.environ.get("R7_CANARY")=="1"
+    fixture=load(HERE/"CANARY_TARGETS.json") if canary else None
+    allowed=set(fixture["compiler_partitions"])|{"propositions"} if canary else {"roots","frontier","propositions","0","1","2","3"}
     for directory in sorted(inputs.iterdir()):
         if not (directory/"lane.json").is_file():continue
         lane=load(directory/"lane.json")
         require(lane["schema"]=="OPICA_R7_COMPILER_LANE_V1" and lane["proof_acceptance"] is False,"unexpected compiler lane")
-        name=lane["lane"];require(name in {"roots","frontier","propositions","0","1","2","3"} and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
+        name=lane["lane"];require(name in allowed and lane["groups"]==4 and name not in lanes,"invalid or duplicate compiler lane")
         e=load(directory/"epoch.json");require(e==lane["epoch"],"lane epoch mismatch")
+        require((e.get("scope")=="PRODUCTION_CANARY_ONLY")==canary,"canary compiler lane leaked across scopes")
         require(all(e[k]==v for k,v in identity().items()),"lane source differs from checked-out source")
         require(e["run"]==os.environ.get("GITHUB_RUN_ID") and e["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),"mixed run/attempt")
         inv=load(directory/"source-coverage.json")
@@ -40,16 +44,16 @@ def load_lanes(inputs, graph):
             for path,h in batch["products"].items():
                 require(sha(base/path)==h,"compiler product hash mismatch")
             graph.add_edges(base/"edges.jsonl");graph.add_types(base/"types.jsonl");graph.add_failures(base/"type-failures.jsonl")
-        if name not in {"roots","frontier","propositions"}:
+        if name not in {"roots","frontier","propositions"} and not canary:
             closure=lane.get("closure")
             if closure and closure["status"] in {"COMPLETE","PARTIAL_VALUES"}:
                 require(set(closure["products"])=={"edges.jsonl"} and sha(directory/"closure/edges.jsonl")==closure["products"]["edges.jsonl"],"closure product mismatch")
                 graph.add_edges(directory/"closure/edges.jsonl")
             wanted=[m for i,m in enumerate(sorted(inv)) if i%lane["groups"]==int(name)]
             require(len(modules)==len(set(modules)) and set(modules)==set(wanted),"module partition incomplete")
-        if name in {"roots","frontier"}:
+        if name in {"roots","frontier"} or canary and name in fixture["compiler_partitions"]:
             from .compiler_export import root_requests
-            requested=root_requests(name)
+            requested=[tuple(x) for x in fixture["compiler_partitions"][name]] if canary else root_requests(name)
             seen=[tuple(x) for b in lane["batches"] for x in b.get("requested_roots",[])]
             require(len(seen)==len(set(seen)) and set(seen)==set(requested),"root lane exact request inventory differs")
         if name=="propositions":
@@ -57,7 +61,8 @@ def load_lanes(inputs, graph):
             prop=lane.get("propositions")
             if prop and prop["status"] in {"COMPLETE","PARTIAL_PROPOSITION_EXPORT"}:
                 path=directory/"propositions/propositions.jsonl"
-                wanted=sorted(r["root"] for r in load(HERE/"TARGETS.json")["targets"] if r.get("kind")=="value")
+                from .target_freeze import base_targets
+                wanted=sorted(r["root"] for r in base_targets() if r.get("kind")=="value")
                 require(prop["wanted"]==wanted and sha(path)==prop["sha256"],"proposition inventory/product hash differs")
                 require(sorted(r["name"] for r in rows(path))==prop["received"],"proposition received denominator differs")
                 graph.add_propositions(path)
@@ -171,17 +176,21 @@ def run(inputs,out,history,scope="full"):
     try:
         epoch,inventory,lanes=load_lanes(inputs,graph)
         write(out/"EPOCH_MANIFEST.json",epoch)
-        require(scope in {"full","frontier"} and ("frontier" not in lanes if scope=="full" else set(lanes)=={"frontier"}),"mixed discovery scope")
+        require(scope in {"full","frontier","canary"} and ((scope=="canary")== (epoch.get("scope")=="PRODUCTION_CANARY_ONLY")),"mixed discovery scope")
+        if scope=="full":require("frontier" not in lanes,"mixed full/frontier discovery")
+        if scope=="frontier":require(set(lanes)=={"frontier"},"wrong frontier lane")
         coverage=graph.coverage()
-        needed={"roots","propositions","0","1","2","3"}
+        needed={"roots","propositions","0","1","2","3"} if scope!="canary" else set(load(HERE/"CANARY_TARGETS.json")["compiler_partitions"])|{"propositions"}
         coverage.update({"modules":len(inventory),"lanes":{k:{"complete":v["complete"],"batches":v["batches"]} for k,v in sorted(lanes.items())},
                          "absent_modules":[m for m,r in inventory.items() if r["effective_sha256"] is None],
                          "expected_separate_epoch":[m for m,r in inventory.items() if r["disposition"]=="EXCLUDED_SEPARATE_EPOCH"],
                          "unexpected_missing":[m for m,r in inventory.items() if r["disposition"]=="UNEXPECTED_MISSING"],
                          "complete_local_census":set(lanes)==needed and all(lanes[k]["complete"] for k in needed),
                          "external_original":"SEPARATE_RESOURCE_GATED_EPOCH","proof_acceptance":False})
-        coverage["proposition_export_complete"]=graph.coverage()["independent_propositions"]==sum(t.get("kind")=="value" for t in load(HERE/"TARGETS.json")["targets"])
-        coverage["complete_graph"]=not coverage["unexpected_missing"] and coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
+        from .target_freeze import base_targets
+        coverage["proposition_export_complete"]=graph.coverage()["independent_propositions"]==sum(t.get("kind")=="value" for t in base_targets())
+        coverage["scope"]=scope
+        coverage["complete_graph"]=scope=="full" and not coverage["unexpected_missing"] and coverage["complete_local_census"] and not coverage["missing_dependency_nodes"] and not coverage["uninspectable_values"] and not coverage["failed_type_exports"]
         write(out/"SOURCE_COVERAGE.json",coverage)
         from .transport import export_graph
         export_graph(graph,out,epoch)
@@ -219,4 +228,4 @@ def run(inputs,out,history,scope="full"):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("inputs",type=Path);ap.add_argument("out",type=Path)
-    ap.add_argument("history",type=Path);ap.add_argument("--scope",choices=["full","frontier"],default="full");a=ap.parse_args();run(a.inputs,a.out,a.history,a.scope)
+    ap.add_argument("history",type=Path);ap.add_argument("--scope",choices=["full","frontier","canary"],default="full");a=ap.parse_args();run(a.inputs,a.out,a.history,a.scope)

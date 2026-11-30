@@ -37,6 +37,19 @@
         "isEmpty_iff_isVoid",
         "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder"
       ]
+    },
+    {
+      "id": "canary-new-proposition",
+      "root": "OPICAUnifiedR7.ResearchTargets.canary_cross_library",
+      "module": "R7Prop_canary_cross_library",
+      "kind": "value",
+      "objective": "canary-new-proposition",
+      "exclude_supplier": "OPICAUnifiedR7.Calibration.crossLibraryDonor",
+      "allowed_provider_names": [
+        "And.intro",
+        "isEmpty_iff_isVoid",
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder"
+      ]
     }
   ],
   "fixture_roots": [
@@ -55,7 +68,74 @@
     [
       "OPICAUnifiedR7.Calibration.crossLibrarySecond",
       "Calibration"
+    ],
+    [
+      "OPICAUnifiedR7.Calibration.crossLibraryConsequence",
+      "Calibration"
     ]
   ],
-  "authority": "CANARY_ONLY_NOT_RH_RESEARCH"
+  "authority": "CANARY_ONLY_NOT_RH_RESEARCH",
+  "proposition_modules": {
+    "R7Prop_canary_cross_library": {
+      "name": "R7Prop_canary_cross_library",
+      "path": "verification/opica-round7/R7Prop_canary_cross_library.lean",
+      "imports": [
+        "Zeta23Arithmetic.Lib.General.LinearAlgebra.Base",
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel"
+      ],
+      "root": "OPICAUnifiedR7.ResearchTargets.canary_cross_library"
+    }
+  },
+  "generation_targets": [
+    {
+      "id": "canary-provider-consequence",
+      "root": "OPICAUnifiedR7.Calibration.crossLibraryConsequence",
+      "objective": "canary-new-provider-consequence",
+      "exclude_supplier": "OPICAUnifiedR7.Calibration.crossLibrarySecond",
+      "require_baseline_supplier": true,
+      "require_new_provider": true,
+      "generation_logical_support": [
+        "And.intro",
+        "True.intro"
+      ]
+    }
+  ],
+  "compiler_partitions": {
+    "canary-0": [
+      [
+        "And.intro",
+        "Init.Prelude"
+      ],
+      [
+        "isEmpty_iff_isVoid",
+        "Zeta23Arithmetic.Lib.General.LinearAlgebra.Base"
+      ],
+      [
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder",
+        "Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel"
+      ]
+    ],
+    "canary-1": [
+      [
+        "OPICAUnifiedR7.Calibration.crossLibraryDonor",
+        "Calibration"
+      ],
+      [
+        "OPICAUnifiedR7.Calibration.crossLibraryProvider",
+        "Calibration"
+      ],
+      [
+        "OPICAUnifiedR7.Calibration.crossLibraryDownstream",
+        "Calibration"
+      ],
+      [
+        "OPICAUnifiedR7.Calibration.crossLibrarySecond",
+        "Calibration"
+      ],
+      [
+        "OPICAUnifiedR7.Calibration.crossLibraryConsequence",
+        "Calibration"
+      ]
+    ]
+  }
 }

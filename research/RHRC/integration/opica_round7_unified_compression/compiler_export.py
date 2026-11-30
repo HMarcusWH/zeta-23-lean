@@ -140,7 +140,7 @@ def parse_log(log, out, expected, root_lane):
     return {"declarations": n, "types": len(types), "type_failures": len(failures), "uninspectable_values": incomplete,
             "products": {p.name: sha(p) for p in (edge_path,type_path,fail_path)}}
 
-def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False, frontier_types=0):
+def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False, frontier_types=0,support_names=None):
     out.mkdir()
     if calibration and "Calibration" in modules:
         modules=sorted(checked_modules([m for m in modules if m!="Calibration"])+["Calibration"])
@@ -161,7 +161,7 @@ def batch(stage, out, modules, roots=None, *, deadline=None, calibration=False, 
         else:
             s.write("run_cmd OPICAUnifiedR7.exportRootClosure #[" +
                     ", ".join("(" + json.dumps(n) + ", " + json.dumps(m) + ")" for n,m in roots) + "] " + ("true" if calibration else "false") + " #[" +
-                    ", ".join(json.dumps(n) for n in (load(HERE/"LOGICAL_SUPPORT.json")["names"] if frontier_types else []))+
+                    ", ".join(json.dumps(n) for n in (support_names if support_names is not None else load(HERE/"LOGICAL_SUPPORT.json")["names"] if frontier_types else []))+
                     "] "+str(frontier_types)+"\n")
     code = run(stage, ["lake","env","lean","-R",str(out),str(driver)], out / "compiler.log", cap(5400 if roots is not None else 2400))
     if code:
@@ -245,7 +245,8 @@ def closure_partition(stage,out,modules,timeout,group_size=48):
         db.close();(out/"union.sqlite").unlink()
 
 def proposition_export(stage,out,driver_dir,objects,selected=None):
-    modules=load(HERE/"TARGETS.json")["proposition_modules"]
+    from .provider_registry import proposition_modules
+    modules=proposition_modules()
     wanted=sorted(m["root"] for m in modules.values() if selected is None or m["name"] in selected)
     out.mkdir();records=[];accepted=[]
     from .common import MAX_ROW

@@ -18,7 +18,8 @@ def prepare(stage,products,out,lane):
     out=safe_output(out)
     modules=set(CALIBRATION_IMPORTS)
     tools=list(TOOLS)
-    props=load(REPO/"research/RHRC/integration/opica_round7_unified_compression/TARGETS.json")["proposition_modules"]
+    from .provider_registry import proposition_modules
+    props=proposition_modules()
     if lane!="calibration":
         if (products/"CAPSULE.json").is_file():
             from .graph_capsule import verify_capsule

@@ -22,42 +22,44 @@ def execute(stage,receipt,out):
     temp=Path(os.environ["RUNNER_TEMP"])
     products=temp/"r7-products";executions=out/"executions";executions.mkdir()
     prepare(stage,temp/"unused",out/"worker-build","calibration")
-    c=load(HERE/"CANARY_TARGETS.json")
-    requested=[tuple(r) for r in c["fixture_roots"]]+[
-        ("And.intro","Init.Prelude"),("isEmpty_iff_isVoid","Zeta23Arithmetic.Lib.General.LinearAlgebra.Base"),
-        ("Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel.geometric_remainder","Zeta23.OPICARound6.PrimeFactorPaths.FinitePairKernel")]
-    modules=sorted({m for _,m in requested if m!="Init.Prelude"})
-    b=batch(stage,out/"compiler",modules,requested,calibration=True,deadline=time.monotonic()+900)
-    require(b["status"]=="COMPLETE","canary compiler export failed")
-    products.mkdir();g=Graph(products/"graph.sqlite")
-    try:
-        g.add_edges(out/"compiler/edges.jsonl");g.add_types(out/"compiler/types.jsonl");g.add_failures(out/"compiler/type-failures.jsonl")
-        r=load(receipt);epoch={**identity(),"scope":"PRODUCTION_CANARY_ONLY","run":os.environ["GITHUB_RUN_ID"],
-            "attempt":os.environ["GITHUB_RUN_ATTEMPT"],"effective_source_digest":digest(r["files"]),
-            "stage_receipt_sha256":sha(receipt),"compiler":subprocess.check_output(["lake","env","lean","--version"],cwd=stage,text=True).strip()}
-        write(products/"EPOCH_MANIFEST.json",epoch)
-        contact,frontier,plans=discover(g,epoch)
-        require(len(plans)==3 and all(p["status"]=="DISCOVERY_RETRIEVAL_ONLY" and p["candidates"] for p in plans),"production retrieval canary failed")
-        write(products/"CAMPAIGN_RESULTS.json",plans)
-        write(products/"SOURCE_COVERAGE.json",{**g.coverage(),"complete_graph":False,"proposition_export_complete":False,"scope":"CANARY_ONLY"})
-        write(products/"SHARED_CORE.json",{"roots":{},"proof_acceptance":False,"scope":"CANARY_ONLY"})
-        write(products/"PREIMPORT_PROVENANCE.json",{"current":identity(),"scope":"CANARY_ONLY_NO_PROVENANCE_CLAIM"})
-        write(products/"ROUND7_STATUS.json",{"historical_receipts":{"complete":False},"RH":"OPEN","scope":"CANARY_ONLY"})
-        export_graph(g,products,epoch)
-    finally:g.db.close()
-    seal(products);verify(products);reconstruct(products,out/"independent.sqlite")
-    from .checkpoint import continuation,recover
-    prior=out/"checkpoint-input";prior.mkdir()
-    shutil.copytree(out/"compiler",prior/"batch-00000")
-    seal(prior/"batch-00000")
-    record={"batch":"batch-00000",**b,"requested_roots":[list(r) for r in requested],
-            "compiler_log_sha256":sha(prior/"batch-00000/compiler.log"),
-            "transport_sha256":sha(prior/"batch-00000/TRANSPORT_MANIFEST.json")}
-    write(prior/"receipt-00000.json",record);write(prior/"epoch.json",epoch)
-    inv=source_inventory(stage);write(prior/"source-coverage.json",inv)
-    restored=recover(continuation(prior,epoch,inv),out/"recovered-batch","batch-00000",b["modules"],requested)
-    require(restored["products"]==b["products"],"real recovered compiler output differs")
-    write(out/"CHECKPOINT_CANARY.json",{"status":"PASS_ACTUAL_SAME_ATTEMPT_REPARSE","products":restored["products"]})
+    c=load(HERE/"CANARY_TARGETS.json");r=load(receipt)
+    epoch={**identity(),"scope":"PRODUCTION_CANARY_ONLY","run":os.environ["GITHUB_RUN_ID"],
+        "attempt":os.environ["GITHUB_RUN_ATTEMPT"],"effective_source_digest":digest(r["files"]),
+        "stage_receipt_sha256":sha(receipt),"compiler":subprocess.check_output(["lake","env","lean","--version"],cwd=stage,text=True).strip()}
+    inv=source_inventory(stage);lanes=out/"compiler-lanes";lanes.mkdir()
+    recovered_once=False
+    for label,roots in c["compiler_partitions"].items():
+        requested=[tuple(x) for x in roots];modules=sorted({m for _,m in requested if m!="Init.Prelude"})
+        folder=lanes/label;folder.mkdir();work=folder/"batch-00000"
+        b=batch(stage,work,modules,requested,calibration=True,deadline=time.monotonic()+900,
+                support_names=["True.intro"] if label=="canary-0" else [])
+        require(b["status"]=="COMPLETE","canary compiler export failed: "+label)
+        seal(work)
+        record={"batch":"batch-00000",**b,"requested_roots":[list(x) for x in requested],
+             "compiler_log_sha256":sha(work/"compiler.log"),"transport_sha256":sha(work/"TRANSPORT_MANIFEST.json")}
+        write(folder/"receipt-00000.json",record);write(folder/"epoch.json",epoch);write(folder/"source-coverage.json",inv)
+        write(folder/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","lane":label,"groups":4,
+            "epoch":epoch,"batches":[record],"closure":None,"propositions":None,"complete":True,"proof_acceptance":False})
+        if not recovered_once:
+            from .checkpoint import continuation,recover
+            restored=recover(continuation(folder,epoch,inv),out/"recovered-batch","batch-00000",b["modules"],requested)
+            require(restored["products"]==b["products"],"real recovered compiler output differs")
+            write(out/"CHECKPOINT_CANARY.json",{"status":"PASS_ACTUAL_SAME_ATTEMPT_REPARSE","products":restored["products"]})
+            recovered_once=True
+    from .compiler_export import proposition_export
+    folder=lanes/"propositions";folder.mkdir()
+    src=folder/"audit-tool";src.mkdir();obj=stage/".lake/build/lib/lean"
+    props=proposition_export(stage,folder/"propositions",src,obj,set(c["proposition_modules"]))
+    require(props["status"]=="COMPLETE","canary new proposition export failed")
+    write(folder/"epoch.json",epoch);write(folder/"source-coverage.json",inv)
+    write(folder/"lane.json",{"schema":"OPICA_R7_COMPILER_LANE_V1","lane":"propositions","groups":4,
+        "epoch":epoch,"batches":[],"closure":None,"propositions":props,"complete":True,"proof_acceptance":False})
+    from .campaign import run as run_discovery
+    run_discovery(lanes,products,out/"no-historical-receipt.json","canary")
+    plans=load(products/"CAMPAIGN_RESULTS.json")
+    require(len(plans)==len(c["targets"]) and all(p["status"]=="DISCOVERY_RETRIEVAL_ONLY" and p["candidates"] for p in plans),"production retrieval canary failed")
+    verify(products);reconstruct(products,out/"independent.sqlite")
+    write(out/"JOIN_CANARY.json",{"status":"PASS_ACTUAL_COMPILER_LANE_AND_PROPOSITION_JOIN","lanes":sorted(x.name for x in lanes.iterdir()),"RH":"OPEN"})
     for plan in plans:
         target=plan["id"]
         command=["bash",str(REPO/"verification/opica-round7/isolated_worker.sh"),"campaign",str(stage),target]
@@ -101,7 +103,7 @@ def execute(stage,receipt,out):
     from .journal_adapter import verify_execution
     for folder in executions.iterdir():
         row=verify_execution(folder,epoch)
-        require(any(r["status"]=="STOCK_REPLAY_COMPRESSED_CANDIDATE" for r in row["outcomes"]),"canary stock/consumer replay missing")
+        require(any(r["status"] in {"STOCK_REPLAY_COMPRESSED_CANDIDATE","STOCK_REPLAY_NEW_PROPOSITION"} for r in row["outcomes"]),"canary stock/consumer replay missing")
     q=load(out/"morning/QUALIFIED_COMPOSITIONS.json")["records"]
     require({r["target"] for r in q}=={p["id"] for p in plans} and all(r.get("fresh_stock_identity")=="PASS_EXACT" for r in q),"canary alternate qualification missing")
     gen=load(out/"alternate/generations/RECURSIVE_GENERATIONS.json")
@@ -109,9 +111,17 @@ def execute(stage,receipt,out):
                 for r in gen["records"]),"canary two-generation provider reconstruction missing")
     verify(out/"morning")
     require(load(out/"morning/WORKFLOW_HARVEST.json")["recursive_research"]["qualified_recursive_compressions"]>=1,"recursive harvest failed to accept a valid parent chain")
+    # General provider generation is distinct from existing proof substitution.
+    from .generation_controller import execute as generate
+    generate(stage,products,executions,[out/"alternate"],out/"general-generations")
+    general=load(out/"general-generations/PROVIDER_GENERATIONS.json")
+    require(any(r["origin_target"]=="canary-new-proposition" for r in general["registry"]),"fresh proposition provider not materialized")
+    require(any(r["target"]=="canary-provider-consequence" and r.get("alternate_kernel")=="PASS"
+             and r["closure"]["provider_nodes"] for wave in general["waves"] for r in wave["qualified_using_new_provider"]),
+            "general provider was not used in an independently qualified distinct consequence")
     write(out/"PIPELINE_CANARY.json",{"schema":"OPICA_R7_PIPELINE_CANARY_V1",**identity(),"epoch":epoch,
           "status":"PASS_PRODUCTION_PIPELINE_CANARY_ONLY","targets":len(plans),"qualified":len(q),
-          "two_generation_replay":True,"RH":"OPEN"})
+          "two_generation_replay":True,"general_provider_consequence":True,"actual_compiler_join":True,"capsule_equivalence":True,"RH":"OPEN"})
     seal(out)
 if __name__=="__main__":
     a=argparse.ArgumentParser()

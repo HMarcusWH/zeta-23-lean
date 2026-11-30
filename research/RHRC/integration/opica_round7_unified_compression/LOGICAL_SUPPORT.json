@@ -10,6 +10,7 @@
     "Or.inr",
     "Exists.intro",
     "Eq.trans",
-    "Eq.symm"
+    "Eq.symm",
+    "True.intro"
   ]
 }

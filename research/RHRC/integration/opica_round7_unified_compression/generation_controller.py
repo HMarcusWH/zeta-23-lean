@@ -37,6 +37,7 @@ def execute(stage,products,executions,alternates,out):
     verify(products);base_epoch=load(products/"EPOCH_MANIFEST.json")
     require({k:base_epoch[k] for k in identity()}==identity(),"generation source differs")
     out=safe_output(out);stage=stage.resolve();budget=load(HERE/"SEARCH_BUDGETS.json")["general_provider"]
+    if base_epoch.get("scope")=="PRODUCTION_CANARY_ONLY":budget={**budget,"generations":1,"providers_per_generation":1}
     deadline=time.monotonic()+remaining(budget["seconds"])
     recipes,rejected=candidates(products,executions,alternates);registry=[];waves=[]
     config=stage/"lakefile.toml";original=config.read_bytes()
