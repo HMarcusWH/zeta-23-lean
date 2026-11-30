@@ -492,7 +492,7 @@ class V9ReliabilityControls(unittest.TestCase):
     def test_general_provider_partial_is_not_complete(self):
         from .research_products import general_complete
         self.assertTrue(general_complete({"stopping_reason":"NO_QUALIFIED_PROVIDERS","registry":[],"waves":[],
-            "independent_assurance":{"status":"PASS_EXACT_GENERATION_RECONCILIATION"}}))
+            "independent_assurance":{"status":"PASS_EXACT_GENERATION_RECONCILIATION","complete_population":True}}))
         self.assertFalse(general_complete({"stopping_reason":"NOT_RECEIVED"}))
         self.assertFalse(general_complete({"stopping_reason":"BOUNDED_GENERATIONS","waves":[{"status":"BOUNDED_PROVIDER_GENERATION_EXECUTED","rejected":[{"reason":"fixture"}]}]}))
 
@@ -508,6 +508,26 @@ class V9ReliabilityControls(unittest.TestCase):
         with self.assertRaises(ValueError):compare_capsule_execution(a,{**b,"outcomes":[rows[0],{**rows[1],"closure":{"candidate_count":2}}]},plan)
 
 class V10CompletionControls(unittest.TestCase):
+    def test_v10_seal_rejects_protected_source_and_downgrade(self):
+        from ..documentation_combined.round7_scope_v10 import check_tree,SELF,POLICY
+        fixture={"old.lean":("100644","blob","a"),"legacy.json":("100644","blob","b")}
+        final={**fixture,SELF:("100644","blob","c"),POLICY:("100644","blob","d")}
+        self.assertEqual(check_tree(fixture,final,{"legacy.json"}),set())
+        with self.assertRaises(ValueError):check_tree(fixture,{**final,"old.lean":("100644","blob","x")},{"legacy.json"})
+        with self.assertRaises(ValueError):check_tree(fixture,{k:v for k,v in final.items() if k!=SELF},{"legacy.json"})
+
+    def test_early_primary_deduplicate_exact_proofs_only(self):
+        from .qualification_audit import combine
+        def v(cid,proof):
+            r={"target":"x","candidate":cid,"type_expression_sha256":"t","proof_expression_sha256":proof,
+               "closure":{"candidate_membership_sha256":"m"}}
+            return {"record":r,"receipt":{"verdict_sha256":cid}}
+        primary={"records":[v("a","p")]}
+        early={"records":[v("b","p"),v("c","q")]}
+        result=combine(primary,early)
+        self.assertEqual(len(result),2)
+        self.assertEqual(len(result[0]["origins"]),2)
+
     def test_exact_optional_scope_and_mandatory_inventory(self):
         from .scope_contract import policy,validate_inventory,optional_module
         expected=policy()["excluded_modules"]

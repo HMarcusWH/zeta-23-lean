@@ -22,14 +22,16 @@
       "propositions-2"
     ],
     "independent_discovery": "PASS_EXACT_RECONSTRUCTED_DISCOVERY",
-    "qualification_transport": "OPICA_R9_FIRST_GENERATION_V1"
+    "qualification_transport": "OPICA_R9_FIRST_GENERATION_V1",
+    "independent_generation_assurance": "PASS_EXACT_GENERATION_RECONCILIATION"
   },
   "launch": {
     "ref_template": "run/opica-r7-{exact_commit_sha}",
     "explicit_maintainer_action": true,
     "automatic_merge": false,
     "feedback": "qualified fresh named provider generations and exact proof-body substitution; terminal providers excluded",
-    "graph_transport": "independently reconstructed global freeze with per-target complete dependency projections"
+    "graph_transport": "independently reconstructed global freeze with per-target complete dependency projections",
+    "canonical_freshness": "PASS_EXACT_HEAD_CANONICAL_FRESHNESS"
   },
   "products": [
     "SOURCE_COVERAGE.json",
@@ -115,5 +117,6 @@
     "storage": "OPERATOR_PROVISIONED_DURABLE_CONTENT_ADDRESSED_STORE",
     "claim": "RH_OPEN",
     "automatic_merge": false
-  }
+  },
+  "early_scope": "SIX_PRIORITIZED_REPLAYS_OF_PRIMARY_TARGETS; SEPARATE_MENUS_FULL_GRAPH_QUALIFICATION"
 }

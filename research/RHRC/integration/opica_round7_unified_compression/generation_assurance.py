@@ -24,9 +24,10 @@ def verify_generations(general,report,products,executions,alternates,early_produ
     require(not errors,"unverified initial provider receipts")
     init=load(general/"INITIAL_PROVIDER_RECIPES.json")
     require(init["epoch"]==base and init["recipes"]==recipes,"initial generation recipe population differs")
-    registry=[];prior=base;waves=[]
+    registry=[];prior=base;waves=[];complete=True
     for i,w in enumerate(report["waves"],1):
-        require(w["generation"]==i and w.get("epoch") is not None and not w.get("rejected"),"general generation incomplete")
+        require(w["generation"]==i and w.get("epoch") is not None,"general generation evidence incomplete")
+        if w.get("rejected"):complete=False
         folder=general/f"generation-{i:02d}";prod=folder/"products";verify(prod)
         require(load(folder/"GENERATION.json")==w,"generation wave receipt differs")
         epoch=load(prod/"EPOCH_MANIFEST.json")
@@ -62,7 +63,9 @@ def verify_generations(general,report,products,executions,alternates,early_produ
                 sorted(w["qualified_using_new_provider"],key=lambda r:(r["target"],r["candidate"])),
                 "new provider usage proof set differs")
         require(set(w["attempted"])==set(audit["received_lanes"]),"generation executed target denominator differs")
-        require(all(x["status"]=="QUALIFIED" for x in audit["dispositions"]),"generation candidate qualification incomplete")
+        if not all(x["status"]=="QUALIFIED" for x in audit["dispositions"]):complete=False
+        plans=load(prod/"CAMPAIGN_RESULTS.json")
+        if {x["id"] for x in plans if x.get("candidates")}!=set(w["attempted"]):complete=False
         recipes,errors=candidates(prod,folder/"executions",[folder/"alternate"])
         require(not errors,"new generation recipe evidence differs")
         used={(r["target"],r["candidate"]) for r in verified}
@@ -71,4 +74,5 @@ def verify_generations(general,report,products,executions,alternates,early_produ
     require(registry==report["registry"],"final provider registry differs")
     require(report["stopping_reason"]!="NO_QUALIFIED_PROVIDERS" or not init["recipes"],"empty generation claim differs")
     return {"status":"PASS_EXACT_GENERATION_RECONCILIATION","waves":waves,
-            "initial_recipe_count":len(init["recipes"]),"registry_sha256":digest(registry),"RH":"OPEN"}
+            "initial_recipe_count":len(init["recipes"]),"registry_sha256":digest(registry),
+            "complete_population":complete,"RH":"OPEN"}

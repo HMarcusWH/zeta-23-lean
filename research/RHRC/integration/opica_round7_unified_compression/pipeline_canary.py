@@ -146,6 +146,11 @@ def execute(stage,receipt,out):
     from .generation_controller import execute as generate
     generate(stage,products,executions,[out/"alternate"],out/"general-generations")
     general=load(out/"general-generations/PROVIDER_GENERATIONS.json")
+    from .generation_assurance import verify_generations
+    assurance=verify_generations(out/"general-generations",general,products,executions,out/"alternate")
+    require(assurance["status"]=="PASS_EXACT_GENERATION_RECONCILIATION" and assurance["waves"],
+            "general provider independent evidence reconciliation failed")
+    write(out/"GENERATION_ASSURANCE_CANARY.json",assurance)
     require(any(r["origin_target"]=="canary-new-proposition" for r in general["registry"]),"fresh proposition provider not materialized")
     require(any(r["target"]=="canary-provider-consequence" and r.get("alternate_kernel")=="PASS"
              and r["closure"]["provider_nodes"] for wave in general["waves"] for r in wave["qualified_using_new_provider"]),
@@ -153,7 +158,8 @@ def execute(stage,receipt,out):
     write(out/"PIPELINE_CANARY.json",{"schema":"OPICA_R7_PIPELINE_CANARY_V1",**identity(),"epoch":epoch,
           "status":"PASS_PRODUCTION_PIPELINE_CANARY_ONLY","targets":len(plans),"qualified":len(q),
           "two_generation_replay":True,"general_provider_consequence":True,"actual_compiler_join":True,"capsule_equivalence":True,
-          "independent_discovery":load(authfile)["independent_discovery"]["status"]=="PASS_EXACT_RECONSTRUCTED_DISCOVERY","RH":"OPEN"})
+          "independent_discovery":load(authfile)["independent_discovery"]["status"]=="PASS_EXACT_RECONSTRUCTED_DISCOVERY",
+          "independent_generation_assurance":True,"RH":"OPEN"})
     seal(out)
 if __name__=="__main__":
     a=argparse.ArgumentParser()

@@ -33,7 +33,7 @@ def general_receipt(general,epoch,products=None,executions=None,alternates=None,
     return gener
 
 def general_complete(gener):
-    if gener.get("stopping_reason") not in {"NO_QUALIFIED_PROVIDERS","BOUNDED_GENERATIONS"} or gener.get("rejected") or gener.get("independent_assurance",{}).get("status")!="PASS_EXACT_GENERATION_RECONCILIATION":
+    if gener.get("stopping_reason") not in {"NO_QUALIFIED_PROVIDERS","BOUNDED_GENERATIONS"} or gener.get("rejected") or gener.get("independent_assurance",{}).get("status")!="PASS_EXACT_GENERATION_RECONCILIATION" or gener.get("independent_assurance",{}).get("complete_population") is not True:
         return False
     if gener["stopping_reason"]=="NO_QUALIFIED_PROVIDERS":
         return not gener.get("registry") and not gener.get("waves")
