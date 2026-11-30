@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # V7 authenticates the exact reliability repair and all preceding seals.
+    reliability_anchor = "f53aa1358af26d9ea2ab9ae8e66b5bcd9ff03a2d"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",reliability_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        reliability = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",reliability_anchor,head])
+        require(reliability.returncode in (0,1),"Cannot authenticate R7 reliability ancestry")
+        if reliability.returncode == 0:
+            from . import round7_scope_v7
+            return round7_scope_v7.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_RELIABILITY_SCOPE.json" not in tree(repo,head),"Unreviewed R7 reliability marker")
     # V6 retains every earlier source seal and authenticates retrieval repair.
     retrieval_anchor = "88651576495a51083607fe24983b66c4f1837f17"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",retrieval_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)

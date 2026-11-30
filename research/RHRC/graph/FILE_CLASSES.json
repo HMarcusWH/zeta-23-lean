@@ -36,6 +36,144 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_reliability_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/CANARY_TARGETS\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/LOGICAL_SUPPORT\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/alternate_merge\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/large_kernel_canary\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/launch_guard\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/pipeline_canary\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/scale_canary\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_7",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/stage_overlay\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_8",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/supplier_costs\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_9",
+      "pattern": "\\Averification/opica-round7/COMPATIBILITY\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_10",
+      "pattern": "\\Averification/opica-round7/R7Prop_cofinal_weighted_cut\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_11",
+      "pattern": "\\Averification/opica-round7/R7Prop_fixed_twist_cofinal_windows\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_12",
+      "pattern": "\\Averification/opica-round7/R7Prop_generic_cofinal_growth_to_envelope\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_13",
+      "pattern": "\\Averification/opica-round7/R7Prop_native_literal_subpower\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_14",
+      "pattern": "\\Averification/opica-round7/R7Prop_path_b_damping\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_15",
+      "pattern": "\\Averification/opica-round7/R7Prop_path_d_original_schur\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_16",
+      "pattern": "\\Averification/opica-round7/R7Prop_r001_growth\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_17",
+      "pattern": "\\Averification/opica-round7/R7Prop_r002_same_witness_bulk_bridge\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_18",
+      "pattern": "\\Averification/opica-round7/R7Prop_regional_from_pointwise_upper\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_19",
+      "pattern": "\\Averification/opica-round7/R7Prop_round6_growing_native_raw_energy\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_20",
+      "pattern": "\\Averification/opica-round7/R7Prop_stock_rh_alternative\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_21",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_scope_v7\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_reliability_exact_22",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_RELIABILITY_SCOPE\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_retrieval_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_unified_compression/retrieval\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",
