@@ -1,0 +1,52 @@
+{
+  "schema": "OPICA_UNIFIED_COMPRESSION_R7_V1",
+  "authority": "DISCOVERY_ONLY_UNTIL_INDEPENDENT_QUALIFICATION",
+  "RH": "OPEN",
+  "C1": "OPEN",
+  "Step4": "OPEN",
+  "local_families": [
+    "Zeta23",
+    "Zeta23Arithmetic",
+    "Zeta23WindowArithmetic"
+  ],
+  "epochs": [
+    {
+      "id": "historical-host",
+      "lean": "4.33.0-rc2",
+      "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+      "role": "historical native host"
+    },
+    {
+      "id": "compact-native",
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "role": "principal combined discovery environment"
+    },
+    {
+      "id": "original-direct",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "role": "separate external supplier, resource gated"
+    }
+  ],
+  "external_original": {
+    "repository": "CocoSgt/riemann-hypothesis-lean",
+    "commit": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "historical_import_closure_modules": 175173,
+    "min_memory_gib": 192,
+    "min_disk_gib": 300,
+    "acceptance": "BLOCKED_UNTIL_QUALIFIED"
+  },
+  "attributed_port": {
+    "repository": "lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207"
+  },
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legacy_active_products": 77,
+  "legacy_frozen_products": 4,
+  "legacy_dependency_shards": 16
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "OPICA_R7_RECEIPT_INTAKE_V1",
+  "artifacts": [
+    {
+      "id": 15279615756,
+      "run": 46167574354,
+      "attempt": 1,
+      "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+      "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+      "sha256": "e7583ee5cbf401d56b0183057d868957bec97b5b88b9f62c0543013fc6bdb6e2",
+      "kind": "compact-common"
+    },
+    {
+      "id": 15284824853,
+      "run": 46167574354,
+      "attempt": 1,
+      "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+      "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+      "sha256": "09fed1e1ff2886e977bdaa9f8d0da0eb30fd483fc4062f0320252bf6a354b4de",
+      "kind": "compact-independent"
+    },
+    {
+      "id": 15293082779,
+      "run": 46167574354,
+      "attempt": 1,
+      "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+      "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+      "sha256": "c6e0242f16ad6a6dce6859e68a3d9cb72a851f2fe43a3d12798fc2ee3f3cfbab",
+      "kind": "compact-aggregate"
+    },
+    {
+      "id": 15316334457,
+      "run": 46257953464,
+      "attempt": 1,
+      "head": "b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2",
+      "tree": "75991d9af7dbf45da720825237cb7e6aec1bc9ac",
+      "sha256": "04b7c6a233fb0ea3c7faf8df631ba4788254ad45dcecb77092f9c289566b1cf7",
+      "kind": "generalized-stock"
+    }
+  ],
+  "historical_only": [
+    {
+      "run": 45992350728,
+      "head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+      "kind": "strict-stock-and-nanoda"
+    },
+    {
+      "run": 46075655463,
+      "status": "REVIEW_REQUIRED",
+      "compared": 355,
+      "changed": 34
+    },
+    {
+      "run": 46257944619,
+      "status": "FAILED_FIXTURES_AFTER_BUILD"
+    }
+  ]
+}

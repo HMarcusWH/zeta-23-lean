@@ -1,0 +1,29 @@
+{
+  "schema": "OPICA_R7_ACCEPTANCE_CONTRACT_V1",
+  "required": [
+    "SOURCE_SCOPE",
+    "HISTORICAL_RECEIPTS",
+    "EPOCH_COVERAGE",
+    "COMPILER_GRAPH",
+    "TYPE_ATLAS",
+    "FFBBP_CONTACTS",
+    "OOL_FRONTIER",
+    "SHARED_CORE",
+    "TARGET_FREEZE",
+    "GOVERNED_CAMPAIGN",
+    "INDEPENDENT_QUALIFICATION",
+    "FALSIFICATION",
+    "DURABLE_PRODUCTS",
+    "LEGACY_FRESHNESS",
+    "POST_GREEN_HARVEST"
+  ],
+  "disallowed": [
+    "SKIPPED",
+    "BLOCKED",
+    "MISSING",
+    "STALE",
+    "RESOURCE_EXHAUSTED"
+  ],
+  "no_shorter_chain_is_valid_only_after_campaign": true,
+  "RH": "OPEN"
+}

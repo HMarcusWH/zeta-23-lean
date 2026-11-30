@@ -1,0 +1,19 @@
+{
+  "schema": "OPICA_R7_BUDGETS_V1",
+  "census_batch_modules": 24,
+  "type_batch_modules": 12,
+  "max_row_bytes": 8388608,
+  "shard_max_bytes": 41943040,
+  "maximum_candidate_menu": 128,
+  "search": {
+    "candidates": 32,
+    "term_nodes": 2048,
+    "term_depth": 64,
+    "heartbeats": 800000,
+    "wall_seconds": 120,
+    "output_bytes": 8388608,
+    "memory_bytes": 4294967296,
+    "disk_bytes": 4294967296
+  },
+  "complete_search_claim": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "OPICA_R7_TARGETS_V1",
+  "status": "PROPOSED_TARGET_INVENTORY_REQUIRES_FREEZE",
+  "targets": [
+    {
+      "id": "weighted-upper",
+      "objective": "dependency-compression",
+      "root": "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+      "exclude_supplier": "Zeta23Arithmetic.Principal.principal_weighted_upper"
+    },
+    {
+      "id": "generalized-upper",
+      "objective": "cross-library-substitution",
+      "root": "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+      "exclude_supplier": "Zeta23Arithmetic.Principal.principal_weighted_upper"
+    },
+    {
+      "id": "shared-supplier",
+      "objective": "shared-core",
+      "root": "Zeta23.RHReference.NativeDirect.native_literal_windows",
+      "exclude_supplier": "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper"
+    },
+    {
+      "id": "literal-transfer",
+      "objective": "alternative-cut",
+      "root": "Zeta23.RHReference.NativeDirect.exists_fixed_twist_eventually_literal_rate_transfer",
+      "exclude_supplier": "Zeta23.RHReference.NativeDirect.literal_ramp_cube_le_weighted_energy"
+    },
+    {
+      "id": "regional",
+      "objective": "generalization",
+      "root": "Zeta23.OPICATerminal.Weighted.regional_abs_re_sub_half_le_of_cofinal_general_weighted_upper",
+      "exclude_supplier": "Zeta23.OPICATerminal.Weighted.displacement_le_of_all_cofinal_general_weighted_upper"
+    }
+  ],
+  "forbidden_prefixes": [
+    "Zeta23.RHReference.riemannHypothesis_",
+    "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_iff_",
+    "UpperTheory.",
+    "OPICATerminalSupplier."
+  ],
+  "forbidden_exact": [
+    "riemannHypothesis",
+    "New.grh",
+    "New.zeros_on_line",
+    "New.zeta_zeros_on_line",
+    "Zeta23Arithmetic.New.grh",
+    "Zeta23Arithmetic.New.zeros_on_line",
+    "Zeta23Arithmetic.New.zeta_zeros_on_line",
+    "sorryAx"
+  ],
+  "note": "Root types must be separately frozen and reviewed before governed candidate execution; these are baseline reconstruction targets, not new proof claims."
+}
