@@ -131,3 +131,9 @@ Five further candidate units; four additional helper roots. Full local recombina
 {"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":77,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":82,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":10}
 
 Four additional candidate units and one new open target definition. Exact signed second-scale rebase with paid exponent, the same actual Data, and both Gamma and retained-selector variants. No assertion of supplier existence or compilation.
+
+## Actual signed prefix continuation
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":78,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":81,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":10}
+
+S5.P03 candidate with finite original cofactor reindex and signed Abel weights. S5.P04/P05 still pending proof bodies. No compiler or supplier proof claimed.
