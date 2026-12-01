@@ -117,6 +117,96 @@ theorem rational_exp_poly_integral (c : ℚ) (p q : Polynomial ℚ)
     (fun x _=>hderiv x) (hi.intervalIntegrable (0:ℝ) s)
   simpa using hh
 
+def greenNextA (A P Q : Polynomial ℚ) : Polynomial ℚ :=
+  rationalPrimitive A-Polynomial.C ((rationalPrimitive A).eval 0)-Polynomial.C (Q.eval 0)-P
+
+def greenNextB (B P Q : Polynomial ℚ) : Polynomial ℚ :=
+  Q+Polynomial.C (P.eval 0)-rationalPrimitive B+Polynomial.C ((rationalPrimitive B).eval 0)
+
+theorem green_next_degrees (n : ℕ) (A B P Q : Polynomial ℚ)
+    (hA : A.natDegree≤n) (hB : B.natDegree≤n)
+    (hP : P.natDegree≤n) (hQ : Q.natDegree≤n) :
+    (greenNextA A P Q).natDegree≤n+1 ∧
+    (greenNextB B P Q).natDegree≤n+1 := by
+  have hIA := (rationalPrimitive_degree A).trans (Nat.add_le_add_right hA 1)
+  have hIB := (rationalPrimitive_degree B).trans (Nat.add_le_add_right hB 1)
+  constructor
+  · unfold greenNextA
+    apply (Polynomial.natDegree_sub_le _ _).trans
+    simpa only [Polynomial.natDegree_sub_C] using max_le hIA (hP.trans (Nat.le_succ n))
+  · unfold greenNextB
+    rw [Polynomial.natDegree_add_C]
+    exact (Polynomial.natDegree_sub_le _ _).trans
+      (by simpa only [Polynomial.natDegree_add_C] using max_le (hQ.trans (Nat.le_succ n)) hIB)
+
+/-- Actual finite convolution step, with the same rational witnesses
+available to the endpoint-jet proof. -/
+theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
+    (hgreen : ∀ s≥0,green (n+1) s=exp(s/2)*ratEval A s+exp(-s/2)*ratEval B s)
+    (hPe : P.derivative+Polynomial.C (1:ℚ)*P=A)
+    (hQe : Q.derivative+Polynomial.C (-1:ℚ)*Q=B) :
+    ∀ s≥0,green (n+2) s=
+      exp(s/2)*ratEval (greenNextA A P Q) s+
+      exp(-s/2)*ratEval (greenNextB B P Q) s := by
+  intro s hs
+  let IA := rationalPrimitive A
+  let IB := rationalPrimitive B
+  let A' := greenNextA A P Q
+  let B' := greenNextB B P Q
+  change green (n+2) s=exp(s/2)*ratEval A' s+exp(-s/2)*ratEval B' s
+  have hcA := ratEval_continuous A
+  have hcB := ratEval_continuous B
+  let fA (u : ℝ) := ratEval A u
+  let fB (u : ℝ) := exp(-u)*ratEval B u
+  let gA (u : ℝ) := exp u*ratEval A u
+  let gB (u : ℝ) := ratEval B u
+  have iA : IntervalIntegrable fA volume 0 s := hcA.intervalIntegrable _ _
+  have iB : IntervalIntegrable fB volume 0 s :=
+    ((Real.continuous_exp.comp continuous_neg).mul hcB).intervalIntegrable _ _
+  have iC : IntervalIntegrable gA volume 0 s :=
+    (Real.continuous_exp.mul hcA).intervalIntegrable _ _
+  have iD : IntervalIntegrable gB volume 0 s := hcB.intervalIntegrable _ _
+  have heq : (∫ u in (0:ℝ)..s,causalGreenOne (s-u)*green (n+1) u)=
+    ∫ u in (0:ℝ)..s,exp(s/2)*(fA u+fB u)-exp(-s/2)*(gA u+gB u) := by
+    apply intervalIntegral.integral_congr
+    intro u hu
+    have hu' : u∈Icc (0:ℝ) s := by simpa [uIcc_of_le hs] using hu
+    rw [causalGreenOne,if_pos (sub_nonneg.mpr hu'.2),hgreen u hu'.1]
+    dsimp [fA,fB,gA,gB]
+    rw [show (s-u)/2=s/2-u/2 by ring,Real.exp_sub,
+      show -(s-u)/2= -s/2+u/2 by ring,Real.exp_add]
+    have h1 : exp(u/2)*exp(-u/2)=1 := by rw [← Real.exp_add,show u/2+-u/2=0 by ring,Real.exp_zero]
+    have h2 : exp(-u)=exp(-u/2)*exp(-u/2) := by rw [← Real.exp_add]; congr 1; ring
+    have h3 : exp u=exp(u/2)*exp(u/2) := by rw [← Real.exp_add]; congr 1; ring
+    rw [h2,h3]
+    field_simp [Real.exp_ne_zero]
+    nlinarith only [h1]
+  have hIAe : (∫ u in (0:ℝ)..s,fA u)=ratEval IA s-ratEval IA 0 :=
+    rational_poly_integral A s
+  have hIBe : (∫ u in (0:ℝ)..s,gB u)=ratEval IB s-ratEval IB 0 :=
+    rational_poly_integral B s
+  have hQe' : (∫ u in (0:ℝ)..s,fB u)=exp(-s)*ratEval Q s-ratEval Q 0 := by
+    simpa [fB] using rational_exp_poly_integral (-1) B Q hQe s
+  have hPe' : (∫ u in (0:ℝ)..s,gA u)=exp s*ratEval P s-ratEval P 0 := by
+    simpa [gA] using rational_exp_poly_integral 1 A P hPe s
+  change green (n+2) s=_
+  rw [green,if_pos hs,heq,
+    intervalIntegral.integral_sub ((iA.add iB).const_mul _) ((iC.add iD).const_mul _),
+    intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_add iA iB,intervalIntegral.integral_add iC iD,
+    hIAe,hIBe,hQe',hPe']
+  have hplus : exp(s/2)*exp(-s)=exp(-s/2) := by
+    rw [← Real.exp_add]; congr 1; ring
+  have hminus : exp(-s/2)*exp s=exp(s/2) := by
+    rw [← Real.exp_add]; congr 1; ring
+  simp only [A',B',greenNextA,greenNextB,ratEval_add,ratEval_sub,ratEval_C,ratEval_zero_point]
+  calc
+    _ = exp(s/2)*(ratEval IA s-(IA.eval 0:ℝ)-(Q.eval 0:ℝ))-
+        exp(-s/2)*((-(P.eval 0:ℝ))+ratEval IB s-(IB.eval 0:ℝ))+
+        (exp(s/2)*exp(-s))*ratEval Q s-
+        (exp(-s/2)*exp s)*ratEval P s := by ring
+    _ = _ := by rw [hplus,hminus]; ring
+
 /-- Exponential-polynomial successor on the positive half-line. The
 polynomials are rational, and the degree only increases by one. -/
 theorem green_rational_modes (j : ℕ) (hj : 1≤j) :
@@ -132,77 +222,9 @@ theorem green_rational_modes (j : ℕ) (hj : 1≤j) :
     obtain ⟨A,B,hA,hB,hgreen⟩ := ih
     obtain ⟨P,hP,hPe⟩ := exists_rational_exp_primitive (1:ℚ) one_ne_zero n A (by simpa using hA)
     obtain ⟨Q,hQ,hQe⟩ := exists_rational_exp_primitive (-1:ℚ) (by norm_num) n B (by simpa using hB)
-    let IA := rationalPrimitive A
-    let IB := rationalPrimitive B
-    let A' := IA-Polynomial.C (IA.eval 0)-Polynomial.C (Q.eval 0)-P
-    let B' := Q+Polynomial.C (P.eval 0)-IB+Polynomial.C (IB.eval 0)
-    have hIA : IA.natDegree≤n+1 := by
-      exact (rationalPrimitive_degree A).trans (by omega)
-    have hIB : IB.natDegree≤n+1 := by
-      exact (rationalPrimitive_degree B).trans (by omega)
-    have hA' : A'.natDegree≤n+1 := by
-      dsimp [A']
-      apply (Polynomial.natDegree_sub_le _ _).trans
-      simpa only [Polynomial.natDegree_sub_C] using max_le hIA (hP.trans (Nat.le_succ n))
-    have hB' : B'.natDegree≤n+1 := by
-      dsimp [B']
-      rw [Polynomial.natDegree_add_C]
-      exact (Polynomial.natDegree_sub_le _ _).trans
-        (by simpa only [Polynomial.natDegree_add_C] using max_le (hQ.trans (Nat.le_succ n)) hIB)
-    refine ⟨A',B',by simpa using hA',by simpa using hB',?_⟩
-    intro s hs
-    have hcA := ratEval_continuous A
-    have hcB := ratEval_continuous B
-    let fA (u : ℝ) := ratEval A u
-    let fB (u : ℝ) := exp(-u)*ratEval B u
-    let gA (u : ℝ) := exp u*ratEval A u
-    let gB (u : ℝ) := ratEval B u
-    have iA : IntervalIntegrable fA volume 0 s := hcA.intervalIntegrable _ _
-    have iB : IntervalIntegrable fB volume 0 s :=
-      ((Real.continuous_exp.comp continuous_neg).mul hcB).intervalIntegrable _ _
-    have iC : IntervalIntegrable gA volume 0 s :=
-      (Real.continuous_exp.mul hcA).intervalIntegrable _ _
-    have iD : IntervalIntegrable gB volume 0 s := hcB.intervalIntegrable _ _
-    have heq : (∫ u in (0:ℝ)..s,causalGreenOne (s-u)*green (n+1) u)=
-      ∫ u in (0:ℝ)..s,exp(s/2)*(fA u+fB u)-exp(-s/2)*(gA u+gB u) := by
-      apply intervalIntegral.integral_congr
-      intro u hu
-      have hu' : u∈Icc (0:ℝ) s := by simpa [uIcc_of_le hs] using hu
-      rw [causalGreenOne,if_pos (sub_nonneg.mpr hu'.2),hgreen u hu'.1]
-      dsimp [fA,fB,gA,gB]
-      rw [show (s-u)/2=s/2-u/2 by ring,Real.exp_sub,
-        show -(s-u)/2= -s/2+u/2 by ring,Real.exp_add]
-      have h1 : exp(u/2)*exp(-u/2)=1 := by rw [← Real.exp_add,show u/2+-u/2=0 by ring,Real.exp_zero]
-      have h2 : exp(-u)=exp(-u/2)*exp(-u/2) := by rw [← Real.exp_add]; congr 1; ring
-      have h3 : exp u=exp(u/2)*exp(u/2) := by rw [← Real.exp_add]; congr 1; ring
-      rw [h2,h3]
-      field_simp [Real.exp_ne_zero]
-      nlinarith only [h1]
-    have hIAe : (∫ u in (0:ℝ)..s,fA u)=ratEval IA s-ratEval IA 0 :=
-      rational_poly_integral A s
-    have hIBe : (∫ u in (0:ℝ)..s,gB u)=ratEval IB s-ratEval IB 0 :=
-      rational_poly_integral B s
-    have hQe' : (∫ u in (0:ℝ)..s,fB u)=exp(-s)*ratEval Q s-ratEval Q 0 := by
-      simpa [fB] using rational_exp_poly_integral (-1) B Q hQe s
-    have hPe' : (∫ u in (0:ℝ)..s,gA u)=exp s*ratEval P s-ratEval P 0 := by
-      simpa [gA] using rational_exp_poly_integral 1 A P hPe s
-    change green (n+2) s=_
-    rw [green,if_pos hs,heq,
-      intervalIntegral.integral_sub ((iA.add iB).const_mul _) ((iC.add iD).const_mul _),
-      intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_add iA iB,intervalIntegral.integral_add iC iD,
-      hIAe,hIBe,hQe',hPe']
-    have hplus : exp(s/2)*exp(-s)=exp(-s/2) := by
-      rw [← Real.exp_add]; congr 1; ring
-    have hminus : exp(-s/2)*exp s=exp(s/2) := by
-      rw [← Real.exp_add]; congr 1; ring
-    simp only [A',B',ratEval_add,ratEval_sub,ratEval_C,ratEval_zero_point] at *
-    calc
-      _ = exp(s/2)*(ratEval IA s-(IA.eval 0:ℝ)-(Q.eval 0:ℝ))-
-          exp(-s/2)*((-(P.eval 0:ℝ))+ratEval IB s-(IB.eval 0:ℝ))+
-          (exp(s/2)*exp(-s))*ratEval Q s-
-          (exp(-s/2)*exp s)*ratEval P s := by ring
-      _ = _ := by rw [hplus,hminus]; ring
+    obtain ⟨hA',hB'⟩ := green_next_degrees n A B P Q (by simpa using hA) (by simpa using hB) hP hQ
+    exact ⟨greenNextA A P Q,greenNextB B P Q,by simpa using hA',by simpa using hB',
+      green_rational_step n A B P Q hgreen hPe hQe⟩
 
 /-- Public expected-type adapter keeps the rational coefficient provenance. -/
 theorem green_exponential_polynomial (j : ℕ) (hj : 1≤j) :

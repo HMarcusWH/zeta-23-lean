@@ -149,3 +149,9 @@ Actual finite Cauchy and maximum prefix bounds with finite integrability and exp
 {"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":80,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":78,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
 
 S5.01c candidate: rational exponential-polynomial positive branch at each fixed order, using two polynomial primitives and two D±1 inversions. Jet, Green inverse and Euler–Maclaurin candidates remain separate. No compiler pass claimed.
+
+## Green right jets
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":81,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":77,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
+
+S5.01d candidate: actual positive-branch witness from the rational convolution step, smooth second-order recurrence and inductive right jets. No compiler pass claimed.
