@@ -27,7 +27,8 @@ c=read("CANDIDATES.json")
 reg=read("CONTRACTS.json")
 lock=read("SOURCE_LOCK.json")
 added=set(read("ADDED_PATHS.json"))
-roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"] if r["epoch"]==epoch]
+extension=read("RESEARCH_EXTENSION_CONTRACTS.json")
+roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"]+extension["roots"] if r["epoch"]==epoch]
 expected_files=sorted({r["expected"].split(".")[1]+"Expected" for r in roots})
 def expected_path(name): return "Step4PR333Expected/"+name+".lean"
 def target_epoch(u):
@@ -112,7 +113,7 @@ def replay():
                     ax=set(a.strip() for a in match.group(1).split(",") if a.strip()) if match else set()
                     if (match or "does not depend on any axioms" in txt) and ax<=allowed:
                         status="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL"
-        results.append({"unit":r.get("unit_id"),"label":r.get("label"),"root":r["root"],"owner":r["owner"],"contract_match":r["status"]=="CANDIDATE_UNCOMPILED","status":status,"proof_authority":False})
+        results.append({"unit":r.get("unit_id"),"extension_id":r.get("extension_id"),"scope":r.get("scope"),"label":r.get("label"),"root":r["root"],"owner":r["owner"],"contract_match":r["status"]=="CANDIDATE_UNCOMPILED","status":status,"proof_authority":False})
     target_results=[]
     for u in targets:
         p=u["target_definition_file"]

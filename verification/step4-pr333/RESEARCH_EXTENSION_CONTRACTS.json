@@ -1,0 +1,383 @@
+{
+  "schema": "STEP4_PR333_RESEARCH_EXTENSION_INTAKE_V1",
+  "authority": "UNCOMPILED_CANDIDATES_ONLY",
+  "claim": "RH_OPEN",
+  "c1": "C1_OPEN",
+  "independent_supplier": "OPEN",
+  "original_contract_count": 186,
+  "notes": [
+    "Separate additive register; no original contract promotion from extension fragments.",
+    "N04 is a complete finite source identity candidate. Other listed roots cover exactly their stated scopes, not the full parent research contracts.",
+    "No private audit corpus, research manuscript, attributed arithmetic proof, or terminal claim is published."
+  ],
+  "parents": [
+    {
+      "id": "S5.N01",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N02",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N03",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N04",
+      "status": "CANDIDATE_SOURCE_WRITTEN_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N05",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N06",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N07",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N08",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N09",
+      "status": "PARTIAL_SOURCE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N10",
+      "status": "PARTIAL_SOURCE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N11",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N12",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N13",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N14",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N15",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N16",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N17",
+      "status": "PARTIAL_SOURCE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N18",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.N19",
+      "status": "BLOCKED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.01",
+      "status": "PARTIAL_SOURCE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.02",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.03",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.04",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.05",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.06",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.07",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.Pair.08",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.01",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.02",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.03",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.04",
+      "status": "PARTIAL_SOURCE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.05",
+      "status": "PARTIAL_SOURCE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.06",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.07",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "S5.PI.08",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.01",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.02",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.03",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.04",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.05",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.06",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "LE.07",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.01",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.02",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.03",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.04",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.05",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.06",
+      "status": "OPEN",
+      "proof_authority": false
+    },
+    {
+      "id": "PS.07",
+      "status": "OPEN",
+      "proof_authority": false
+    }
+  ],
+  "roots": [
+    {
+      "extension_id": "S5.N04",
+      "scope": "EXACT_FINITE_SOURCE_FACTORIZATION",
+      "owner": "research-native-direct",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.DirectSampling.native_field_mobius_factorization",
+      "expected": "Step4PR333Expected.NativeWindowJoin.N04",
+      "file": "Zeta23/Step4Compression/Native/DirectSampling/HistoryFactorization.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N09.receiver",
+      "scope": "CONDITIONAL_ON_LOWER_RATE",
+      "owner": "research-native-direct",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.DirectSampling.rh_of_fixed_cutoff_prefix_contraction_of_lower_rate",
+      "expected": "Step4PR333Expected.NativeWindowJoin.N09Conditional",
+      "file": "Zeta23/Step4Compression/Native/DirectSampling/HistoryFactorization.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N17.opposed-product",
+      "scope": "FINITE_ALGEBRA_ONLY",
+      "owner": "research-survivor",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.RoughSurvivor.opposed_product_identity",
+      "expected": "Step4PR333Expected.SignedFinite.OpposedProduct",
+      "file": "Zeta23/Step4Compression/Native/RoughSurvivor/FiniteBudgets.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N17.positive-part",
+      "scope": "FINITE_ALGEBRA_ONLY",
+      "owner": "research-survivor",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.RoughSurvivor.positive_part_lipschitz",
+      "expected": "Step4PR333Expected.SignedFinite.PositivePartLipschitz",
+      "file": "Zeta23/Step4Compression/Native/RoughSurvivor/FiniteBudgets.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N17.removal-cost",
+      "scope": "FINITE_ALGEBRA_ONLY",
+      "owner": "research-survivor",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.RoughSurvivor.signed_removal_cost",
+      "expected": "Step4PR333Expected.SignedFinite.RemovalCost",
+      "file": "Zeta23/Step4Compression/Native/RoughSurvivor/FiniteBudgets.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N17.survivor-budget",
+      "scope": "FINITE_ALGEBRA_ONLY",
+      "owner": "research-survivor",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.RoughSurvivor.survivor_energy_budget",
+      "expected": "Step4PR333Expected.SignedFinite.SurvivorBudget",
+      "file": "Zeta23/Step4Compression/Native/RoughSurvivor/FiniteBudgets.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.Pair.01.partition",
+      "scope": "FINITE_GCD_PARTITION_ONLY",
+      "owner": "research-pair",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.SignedPair.signed_gcd_partition",
+      "expected": "Step4PR333Expected.SignedFinite.GcdPartition",
+      "file": "Zeta23/Step4Compression/Native/SignedPair/FiniteGcd.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N10.rough-product",
+      "scope": "ROUGHNESS_SUPPORT_ONLY",
+      "owner": "research-pair",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.SignedPair.rough_product_iff",
+      "expected": "Step4PR333Expected.SignedFinite.RoughProduct",
+      "file": "Zeta23/Step4Compression/Native/SignedPair/FiniteGcd.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.PI.04.divisor-expansion",
+      "scope": "FINITE_FACTOR_COUNT_IDENTITY",
+      "owner": "research-parity",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.ParityInterpolation.factor_count_divisor_expansion",
+      "expected": "Step4PR333Expected.SignedFinite.DivisorExpansion",
+      "file": "Zeta23/Step4Compression/Native/ParityInterpolation/FinitePopulation.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.PI.05.partition-bound",
+      "scope": "FINITE_COUNT_BUDGET_ONLY",
+      "owner": "research-parity",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.ParityInterpolation.partition_count_square",
+      "expected": "Step4PR333Expected.SignedFinite.PartitionCountSquare",
+      "file": "Zeta23/Step4Compression/Native/ParityInterpolation/FinitePopulation.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.P04.harmonic",
+      "scope": "FINITE_HARMONIC_SUPPORT_ONLY",
+      "owner": "research-parity",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.ParityInterpolation.harmonic_from_two_le_log",
+      "expected": "Step4PR333Expected.SignedFinite.HarmonicLog",
+      "file": "Zeta23/Step4Compression/Native/ParityInterpolation/FinitePopulation.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    }
+  ]
+}

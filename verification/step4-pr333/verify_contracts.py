@@ -52,7 +52,12 @@ def main():
     roots=candidates["units"]
     partial=candidates["partial_receivers"]
     helpers=candidates["helper_checks"]
-    all_roots=roots+partial+helpers
+    extension=load("RESEARCH_EXTENSION_CONTRACTS.json")
+    require(extension["claim"]=="RH_OPEN" and extension["c1"]=="C1_OPEN" and extension["independent_supplier"]=="OPEN","extension claim firewall")
+    eroots=extension["roots"]
+    require(len({r["extension_id"] for r in eroots})==len(eroots),"unique research extension roots")
+    require(all(r["status"]=="EXTENSION_CANDIDATE_UNCOMPILED" and not r["proof_authority"] for r in eroots),"extension candidate status")
+    all_roots=roots+partial+helpers+eroots
     require(len(all_roots)==len({r["root"] for r in all_roots}),"unique proof roots")
     ids={r["unit_id"] for r in roots}
     require(ids=={u["unit_id"] for u in rows if u["implementation_status"]=="CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"},"candidate mapping")
@@ -83,7 +88,7 @@ def main():
     print(json.dumps({"status":"SOURCE_SCOPE_AND_INVENTORY_PASS","head":git("rev-parse","HEAD"),
                       "tree":git("rev-parse","HEAD^{tree}"),"added_paths":len(paths),
                       "units":186,"candidate_units":len(ids),"proof_roots":len(roots),
-                      "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),
+                      "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),"research_extension_roots":len(eroots),
                       "target_definition_units":sum(u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" for u in rows),
                       "proof_authority":False},sort_keys=True))
 if __name__=="__main__":
