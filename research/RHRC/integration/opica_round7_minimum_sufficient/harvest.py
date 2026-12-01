@@ -45,7 +45,7 @@ def collect(root,out):
     out=safe_output(out);gates={k:{"status":"OPEN"} for k in read("ACCEPTANCE.json")["required"]}
     errors=[];target_rows={};cells={};bench={};proofs=[];waves=[];contacts=None;corpus=None;historical=None
     cell_ok={};bench_ok={};graph=None;reference=None;lane_folders={};ordinary_origins={}
-    exchange_audit=None;exchange_source=None
+    exchange_audit=None;exchange_source=None;source_mapping=None;source_execution=[]
     graph_copy=out/"working-harvest.sqlite"
     try:
         ep=check_graph(root/"graph")
@@ -118,6 +118,7 @@ def collect(root,out):
                 historical=checked(folder,"MSM_HISTORICAL_CONTACTS.json")
             elif (folder/"MSM_CORPUS.json").is_file():
                 verify(folder);corpus=load(folder/"MSM_CORPUS.json")
+                source_mapping=load(folder/"MSM_HISTORICAL_MAPPING.json")
                 require(all(corpus[k]==v for k,v in identity().items()) and corpus["policy_sha256"]==policy_digest()
                         and corpus["run"]==os.environ.get("GITHUB_RUN_ID") and corpus["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT")
                         and corpus["source_mapping_sha256"]==sha(folder/"MSM_HISTORICAL_MAPPING.json"),"corpus source differs")
@@ -133,6 +134,8 @@ def collect(root,out):
         require(graph is not None,"independent target graph unavailable")
         target_rows,ordinary_proofs,ordinary_origins=reconcile_ordinary(root/"graph/graph.sqlite",lane_folders,proof)
         proofs.extend(ordinary_proofs)
+        from .source_execution_v8 import ordinary_rows
+        source_execution=ordinary_rows(lane_folders,target_rows)
     except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":"ordinary-lane-reconciliation","reason":str(exc)[:1500]})
     finally:
         if graph is not None:graph.db.close()
@@ -217,6 +220,7 @@ def collect(root,out):
     write(out/"MSM_ARITHMETIC_ABLATION.json",{"records":ab,"claims":OPEN})
     write(out/"MSM_RECURSIVE_IMPROVEMENT_BENCHMARK.json",{"records":trials,"claims":OPEN})
     write(out/"MSM_PROOF_PARETO_FRONTIER.json",pareto)
+    write(out/"MSM_SOURCE_BOUND_EXECUTIONS.json",{"records":source_execution,"source_mapping":source_mapping,"claims":OPEN})
     write(out/"MSM_PROVIDER_EXCHANGE.json",{"records":waves,"claims":OPEN})
     write(out/"MSM_MINIMAL_SUFFICIENT_INTERFACES.json",contacts or {"status":"MISSING","claims":OPEN})
     write(out/"MSM_CORPUS.json",corpus or {"status":"MISSING","complete":False})

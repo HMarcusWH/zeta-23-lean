@@ -163,7 +163,17 @@ def validate(root,anchors):
                 and end-start<=65536,"invalid reviewed source span")
         import hashlib
         require(hashlib.sha256(raw[start:end]).hexdigest()==item["excerpt_sha256"],"historical source locator bytes differ")
-        key=(lead["id"],a,member,start,end)
+        review=item.get("execution_review")
+        if review is not None:
+            require(isinstance(review,dict) and review["schema"]=="OPICA_MSM_REVIEWED_SOURCE_EXECUTION_V1"
+                    and review["relation"]=="EXACT_HISTORICAL_OBLIGATION" and review["target"]==item["target"]
+                    and review["source_excerpt_sha256"]==item["excerpt_sha256"]
+                    and all(re.fullmatch(r"[0-9a-f]{64}",review[k]) for k in ("type_sha256","type_expression_sha256","target_policy_sha256","supplier_scope_sha256"))
+                    and isinstance(review["assumption_scope_review"],str) and review["assumption_scope_review"].strip(),
+                    "reviewed source execution contract differs")
+            require(review["kind"] in {"lead","template"} and
+                    (review["kind"]!="lead" or review["key"]==lead["id"] and review["role"] is None),"historical review role differs")
+        key=(lead["id"],a,member,start,end,digest(review) if review is not None else None)
         require(key not in seen,"duplicate source mapping");seen.add(key)
         mappings.append({**item,"source_sha256":hashlib.sha256(raw).hexdigest(),
                          "status":"SOURCE_LOCATOR_VERIFIED_REVIEWED_MAPPING_NOT_PROOF"})

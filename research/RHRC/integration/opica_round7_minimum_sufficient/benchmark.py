@@ -29,11 +29,15 @@ def trial_request(epoch,key):
 def verify_partition(partition,epoch):
     p=read("BENCHMARK_POLICY.json");ids=p["calibration"]+p["held_out"]
     i=partition["index"];system=partition["system"]
-    require(partition["schema"]=="OPICA_MSM_BENCHMARK_PARTITION_V2"
+    require(partition["schema"] in {"OPICA_MSM_BENCHMARK_PARTITION_V2","OPICA_MSM_BENCHMARK_PAIR_V3"}
             and partition["epoch"]==epoch and partition["claims"]==OPEN
             and type(i) is int and 0<=i<len(ids) and system in p["reference_systems"],
             "benchmark partition identity differs")
-    expected={k for k in trial_keys() if k[:2]==(ids[i],system)}
+    rep=partition.get("rep")
+    if partition["schema"]=="OPICA_MSM_BENCHMARK_PAIR_V3":
+        require(type(rep) is int and 1<=rep<=p["repetitions"],"invalid benchmark pair repetition")
+    else:require(rep is None,"legacy benchmark partition has a repetition selector")
+    expected={k for k in trial_keys() if k[:2]==(ids[i],system) and (rep is None or k[3]==rep)}
     seen=[]
     for row in partition["records"]:
         key={k:row[k] for k in TRIAL_FIELDS}
@@ -128,7 +132,7 @@ def target_for(tid):
         t["exclude_suppliers"]=sorted(set(t["exclude_suppliers"])|{x["root"] for x in load(BASE/"TARGETS.json")["targets"] if x["id"] in p["held_out"]})
     return t
 
-def execute(stage,result,shared,out,index,system="MSM"):
+def execute(stage,result,shared,out,index,system="MSM",rep=None):
     p=read("BENCHMARK_POLICY.json");ids=p["calibration"]+p["held_out"]
     require(type(index)is int and 0<=index<len(ids),"benchmark index outside manifest")
     tid=ids[index];e=check_graph(shared);actual=stage_epoch(stage,result,"research")
@@ -136,22 +140,24 @@ def execute(stage,result,shared,out,index,system="MSM"):
         require(e[k]==actual[k],"benchmark epoch differs")
     require(system in p["reference_systems"],"unreviewed benchmark system")
     t=target_for(tid)
+    require(rep is None or type(rep) is int and 1<=rep<=p["repetitions"],"invalid benchmark pair")
+    repetitions=range(1,p["repetitions"]+1) if rep is None else (rep,)
     from .historical_retrieval_v4 import SCOPE
     out=safe_output(out);deadline=time.monotonic()+remaining(17400)
     working=out/"benchmark.sqlite";shutil.copyfile(shared/"graph.sqlite",working)
     graph=Graph(working,existing=True);records=[];errors=[]
     try:
         with overlay(stage,"research",result) as ov:
-            for rep in range(1,p["repetitions"]+1):
+            for repetition in repetitions:
                 for cache in p["cache_modes"]:
-                    key={"target":tid,"system":system,"cache":cache,"rep":rep}
+                    key={"target":tid,"system":system,"cache":cache,"rep":repetition}
                     if time.monotonic()>=deadline-300:
                         records.append({**key,"status":"DEFERRED_CONFIGURED_BUDGET"});continue
                     start=time.monotonic()
                     if cache=="COLD":
                         build=stage/".lake/build"
                         if build.exists():shutil.rmtree(build)
-                    work=out/(str(rep)+"-"+cache);work.mkdir()
+                    work=out/(str(repetition)+"-"+cache);work.mkdir()
                     root=graph.target_statement(t["root"],t["kind"])
                     try:
                         require(root,"benchmark target not exported")
@@ -175,16 +181,16 @@ def execute(stage,result,shared,out,index,system="MSM"):
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:errors.append(str(exc)[:1500])
     finally:graph.db.close();working.unlink(missing_ok=True)
     observed={(r["target"],r["system"],r["cache"],r["rep"]) for r in records}
-    for target,system_name,cache,rep in trial_keys():
-        if target!=tid or (target,system_name,cache,rep) in observed or system_name!=system:continue
-        records.append({"target":target,"system":system_name,"cache":cache,"rep":rep,
+    for target,system_name,cache,repetition in trial_keys():
+        if target!=tid or repetition not in repetitions or (target,system_name,cache,repetition) in observed or system_name!=system:continue
+        records.append({"target":target,"system":system_name,"cache":cache,"rep":repetition,
             "status":"BLOCKED_MEASUREMENT",
             "comparison":"NO_CROSS_EPOCH_OR_UNMEASURED_COMPARISON"})
-    write(out/"MSM_BENCHMARK_PARTITION.json",{"schema":"OPICA_MSM_BENCHMARK_PARTITION_V2","epoch":e,
-          "index":index,"system":system,"records":records,"errors":errors,"claims":OPEN})
+    write(out/"MSM_BENCHMARK_PARTITION.json",{"schema":"OPICA_MSM_BENCHMARK_PAIR_V3" if rep is not None else "OPICA_MSM_BENCHMARK_PARTITION_V2","epoch":e,
+          **({"rep":rep} if rep is not None else {}),"index":index,"system":system,"records":records,"errors":errors,"claims":OPEN})
     seal(out)
 
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for n in ("stage","result","shared","out"):a.add_argument(n,type=Path)
-    a.add_argument("index",type=int);a.add_argument("--system",default="MSM");x=a.parse_args();execute(x.stage,x.result,x.shared,x.out,x.index,x.system)
+    a.add_argument("index",type=int);a.add_argument("--system",default="MSM");a.add_argument("--rep",type=int);x=a.parse_args();execute(x.stage,x.result,x.shared,x.out,x.index,x.system,x.rep)

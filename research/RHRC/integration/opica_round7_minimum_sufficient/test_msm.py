@@ -103,12 +103,14 @@ class MSMContracts(unittest.TestCase):
         wrong=copy.deepcopy(row);wrong["attempts"][0]["candidate"]={"id":"replacement"}
         self.assertFalse(complete_search(wrong))
     def test_compatibility_overlay_preserves_exact_source_preimages(self):
-        from ..opica_round7_unified_compression.stage_overlay import POLICY,LEGACY_POLICY,replacement,blob
+        from ..opica_round7_unified_compression.stage_overlay import POLICY,V2_POLICY,LEGACY_POLICY,replacement,blob,policy
         from ..opica_round7_unified_compression.common import REPO
-        p=load(POLICY);old=load(LEGACY_POLICY)
-        self.assertEqual(p["parent_blob"],blob(LEGACY_POLICY.read_bytes()))
-        self.assertEqual(p["rows"][:4],old["rows"])
-        self.assertEqual(len(p["rows"]),9)
+        p=policy();old=load(LEGACY_POLICY);v2=load(V2_POLICY)
+        self.assertEqual(p["parent_blob"],blob(V2_POLICY.read_bytes()))
+        self.assertEqual(v2["parent_blob"],blob(LEGACY_POLICY.read_bytes()))
+        self.assertEqual(p["rows"][:9],v2["rows"])
+        self.assertEqual(v2["rows"][:len(old["rows"])],old["rows"])
+        self.assertEqual(len(p["rows"]),12)
         for row in p["rows"]:
             raw=(REPO/row["path"]).read_bytes()
             self.assertEqual(blob(raw),row["before"])
@@ -198,6 +200,10 @@ class MSMContracts(unittest.TestCase):
         part={"schema":"OPICA_MSM_BENCHMARK_PARTITION_V2","epoch":e,"index":0,
               "system":"MSM","records":records,"claims":OPEN}
         verify_partition(part,e)
+        pair={**part,"schema":"OPICA_MSM_BENCHMARK_PAIR_V3","rep":1,"records":[r for r in records if r["rep"]==1]}
+        verify_partition(pair,e)
+        with self.assertRaises(ValueError):verify_partition({**pair,"rep":2},e)
+        with self.assertRaises(ValueError):verify_partition({**pair,"records":records},e)
         for bad in ({**part,"records":records[:-1]}, {**part,"records":records[:-1]+records[:1]},
                     {**part,"index":1}, {**part,"epoch":{**e,"attempt":"2"}}):
             with self.assertRaises(ValueError):verify_partition(bad,e)

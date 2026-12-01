@@ -176,6 +176,8 @@ def harvest(products,executions,alternate,out,early=None,legacy=None,general=Non
     summary["rejected_evidence"]=rejected
     write(out/"PARTIAL_CHECKPOINTS.json",{"records":partial,"authority":"DIAGNOSTIC_ONLY"})
     write(out/"WORKFLOW_HARVEST.json",summary)
+    from ..opica_round7_minimum_sufficient.source_execution_v8 import base_rows
+    write(out/"SOURCE_BOUND_EXECUTIONS.json",{"epoch":epoch,"records":base_rows(planned,actual,qualified,execution_disposition) if not primary_audit["errors"] else [],"RH":"OPEN"})
     write(out/"CAMPAIGN_ACCEPTANCE.json",{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","epoch":epoch,
           **disposition,"discovery_sha256":sha(products/"TRANSPORT_MANIFEST.json"),
           "compression_result":("ACCEPTED_COMPRESSIONS" if any(r.get("accepted_compression") for r in qualified)
