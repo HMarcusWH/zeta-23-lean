@@ -542,6 +542,36 @@
       "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/WindowReceivers.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S4.Q01",
+      "owner": "s4q",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.gram_block_schur_quotient_det",
+      "expected": "Step4PR333Expected.Matrix.Q01",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S4.Q02",
+      "owner": "s4q",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.psd_gram_singular_prefix_det_zero",
+      "expected": "Step4PR333Expected.Matrix.Q02",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S4.Q03",
+      "owner": "s4q",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.quotient_gram_det_le_trace_power",
+      "expected": "Step4PR333Expected.Matrix.Q03",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -566,7 +596,8 @@
     "WeightedSuccessorExpected": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
     "NativeSuccessorExpected": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
     "NativeMoreExpected": "c3102a679e95b86591791a583947d233afebeaec",
-    "GammaSuccessorExpected": "c3102a679e95b86591791a583947d233afebeaec"
+    "GammaSuccessorExpected": "c3102a679e95b86591791a583947d233afebeaec",
+    "MatrixExpected": "62eba989e2d3c3ef3a691ed594ddd0792fb7a3ed"
   },
   "expected_source_corrections": [
     {
