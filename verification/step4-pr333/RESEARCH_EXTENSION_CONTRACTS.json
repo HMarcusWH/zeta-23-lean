@@ -8,7 +8,8 @@
   "notes": [
     "Separate additive register; no original contract promotion from extension fragments.",
     "N04 is a complete finite source identity candidate. Other listed roots cover exactly their stated scopes, not the full parent research contracts.",
-    "No private audit corpus, research manuscript, attributed arithmetic proof, or terminal claim is published."
+    "No private audit corpus, research manuscript, attributed arithmetic proof, or terminal claim is published.",
+    "Actual rough Möbius support/multiplicativity, coprime-cell Möbius inclusion-exclusion and primitive product grouping are candidates; the arbitrary d-class rescaling and asymptotic large-GCD saving remain separate."
   ],
   "parents": [
     {
@@ -128,7 +129,7 @@
     },
     {
       "id": "S5.Pair.05",
-      "status": "OPEN",
+      "status": "CANDIDATE_SOURCE_WRITTEN_UNCOMPILED",
       "proof_authority": false
     },
     {
@@ -376,6 +377,61 @@
       "root": "Zeta23.Step4Compression.Native.ParityInterpolation.harmonic_from_two_le_log",
       "expected": "Step4PR333Expected.SignedFinite.HarmonicLog",
       "file": "Zeta23/Step4Compression/Native/ParityInterpolation/FinitePopulation.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N10.multiplicativity",
+      "scope": "EXACT_COPRIME_ROUGH_MOBIUS",
+      "owner": "research-survivor",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.RoughSurvivor.rough_mobius_mul_of_coprime",
+      "expected": "Step4PR333Expected.RoughArithmetic.MaskMultiplicity",
+      "file": "Zeta23/Step4Compression/Native/RoughSurvivor/ActualMasks.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N10.support",
+      "scope": "EXACT_ROUGH_SQUAREFREE_SUPPORT",
+      "owner": "research-survivor",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.RoughSurvivor.rough_mobius_support",
+      "expected": "Step4PR333Expected.RoughArithmetic.MaskSupport",
+      "file": "Zeta23/Step4Compression/Native/RoughSurvivor/ActualMasks.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.Pair.01.common-divisors",
+      "scope": "ACTUAL_MOBIUS_INDICATOR",
+      "owner": "research-pair",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.SignedPair.mobius_common_divisor_indicator",
+      "expected": "Step4PR333Expected.RoughArithmetic.CommonDivisors",
+      "file": "Zeta23/Step4Compression/Native/SignedPair/ActualInclusionExclusion.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.Pair.01.coprime-pairs",
+      "scope": "EXACT_COPRIME_CELL_INCLUSION_EXCLUSION",
+      "owner": "research-pair",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.SignedPair.coprime_pair_mobius_expansion",
+      "expected": "Step4PR333Expected.RoughArithmetic.CoprimePairs",
+      "file": "Zeta23/Step4Compression/Native/SignedPair/ActualInclusionExclusion.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.Pair.05",
+      "scope": "ACTUAL_PRIMITIVE_PRODUCT_WEIGHT_IDENTITY",
+      "owner": "research-pair",
+      "epoch": "generic",
+      "root": "Zeta23.Step4Compression.Native.SignedPair.primitive_pair_product_grouping",
+      "expected": "Step4PR333Expected.RoughArithmetic.PrimitiveProducts",
+      "file": "Zeta23/Step4Compression/Native/SignedPair/ActualInclusionExclusion.lean",
       "status": "EXTENSION_CANDIDATE_UNCOMPILED",
       "proof_authority": false
     }
