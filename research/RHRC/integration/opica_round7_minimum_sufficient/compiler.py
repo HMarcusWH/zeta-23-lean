@@ -159,13 +159,18 @@ def verify_export(path,scope="research"):
         raw=list(rows(d/"types.jsonl"))
         require({(x["name"],x["module"]) for x in raw}=={(t["root"],t["module"]) for t in existing},"historical theorem export identities differ")
         require(not set(expected)&{x["name"] for x in raw},"duplicate theorem and proposition identity")
-        expected.update({x["name"]:expression_hash(x["type_expression"]) for x in raw})
+        require(all(expression_hash(x["type_expression"])==x["type_sha256"] for x in raw),"historical theorem type digest differs")
+        expected.update({x["name"]:x["type_sha256"] for x in raw})
     else:require(r["native_theorems"] is None,"unexpected historical theorem export")
     require(r["goals"]==sorted(x["root"] for x in targets(scope)) and
             r["types"]==expected,
             "MSM exact proposition inventory differs")
     g=Graph(path/"extension.sqlite",existing=True)
-    try:require(graph_fingerprint(g)==r["graph_sha256"],"MSM definition graph differs")
+    try:
+        require(graph_fingerprint(g)==r["graph_sha256"],"MSM definition graph differs")
+        for t in targets(scope):
+            statement=g.target_statement(t["root"],t["kind"])
+            require(statement and statement["type_sha256"]==expected[t["root"]],"historical definition/type graph binding differs")
     finally:g.db.close()
     return r
 

@@ -142,6 +142,12 @@ class MSMContracts(unittest.TestCase):
                          set())
         self.assertEqual(len([x for x in blockers if x["kind"]=="MISSING_BENCHMARK_EXECUTION_ADAPTER"]),3)
         self.assertTrue(blockers)
+    def test_exact_falsification_preflight(self):
+        from .falsification_v5 import controls
+        rows=controls()
+        self.assertEqual(len(rows),9)
+        self.assertEqual(len({x["id"] for x in rows}),9)
+        self.assertTrue(all(x["status"]=="PASS_EXACT_FINITE_CONTROL" and not x["actual_zeta_counterexample"] for x in rows))
     def test_sharded_corpus_transport(self):
         from ..opica_round7_unified_compression.common import sha
         import hashlib

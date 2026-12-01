@@ -1484,10 +1484,13 @@ jobs:
           python -B -m unittest research.RHRC.integration.opica_round7_minimum_sufficient.test_msm
           python -O -B -m unittest research.RHRC.integration.opica_round7_minimum_sufficient.test_msm
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.launch contracts "$RUNNER_TEMP/MSM_CONTRACT.json"
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.falsification_v5 "$RUNNER_TEMP/MSM_FALSIFICATION_PREFLIGHT.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: round7-msm-contracts-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/MSM_CONTRACT.json
+          path: |
+            ${{ runner.temp }}/MSM_CONTRACT.json
+            ${{ runner.temp }}/MSM_FALSIFICATION_PREFLIGHT.json
           if-no-files-found: error
           retention-days: 90
 
@@ -1495,7 +1498,7 @@ jobs:
     needs: [msm-contracts]
     if: (github.ref_name == 'repair/post331-consolidation-20261130') || (github.ref_name == format('run/opica-r7-{0}', github.sha))
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
