@@ -36,6 +36,54 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_msm_v5_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_MINIMUM_SUFFICIENT_V5_SCOPE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_minimum_sufficient_scope_v5\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/HISTORICAL_TARGET_SUCCESSOR_V5\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/V5_REPAIR_EVIDENCE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/benchmark_trial_v5\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/falsification_v5\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/V5_CORPUS_TRANSPORT\\.md\\Z",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v5_exact_7",
+      "pattern": "\\Averification/opica-round7-minimum-sufficient/R7Prop_MSM_R004_canonical_form_core\\.lean\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_msm_v4_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_MINIMUM_SUFFICIENT_V4_SCOPE\\.json\\Z",
       "file_class": "RESEARCH_FIXTURE",

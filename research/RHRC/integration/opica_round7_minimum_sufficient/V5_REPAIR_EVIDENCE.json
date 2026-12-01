@@ -1,0 +1,46 @@
+{
+  "schema": "OPICA_MSM_V5_REPAIR_EVIDENCE_V1",
+  "predecessor": {
+    "head": "4ce4cffe9b5a240b532e84c540ea2e2bc4f7e059",
+    "tree": "ceb28056c2509258e2c8478e67633027cb5fb799"
+  },
+  "observed_failure": {
+    "run": 46486812180,
+    "job": 142222038875,
+    "artifact": 15435573922,
+    "archive_sha256": "a01a9ee256883ba80bbc85222b4d8aaf6451d541ef6dc8d49436d29bd9057da7",
+    "disposition": "R7_RESOURCE_TIMEOUT_DURING_COLD_IMPORT_PREPARATION",
+    "built_module_tasks": 5182,
+    "cache_files_unavailable": 9031,
+    "mathematical_error_identified": false
+  },
+  "authored_repairs": [
+    "Cold preparation budget separated from followup proof checks; 360 minute hosted pipeline canary, retain 6600 seconds before qualification and artifact reserve.",
+    "Two remaining historical lead slots assigned: exact compiler-exported B013 theorem type and scoped R004 canonical form-core proposition. Both receive independent target exports; full J6 and upstream B013 source-specific obligations remain open.",
+    "Provider exchange work directories keyed by full origin-bound provider identity.",
+    "Approved index and independently authenticated corpus shards; retain original manifest validation and privacy requirement.",
+    "Fresh per-trial Linux process measures peak individual-process RSS separately from timings and retained file bytes.",
+    "Nine exact scoped finite falsification fixtures; independent recomputation in preflight summary."
+  ],
+  "denominators": {
+    "previous_msm_goals": 13,
+    "current_msm_goals": 15,
+    "original_msm_goals": 12,
+    "original_ablation_cells": 120,
+    "original_benchmark_trials": 288
+  },
+  "remaining_blockers": [
+    "Complete explicitly approved historical corpus, including the recursive H21a and evolving H21b folders; acquisition snapshots are not publication approval.",
+    "Full historical end-to-end benchmark adapters and comparable exact target epochs, not common-interface retrieval only.",
+    "Full source-matched historical falsification and requirement execution reconciliation, beyond finite controls and typed contacts.",
+    "Full-lane and cross-attempt checkpoint recovery and production qualification of independent provider waves.",
+    "All exact-head hosted preflight, canonical regeneration, independent acceptance and scientific harvest; not run in this authored checkpoint."
+  ],
+  "source_protection": "NO_EXISTING_LEAN_FILE_CHANGED; ONE_NEW_AUDIT_PROPOSITION; NO_PRIVATE_DRIVE_BYTES_PUBLISHED",
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  },
+  "acceptance": false
+}
