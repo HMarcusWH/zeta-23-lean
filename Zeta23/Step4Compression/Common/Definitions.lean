@@ -4,6 +4,8 @@ import Mathlib
 arithmetic supplier is provided by this file. -/
 namespace Zeta23.Step4Compression.Common
 
+open scoped BigOperators
+
 noncomputable section
 
 def primeCountBelow (G : Set Nat.Primes) (X : ℕ) : ℕ := by

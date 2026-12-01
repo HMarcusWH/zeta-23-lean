@@ -1,0 +1,64 @@
+name: Step4 successor - initial proof replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Zeta23/Step4Compression/**'
+      - 'Zeta23Arithmetic/Research/Step4Compression/**'
+      - 'verification/step4-pr333/**'
+      - '.github/workflows/step4-pr333-orchestrate.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          python verification/step4-pr333/verify_contracts.py
+          python -O verification/step4-pr333/verify_contracts.py
+          python verification/step4-pr333/controls.py
+          python -O verification/step4-pr333/controls.py
+  replay:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        epoch: [generic, native, compact]
+        replay: [stock, independent]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Materialize isolated epoch
+        run: bash verification/step4-pr333/prepare.sh "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - uses: leanprover/lean-action@24581d74df1de3a6a6d7f0bd325bb98c26a4c26c
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Replay expected types and candidate roots
+        run: python verification/step4-pr333/replay.py "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Collect provisional evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-${{ matrix.epoch }}-${{ matrix.replay }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn

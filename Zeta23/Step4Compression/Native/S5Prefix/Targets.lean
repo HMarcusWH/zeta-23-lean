@@ -7,7 +7,7 @@ open Zeta23.Step4Compression.Native.S5 Zeta23.OPICATerminal
 open scoped BigOperators ArithmeticFunction.Moebius
 noncomputable section
 
-def cofactorCutoff (α X : ℝ) : ℕ := Nat.floor (X / (cutoff α X + 1 : ℕ))
+def cofactorCutoff (α X : ℝ) : ℕ := Nat.floor (X / ((cutoff α X + 1 : ℕ) : ℝ))
 
 def lowerCutoff (α X : ℝ) (k : ℕ) : ℝ :=
   max (cutoff α X : ℝ) (firstScale X / k)

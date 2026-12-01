@@ -24,8 +24,9 @@ theorem energy_upper_of_pointwise_premise (d : Nat.Primes) (_hd : AllowedPrime d
     calc
       weightedRamp d x ≤ x * x ^ (t - 1 / 2) :=
         mul_le_mul_of_nonneg_left (hB x hxB) hx0.le
+      _ = x ^ (1 : ℝ) * x ^ (t - 1 / 2) := by rw [Real.rpow_one]
       _ = x ^ (1 / 2 + t) := by
-        rw [← Real.rpow_one x, ← Real.rpow_add hx0]
+        rw [← Real.rpow_add hx0]
         congr 1; ring
   calc
     weightedEnergy d Y ≤ ((1 : ℝ)^2 / (2 * t)) * Y ^ (3 * t) :=

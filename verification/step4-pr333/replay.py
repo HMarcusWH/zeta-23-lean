@@ -1,0 +1,141 @@
+"""Initial replay of exact expected statements, stock Lean, and axiom checks.
+
+This does not implement the final dependency or alternate-kernel gates.
+Failures are recorded as failures; a successful replay is provisional.
+"""
+import hashlib,json,pathlib,re,subprocess,sys
+HERE=pathlib.Path(__file__).resolve().parent
+REPO=HERE.parent.parent
+epoch,stage_arg,out_arg,mode=sys.argv[1:]
+stage=pathlib.Path(stage_arg).resolve()
+out=pathlib.Path(out_arg).resolve()
+def require(ok,msg):
+    if not ok: raise ValueError(msg)
+def read(name): return json.loads((HERE/name).read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def git(*args): return subprocess.check_output(["git","-C",str(REPO),*args])
+def logrun(args,name):
+    p=out/(name+".log")
+    with p.open("wb") as f:
+        proc=subprocess.run(args,cwd=stage,stdout=f,stderr=subprocess.STDOUT)
+    if proc.returncode:
+        print("FAILED",name,p.read_text(errors="replace")[-6000:],flush=True)
+    return proc.returncode==0
+def module(path): return path.removesuffix(".lean").replace("/",".")
+def modulepath(mod): return mod.replace(".","/")+".lean"
+c=read("CANDIDATES.json")
+reg=read("CONTRACTS.json")
+lock=read("SOURCE_LOCK.json")
+added=set(read("ADDED_PATHS.json"))
+roots=[r for r in c["units"] if r["epoch"]==epoch]
+expected_files={"generic":["GenericExpected"],"native":["NativeExpected"],
+                "compact":["WeightedExpected","AdditionalWeightedExpected"]}[epoch]
+def expected_path(name): return "Step4PR333Expected/"+name+".lean"
+def target_epoch(u):
+    p=u["target_definition_file"] or ""
+    return "native" if "/Native/" in p else "compact"
+targets=[u for u in reg["units"] if u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" and target_epoch(u)==epoch]
+all_new={p for p in added if p.endswith(".lean") and not p.startswith("verification/")}
+def stage_sources():
+    return {p for p in all_new if not p.startswith("verification/")}
+def tracked_inventory():
+    # Ignore build/package outputs and Git metadata, not source modules.
+    return {p.relative_to(stage).as_posix():sha(p) for p in stage.rglob("*.lean")
+            if ".lake" not in p.relative_to(stage).parts}
+def prepare():
+    if epoch=="compact":
+        for path in sorted(stage_sources()):
+            dest=stage/path
+            require(not dest.exists(),"overwrites staged parent: "+path)
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(git("show","HEAD:"+path))
+    for name in expected_files:
+        dest=stage/expected_path(name)
+        require(not dest.exists(),"overwrites expected source")
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(git("show",c["expected_type_source_commit"]+":verification/step4-pr333/expected/"+name+".lean"))
+    expected=lock["compact" if epoch=="compact" else "host"]
+    require((stage/"lean-toolchain").read_text().strip()==expected["lean"],"compiler epoch")
+    manifest=json.loads((stage/"lake-manifest.json").read_text())
+    require([p["rev"] for p in manifest["packages"] if p["name"]=="mathlib"]==[expected["mathlib"]],"mathlib epoch")
+    (out/"stage-inventory.json").write_text(json.dumps(tracked_inventory(),sort_keys=True))
+def replay():
+    original=json.loads((out/"stage-inventory.json").read_text())
+    require(tracked_inventory()==original,"stage mutated before compile")
+    require(logrun(["lean","--version"],"lean-version"),"Lean unavailable")
+    # New modules are compiled manually. Inherited imports use the pinned lake build.
+    # This includes the inherited types used in independent expected statements.
+    finished={}
+    def compile_one(path):
+        if path in finished: return finished[path]
+        f=stage/path
+        require(f.is_file(),"missing source "+path)
+        imports=re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$",f.read_text(),re.M)
+        for mod in imports:
+            dep=modulepath(mod)
+            if dep in all_new or dep.startswith("Step4PR333Expected/"):
+                if not compile_one(dep):
+                    finished[path]=False
+                    return False
+            elif not mod.startswith(("Mathlib","Lean","Std","Init")):
+                key="@"+mod
+                if key not in finished:
+                    finished[key]=logrun(["lake","build",mod],"dependency-"+mod)
+                if not finished[key]:
+                    finished[path]=False
+                    return False
+        obj=stage/".lake/build/lib/lean"/pathlib.Path(path).with_suffix(".olean")
+        obj.parent.mkdir(parents=True,exist_ok=True)
+        ok=logrun(["lake","env","lean","-o",str(obj),path],"module-"+module(path))
+        finished[path]=ok
+        return ok
+    expected_status={name:compile_one(expected_path(name)) for name in expected_files}
+    results=[]
+    for r in roots:
+        name=r["expected"].split(".")[1]
+        name={"Generic":"GenericExpected","Native":"NativeExpected","Weighted":"WeightedExpected",
+              "AdditionalWeighted":"AdditionalWeightedExpected"}[name]
+        status="BLOCKED_EXPECTED_TYPE"
+        if expected_status[name]:
+            status="FAILED_CANDIDATE_BUILD"
+            if compile_one(r["file"]):
+                # Exact inhabitation check against separately authored expected Prop.
+                check=out/("check-"+r["root"]+".lean")
+                check.write_text("import "+module(expected_path(name))+"\nimport "+module(r["file"])+"\n"
+                                 +"set_option pp.universes true\n"
+                                 +"#check @"+r["root"]+"\n"
+                                 +"example : "+r["expected"]+" := @"+r["root"]+"\n"
+                                 +"#print axioms "+r["root"]+"\n")
+                label="check-"+r["root"]
+                status="FAILED_EXPECTED_OR_AXIOM"
+                if logrun(["lake","env","lean",str(check)],label):
+                    txt=(out/(label+".log")).read_text()
+                    match=re.search(r"depends on axioms:\s*\[([^\]]*)\]",txt)
+                    allowed={"propext","Classical.choice","Quot.sound"}
+                    ax=set(a.strip() for a in match.group(1).split(",") if a.strip()) if match else set()
+                    if (match or "does not depend on any axioms" in txt) and ax<=allowed:
+                        status="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL"
+        results.append({"unit":r["unit_id"],"root":r["root"],"owner":r["owner"],"status":status})
+    target_results=[]
+    for u in targets:
+        p=u["target_definition_file"]
+        status="FAILED_DEFINITION_BUILD"
+        if compile_one(p):
+            check=out/("definition-"+u["unit_id"].replace(":","_")+".lean")
+            check.write_text("import "+module(p)+"\n#check @"+u["target_definition"]+"\n")
+            if logrun(["lake","env","lean",str(check)],check.stem):
+                status="DEFINITION_ELABORATED_NOT_PROOF"
+        target_results.append({"unit":u["unit_id"],"status":status})
+    require(tracked_inventory()==original,"stage mutated after compile")
+    report={"head":git("rev-parse","HEAD").decode().strip(),"epoch":epoch,
+            "expected_type_source_commit":c["expected_type_source_commit"],
+            "expected":expected_status,"roots":results,"definitions":target_results,
+            "qualification":"PROVISIONAL_REPLAY_ONLY","dependency_closure":"PENDING",
+            "alternate_kernel":"PENDING","proof_authority":False}
+    (out/"replay.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    require(all(expected_status.values()) and all(r["status"]=="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" for r in results)
+            and all(r["status"]=="DEFINITION_ELABORATED_NOT_PROOF" for r in target_results),"replay incomplete")
+out.mkdir(parents=True,exist_ok=True)
+if mode=="prepare": prepare()
+elif mode=="replay": replay()
+else: raise ValueError("unknown mode")
