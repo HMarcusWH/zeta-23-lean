@@ -30,6 +30,7 @@
   "Zeta23/Step4Compression/Native/S5/LongMobiusRate.lean",
   "Zeta23/Step4Compression/Native/S5/MobiusFactorization.lean",
   "Zeta23/Step4Compression/Native/S5/ObservationRate.lean",
+  "Zeta23/Step4Compression/Native/S5/PrimitiveRates.lean",
   "Zeta23/Step4Compression/Native/S5/QuotientL1.lean",
   "Zeta23/Step4Compression/Native/S5/RealBackground.lean",
   "Zeta23/Step4Compression/Native/S5/SourceIdentity.lean",
