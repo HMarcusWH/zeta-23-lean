@@ -1012,6 +1012,66 @@
       "file": "Zeta23/Step4Compression/Native/S5/GreenSamplingEM.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.05g",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.small_divisor_removed_background",
+      "expected": "Step4PR333Expected.TypeIComplete.SmallStandard",
+      "file": "Zeta23/Step4Compression/Native/S5/TypeITransport.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P06",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.typeI_cutoff_exponent_tradeoff",
+      "expected": "Step4PR333Expected.TypeIComplete.ArbitraryTypeI",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/PrefixTradeoff.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.06d",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.long_mobius_quotient_exact_rate",
+      "expected": "Step4PR333Expected.TypeIComplete.StandardRate",
+      "file": "Zeta23/Step4Compression/Native/S5/LongRateComplete.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.07a",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_cofinal_subpower_proved_rate",
+      "expected": "Step4PR333Expected.TypeIComplete.AbsoluteReceiver",
+      "file": "Zeta23/Step4Compression/Native/S5/LongRateComplete.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.07b",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_strict_contraction_proved_rate",
+      "expected": "Step4PR333Expected.TypeIComplete.ContractionReceiver",
+      "file": "Zeta23/Step4Compression/Native/S5/LongRateComplete.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P09",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction",
+      "expected": "Step4PR333Expected.TypeIComplete.QuadReceiver",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/CompleteClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -1043,7 +1103,8 @@
     "S5.05b real-endpoint all-order Euler–Maclaurin candidate on the explicit continuous derivative chain, with complete unit-cell telescoping and exact partial final cell; the even-order remainder sign is negative. No use of Fourier/zeta-value theorem or derivative of the floor. Green-specific derivative/tail and background estimates still open.",
     "S5.05c exact normalized multiplicative pullback jet recursion, smooth positive extension, inherited branch jets and leading endpoint derivative candidate; fixed-degree coefficient representation is a separate helper. No tail or improper-integral bound inferred.",
     "S5.05e candidate uses fixed polynomial coefficients, bounded periodic Bernoulli weight, exact separated derivative modes, and u/z half-power domination; integrates a genuine rpow tail, no smallness premise on the whole remainder.",
-    "S5.05d and S5.05f candidate source: exact logarithmic primitive via rational polynomials; fixed lower terms and all-embedding-free improper correction from Hasse/Taylor coefficient integration with actual integrability; last upper derivative and absolute tail isolated by EM. Separate j=1,2 controls and compilation still required."
+    "S5.05d and S5.05f candidate source: exact logarithmic primitive via rational polynomials; fixed lower terms and all-embedding-free improper correction from Hasse/Taylor coefficient integration with actual integrability; last upper derivative and absolute tail isolated by EM. Separate j=1,2 controls and compilation still required.",
+    "S5.05g/P06 and S5.06d/07a/07b/P09 now have actual candidate chains using all-order Green sampling EM and exact Type I removal. The original explicit-rate premise versions remain checked helpers, not separate full contract credit. Signed supplier premises remain explicit and open."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1078,7 +1139,8 @@
     "BlockSpectrumExpected": "1984b49c7ae164bef80db567871bfbc820540b9c",
     "SmallDivisorExpected": "76ad11bb683d63c5af6f272102303bba02585181",
     "SamplingJetExpected": "210a6980658fbf171f81453bba9aed775f18719a",
-    "SamplingTailExpected": "4f7721e19781282437c7ba2c51edf40f05132f95"
+    "SamplingTailExpected": "4f7721e19781282437c7ba2c51edf40f05132f95",
+    "TypeICompleteExpected": "edf18e83fc39545cd9f86c6494e3d950c3515e8f"
   },
   "expected_source_corrections": [
     {
@@ -1089,26 +1151,6 @@
     }
   ],
   "partial_receivers": [
-    {
-      "unit_id": "S5.07a",
-      "owner": "s5",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_cofinal_subpower",
-      "expected": "Step4PR333Expected.NativeSuccessor.S507a",
-      "file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.07b",
-      "owner": "s5",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_strict_contraction",
-      "expected": "Step4PR333Expected.NativeSuccessor.S507b",
-      "file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
     {
       "unit_id": "S5.P10::max-unbounded-standard",
       "owner": "s5-prefix",
@@ -1170,42 +1212,12 @@
       "proof_authority": false
     },
     {
-      "unit_id": "S5.06d",
-      "owner": "s5",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5.long_mobius_quotient_exact_rate_of_subpower_error",
-      "expected": "Step4PR333Expected.LongBridge.LongRateConditional",
-      "file": "Zeta23/Step4Compression/Native/S5/LongRateBridge.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.P09",
-      "owner": "s5-prefix",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction_of_rate",
-      "expected": "Step4PR333Expected.LongBridge.S5P09Conditional",
-      "file": "Zeta23/Step4Compression/Native/S5Prefix/ConditionalClosure.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
       "unit_id": "S3.06",
       "owner": "s3",
       "epoch": "generic",
       "root": "Zeta23Arithmetic.Research.Step4Compression.S3.orbit_average_entry_contraction",
       "expected": "Step4PR333Expected.BlockSpectrum.AveragedConjugation",
       "file": "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.05g",
-      "owner": "s5",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5.small_divisor_exact_split",
-      "expected": "Step4PR333Expected.SmallDivisor.ExactSplit",
-      "file": "Zeta23/Step4Compression/Native/S5/TypeIRemoval.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     }
@@ -1427,6 +1439,61 @@
       "root": "Zeta23.Step4Compression.Native.S5.sampling_derivative_polynomial_representation",
       "expected": "Step4PR333Expected.SamplingJet.PolynomialRepresentation",
       "file": "Zeta23/Step4Compression/Native/S5/SamplingJets.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.05g earlier explicit-premise receiver",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.small_divisor_exact_split",
+      "expected": "Step4PR333Expected.SmallDivisor.ExactSplit",
+      "file": "Zeta23/Step4Compression/Native/S5/TypeIRemoval.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.06d earlier explicit-premise receiver",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.long_mobius_quotient_exact_rate_of_subpower_error",
+      "expected": "Step4PR333Expected.LongBridge.LongRateConditional",
+      "file": "Zeta23/Step4Compression/Native/S5/LongRateBridge.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.07a earlier explicit-premise receiver",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_cofinal_subpower",
+      "expected": "Step4PR333Expected.NativeSuccessor.S507a",
+      "file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.07b earlier explicit-premise receiver",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_strict_contraction",
+      "expected": "Step4PR333Expected.NativeSuccessor.S507b",
+      "file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.P09 earlier explicit-premise receiver",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction_of_rate",
+      "expected": "Step4PR333Expected.LongBridge.S5P09Conditional",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/ConditionalClosure.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
