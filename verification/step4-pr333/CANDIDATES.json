@@ -1032,7 +1032,8 @@
     "LocalPrimitiveExpected": "800d42d614321b6804801f81d56ebaf0372cf244",
     "LongBridgeExpected": "eb7d1b5e730389e5283e0ca0a25b7b4850fa132d",
     "FullDefectExpected": "08717e391657b470d178fe66041739f5136e6354",
-    "BlockSpectrumExpected": "1984b49c7ae164bef80db567871bfbc820540b9c"
+    "BlockSpectrumExpected": "1984b49c7ae164bef80db567871bfbc820540b9c",
+    "SmallDivisorExpected": "76ad11bb683d63c5af6f272102303bba02585181"
   },
   "expected_source_corrections": [
     {
@@ -1150,6 +1151,16 @@
       "root": "Zeta23Arithmetic.Research.Step4Compression.S3.orbit_average_entry_contraction",
       "expected": "Step4PR333Expected.BlockSpectrum.AveragedConjugation",
       "file": "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.05g",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.small_divisor_exact_split",
+      "expected": "Step4PR333Expected.SmallDivisor.ExactSplit",
+      "file": "Zeta23/Step4Compression/Native/S5/TypeIRemoval.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     }
@@ -1349,6 +1360,17 @@
       "root": "Zeta23Arithmetic.Research.Step4Compression.S3.coverage_of_diagonal_tail_count",
       "expected": "Step4PR333Expected.BlockSpectrum.DiagonalCoverage",
       "file": "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Entire earlier small-divisor background",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.small_earlier_background",
+      "expected": "Step4PR333Expected.SmallDivisor.EarlierBackground",
+      "file": "Zeta23/Step4Compression/Native/S5/TypeIRemoval.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
