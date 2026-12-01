@@ -171,6 +171,7 @@
   "verification/step4-pr333/expected/WeightedExpected.lean",
   "verification/step4-pr333/expected/WeightedSuccessorExpected.lean",
   "verification/step4-pr333/expected/WindowRateSuccessorExpected.lean",
+  "verification/step4-pr333/native_sampling_controls.py",
   "verification/step4-pr333/prepare.sh",
   "verification/step4-pr333/reconcile.py",
   "verification/step4-pr333/replay.py",
