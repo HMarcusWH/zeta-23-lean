@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # The V4 repair checkpoint is identified by authenticated ancestry.
+    msm_v4_anchor = "b7abdc9aef999bfa2b57616533fc34e9dff4fc1e"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v4_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v4 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v4_anchor,head])
+        require(msm_v4.returncode in (0,1),"Cannot authenticate MSM V4 ancestry")
+        if msm_v4.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v4
+            return round7_minimum_sufficient_scope_v4.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V4_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V4 marker")
     # The V3 repair checkpoint is identified by authenticated ancestry.
     msm_v3_anchor = "b5f8c3059c8191b0933a88229212a655d4dcd7e4"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v3_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)

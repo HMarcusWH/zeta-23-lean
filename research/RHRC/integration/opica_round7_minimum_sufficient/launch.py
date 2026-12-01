@@ -66,13 +66,16 @@ def implementation_blockers():
     ids={t["id"] for t in targets()}|{t["id"] for t in load(BASE/"TARGETS.json")["targets"]}
     missing=[r["id"] for r in historical_leads() if r["mandatory"] and r["target"] not in ids]
     blockers=[{"kind":"MISSING_HISTORICAL_TARGET","id":name} for name in sorted(missing)]
-    # Only the MSM producer currently has an execution adapter. An actual
-    # historical adapter and independently reconciled production canary must
-    # supersede this explicit incomplete implementation inventory.
-    blockers.extend({"kind":"MISSING_BENCHMARK_EXECUTION_ADAPTER","id":name}
+    # The V4 adapters replay pinned historical retrieval code against a common
+    # current compiler input. That is not a full historical environment replay.
+    blockers.extend({"kind":"MISSING_BENCHMARK_EXECUTION_ADAPTER","id":name,
+                     "reason":"FULL_HISTORICAL_END_TO_END_REPLAY_NOT_QUALIFIED"}
                     for name in read("BENCHMARK_POLICY.json")["reference_systems"] if name!="MSM")
-    blockers.extend({"kind":"UNIMPLEMENTED_PRODUCTION_ACCEPTANCE","id":name} for name in
-                    ("MSM_PROVIDER_GENERATIONS","MSM_FALSIFICATION","MSM_CHECKPOINT_RESUME"))
+    reasons={"MSM_PROVIDER_GENERATIONS":"INDEPENDENT_WAVE_AUDIT_AUTHORED_NOT_PRODUCTION_QUALIFIED",
+             "MSM_FALSIFICATION":"FULL_SOURCE_MATCHED_HISTORICAL_CONTROLS_OPEN",
+             "MSM_CHECKPOINT_RESUME":"SAME_ATTEMPT_CANDIDATE_RECOVERY_AUTHORED_FULL_LANE_AND_CROSS_ATTEMPT_OPEN"}
+    blockers.extend({"kind":"UNIMPLEMENTED_PRODUCTION_ACCEPTANCE","id":name,"reason":reason}
+                    for name,reason in reasons.items())
     return blockers
 
 def authorize(base_launch,out,corpus_path):

@@ -165,13 +165,13 @@ def collect(root,out):
         expected_templates={(t["template_id"],tid) for t in read("INTERFACE_TEMPLATES.json")["templates"] for tid in t["targets"]}
         actual_templates={(r["template"],r["target"]) for r in contacts["records"]}
         if binding and actual_templates==expected_templates and len(contacts["records"])==len(expected_templates):
-            accept("MSM_REQUIREMENT_SEARCH","complete frozen typed contact enumeration, no new theorem implied")
+            gates["MSM_REQUIREMENT_SEARCH"]={"status":"OPEN","reason":"Typed contact enumeration complete; actual source-bound execution reconciliation still required"}
         expected_leads={x["id"]:x for x in historical_leads()}
         actual_leads={r["id"]:r for r in historical["records"]}
         if binding and len(actual_leads)==len(historical["records"]) and set(actual_leads)==set(expected_leads) and all(
                 not spec["mandatory"] or (actual_leads[k]["source_locators"] and actual_leads[k]["status"]=="SOURCE_BOUND_FROZEN_TARGET"
                     and actual_leads[k]["target_type_sha256"]) for k,spec in expected_leads.items()):
-            accept("MSM_HISTORICAL_RECOVERY","reviewed source locators and exact frozen types for mandatory historical leads")
+            gates["MSM_HISTORICAL_RECOVERY"]={"status":"OPEN","reason":"Reviewed locators and frozen types present; complete historical execution and source matching still required"}
     cell_policy={x["id"]:x for x in read("ABLATION_POLICY.json")["cells"]}
     require(set(cells)<=set(cell_policy),"unreviewed cell")
     for cid,r in cells.items():require(r["cell"]==cell_policy[cid],"cell policy differs")
