@@ -1,0 +1,67 @@
+{
+  "schema": "ROUND7_MINIMUM_SUFFICIENT_V7_SCOPE",
+  "base": "d7923e583c7333cfa816ea2e0b8a5f8b40acee07",
+  "base_tree": "e0fc8ed8c12fbf426ca72c787a19d8eb7b6bdb8a",
+  "authored": "6bb8aeaaa156356b6868706f1f5320ebf016ff90",
+  "authored_tree": "9e7ba67339eeece05342e43dd76fc5892e70fe22",
+  "added": {
+    "research/RHRC/integration/opica_round7_minimum_sufficient/V7_REPAIR_EVIDENCE.json": [
+      "100644",
+      "blob",
+      "77355dcc8bf7e6b11246148213ee3e982ae65b95"
+    ],
+    "verification/opica-round7/COMPATIBILITY_V3.json": [
+      "100644",
+      "blob",
+      "15557293e6f9b78617ae705b3f0a7a6dfcb544f5"
+    ]
+  },
+  "edited": {
+    "research/RHRC/graph/FILE_CLASSES.json": [
+      "100644",
+      "blob",
+      "e3e60563d5ece5f4b0fd03bca652980fdb62df50"
+    ],
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py": [
+      "100644",
+      "blob",
+      "abd97ac6473d8c2d9e9551189575bacc9b60865f"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/harvest.py": [
+      "100644",
+      "blob",
+      "59c29fccbe155157d1b02fc86f2f92ecc76dfd06"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/test_msm.py": [
+      "100644",
+      "blob",
+      "a2eda8bcc662c3aec7f73dbd7bd6b84ff1ee6ca0"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/compiler_export.py": [
+      "100644",
+      "blob",
+      "f34dd9121441ec75ffe39985483017d3464eac78"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/harvest.py": [
+      "100644",
+      "blob",
+      "1bc16a5fddf0f2779387ab354f5c832146bed611"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/stage_overlay.py": [
+      "100644",
+      "blob",
+      "319a9c49bc3c208585de5212160483194720a150"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/target_preflight.py": [
+      "100644",
+      "blob",
+      "64c6de7b87c0e393509f2aa9d02a6b9f1cbe23b9"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/test_round7.py": [
+      "100644",
+      "blob",
+      "0db26bdbc116a4ec341d00e364929ea43026eaa6"
+    ]
+  },
+  "validator_template_blob": "126ddd91621a7d2730323798068ac65cf5f8eeb0"
+}
