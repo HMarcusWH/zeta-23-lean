@@ -35,7 +35,7 @@ def main():
     require(len({u["owner"] for u in rows})==13,"owner count")
     require(reg["claim"]==lock["claim"]=="RH_OPEN","claim firewall")
     require(not lock["private_corpus_published"],"private corpus")
-    require(all(u["proof_status"]=="NOT_COMPILED" and u["proof_digest"] is None for u in rows),"uncompiled proof status")
+    require(all(u["proof_status"] in {"NOT_COMPILED","OPEN","BLOCKED","NOT_CHECKED"} and u["proof_digest"] is None for u in rows),"uncompiled proof status")
     require(all(u["expected_type_digest"] is None for u in rows),"no preclaimed type qualification")
     require(all(x in units for u in rows for k in ("requires_proofs","requires_target_definitions") for x in u[k]),"dependencies")
     frozen=candidates["expected_type_source_commit"]

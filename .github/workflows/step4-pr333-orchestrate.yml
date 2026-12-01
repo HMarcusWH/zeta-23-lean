@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - name: Materialize isolated epoch
         run: bash verification/step4-pr333/prepare.sh "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
-      - uses: leanprover/lean-action@24581d74df1de3a6a6d7f0bd325bb98c26a4c26c
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ runner.temp }}/step4-stage
           auto-config: false
