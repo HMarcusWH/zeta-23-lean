@@ -3,7 +3,7 @@ from .policy import check_contract,read,targets
 from .freeze import choose_union
 from .benchmark import trial_keys
 from .dispositions_v2 import complete_search,qualification_schedule
-from .corpus_input_v2 import checked_path
+from .corpus_input_v2 import checked_path,assemble_shards,APPROVAL
 from ..opica_round7_unified_compression.receipt_catalog_v2 import effective_catalog,CORRECTIONS,ACTUAL_TREE,BAD_TREE
 from ..opica_round7_unified_compression.named_replay import original_expression
 from ..opica_round7_unified_compression.common import HERE as BASE,load
@@ -142,6 +142,26 @@ class MSMContracts(unittest.TestCase):
                          set())
         self.assertEqual(len([x for x in blockers if x["kind"]=="MISSING_BENCHMARK_EXECUTION_ADAPTER"]),3)
         self.assertTrue(blockers)
+    def test_sharded_corpus_transport(self):
+        from ..opica_round7_unified_compression.common import sha
+        import hashlib
+        data=b"{}"
+        index={"schema":"OPICA_MSM_CORPUS_SHARD_INDEX_V1","approval":APPROVAL,
+               "packet_manifest_sha256":hashlib.sha256(data).hexdigest(),
+               "shards":[{"artifact_id":11,"archive_sha256":"a"*64},{"artifact_id":12,"archive_sha256":"b"*64}]}
+        def fetch(part,artifact,expected):
+            source=part/"packet";source.mkdir(parents=True)
+            (source/("manifest.json" if artifact==11 else "member.txt")).write_bytes(data)
+            return source,{"artifact_id":artifact,"archive_sha256":expected,"approval":APPROVAL}
+        with tempfile.TemporaryDirectory() as d:
+            packet,receipts=assemble_shards(Path(d),index,10,fetch)
+            self.assertEqual(len(receipts),2);self.assertEqual(sha(packet/"manifest.json"),index["packet_manifest_sha256"])
+        with tempfile.TemporaryDirectory() as d:
+            bad={**index,"shards":[index["shards"][0],index["shards"][0]]}
+            with self.assertRaises(ValueError):assemble_shards(Path(d),bad,10,fetch)
+        with tempfile.TemporaryDirectory() as d:
+            bad={**index,"packet_manifest_sha256":"0"*64}
+            with self.assertRaises(ValueError):assemble_shards(Path(d),bad,10,fetch)
     def test_corpus_path_escape(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/"file").write_text("data")

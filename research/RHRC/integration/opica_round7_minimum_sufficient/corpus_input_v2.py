@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path, PurePosixPath
 from .policy import read,OPEN,historical_leads
@@ -13,6 +14,64 @@ REPO_SLUG="HMarcusWH/zeta-23-lean"
 APPROVAL="OWNER_APPROVED_PUBLIC_ACTIONS_INPUT"
 MAX_ARCHIVE=2*1024**3
 
+MAX_SHARDS=64
+MAX_PACKET_BYTES=12*1024**3
+
+def download_artifact(root,artifact,expected):
+    require(type(artifact) is int and artifact>0 and re.fullmatch(r"[0-9a-f]{64}",expected),
+            "invalid corpus artifact identity")
+    root.mkdir(exist_ok=False)
+    meta=loads(subprocess.check_output(["gh","api",f"repos/{REPO_SLUG}/actions/artifacts/{artifact}"],timeout=90))
+    require(meta["id"]==artifact and not meta["expired"] and
+            meta["digest"]=="sha256:"+expected and 0<meta["size_in_bytes"]<=MAX_ARCHIVE,
+            "approved corpus artifact metadata differs")
+    archive=root/"packet.zip"
+    with archive.open("xb") as stream:
+        subprocess.run(["gh","api",f"repos/{REPO_SLUG}/actions/artifacts/{artifact}/zip"],
+                       stdout=stream,timeout=900,check=True)
+    require(sha(archive)==expected,"approved corpus ZIP digest differs")
+    payload=root/"packet";safe_zip(archive,payload);archive.unlink()
+    return payload,{"artifact_id":artifact,"archive_sha256":expected,"approval":APPROVAL,
+                    "producer_run":meta["workflow_run"]["id"],"producer_head":meta["workflow_run"]["head_sha"]}
+
+def shard_index(index,top):
+    require(set(index)=={"schema","approval","packet_manifest_sha256","shards"}
+            and index["schema"]=="OPICA_MSM_CORPUS_SHARD_INDEX_V1" and index["approval"]==APPROVAL
+            and re.fullmatch(r"[0-9a-f]{64}",index["packet_manifest_sha256"]),"unreviewed corpus shard index")
+    entries=index["shards"]
+    require(isinstance(entries,list) and 1<=len(entries)<=MAX_SHARDS,"invalid corpus shard denominator")
+    ids=set()
+    for r in entries:
+        require(set(r)=={"artifact_id","archive_sha256"} and type(r["artifact_id"]) is int
+                and r["artifact_id"]>0 and r["artifact_id"] not in ids and r["artifact_id"]!=top
+                and re.fullmatch(r"[0-9a-f]{64}",r["archive_sha256"]),"invalid or duplicate corpus shard")
+        ids.add(r["artifact_id"])
+    return entries
+
+def assemble_shards(root,index,top,fetch=download_artifact):
+    entries=shard_index(index,top);packet=root/"assembled";packet.mkdir()
+    used=set();total=0;receipts=[]
+    for i,r in enumerate(entries):
+        part=root/f"shard-{i:03d}"
+        source,receipt=fetch(part,r["artifact_id"],r["archive_sha256"])
+        require(receipt["artifact_id"]==r["artifact_id"] and receipt["archive_sha256"]==r["archive_sha256"]
+                and receipt["approval"]==APPROVAL,"corpus shard receipt differs")
+        files=sorted(p for p in source.rglob("*") if p.is_file() or p.is_symlink())
+        require(files and not (source/"SHARDS.json").exists(),"empty or nested corpus shard")
+        for p in files:
+            rel=p.relative_to(source).as_posix()
+            checked_path(source,rel,used)
+            total+=p.stat().st_size
+            require(total<=MAX_PACKET_BYTES,"aggregate corpus resource limit")
+            dest=packet/rel
+            require(not dest.exists(),"overlapping corpus shard paths")
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.move(p,dest)
+        receipts.append(receipt);shutil.rmtree(part)
+    require("manifest.json" in used and sha(packet/"manifest.json")==index["packet_manifest_sha256"],
+            "assembled corpus manifest digest differs")
+    return packet,receipts
+
 def artifact_input(root):
     artifact=os.environ.get("MSM_CORPUS_ARTIFACT_ID","")
     expected=os.environ.get("MSM_CORPUS_ARTIFACT_SHA256","")
@@ -21,18 +80,14 @@ def artifact_input(root):
     require(artifact.isdecimal() and re.fullmatch(r"[0-9a-f]{64}",expected)
             and approval==APPROVAL,"corpus artifact missing explicit owner approval or digest")
     root.mkdir(exist_ok=False)
-    meta=loads(subprocess.check_output(["gh","api",f"repos/{REPO_SLUG}/actions/artifacts/{artifact}"],timeout=90))
-    require(meta["id"]==int(artifact) and not meta["expired"] and
-            meta["digest"]=="sha256:"+expected and 0<meta["size_in_bytes"]<=MAX_ARCHIVE,
-            "approved corpus artifact metadata differs")
-    archive=root/"packet.zip"
-    with archive.open("xb") as stream:
-        subprocess.run(["gh","api",f"repos/{REPO_SLUG}/actions/artifacts/{artifact}/zip"],
-                       stdout=stream,timeout=900,check=True)
-    require(sha(archive)==expected,"approved corpus ZIP digest differs")
-    payload=root/"packet";safe_zip(archive,payload)
-    return payload,{"artifact_id":int(artifact),"archive_sha256":expected,"approval":APPROVAL,
-                    "producer_run":meta["workflow_run"]["id"],"producer_head":meta["workflow_run"]["head_sha"]}
+    source,receipt=download_artifact(root/"index-or-packet",int(artifact),expected)
+    if not (source/"SHARDS.json").exists():
+        return source,receipt
+    require(list(source.iterdir())==[source/"SHARDS.json"],"corpus shard index contains extra payload")
+    index=load(source/"SHARDS.json")
+    packet,receipts=assemble_shards(root,index,int(artifact))
+    return packet,{**receipt,"mode":"SHARDED_APPROVED_PACKET","index_sha256":sha(source/"SHARDS.json"),
+                   "packet_manifest_sha256":index["packet_manifest_sha256"],"shards":receipts}
 
 def checked_path(root,relative,used):
     require(isinstance(relative,str) and relative and not relative.startswith("/") and "\\" not in relative

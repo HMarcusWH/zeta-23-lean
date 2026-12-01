@@ -1,6 +1,6 @@
 """Frozen repeated measurements; non-comparable historical configurations remain open."""
 from __future__ import annotations
-import argparse, shutil, time, subprocess
+import argparse, shutil, time, subprocess, sys
 from pathlib import Path
 from .policy import OPEN,read
 from .dispositions_v2 import complete_search
@@ -21,10 +21,16 @@ def measurement(work,row):
     """Report observed measurements only; no inferred resource or reference numbers."""
     metrics={k:None for k in read("BENCHMARK_POLICY.json")["required_metrics"]}
     sources={};inapplicable={};resource=load(work/"TRIAL_RESOURCE.json")
-    require(resource["schema"]=="OPICA_MSM_TRIAL_RESOURCE_V1"
+    require(resource["schema"]=="OPICA_MSM_TRIAL_RESOURCE_V2"
             and resource["target"]==row["id"] and resource["result_sha256"]==sha(work/"trial/TARGET_RESULT.json")
             and type(resource["elapsed_ms"]) is int and resource["elapsed_ms"]>=0,
             "benchmark trial resource identity differs")
+    require(resource["rss_scope"]=="LINUX_ISOLATED_TRIAL_MAX_INDIVIDUAL_PROCESS_RSS"
+            and all(type(resource[k]) is int and resource[k]>0 for k in ("self_peak_rss_bytes","peak_rss_bytes"))
+            and type(resource["waited_children_peak_rss_bytes"]) is int and resource["waited_children_peak_rss_bytes"]>=0
+            and resource["peak_rss_bytes"]==max(resource["self_peak_rss_bytes"],resource["waited_children_peak_rss_bytes"]),
+            "benchmark trial RSS observation differs")
+    metrics["peak_rss_bytes"]=resource["peak_rss_bytes"]
     sources["trial_resource"]=sha(work/"TRIAL_RESOURCE.json")
     if row["status"]=="QUALIFIED_EXACT_PROPOSITION":
         q=work/"trial"/row["qualification_path"];r=load(q/"QUALIFICATION.json")
@@ -60,6 +66,7 @@ def measurement(work,row):
             "inapplicable":inapplicable,"missing":missing,
             "timing_scope":"OBSERVED_ISOLATED_STOCK_WORKER_ELAPSED",
             "disk_scope":"RETAINED_TRIAL_FILES_NOT_PEAK_DISK",
+            "rss_scope":resource["rss_scope"],
             "complete":complete_search(row) and not missing,
             "comparison":"NO_DOMINANCE_UNTIL_COMPLETE_COMPARABLE_MEASUREMENTS"}
 
@@ -84,8 +91,7 @@ def execute(stage,result,shared,out,index,system="MSM"):
         require(e[k]==actual[k],"benchmark epoch differs")
     require(system in p["reference_systems"],"unreviewed benchmark system")
     t=target_for(tid)
-    from .historical_retrieval_v4 import Adapter,SCOPE
-    adapter=None if system=="MSM" else Adapter(system)
+    from .historical_retrieval_v4 import SCOPE
     out=safe_output(out);deadline=time.monotonic()+remaining(17400)
     working=out/"benchmark.sqlite";shutil.copyfile(shared/"graph.sqlite",working)
     graph=Graph(working,existing=True);records=[];errors=[]
@@ -104,12 +110,16 @@ def execute(stage,result,shared,out,index,system="MSM"):
                     root=graph.target_statement(t["root"],t["kind"])
                     try:
                         require(root,"benchmark target not exported")
-                        prepare_imports(stage,ov,[root["module"]],work/"imports.log",deadline)
-                        row=execute_target(stage,graph,e,t,[],work/"trial",deadline,retrieval_adapter=adapter)
-                        elapsed=int((time.monotonic()-start)*1000)
-                        write(work/"TRIAL_RESOURCE.json",{"schema":"OPICA_MSM_TRIAL_RESOURCE_V1",
-                              "target":row["id"],"elapsed_ms":elapsed,
-                              "result_sha256":sha(work/"trial/TARGET_RESULT.json")})
+                        # Each trial has a fresh interpreter, so prior repetitions do not contaminate RSS high-water marks.
+                        write(work/"TRIAL_REQUEST.json",{"epoch":e,"target":t,"system":system})
+                        budget=int(deadline-time.monotonic())
+                        require(budget>300,"benchmark trial deadline exhausted")
+                        require(run(stage,[sys.executable,"-B","-c",
+                            "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_module('research.RHRC.integration.opica_round7_minimum_sufficient.benchmark_trial_v5',run_name='__main__')",str(BASE.parents[3]),
+                            str(stage),str(ov),str(working),str(work),str(budget)],work/"trial-worker.log",budget)==0,
+                            "isolated benchmark trial blocked")
+                        row=load(work/"trial/TARGET_RESULT.json")
+                        elapsed=load(work/"TRIAL_RESOURCE.json")["elapsed_ms"]
                         records.append({**key,"status":row["status"],"result":row,
                             "elapsed_ms":elapsed,
                             "cache_scope":"PROJECT_BUILD_RESET" if cache=="COLD" else "IMMEDIATELY_FOLLOWING_REPETITION",
