@@ -932,6 +932,46 @@
       "file": "Zeta23/Step4Compression/Native/S5/RealEndpointEM.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S4.C",
+      "owner": "s4",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4.rh_of_defect_height_supplier_full",
+      "expected": "Step4PR333Expected.FullDefect.S4C",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4/FullClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S4Q.C",
+      "owner": "s4q",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier_full",
+      "expected": "Step4PR333Expected.FullDefect.S4QC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/FullClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34PLUS.AGG.C",
+      "owner": "s34plus",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier_full",
+      "expected": "Step4PR333Expected.FullDefect.S34PC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/FullClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34.DEFECT.C",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.rh_of_joint_coverage_defect_supplier",
+      "expected": "Step4PR333Expected.FullDefect.S34DefectC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/DefectCompletion.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -990,7 +1030,8 @@
     "WindowRateSuccessorExpected": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2",
     "RoughArithmeticExpected": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2",
     "LocalPrimitiveExpected": "800d42d614321b6804801f81d56ebaf0372cf244",
-    "LongBridgeExpected": "eb7d1b5e730389e5283e0ca0a25b7b4850fa132d"
+    "LongBridgeExpected": "eb7d1b5e730389e5283e0ca0a25b7b4850fa132d",
+    "FullDefectExpected": "08717e391657b470d178fe66041739f5136e6354"
   },
   "expected_source_corrections": [
     {
@@ -1001,36 +1042,6 @@
     }
   ],
   "partial_receivers": [
-    {
-      "unit_id": "I333.S34PLUS.AGG.C",
-      "owner": "s34plus",
-      "epoch": "compact",
-      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier",
-      "expected": "Step4PR333Expected.WeightedSuccessor.I333S34PlusAgg",
-      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/ConditionalClosure.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "I333.S4.C",
-      "owner": "s4",
-      "epoch": "compact",
-      "root": "Zeta23Arithmetic.Research.Step4Compression.S4.rh_of_defect_height_supplier",
-      "expected": "Step4PR333Expected.WeightedSuccessor.I333S4",
-      "file": "Zeta23Arithmetic/Research/Step4Compression/S4/ConditionalClosure.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "I333.S4Q.C",
-      "owner": "s4q",
-      "epoch": "compact",
-      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier",
-      "expected": "Step4PR333Expected.WeightedSuccessor.I333S4Q",
-      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ConditionalClosure.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
     {
       "unit_id": "S5.07a",
       "owner": "s5",
@@ -1200,28 +1211,6 @@
       "proof_authority": false
     },
     {
-      "label": "S4Q full-completion sufficient variant",
-      "owner": "s4q",
-      "epoch": "compact",
-      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier_full",
-      "expected": "Step4PR333Expected.Joint.S4QFullC",
-      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/FullClosure.lean",
-      "covers": [],
-      "status": "HELPER_CANDIDATE_UNCOMPILED",
-      "proof_authority": false
-    },
-    {
-      "label": "S34Plus full-completion sufficient variant",
-      "owner": "s34plus",
-      "epoch": "compact",
-      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier_full",
-      "expected": "Step4PR333Expected.Joint.S34PlusFullC",
-      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/FullClosure.lean",
-      "covers": [],
-      "status": "HELPER_CANDIDATE_UNCOMPILED",
-      "proof_authority": false
-    },
-    {
       "label": "Actual relaxed paired inequalities imply paid power budget",
       "owner": "s34slack",
       "epoch": "compact",
@@ -1294,6 +1283,50 @@
       "root": "Zeta23.Step4Compression.Native.S5.local_quotient_native_observation",
       "expected": "Step4PR333Expected.LocalPrimitive.LocalObservation",
       "file": "Zeta23/Step4Compression/Native/S5/PrimitiveRates.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "I333.S4.C narrow height-only receiver",
+      "owner": "s4",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4.rh_of_defect_height_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S4",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4/ConditionalClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "I333.S4Q.C narrow height-only receiver",
+      "owner": "s4q",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S4Q",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ConditionalClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "I333.S34PLUS.AGG.C narrow height-only receiver",
+      "owner": "s34plus",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S34PlusAgg",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/ConditionalClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Actual full defect height receipt",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.full_defect_height_receipt",
+      "expected": "Step4PR333Expected.FullDefect.HeightBridge",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/DefectCompletion.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
