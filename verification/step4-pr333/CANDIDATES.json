@@ -822,6 +822,16 @@
       "file": "Zeta23/Step4Compression/Native/S5/GreenJets.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.01e",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.green_inverse_compact",
+      "expected": "Step4PR333Expected.GreenInverse.S501e",
+      "file": "Zeta23/Step4Compression/Native/S5/GreenInverse.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -842,7 +852,8 @@
     "Actual longMobius cofactor interval reindex, strict lower and inclusive upper endpoints, actual finite signed prefix sup and decreasing Green weights. S5.P03 candidate; S5.P04/P05 independent expected statements frozen but their proof bodies not yet credited.",
     "S5.P04 actual finite Cauchy bound is present; its fixed-order subpower prefactor limit remains separate, so the unit is partial. S5.P05 actual max bound includes cofactor count and explicit square-root price.",
     "Rational polynomial primitive, invertible D+c on bounded-degree rational polynomials, exact finite convolution recurrence preserving positive-branch degree; S5.01c candidate. Endpoint jets and full Green inverse not inferred.",
-    "S5.01d candidate: the same rational successor witnesses satisfy the smooth second-order Green recurrence and zero initial jets; induction gives the first nonzero right jet order 2j−1. No global seam derivative asserted."
+    "S5.01d candidate: the same rational successor witnesses satisfy the smooth second-order Green recurrence and zero initial jets; induction gives the first nonzero right jet order 2j−1. No global seam derivative asserted.",
+    "S5.01e candidate: all-order compact-support inverse via two finite integration-by-parts steps and the actual positive-branch ODE. Both endpoint terms paid; compact support alone provides integrability. No global tail Fubini assumed."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -865,7 +876,8 @@
     "RebaseExpected": "bbbeea9001d8cf784c70e217fa9afd24cc41951f",
     "PrefixActualExpected": "ac3ab5f4dddd9d4e5f068e4379b25cde631d4459",
     "GreenPolynomialExpected": "3608ec2ef7a737808f5d6ff10f3f86ab1497b65c",
-    "GreenJetsExpected": "1a8729dc4e39c79a4e492686cb6e17a91dd26053"
+    "GreenJetsExpected": "1a8729dc4e39c79a4e492686cb6e17a91dd26053",
+    "GreenInverseExpected": "26c0768c531f104f834e962a87e08d2bcc16604f"
   },
   "expected_source_corrections": [
     {

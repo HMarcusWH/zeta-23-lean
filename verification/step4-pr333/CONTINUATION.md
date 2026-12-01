@@ -155,3 +155,9 @@ S5.01c candidate: rational exponential-polynomial positive branch at each fixed 
 {"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":81,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":77,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
 
 S5.01d candidate: actual positive-branch witness from the rational convolution step, smooth second-order recurrence and inductive right jets. No compiler pass claimed.
+
+## Compact Green inverse
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":82,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":76,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
+
+S5.01e candidate: two finite integration-by-parts steps, left compact support and causal zero, exact right endpoint and all-order recurrence. Compiler pending.
