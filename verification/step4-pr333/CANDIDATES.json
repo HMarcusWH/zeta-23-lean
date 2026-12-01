@@ -906,7 +906,8 @@
     "S5.01e candidate: all-order compact-support inverse via two finite integration-by-parts steps and the actual positive-branch ODE. Both endpoint terms paid; compact support alone provides integrability. No global tail Fubini assumed.",
     "New native join candidates S5.01g/S5.03b use exact finite history, compact-support Green inverse and closed-endpoint source cancellation. New research extension roots are recorded separately; no analytic asymptotic or supplier promoted.",
     "S5.02c candidate uses literal ramp identity, exact padded inner native window, compact source convolution bound and normalized envelope. The inherited native window-rate dependency closure remains to be qualified.",
-    "S5.P04 now also has a candidate fixed-order polylog prefactor bound and log-rate squeeze; the earlier finite inequality remains a separately checked helper. S5.03d uses the real Jacobian and exact local floor seam."
+    "S5.P04 now also has a candidate fixed-order polylog prefactor bound and log-rate squeeze; the earlier finite inequality remains a separately checked helper. S5.03d uses the real Jacobian and exact local floor seam.",
+    "S5.04a direct bounded atom transport, exact earlier-history exponential modes and real one-order background primitive candidates. The full direct higher-order background identification remains separately scoped; no full contract credit yet."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -934,7 +935,8 @@
     "NativeWindowJoinExpected": "d4359828722a1ef04821c30f61aba3241b49c135",
     "SignedFiniteExpected": "d4359828722a1ef04821c30f61aba3241b49c135",
     "WindowRateSuccessorExpected": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2",
-    "RoughArithmeticExpected": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2"
+    "RoughArithmeticExpected": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2",
+    "LocalPrimitiveExpected": "800d42d614321b6804801f81d56ebaf0372cf244"
   },
   "expected_source_corrections": [
     {
@@ -1042,6 +1044,16 @@
       "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_optimized_confinement",
       "expected": "Step4PR333Expected.PrefixScalar.AllOrderConfinement",
       "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.04a",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.local_green_volterra_transport",
+      "expected": "Step4PR333Expected.LocalPrimitive.DirectTransport",
+      "file": "Zeta23/Step4Compression/Native/S5/LocalVolterra.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     }
@@ -1167,6 +1179,39 @@
       "proof_authority": false,
       "label": "S5.P04 finite inequality retained separately",
       "covers": []
+    },
+    {
+      "label": "S5.04a exact first-order earlier history",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.first_local_ramp_background",
+      "expected": "Step4PR333Expected.LocalPrimitive.FirstBackground",
+      "file": "Zeta23/Step4Compression/Native/S5/LocalVolterra.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.04a recursive actual local transport",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.local_ramp_successor_volterra",
+      "expected": "Step4PR333Expected.LocalPrimitive.SuccessorTransport",
+      "file": "Zeta23/Step4Compression/Native/S5/LocalVolterra.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.04a exact real one-order background transport",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.background_green_one_primitive",
+      "expected": "Step4PR333Expected.LocalPrimitive.BackgroundPrimitive",
+      "file": "Zeta23/Step4Compression/Native/S5/RealBackground.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ]
 }
