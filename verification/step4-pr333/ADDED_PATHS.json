@@ -3,6 +3,7 @@
   "Zeta23/Step4Compression/Analytic/GWIN/GammaMoments.lean",
   "Zeta23/Step4Compression/Analytic/GWIN/GammaTails.lean",
   "Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
+  "Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
   "Zeta23/Step4Compression/Common/Definitions.lean",
   "Zeta23/Step4Compression/Common/Displacement.lean",
   "Zeta23/Step4Compression/Common/RateLemmas.lean",

@@ -4,50 +4,32 @@ Base: a8f2c5930e79a26657fffeabb6833f68ba0d917b.
 Reviewed contract IDs: 155. Atomic verification units: 186.
 
 ## Inventory
-- CANDIDATE_SOURCE_WRITTEN_UNCOMPILED: 53
+- CANDIDATE_SOURCE_WRITTEN_UNCOMPILED: 68
 - TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED: 16
-- NOT_IMPLEMENTED: 108
-- PARTIAL_SOURCE_RECEIVER_UNCOMPILED: 7
-- ALTERNATIVE_HELPER_UNCOMPILED: 2
-54 exact-statement candidate roots, 7 partial receivers, 4 helper checks.
-Remaining not-implemented units by role:
-- TERMINAL_CANDIDATE: 21
-- SUPPORT_PROOF: 34
-- CONDITIONAL_PROOF: 20
-- OPEN_SOURCE_JOIN_TARGET: 5
-- OPEN_SUPPLIER_TARGET: 11
-- BLOCKED_REPLACEMENT: 15
-- ENGINEERING_GATE: 1
-- CALIBRATION_PROOF: 1
+- NOT_IMPLEMENTED: 92
+- PARTIAL_SOURCE_RECEIVER_UNCOMPILED: 10
+69 candidate roots; 10 partial receivers; 4 helper checks.
 
-The status of every root remains uncompiled/unqualified; no supplier or terminal
-RH proof is claimed. In particular S5.03c, S5.07a/b, S5.P10 max-standard and the
-three incomplete height-receipt receivers remain partial rather than exact
-implementations. GWIN.04/05 remain separate contracts; the fixed-tilt Gamma
-argument has an explicitly different tail majorant.
+New tranches: Schur Gram and singular-prefix/spectral bounds, finite projection coverage and its greedy budget, actual uniform conjugate covolume and integral height receiver, native moment cancellation, finite divisor reindexing and local quotient integrability, original Gamma tail candidates. Finite tests: 3,321 divisor/cutoff comparisons and 8,400 rational optimized-crossing comparisons passed (not formal proof).
 
-The first generic replay failed on the reserved Lean token prefix in
-Common/Definitions.lean. Commit 119d2c12183e7950321e66ae37509a5cae0fa236
-escaped the identifier (same name and formula); the validator checks the
-exact lexical substitution against the original frozen challenge.
+Every new root remains uncompiled/unqualified. The full actual native-rate, arithmetic supplier, projection isotypic realization, and alternate-kernel/dependency gates are not established. No supplier or terminal RH proof is claimed. The fixed-tilt Gamma helper remains separately checked; its contract is not substituted for the original two tails. The first generic replay failed on the reserved Lean token prefix; commit 119d2c12183e7950321e66ae37509a5cae0fa236 escaped it. No compiler result is inferred from this source correction.
 
-The replay now includes all new candidate, partial and helper manifests,
-records contract-match status separately, and emits owner-specific receipts
-for each compiler epoch. Both isolated stock and independent rebuilds are
-required. They do not establish alternate-kernel or transitive dependency
-qualification. A successful replay of a partial receiver cannot pass the
-original contract. The source and arithmetic suppliers remain open.
+## Partial units (not completed contracts)
+- S3.07: Under the exact S3.06 decomposition, Σπ dim Vπ·#{eigenvalues of Bπ, counted with multiplicity, strictly below dim Vπ*c/(4d)}≤2d/b² implies S3-Cover.
+- S5.01b: ∀j≥1, causal Volterra powers, continuous and nonnegative, K_j(0)=0, bounded-simplex associative convolutions and 0≤K_j(s)≤exp(s/2)s^(j−1)/(j−1)! for s≥0. No global integrability of K_j.
+- S5.07a: For fixed j≥1, S5Abs(j) with ∀ε>0 ∀B∃X≥max(B,X0) Dlong_j(X)≤X^ε implies stock RH via exact rate and I333.01. No unconditional upper.
+- S5.07b: For fixed j≥1 and θ∈[0,1), S5Contract(j,θ) with ∀ε>0 ∀B∃X≥max(B,X0) log(1+Dlong_j)/log X≤θa+ε implies stock RH. θ fixed before horizons.
+- S5.P08: Fixed j,α and cofinal exponent bound b on Bmax imply a≤max(e,b+α/2). With one θ∈[0,1) and Bmax exponent≤θa for every fixed α∈(0,1) at fixed j, obtain a≤1/(2(1+4j(1−θ))). α chosen before horizon.
+- S5.P10::max-unbounded-standard: ∃ fixed θ∈[0,1), unbounded set of fixed j≥1 such that at standard α=1/(4j) cofinal Bmax exponent≤θa for each j ⇒ RH, since a≤θa+1/(8j).
+- S5.P10::max-unbounded-all-alpha: ∃ fixed θ∈[0,1), unbounded set of fixed j≥1 such that ∀fixed α∈(0,1), cofinal Bmax exponent≤θa ⇒ RH by optimized confinement.
+- I333.S4.C: SupplierS4 (actual common family/height and scale certificate at every needed D/rebase) → stock RH.
+- I333.S4Q.C: SupplierS4Q (actual quantified common integral quotient-completion and exact scale budget, same fit family and all embeddings/rebase) → stock RH.
+- I333.S34PLUS.AGG.C: SupplierS34PlusAggregate: actual common positive-rank family and J_*≤n B* at all required admissible rebased data → stock RH.
 
 ## Pending original units
 - S1.10::all-exponents (TERMINAL_CANDIDATE): Exact stock RH through S1.06 and qualified S1.09 all-exponents.
 - S1.10::null-sequence (TERMINAL_CANDIDATE): Exact stock RH through S1.07 and qualified S1.09 null-sequence.
-- S3.01 (SUPPORT_PROOF): For finite nonempty I and actual complex finite-dimensional Hilbert spaces, C=(1/|I|)Σ P_s is Hermitian, 0≼C≼I_W, and Re tr C=(1/|I|)Σ rank(T_s). Trace is not automatically c unless each T_s injective.
-- S3.02 (SUPPORT_PROOF): ∀F⊆W,s∈I, rank(F+range T_s)−rank F≥Re tr((I_W−P_F)P_s), with real/natural casts explicit.
-- S3.03 (SUPPORT_PROOF): Under C≽μP_H, μ>0, if dim F<dim H then ∃s with real gain≥μ(dim H−dim F)>0; for selected F this index is new. Otherwise stop.
-- S3.04 (SUPPORT_PROOF): For 0<μ≤1, r≥0, 0<ε<1, d=dim W, dim H≥d−r, C≽μP_H, return finite distinct t⊆I, #t≤ceil(log(1/ε)/μ), dim span ranges≥d−r−εd. Finite exhaustion and μ=1 handled.
-- S3.05 (CONDITIONAL_PROOF): Assume c,d>0, b≥1000 (or a proved applicable rounding condition), H spectral for λ≥c/(4d), dim H≥(1−2/b²)d. Then ∃ distinct t, #t*c≤5d log(1+b²), dim span ranges≥(1−4/b²)d. Derive μ≤1 from H nonzero.
 - S3.06 (CONDITIONAL_PROOF): Under a finite group unitary action and exact range covariance P_s=U_s P_1 U_s*, average equals direct sum I_{Vπ}/dim Vπ tensor unnormalized partial trace of the π diagonal block, in an actual orthogonal isotypic realization.
-- S3.07 (CONDITIONAL_PROOF): Under the exact S3.06 decomposition, Σπ dim Vπ·#{eigenvalues of Bπ, counted with multiplicity, strictly below dim Vπ*c/(4d)}≤2d/b² implies S3-Cover.
 - S3.08 (OPEN_SOURCE_JOIN_TARGET): Actual source covariance, finite group, projection and Hilbert metric equality for Data.projectedPoincare. Only needed for isotypic route; direct source-matched spectral proof may bypass.
 - S3.10::direct (OPEN_SUPPLIER_TARGET): Actual direct S3-Cover on production source maps (no covariance proof needed).
 - S3.10::isotypic (OPEN_SUPPLIER_TARGET): Actual S3-Cover via verified covariance and exact multiplicity-tail bound.
@@ -62,11 +44,6 @@ original contract. The source and arithmetic suppliers remain open.
 - S4.07 (BLOCKED_REPLACEMENT): Exact old star type from actual new .05/.06, original short-family and reciprocal/fit premises (permitted and costed); original theorem body forbidden.
 - S4.08 (BLOCKED_REPLACEMENT): Exact old eventually_primeError_le_rpow type ∀P,ε with 0<ε/6 and ε<1/100, eventual primeError P.d P.N₀ x≤x^(8ε+1/2−1), via new star and factored original rebase. No call to old upper.
 - S4.09 (BLOCKED_REPLACEMENT): For each β with 1/2<β<1, exact PrincipalWeightedUpper β using new .08 and exact parameter/allowed-prime adapter; old upper forbidden.
-- S4.Q01 (SUPPORT_PROOF): For finite Gram blocks with invertible A, actual conjugate-transpose orientation and projection P onto span Y, S=C−B* A⁻¹B=Gram((I−P)Z) PSD and det full=det A·det S. Empty block conventions.
-- S4.Q02 (SUPPORT_PROOF): For PSD full Gram, singular prefix A implies det full=0 by extending null vector; no inverse on singular branch.
-- S4.Q03 (SUPPORT_PROOF): For k>0 and PSD k×k S, real nonnegative det S≤(Re tr S/k)^k; k=0 separate det=1 (no divide).
-- S4.Q04 (CONDITIONAL_PROOF): One actual completion family, uniform over every σ: prefix covolume≤exp V and nonsingular-prefix quotient determinant≤exp Q. PSD singular-prefix case yields zero. Full covolume≤exp(V+Q) in actual pairingMatrix; use norm_map_det_gram_le only after uniform bound.
-- S4.Q05 (CONDITIONAL_PROOF): Given all original one_determinant hypotheses with α=V+Q, same basis/maps, both integral recombinations, γ≠0 and HeightLe g of inverse squared scalar norm, finite cost δ, prove actual forward HeightLe(V+2δ+Q+kg,Zθ/Z1) after exact ratio identification.
 - S4.Q07 (OPEN_SUPPLIER_TARGET): One actual common integral full basis extending actual short rows, uniform quotient price Q at every σ, shared γ, local pairing and index costs. No choice of separate completion per embedding.
 - S4.Q08 (OPEN_SUPPLIER_TARGET): Same receipt as Q07, n>0, S4-QScalar RHS≤nB* at all required rebase instances, without star premise.
 - S4.Q09 (BLOCKED_REPLACEMENT): Exact original star type via actual Q07/Q08 and checked conditional receivers (Q04–Q06 and reciprocal height); no old target body.
@@ -90,13 +67,11 @@ original contract. The source and arithmetic suppliers remain open.
 - S34S.09::balanced-retained (TERMINAL_CANDIDATE): Stock RH from same supplier and retained-window receiver.
 - S34S.09::power-gamma (TERMINAL_CANDIDATE): Stock RH from qualified relaxed-power supplier and gamma conditional adapter.
 - S34S.09::power-retained (TERMINAL_CANDIDATE): Stock RH from relaxed-power supplier and retained-window adapter.
-- S5.01b (SUPPORT_PROOF): ∀j≥1, causal Volterra powers, continuous and nonnegative, K_j(0)=0, bounded-simplex associative convolutions and 0≤K_j(s)≤exp(s/2)s^(j−1)/(j−1)! for s≥0. No global integrability of K_j.
 - S5.01c (SUPPORT_PROOF): ∀j≥1, ∃ rational coefficient polynomials A,B of degree≤j−1 whose positive branch e^(s/2)A(s)+e^(−s/2)B(s)=K_j(s) for s≥0. Define smooth extension to all real s separately from causal kernel.
 - S5.01d (SUPPORT_PROOF): At 0, right jets of K_j (or smooth positive branch) through order 2j−2 vanish and order 2j−1 equals 1. No assertion of global derivative at discontinuous derivative seam.
 - S5.01e (SUPPORT_PROOF): ∀ smooth compact f and j≥1, K_j*(P^j f)=f with P=∂²−1/4, local causal integral, endpoint +f(t) from K1′(0+)=1, finite Fubini.
 - S5.01g (SUPPORT_PROOF): Actual F0=J1*H using exact history, K1*P J0=J0 and weighted moments at ±1/2 (degree≤1). Uniform bounded support cutoff; no unjustified infinite sum exchange.
 - S5.02c (SUPPORT_PROOF): ∀ fixed C>1, lim_{T→∞} log(1+∫_{I_C(T)}|H|)/T=a using exact source and support; lower via inner window, upper via envelope.
-- S5.03a (SUPPORT_PROOF): ∀j≥1 and real B∈V_j (degrees≤j+1, fixed exponents ±1/2), J_j*B=0 from exact source moments with binomial expansion. No adaptive degree.
 - S5.03b (SUPPORT_PROOF): For any fixed j≥1, sufficiently large X, B∈V_j, t with [t−s0,t+s0]⊆[U,T], F0(t)=J_j*(L_{j,X}−B)(t) evaluating only on window; finite n cutoff e^T, omitted n≤A vanish including endpoint by continuity/support.
 - S5.03d (SUPPORT_PROOF): For j=1 exact multiplicative x-integral of detrended literal local ramp with weight x^(−3/2), obtained dt=dx/x and L_{1,X}=x^(−1/2)L_A.
 - S5.04a (SUPPORT_PROOF): j≥2, local L_{j,X}=∫_U^t K_{j−1}(t−u)L_{1,X}(u)du. The Volterra primitive of the earlier exponential-polynomial background is in V_j (choose sign correctly), hence admissible residual is primitive of H.
@@ -104,7 +79,6 @@ original contract. The source and arithmetic suppliers remain open.
 - S5.04c (SUPPORT_PROOF): ∀ fixed j≥1, lim_{X→∞} log(1+D_j(X))/log X=a. Lower uniformly every background via source J_j and fixed d=0 native rate; upper from S5.04b. Keep j=1 standalone milestone.
 - S5.04d::fixed-j-subpower (CONDITIONAL_PROOF): ∀ fixed j≥1, stock RH iff ∀ε>0 ∀B∃X≥max(B,X0), D_j(X)≤X^ε.
 - S5.04d::j1-log (CONDITIONAL_PROOF): Stock RH iff arbitrarily late D_1(X)≤log X, from j=1 exact rate and RH envelope upper O(log log X).
-- S5.05a (SUPPORT_PROOF): Actual finite divisor expansion Λ(n)=Σ_{mk=n}μ(m)log k for n≥1; reindex A<mk≤e^t, all positive integers and prime powers, μ signed, k=1 term zero.
 - S5.05b (SUPPORT_PROOF): For f∈C^{2j}([1,z]), real z≥1, inclusive sum Σ_{1≤k≤z}f(k)=∫_1^z f+f(1)+Σ_{l=1}^{2j}(-1)^l[ B_l({u}) f^(l−1)(u)/l! ]_1^z−∫_1^z B_{2j}({u}) f^(2j)(u)/(2j)!. B1 at integer is right value −1/2; endpoints including z integer correct. Prove cellwise, not an integer-only formula.
 - S5.05c (SUPPORT_PROOF): For f_z(u)=log u/√u times positive-branch K_j(log(z/u)) extended to u≥1, derivatives 0…2j−2 at z vanish, |f_z^(2j−1)(z)|≤C_j(1+log z) z^(1/2−2j). Full derivatives through 2j on u≥1, no derivative of floor.
 - S5.05d (SUPPORT_PROOF): Fixed lower endpoint terms, ∫_1^z f_z and fixed integral of periodic Bernoulli weight times f_z^(2j) over [1,∞) belong to e±v/2 times polynomial degree≤j+1 in v=log z. Fixed integral coefficients finite by u^(−2j) and u^(−1−2j) log-power integrability.
@@ -123,9 +97,7 @@ original contract. The source and arithmetic suppliers remain open.
 - S5.P05 (SUPPORT_PROOF): Actual Dlong_{j,α}≤2w K_j(w) (log X)√K Bmax; K≤X^α T^{2(1−α)}, paid exponent α/2; no cancellation inferred.
 - S5.P06 (SUPPORT_PROOF): For fixed j≥1, 0<α<1 and M=floor(A^(1−α)), rederive Type I from full EM-j, E≤C_j(1+T)w A^(1/2−2jα); limsup log(1+E)/T≤max(0,1/2−2jα). Standard-cutoff S5.05g alone is insufficient for arbitrary α.
 - S5.P07 (SUPPORT_PROOF): If e=max(0,1/2−2jα)<a then a>0, E/D_j→0 and full long quotient rate a by strict slack. At e=a do not infer; e=a=0 standard cutoff uses separate subpower stability.
-- S5.P08 (CONDITIONAL_PROOF): Fixed j,α and cofinal exponent bound b on Bmax imply a≤max(e,b+α/2). With one θ∈[0,1) and Bmax exponent≤θa for every fixed α∈(0,1) at fixed j, obtain a≤1/(2(1+4j(1−θ))). α chosen before horizon.
 - S5.P09 (CONDITIONAL_PROOF): For a fixed j≥1, θ∈[0,1) and standard α=1/(4j), cofinal log(1+Q)/(2T)≤θa+ε for every ε>0 implies stock RH via full rate and paid subpower prefactor.
-- S5.P10::max-unbounded-all-alpha (CONDITIONAL_PROOF): ∃ fixed θ∈[0,1), unbounded set of fixed j≥1 such that ∀fixed α∈(0,1), cofinal Bmax exponent≤θa ⇒ RH by optimized confinement.
 - S5.P12 (OPEN_SOURCE_JOIN_TARGET): Optional complete actual Paper XXIX source transfer: exact signed label/cutoff/prefix/weight mapping, all removed partner terms and quantified residual, bound the selected actual Q/Bmax or direct long field; no generic rough-population claim.
 - S5.P13::quad-fixed (TERMINAL_CANDIDATE): Stock RH from exact qualified quad-fixed supplier and P09.
 - S5.P13::max-unbounded-standard (TERMINAL_CANDIDATE): Stock RH from exact qualified standard max supplier and matching P10.

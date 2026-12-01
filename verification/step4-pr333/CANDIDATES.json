@@ -672,6 +672,26 @@
       "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "GWIN.04",
+      "owner": "gwin",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_lower_tail_subexp",
+      "expected": "Step4PR333Expected.GammaOriginal.LowerTail",
+      "file": "Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "GWIN.05",
+      "owner": "gwin",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_upper_tail_subexp",
+      "expected": "Step4PR333Expected.GammaOriginal.UpperTail",
+      "file": "Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -703,7 +723,8 @@
     "QuotientSourceExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
     "PrefixScalarExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
     "GreedyGeometryExpected": "d45630c6542e2117e367801f584705223ba1be8c",
-    "QuotientHeightExpected": "d45630c6542e2117e367801f584705223ba1be8c"
+    "QuotientHeightExpected": "d45630c6542e2117e367801f584705223ba1be8c",
+    "GammaOriginalExpected": "45a67d38b20449dd2662a8bb7ba41c91a128189d"
   },
   "expected_source_corrections": [
     {
@@ -823,10 +844,7 @@
       "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_tilt_budgets",
       "expected": "Step4PR333Expected.GammaSuccessor.GammaTiltBounds",
       "file": "Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
-      "covers": [
-        "GWIN.04",
-        "GWIN.05"
-      ],
+      "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
     },
