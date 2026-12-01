@@ -10,7 +10,7 @@ from .execution_context_v4 import provider_context
 from ..opica_round7_unified_compression.common import HERE as BASE,load,require,digest,write,safe_output
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.transport import verify,seal
-from ..opica_round7_unified_compression.provider_registry import candidates
+from ..opica_round7_unified_compression.provider_registry import candidates,provider_identity
 from ..opica_round7_unified_compression.provider_materialize import materialize
 from ..opica_round7_unified_compression.generation_controller import prepare_imports
 from ..opica_round7_unified_compression.resource_guard import remaining
@@ -33,7 +33,7 @@ def exchange(stage,result,shared,base,executions,alternates,archives,out):
             providers=[r for r in ms if not r["calibration"] and not r["terminal_candidate"]]
             # Fresh named reconstruction, not admission of archived objects.
             for recipe in recipes[:cfg["providers_per_generation"]]:
-                work=out/("base-"+recipe["candidate"][:20]);work.mkdir()
+                work=out/("base-"+provider_identity(recipe));work.mkdir()
                 prepare_imports(stage,ov,recipe["frozen"]["target"]["imports"],work/"imports.log",deadline)
                 r=materialize(stage,ov,graph,recipe,work/"provider",1,deadline)
                 p=imported_record(r,recipe,e)

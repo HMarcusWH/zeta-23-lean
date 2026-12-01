@@ -9,7 +9,7 @@ PROFILE="OPICA_R7_MINIMUM_SUFFICIENT_V1"
 VERIFICATION=REPO/"verification/opica-round7-minimum-sufficient"
 OPEN={"RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
 POLICY_FILES=("PROFILE.json","TARGETS.json","SEARCH_BUDGETS.json","INTERFACE_TEMPLATES.json",
-              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json","V2_REPAIR_EVIDENCE.json","HISTORICAL_TARGET_SUCCESSOR_V4.json")
+              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json","V2_REPAIR_EVIDENCE.json","HISTORICAL_TARGET_SUCCESSOR_V4.json","HISTORICAL_TARGET_SUCCESSOR_V5.json")
 
 def read(name):
     require(name in POLICY_FILES,"unreviewed MSM policy path")
@@ -21,17 +21,23 @@ def policy_digest():
 def targets(scope="research"):
     t=read("TARGETS.json")
     require(scope in {"research","canary"},"unknown MSM target scope")
-    return t["canary_targets"] if scope=="canary" else t["targets"]+read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["targets"]
+    return t["canary_targets"] if scope=="canary" else t["targets"]+read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["targets"]+read("HISTORICAL_TARGET_SUCCESSOR_V5.json")["targets"]
 
 def modules(scope="research"):
     t=read("TARGETS.json")
-    return t["canary_modules"] if scope=="canary" else {**t["proposition_modules"],**read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["proposition_modules"]}
+    return t["canary_modules"] if scope=="canary" else {**t["proposition_modules"],**read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["proposition_modules"],**read("HISTORICAL_TARGET_SUCCESSOR_V5.json")["proposition_modules"]}
+
+def type_targets(scope="research"):
+    return [t for t in targets(scope) if t["kind"]=="type"]
 
 def historical_leads():
-    assignments=read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["lead_assignments"]
+    v4=read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["lead_assignments"]
+    v5=read("HISTORICAL_TARGET_SUCCESSOR_V5.json")
+    require(not set(v4)&set(v5["lead_assignments"]),"overlapping successor assignments")
+    assignments={**v4,**v5["lead_assignments"]}
     original=read("HISTORICAL_LEADS.json")["leads"]
     require(set(assignments)<={x["id"] for x in original if x["target"] is None},"historical successor overwrites existing target")
-    return [{**x,"target":assignments[x["id"]]} if x["id"] in assignments else x for x in original]
+    return [{**x,"target":assignments[x["id"]],"paths":v5["lead_paths"].get(x["id"],x.get("paths",[]))} if x["id"] in assignments else x for x in original]
 
 def target_by_id(name,scope="research"):
     rows=[t for t in targets(scope) if t["id"]==name]
@@ -74,16 +80,31 @@ def check_contract():
     for n in ("TARGETS.json","ROOTS.json","RECEIPTS.json","PREIMPORT_BASELINE.json","SEARCH_BUDGETS.json","BUILD_CONTRACT.json","ACCEPTANCE.json"):
         path=(base.HERE/n).relative_to(REPO).as_posix()
         require(git("show",p["predecessor"]+":"+path)==(REPO/path).read_bytes(),"V10 contract changed: "+n)
-    require(len(targets())==len({x["id"] for x in targets()})==13<=budget["max_new_goals_per_batch"],"successor target denominator differs")
+    require(len(targets())==len({x["id"] for x in targets()})==15<=budget["max_new_goals_per_batch"],"successor target denominator differs")
     require(set(successor["lead_assignments"].values())=={x["id"] for x in successor["targets"]},"successor lead assignment differs")
-    require({x["id"] for x in historical_leads() if x["mandatory"] and x["target"] is None}==set(successor["remaining_unassigned"]),"historical blockers changed")
+    v5=read("HISTORICAL_TARGET_SUCCESSOR_V5.json")
+    require(v5["schema"]=="OPICA_MSM_HISTORICAL_TARGET_SUCCESSOR_V2" and v5["claims"]==OPEN
+            and v5["parent_target_count"]==13 and len(v5["targets"])==2,"V5 successor scope differs")
+    require(set(v5["lead_assignments"])==set(successor["remaining_unassigned"])
+            and set(v5["lead_assignments"].values())=={x["id"] for x in v5["targets"]},"V5 historical assignment differs")
+    require({x["id"] for x in historical_leads() if x["mandatory"] and x["target"] is None}==set(v5["remaining_unassigned"]),"historical blockers changed")
+    native_paths={a["path"]:a["blob"] for a in v5["source_anchors"]}
+    require(len(native_paths)==4,"historical source denominator differs")
+    git("merge-base","--is-ancestor",v5["source_head"],"HEAD")
+    for path,blob in native_paths.items():
+        require(git("rev-parse",v5["source_head"]+":"+path).decode().strip()==blob
+                and git("show",v5["source_head"]+":"+path)==(REPO/path).read_bytes(),"historical source changed: "+path)
     for scope in ("research","canary"):
         ms=modules(scope);ts=targets(scope);seen=set()
-        require(set(ms)=={x["module"] for x in ts},"MSM goal module population differs")
+        require(set(ms)=={x["module"] for x in ts if x["kind"]=="value"},"MSM goal module population differs")
         for trow in ts:
             require(set(trow["prerequisites"])<=seen,"invalid prerequisite order")
             seen.add(trow["id"])
-            require(ms[trow["module"]]["root"]==trow["root"],"MSM target root mismatch")
+            if trow["kind"]=="type":
+                path=trow["module"].replace(".","/")+".lean"
+                require(path in native_paths and trow["root"] in trow["exclude_suppliers"],"unreviewed theorem reconstruction")
+                continue
+            require(trow["kind"]=="value" and ms[trow["module"]]["root"]==trow["root"],"MSM target root mismatch")
             path=REPO/ms[trow["module"]]["path"]
             require(path.is_relative_to(VERIFICATION) and path.is_file() and not path.is_symlink(),"goal source missing")
             data=path.read_text()

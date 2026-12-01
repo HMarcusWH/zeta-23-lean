@@ -125,7 +125,7 @@ def verify_exchange(shared,base,executions,alternates,archives,exchange,out):
             expected=recipes[:cfg["providers_per_generation"]]
             require(len(report["v10_imported"])==len(expected),"base imported provider denominator differs")
             for rec,recipe in zip(report["v10_imported"],expected):
-                providers.append(verify_base_provider(exchange/("base-"+recipe["candidate"][:20])/"provider",rec,recipe,e,graph))
+                providers.append(verify_base_provider(exchange/("base-"+provider_identity(recipe))/"provider",rec,recipe,e,graph))
             require(report["initial_context"]==provider_context(providers),"exchange initial registry differs")
             require(len(report["waves"])==cfg["generations"],"exchange generation denominator differs")
             complete=True

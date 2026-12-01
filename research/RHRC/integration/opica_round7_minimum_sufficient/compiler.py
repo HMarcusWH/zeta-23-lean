@@ -12,9 +12,9 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-from .policy import REPO,VERIFICATION,OPEN,PROFILE,read,modules,targets,policy_digest,check_contract
+from .policy import REPO,VERIFICATION,OPEN,PROFILE,read,modules,targets,type_targets,policy_digest,check_contract
 from ..opica_round7_unified_compression.common import identity,load,loads,require,write,sha,digest,canonical,rows,safe_output,validate_edges
-from ..opica_round7_unified_compression.compiler_export import run,bounded_log_lines
+from ..opica_round7_unified_compression.compiler_export import run,bounded_log_lines,batch
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.transport import graph_fingerprint,verify,seal,reconstruct
 from ..opica_round7_unified_compression.stage_overlay import verify as verify_stage
@@ -107,14 +107,27 @@ def export(stage,scope,out,e):
                 seen.add(r["name"]);local_count+=int(r["module"] in names);dst.write(canonical(r))
     require(marker and marker["count"]==len(seen) and marker["local_count"]==local_count and set(marker["modules"])==set(names),
             "MSM closure denominator differs")
+    existing=type_targets(scope)
+    native=None
+    native_types={}
+    if existing:
+        requested=[(t["root"],t["module"]) for t in existing]
+        native=batch(stage,out/"native-targets",sorted({m for _,m in requested}),requested,support_names=[])
+        require(native["status"]=="COMPLETE","MSM historical theorem export incomplete")
+        native_types={r["name"]:r["type_sha256"] for r in rows(out/"native-targets/types.jsonl")}
+        require(set(native_types)=={t["root"] for t in existing},"historical theorem type denominator differs")
     g=Graph(out/"extension.sqlite")
     try:
         g.add_edges(out/"edges.jsonl");g.add_propositions(out/"propositions.jsonl",module_policy=ms)
+        if existing:
+            g.add_edges(out/"native-targets/edges.jsonl")
+            g.add_types(out/"native-targets/types.jsonl")
+            g.add_failures(out/"native-targets/type-failures.jsonl")
         require(not g.missing() and g.coverage()["uninspectable_values"]==0,"incomplete definition dependency closure")
         fp=graph_fingerprint(g)
     finally:g.db.close()
-    r={"schema":"OPICA_MSM_DEFINITION_EXPORT_V1","epoch":e,"scope":scope,"goals":wanted,
-       "types":{r["name"]:r["type_sha256"] for r in accepted},"closure":len(seen),"graph_sha256":fp,
+    r={"schema":"OPICA_MSM_DEFINITION_EXPORT_V1","epoch":e,"scope":scope,"goals":sorted(wanted+list(native_types)),
+       "types":{**{r["name"]:r["type_sha256"] for r in accepted},**native_types},"native_theorems":native,"closure":len(seen),"graph_sha256":fp,
        "sources":{n:sha(p) for n,p in sources.items()},
        "products":{n:sha(out/n) for n in ("edges.jsonl","propositions.jsonl","extension.sqlite")},
        "status":"PASS_EXACT_DEFINITION_EXPORT","claims":OPEN}
@@ -138,8 +151,18 @@ def verify_export(path,scope="research"):
     require(r["sources"]=={n:sha(p) for n,p in source_files(scope).items()},"MSM definition source hashes differ")
     require(r["products"]=={n:sha(path/n) for n in ("edges.jsonl","propositions.jsonl","extension.sqlite")},
             "MSM definition artifact differs")
+    expected={x["name"]:expression_hash(x["type_expression"]) for x in rows(path/"propositions.jsonl")}
+    existing=type_targets(scope)
+    if existing:
+        native=r["native_theorems"];d=path/"native-targets"
+        require(native["status"]=="COMPLETE" and native["type_failures"]==0 and native["uninspectable_values"]==0,"historical theorem export incomplete")
+        raw=list(rows(d/"types.jsonl"))
+        require({(x["name"],x["module"]) for x in raw}=={(t["root"],t["module"]) for t in existing},"historical theorem export identities differ")
+        require(not set(expected)&{x["name"] for x in raw},"duplicate theorem and proposition identity")
+        expected.update({x["name"]:expression_hash(x["type_expression"]) for x in raw})
+    else:require(r["native_theorems"] is None,"unexpected historical theorem export")
     require(r["goals"]==sorted(x["root"] for x in targets(scope)) and
-            r["types"]=={x["name"]:expression_hash(x["type_expression"]) for x in rows(path/"propositions.jsonl")},
+            r["types"]==expected,
             "MSM exact proposition inventory differs")
     g=Graph(path/"extension.sqlite",existing=True)
     try:require(graph_fingerprint(g)==r["graph_sha256"],"MSM definition graph differs")
@@ -167,6 +190,13 @@ def augment(base,preflights,out):
         reconstruct(base,dest);g=Graph(dest,existing=True)
         try:
             g.add_edges(folder/"edges.jsonl");g.add_propositions(folder/"propositions.jsonl",module_policy=modules())
+            for t in type_targets():
+                original=g.target_statement(t["root"],"type")
+                require(original and original["type_sha256"]==r["types"][t["root"]],"historical theorem differs from full independent atlas")
+            if type_targets():
+                g.add_edges(folder/"native-targets/edges.jsonl")
+                g.add_types(folder/"native-targets/types.jsonl")
+                g.add_failures(folder/"native-targets/type-failures.jsonl")
             require(not g.missing() and g.coverage()["uninspectable_values"]==0,"augmented graph incomplete")
             fingerprints.append(graph_fingerprint(g))
         finally:g.db.close()

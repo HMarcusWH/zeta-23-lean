@@ -251,7 +251,7 @@ jobs:
     needs: contracts
     if: github.ref_name == 'repair/post331-consolidation-20261130'
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     env:
       R7_CANARY: '1'
     steps:
@@ -268,7 +268,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -B -m research.RHRC.integration.opica_round7_unified_compression.launch_guard attempt
       - name: Reserve hosted-runner disk and deadline
-        run: bash verification/opica-round7/runner_budget.sh 120
+        run: bash verification/opica-round7/runner_budget.sh 360
       - uses: ./.github/actions/native-three-proof-stage
         with:
           head: ${{ github.sha }}

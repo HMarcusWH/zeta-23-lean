@@ -15,11 +15,11 @@ class MSMContracts(unittest.TestCase):
     def test_exact_source(self):
         r=check_contract()
         self.assertEqual(r["original_target_count"],12)
-        self.assertEqual(r["target_count"],13)
+        self.assertEqual(r["target_count"],15)
         self.assertEqual(r["ablation_count"],120)
     def test_distinct_goals(self):
         self.assertEqual(len(targets("canary")),3)
-        self.assertEqual(len(set(x["id"] for x in targets())),13)
+        self.assertEqual(len(set(x["id"] for x in targets())),15)
         self.assertEqual(len(read("TARGETS.json")["mandatory_s1"]),5)
     def test_union_not_sum(self):
         rows=[{"name":"a","overlap":2},{"name":"b","overlap":1}]
@@ -139,7 +139,7 @@ class MSMContracts(unittest.TestCase):
         from .launch import implementation_blockers
         blockers=implementation_blockers()
         self.assertEqual({x["id"] for x in blockers if x["kind"]=="MISSING_HISTORICAL_TARGET"},
-                         {"B-batch-local-reconstruction","R004"})
+                         set())
         self.assertEqual(len([x for x in blockers if x["kind"]=="MISSING_BENCHMARK_EXECUTION_ADAPTER"]),3)
         self.assertTrue(blockers)
     def test_corpus_path_escape(self):

@@ -14,7 +14,7 @@ CALIBRATION_IMPORTS=("Zeta23Arithmetic.Lib.General.LinearAlgebra.Base",
                     "Zeta23.RHRC.OpicaComposition.Export",
                     "Zeta23.OPICANativeTerminal.AuditCore")
 
-def prepare(stage,products,out,lane):
+def prepare(stage,products,out,lane,*,import_timeout=10800,followup_reserve=0):
     out=safe_output(out)
     modules=set(CALIBRATION_IMPORTS)
     tools=list(TOOLS)
@@ -33,7 +33,11 @@ def prepare(stage,products,out,lane):
                 modules.remove(name);modules.update(props[name]["imports"]);tools.append(name)
     modules.discard("Calibration")
     for m in modules:lean_name(m)
-    require(run(stage,["lake","build",*sorted(m for m in modules if local(m))],out/"import-build.log",10800)==0,
+    from .resource_guard import remaining
+    import_budget=min(import_timeout,remaining(21600)-followup_reserve)
+    require(import_budget>0,"insufficient cold preparation budget with followup reserve")
+    write(out/"PREPARATION_BUDGET.json",{"import_seconds":import_budget,"followup_reserve_seconds":followup_reserve})
+    require(run(stage,["lake","build",*sorted(m for m in modules if local(m))],out/"import-build.log",import_budget)==0,
             "selected import build failed")
     src=out/"audit-source";src.mkdir()
     obj=stage/".lake/build/lib/lean";obj.mkdir(parents=True,exist_ok=True)

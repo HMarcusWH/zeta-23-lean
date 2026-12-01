@@ -1,0 +1,138 @@
+{
+  "schema": "OPICA_MSM_HISTORICAL_TARGET_SUCCESSOR_V2",
+  "parent_target_count": 13,
+  "source_head": "4ce4cffe9b5a240b532e84c540ea2e2bc4f7e059",
+  "targets": [
+    {
+      "id": "msm-b013-hecke-frobenius",
+      "root": "hecke_eq_frob_on_parahoricEigenspace",
+      "module": "Zeta23Arithmetic.Lib.GaloisRep.LocalGlobal.TypeFrobenius",
+      "kind": "type",
+      "objective": "reconstruct-exact-parahoric-hecke-frobenius-type",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "hecke_eq_frob_on_parahoricEigenspace",
+      "exclude_suppliers": [
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "hecke_eq_frob_on_parahoricEigenspace",
+        "star_inequality"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true,
+      "preferred": [
+        "galRep_of_parahoric_type"
+      ]
+    },
+    {
+      "id": "msm-r004-canonical-form-core",
+      "root": "OPICAMSM.ResearchTargets.r004_canonical_form_core",
+      "module": "R7Prop_MSM_R004_canonical_form_core",
+      "kind": "value",
+      "objective": "canonical-finite-source-form-core-subgoal",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.r004_canonical_form_core",
+      "exclude_suppliers": [
+        "OPICAMSM.ResearchTargets.r004_canonical_form_core",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true,
+      "preferred": [
+        "Zeta23.CCM.exists_boundaryFlatFinite_WCONT_approx",
+        "Zeta23.CCM.localizedWeilAdditiveRHS_finiteVector_eq_cutoffFreeQuadraticForm"
+      ]
+    }
+  ],
+  "proposition_modules": {
+    "R7Prop_MSM_R004_canonical_form_core": {
+      "root": "OPICAMSM.ResearchTargets.r004_canonical_form_core",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_R004_canonical_form_core.lean"
+    }
+  },
+  "lead_assignments": {
+    "B-batch-local-reconstruction": "msm-b013-hecke-frobenius",
+    "R004": "msm-r004-canonical-form-core"
+  },
+  "source_anchors": [
+    {
+      "path": "Zeta23Arithmetic/Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean",
+      "blob": "923cd0e21bce6841c2d8fd112e904d0dc8cc8853"
+    },
+    {
+      "path": "Zeta23/CCM/BoundaryFlatApproximation.lean",
+      "blob": "affdfea9181f7a9310c3b1fced16d14c1573c797"
+    },
+    {
+      "path": "Zeta23/CCM/LocalizedWeilRestriction.lean",
+      "blob": "203ecc0ac322b55016fbf861ee1cfd94a64157d3"
+    },
+    {
+      "path": "Zeta23/CCM/SourceNormalizationRepair.lean",
+      "blob": "07efc5cb6e202e6ae176eed5ed14f3f19e90db00"
+    }
+  ],
+  "lead_paths": {
+    "B-batch-local-reconstruction": [
+      "Zeta23Arithmetic/Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean"
+    ],
+    "R004": [
+      "Zeta23/CCM/BoundaryFlatApproximation.lean",
+      "Zeta23/CCM/LocalizedWeilRestriction.lean",
+      "Zeta23/CCM/SourceNormalizationRepair.lean"
+    ]
+  },
+  "remaining_unassigned": [],
+  "scope_notes": {
+    "B-batch-local-reconstruction": "Actual theorem type from B013.21; reconstruction excludes the target and its reverse dependency closure. Upstream local-global compatibility and the rest of the register remain separate.",
+    "R004": "Fixed-aperture legal approximation with exact canonical additive finite form, not the external QW_lambda identification, spectral convergence, or infinite-operator positivity. Full J6 remains OPEN."
+  },
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  }
+}
