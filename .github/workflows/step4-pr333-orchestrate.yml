@@ -26,6 +26,10 @@ jobs:
           python -O verification/step4-pr333/controls.py
           python verification/step4-pr333/research_controls.py
           python -O verification/step4-pr333/research_controls.py
+
+          python3 verification/step4-pr333/reconcile.py --self-test
+
+          python3 -O verification/step4-pr333/reconcile.py --self-test
   replay:
     needs: source
     runs-on: ubuntu-latest
