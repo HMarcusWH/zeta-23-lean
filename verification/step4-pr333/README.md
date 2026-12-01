@@ -51,3 +51,10 @@ is asserted. Exact dependency closure, genuine alternate-kernel qualification,
 actual source joins, independently proved suppliers and terminal admission
 remain outstanding. A green provisional replay is not a proof of RH.
 See CONTINUATION.md for the precise remaining original obligations.
+
+## M15–M22 implementation intake (2026-12-02)
+
+Seven new additive candidate Lean modules (20 proof bodies) are staged from the Drive research continuations. Four expected statement source files were frozen at b28fc826af9061360ac935b696128871b59fb9a8 before this intake commit. Sixteen new scoped helper roots receive provisional exact-statement/axiom replay; four named pre-spread fragments receive module/name/axiom checks pending individual frozen types. This does not close any original supplier or alter any of the 186 original dispositions. Total helper checks: 49 (33 prior + 16 new); 119 original candidate roots and 17 extension roots unchanged. The two attributed generator-refactor roots are isolated in their own compact replay scope; their proof mechanism is credited to Alpöge / Claude / Anthropic, original upstream lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207, Apache-2.0. No strict route may import that refactor. The independent-repeat label denotes a separate provisional repeat, not a complete independent proof qualification.
+
+The two local synthetic control suites reproduce 21,187 and 8,133 checks per mode. Hosted checks have not yet been executed for this intake. The original source success belongs only to the previous head; no compiler success, dependency savings, supplier proof or RH closure is claimed. Exact source, type, value/structural/instance closure, alternate kernel and actual mathematical source joins remain open. See M15_M22_INTAKE.json for the scoped inventory and exact source blob pins.
+

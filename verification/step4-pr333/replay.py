@@ -3,7 +3,7 @@
 This does not implement the final dependency or alternate-kernel gates.
 Failures are recorded as failures; a successful replay is provisional.
 """
-import hashlib,json,pathlib,re,subprocess,sys
+import hashlib,json,os,pathlib,re,subprocess,sys
 HERE=pathlib.Path(__file__).resolve().parent
 REPO=HERE.parent.parent
 epoch,stage_arg,out_arg,mode=sys.argv[1:]
@@ -28,17 +28,30 @@ reg=read("CONTRACTS.json")
 lock=read("SOURCE_LOCK.json")
 added=set(read("ADDED_PATHS.json"))
 extension=read("RESEARCH_EXTENSION_CONTRACTS.json")
-roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"]+extension["roots"] if r["epoch"]==epoch]
+scope=os.environ.get("STEP4_REPLAY_SCOPE","original")
+purpose=os.environ.get("STEP4_REPLAY_PURPOSE","stock")
+require(scope in {"original","continuation","continuation-attributed"},"invalid replay scope")
+require(purpose in {"stock","independent-repeat"},"invalid replay purpose")
+require(scope=="original" or epoch in {"generic","compact"},"continuation epoch")
+require(scope!="continuation-attributed" or epoch=="compact","attributed epoch")
+intake=read("M15_M22_INTAKE.json")
+roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"]+extension["roots"]
+       if r["epoch"]==epoch and r.get("replay_scope","original")==scope]
+fragments=intake["compile_only_fragments"] if scope=="continuation" and epoch=="compact" else []
 expected_files=sorted({r["expected"].split(".")[1]+"Expected" for r in roots})
 def expected_path(name): return "Step4PR333Expected/"+name+".lean"
 def target_epoch(u):
     p=u["target_definition_file"] or ""
     return "native" if "/Native/" in p else "compact"
-targets=[u for u in reg["units"] if u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" and target_epoch(u)==epoch]
+targets=[u for u in reg["units"] if scope=="original" and u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" and target_epoch(u)==epoch]
 all_new={p for p in added if p.endswith(".lean") and not p.startswith("verification/")}
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
+ATTRIBUTED_FILE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean"
+def permitted(path):
+    return ((epoch=="calibration" or path!=CALIBRATION_FILE) and
+            (scope=="continuation-attributed" or path!=ATTRIBUTED_FILE))
 def stage_sources():
-    return {p for p in all_new if epoch=="calibration" or p!=CALIBRATION_FILE}
+    return {p for p in all_new if permitted(p)}
 def tracked_inventory():
     # Ignore build/package outputs and Git metadata, not source modules.
     return {p.relative_to(stage).as_posix():sha(p) for p in stage.rglob("*.lean")
@@ -69,12 +82,13 @@ def replay():
     finished={}
     def compile_one(path):
         if path in finished: return finished[path]
+        require(permitted(path),"scope-excluded module: "+path)
         f=stage/path
         require(f.is_file(),"missing source "+path)
         imports=re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$",f.read_text(),re.M)
         for mod in imports:
             dep=modulepath(mod)
-            require(epoch=="calibration" or dep!=CALIBRATION_FILE,"historical calibration imported into independent replay")
+            require(permitted(dep),"scope-excluded dependency: "+dep)
             if dep in all_new or dep.startswith("Step4PR333Expected/"):
                 if not compile_one(dep):
                     finished[path]=False
@@ -116,6 +130,20 @@ def replay():
                     if (match or "does not depend on any axioms" in txt) and ax<=allowed:
                         status="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL"
         results.append({"unit":r.get("unit_id"),"extension_id":r.get("extension_id"),"scope":r.get("scope"),"label":r.get("label"),"root":r["root"],"owner":r["owner"],"contract_match":r["status"]=="CANDIDATE_UNCOMPILED","status":status,"proof_authority":False})
+    fragment_results=[]
+    for r in fragments:
+        status="FAILED_FRAGMENT_MODULE"
+        if compile_one(r["file"]):
+            check=out/("fragment-"+r["root"]+".lean")
+            check.write_text("import "+module(r["file"])+"\n#check @"+r["root"]+"\n#print axioms "+r["root"]+"\n")
+            status="FAILED_FRAGMENT_AXIOM_OR_NAME"
+            if logrun(["lake","env","lean",str(check)],check.stem):
+                txt=(out/(check.stem+".log")).read_text()
+                match=re.search(r"depends on axioms:\s*\[([^\]]*)\]",txt)
+                ax=set(a.strip() for a in match.group(1).split(",") if a.strip()) if match else set()
+                if (match or "does not depend on any axioms" in txt) and ax<={"propext","Classical.choice","Quot.sound"}:
+                    status="FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING"
+        fragment_results.append({"root":r["root"],"status":status,"proof_authority":False})
     target_results=[]
     for u in targets:
         p=u["target_definition_file"]
@@ -127,10 +155,12 @@ def replay():
                 status="DEFINITION_ELABORATED_NOT_PROOF"
         target_results.append({"unit":u["unit_id"],"status":status})
     require(tracked_inventory()==original,"stage mutated after compile")
-    report={"head":git("rev-parse","HEAD").decode().strip(),"epoch":epoch,
+    report={"head":git("rev-parse","HEAD").decode().strip(),"tree":git("rev-parse","HEAD^{tree}").decode().strip(),"epoch":epoch,
+            "scope":scope,"purpose":purpose,"independence":"FRESH_REPEAT_ONLY_NOT_INDEPENDENT_QUALIFICATION" if purpose=="independent-repeat" else "STOCK_PROVISIONAL",
+            "fragments":fragment_results,
             "expected_type_sources":{name:c["expected_type_sources"][name] for name in expected_files},
             "expected":expected_status,"roots":results,"definitions":target_results,
-            "qualification":"HISTORICAL_CALIBRATION_ONLY" if epoch=="calibration" else "PROVISIONAL_REPLAY_ONLY","dependency_closure":"PENDING",
+            "qualification":"HISTORICAL_CALIBRATION_ONLY" if epoch=="calibration" else ("ATTRIBUTED_RECONSTRUCTION_PROVISIONAL" if scope=="continuation-attributed" else "PROVISIONAL_REPLAY_ONLY"),"dependency_closure":"PENDING",
             "alternate_kernel":"PENDING","proof_authority":False}
     (out/"replay.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     for owner in sorted({r["owner"] for r in results}):
@@ -138,7 +168,8 @@ def replay():
                 "definitions":[r for r in target_results if next(u["owner"] for u in reg["units"] if u["unit_id"]==r["unit"])==owner]}
         (out/("lane-"+owner+".json")).write_text(json.dumps(scoped,indent=2,sort_keys=True)+"\n")
     require(all(expected_status.values()) and all(r["status"]=="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" for r in results)
-            and all(r["status"]=="DEFINITION_ELABORATED_NOT_PROOF" for r in target_results),"replay incomplete")
+            and all(r["status"]=="DEFINITION_ELABORATED_NOT_PROOF" for r in target_results)
+            and all(r["status"]=="FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING" for r in fragment_results),"replay incomplete")
 out.mkdir(parents=True,exist_ok=True)
 if mode=="prepare": prepare()
 elif mode=="replay": replay()

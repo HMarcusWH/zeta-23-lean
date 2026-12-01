@@ -88,12 +88,38 @@ def main():
     require(all(r["status"]=="CANDIDATE_UNCOMPILED" for r in roots),"candidate status")
     require(all(r["status"]=="PARTIAL_SOURCE_RECEIVER" for r in partial),"partial status")
     require(all(r["status"]=="HELPER_CANDIDATE_UNCOMPILED" for r in helpers),"helper status")
+    intake=load("M15_M22_INTAKE.json")
+    require(intake["schema"]=="STEP4_PR333_M15_M22_INTAKE_V1" and not intake["proof_authority"]
+            and intake["supplier_promotions"]==0 and intake["original_contract_units"]==186,
+            "continuation authority")
+    scope_roots=[r for r in helpers if r.get("replay_scope") in {"continuation","continuation-attributed"}]
+    require(len(scope_roots)==16 and {r["root"] for r in scope_roots}==set(intake["expected_type_roots"]),
+            "continuation root inventory")
+    fragments=intake["compile_only_fragments"]
+    require(len(fragments)==4 and len({r["root"] for r in fragments})==4 and
+            not ({r["root"] for r in fragments} & {r["root"] for r in all_roots}) and
+            all(r["file"] in paths and not r["proof_authority"] and
+                r["status"]=="COMPILE_WITH_PARENT_EXACT_TYPE_PENDING" for r in fragments),
+            "continuation fragment inventory")
+    require(intake["candidate_bodies"]==len(scope_roots)+len(fragments)==20,
+            "continuation candidate count")
+    for p,blob in intake["file_blobs"].items():
+        require(p in paths and git("rev-parse","HEAD:"+p)==blob,"continuation blob mismatch: "+p)
+    for r in scope_roots:
+        require(not r["covers"] and expected[r["expected"].split(".")[1]+"Expected"]==
+                intake["expected_source_commit"],"continuation type or registry scope")
+        require((r.get("replay_scope")=="continuation-attributed")== (r.get("source_class")=="attributed"),
+                "attributed refactor scope")
+    attributed_file="Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean"
+    attributed_module=attributed_file.removesuffix(".lean").replace("/",".")
     calibration_file="Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
     calibration_module=calibration_file.removesuffix(".lean").replace("/",".")
     for p in paths:
         if p.endswith(".lean"):
             if p!=calibration_file:
                 require(not re.search(r"^import\s+"+re.escape(calibration_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"historical calibration import: "+p)
+            if p!=attributed_file:
+                require(not re.search(r"^import\s+"+re.escape(attributed_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"attributed refactor import: "+p)
             # A lexical guard only; compiler axiom audit is separate.
             src=(REPO/p).read_text()
             src=re.sub(r"/-.*?-/","",src,flags=re.S)
@@ -103,6 +129,7 @@ def main():
                       "tree":git("rev-parse","HEAD^{tree}"),"added_paths":len(paths),
                       "units":186,"candidate_units":len(ids),"proof_roots":len(roots),
                       "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),"research_extension_roots":len(eroots),
+                      "continuation_expected_roots":len(scope_roots),"continuation_compile_only_fragments":len(fragments),
                       "target_definition_units":sum(u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" for u in rows),
                       "proof_authority":False},sort_keys=True))
 if __name__=="__main__":
