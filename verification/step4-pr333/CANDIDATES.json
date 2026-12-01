@@ -992,6 +992,26 @@
       "file": "Zeta23/Step4Compression/Native/S5/SamplingTailBounds.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.05d",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.green_sampling_background",
+      "expected": "Step4PR333Expected.SamplingTail.Backgrounds",
+      "file": "Zeta23/Step4Compression/Native/S5/SamplingBackground.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.05f",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.green_sampling_em",
+      "expected": "Step4PR333Expected.SamplingTail.EM",
+      "file": "Zeta23/Step4Compression/Native/S5/GreenSamplingEM.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -1022,7 +1042,8 @@
     "Local quotient cofinal RH equivalences have candidate bodies; the long rate and quadratic-prefix terminal receiver have exact conditional bodies with the Type I/full-rate premises still exposed.",
     "S5.05b real-endpoint all-order Euler–Maclaurin candidate on the explicit continuous derivative chain, with complete unit-cell telescoping and exact partial final cell; the even-order remainder sign is negative. No use of Fourier/zeta-value theorem or derivative of the floor. Green-specific derivative/tail and background estimates still open.",
     "S5.05c exact normalized multiplicative pullback jet recursion, smooth positive extension, inherited branch jets and leading endpoint derivative candidate; fixed-degree coefficient representation is a separate helper. No tail or improper-integral bound inferred.",
-    "S5.05e candidate uses fixed polynomial coefficients, bounded periodic Bernoulli weight, exact separated derivative modes, and u/z half-power domination; integrates a genuine rpow tail, no smallness premise on the whole remainder."
+    "S5.05e candidate uses fixed polynomial coefficients, bounded periodic Bernoulli weight, exact separated derivative modes, and u/z half-power domination; integrates a genuine rpow tail, no smallness premise on the whole remainder.",
+    "S5.05d and S5.05f candidate source: exact logarithmic primitive via rational polynomials; fixed lower terms and all-embedding-free improper correction from Hasse/Taylor coefficient integration with actual integrability; last upper derivative and absolute tail isolated by EM. Separate j=1,2 controls and compilation still required."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
