@@ -18,17 +18,20 @@ support release before all required units and independent qualification pass.
 
 ## Current replay tranche
 
-88 full candidate roots across 87 original units,
-10 partial receivers, 17 target-definition units,
-and 72 original units not implemented.
+97 full candidate roots across 96 original units,
+12 partial receivers, 27 target-definition units (all supplier targets and the
+separate definition check), 50 original units not implemented, and one
+engineering-only reconciler written but unqualified.
 The separate RESEARCH_EXTENSION_CONTRACTS.json contains 17
 extension candidate roots in 49 parent slots. Full original inventory remains 186.
 All source and definition statuses are uncompiled/unelaborated, not qualified.
-The new research_controls.py finite checks ran successfully in ordinary and
-optimized Python (37,224 checks each); both are wired into the workflow.
+The previous research_controls.py finite checks passed in ordinary and
+optimized Python (37,224 checks each). This round's reconcile.py synthetic
+self-test passed 10 checks in each mode; both scripts are wired into the
+workflow. Actual dependency savings are not established.
 
 The workflow performs source/registry checks, exact finite controls and two
-isolated stock Lean builds per epoch. It does not yet provide transitive
-dependency-closure or alternate-kernel qualification, or a full eleven-lane
+isolated stock Lean builds per epoch. It does not yet provide authenticated transitive
+dependency-closure exports or alternate-kernel qualification, or a full eleven-lane
 admission workflow. A green run cannot close a supplier or RH.
 See CONTINUATION.md for the current remaining original work and historical snapshots.
