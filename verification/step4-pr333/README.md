@@ -18,20 +18,36 @@ support release before all required units and independent qualification pass.
 
 ## Current replay tranche
 
-97 full candidate roots across 96 original units,
-12 partial receivers, 27 target-definition units (all supplier targets and the
-separate definition check), 50 original units not implemented, and one
-engineering-only reconciler written but unqualified.
-The separate RESEARCH_EXTENSION_CONTRACTS.json contains 17
-extension candidate roots in 49 parent slots. Full original inventory remains 186.
-All source and definition statuses are uncompiled/unelaborated, not qualified.
-The previous research_controls.py finite checks passed in ordinary and
-optimized Python (37,224 checks each). This round's reconcile.py synthetic
-self-test passed 10 checks in each mode; both scripts are wired into the
-workflow. Actual dependency savings are not established.
+119 candidate roots across all 117 original support, conditional,
+required-source-join-proof and calibration units; zero partial receivers.
+27 target-definition units (26 open supplier propositions and one definition
+check), 41 unimplemented units (five open source joins, 15 blocked replacements,
+21 terminal candidates), and one engineering-only unqualified reconciler.
+The separate research intake remains 49 parents / 17 extension roots.
+No mathematical proof is qualified by these inventory statuses.
 
-The workflow performs source/registry checks, exact finite controls and two
-isolated stock Lean builds per epoch. It does not yet provide authenticated transitive
-dependency-closure exports or alternate-kernel qualification, or a full eleven-lane
-admission workflow. A green run cannot close a supplier or RH.
-See CONTINUATION.md for the current remaining original work and historical snapshots.
+The native S5 chain includes positive Green branch derivatives, actual
+real-endpoint Euler–Maclaurin assembly, small-divisor background transport,
+fixed-order long quotient rate, arbitrary-cutoff and strict-slack receivers,
+unbounded fixed-order receivers, compact Volterra associativity, and the
+optional source-only slow-order rule and cofactor-loss bound. The generic
+S3 isotypic route includes irreducible block averaging and repeated-coordinate
+spectral tail counting. Production source joins and the independent arithmetic
+supplier propositions are not established.
+
+The new native_sampling_controls.py passed 5,194 exact rational finite checks
+in each Python mode, including separate j=1 and j=2 branch/seam controls,
+finite higher-order jets, rational real-endpoint Euler–Maclaurin identities,
+and cutoff-exponent algebra. Committed tested blob:
+23182c87eed1a837e12b48c49d657735c9cd277b.
+Prior research controls and reconciler synthetic checks remain wired in CI.
+
+The workflow checks the additive registry, runs the finite controls, and
+replays expected statements and candidates in generic, native, compact and
+historical-calibration epochs. The calibration epoch alone may compile S2.03
+with the old upper. The independent replays reject importing that module.
+Stock Lean was not locally available; no successful compiler or kernel result
+is asserted. Exact dependency closure, genuine alternate-kernel qualification,
+actual source joins, independently proved suppliers and terminal admission
+remain outstanding. A green provisional replay is not a proof of RH.
+See CONTINUATION.md for the precise remaining original obligations.
