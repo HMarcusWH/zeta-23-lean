@@ -188,6 +188,9 @@ def execute(stage,result,shared,out,index,system="MSM",rep=None):
             "comparison":"NO_CROSS_EPOCH_OR_UNMEASURED_COMPARISON"})
     write(out/"MSM_BENCHMARK_PARTITION.json",{"schema":"OPICA_MSM_BENCHMARK_PAIR_V3" if rep is not None else "OPICA_MSM_BENCHMARK_PARTITION_V2","epoch":e,
           **({"rep":rep} if rep is not None else {}),"index":index,"system":system,"records":records,"errors":errors,"claims":OPEN})
+    if system!="MSM":
+        from .historical_end_to_end_v8 import capability
+        write(out/"HISTORICAL_CAPABILITY.json",capability(system,tid))
     seal(out)
 
 if __name__=="__main__":

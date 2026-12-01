@@ -155,6 +155,21 @@ class MSMContracts(unittest.TestCase):
                          set())
         self.assertEqual(len([x for x in blockers if x["kind"]=="MISSING_BENCHMARK_EXECUTION_ADAPTER"]),3)
         self.assertTrue(blockers)
+    def test_atomic_provider_wave(self):
+        from .execution_context_v4 import admit_wave
+        def provider(name,generation,parents):
+            return {"declaration":name,"target":name,"generation":generation,"parents":parents,
+                    "receipt_sha256":"a"*64,"status":"QUALIFIED_MATERIALIZED"}
+        a=provider("A",1,[]);b=provider("B",2,["A"]);c=provider("C",2,["B"])
+        self.assertEqual(len(admit_wave([a],[b])),2)
+        for new in ([b,c],[b,b],[provider("A",2,[])],[provider("D",3,["A"])]):
+            with self.assertRaises(ValueError):admit_wave([a],new)
+    def test_source_control_ledger_does_not_promote_finite_fixture(self):
+        from .falsification_v8 import ledger
+        r=ledger([],[],None)
+        self.assertFalse(r["full_source_matched_control_acceptance"])
+        self.assertTrue(any(x["fixture_replayed"] for x in r["records"]))
+        self.assertTrue(any(not x["fixture_replayed"] for x in r["records"]))
     def test_exact_falsification_preflight(self):
         from .falsification_v5 import controls
         rows=controls()

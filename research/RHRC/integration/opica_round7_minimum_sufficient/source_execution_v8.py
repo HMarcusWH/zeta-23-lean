@@ -23,7 +23,7 @@ def ordinary_rows(lanes,rows):
             work=folder/"targets"/tid;path=work/"FROZEN_PLAN.json"
             if not path.is_file() or load(path).get("status")!="FROZEN":continue
             p=load(path)
-            result.append({**contract(p),"population":"MSM","complete":complete_search(r),
+            result.append({**contract(p),"population":"MSM","complete":complete_search(r),"qualified":r["status"]=="QUALIFIED_EXACT_PROPOSITION",
                 "disposition":r.get("execution_disposition",r["status"]),"result_sha256":digest(r),
                 "artifact_sha256":sha(work/"TRANSPORT_MANIFEST.json"),"claims":OPEN})
     return result
@@ -34,6 +34,7 @@ def base_rows(plans,actual,qualified,disposition):
         if "frozen" not in p or tid not in actual:continue
         row=actual[tid];d=disposition({tid}, {tid:row},qualified)
         result.append({**contract(p),"population":"ROUND7","complete":d["disposition"]=="COMPLETE_BOUNDED_EXECUTION",
+             "qualified":any(q["target"]==tid for q in qualified),
              "disposition":d["disposition"],"result_sha256":digest(row),"claims":OPEN})
     return result
 
@@ -75,8 +76,10 @@ def reconcile(mapping,contacts,historical,execution):
             # one matching theorem must not silently discharge a different obligation.
             matched=[]
             for l in sources:
-                q=l.get("execution_review",{});candidate=by.get(q.get("target"))
-                if candidate and candidate["complete"] and reviewed(l,candidate,"template",name+":"+tid,role):matched.append(candidate["target"])
+                q=l.get("execution_review") or {};candidate=by.get(q.get("target"))
+                a=l["anchor"]
+                if not any(a==x or a.startswith(x) and x in {"H18","H20","H21","H22"} for x in spec["anchors"]):continue
+                if candidate and candidate["complete"] and candidate["qualified"] and reviewed(l,candidate,"template",name+":"+tid,role):matched.append(candidate["target"])
             roles.append({"role":role,"targets":sorted(set(matched))})
         ok=bool(e and e["complete"] and e["type_sha256"]==c["type_sha256"] and all(r["targets"] for r in roles))
         req.append({"template":name,"target":tid,"roles":roles,"status":"RECONCILED_EXACT_BOUNDED_SEARCH" if ok else "OPEN_SOURCE_OR_EXECUTION_MATCH"})

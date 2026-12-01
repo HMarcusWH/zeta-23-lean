@@ -35,7 +35,11 @@ def summary(root,out):
             and all(v["epoch"][k]==x for k,x in r.items()) and v["epoch"]["msm_scope"]=="canary","MSM real canary absent")
     from .policy import targets
     require({x["id"] for x in v["records"]}=={x["id"] for x in targets("canary")},"canary denominator differs")
+    from .execution_context_v4 import admit_wave,provider_context
+    prior=[]
+    require([x["id"] for x in v["records"]]==[t["id"] for t in targets("canary")],"canary target order differs")
     for x in v["records"]:
+        require(x["provider_context"]==provider_context(prior),"canary wave context differs")
         folder=can/"targets"/x["id"];verify(folder)
         q=folder/x["qualification_path"];verify(q)
         require(load(folder/"TARGET_RESULT.json")==x and load(q/"QUALIFICATION.json")==x["qualified"],"canary qualification wrapper mismatch")
@@ -56,6 +60,8 @@ def summary(root,out):
             require(a==b and m==n and digest(sorted(m-{p["declaration"]}))==rec["membership_sha256"],"canary provider membership differs")
             t=check_named_replay(a,p["declaration"],rec["compiler_result_sha256"],rec["proof_sha256"],rec["type_sha256"])
             require(t==p["named_replay_transport"]==load(w/"NAMED_REPLAY_TRANSPORT.json"),"canary named transport differs")
+            admit_wave(prior,[p]);prior.append(p)
+    require(len(prior)==v["provider_count"],"canary provider count differs")
     write(out,{"schema":"OPICA_MSM_PREFLIGHT_V1",**r,"policy_sha256":policy_digest(),"jobs":jobs,
        "types":defs[0]["types"],"definition_graph_sha256":defs[0]["graph_sha256"],"canary_sha256":digest(v),
        "corpus_complete":i["complete"],"corpus_manifest_sha256":i["manifest_sha256"],
@@ -72,7 +78,7 @@ def implementation_blockers():
     # The V4 adapters replay pinned historical retrieval code against a common
     # current compiler input. That is not a full historical environment replay.
     blockers.extend({"kind":"MISSING_BENCHMARK_EXECUTION_ADAPTER","id":name,
-                     "reason":"FULL_HISTORICAL_END_TO_END_REPLAY_NOT_QUALIFIED"}
+                     "reason":"NATIVE_REPLAY_ADAPTER_REQUIRES_PINNED_ENVIRONMENT_AND_INDEPENDENT_QUALIFICATION"}
                     for name in read("BENCHMARK_POLICY.json")["reference_systems"] if name!="MSM")
     reasons={"MSM_PROVIDER_GENERATIONS":"INDEPENDENT_WAVE_AUDIT_AUTHORED_NOT_PRODUCTION_QUALIFIED",
              "MSM_FALSIFICATION":"FINITE_CONTROLS_IMPLEMENTED_FULL_SOURCE_MATCHED_REPLAY_OPEN",

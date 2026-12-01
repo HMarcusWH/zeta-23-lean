@@ -6,7 +6,7 @@ import shutil
 import tempfile
 from .policy import OPEN,read,targets
 from .compiler import check_graph
-from .execution_context_v4 import provider_context,verify_context,reconcile_conditions,accounted
+from .execution_context_v4 import provider_context,verify_context,reconcile_conditions,accounted,admit_wave
 from .ordinary_audit_v4 import reconcile_ordinary
 from .evidence_v2 import verify_lane_provider
 from .dispositions_v2 import complete_search
@@ -162,6 +162,7 @@ def verify_exchange(shared,base,executions,alternates,archives,exchange,out):
                     # Same-wave parents are forbidden by the exact prior
                     # registry passed here; graph insertion itself is not admission.
                     staged.append(verify_lane_provider(folder,r,graph,providers))
+                admit_wave(providers,staged)
                 providers.extend(staged)
                 checked.append({"generation":i,"status":"RECONCILED","targets":len(goals),"providers":len(staged)})
             require(report["final_context"]==provider_context(providers),"exchange final registry differs")

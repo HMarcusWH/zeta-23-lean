@@ -11,7 +11,7 @@ from .compiler import epoch as stage_epoch,overlay,export,check_graph,source_fil
 from .freeze import menu,propose
 from .execution import choices,qualify,materialize,source,audit
 from .dispositions_v2 import summarize,NEGATIVE,qualification_schedule
-from .execution_context_v4 import provider_context,missing_prerequisites,conditional_record,CONDITIONAL,lane_targets
+from .execution_context_v4 import provider_context,missing_prerequisites,conditional_record,CONDITIONAL,lane_targets,admit_wave
 from . import checkpoint_v4
 from ..opica_round7_unified_compression.common import identity,load,require,digest,sha,write,safe_output
 from ..opica_round7_unified_compression.transport import verify,seal,graph_fingerprint
@@ -217,7 +217,8 @@ def canary(stage,result,out):
                     require(len(row.get("recovered_candidates",[]))==1,"real interrupted candidate was not recovered")
                     recovered_canary=True
                 require(row["status"]=="QUALIFIED_EXACT_PROPOSITION","real MSM implication/supplier/composition canary failed")
-                if row.get("provider"):providers.append(row["provider"])
+                if row.get("provider"):
+                    admit_wave(providers,[row["provider"]]);providers.append(row["provider"])
             bad=out/"forbidden-control"
             body="import R7MSM_Controls\nimport MSMNamedAudit\n"
             body+="theorem OpicaAttempt.result : ∃ d : ℕ, d=0 := OPICAMSM.Controls.supplier\n"

@@ -6,7 +6,7 @@ from .policy import OPEN,read,targets
 from .compiler import check_graph,epoch as stage_epoch,overlay,source_files,run
 from .orchestrator import execute_target,load_providers
 from .exchange_audit_v4 import wave_goals,base_recipe_pool,imported_record
-from .execution_context_v4 import provider_context
+from .execution_context_v4 import provider_context,admit_wave
 from ..opica_round7_unified_compression.common import HERE as BASE,load,require,digest,write,safe_output
 from ..opica_round7_unified_compression.dependency_graph import Graph
 from ..opica_round7_unified_compression.transport import verify,seal
@@ -64,6 +64,7 @@ def exchange(stage,result,shared,base,executions,alternates,archives,out):
                     wave.append(row)
                     if row.get("provider"):new.append(row["provider"])
                     if row.get("fatal_materialization"):raise ValueError("provider materialization aborted")
+                admit_wave(providers,new)
                 for p in new:
                     folder=out/(str(generation)+"-"+p["target"])/"provider"/"export"
                     graph.add_edges(folder/"edges.jsonl");graph.add_types(folder/"types.jsonl");graph.add_failures(folder/"type-failures.jsonl")

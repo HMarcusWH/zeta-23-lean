@@ -6,7 +6,8 @@ import re
 import shutil
 import subprocess
 from pathlib import Path, PurePosixPath
-from .policy import read,OPEN,historical_leads
+from .policy import read,OPEN,historical_leads,targets
+from ..opica_round7_unified_compression.common import HERE as BASE
 from ..opica_round7_unified_compression.common import load,loads,require,sha,digest,git,write
 from ..opica_round7_unified_compression.receipt_intake import safe_zip
 
@@ -148,6 +149,8 @@ def validate(root,anchors):
     leads={x["id"]:x for x in historical_leads()}
     repo_anchors={x["id"]:x for x in anchors["repository"]}
     mappings=[];seen=set()
+    template_keys={t["template_id"]+":"+tid:t for t in read("INTERFACE_TEMPLATES.json")["templates"] for tid in t["targets"]}
+    target_ids={t["id"] for t in targets()}|{t["id"] for t in load(BASE/"TARGETS.json")["targets"]}
     for item in packet.get("mappings",[]):
         lead=leads[item["lead"]];a=item["anchor"];member=item.get("member")
         require(item["target"]==lead["target"] and any(a==x or a.startswith(x) and x in {"H18","H20","H21","H22"}
@@ -166,13 +169,19 @@ def validate(root,anchors):
         review=item.get("execution_review")
         if review is not None:
             require(isinstance(review,dict) and review["schema"]=="OPICA_MSM_REVIEWED_SOURCE_EXECUTION_V1"
-                    and review["relation"]=="EXACT_HISTORICAL_OBLIGATION" and review["target"]==item["target"]
+                    and review["relation"]=="EXACT_HISTORICAL_OBLIGATION" and review["target"] in target_ids
                     and review["source_excerpt_sha256"]==item["excerpt_sha256"]
                     and all(re.fullmatch(r"[0-9a-f]{64}",review[k]) for k in ("type_sha256","type_expression_sha256","target_policy_sha256","supplier_scope_sha256"))
                     and isinstance(review["assumption_scope_review"],str) and review["assumption_scope_review"].strip(),
                     "reviewed source execution contract differs")
-            require(review["kind"] in {"lead","template"} and
-                    (review["kind"]!="lead" or review["key"]==lead["id"] and review["role"] is None),"historical review role differs")
+            if review["kind"]=="lead":
+                require(review["key"]==lead["id"] and review["role"] is None and review["target"]==item["target"],"historical review role differs")
+            else:
+                require(review["kind"]=="template" and review["key"] in template_keys,"unreviewed template contract")
+                spec=template_keys[review["key"]]
+                require(review["role"] in spec["prerequisite_proofs"] and
+                        any(a==x or a.startswith(x) and x in {"H18","H20","H21","H22"} for x in spec["anchors"]),
+                        "template source or prerequisite role differs")
         key=(lead["id"],a,member,start,end,digest(review) if review is not None else None)
         require(key not in seen,"duplicate source mapping");seen.add(key)
         mappings.append({**item,"source_sha256":hashlib.sha256(raw).hexdigest(),

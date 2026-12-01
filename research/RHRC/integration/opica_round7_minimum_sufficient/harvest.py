@@ -41,7 +41,15 @@ def proof(folder,row,graph=None,reference=None,providers=()):
             "scope":r["proof_scope"],"closure":r["closure"],"receipt_sha256":sha(q/"QUALIFICATION.json"),
             "authority":"RAW_RECEIPTS_RECONCILED_NOT_PROJECT_ADMISSION"}
 
-def collect(root,out):
+def base_execution_rows(base):
+    if base is None:return [],None
+    verify(base);b=load(base/"ROUND7_ACCEPTANCE.json");x=load(base/"SOURCE_BOUND_EXECUTIONS.json")
+    require(x["RH"]=="OPEN" and x["epoch"]==b["epoch"] and all(x["epoch"][k]==v for k,v in identity().items())
+            and x["epoch"]["run"]==os.environ.get("GITHUB_RUN_ID") and x["epoch"]["attempt"]==os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "base source execution epoch differs")
+    return x["records"],sha(base/"TRANSPORT_MANIFEST.json")
+
+def collect(root,out,base=None):
     out=safe_output(out);gates={k:{"status":"OPEN"} for k in read("ACCEPTANCE.json")["required"]}
     errors=[];target_rows={};cells={};bench={};proofs=[];waves=[];contacts=None;corpus=None;historical=None
     cell_ok={};bench_ok={};graph=None;reference=None;lane_folders={};ordinary_origins={}
@@ -181,6 +189,16 @@ def collect(root,out):
                 not spec["mandatory"] or (actual_leads[k]["source_locators"] and actual_leads[k]["status"]=="SOURCE_BOUND_FROZEN_TARGET"
                     and actual_leads[k]["target_type_sha256"]) for k,spec in expected_leads.items()):
             gates["MSM_HISTORICAL_RECOVERY"]={"status":"OPEN","reason":"Reviewed locators and frozen types present; complete historical execution and source matching still required"}
+    source_reconciliation=None;base_binding=None
+    if corpus and corpus["complete"] and contacts and historical and source_mapping is not None and base is not None:
+        try:
+            require(binding,"historical discovery source binding differs")
+            from .source_execution_v8 import reconcile
+            base_rows,base_binding=base_execution_rows(base)
+            source_reconciliation=reconcile(source_mapping,contacts,historical,[*base_rows,*source_execution])
+            if source_reconciliation["requirements_complete"]:accept("MSM_REQUIREMENT_SEARCH",digest(source_reconciliation))
+            if source_reconciliation["historical_complete"]:accept("MSM_HISTORICAL_RECOVERY",digest(source_reconciliation))
+        except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:errors.append({"artifact":"source-execution-reconciliation","reason":str(exc)[:1500]})
     cell_policy={x["id"]:x for x in read("ABLATION_POLICY.json")["cells"]}
     require(set(cells)<=set(cell_policy),"unreviewed cell")
     for cid,r in cells.items():require(r["cell"]==cell_policy[cid],"cell policy differs")
@@ -220,13 +238,15 @@ def collect(root,out):
     write(out/"MSM_ARITHMETIC_ABLATION.json",{"records":ab,"claims":OPEN})
     write(out/"MSM_RECURSIVE_IMPROVEMENT_BENCHMARK.json",{"records":trials,"claims":OPEN})
     write(out/"MSM_PROOF_PARETO_FRONTIER.json",pareto)
-    write(out/"MSM_SOURCE_BOUND_EXECUTIONS.json",{"records":source_execution,"source_mapping":source_mapping,"claims":OPEN})
+    write(out/"MSM_SOURCE_BOUND_EXECUTIONS.json",{"records":source_execution,"source_mapping":source_mapping,
+          "base_harvest_sha256":base_binding,"reconciliation":source_reconciliation,"claims":OPEN})
     write(out/"MSM_PROVIDER_EXCHANGE.json",{"records":waves,"claims":OPEN})
     write(out/"MSM_MINIMAL_SUFFICIENT_INTERFACES.json",contacts or {"status":"MISSING","claims":OPEN})
     write(out/"MSM_CORPUS.json",corpus or {"status":"MISSING","complete":False})
     if historical:write(out/"MSM_HISTORICAL_CONTACTS.json",historical)
     write(out/"MSM_ENGINE_EXTRACTION_MANIFEST.json",{"qualified":proofs,"status":"SOURCE_AND_INTERFACE_REVIEW_REQUIRED","claims":OPEN})
-    write(out/"MSM_FALSIFICATION_LEDGER.json",{"errors":errors,"status":"FULL_CONTROL_REPLAY_AND_SIGNED_REVIEW_REQUIRED","claims":OPEN})
+    from .falsification_v8 import ledger
+    write(out/"MSM_FALSIFICATION_LEDGER.json",{**ledger(proofs,source_execution,source_mapping),"errors":errors})
     with (out/"MSM_WORK_LEDGER.jsonl").open("xb") as f:
         for r in results+ab+trials:f.write(canonical(r))
     with (out/"MSM_HISTORICAL_MATH_INVENTORY.jsonl").open("xb") as f:
@@ -270,6 +290,19 @@ def combine(base,msm,out):
     if be is not None and me is not None:
         try:
             check_exchange_base_identity(be,mg)
+            passed={k for k in ("MSM_REQUIREMENT_SEARCH","MSM_HISTORICAL_RECOVERY") if mg[k]["status"]=="PASS"}
+            if passed:
+                from .source_execution_v8 import reconcile
+                src=load(msm/"MSM_SOURCE_BOUND_EXECUTIONS.json")
+                base_rows,base_binding=base_execution_rows(base)
+                require(src["base_harvest_sha256"]==base_binding and src["claims"]==OPEN,"MSM source execution base binding differs")
+                cc=load(msm/"MSM_CORPUS.json");ct=load(msm/"MSM_MINIMAL_SUFFICIENT_INTERFACES.json");hi=load(msm/"MSM_HISTORICAL_CONTACTS.json")
+                require(cc["complete"] and all(x["source_mapping_sha256"]==cc["source_mapping_sha256"] and x["corpus_manifest_sha256"]==cc["manifest_sha256"] for x in (ct,hi)), "historical review binding differs")
+                require(digest(src["source_mapping"])==cc["source_mapping_sha256"],"reviewed historical mapping bytes differ")
+                replay=reconcile(src["source_mapping"],ct,hi,[*base_rows,*src["records"]])
+                require(replay==src["reconciliation"],"independent source execution reconciliation differs")
+                for key,field in (("MSM_REQUIREMENT_SEARCH","requirements_complete"),("MSM_HISTORICAL_RECOVERY","historical_complete")):
+                    if key in passed:require(replay[field] and mg[key]["evidence"]==digest(replay),"historical acceptance evidence differs")
         except (ValueError,OSError,KeyError,TypeError) as exc:
             errors.append({"exchange_base":str(exc)})
             if "MSM_PROVIDER_GENERATIONS" in mg:
@@ -293,9 +326,9 @@ def bounded_gate(directory):
 
 if __name__=="__main__":
     a=argparse.ArgumentParser();s=a.add_subparsers(dest="mode",required=True)
-    c=s.add_parser("collect");c.add_argument("root",type=Path);c.add_argument("out",type=Path)
+    c=s.add_parser("collect");c.add_argument("root",type=Path);c.add_argument("out",type=Path);c.add_argument("--base",type=Path)
     b=s.add_parser("combine")
     for n in ("base","msm","out"):b.add_argument(n,type=Path)
     x=a.parse_args()
-    if x.mode=="collect":collect(x.root,x.out)
+    if x.mode=="collect":collect(x.root,x.out,x.base)
     else:combine(x.base,x.msm,x.out)

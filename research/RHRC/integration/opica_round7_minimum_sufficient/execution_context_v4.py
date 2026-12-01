@@ -18,6 +18,20 @@ def provider_context(providers):
                     "record_sha256":digest(p)} for p in providers],
                   key=lambda p:p["declaration"])
 
+def admit_wave(prior,new):
+    """Check atomic generation visibility; independent callers must replay proof bytes too."""
+    provider_context(prior)
+    by={p["declaration"]:p for p in prior};after=max([p["generation"] for p in prior]+[0])+1
+    seen=set()
+    for p in new:
+        require(p["declaration"] not in by and p["declaration"] not in seen and
+                type(p["generation"]) is int and p["generation"]==after and
+                p["status"]=="QUALIFIED_MATERIALIZED" and p["parents"]==sorted(set(p["parents"])) and
+                set(p["parents"])<=by.keys() and all(by[x]["generation"]<after for x in p["parents"]),
+                "provider wave identity, generation or ancestry differs")
+        seen.add(p["declaration"])
+    return provider_context([*prior,*new])
+
 def missing_prerequisites(target,providers):
     required=set(target.get("prerequisites",[]))
     seen=[p["target"] for p in providers if p["target"] in required]
