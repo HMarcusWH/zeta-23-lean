@@ -78,17 +78,22 @@ def main():
     for r in all_roots:
         require(not r["proof_authority"],"proof authority")
         require(r["file"] in paths and (REPO/r["file"]).is_file(),"candidate source")
-        require(r["epoch"] in {"generic","native","compact"},"epoch")
+        require(r["epoch"] in {"generic","native","compact","calibration"},"epoch")
         require(r["expected"].split(".")[1]+"Expected" in expected,"expected source missing")
         if "unit_id" in r:
             u=units[r["unit_id"]]
             require(r["owner"]==u["owner"],"owner mismatch")
+            require((r["epoch"]=="calibration") == (u["role"]=="CALIBRATION_PROOF"),"calibration scope")
             require(u["role"] in {"SUPPORT_PROOF","CONDITIONAL_PROOF","REQUIRED_SOURCE_JOIN_PROOF","CALIBRATION_PROOF"},"nonproof candidate role")
     require(all(r["status"]=="CANDIDATE_UNCOMPILED" for r in roots),"candidate status")
     require(all(r["status"]=="PARTIAL_SOURCE_RECEIVER" for r in partial),"partial status")
     require(all(r["status"]=="HELPER_CANDIDATE_UNCOMPILED" for r in helpers),"helper status")
+    calibration_file="Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
+    calibration_module=calibration_file.removesuffix(".lean").replace("/",".")
     for p in paths:
         if p.endswith(".lean"):
+            if p!=calibration_file:
+                require(not re.search(r"^import\s+"+re.escape(calibration_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"historical calibration import: "+p)
             # A lexical guard only; compiler axiom audit is separate.
             src=(REPO/p).read_text()
             src=re.sub(r"/-.*?-/","",src,flags=re.S)

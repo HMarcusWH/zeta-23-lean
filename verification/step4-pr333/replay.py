@@ -36,14 +36,15 @@ def target_epoch(u):
     return "native" if "/Native/" in p else "compact"
 targets=[u for u in reg["units"] if u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" and target_epoch(u)==epoch]
 all_new={p for p in added if p.endswith(".lean") and not p.startswith("verification/")}
+CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 def stage_sources():
-    return {p for p in all_new if not p.startswith("verification/")}
+    return {p for p in all_new if epoch=="calibration" or p!=CALIBRATION_FILE}
 def tracked_inventory():
     # Ignore build/package outputs and Git metadata, not source modules.
     return {p.relative_to(stage).as_posix():sha(p) for p in stage.rglob("*.lean")
             if ".lake" not in p.relative_to(stage).parts}
 def prepare():
-    if epoch=="compact":
+    if epoch in {"compact","calibration"}:
         for path in sorted(stage_sources()):
             dest=stage/path
             require(not dest.exists(),"overwrites staged parent: "+path)
@@ -54,7 +55,7 @@ def prepare():
         require(not dest.exists(),"overwrites expected source")
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(git("show",c["expected_type_sources"][name]+":verification/step4-pr333/expected/"+name+".lean"))
-    expected=lock["compact" if epoch=="compact" else "host"]
+    expected=lock["compact" if epoch in {"compact","calibration"} else "host"]
     require((stage/"lean-toolchain").read_text().strip()==expected["lean"],"compiler epoch")
     manifest=json.loads((stage/"lake-manifest.json").read_text())
     require([p["rev"] for p in manifest["packages"] if p["name"]=="mathlib"]==[expected["mathlib"]],"mathlib epoch")
@@ -73,6 +74,7 @@ def replay():
         imports=re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$",f.read_text(),re.M)
         for mod in imports:
             dep=modulepath(mod)
+            require(epoch=="calibration" or dep!=CALIBRATION_FILE,"historical calibration imported into independent replay")
             if dep in all_new or dep.startswith("Step4PR333Expected/"):
                 if not compile_one(dep):
                     finished[path]=False
@@ -128,7 +130,7 @@ def replay():
     report={"head":git("rev-parse","HEAD").decode().strip(),"epoch":epoch,
             "expected_type_sources":{name:c["expected_type_sources"][name] for name in expected_files},
             "expected":expected_status,"roots":results,"definitions":target_results,
-            "qualification":"PROVISIONAL_REPLAY_ONLY","dependency_closure":"PENDING",
+            "qualification":"HISTORICAL_CALIBRATION_ONLY" if epoch=="calibration" else "PROVISIONAL_REPLAY_ONLY","dependency_closure":"PENDING",
             "alternate_kernel":"PENDING","proof_authority":False}
     (out/"replay.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     for owner in sorted({r["owner"] for r in results}):

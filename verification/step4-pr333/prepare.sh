@@ -12,7 +12,7 @@ case "$epoch" in
   generic|native)
     git worktree add --detach "$stage" "$(git rev-parse HEAD)"
     ;;
-  compact)
+  compact|calibration)
     parent=4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af
     compact=699ae49d3838f555eeb4f687d1e083fa3cd5208c
     git worktree add --detach "$RUNNER_TEMP/step4-parent" "$parent"
