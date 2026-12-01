@@ -8,7 +8,7 @@ import argparse
 import json
 from pathlib import Path
 from .common import HERE,REPO,identity,load,loads,require,safe_output,sha,write
-from .compiler_export import run,proposition_export
+from .compiler_export import run,proposition_export,print_compiler_diagnostic
 from .transport import seal
 
 def selected_roots(partition):
@@ -26,6 +26,22 @@ def check(stage,receipt,out,partition):
     obj=stage/".lake/build/lib/lean";obj.mkdir(parents=True,exist_ok=True)
     result={"schema":"OPICA_R7_TARGET_PREFLIGHT_V1",**ident,"partition":partition,"status":"BLOCKED","RH":"OPEN"}
     try:
+        # Fail cheaply on the three known V6 incompatibilities in their affected
+        # partitions. Other independent partitions retain their full coverage.
+        if partition in {"native-2","propositions-1"}:
+            from .stage_overlay import V3_PATHS,POLICY
+            smoke=out/"compatibility-smoke";smoke.mkdir()
+            rows=[];result["compatibility_smoke"]=rows
+            result["compatibility_policy_sha256"]=sha(POLICY)
+            for path in sorted(V3_PATHS):
+                module=path.removesuffix(".lean").replace("/",".")
+                log=smoke/(module+".log")
+                rc=run(stage,["lake","build",module],log,15000)
+                rows.append({"module":module,"returncode":rc,"log_sha256":sha(log)})
+                if rc!=0:
+                    print_compiler_diagnostic(log)
+                    result["status"]="BLOCKED_COMPATIBILITY_SMOKE"
+                    raise ValueError("compatibility smoke failed: "+module)
         require(run(stage,["lake","build","Zeta23.RHRC.OpicaTypeExprExport"],out/"codec.log",1800)==0,"target codec build failed")
         exporter=src/"UnifiedExport.lean"
         exporter.write_bytes((REPO/"verification/opica-round7/UnifiedExport.lean").read_bytes())
@@ -59,11 +75,7 @@ def check(stage,receipt,out,partition):
                 except (ValueError,OSError,KeyError,TypeError) as exc:
                     rec["reason"]=str(exc)[:1200]
                     for log in (folder/"imports.log",folder/"identities.log"):
-                        if log.is_file():
-                            lines=log.read_text(encoding="utf-8",errors="replace").splitlines()
-                            for i,line in enumerate(lines):
-                                if line.startswith("error:"):
-                                    print("R7_TARGET_DIAGNOSTIC | "+"\nR7_TARGET_DIAGNOSTIC | ".join(lines[i:i+8]),flush=True)
+                        print_compiler_diagnostic(log)
                 records.append(rec);write(folder/"receipt.json",rec)
             result["roots"]=checked;result["root_batches"]=records
             require({tuple(r) for r in checked}==set(requested),"target root population incomplete")

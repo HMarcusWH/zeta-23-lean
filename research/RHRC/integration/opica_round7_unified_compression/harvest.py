@@ -177,7 +177,7 @@ def harvest(products,executions,alternate,out,early=None,legacy=None,general=Non
     write(out/"PARTIAL_CHECKPOINTS.json",{"records":partial,"authority":"DIAGNOSTIC_ONLY"})
     write(out/"WORKFLOW_HARVEST.json",summary)
     write(out/"CAMPAIGN_ACCEPTANCE.json",{"schema":"OPICA_R7_EXECUTION_DISPOSITION_V1","epoch":epoch,
-          **disposition,
+          **disposition,"discovery_sha256":sha(products/"TRANSPORT_MANIFEST.json"),
           "compression_result":("ACCEPTED_COMPRESSIONS" if any(r.get("accepted_compression") for r in qualified)
              else "NO_ACCEPTED_SHORTER_CHAIN" if campaign_disposition=="COMPLETE_BOUNDED_EXECUTION"
              else "UNRESOLVED_INCOMPLETE_CAMPAIGN"),

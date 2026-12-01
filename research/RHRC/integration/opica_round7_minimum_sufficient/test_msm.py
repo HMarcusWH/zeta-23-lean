@@ -12,6 +12,17 @@ import tempfile
 import copy
 
 class MSMContracts(unittest.TestCase):
+    def test_exchange_base_identity(self):
+        from .harvest import check_exchange_base_identity
+        base={"discovery_sha256":"a"*64}
+        gate={"MSM_PROVIDER_GENERATIONS":{"status":"PASS","evidence":{"base_sha256":"a"*64}}}
+        check_exchange_base_identity(base,gate)
+        gate["MSM_PROVIDER_GENERATIONS"]["evidence"]["base_sha256"]="b"*64
+        with self.assertRaisesRegex(ValueError,"base discovery identity"):
+            check_exchange_base_identity(base,gate)
+        gate["MSM_PROVIDER_GENERATIONS"]["status"]="OPEN"
+        check_exchange_base_identity(base,gate)
+
     def test_exact_source(self):
         r=check_contract()
         self.assertEqual(r["original_target_count"],12)

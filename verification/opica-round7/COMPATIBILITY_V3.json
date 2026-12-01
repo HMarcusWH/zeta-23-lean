@@ -1,0 +1,188 @@
+{
+  "schema": "OPICA_R7_COMPATIBILITY_V3",
+  "base": "c5e9fdd52b7969f3f7ad6a5392a3845c2aeb1c63",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "parent_blob": "3e2a59ece52019d2d2a3b7126ba473921a1c0eec",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "reviewed_head": "d7923e583c7333cfa816ea2e0b8a5f8b40acee07",
+  "rows": [
+    {
+      "path": "Zeta23/OPICAFollowup/RenormalizedCoPoisson.lean",
+      "before": "db457957859a2418b1e0e4836827f132a04b61a8",
+      "after": "a670c6aa92f23f7d7576364f0b29d38aca3f7f9a",
+      "replacements": [
+        {
+          "before": "lemma dilatedCombMeasure_map_neg (t : ℝ) :\r\n    Measure.map (fun x : ℝ => -x) (dilatedCombMeasure t) = dilatedCombMeasure t := by\r\n  unfold dilatedCombMeasure scaledLatticeMeasure\r\n  rw [Measure.map_smul]",
+          "after": "lemma dilatedCombMeasure_map_neg (t : ℝ) :\r\n    Measure.map (fun x : ℝ => -x) (dilatedCombMeasure t) = dilatedCombMeasure t := by\r\n  unfold dilatedCombMeasure scaledLatticeMeasure\r\n  rw [Measure.map_smul]\r\n  swap\r\n  · exact measurable_neg.aemeasurable"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/WeightedMixing.lean",
+      "before": "8ba7500bca0bd98d55a4d3ba701cfe6a2e63692e",
+      "after": "4b77ab80a0f51f36056e7933334e4e65bd87bf6e",
+      "replacements": [
+        {
+          "before": "    Measure.map_dirac, Real.log_exp]",
+          "after": "    Measure.map_dirac, Real.log_exp]\n  exact Real.measurable_log.aemeasurable"
+        },
+        {
+          "before": "  rw [MeasureTheory.dirac_withDensity, Measure.map_smul, Measure.map_dirac]\n",
+          "after": "  rw [MeasureTheory.dirac_withDensity, Measure.map_smul, Measure.map_dirac]\n  exact Real.measurable_log.aemeasurable\n"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/LogFourierSobolev.lean",
+      "before": "2a111657aa7fbddea13a83c2a8d811884a389bac",
+      "after": "f527ab153022b179258ddf31a417bab3b2f32491",
+      "replacements": [
+        {
+          "before": "(memLp_two_iff_integrable_sq_norm (Lp.memLp F).1).mp (Lp.memLp F)",
+          "after": "(memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable F)).mp (Lp.memLp F)"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/NativeSourceTransforms.lean",
+      "before": "2e27c0e970f656903296535b613c4778eda3f3a2",
+      "after": "ef114d298634f2c4a37727394a73cdedbbbe685c",
+      "replacements": [
+        {
+          "before": "      rw [he,logDeriv_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n        (g := h) z (pow_ne_zero _ hzp) hhz (by fun_prop) hhaz.differentiableAt]",
+          "after": "      rw [he]\n      change logDeriv ((fun u : ℂ => (u-p)^analyticOrderNatAt f p) * h) z = _\n      rw [logDeriv_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n        (g := h) z (pow_ne_zero _ hzp) hhz (by fun_prop) hhaz.differentiableAt]"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/UniformSourceBounds.lean",
+      "before": "078556dc623e9d950310b93f1ecd3521229b3ab4",
+      "after": "4a9a32f146cc887298f5b53e578f2dba9b508a60",
+      "replacements": [
+        {
+          "before": "    refine ⟨hsum, ?_, ?_⟩\r\n    · rw [eLpNorm_exponent_top]\r",
+          "after": "    refine ⟨hsum, ?_, ?_⟩\r\n    · rw [eLpNorm_exponent_top (sourceFamily_jet_integrable d k).aestronglyMeasurable]\r"
+        },
+        {
+          "before": "            (∫ u : ℝ, |iteratedDeriv k (sourceOrderFamily d) u|)) := by\r\n        rw [eLpNorm_exponent_top]\r",
+          "after": "            (∫ u : ℝ, |iteratedDeriv k (sourceOrderFamily d) u|)) := by\r\n        rw [eLpNorm_exponent_top (sourceFamily_jet_integrable d k).aestronglyMeasurable]\r"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/AuxiliaryCompletions.lean",
+      "before": "5e6f0c7f224e66a39509568f31c3df79050d4b7b",
+      "after": "ef37d472c163012ab1ec4a6d80deef7aa6535aa9",
+      "replacements": [
+        {
+          "before": "    _ ≤ ∏ j∈Finset.range (k+2), (1+‖p+1/2‖)*((k+1+j:ℕ):ℝ) := by\n      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)",
+          "after": "    _ ≤ ∏ j∈Finset.range (k+2), (1+‖p+1/2‖)*((k+1+j:ℕ):ℝ) := by\n      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)"
+        },
+        {
+          "before": "    _ ≤ ∏ _j∈Finset.range (k+2), (2*(1+‖p+1/2‖)*(k+1)) := by\n      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)",
+          "after": "    _ ≤ ∏ _j∈Finset.range (k+2), (2*(1+‖p+1/2‖)*(k+1)) := by\n      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/LogSlackBalance.lean",
+      "before": "2db59cd67097fc8b98afd69481cfe01d0de27832",
+      "after": "fc503936e58900665fb95d9b0c901e9a81f738eb",
+      "replacements": [
+        {
+          "before": "prod_le_prod (fun i _ => Nat.cast_nonneg _) (fun i _ => hcoord i)",
+          "after": "Finset.prod_le_prod₀ (fun i _ => Nat.cast_nonneg _) (fun i _ => hcoord i)"
+        },
+        {
+          "before": "prod_le_prod (fun _ _ => (logSlackY_pos r K T).le) (fun i _ => (hw i).le)",
+          "after": "Finset.prod_le_prod₀ (fun _ _ => (logSlackY_pos r K T).le) (fun i _ => (hw i).le)"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/SquareDefect.lean",
+      "before": "07c8eccfa29daacca6a518414d2575b41de43e58",
+      "after": "27293ddaa38be4d172905ffb57e14eeb49b04def",
+      "replacements": [
+        {
+          "before": "  · simp only [squareGapJordan,Measure.map_smul,puncturedLattice_map_neg]",
+          "after": "  · change Measure.map (fun x : ℝ => -x) (ENNReal.ofReal (‖A‖ ^ 2) • puncturedLattice) =\n      ENNReal.ofReal (‖A‖ ^ 2) • puncturedLattice\n    rw [Measure.map_smul _ measurable_neg.aemeasurable, puncturedLattice_map_neg]"
+        },
+        {
+          "before": "Finset.prod_le_one (by intros; positivity) (by intros; exact hL)",
+          "after": "Finset.prod_le_one₀ (by intros; positivity) (by intros; exact hL)"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/SamplingCompatibility.lean",
+      "before": "75412e6d2a5e85537fa7bc1ac7be1e447a17605d",
+      "after": "1b6129bf738fb1ed0e40c4482437a04d1cb04381",
+      "replacements": [
+        {
+          "before": "    (Ioc_subset_Ioi_self : Ioc (0 : ℝ) 1 ⊆ Ioi 0).eventuallyLE\n  linarith",
+          "after": "    (Ioc_subset_Ioi_self : Ioc (0 : ℝ) 1 ⊆ Ioi 0).eventuallyLE\n  change (∫ x in Ioc (0 : ℝ) 1, ‖zeroProfile ρ x‖ ^ 2) ≤ _ at hle\n  rw [h1'] at hle\n  exact lt_of_lt_of_le zero_lt_one hle"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/NativeResolvent.lean",
+      "before": "9b871dcf4e405405d3f179711466cc223c181986",
+      "after": "6013963ec1febbd85108f54cb8e3a5f4aae55451",
+      "replacements": [
+        {
+          "before": "(hu.add (hv.const_mul a)).1",
+          "after": "(hu.add (hv.const_mul a)).aestronglyMeasurable"
+        }
+      ],
+      "affected": [
+        "1042"
+      ],
+      "authority": "PROOF_OR_DEFINITION_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/MaskedNativeRate.lean",
+      "before": "143bd1c7d723bf638022e9a772383ff81818db8f",
+      "after": "c9de24b71c1f433aebccccc640dbcec98a14334a",
+      "replacements": [
+        {
+          "before": "Finset.prod_le_prod (fun i _ => abs_nonneg _)",
+          "after": "Finset.prod_le_prod₀ (fun i _ => abs_nonneg _)"
+        }
+      ],
+      "affected": [
+        "123"
+      ],
+      "authority": "PROOF_OR_DEFINITION_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/MultiplicityTail.lean",
+      "before": "16bb07ce04f9364fa529271d17dbc17c9ce9531b",
+      "after": "d28f2b61dd5694ec58c8a8df23d418e1dfaa3f9a",
+      "replacements": [
+        {
+          "before": "(MemLp.indicator measurableSet_Ici (Lp.memLp f)).toLp",
+          "after": "(MemLp.indicator (f := (f : ℝ → ℂ)) (μ := volume) (p := 2) (s := Ici T)\n    (measurableSet_Ici.nullMeasurableSet) (Lp.memLp f)).toLp"
+        },
+        {
+          "before": "(MemLp.indicator measurableSet_Ici (Lp.memLp f)).coeFn_toLp",
+          "after": "(MemLp.indicator (f := (f : ℝ → ℂ)) (μ := volume) (p := 2) (s := Ici T)\n    (measurableSet_Ici.nullMeasurableSet) (Lp.memLp f)).coeFn_toLp"
+        }
+      ],
+      "affected": [
+        "nativeTailRestriction",
+        "nativeTailRestriction_coe"
+      ],
+      "authority": "PROOF_OR_DEFINITION_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    }
+  ]
+}

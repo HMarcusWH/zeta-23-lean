@@ -236,6 +236,15 @@ def collect(root,out):
         +"RH, C1 and Step 4 remain OPEN. A missing result is not mathematical impossibility.\n")
     seal(out)
 
+def check_exchange_base_identity(base_execution,msm_gates):
+    """A complete provider exchange must refer to the accepted discovery bytes."""
+    gate=msm_gates["MSM_PROVIDER_GENERATIONS"]
+    if gate["status"]=="PASS":
+        receipt=gate["evidence"]
+        h=base_execution["discovery_sha256"]
+        require(isinstance(h,str) and len(h)==64 and all(c in "0123456789abcdef" for c in h)
+                and receipt["base_sha256"]==h,"exchange audit base discovery identity differs")
+
 def combine(base,msm,out):
     out=safe_output(out);errors=[];bg={};mg={};be=None;me=None
     try:
@@ -254,6 +263,13 @@ def combine(base,msm,out):
         me=load(msm/"MSM_EXECUTION_DISPOSITION.json")
         require(all(me[k]==r[k] for k in ("head","tree","run","attempt","policy_sha256")),"MSM execution receipt differs")
     except (ValueError,OSError,KeyError,TypeError) as exc:errors.append({"msm":str(exc)})
+    if be is not None and me is not None:
+        try:
+            check_exchange_base_identity(be,mg)
+        except (ValueError,OSError,KeyError,TypeError) as exc:
+            errors.append({"exchange_base":str(exc)})
+            if "MSM_PROVIDER_GENERATIONS" in mg:
+                mg["MSM_PROVIDER_GENERATIONS"]={"status":"OPEN","reason":"exchange audit base discovery identity differs"}
     write(out/"COMBINED_ACCEPTANCE.json",{"schema":"OPICA_MSM_COMBINED_V1",**identity(),"expected_gates":28,
        "base_gates":bg,"msm_gates":mg,"errors":errors,"status":"OPEN","claims":OPEN,"manual_review_required":True,
        "run":os.environ.get("GITHUB_RUN_ID"),"attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),

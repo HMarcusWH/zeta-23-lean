@@ -315,6 +315,25 @@ class V7ReliabilityControls(unittest.TestCase):
         self.assertEqual(replacement(b"abc",row),b"adc")
         with self.assertRaises(ValueError):replacement(b"abd",row)
         with self.assertRaises(ValueError):replacement(b"abc",{**row,"after":"0"*40})
+    def test_v3_overlay_policy_rejects_parent_and_path_changes(self):
+        from .stage_overlay import validate_policy,policy,load,POLICY,V2_POLICY,LEGACY_POLICY,blob
+        import copy
+        m=policy();v2=load(V2_POLICY);legacy=load(LEGACY_POLICY)
+        def check(x):
+            return validate_policy(x,v2,legacy,blob(V2_POLICY.read_bytes()),blob(LEGACY_POLICY.read_bytes()))
+        self.assertEqual(len(check(m)["rows"]),12)
+        for mutate in (
+            lambda x:x.update(parent_blob="0"*40),
+            lambda x:x["rows"][0].update(after="0"*40),
+            lambda x:x["rows"][-1].update(path="Zeta23/Other.lean"),
+            lambda x:x.update(mathlib_commit="0"*40)):
+            bad=copy.deepcopy(m);mutate(bad)
+            with self.assertRaises(ValueError):check(bad)
+    def test_v3_overlay_exact_source_bytes(self):
+        from .stage_overlay import policy,replacement,blob,REPO
+        for row in policy()["rows"]:
+            raw=(REPO/row["path"]).read_bytes()
+            self.assertEqual(blob(replacement(raw,row)),row["after"])
     def test_proposition_partitions_are_exact(self):
         from .common import HERE,load
         doc=load(HERE/"TARGETS.json")

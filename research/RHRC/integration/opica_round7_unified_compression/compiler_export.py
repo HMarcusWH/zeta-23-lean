@@ -249,6 +249,23 @@ def closure_partition(stage,out,modules,timeout,group_size=48):
     finally:
         db.close();(out/"union.sqlite").unlink()
 
+def print_compiler_diagnostic(log):
+    """Report actual errors immediately; retain the complete raw log in the artifact."""
+    if not log.is_file():
+        return
+    from collections import deque
+    tail=deque(maxlen=18);count=0;context=0
+    with log.open("r",encoding="utf-8",errors="replace") as stream:
+        for line in stream:
+            line=line.rstrip()
+            tail.append(line[:1200])
+            if line.startswith("error:") and count<24:
+                count+=1;context=7
+            if context:
+                print("R7_COMPILER_DIAGNOSTIC | "+line[:1200],flush=True);context-=1
+    if not count:
+        for line in tail:print("R7_COMPILER_LOG_TAIL | "+line,flush=True)
+
 def proposition_export(stage,out,driver_dir,objects,selected=None):
     from .provider_registry import proposition_modules
     modules=proposition_modules()
@@ -281,6 +298,8 @@ def proposition_export(stage,out,driver_dir,objects,selected=None):
             result.update({"status":"COMPLETE","source_sha256":sha(source),"row_sha256":sha(dest/"row.json")})
         except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
             result["reason"]=str(exc)[:1200]
+            for log in (dest/"imports.log",dest/"build.log",dest/"compiler.log"):
+                print_compiler_diagnostic(log)
         records.append(result)
         write(dest/"receipt.json",result)
     output=out/"propositions.jsonl"

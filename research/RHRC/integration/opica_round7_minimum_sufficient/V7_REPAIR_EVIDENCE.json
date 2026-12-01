@@ -1,0 +1,34 @@
+{
+  "schema": "OPICA_MSM_V7_REPAIR_EVIDENCE_V1",
+  "reviewed_head": "d7923e583c7333cfa816ea2e0b8a5f8b40acee07",
+  "reviewed_tree": "e0fc8ed8c12fbf426ca72c787a19d8eb7b6bdb8a",
+  "status": "SOURCE_ADDRESSED_PENDING_HOSTED_QUALIFICATION",
+  "repaired": [
+    "Three source-pinned Lean 4.35 compatibility adaptations; host Lean source unchanged",
+    "Independent reconstruction of effective overlay source from authenticated originals",
+    "Targeted smoke builds and immediate bounded diagnostics in native-2 and propositions-1",
+    "Combined harvest rejects provider exchange audit tied to a different base discovery artifact"
+  ],
+  "prior_evidence": {
+    "round7_run": 46552947890,
+    "failed_native_job": 142350158923,
+    "failed_propositions_job": 142350159017,
+    "canonical_candidate": "a909cb48bdf531d799572ddc0c86aefb4152433f"
+  },
+  "remaining": [
+    "Final authored-head canonical regeneration and review",
+    "External historical corpus authentication and approved transport",
+    "Full historical end-to-end adapters and 288-trial qualification",
+    "Exact source-bound requirement and historical execution reconciliation",
+    "Production provider exchange qualification",
+    "Full historical falsification",
+    "Full-lane and cross-attempt checkpoint recovery",
+    "Native proof qualification and final 28-gate acceptance"
+  ],
+  "authority": "NO_NEW_THEOREM_OR_ADMISSION",
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  }
+}
