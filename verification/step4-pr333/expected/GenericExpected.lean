@@ -67,10 +67,10 @@ def S34S01 : Prop :=
 def S5P02 : Prop :=
   ∀ (a v : ℕ → ℝ) (n : ℕ) (B : ℝ), 0 ≤ B → 0 ≤ v n →
     (∀ i < n, v (i + 1) ≤ v i) →
-    (∀ k ≤ n + 1, |prefix a k| ≤ B) →
+    (∀ k ≤ n + 1, |«prefix» a k| ≤ B) →
     ((∑ i ∈ Finset.range (n + 1), a i * v i) =
-      prefix a (n + 1) * v n +
-        ∑ i ∈ Finset.range n, prefix a (i + 1) * (v i - v (i + 1))) ∧
+      «prefix» a (n + 1) * v n +
+        ∑ i ∈ Finset.range n, «prefix» a (i + 1) * (v i - v (i + 1))) ∧
     |∑ i ∈ Finset.range (n + 1), a i * v i| ≤ B * v 0
 
 def S506bPointwise : Prop :=

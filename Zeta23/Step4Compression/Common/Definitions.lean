@@ -21,7 +21,7 @@ def PowerSavingCount (G : Set Nat.Primes) : Prop :=
   ∃ η : ℝ, 0 < η ∧ η < 1 ∧ ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ,
     ∀ X ≥ X₀, (primeCountBelow G X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)
 
-def prefix (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n, a i
+def «prefix» (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n, a i
 
 def logRate (D : ℝ → ℝ) (T : ℝ) : ℝ := Real.log (1 + D T) / T
 
