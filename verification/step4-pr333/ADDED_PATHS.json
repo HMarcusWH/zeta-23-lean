@@ -35,6 +35,7 @@
   "Zeta23/Step4Compression/Native/S5/PrimitiveRates.lean",
   "Zeta23/Step4Compression/Native/S5/QuotientL1.lean",
   "Zeta23/Step4Compression/Native/S5/RealBackground.lean",
+  "Zeta23/Step4Compression/Native/S5/RealEndpointEM.lean",
   "Zeta23/Step4Compression/Native/S5/SourceIdentity.lean",
   "Zeta23/Step4Compression/Native/S5/Targets.lean",
   "Zeta23/Step4Compression/Native/S5/WindowGeometry.lean",
