@@ -1122,6 +1122,26 @@
       "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.01b",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.causal_green_pow",
+      "expected": "Step4PR333Expected.VolterraComplete.GreenPowers",
+      "file": "Zeta23/Step4Compression/Native/S5/BoundedVolterra.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.04a",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.local_green_volterra_transport_complete",
+      "expected": "Step4PR333Expected.VolterraComplete.LocalTransport",
+      "file": "Zeta23/Step4Compression/Native/S5/BoundedVolterra.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -1155,7 +1175,8 @@
     "S5.05e candidate uses fixed polynomial coefficients, bounded periodic Bernoulli weight, exact separated derivative modes, and u/z half-power domination; integrates a genuine rpow tail, no smallness premise on the whole remainder.",
     "S5.05d and S5.05f candidate source: exact logarithmic primitive via rational polynomials; fixed lower terms and all-embedding-free improper correction from Hasse/Taylor coefficient integration with actual integrability; last upper derivative and absolute tail isolated by EM. Separate j=1,2 controls and compilation still required.",
     "S5.05g/P06 and S5.06d/07a/07b/P09 now have actual candidate chains using all-order Green sampling EM and exact Type I removal. The original explicit-rate premise versions remain checked helpers, not separate full contract credit. Signed supplier premises remain explicit and open.",
-    "P07 strict relative-error stability and P08/P10 actual cofinal max-prefix tradeoff candidates, with explicit alpha/2 price and every fixed-order factor; no horizon-dependent choice of alpha or j. Independent cancellation remains unproved."
+    "P07 strict relative-error stability and P08/P10 actual cofinal max-prefix tradeoff candidates, with explicit alpha/2 price and every fixed-order factor; no horizon-dependent choice of alpha or j. Independent cancellation remains unproved.",
+    "S5.01b and S5.04a full source candidates: actual compact rectangle Fubini, causal triangle removal, additive Green powers, and single transported legal background. No global integrability of causal kernels asserted."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1191,7 +1212,8 @@
     "SmallDivisorExpected": "76ad11bb683d63c5af6f272102303bba02585181",
     "SamplingJetExpected": "210a6980658fbf171f81453bba9aed775f18719a",
     "SamplingTailExpected": "4f7721e19781282437c7ba2c51edf40f05132f95",
-    "TypeICompleteExpected": "edf18e83fc39545cd9f86c6494e3d950c3515e8f"
+    "TypeICompleteExpected": "edf18e83fc39545cd9f86c6494e3d950c3515e8f",
+    "VolterraCompleteExpected": "1bf457f49cc17e72389faf0028aef4832c90406b"
   },
   "expected_source_corrections": [
     {
@@ -1209,26 +1231,6 @@
       "root": "Zeta23Arithmetic.Research.Step4Compression.S3.coverage_of_block_tail_count_core",
       "expected": "Step4PR333Expected.Projection.TailCount",
       "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.01b",
-      "owner": "s5",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5.causal_green_pow_bound",
-      "expected": "Step4PR333Expected.NativeMore.GreenBound",
-      "file": "Zeta23/Step4Compression/Native/S5/GreenEnvelope.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.04a",
-      "owner": "s5",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5.local_green_volterra_transport",
-      "expected": "Step4PR333Expected.LocalPrimitive.DirectTransport",
-      "file": "Zeta23/Step4Compression/Native/S5/LocalVolterra.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     },
@@ -1548,6 +1550,39 @@
       "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_optimized_confinement",
       "expected": "Step4PR333Expected.PrefixScalar.AllOrderConfinement",
       "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.01b earlier scoped proof",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.causal_green_pow_bound",
+      "expected": "Step4PR333Expected.NativeMore.GreenBound",
+      "file": "Zeta23/Step4Compression/Native/S5/GreenEnvelope.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.04a earlier scoped proof",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.local_green_volterra_transport",
+      "expected": "Step4PR333Expected.LocalPrimitive.DirectTransport",
+      "file": "Zeta23/Step4Compression/Native/S5/LocalVolterra.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Bounded simplex associativity with compact rectangle Fubini",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.bounded_volterra_associative",
+      "expected": "Step4PR333Expected.VolterraComplete.BoundedAssoc",
+      "file": "Zeta23/Step4Compression/Native/S5/BoundedVolterra.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
