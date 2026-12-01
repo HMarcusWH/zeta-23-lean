@@ -1031,7 +1031,8 @@
     "RoughArithmeticExpected": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2",
     "LocalPrimitiveExpected": "800d42d614321b6804801f81d56ebaf0372cf244",
     "LongBridgeExpected": "eb7d1b5e730389e5283e0ca0a25b7b4850fa132d",
-    "FullDefectExpected": "08717e391657b470d178fe66041739f5136e6354"
+    "FullDefectExpected": "08717e391657b470d178fe66041739f5136e6354",
+    "BlockSpectrumExpected": "1984b49c7ae164bef80db567871bfbc820540b9c"
   },
   "expected_source_corrections": [
     {
@@ -1139,6 +1140,16 @@
       "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction_of_rate",
       "expected": "Step4PR333Expected.LongBridge.S5P09Conditional",
       "file": "Zeta23/Step4Compression/Native/S5Prefix/ConditionalClosure.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S3.06",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.orbit_average_entry_contraction",
+      "expected": "Step4PR333Expected.BlockSpectrum.AveragedConjugation",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     }
@@ -1327,6 +1338,17 @@
       "root": "Zeta23Arithmetic.Research.Step4Compression.S34.full_defect_height_receipt",
       "expected": "Step4PR333Expected.FullDefect.HeightBridge",
       "file": "Zeta23Arithmetic/Research/Step4Compression/S34/DefectCompletion.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Diagonal eigenbasis exact coverage projector",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.coverage_of_diagonal_tail_count",
+      "expected": "Step4PR333Expected.BlockSpectrum.DiagonalCoverage",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
