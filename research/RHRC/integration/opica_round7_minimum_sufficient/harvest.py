@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse,os,shutil
 from pathlib import Path
-from .policy import OPEN,read,targets,policy_digest,check_contract
+from .policy import OPEN,read,targets,policy_digest,check_contract,historical_leads
 from .benchmark import trial_keys,measurement,target_for
 from .dispositions_v2 import complete_search,summarize
 from .evidence_v2 import verify_attempts,reference_measure,cell_disposition,verify_lane_provider
@@ -166,7 +166,7 @@ def collect(root,out):
         actual_templates={(r["template"],r["target"]) for r in contacts["records"]}
         if binding and actual_templates==expected_templates and len(contacts["records"])==len(expected_templates):
             accept("MSM_REQUIREMENT_SEARCH","complete frozen typed contact enumeration, no new theorem implied")
-        expected_leads={x["id"]:x for x in read("HISTORICAL_LEADS.json")["leads"]}
+        expected_leads={x["id"]:x for x in historical_leads()}
         actual_leads={r["id"]:r for r in historical["records"]}
         if binding and len(actual_leads)==len(historical["records"]) and set(actual_leads)==set(expected_leads) and all(
                 not spec["mandatory"] or (actual_leads[k]["source_locators"] and actual_leads[k]["status"]=="SOURCE_BOUND_FROZEN_TARGET"
@@ -220,7 +220,7 @@ def collect(root,out):
     with (out/"MSM_WORK_LEDGER.jsonl").open("xb") as f:
         for r in results+ab+trials:f.write(canonical(r))
     with (out/"MSM_HISTORICAL_MATH_INVENTORY.jsonl").open("xb") as f:
-        for r in (historical["records"] if historical else read("HISTORICAL_LEADS.json")["leads"]):f.write(canonical(r))
+        for r in (historical["records"] if historical else historical_leads()):f.write(canonical(r))
     with (out/"MSM_SOURCE_CROSSWALK.jsonl").open("xb") as f:
         for r in read("ANCHORS.json")["repository"]:f.write(canonical(r))
     (out/"MSM_HANDOVER.md").write_text("# Minimum Sufficient Mathematics\n\n"

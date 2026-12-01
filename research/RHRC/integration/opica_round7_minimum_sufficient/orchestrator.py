@@ -165,7 +165,7 @@ def lane(stage,result,shared,out,which,archives=(),resume_from=None):
             wanted=lane_targets(which)
             (out/"targets").mkdir()
             for t in wanted:
-                mat=which in {"support","supplier","historical"} and not t.get("calibration")
+                mat=which in {"support","supplier","historical"} and not t.get("calibration") and (not t.get("terminal_candidate") or t["id"]=="s1-conditional-closure")
                 row=execute_target(stage,graph,e,t,providers,out/"targets"/t["id"],deadline,
                     materialize_result=mat,overlay_path=ov,generation=max([r["generation"] for r in providers]+[0])+1,
                     resume_from=(resume_from/"targets"/t["id"]) if resume_from is not None and (resume_from/"targets"/t["id"]/"CHECKPOINT_PLAN.json").is_file() else None)

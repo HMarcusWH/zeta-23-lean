@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
-from .policy import read,OPEN
+from .policy import read,OPEN,historical_leads
 from ..opica_round7_unified_compression.common import load,loads,require,sha,digest,git,write
 from ..opica_round7_unified_compression.receipt_intake import safe_zip
 
@@ -90,7 +90,7 @@ def validate(root,anchors):
                              "version":row["version"],"sha256":row["sha256"],"size":row["size"],
                              "member_count":count,"folder_inventory_attested":folder})
     # Explicit reviewed source locators, not generated theorem commands.
-    leads={x["id"]:x for x in read("HISTORICAL_LEADS.json")["leads"]}
+    leads={x["id"]:x for x in historical_leads()}
     repo_anchors={x["id"]:x for x in anchors["repository"]}
     mappings=[];seen=set()
     for item in packet.get("mappings",[]):

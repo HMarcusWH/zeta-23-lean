@@ -28,7 +28,7 @@ def summary(root,out):
             and all(i[k]==v for k,v in r.items()) and i["policy_sha256"]==policy_digest()
             and i["source_mapping_sha256"]==sha(corpus/"MSM_HISTORICAL_MAPPING.json"),"MSM corpus mismatch")
     can=root/"canary";verify(can);v=load(can/"MSM_CANARY.json")
-    require(v["status"]=="PASS_REAL_MSM_CANARY_ONLY" and v["capsule_equal"] is True and v["actual_forbidden_rejection"] is True
+    require(v["status"]=="PASS_REAL_MSM_CANARY_ONLY" and v["capsule_equal"] is True and v["actual_forbidden_rejection"] is True and v["same_attempt_candidate_resume"] is True
             and all(v["epoch"][k]==x for k,x in r.items()) and v["epoch"]["msm_scope"]=="canary","MSM real canary absent")
     from .policy import targets
     require({x["id"] for x in v["records"]}=={x["id"] for x in targets("canary")},"canary denominator differs")
@@ -61,10 +61,10 @@ def summary(root,out):
 
 def implementation_blockers():
     """Fail closed before long work, not only after expensive harvest."""
-    from .policy import read,targets
+    from .policy import read,targets,historical_leads
     from ..opica_round7_unified_compression.common import HERE as BASE
     ids={t["id"] for t in targets()}|{t["id"] for t in load(BASE/"TARGETS.json")["targets"]}
-    missing=[r["id"] for r in read("HISTORICAL_LEADS.json")["leads"] if r["mandatory"] and r["target"] not in ids]
+    missing=[r["id"] for r in historical_leads() if r["mandatory"] and r["target"] not in ids]
     blockers=[{"kind":"MISSING_HISTORICAL_TARGET","id":name} for name in sorted(missing)]
     # Only the MSM producer currently has an execution adapter. An actual
     # historical adapter and independently reconciled production canary must

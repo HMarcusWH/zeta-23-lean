@@ -9,7 +9,7 @@ PROFILE="OPICA_R7_MINIMUM_SUFFICIENT_V1"
 VERIFICATION=REPO/"verification/opica-round7-minimum-sufficient"
 OPEN={"RH":"OPEN","C1":"OPEN","Step4":"OPEN"}
 POLICY_FILES=("PROFILE.json","TARGETS.json","SEARCH_BUDGETS.json","INTERFACE_TEMPLATES.json",
-              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json","V2_REPAIR_EVIDENCE.json")
+              "HISTORICAL_LEADS.json","ABLATION_POLICY.json","BENCHMARK_POLICY.json","ACCEPTANCE.json","BUILD_CONTRACT.json","ANCHORS.json","V2_REPAIR_EVIDENCE.json","HISTORICAL_TARGET_SUCCESSOR_V4.json")
 
 def read(name):
     require(name in POLICY_FILES,"unreviewed MSM policy path")
@@ -21,11 +21,17 @@ def policy_digest():
 def targets(scope="research"):
     t=read("TARGETS.json")
     require(scope in {"research","canary"},"unknown MSM target scope")
-    return t["canary_targets"] if scope=="canary" else t["targets"]
+    return t["canary_targets"] if scope=="canary" else t["targets"]+read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["targets"]
 
 def modules(scope="research"):
     t=read("TARGETS.json")
-    return t["canary_modules"] if scope=="canary" else t["proposition_modules"]
+    return t["canary_modules"] if scope=="canary" else {**t["proposition_modules"],**read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["proposition_modules"]}
+
+def historical_leads():
+    assignments=read("HISTORICAL_TARGET_SUCCESSOR_V4.json")["lead_assignments"]
+    original=read("HISTORICAL_LEADS.json")["leads"]
+    require(set(assignments)<={x["id"] for x in original if x["target"] is None},"historical successor overwrites existing target")
+    return [{**x,"target":assignments[x["id"]]} if x["id"] in assignments else x for x in original]
 
 def target_by_id(name,scope="research"):
     rows=[t for t in targets(scope) if t["id"]==name]
@@ -49,6 +55,10 @@ def check_contract():
     require(git("rev-parse",p["predecessor"]+"^{tree}").decode().strip()==p["predecessor_tree"],"V10 predecessor differs")
     git("merge-base","--is-ancestor",p["predecessor"],"HEAD")
     require(len(t["targets"])==b["initial_goal_bodies"]<=budget["max_new_goals_per_batch"]==16,"new body denominator differs")
+    successor=read("HISTORICAL_TARGET_SUCCESSOR_V4.json")
+    require(successor["schema"]=="OPICA_MSM_HISTORICAL_TARGET_SUCCESSOR_V1" and successor["claims"]==OPEN
+            and successor["original_target_count"]==len(t["targets"]) and len(successor["targets"])==1,
+            "historical target successor scope differs")
     ids={x["id"] for x in t["targets"]}
     require(len(ids)==len(t["targets"]) and len(t["mandatory_s1"])==5 and set(t["mandatory_s1"])<=ids,
             "S1 target denominator differs")
@@ -64,6 +74,9 @@ def check_contract():
     for n in ("TARGETS.json","ROOTS.json","RECEIPTS.json","PREIMPORT_BASELINE.json","SEARCH_BUDGETS.json","BUILD_CONTRACT.json","ACCEPTANCE.json"):
         path=(base.HERE/n).relative_to(REPO).as_posix()
         require(git("show",p["predecessor"]+":"+path)==(REPO/path).read_bytes(),"V10 contract changed: "+n)
+    require(len(targets())==len({x["id"] for x in targets()})==13<=budget["max_new_goals_per_batch"],"successor target denominator differs")
+    require(set(successor["lead_assignments"].values())=={x["id"] for x in successor["targets"]},"successor lead assignment differs")
+    require({x["id"] for x in historical_leads() if x["mandatory"] and x["target"] is None}==set(successor["remaining_unassigned"]),"historical blockers changed")
     for scope in ("research","canary"):
         ms=modules(scope);ts=targets(scope);seen=set()
         require(set(ms)=={x["module"] for x in ts},"MSM goal module population differs")
@@ -81,4 +94,4 @@ def check_contract():
         require(git("rev-parse",anchor["base"]+":"+row["path"]).decode().strip()==row["blob"],"pinned anchor blob differs")
     return {"schema":"OPICA_MSM_SOURCE_CONTRACT_V1",**identity(),"profile":PROFILE,
             "policy_sha256":policy_digest(),"source_anchors":len(anchor["repository"]),
-            "target_count":len(ids),"ablation_count":len(a["cells"]),"status":"PASS_POLICY_ONLY","claims":OPEN}
+            "original_target_count":len(ids),"target_count":len(targets()),"ablation_count":len(a["cells"]),"status":"PASS_POLICY_ONLY","claims":OPEN}

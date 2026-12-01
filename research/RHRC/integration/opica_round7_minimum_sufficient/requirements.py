@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse
 from pathlib import Path
-from .policy import read,targets,OPEN,policy_digest
+from .policy import read,targets,OPEN,policy_digest,historical_leads
 from .compiler import check_graph
 from ..opica_round7_unified_compression.common import HERE as BASE,load,write,require,digest,canonical,safe_output,sha,identity
 from ..opica_round7_unified_compression.transport import verify
@@ -32,7 +32,7 @@ def discover(shared,out,corpus):
                     "obligations":template["prerequisite_proofs"],"guard":template["telescope_guard"],
                     "controls":template["controls"],"status":"TYPED_CONTACT_ONLY" if s else "SOURCE_MAPPING_REQUIRED",
                     "authority":"NO_IMPLICATION_OR_SUPPLIER_PROVED"})
-        for lead in read("HISTORICAL_LEADS.json")["leads"]:
+        for lead in historical_leads():
             matches=[]
             for path in lead.get("paths",[]):
                 mod=path.removesuffix(".lean").replace("/",".")
