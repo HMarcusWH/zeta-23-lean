@@ -17,14 +17,59 @@ def trial_keys():
     return [(tid,system,cache,rep) for tid in p["calibration"]+p["held_out"]
              for system in p["reference_systems"] for rep in range(1,p["repetitions"]+1) for cache in p["cache_modes"]]
 
-def measurement(work,row):
+TRIAL_FIELDS=("target","system","cache","rep")
+
+def trial_request(epoch,key):
+    require(set(key)==set(TRIAL_FIELDS) and type(key["rep"]) is int
+            and tuple(key[k] for k in TRIAL_FIELDS) in trial_keys(),"unreviewed benchmark trial key")
+    require(epoch["msm_scope"]=="research","benchmark epoch scope differs")
+    return {"schema":"OPICA_MSM_TRIAL_REQUEST_V2","epoch":epoch,"target":target_for(key["target"]),
+            "system":key["system"],"key":key}
+
+def verify_partition(partition,epoch):
+    p=read("BENCHMARK_POLICY.json");ids=p["calibration"]+p["held_out"]
+    i=partition["index"];system=partition["system"]
+    require(partition["schema"]=="OPICA_MSM_BENCHMARK_PARTITION_V2"
+            and partition["epoch"]==epoch and partition["claims"]==OPEN
+            and type(i) is int and 0<=i<len(ids) and system in p["reference_systems"],
+            "benchmark partition identity differs")
+    expected={k for k in trial_keys() if k[:2]==(ids[i],system)}
+    seen=[]
+    for row in partition["records"]:
+        key={k:row[k] for k in TRIAL_FIELDS}
+        trial_request(epoch,key);seen.append(tuple(key[k] for k in TRIAL_FIELDS))
+    require(len(seen)==len(expected) and set(seen)==expected,"benchmark partition denominator differs")
+
+def trial_binding(work,row,epoch,key):
+    request=trial_request(epoch,key);rp=work/"TRIAL_REQUEST.json";result=work/"trial/TARGET_RESULT.json"
+    require(load(rp)==request and load(result)==row
+            and row["id"]==request["target"]["id"] and row["target"]==request["target"]
+            and row["scope"]==epoch["msm_scope"] and row["claims"]==OPEN,"benchmark request/result identity differs")
+    resource=load(work/"TRIAL_RESOURCE.json")
+    require(resource["schema"]=="OPICA_MSM_TRIAL_RESOURCE_V3" and resource["trial_key"]==key
+            and resource["request_sha256"]==sha(rp) and resource["result_sha256"]==sha(result)
+            and resource["target"]==row["id"],"benchmark trial resource identity differs")
+    require(type(resource["build_present_before"]) is bool and type(resource["build_present_after"]) is bool
+            and resource["build_present_before"]==(key["cache"]=="WARM"),"benchmark project cache state differs")
+    if key["cache"]=="WARM":
+        cold=work.parent/(str(key["rep"])+"-COLD")
+        prior=trial_binding(cold,load(cold/"trial/TARGET_RESULT.json"),epoch,{**key,"cache":"COLD"})
+        require(prior["build_present_after"] and resource["cold_predecessor_sha256"]==sha(cold/"TRIAL_RESOURCE.json"),
+                "benchmark warm predecessor differs")
+    else:require(resource["cold_predecessor_sha256"] is None,"cold trial has predecessor")
+    pp=work/"trial/FROZEN_PLAN.json"
+    if pp.is_file() and (plan:=load(pp)).get("frozen") is not None:
+        require(plan["frozen"]["epoch"]==epoch and plan["frozen"]["target_policy"]==request["target"],
+                "benchmark frozen epoch or target differs")
+    else:require(not row.get("attempts") and not row.get("qualified") and not complete_search(row),
+                 "benchmark completed result lacks frozen plan")
+    return resource
+
+def measurement(work,row,epoch,key):
     """Report observed measurements only; no inferred resource or reference numbers."""
     metrics={k:None for k in read("BENCHMARK_POLICY.json")["required_metrics"]}
-    sources={};inapplicable={};resource=load(work/"TRIAL_RESOURCE.json")
-    require(resource["schema"]=="OPICA_MSM_TRIAL_RESOURCE_V2"
-            and resource["target"]==row["id"] and resource["result_sha256"]==sha(work/"trial/TARGET_RESULT.json")
-            and type(resource["elapsed_ms"]) is int and resource["elapsed_ms"]>=0,
-            "benchmark trial resource identity differs")
+    sources={};inapplicable={};resource=trial_binding(work,row,epoch,key)
+    require(type(resource["elapsed_ms"]) is int and resource["elapsed_ms"]>=0,"benchmark elapsed time differs")
     require(resource["rss_scope"]=="LINUX_ISOLATED_TRIAL_MAX_INDIVIDUAL_PROCESS_RSS"
             and all(type(resource[k]) is int and resource[k]>0 for k in ("self_peak_rss_bytes","peak_rss_bytes"))
             and type(resource["waited_children_peak_rss_bytes"]) is int and resource["waited_children_peak_rss_bytes"]>=0
@@ -111,7 +156,7 @@ def execute(stage,result,shared,out,index,system="MSM"):
                     try:
                         require(root,"benchmark target not exported")
                         # Each trial has a fresh interpreter, so prior repetitions do not contaminate RSS high-water marks.
-                        write(work/"TRIAL_REQUEST.json",{"epoch":e,"target":t,"system":system})
+                        write(work/"TRIAL_REQUEST.json",trial_request(e,key))
                         budget=int(deadline-time.monotonic())
                         require(budget>300,"benchmark trial deadline exhausted")
                         require(run(stage,[sys.executable,"-B","-c",
@@ -124,7 +169,7 @@ def execute(stage,result,shared,out,index,system="MSM"):
                             "elapsed_ms":elapsed,
                             "cache_scope":"PROJECT_BUILD_RESET" if cache=="COLD" else "IMMEDIATELY_FOLLOWING_REPETITION",
                             "metrics_scope":"ACTUAL_AVAILABLE_METRICS_ONLY","comparison_scope":"CURRENT_MSM" if system=="MSM" else SCOPE,
-                            "measurements":measurement(work,row)})
+                            "measurements":measurement(work,row,e,key)})
                     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
                         records.append({**key,"status":"BLOCKED_MEASUREMENT","reason":str(exc)[:1000]})
     except (ValueError,OSError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:errors.append(str(exc)[:1500])
@@ -135,7 +180,7 @@ def execute(stage,result,shared,out,index,system="MSM"):
         records.append({"target":target,"system":system_name,"cache":cache,"rep":rep,
             "status":"BLOCKED_MEASUREMENT",
             "comparison":"NO_CROSS_EPOCH_OR_UNMEASURED_COMPARISON"})
-    write(out/"MSM_BENCHMARK_PARTITION.json",{"schema":"OPICA_MSM_BENCHMARK_PARTITION_V1","epoch":e,
+    write(out/"MSM_BENCHMARK_PARTITION.json",{"schema":"OPICA_MSM_BENCHMARK_PARTITION_V2","epoch":e,
           "index":index,"system":system,"records":records,"errors":errors,"claims":OPEN})
     seal(out)
 

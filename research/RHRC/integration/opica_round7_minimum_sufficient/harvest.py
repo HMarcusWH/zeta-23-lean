@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse,os,shutil
 from pathlib import Path
 from .policy import OPEN,read,targets,policy_digest,check_contract,historical_leads
-from .benchmark import trial_keys,measurement,target_for
+from .benchmark import trial_keys,measurement,target_for,verify_partition,TRIAL_FIELDS
 from .dispositions_v2 import complete_search,summarize
 from .evidence_v2 import verify_attempts,reference_measure,cell_disposition,verify_lane_provider
 from .compiler import check_graph
@@ -79,6 +79,8 @@ def collect(root,out):
                     cell_ok[cid]=cell_disposition(folder,r,graph,reference)
             elif (folder/"MSM_BENCHMARK_PARTITION.json").is_file():
                 q=checked(folder,"MSM_BENCHMARK_PARTITION.json")
+                require(graph is not None,"benchmark graph unavailable")
+                verify_partition(q,ep)
                 for r in q["records"]:
                     k=(r["target"],r["system"],r["cache"],r["rep"]);require(k not in bench,"duplicate trial");bench[k]=r
                     if "result" in r:
@@ -96,7 +98,11 @@ def collect(root,out):
                                 proposed,resources=verify_pair(work/"trial",base_plan,graph,r["system"])
                                 require(proposed=={k:v for k,v in plan.items() if k!="independent_replay_sha256"}
                                         and r["comparison_scope"]==SCOPE,"historical benchmark retrieval replay differs")
-                        actual=measurement(work,r["result"])
+                        from .historical_retrieval_v4 import SCOPE
+                        require(r["cache_scope"]==("PROJECT_BUILD_RESET" if r["cache"]=="COLD" else "IMMEDIATELY_FOLLOWING_REPETITION")
+                                and r["comparison_scope"]==("CURRENT_MSM" if r["system"]=="MSM" else SCOPE)
+                                and r["metrics_scope"]=="ACTUAL_AVAILABLE_METRICS_ONLY","benchmark comparison scope differs")
+                        actual=measurement(work,r["result"],ep,{k:r[k] for k in TRIAL_FIELDS})
                         require(actual==r["measurements"] and actual["trial_elapsed_ms"]==r["elapsed_ms"],
                                 "benchmark raw measurements differ")
                         bench_ok[k]=actual["complete"] and r["system"]=="MSM" # Historical common-interface comparisons are not full historical end-to-end trials.

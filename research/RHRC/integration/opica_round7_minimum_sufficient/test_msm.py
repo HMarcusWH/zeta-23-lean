@@ -176,4 +176,50 @@ class MSMContracts(unittest.TestCase):
                 with self.assertRaises(ValueError):checked_path(root,p,set())
             with self.assertRaises(ValueError):checked_path(root,"file",{"file"})
 
+    def test_benchmark_partition_and_trial_binding(self):
+        from .benchmark import trial_request,trial_binding,verify_partition,TRIAL_FIELDS
+        from ..opica_round7_unified_compression.common import sha,write
+        from .policy import OPEN
+        e={"msm_scope":"research","head":"a","attempt":"1"}
+        p=read("BENCHMARK_POLICY.json");tid=(p["calibration"]+p["held_out"])[0]
+        key={"target":tid,"system":"MSM","cache":"COLD","rep":1}
+        records=[dict(zip(TRIAL_FIELDS,k)) for k in trial_keys() if k[:2]==(tid,"MSM")]
+        part={"schema":"OPICA_MSM_BENCHMARK_PARTITION_V2","epoch":e,"index":0,
+              "system":"MSM","records":records,"claims":OPEN}
+        verify_partition(part,e)
+        for bad in ({**part,"records":records[:-1]}, {**part,"records":records[:-1]+records[:1]},
+                    {**part,"index":1}, {**part,"epoch":{**e,"attempt":"2"}}):
+            with self.assertRaises(ValueError):verify_partition(bad,e)
+        with self.assertRaises(ValueError):trial_request(e,{**key,"rep":True})
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            def fixture(k,prior=None):
+                w=root/(str(k["rep"])+"-"+k["cache"]);(w/"trial").mkdir(parents=True)
+                req=trial_request(e,k);write(w/"TRIAL_REQUEST.json",req)
+                row={"id":req["target"]["id"],"target":req["target"],"scope":"research",
+                     "status":"BLOCKED","claims":OPEN}
+                write(w/"trial/TARGET_RESULT.json",row)
+                resource={"schema":"OPICA_MSM_TRIAL_RESOURCE_V3","trial_key":k,
+                          "request_sha256":sha(w/"TRIAL_REQUEST.json"),
+                          "result_sha256":sha(w/"trial/TARGET_RESULT.json"),"target":row["id"],
+                          "build_present_before":k["cache"]=="WARM","build_present_after":True,
+                          "cold_predecessor_sha256":prior}
+                write(w/"TRIAL_RESOURCE.json",resource)
+                return w,row,resource
+            cold,row,c=fixture(key)
+            self.assertEqual(trial_binding(cold,row,e,key),c)
+            for bad in ({**key,"rep":2},{**key,"system":next(x for x in p["reference_systems"] if x!="MSM")},
+                        {**key,"cache":"WARM"}):
+                with self.assertRaises(ValueError):trial_binding(cold,row,e,bad)
+            with self.assertRaises(ValueError):trial_binding(cold,row,{**e,"attempt":"2"},key)
+            warmkey={**key,"cache":"WARM"}
+            warm,row,w=fixture(warmkey,sha(cold/"TRIAL_RESOURCE.json"))
+            self.assertEqual(trial_binding(warm,row,e,warmkey),w)
+            write(warm/"trial/FROZEN_PLAN.json",{"frozen":{"epoch":{**e,"attempt":"2"},"target_policy":row["target"]}})
+            with self.assertRaises(ValueError):trial_binding(warm,row,e,warmkey)
+            (warm/"trial/FROZEN_PLAN.json").unlink()
+            (cold/"TRIAL_RESOURCE.json").unlink()
+            write(cold/"TRIAL_RESOURCE.json",{**c,"build_present_after":False})
+            with self.assertRaises(ValueError):trial_binding(warm,row,e,warmkey)
+
 if __name__=="__main__":unittest.main()

@@ -1,6 +1,7 @@
 """Independent MSM lanes within the same governed Round 7 execution."""
 from __future__ import annotations
 import argparse
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -186,9 +187,17 @@ def canary(stage,result,out):
     from ..opica_round7_unified_compression.research_controller import lean_json
     from ..opica_round7_unified_compression.graph_capsule import make_projection
     out=safe_output(out);e=stage_epoch(stage,result,"canary")
-    deadline=time.monotonic()+remaining(6600);records=[];providers=[]
+    records=[];providers=[]
     with overlay(stage,"canary",result) as ov:
-        export(stage,"canary",out/"definitions",e)
+        # Cold compiler preparation must not spend the qualification reserve.
+        reserve=os.environ.get("R7_JOB_RESERVE_SECONDS")
+        os.environ["R7_JOB_RESERVE_SECONDS"]=str(int(reserve or "900")+6900)
+        try:export(stage,"canary",out/"definitions",e)
+        finally:
+            if reserve is None:os.environ.pop("R7_JOB_RESERVE_SECONDS",None)
+            else:os.environ["R7_JOB_RESERVE_SECONDS"]=reserve
+        require(remaining(6600)>=6600,"MSM canary qualification reserve unavailable after compiler preparation")
+        deadline=time.monotonic()+remaining(6600)
         gpath=out/"working.sqlite";shutil.copyfile(out/"definitions/extension.sqlite",gpath)
         graph=Graph(gpath,existing=True);(out/"targets").mkdir()
         try:

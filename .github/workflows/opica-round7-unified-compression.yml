@@ -1563,7 +1563,7 @@ jobs:
           lint: false
           use-github-cache: false
           use-mathlib-cache: true
-      - name: Independently compile and export the twelve reviewed goal bodies
+      - name: Independently compile and export the fifteen reviewed target contracts
         run: |
           set -euo pipefail
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.compiler preflight "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-output"
@@ -1579,7 +1579,7 @@ jobs:
     needs: [msm-contracts]
     if: github.ref_name == 'repair/post331-consolidation-20261130'
     runs-on: ubuntu-22.04
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -1590,7 +1590,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Reserve runner resources before preparation
-        run: bash verification/opica-round7/runner_budget.sh 180
+        run: bash verification/opica-round7/runner_budget.sh 360
       - name: Require this exact attempt's contracts
         env:
           GH_TOKEN: ${{ github.token }}
