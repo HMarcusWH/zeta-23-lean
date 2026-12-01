@@ -1072,6 +1072,56 @@
       "file": "Zeta23/Step4Compression/Native/S5Prefix/CompleteClosure.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P07",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.long_rate_of_strictly_smaller_typeI_error",
+      "expected": "Step4PR333Expected.TypeIComplete.StrictSlack",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/StrictSlack.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P08",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.displacement_le_of_prefix_cofinal_tradeoff",
+      "expected": "Step4PR333Expected.TypeIComplete.MaxTradeoff",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P08",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.displacement_le_of_all_alpha_contraction",
+      "expected": "Step4PR333Expected.TypeIComplete.AllAlphaConfinement",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P10::max-unbounded-standard",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_prefix_max",
+      "expected": "Step4PR333Expected.TypeIComplete.MaxStandardReceiver",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P10::max-unbounded-all-alpha",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_prefix_max_all_alpha",
+      "expected": "Step4PR333Expected.TypeIComplete.MaxAllAlphaReceiver",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -1104,7 +1154,8 @@
     "S5.05c exact normalized multiplicative pullback jet recursion, smooth positive extension, inherited branch jets and leading endpoint derivative candidate; fixed-degree coefficient representation is a separate helper. No tail or improper-integral bound inferred.",
     "S5.05e candidate uses fixed polynomial coefficients, bounded periodic Bernoulli weight, exact separated derivative modes, and u/z half-power domination; integrates a genuine rpow tail, no smallness premise on the whole remainder.",
     "S5.05d and S5.05f candidate source: exact logarithmic primitive via rational polynomials; fixed lower terms and all-embedding-free improper correction from Hasse/Taylor coefficient integration with actual integrability; last upper derivative and absolute tail isolated by EM. Separate j=1,2 controls and compilation still required.",
-    "S5.05g/P06 and S5.06d/07a/07b/P09 now have actual candidate chains using all-order Green sampling EM and exact Type I removal. The original explicit-rate premise versions remain checked helpers, not separate full contract credit. Signed supplier premises remain explicit and open."
+    "S5.05g/P06 and S5.06d/07a/07b/P09 now have actual candidate chains using all-order Green sampling EM and exact Type I removal. The original explicit-rate premise versions remain checked helpers, not separate full contract credit. Signed supplier premises remain explicit and open.",
+    "P07 strict relative-error stability and P08/P10 actual cofinal max-prefix tradeoff candidates, with explicit alpha/2 price and every fixed-order factor; no horizon-dependent choice of alpha or j. Independent cancellation remains unproved."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1152,16 +1203,6 @@
   ],
   "partial_receivers": [
     {
-      "unit_id": "S5.P10::max-unbounded-standard",
-      "owner": "s5-prefix",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_confinement",
-      "expected": "Step4PR333Expected.NativeSuccessor.PrefixMaxStandardConfinement",
-      "file": "Zeta23/Step4Compression/Native/S5Prefix/UnboundedOrder.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
       "unit_id": "S3.07",
       "owner": "s3",
       "epoch": "generic",
@@ -1178,26 +1219,6 @@
       "root": "Zeta23.Step4Compression.Native.S5.causal_green_pow_bound",
       "expected": "Step4PR333Expected.NativeMore.GreenBound",
       "file": "Zeta23/Step4Compression/Native/S5/GreenEnvelope.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.P08",
-      "owner": "s5-prefix",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5Prefix.optimized_cutoff_confinement",
-      "expected": "Step4PR333Expected.PrefixScalar.OptimizedConfinement",
-      "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S5.P10::max-unbounded-all-alpha",
-      "owner": "s5-prefix",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_optimized_confinement",
-      "expected": "Step4PR333Expected.PrefixScalar.AllOrderConfinement",
-      "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     },
@@ -1494,6 +1515,39 @@
       "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction_of_rate",
       "expected": "Step4PR333Expected.LongBridge.S5P09Conditional",
       "file": "Zeta23/Step4Compression/Native/S5Prefix/ConditionalClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.P08 earlier confinement receiver",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.optimized_cutoff_confinement",
+      "expected": "Step4PR333Expected.PrefixScalar.OptimizedConfinement",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.P10::max-unbounded-standard earlier confinement receiver",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_confinement",
+      "expected": "Step4PR333Expected.NativeSuccessor.PrefixMaxStandardConfinement",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/UnboundedOrder.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S5.P10::max-unbounded-all-alpha earlier confinement receiver",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_optimized_confinement",
+      "expected": "Step4PR333Expected.PrefixScalar.AllOrderConfinement",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
