@@ -2128,7 +2128,7 @@
       "support_release_required": true,
       "support_alternative_group": null,
       "optional_research": false,
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "CANDIDATE_SOURCE_WRITTEN_UNCOMPILED",
       "proof_status": "NOT_COMPILED",
       "expected_type_digest": null,
       "proof_digest": null,

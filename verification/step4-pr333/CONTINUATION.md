@@ -143,3 +143,9 @@ S5.P03 candidate with finite original cofactor reindex and signed Abel weights. 
 {"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":79,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":79,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
 
 Actual finite Cauchy and maximum prefix bounds with finite integrability and explicit cofactor count. S5.P04 remains partial until the fixed-order subpower prefactor is established. S5.P05 candidate. All remain uncompiled.
+
+## Rational Green representation
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":80,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":78,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
+
+S5.01c candidate: rational exponential-polynomial positive branch at each fixed order, using two polynomial primitives and two D±1 inversions. Jet, Green inverse and Euler–Maclaurin candidates remain separate. No compiler pass claimed.
