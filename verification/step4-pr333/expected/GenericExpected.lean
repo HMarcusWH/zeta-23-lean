@@ -7,7 +7,7 @@ open Zeta23.Step4Compression.Common Filter
 open scoped BigOperators Topology
 universe u
 
-def S102Select : Prop :=
+def S103Select : Prop :=
   ∀ G B : Set Nat.Primes, CountRich G → PowerSavingCount B → ∃ d ∈ G, d ∉ B
 
 def S402 : Prop :=
