@@ -14,8 +14,8 @@ theorem background_add {j : ℕ} {B C : ℝ→ℝ}
     background j (fun t=>B t+C t) := by
   obtain ⟨p,q,hp,hq,hB⟩ := hB
   obtain ⟨p',q',hp',hq',hC⟩ := hC
-  refine ⟨p+p',q+q',Polynomial.natDegree_add_le_of_degree_le hp hp',
-    Polynomial.natDegree_add_le_of_degree_le hq hq',?_⟩
+  refine ⟨p+p',q+q',(Polynomial.natDegree_add_le _ _).trans (max_le hp hp'),
+    (Polynomial.natDegree_add_le _ _).trans (max_le hq hq'),?_⟩
   intro t
   rw [hB,hC,Polynomial.eval_add,Polynomial.eval_add]
   ring
@@ -127,7 +127,8 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
       · exact ((hf.sub (hBg B hB)).abs).add he.abs
       · exact measurableSet_Icc
       · intro t ht
-        have h := abs_sub (f t-B t) (e t)
+        have h := abs_add_le (f t-B t) (-e t)
+        rw [abs_neg] at h
         rw [hfg] at h
         convert h using 1 <;> congr 1 <;> ring
     dsimp [I] at hmono

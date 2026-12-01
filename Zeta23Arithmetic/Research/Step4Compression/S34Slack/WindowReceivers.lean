@@ -2,6 +2,8 @@ import Zeta23Arithmetic.Research.Step4Compression.S34Slack.BalancedResidual
 import Zeta23.Step4Compression.Weighted.CompleteWindow
 import Zeta23.Step4Compression.Weighted.S1.SelectedPrimeConfinement
 import Zeta23Arithmetic.New.Endgame.OneSidedCriterion
+import Zeta23.Step4Compression.Analytic.GWIN.GammaWindow
+import Zeta23Arithmetic.Research.Step4Compression.Common.EndgameDefinitions
 
 noncomputable section
 open Set Filter Real
@@ -47,7 +49,8 @@ theorem cofinal_weighted_energy_of_balanced_windows (d : Nat.Primes) (s C : ℝ)
 
 /-- Historical signed selector is a retained analytic dependency only.
 This receiver does not prove a balanced-window supplier. -/
-theorem rh_of_countRich_balanced_windows_retained_window
+theorem rh_of_countRich_balanced_windows_of_selector
+    (selector : Zeta23Arithmetic.Research.Step4Compression.Common.SignedSelector)
     (hs : independent_slack_or_balanced_supplier_balanced_windows_target) :
     RiemannHypothesis := by
   apply rh_of_countRich_supplier
@@ -58,7 +61,7 @@ theorem rh_of_countRich_balanced_windows_retained_window
     intro d hd
     obtain ⟨hd,C,hC,hu⟩ := hd
     obtain ⟨hmod,hcop⟩ := allowed_prime_facts hd
-    have hwin := (isPolar_primeError hmod hcop).exists_window_sub_mul_le
+    have hwin := selector _ _ _ _ (isPolar_primeError hmod hcop)
       (isPolar_primeError hmod (Nat.coprime_one_left _))
     have hE := cofinal_weighted_energy_of_balanced_windows d s C hd hs0 hC hwin hu
     refine ⟨hd,(C+1)^2/(2*s),by positivity,fun B => ?_⟩
@@ -72,5 +75,18 @@ theorem rh_of_countRich_balanced_windows_retained_window
   have hmono : (primeCountBelow {d | balancedGood s d} X:ℝ)≤primeCountBelow {d | Good κ d} X := by
     exact_mod_cast primeCountBelow_mono hsub X
   exact ⟨X,hX,hcount.trans hmono⟩
+
+theorem rh_of_countRich_balanced_windows_retained_window
+    (hs : independent_slack_or_balanced_supplier_balanced_windows_target) :
+    RiemannHypothesis :=
+  rh_of_countRich_balanced_windows_of_selector
+    (fun E E' r r' h h' => h.exists_window_sub_mul_le h') hs
+
+/-- Identical balanced-window supplier, but use the new signed Gamma proof. -/
+theorem rh_of_countRich_balanced_windows
+    (hs : independent_slack_or_balanced_supplier_balanced_windows_target) :
+    RiemannHypothesis :=
+  rh_of_countRich_balanced_windows_of_selector
+    Zeta23.Step4Compression.Analytic.GWIN.exists_window_sub_mul_le_gamma hs
 
 end Zeta23Arithmetic.Research.Step4Compression.S34Slack

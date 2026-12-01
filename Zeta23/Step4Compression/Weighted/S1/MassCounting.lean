@@ -41,7 +41,10 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
   push_neg at h
   obtain ⟨ε,hε,hε1,B,hB⟩ := h
   let C : ℝ := (max B 2:ℕ)+1
-  have hC : 1 ≤ C := by dsimp [C]; positivity
+  have hC : 1 ≤ C := by
+    dsimp [C]
+    have hcast : 0 ≤ ((max B 2:ℕ):ℝ) := Nat.cast_nonneg _
+    linarith
   have count (X : ℕ) (hX : 1 ≤ X) :
       (primeCountBelow G X:ℝ) ≤ C*(X:ℝ)^(1-ε) := by
     have hx : (1:ℝ) ≤ X := by exact_mod_cast hX
@@ -118,7 +121,9 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
     induction n with
     | zero =>
       have hz : F 0 = ∅ := by
-        ext p; simp [F, show ¬ (p:ℕ)<1 by omega]
+        ext p
+        have hp : 2 ≤ (p:ℕ) := p.property.two_le
+        simp [F, show ¬ (p:ℕ)<1 by omega]
       simp [hz]
     | succ n ih =>
       let S := tG.filter (fun p => 2^n ≤ (p:ℕ) ∧ (p:ℕ)<2^(n+1))

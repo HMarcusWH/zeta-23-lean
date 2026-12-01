@@ -68,9 +68,13 @@ theorem long_divisor_cofactor_bound (j m k : ℕ) (X : ℝ)
         dsimp [firstScale]
         rw [Real.div_rpow hX0.le (sq_nonneg _),← Real.rpow_two (log X),
           ← Real.rpow_mul hT.le]
-        rw [div_div_eq_mul_div, mul_div_assoc, mul_comm X,
-          ← mul_div_assoc, mul_comm _ X, mul_div_assoc,
-          ← Real.rpow_one X,← Real.rpow_sub hX0]
-        congr 2; ring
+        calc
+          X / (X^(1-α) / (log X)^(2*(1-α))) =
+              (X / X^(1-α)) * (log X)^(2*(1-α)) := by ring
+          _ = X^α * (log X)^(2*(1-α)) := by
+            congr 1
+            calc
+              X / X^(1-α) = X^(1:ℝ) / X^(1-α) := by rw [Real.rpow_one]
+              _ = X^α := by rw [← Real.rpow_sub hX0]; congr 1; ring
 
 end Zeta23.Step4Compression.Native.S5
