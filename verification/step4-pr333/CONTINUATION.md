@@ -125,3 +125,9 @@ Every new root remains uncompiled/unqualified. The full actual native-rate, arit
 {"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":73,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":16,"NOT_IMPLEMENTED":87,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":10}
 
 Five further candidate units; four additional helper roots. Full local recombination and all-conjugate Schur-price receipts are explicit. Source coverage or admissible completion existence remains open. Compiler verification pending.
+
+## Relaxed-power rebase continuation
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":77,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":82,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":10}
+
+Four additional candidate units and one new open target definition. Exact signed second-scale rebase with paid exponent, the same actual Data, and both Gamma and retained-selector variants. No assertion of supplier existence or compilation.

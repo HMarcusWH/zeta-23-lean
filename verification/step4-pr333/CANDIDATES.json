@@ -742,6 +742,46 @@
       "file": "Zeta23Arithmetic/Research/Step4Compression/S3/SpectralClosure.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S34S.02",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.rebased_remainder_power_rate",
+      "expected": "Step4PR333Expected.Rebase.S34S02",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/RebaseReceivers.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "GWIN.07",
+      "owner": "gwin",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_second_scale_rebase_receiver",
+      "expected": "Step4PR333Expected.Rebase.GWIN07",
+      "file": "Zeta23/Step4Compression/Analytic/GWIN/SecondScale.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34SLACK.POWER.C::gamma",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.rh_of_relaxed_power_supplier",
+      "expected": "Step4PR333Expected.Rebase.PowerC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/RebaseReceivers.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34SLACK.POWER.C::retained-window",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.rh_of_relaxed_power_supplier_retained_window",
+      "expected": "Step4PR333Expected.Rebase.PowerC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/RebaseReceivers.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -757,7 +797,8 @@
     "S5.P02 has a separate empty-sequence theorem; no actual prime prefix transfer claimed.",
     "No proof of any open supplier or terminal RH is provided.",
     "New candidate source is not proof authority. Partial receivers and fixed-tilt alternative are not credited as exact contract implementations.",
-    "Joint tranche: actual source ranges and source short-form span extraction; full same-family quotient receipts with all conjugate and local determinants. Full-completion variants of existing partial receivers remain helpers, not blanket promotion. No existence of coverage, integral completion or independent supplier asserted."
+    "Joint tranche: actual source ranges and source short-form span extraction; full same-family quotient receipts with all conjugate and local determinants. Full-completion variants of existing partial receivers remain helpers, not blanket promotion. No existence of coverage, integral completion or independent supplier asserted.",
+    "Relaxed-power actual Data rebase and conditional receivers; full-quotient-completion sufficient supplier variant, all-u rebase on a common initial Data. Actual supply is unproved; no historical star invoked. Expected statements remain unelaborated."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -776,7 +817,8 @@
     "GreedyGeometryExpected": "d45630c6542e2117e367801f584705223ba1be8c",
     "QuotientHeightExpected": "d45630c6542e2117e367801f584705223ba1be8c",
     "GammaOriginalExpected": "45a67d38b20449dd2662a8bb7ba41c91a128189d",
-    "JointExpected": "30521bed107ee5ff74a09d92ffb1214849a525c6"
+    "JointExpected": "30521bed107ee5ff74a09d92ffb1214849a525c6",
+    "RebaseExpected": "bbbeea9001d8cf784c70e217fa9afd24cc41951f"
   },
   "expected_source_corrections": [
     {
@@ -973,6 +1015,17 @@
       "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier_full",
       "expected": "Step4PR333Expected.Joint.S34PlusFullC",
       "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/FullClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Actual relaxed paired inequalities imply paid power budget",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.paid_power_of_relaxed_aggregate",
+      "expected": "Step4PR333Expected.Rebase.PaidPower",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/RebaseReceivers.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
