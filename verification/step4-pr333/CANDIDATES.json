@@ -1162,6 +1162,26 @@
       "file": "Zeta23Arithmetic/Research/Step4Compression/S3/IsotypicSpectrum.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.06e",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.exists_source_only_slow_order",
+      "expected": "Step4PR333Expected.SlowOrder.Schedule",
+      "file": "Zeta23/Step4Compression/Native/S5/SlowOrderSchedule.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.06f",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.slow_order_cofactor_subpower",
+      "expected": "Step4PR333Expected.SlowOrder.Cofactor",
+      "file": "Zeta23/Step4Compression/Native/S5/SlowOrderSchedule.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -1197,7 +1217,8 @@
     "S5.05g/P06 and S5.06d/07a/07b/P09 now have actual candidate chains using all-order Green sampling EM and exact Type I removal. The original explicit-rate premise versions remain checked helpers, not separate full contract credit. Signed supplier premises remain explicit and open.",
     "P07 strict relative-error stability and P08/P10 actual cofinal max-prefix tradeoff candidates, with explicit alpha/2 price and every fixed-order factor; no horizon-dependent choice of alpha or j. Independent cancellation remains unproved.",
     "S5.01b and S5.04a full source candidates: actual compact rectangle Fubini, causal triangle removal, additive Green powers, and single transported legal background. No global integrability of causal kernels asserted.",
-    "S3.06 and S3.07 candidates now use actual irreducibility (invariant subspaces), pairwise inequivalence, finite group translation, trace, and an exact multiplicity-index equivalence. Actual production covariance and tail supply remain open."
+    "S3.06 and S3.07 candidates now use actual irreducibility (invariant subspaces), pairwise inequivalence, finite group translation, trace, and an exact multiplicity-index equivalence. Actual production covariance and tail supply remain open.",
+    "Optional slow-order source candidate uses fixed compact norms and actual Green EM coefficients in the paid-tail predicate, with common envelope constant excluded from order selection. Cofactor upper bound rate proved for arbitrary diverging schedule; no moving-order arithmetic cancellation claim."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1235,7 +1256,8 @@
     "SamplingTailExpected": "4f7721e19781282437c7ba2c51edf40f05132f95",
     "TypeICompleteExpected": "edf18e83fc39545cd9f86c6494e3d950c3515e8f",
     "VolterraCompleteExpected": "1bf457f49cc17e72389faf0028aef4832c90406b",
-    "IsotypicExpected": "c2cb2e515595ab9e8677720ad008a8938de4cb69"
+    "IsotypicExpected": "c2cb2e515595ab9e8677720ad008a8938de4cb69",
+    "SlowOrderExpected": "0f76205c7ace6ba9442c3f9c768c4aad64e758c1"
   },
   "expected_source_corrections": [
     {
