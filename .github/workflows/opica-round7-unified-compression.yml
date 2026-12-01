@@ -1485,12 +1485,14 @@ jobs:
           python -O -B -m unittest research.RHRC.integration.opica_round7_minimum_sufficient.test_msm
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.launch contracts "$RUNNER_TEMP/MSM_CONTRACT.json"
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.falsification_v5 "$RUNNER_TEMP/MSM_FALSIFICATION_PREFLIGHT.json"
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.historical_end_to_end_v8 catalog "$RUNNER_TEMP/MSM_HISTORICAL_CAPABILITIES.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: round7-msm-contracts-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/MSM_CONTRACT.json
             ${{ runner.temp }}/MSM_FALSIFICATION_PREFLIGHT.json
+            ${{ runner.temp }}/MSM_HISTORICAL_CAPABILITIES.json
           if-no-files-found: error
           retention-days: 90
 
@@ -1819,6 +1821,8 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: true
       - name: Run independent support, supplier, historical and calibration lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
@@ -1829,7 +1833,10 @@ jobs:
           export PATH="$(cd "$stage" && lean --print-prefix)/bin:$PATH"
           export COMPARATOR_BWRAP=/usr/bin/bwrap
           (cd "$stage"; bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker")
-          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.orchestrator lane "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" ${{ matrix.lane }}
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.checkpoint_v8 "$RUNNER_TEMP/prior-msm" ${{ matrix.lane }}
+          resume=()
+          if test -d "$RUNNER_TEMP/prior-msm/payload"; then resume=(--resume "$RUNNER_TEMP/prior-msm/payload"); fi
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.orchestrator lane "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" ${{ matrix.lane }} "${resume[@]}"
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -1888,6 +1895,8 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: true
       - name: Reconstruct qualified parents and attempt the whole S1 composition
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
@@ -1898,7 +1907,10 @@ jobs:
           export PATH="$(cd "$stage" && lean --print-prefix)/bin:$PATH"
           export COMPARATOR_BWRAP=/usr/bin/bwrap
           (cd "$stage"; bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker")
-          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.orchestrator lane "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" composition --archives "$RUNNER_TEMP/msm-parents"
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.checkpoint_v8 "$RUNNER_TEMP/prior-msm" composition
+          resume=()
+          if test -d "$RUNNER_TEMP/prior-msm/payload"; then resume=(--resume "$RUNNER_TEMP/prior-msm/payload"); fi
+          python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.orchestrator lane "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" composition --archives "$RUNNER_TEMP/msm-parents" "${resume[@]}"
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -2170,6 +2182,8 @@ jobs:
           name: round7-msm-exchange-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/msm-exchange
       - name: Independently reconstruct both provider exchange generations
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.exchange_audit_v4 "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/r7-products" "$RUNNER_TEMP/r7-executions" "$RUNNER_TEMP/r7-alternates" "$RUNNER_TEMP/msm-parents" "$RUNNER_TEMP/msm-exchange" "$RUNNER_TEMP/msm-exchange-audit"
@@ -2253,6 +2267,7 @@ jobs:
           path: ${{ runner.temp }}/msm-base-morning
       - name: Account for every target, cell, trial and missing receipt
         env:
+          GH_TOKEN: ${{ github.token }}
           UPSTREAM: ${{ toJSON(needs) }}
         run: |
           set -euo pipefail

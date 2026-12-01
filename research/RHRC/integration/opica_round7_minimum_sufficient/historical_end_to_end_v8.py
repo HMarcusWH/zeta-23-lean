@@ -56,6 +56,9 @@ ident=c.identity();tr.verify(products);ep=c.load(products/"EPOCH_MANIFEST.json")
 c.require(all(ep[k]==v for k,v in ident.items()) and ep["package_lock_sha256"]==c.sha(stage/"lake-manifest.json"),
           "historical compiler source or package lock differs")
 import subprocess
+# The historical graph reader checks its producer epoch; the enclosing receipt
+# separately binds the current benchmark consumer.
+os.environ["GITHUB_RUN_ID"]=str(ep["run"]);os.environ["GITHUB_RUN_ATTEMPT"]=str(ep["attempt"])
 actual_compiler=subprocess.check_output(["lake","env","lean","--version"],cwd=stage,text=True).strip()
 c.require(actual_compiler==ep["compiler"] and ep["effective_source_digest"]==c.digest(c.load(stage_receipt)["files"]),"historical effective compiler differs")
 stage_overlay.verify(stage,stage_receipt.parent)

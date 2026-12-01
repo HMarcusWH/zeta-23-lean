@@ -148,6 +148,22 @@ class MSMContracts(unittest.TestCase):
             self.assertEqual(validate(root,row),root.resolve())
             with self.assertRaises(ValueError):validate(root,{**row,"provider_context_sha256":"other"})
             with self.assertRaises(ValueError):validate(root,{**row,"epoch":{"head":"a","run":"1","attempt":"3"}})
+    def test_cross_attempt_semantic_identity(self):
+        from .checkpoint_v8 import compatible
+        import copy
+        epoch={"head":"h","tree":"t","compiler":"4.35.0","package_lock_sha256":"a","effective_source_digest":"b",
+               "definition_sha256":"c","policy_sha256":"d","run":"1","attempt":"1","msm_scope":"research"}
+        plan={"status":"FROZEN","frozen":{"epoch":epoch,"target":{"allowed_constants":{"old":"A"}},
+               "constant_table":[{"id":"old","declaration":"A","module":"M","role":"constant"}],"prerequisite_receipts":{}}}
+        new=copy.deepcopy(plan);new["frozen"]["epoch"]["attempt"]="2"
+        new["frozen"]["target"]["allowed_constants"]={"new":"A"};new["frozen"]["constant_table"][0]["id"]="new"
+        self.assertTrue(compatible(plan,new))
+        for key in ("tree","compiler","definition_sha256","policy_sha256","run"):
+            bad=copy.deepcopy(new);bad["frozen"]["epoch"][key]="changed"
+            self.assertFalse(compatible(plan,bad))
+        bad=copy.deepcopy(new);bad["frozen"]["prerequisite_receipts"]={"parent":"receipt"}
+        self.assertFalse(compatible(plan,bad))
+        self.assertFalse(compatible(plan,plan))
     def test_incomplete_implementation_cannot_authorize_long_run(self):
         from .launch import implementation_blockers
         blockers=implementation_blockers()

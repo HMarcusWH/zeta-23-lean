@@ -152,9 +152,14 @@ def validate(root,anchors):
     template_keys={t["template_id"]+":"+tid:t for t in read("INTERFACE_TEMPLATES.json")["templates"] for tid in t["targets"]}
     target_ids={t["id"] for t in targets()}|{t["id"] for t in load(BASE/"TARGETS.json")["targets"]}
     for item in packet.get("mappings",[]):
-        lead=leads[item["lead"]];a=item["anchor"];member=item.get("member")
-        require(item["target"]==lead["target"] and any(a==x or a.startswith(x) and x in {"H18","H20","H21","H22"}
-                    for x in lead["anchors"]),"mapping outside frozen lead/target scope")
+        lead=leads.get(item["lead"]);a=item["anchor"];member=item.get("member");review=item.get("execution_review")
+        if lead is not None:
+            require(item["target"]==lead["target"] and any(a==x or a.startswith(x) and x in {"H18","H20","H21","H22"}
+                        for x in lead["anchors"]),"mapping outside frozen lead/target scope")
+        else:
+            require(item["lead"] is None and isinstance(review,dict) and review["kind"]=="template" and
+                    review["key"] in template_keys and item["target"] in template_keys[review["key"]]["targets"],
+                    "unreviewed standalone template locator")
         if a in repo_anchors:
             require(member is None,"repository source member differs")
             raw=git("show",anchors["base"]+":"+repo_anchors[a]["path"])
@@ -175,14 +180,14 @@ def validate(root,anchors):
                     and isinstance(review["assumption_scope_review"],str) and review["assumption_scope_review"].strip(),
                     "reviewed source execution contract differs")
             if review["kind"]=="lead":
-                require(review["key"]==lead["id"] and review["role"] is None and review["target"]==item["target"],"historical review role differs")
+                require(lead is not None and review["key"]==lead["id"] and review["role"] is None and review["target"]==item["target"],"historical review role differs")
             else:
                 require(review["kind"]=="template" and review["key"] in template_keys,"unreviewed template contract")
                 spec=template_keys[review["key"]]
                 require(review["role"] in spec["prerequisite_proofs"] and
                         any(a==x or a.startswith(x) and x in {"H18","H20","H21","H22"} for x in spec["anchors"]),
                         "template source or prerequisite role differs")
-        key=(lead["id"],a,member,start,end,digest(review) if review is not None else None)
+        key=(item["lead"],a,member,start,end,digest(review) if review is not None else None)
         require(key not in seen,"duplicate source mapping");seen.add(key)
         mappings.append({**item,"source_sha256":hashlib.sha256(raw).hexdigest(),
                          "status":"SOURCE_LOCATOR_VERIFIED_REVIEWED_MAPPING_NOT_PROOF"})

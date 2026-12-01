@@ -20,6 +20,11 @@ def summary(root,out):
     from .falsification_v5 import report
     finite=load(root/"contracts"/"MSM_FALSIFICATION_PREFLIGHT.json")
     require(finite==report(),"independent finite falsification preflight differs")
+    from .historical_end_to_end_v8 import capability,PINS
+    from .policy import read
+    policy=read("BENCHMARK_POLICY.json")
+    catalog={"records":[capability(s,t) for s in sorted(PINS) for t in policy["calibration"]+policy["held_out"]],"claims":OPEN}
+    require(load(root/"contracts"/"MSM_HISTORICAL_CAPABILITIES.json")==catalog,"historical capability registry differs")
     folders=[root/"target-0",root/"target-1"];defs=[]
     for f in folders:
         verify(f);q=verify_export(f/"definitions");wrapper=load(f/"MSM_TARGET_PREFLIGHT.json")
@@ -65,7 +70,8 @@ def summary(root,out):
     write(out,{"schema":"OPICA_MSM_PREFLIGHT_V1",**r,"policy_sha256":policy_digest(),"jobs":jobs,
        "types":defs[0]["types"],"definition_graph_sha256":defs[0]["graph_sha256"],"canary_sha256":digest(v),
        "corpus_complete":i["complete"],"corpus_manifest_sha256":i["manifest_sha256"],
-       "corpus_input_transport":i["input_transport"],"finite_falsification_sha256":digest(finite),"implementation_blockers":implementation_blockers(),
+       "corpus_input_transport":i["input_transport"],"finite_falsification_sha256":digest(finite),
+       "historical_capabilities_sha256":digest(catalog),"implementation_blockers":implementation_blockers(),
        "status":"PASS_PREFLIGHT_ONLY","claims":OPEN})
 
 def implementation_blockers():
@@ -82,7 +88,7 @@ def implementation_blockers():
                     for name in read("BENCHMARK_POLICY.json")["reference_systems"] if name!="MSM")
     reasons={"MSM_PROVIDER_GENERATIONS":"INDEPENDENT_WAVE_AUDIT_AUTHORED_NOT_PRODUCTION_QUALIFIED",
              "MSM_FALSIFICATION":"FINITE_CONTROLS_IMPLEMENTED_FULL_SOURCE_MATCHED_REPLAY_OPEN",
-             "MSM_CHECKPOINT_RESUME":"SAME_ATTEMPT_CANDIDATE_RECOVERY_AUTHORED_FULL_LANE_AND_CROSS_ATTEMPT_OPEN"}
+             "MSM_CHECKPOINT_RESUME":"CROSS_ATTEMPT_PROVIDER_FREE_REVALIDATION_AUTHORED_FULL_LANE_AND_ALL_CONTEXTS_QUALIFICATION_OPEN"}
     blockers.extend({"kind":"UNIMPLEMENTED_PRODUCTION_ACCEPTANCE","id":name,"reason":reason}
                     for name,reason in reasons.items())
     return blockers

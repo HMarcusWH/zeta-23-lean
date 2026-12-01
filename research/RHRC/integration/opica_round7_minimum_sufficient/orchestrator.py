@@ -70,7 +70,11 @@ def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,
                     "qualification schedule differs from frozen candidates")
             write(work/"QUALIFICATION_SCHEDULE.json",schedule)
             checkpoint=checkpoint_v4.begin(work,p,schedule,context)
-            previous=checkpoint_v4.validate(resume_from,checkpoint) if resume_from is not None else None
+            previous=None;prior=None
+            if resume_from is not None:
+                old=load(resume_from/"CHECKPOINT_PLAN.json")
+                if old["epoch"]==checkpoint["epoch"]:previous=checkpoint_v4.validate(resume_from,checkpoint)
+                elif not providers:prior=resume_from
             c=schedule["scheduled"];attempted=[];recovered=[]
             for i,x in enumerate(c):
                 if deadline-time.monotonic()<300:
@@ -78,7 +82,10 @@ def execute_target(stage,graph,epoch,target,providers,work,deadline,*,cell=None,
                 restored=checkpoint_v4.recover(previous,work,i,x,p,graph,reference,providers) if previous is not None else None
                 if restored is not None:
                     q,receipt=restored;recovered.append(receipt)
-                else:q=qualify(stage,graph,p,x,providers,work/f"attempt-{i:03d}",deadline,reference)
+                else:
+                    from .checkpoint_v8 import recover as recover_prior
+                    q=recover_prior(prior,work,i,x,p,graph,reference,providers) if prior is not None else None
+                    if q is None:q=qualify(stage,graph,p,x,providers,work/f"attempt-{i:03d}",deadline,reference)
                 if interrupt_after==i+1:raise checkpoint_v4.CheckpointInterrupted("intentional canary interruption after sealed candidate")
                 attempted.append({"candidate":x,"status":q["status"],"receipt_sha256":digest(q),"path":f"attempt-{i:03d}"})
                 if q["status"]=="QUALIFIED_EXACT_PROPOSITION" and chosen is None:
@@ -156,6 +163,9 @@ def lane(stage,result,shared,out,which,archives=(),resume_from=None):
     for k in ("head","tree","compiler","package_lock_sha256","effective_source_digest","run","attempt","definition_sha256"):
         require(e[k]==actual[k],"MSM lane stage differs: "+k)
     out=safe_output(out);deadline=time.monotonic()+remaining(17400)
+    if resume_from is not None and (resume_from.parent/"PRIOR_ATTEMPT_AUTHORIZATION.json").is_file():
+        from .checkpoint_v8 import bind_prior
+        resume_from=bind_prior(resume_from,out,e,which)
     working=out/"working.sqlite";shutil.copyfile(shared/"graph.sqlite",working)
     graph=Graph(working,existing=True);records=[];providers=[]
     try:

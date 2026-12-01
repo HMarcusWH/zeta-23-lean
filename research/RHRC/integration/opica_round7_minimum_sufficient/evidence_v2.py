@@ -67,7 +67,9 @@ def verify_attempts(folder,row,graph=None,reference=None,providers=()):
         if a["status"]=="DEFERRED_CONFIGURED_BUDGET":
             require("path" not in a,"deferred attempt has proof path")
             continue
-        verify_candidate(folder,a,p,graph,reference,providers)
+        q=verify_candidate(folder,a,p,graph,reference,providers)
+        from .checkpoint_v8 import verify_origin
+        verify_origin(folder,a,p,q,providers)
     if row["status"]=="QUALIFIED_EXACT_PROPOSITION":
         require(any(a["status"]==row["status"] and a["path"]==row["qualification_path"]
                     and a["candidate"]==row["selected_candidate"] for a in row["attempts"]),"selected proof not in attempt inventory")
