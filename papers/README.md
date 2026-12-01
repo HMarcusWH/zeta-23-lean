@@ -1,5 +1,22 @@
 # Research manuscripts — archive of 21 November 2026
 
+## Dated manuscript releases
+
+- [29 November 2026](2026-11-29/README.md): revised Papers XXX–XXXIII and
+  new Papers XXXIV–XXXV (six PDFs, [manifest](2026-11-29/MANIFEST.json)).
+  Landed in #331; the exact archived bytes are preserved.
+- [26 November 2026](2026-11-26/README.md): six PDFs and Paper XXXIII
+  in complete Markdown, with [manifest](2026-11-26/MANIFEST.json).
+- 21 November 2026: the original 43-PDF inventory below.
+
+The later archives contain revisions, not necessarily distinct publications.
+The consolidated Short Account, Full Master and Journal Manuscript are not
+yet part of these archives. Read the [current verification state](../docs/CURRENT_STATE.md)
+and [source crosswalk](../docs/RESULTS_AND_FORMALIZATION.md).
+No archived manuscript filename establishes peer review or proof admission.
+
+## Historical 21 November archive
+
 **Scope:** all 43 PDF files directly present in the author's linked Google Drive folder on the archive date (23.39 MB decimal). The PDF byte streams are transferred unchanged to this Git repository. The metadata manifest records each original Drive ID, source URL, byte count and content-addressed Git blob SHA-1.
 
 **Scientific status:** author manuscripts and formal-source-aligned research, not a peer-reviewed RH proof. A `FINAL`, `PROOFREAD`, or `MERGE_VERIFIED` filename denotes a manuscript/workflow label, not independent refereeing. Formal claims must be checked against the exact Lean declaration, hypotheses, pinned commit and actual CI receipts. Paper-level derivations and conditional statements are distinct from fully checked formal theorems.

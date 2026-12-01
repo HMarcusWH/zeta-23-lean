@@ -1,0 +1,71 @@
+{
+  "schema": "OPICA_MSM_HISTORICAL_TARGET_SUCCESSOR_V1",
+  "original_target_count": 12,
+  "targets": [
+    {
+      "id": "msm-path-d-pole-neutral-contact",
+      "root": "OPICAMSM.ResearchTargets.modern_D_pole_neutral_joint_cap",
+      "module": "R7Prop_MSM_modern_D_pole_neutral_joint_cap",
+      "kind": "value",
+      "objective": "source-bound-open-joint-index-cap",
+      "terminal_candidate": true,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.modern_D_pole_neutral_joint_cap",
+      "exclude_suppliers": [
+        "Zeta23.OPICARound4.no_off_line_zero_of_eventual_native_joint_index",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true
+    }
+  ],
+  "proposition_modules": {
+    "R7Prop_MSM_modern_D_pole_neutral_joint_cap": {
+      "root": "OPICAMSM.ResearchTargets.modern_D_pole_neutral_joint_cap",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_modern_D_pole_neutral_joint_cap.lean"
+    }
+  },
+  "lead_assignments": {
+    "modern-D": "msm-path-d-pole-neutral-contact"
+  },
+  "source_anchors": [
+    {
+      "id": "H13",
+      "path": "research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json",
+      "obligation": "D3_NATIVE_JOINT_INDEX",
+      "declaration": "Zeta23.OPICARound4.EventualNativeJointNegativeIndexCap",
+      "authority": "OPEN_RESEARCH_PROPOSITION_ONLY"
+    }
+  ],
+  "remaining_unassigned": [
+    "B-batch-local-reconstruction",
+    "R004"
+  ],
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  }
+}

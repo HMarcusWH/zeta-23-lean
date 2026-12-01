@@ -1,0 +1,177 @@
+{
+  "schema": "ROUND7_COMPLETION_V10_SCOPE",
+  "base": "e6cf01dc22f1eb93aa00176a295e0416160790c9",
+  "base_tree": "de2e98aa2916828f44827e3a470445b916265662",
+  "authored": "93f290857202f4abad225176f470e0afa88dadd1",
+  "authored_tree": "cb3198ee81aa80a40dc5399416e2cc7cb859edf7",
+  "added": {
+    "research/RHRC/integration/opica_round7_unified_compression/MANDATORY_SCOPE.json": [
+      "100644",
+      "blob",
+      "d51cb4118edd2aca9f682b76731499a93acfeba9"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/cut_frontier.py": [
+      "100644",
+      "blob",
+      "0f209a85e3f3be7e9683b57745316576da31e68a"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/durable_archive.py": [
+      "100644",
+      "blob",
+      "fc6eb2c63cce049409fbd787fd6a3141d27a92ae"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/final_review.py": [
+      "100644",
+      "blob",
+      "65add401118629c49d171de47efce6967d0c6530"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/generation_assurance.py": [
+      "100644",
+      "blob",
+      "275f876b6876c0971f892c535ce570d7a744e72b"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/qualification_audit.py": [
+      "100644",
+      "blob",
+      "2a7d3f9e22a83eacd4aeb84a13d339da9cf3e195"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/scientific_controls.py": [
+      "100644",
+      "blob",
+      "4bb45b8017fd7d238586f46fb0fb23ce1f3550be"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/scope_contract.py": [
+      "100644",
+      "blob",
+      "1d7548096cc9115d86ae532f64c0d11f5dad13de"
+    ]
+  },
+  "edited": {
+    ".github/workflows/opica-round7-unified-compression.yml": [
+      "100644",
+      "blob",
+      "1341fe5384d4740b67b0d43e8dbd8152261f18b3"
+    ],
+    "research/RHRC/graph/FILE_CLASSES.json": [
+      "100644",
+      "blob",
+      "ad291087ad2018284e01c2c459cec9f484ad5a41"
+    ],
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py": [
+      "100644",
+      "blob",
+      "2da5f8d3a24f1b7c80347b8143f1ab21dd05a1d3"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/ACCEPTANCE.json": [
+      "100644",
+      "blob",
+      "bdd3ceea6dafc35a3d6ec0689cc7e8e3ea79d945"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/BUILD_CONTRACT.json": [
+      "100644",
+      "blob",
+      "52bc6e10d29d31151e7678361afd2fcddf26aece"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/PROFILE.json": [
+      "100644",
+      "blob",
+      "25395354f6064dadaf4e677167ba34246f55ea6c"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/README.md": [
+      "100644",
+      "blob",
+      "f119b0eded9b415f955e5eedc1b83fdc3ab8ffeb"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/SEARCH_BUDGETS.json": [
+      "100644",
+      "blob",
+      "332a8057ab5bfd8095231aeb166ef7b381f1df6f"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/acceptance.py": [
+      "100644",
+      "blob",
+      "a6d887d18f6ed5d81125992cde73a993d29faf58"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/alternate.py": [
+      "100644",
+      "blob",
+      "fd39ea061d83c7cbd3fde883c2f315cfa2cb87cd"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/campaign.py": [
+      "100644",
+      "blob",
+      "1e846523ebd10f99f77d8af14f3fca86f5372fdb"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/canonical_intake.py": [
+      "100644",
+      "blob",
+      "10757765d416134c779e526fbfac47338e630455"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/compiler_export.py": [
+      "100644",
+      "blob",
+      "b76f053f134a4c21158129d373bc37ad6f54c4a0"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/gate_receipts.py": [
+      "100644",
+      "blob",
+      "bc860c2edda1e079aec879db9b22f8c1137ce8d3"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/generation_controller.py": [
+      "100644",
+      "blob",
+      "38c2cce8e449a1ab9dd6f0713b548fb5385fbf7a"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/graph_capsule.py": [
+      "100644",
+      "blob",
+      "aae0f1d7f3419209d3475b17def929d24e3df673"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/harvest.py": [
+      "100644",
+      "blob",
+      "96bfa3e0829a98a69891837d4d93e0f83f6a838b"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/launch_guard.py": [
+      "100644",
+      "blob",
+      "6c9c929e37957cb19f64fa816b8a2704d2917b9a"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/legacy_harvest.py": [
+      "100644",
+      "blob",
+      "eb32828dcc607c91ad9827527f5931e4262b6f09"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/pipeline_canary.py": [
+      "100644",
+      "blob",
+      "76cffbcb9a4bb4eb352075510e3b546227a28dd6"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/provider_registry.py": [
+      "100644",
+      "blob",
+      "68464ffd3df6ea263f1132832d04d5a1d0252919"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/research_products.py": [
+      "100644",
+      "blob",
+      "dfa59b06ff8a4c26123757494ac58bf8ba157c6e"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/research_report.py": [
+      "100644",
+      "blob",
+      "da419821bb2d74eaded743e60b9f62fb5639dffe"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/retrieval.py": [
+      "100644",
+      "blob",
+      "c0b2583f4a7a6cb74b54ace77d9c68125525fb57"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/test_round7.py": [
+      "100644",
+      "blob",
+      "be8fd4c931cb7543d5e8f052156d2634d83e9cfc"
+    ]
+  },
+  "validator_template_blob": "17fbfe17be5c7472753a9cda3340f36b755fd584"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "OPICA_MSM_BUILD_CONTRACT_V1",
+  "source_policy": "ROUND7_MINIMUM_SUFFICIENT_V1_SCOPE",
+  "base": "d52df865885364e4bf600a32db618e9f573df4b5",
+  "base_tree": "a109b1fd57d1d8d0d89712620071fc562061f66e",
+  "shared_workflow": ".github/workflows/opica-round7-unified-compression.yml",
+  "preflight": [
+    "msm-contracts",
+    "msm-intake",
+    "msm-target-preflight",
+    "msm-canary",
+    "msm-canary-summary"
+  ],
+  "launch_ref": "run/opica-r7-{sha}",
+  "exact_head": true,
+  "primary_s1": 5,
+  "initial_goal_bodies": 12,
+  "ablation_cells": 120,
+  "original_direct_required": false,
+  "products": [
+    "MSM_HISTORICAL_MATH_INVENTORY.jsonl",
+    "MSM_SOURCE_CROSSWALK.jsonl",
+    "MSM_MINIMAL_SUFFICIENT_INTERFACES.json",
+    "MSM_S1_RESEARCH_CONTRACT.json",
+    "MSM_ARITHMETIC_ABLATION.json",
+    "MSM_PROOF_PARETO_FRONTIER.json",
+    "MSM_RECURSIVE_IMPROVEMENT_BENCHMARK.json",
+    "MSM_ENGINE_EXTRACTION_MANIFEST.json",
+    "MSM_FALSIFICATION_LEDGER.json",
+    "MSM_WORK_LEDGER.jsonl",
+    "MSM_ACCEPTANCE.json",
+    "MSM_HANDOVER.md"
+  ],
+  "claim": "RH_OPEN"
+}

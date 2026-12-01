@@ -1152,14 +1152,17 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
                     native.get('log_sha256')==hashed(folder+source+'.log'),'Independent atlas batch raw binding differs')
         return
     gate=Path(repo)/'research/RHRC/integration/opica_round4/math_gate.py'
-    require(report.get('schema')=='OPICA_MATHEMATICAL_SUPPORT_QUALIFICATION_V1' and
+    require(report.get('schema') in {'OPICA_MATHEMATICAL_SUPPORT_QUALIFICATION_V1','OPICA_MATHEMATICAL_SUPPORT_QUALIFICATION_V2'} and
             report.get('status')=='PASS_MATHEMATICAL_SUPPORT' and report.get('gate_sha256')==file_hash(gate) and
             report.get('worker_config_sha256')==hashed(prefix+'worker-config.json') and
             report.get('native_result_sha256')==hashed(prefix+'native/result.json'),
             'Independent mathematical qualification binding differs')
     native_result=read(prefix+'native/result.json');worker=read(prefix+'worker-config.json')
     math_modules=q.current_math_modules(repo)
-    require(report.get('native_result')==native_result and native_result.get('worker')==worker and
+    binding_ok=(report.get('native_result')==native_result if report['schema'].endswith('_V1') else
+        report.get('native_result_binding')=={'path':'native/result.json','module_count':native_result['module_count'],
+            'declaration_count':native_result['declaration_count'],'semantic_mutation_count':native_result['semantic_mutation_count']})
+    require(binding_ok and native_result.get('worker')==worker and
             worker.get('production') is True and native_result.get('status')=='PASS' and
             native_result.get('execution_mode')=='PRODUCTION_ISOLATED' and
             native_result.get('authority')=='CURRENT_SOURCE_ISOLATED_NATIVE_SUPPORT' and

@@ -1,0 +1,743 @@
+{
+  "schema": "OPICA_MSM_TARGET_POLICY_V1",
+  "targets": [
+    {
+      "id": "s1-bad-weight-summable",
+      "root": "OPICAMSM.ResearchTargets.bad_weight_summable",
+      "module": "R7Prop_MSM_bad_weight_summable",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.bad_weight_summable",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "s1-population-selection",
+      "root": "OPICAMSM.ResearchTargets.population_selection",
+      "module": "R7Prop_MSM_population_selection",
+      "kind": "value",
+      "objective": "new-conditional",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [
+        "s1-bad-weight-summable"
+      ],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.population_selection",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "s1-quantitative-confinement",
+      "root": "OPICAMSM.ResearchTargets.quantitative_confinement",
+      "module": "R7Prop_MSM_quantitative_confinement",
+      "kind": "value",
+      "objective": "new-conditional",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [
+        "s1-population-selection"
+      ],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.quantitative_confinement",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "s1-conditional-closure",
+      "root": "OPICAMSM.ResearchTargets.conditional_closure",
+      "module": "R7Prop_MSM_conditional_closure",
+      "kind": "value",
+      "objective": "terminal-composition",
+      "terminal_candidate": true,
+      "calibration": false,
+      "prerequisites": [
+        "s1-quantitative-confinement"
+      ],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.conditional_closure",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "s1-independent-supplier",
+      "root": "OPICAMSM.ResearchTargets.independent_supplier",
+      "module": "R7Prop_MSM_independent_supplier",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.independent_supplier",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "s1-composed-rh",
+      "root": "OPICAMSM.ResearchTargets.composed_rh",
+      "module": "R7Prop_MSM_composed_rh",
+      "kind": "value",
+      "objective": "terminal-composition",
+      "terminal_candidate": true,
+      "calibration": false,
+      "prerequisites": [
+        "s1-conditional-closure",
+        "s1-independent-supplier"
+      ],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.composed_rh",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "calibration-existing-supplier",
+      "root": "OPICAMSM.ResearchTargets.calibration_existing_supplier",
+      "module": "R7Prop_MSM_calibration_existing_supplier",
+      "kind": "value",
+      "objective": "calibration-existing-supplier",
+      "terminal_candidate": false,
+      "calibration": true,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.calibration_existing_supplier",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": true
+    },
+    {
+      "id": "msm-mean-slope-spread",
+      "root": "OPICAMSM.ResearchTargets.mean_slope_spread",
+      "module": "R7Prop_MSM_mean_slope_spread",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.mean_slope_spread",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true
+    },
+    {
+      "id": "msm-sharp-rank-three-trace",
+      "root": "OPICAMSM.ResearchTargets.sharp_rank_three_trace",
+      "module": "R7Prop_MSM_sharp_rank_three_trace",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.sharp_rank_three_trace",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true
+    },
+    {
+      "id": "msm-minimal-growing-host",
+      "root": "OPICAMSM.ResearchTargets.minimal_growing_host",
+      "module": "R7Prop_MSM_minimal_growing_host",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.minimal_growing_host",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true
+    },
+    {
+      "id": "msm-common-integer-gcd",
+      "root": "OPICAMSM.ResearchTargets.common_integer_gcd",
+      "module": "R7Prop_MSM_common_integer_gcd",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.common_integer_gcd",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true
+    },
+    {
+      "id": "msm-minimal-spectral-transport",
+      "root": "OPICAMSM.ResearchTargets.minimal_spectral_transport",
+      "module": "R7Prop_MSM_minimal_spectral_transport",
+      "kind": "value",
+      "objective": "new-proposition",
+      "terminal_candidate": false,
+      "calibration": false,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.ResearchTargets.minimal_spectral_transport",
+      "exclude_suppliers": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "required_denials": [
+        "Zeta23Arithmetic.Principal.principal_fixed_strip",
+        "Zeta23Arithmetic.Principal.principal_weighted_upper",
+        "Zeta23Arithmetic.Principal.weighted_upper_at",
+        "eventually_primeError_le_rpow",
+        "star_inequality",
+        "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+        "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+        "Zeta23.RHReference.NativeDirect.native_literal_windows",
+        "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+        "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+      ],
+      "generic": true,
+      "mandatory": true
+    }
+  ],
+  "proposition_modules": {
+    "R7Prop_MSM_bad_weight_summable": {
+      "name": "R7Prop_MSM_bad_weight_summable",
+      "root": "OPICAMSM.ResearchTargets.bad_weight_summable",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_bad_weight_summable.lean",
+      "imports": [
+        "R7MSM_S1Definitions"
+      ]
+    },
+    "R7Prop_MSM_population_selection": {
+      "name": "R7Prop_MSM_population_selection",
+      "root": "OPICAMSM.ResearchTargets.population_selection",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_population_selection.lean",
+      "imports": [
+        "R7MSM_S1Definitions"
+      ]
+    },
+    "R7Prop_MSM_quantitative_confinement": {
+      "name": "R7Prop_MSM_quantitative_confinement",
+      "root": "OPICAMSM.ResearchTargets.quantitative_confinement",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_quantitative_confinement.lean",
+      "imports": [
+        "R7MSM_S1Definitions"
+      ]
+    },
+    "R7Prop_MSM_conditional_closure": {
+      "name": "R7Prop_MSM_conditional_closure",
+      "root": "OPICAMSM.ResearchTargets.conditional_closure",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_conditional_closure.lean",
+      "imports": [
+        "R7MSM_S1Definitions"
+      ]
+    },
+    "R7Prop_MSM_independent_supplier": {
+      "name": "R7Prop_MSM_independent_supplier",
+      "root": "OPICAMSM.ResearchTargets.independent_supplier",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_independent_supplier.lean",
+      "imports": [
+        "R7MSM_S1Definitions"
+      ]
+    },
+    "R7Prop_MSM_composed_rh": {
+      "name": "R7Prop_MSM_composed_rh",
+      "root": "OPICAMSM.ResearchTargets.composed_rh",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_composed_rh.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "R7Prop_MSM_calibration_existing_supplier": {
+      "name": "R7Prop_MSM_calibration_existing_supplier",
+      "root": "OPICAMSM.ResearchTargets.calibration_existing_supplier",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_calibration_existing_supplier.lean",
+      "imports": [
+        "R7MSM_S1Definitions"
+      ]
+    },
+    "R7Prop_MSM_mean_slope_spread": {
+      "name": "R7Prop_MSM_mean_slope_spread",
+      "root": "OPICAMSM.ResearchTargets.mean_slope_spread",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_mean_slope_spread.lean",
+      "imports": [
+        "R7MSM_GenericDefinitions"
+      ]
+    },
+    "R7Prop_MSM_sharp_rank_three_trace": {
+      "name": "R7Prop_MSM_sharp_rank_three_trace",
+      "root": "OPICAMSM.ResearchTargets.sharp_rank_three_trace",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_sharp_rank_three_trace.lean",
+      "imports": [
+        "R7MSM_GenericDefinitions"
+      ]
+    },
+    "R7Prop_MSM_minimal_growing_host": {
+      "name": "R7Prop_MSM_minimal_growing_host",
+      "root": "OPICAMSM.ResearchTargets.minimal_growing_host",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_minimal_growing_host.lean",
+      "imports": [
+        "R7MSM_GenericDefinitions"
+      ]
+    },
+    "R7Prop_MSM_common_integer_gcd": {
+      "name": "R7Prop_MSM_common_integer_gcd",
+      "root": "OPICAMSM.ResearchTargets.common_integer_gcd",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_common_integer_gcd.lean",
+      "imports": [
+        "R7MSM_GenericDefinitions"
+      ]
+    },
+    "R7Prop_MSM_minimal_spectral_transport": {
+      "name": "R7Prop_MSM_minimal_spectral_transport",
+      "root": "OPICAMSM.ResearchTargets.minimal_spectral_transport",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_minimal_spectral_transport.lean",
+      "imports": [
+        "R7MSM_GenericDefinitions"
+      ]
+    }
+  },
+  "shared_definitions": [
+    "R7MSM_S1Definitions",
+    "R7MSM_GenericDefinitions"
+  ],
+  "forbidden_exact": [
+    "riemannHypothesis",
+    "New.grh",
+    "New.zeros_on_line",
+    "New.zeta_zeros_on_line",
+    "Zeta23Arithmetic.New.grh",
+    "Zeta23Arithmetic.New.zeros_on_line",
+    "Zeta23Arithmetic.New.zeta_zeros_on_line",
+    "sorryAx",
+    "Zeta23.RHReference.riemannHypothesis_native_direct_windows",
+    "Zeta23.RHReference.riemannHypothesis_native_direct_displacement",
+    "Zeta23.RHReference.riemannHypothesis_native_weighted_displacement",
+    "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate",
+    "Zeta23.RHReference.riemannHypothesis_compact_windows",
+    "Zeta23.RHReference.riemannHypothesis_compact_displacement"
+  ],
+  "forbidden_prefixes": [
+    "Zeta23.RHReference.riemannHypothesis_",
+    "Zeta23.OPICARound4.ArithmeticFrontier.riemannHypothesis_iff_",
+    "UpperTheory.",
+    "OPICATerminalSupplier.",
+    "OPICAMSM.Controls."
+  ],
+  "strict_independence": [
+    "Zeta23Arithmetic.Principal.principal_fixed_strip",
+    "Zeta23Arithmetic.Principal.principal_weighted_upper",
+    "Zeta23Arithmetic.Principal.weighted_upper_at",
+    "eventually_primeError_le_rpow",
+    "star_inequality",
+    "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+    "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+    "Zeta23.RHReference.NativeDirect.native_literal_windows",
+    "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+    "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower"
+  ],
+  "base_terminal_count": 6,
+  "mandatory_s1": [
+    "s1-bad-weight-summable",
+    "s1-population-selection",
+    "s1-quantitative-confinement",
+    "s1-conditional-closure",
+    "s1-independent-supplier"
+  ],
+  "composition": "s1-composed-rh",
+  "calibration": "calibration-existing-supplier",
+  "status": "REVIEWED_SOURCE_TARGETS_AWAIT_COMPILER",
+  "canary_targets": [
+    {
+      "id": "msm-canary-supplier",
+      "root": "OPICAMSM.Canary.supplier",
+      "module": "R7Prop_MSM_canary_supplier",
+      "kind": "value",
+      "objective": "calibration-only",
+      "terminal_candidate": false,
+      "calibration": true,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.Canary.supplier",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": false
+    },
+    {
+      "id": "msm-canary-consumer",
+      "root": "OPICAMSM.Canary.consumer",
+      "module": "R7Prop_MSM_canary_consumer",
+      "kind": "value",
+      "objective": "calibration-only",
+      "terminal_candidate": false,
+      "calibration": true,
+      "prerequisites": [],
+      "exclude_supplier": "OPICAMSM.Canary.consumer",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": false
+    },
+    {
+      "id": "msm-canary-composed",
+      "root": "OPICAMSM.Canary.composed",
+      "module": "R7Prop_MSM_canary_composed",
+      "kind": "value",
+      "objective": "calibration-only",
+      "terminal_candidate": true,
+      "calibration": true,
+      "prerequisites": [
+        "msm-canary-supplier",
+        "msm-canary-consumer"
+      ],
+      "exclude_supplier": "OPICAMSM.Canary.composed",
+      "exclude_suppliers": [],
+      "required_denials": [],
+      "generic": false,
+      "mandatory": false
+    }
+  ],
+  "canary_modules": {
+    "R7Prop_MSM_canary_supplier": {
+      "name": "R7Prop_MSM_canary_supplier",
+      "root": "OPICAMSM.Canary.supplier",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_supplier.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "R7Prop_MSM_canary_consumer": {
+      "name": "R7Prop_MSM_canary_consumer",
+      "root": "OPICAMSM.Canary.consumer",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_consumer.lean",
+      "imports": [
+        "R7Prop_MSM_canary_supplier"
+      ]
+    },
+    "R7Prop_MSM_canary_composed": {
+      "name": "R7Prop_MSM_canary_composed",
+      "root": "OPICAMSM.Canary.composed",
+      "path": "verification/opica-round7-minimum-sufficient/R7Prop_MSM_canary_composed.lean",
+      "imports": [
+        "R7Prop_MSM_canary_consumer"
+      ]
+    }
+  },
+  "sealed_support_scripts": {
+    "s1-bad-weight-summable": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-bad-weight-summable.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-population-selection": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-population-selection.lean.txt",
+      "prerequisites": [
+        "s1-bad-weight-summable"
+      ],
+      "tokens": [
+        "P1"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-quantitative-confinement": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-quantitative-confinement.lean.txt",
+      "prerequisites": [
+        "s1-population-selection"
+      ],
+      "tokens": [
+        "P2"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-conditional-closure": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-conditional-closure.lean.txt",
+      "prerequisites": [
+        "s1-quantitative-confinement"
+      ],
+      "tokens": [
+        "P3"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "s1-composed-rh": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/s1-composed-rh.lean.txt",
+      "prerequisites": [
+        "s1-conditional-closure",
+        "s1-independent-supplier"
+      ],
+      "tokens": [
+        "P4",
+        "P5"
+      ],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "msm-minimal-growing-host": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-minimal-growing-host.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "SEALED_CANDIDATE_REQUIRES_ACTUAL_KERNEL_CHECKS"
+    },
+    "msm-canary-supplier": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-canary-supplier.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "CANARY_ONLY"
+    },
+    "msm-canary-consumer": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-canary-consumer.lean.txt",
+      "prerequisites": [],
+      "tokens": [],
+      "status": "CANARY_ONLY"
+    },
+    "msm-canary-composed": {
+      "path": "verification/opica-round7-minimum-sufficient/proofs/msm-canary-composed.lean.txt",
+      "prerequisites": [
+        "msm-canary-supplier",
+        "msm-canary-consumer"
+      ],
+      "tokens": [
+        "SUPPLIER",
+        "CONSUMER"
+      ],
+      "status": "CANARY_ONLY"
+    }
+  },
+  "canary_definitions": [
+    "R7MSM_Controls"
+  ]
+}

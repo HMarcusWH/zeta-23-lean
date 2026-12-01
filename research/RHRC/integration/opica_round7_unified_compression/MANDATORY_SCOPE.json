@@ -1,0 +1,38 @@
+{
+  "schema": "OPICA_R10_MANDATORY_SCOPE_V1",
+  "mandatory_families": [
+    "Zeta23",
+    "Zeta23Arithmetic"
+  ],
+  "excluded_modules": [
+    "Zeta23.RHReference.DirectDisplacementAdapter",
+    "Zeta23.RHReference.DirectWindowAdapter",
+    "Zeta23.RHReference.DirectWindowSource",
+    "Zeta23WindowArithmetic.PrincipalNormalization",
+    "Zeta23WindowArithmetic.PrincipalWindowSupply",
+    "Zeta23WindowArithmetic.ProvedInputs",
+    "Zeta23WindowArithmetic.WindowExtraction"
+  ],
+  "external_module_prefixes": [
+    "Development.",
+    "Formalism.",
+    "GroundTheoryFields.",
+    "UpperTheory.",
+    "GlobalTheory."
+  ],
+  "principal_roots": [
+    "P1",
+    "P2",
+    "P3",
+    "D3",
+    "F2",
+    "F3"
+  ],
+  "optional_epoch": "original-direct",
+  "optional_workflows": [
+    ".github/workflows/direct-arithmetic-window-review.yml",
+    ".github/workflows/direct-displacement-review.yml"
+  ],
+  "policy": "PRESERVE_OPTIONAL_SOURCE_AND_RECEIPTS_WITHOUT_IMPORT_OR_MANDATORY_EXECUTION",
+  "RH": "OPEN"
+}

@@ -1,0 +1,397 @@
+{
+  "schema": "OPICA_R7_ROOTS_V1",
+  "roots": [
+    {
+      "id": "N5",
+      "declaration": "Zeta23.OPICATerminal.Weighted.exists_weighted_energy_growth",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.WeightedGrowth",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "N6",
+      "declaration": "Zeta23.OPICATerminal.Weighted.weightedEnergy_eventual_upper",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.WeightedArithmeticUpper",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "N10",
+      "declaration": "Zeta23.OPICATerminal.LiteralRampBound.literal_ramp_abs_le_displacement",
+      "module": "Zeta23.OPICATerminal.Analytic.LiteralRampBound.DisplacementBound",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "N11",
+      "declaration": "Zeta23.RHReference.NativeDirect.literal_ramp_cube_le_weighted_energy",
+      "module": "Zeta23.RHReference.NativeDirect.RateTransfer",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "N12-upper",
+      "declaration": "Zeta23.RHReference.NativeDirect.native_literal_eventual_abs_upper",
+      "module": "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "N12-windows",
+      "declaration": "Zeta23.RHReference.NativeDirect.native_literal_windows",
+      "module": "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "role": "SUPPLIER",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "N12-energy",
+      "declaration": "Zeta23.RHReference.NativeDirect.native_literal_energy_subpower",
+      "module": "Zeta23.RHReference.NativeDirect.WindowSupply",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "P2",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_native_direct_windows",
+      "module": "Zeta23.RHReference.NativeDirectWindowAdapter",
+      "role": "TERMINAL",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "P3",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_native_direct_displacement",
+      "module": "Zeta23.RHReference.NativeDirectDisplacementAdapter",
+      "role": "TERMINAL",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "D3",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_native_weighted_displacement",
+      "module": "Zeta23.RHReference.NativeWeightedDisplacementAdapter",
+      "role": "TERMINAL",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "P1",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate",
+      "module": "Zeta23.RHReference.CompactEnergyAdapter",
+      "role": "TERMINAL",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "F2",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_compact_windows",
+      "module": "Zeta23.RHReference.CompactWindowAdapter",
+      "role": "TERMINAL",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "F3",
+      "declaration": "Zeta23.RHReference.riemannHypothesis_compact_displacement",
+      "module": "Zeta23.RHReference.CompactDisplacementAdapter",
+      "role": "TERMINAL",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "D3-growth",
+      "declaration": "Zeta23.RHReference.displacement_le_of_all_weighted_cofinal_upper",
+      "module": "Zeta23.RHReference.NativeWeightedDisplacementAdapter",
+      "role": "CLOSED_SUPPORT",
+      "source": "native-three-proof"
+    },
+    {
+      "id": "G01",
+      "declaration": "Zeta23.OPICATerminal.generalPositiveWindowEnergy_quadratic",
+      "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G02",
+      "declaration": "Zeta23.OPICATerminal.general_positive_energy_window_one",
+      "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G03",
+      "declaration": "Zeta23.OPICATerminal.general_positive_energy_window_holder",
+      "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G04",
+      "declaration": "Zeta23.OPICATerminal.shifted_windowHypU_of_cofinal_general_energy",
+      "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergyWindow",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G05",
+      "declaration": "Zeta23.OPICATerminal.Weighted.eventual_general_weighted_energy_growth_of_right_zero",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G06",
+      "declaration": "Zeta23.OPICATerminal.Weighted.exists_fixed_twist_general_weighted_energy_growth_of_right_zero",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G07",
+      "declaration": "Zeta23.OPICATerminal.Weighted.exists_general_weighted_energy_growth",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G08",
+      "declaration": "Zeta23.OPICATerminal.Weighted.displacement_le_of_all_cofinal_general_weighted_upper",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G09",
+      "declaration": "Zeta23.OPICATerminal.Weighted.regional_abs_re_sub_half_le_of_cofinal_general_weighted_upper",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G10",
+      "declaration": "Zeta23.OPICATerminal.Weighted.exists_one_allowed_prime_growth_on_finite_zero_population",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G11",
+      "declaration": "Zeta23.OPICATerminal.Weighted.displacement_eq_zero_of_general_weighted_upper_sequence",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.RegionalDisplacement",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G12",
+      "declaration": "Zeta23.OPICATerminal.Weighted.general_positive_energy_le_of_pointwise_upper",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G13",
+      "declaration": "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_eventual_upper",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedArithmeticUpper",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G14",
+      "declaration": "Zeta23.OPICATerminal.LiteralRampBound.exponentialRampTest_eq_half_autocorrelation",
+      "module": "Zeta23.OPICATerminal.Analytic.LiteralRampBound.ExponentialAutocorrelation",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G15",
+      "declaration": "Zeta23.RHReference.NativeDirect.eventually_displacement_power_bound",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G16",
+      "declaration": "Zeta23.RHReference.NativeDirect.cofinal_abs_upper_windows_of_rate_transfer",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G17",
+      "declaration": "Zeta23.RHReference.NativeDirect.exists_eventually_literal_rate_transfer",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G18",
+      "declaration": "Zeta23.OPICATerminal.Weighted.generalWeightedEnergy_two_three_halves",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.GeneralWeightedGrowth",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G19",
+      "declaration": "Zeta23.RHReference.NativeDirect.exists_eventually_literal_power_le_weighted_energy",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G20",
+      "declaration": "Zeta23.RHReference.NativeDirect.literal_ramp_cube_le_weighted_energy_via_general_rate_transfer",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G21",
+      "declaration": "Zeta23.RHReference.NativeDirect.literal_abs_upper_on_weighted_power_window_of_rate_transfer",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G22",
+      "declaration": "Zeta23.RHReference.NativeDirect.cofinal_literal_abs_upper_windows_of_weighted_rate_transfer",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G23",
+      "declaration": "Zeta23.OPICATerminal.Weighted.coe_displacement_mul_le_weightedEnergyGrowthInvariant",
+      "module": "Zeta23.OPICATerminal.Analytic.Weighted.WeightedEnergyInvariant",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G24",
+      "declaration": "Zeta23.OPICATerminal.generalPositiveWindowEnergy_power_model",
+      "module": "Zeta23.OPICATerminal.Analytic.GeneralPositiveEnergySharpness",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G25",
+      "declaration": "Zeta23.RHReference.NativeDirect.generalizedNativeLiteralWindows",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedWindowSupply",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G26",
+      "declaration": "Zeta23.RHReference.NativeDirect.exists_fixed_twist_eventually_literal_rate_transfer",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "G27",
+      "declaration": "Zeta23.RHReference.NativeDirect.exists_uniform_literal_rate_transfer_constant",
+      "module": "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer",
+      "role": "GENERALIZED",
+      "source": "master-paper"
+    },
+    {
+      "id": "R7-principal-upper",
+      "declaration": "Zeta23Arithmetic.Principal.principal_weighted_upper",
+      "module": "Zeta23Arithmetic.NativePrincipal",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-weighted-upper-at",
+      "declaration": "Zeta23Arithmetic.Principal.weighted_upper_at",
+      "module": "Zeta23Arithmetic.NativePrincipal",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-prime-error-upper",
+      "declaration": "eventually_primeError_le_rpow",
+      "module": "Zeta23Arithmetic.New.ArithmeticOnly",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-star-lower",
+      "declaration": "star_inequality",
+      "module": "Zeta23Arithmetic.New.ArithmeticOnly",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-short-covolume",
+      "declaration": "Data.exists_family_covolumeSq_le",
+      "module": "Zeta23Arithmetic.New.Endgame.LongForms",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-long-covolume",
+      "declaration": "Data.integral_forms_long",
+      "module": "Zeta23Arithmetic.New.Endgame.LongForms",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-height-per-row",
+      "declaration": "Data.heightPerRow_le",
+      "module": "Zeta23Arithmetic.New.Endgame.ShortAndEnough",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-polar-window",
+      "declaration": "IsPolar.exists_window_sub_mul_le",
+      "module": "Zeta23Arithmetic.New.Endgame.OneSidedCriterion",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-one-sided-criterion",
+      "declaration": "entireL_ne_zero_of_primeError_le",
+      "module": "Zeta23Arithmetic.New.Endgame.OneSidedCriterion",
+      "role": "RESEARCH_BASELINE",
+      "source": "attributed-arithmetic"
+    },
+    {
+      "id": "R7-r001-bounded-profile",
+      "declaration": "Zeta23.ExceptionalZero.subexponential_of_bounded",
+      "module": "Zeta23.ExceptionalZero.ArithmeticReduction",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-r002-transverse",
+      "declaration": "Zeta23.ExceptionalZero.dotProduct_pairBlock_orthoWitness_neg",
+      "module": "Zeta23.ExceptionalZero.ProbeGramNegativity",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-r003-native-floor",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.evenFixedRateMomentSliceBound_of_zeroStrip",
+      "module": "Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-path-b-window",
+      "declaration": "Zeta23.OPICARound2.nativeWindowEnergy_le_damped_total",
+      "module": "Zeta23.OPICARound2.NativeCuts",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-path-c-descent",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.evenFixedRateMomentSliceBound_of_delayDescent",
+      "module": "Zeta23.OPICARound4.ArithmeticFrontier.ZeroFreeFloor",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    },
+    {
+      "id": "R7-round6-native-transfer",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer.native_raw_energy_upper",
+      "module": "Zeta23.OPICARound6.PrimeFactorPaths.NativeFullTransfer",
+      "role": "RESEARCH_BASELINE",
+      "source": "native-historical"
+    }
+  ]
+}

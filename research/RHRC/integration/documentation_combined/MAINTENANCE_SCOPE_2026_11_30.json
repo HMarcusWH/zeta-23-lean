@@ -1,0 +1,16 @@
+{
+  "schema": "RHRC_POST331_MAINTENANCE_POLICY_V1",
+  "base": "24895bed922d8a24ed8937c1cac56547260d4ddf",
+  "tree": "8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2",
+  "docs": "494de6b4a43db49878f00f085d3b8ab8c2a639a6",
+  "docs_tree": "58102c5abc73aad6a71b694512af716bee8d49cf",
+  "sha256": {
+    ".github/workflows/documentation.yml": "10050ab840ece3818566edd64117cce8f74bee01f0f6f893c39f640dbe85f3e6",
+    ".github/workflows/native-three-proof-frontier.yml": "8f911ab6fae0b2b64148a69b72caef1af2900a4fa57fe5c05bfe8049b5967d38",
+    "research/RHRC/graph/FILE_CLASSES.json": "a6f5d78e1740b6c1148bc56796c0b3b69b029d1e6d14715bb42a8f3c2c6a4d28",
+    "research/RHRC/integration/documentation_combined/maintenance_relay.py": "c83ed9b5cb07e114347e0ee037a82e169e2aaca54944c17bc8ea35f3f39fc2d9",
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py": "b375376941036f76aa3933439a6906dd399a78bd0891732a05cc7c648810364c",
+    "research/RHRC/integration/documentation_combined/test_maintenance_scope.py": "3c59e9856a00b33471d278b435e310dd5d5c0fb095134b59e849612b20dd1953"
+  },
+  "validator_template_sha256": "e3f25e8d004cf0def08832fb1705d6394eb68a5d17607870c447c967748a8b02"
+}

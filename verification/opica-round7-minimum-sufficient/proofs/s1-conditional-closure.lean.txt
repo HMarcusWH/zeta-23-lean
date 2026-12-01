@@ -1,0 +1,17 @@
+noncomputable section
+open OPICAMSM Zeta23.OPICATerminal Zeta23.ExceptionalZero
+
+theorem @RESULT@ : S1Supplier → RiemannHypothesis := by
+  intro hsupp
+  have hzero : displacement = 0 := by
+    apply le_antisymm ?_ displacement_nonneg
+    by_contra hnot
+    have ht : 0 < displacement := lt_of_not_ge hnot
+    have hdisp := @P3@ displacement ht (hsupp displacement ht)
+    linarith
+  intro s hz htriv hs1
+  have hs : s ∈ zetaZeroConfig.carrier :=
+    isNontrivialZero_of_mathlib_nontrivialZero hz htriv hs1
+  have hb := displacement_bound s hs
+  rw [hzero] at hb
+  exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm hb (abs_nonneg _)))

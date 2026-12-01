@@ -1,0 +1,25 @@
+{
+  "schema": "OPICA_MSM_ACCEPTANCE_V1",
+  "required": [
+    "MSM_SCOPE",
+    "MSM_CORPUS",
+    "MSM_S1_TYPES",
+    "MSM_S1_CAMPAIGN",
+    "MSM_REQUIREMENT_SEARCH",
+    "MSM_HISTORICAL_RECOVERY",
+    "MSM_ABLATION",
+    "MSM_PROVIDER_GENERATIONS",
+    "MSM_BENCHMARK",
+    "MSM_FALSIFICATION",
+    "MSM_EXTRACTION",
+    "MSM_DURABLE_EVIDENCE",
+    "MSM_SCIENTIFIC_HARVEST"
+  ],
+  "base_gate_count": 15,
+  "manual_review_required": true,
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  }
+}

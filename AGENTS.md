@@ -2,9 +2,12 @@
 
 Read [README.md](README.md), [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md),
 [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) and the relevant package contract.
-The research and manuscript baseline is the [21 November 2026 archive](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9).
-This repository's RH attempt, Step 4 and independent closing estimates remain
-OPEN. Documentation work explains the snapshot and does not promote a theorem.
+The active baseline is the [consolidated source and verification state](docs/CURRENT_STATE.md), after #330 and #331. The [21 November 2026 archive](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9) remains a frozen historical reference.
+The checked compact/Perron receipt is revision-bound; native alternative
+terminals require their dedicated qualification. RH, C1 and Step 4 remain
+OPEN under manual admission. Documentation work does not promote a theorem.
+Use the integrated source validator and sealed maintenance successor; do not
+rewrite historical contracts, theorem bodies or generated receipts by hand.
 
 The public source includes the [arithmetic frontier](research/RHRC/integration/opica_round4/arithmetic_frontier/README.md),
 [Round 5 parity bridge](Zeta23/OPICARound5/ParityMomentBridge.lean) and

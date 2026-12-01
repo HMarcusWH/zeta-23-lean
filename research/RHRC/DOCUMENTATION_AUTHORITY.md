@@ -1,6 +1,6 @@
 # Documentation authority and navigation
 
-Use the [README](../../README.md) and [21 November frozen snapshot](../../docs/CURRENT_STATE.md)
+Use the [README](../../README.md) and [consolidated current state](../../docs/CURRENT_STATE.md)
 for repository-wide routing. Read the [agent guide](../../docs/AGENT_GUIDE.md)
 before edits and the [repository map](../../docs/REPOSITORY_MAP.md) for graphs.
 This repository's RH attempt, Step 4 and independent closing premises remain OPEN.
@@ -13,12 +13,14 @@ be proved while its antecedent remains open. The exact declaration, assumptions
 and evidence checkpoint take precedence over a page-level label.
 
 Current source inspection enters through the
-[21 November documentation successor](integration/documentation_2026_11_21/README.md).
-It accounts for the archive commit, pins the exact documentation delta, and
-preserves the original policies, historical renderer blocks and AGENTS tail.
-Its source-only receipt grants no compiler, generated-state or theorem authority.
-Canonical products retain their separate freshness check; original release
-obligations are not replaced by the documentation workflow.
+[integrated source validator](integration/documentation_combined/merge_all_scope.py)
+and its explicit maintenance successor. It authenticates the #330 proof-stack
+merge, #331 archive, sealed maintenance delta and the allowed generated products.
+The [21 November documentation successor](integration/documentation_2026_11_21/README.md)
+remains historical. Original policies, historical renderer blocks, AGENTS tail,
+matching historical compiler shards and frozen products are preserved.
+Source-only receipts grant no compiler, generated-state or theorem authority.
+Canonical freshness and dedicated original release obligations stay separate.
 
 When sources disagree, use this order:
 

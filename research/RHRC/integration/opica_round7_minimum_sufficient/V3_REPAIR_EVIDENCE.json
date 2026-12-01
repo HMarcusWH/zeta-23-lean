@@ -1,0 +1,49 @@
+{
+  "schema": "OPICA_MSM_V3_REPAIR_EVIDENCE_V1",
+  "predecessor": {
+    "head": "fe91d7cdbdd3982fc4b522f1abdfc13581b66b78",
+    "tree": "1df836095d6038b2be6dbb6af863116ce847104e"
+  },
+  "authority": "AUTHORED_PARTIAL_REPAIR_NOT_HOSTED_QUALIFICATION",
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  },
+  "observed": {
+    "old_run": 46458364124,
+    "old_native2_artifact": 15422339875,
+    "old_native2_sha256": "e935a5a85efa32def0ce3ce069d93b8b2af9defc3a044367a2230c4278a6d201",
+    "fresh_run": 46486812180,
+    "fresh_archive_canary_job": 142222038820,
+    "fresh_native_preflight_job": 142222038869,
+    "fresh_msm_canary_job": 142223077873,
+    "fresh_msm_target_jobs": [
+      142223077922,
+      142223077975
+    ],
+    "disposition": "PASS_SCOPE_ONLY_ON_V2_HEAD"
+  },
+  "implemented": [
+    "five proof-body compatibility overlay rows with exact Git preimages and outputs",
+    "unused audit target namespace removed",
+    "compiler target failure diagnostics surfaced",
+    "deterministic qualification schedules and separate retrieval denominator",
+    "reconstructed independent ordinary proof requests and named provider closure graph",
+    "alternate comparator observed elapsed time and trial resource evidence",
+    "independent MSM benchmark measurement reconciliation",
+    "explicit prelaunch blocker inventory"
+  ],
+  "remaining": [
+    "fresh Lean 4.35 compilation and exact type/axiom checks",
+    "mandatory external corpus packet and reviewed mappings",
+    "three missing historical goal contracts and actual requirement search",
+    "216 historical/V9/V10 benchmark replay slots and peak RSS measurement",
+    "full independent exchange-wave and historical falsification consumers",
+    "full authenticated MSM checkpoint/recovery",
+    "canonical regeneration and exact-head qualification",
+    "scientific harvest and durable archive"
+  ],
+  "launch": "NOT_AUTHORIZED",
+  "math": "NO_PRODUCTION_LEAN_SOURCE_CHANGES"
+}

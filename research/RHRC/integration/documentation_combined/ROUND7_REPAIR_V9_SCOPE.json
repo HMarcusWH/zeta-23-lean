@@ -1,0 +1,117 @@
+{
+  "schema": "ROUND7_REPAIR_V9_SCOPE",
+  "base": "db02518dbcd36052854ccc438b9711fbded4fae7",
+  "base_tree": "3f2209718a35ef446c1fb7f0bcb1b0dcf593e5b9",
+  "authored": "aeb1584f20d5c1c4a2ff145c2bc98b4b1ffccb89",
+  "authored_tree": "ecc6155d99c7dc48b699b106bafbe0158b8281be",
+  "added": {
+    "research/RHRC/integration/opica_round7_unified_compression/V9_REPAIR_EVIDENCE.json": [
+      "100644",
+      "blob",
+      "e0f9ccf202728cc92da040ecd081da01a40e51f3"
+    ]
+  },
+  "edited": {
+    ".github/workflows/opica-round7-unified-compression.yml": [
+      "100644",
+      "blob",
+      "68913822f62f3c77897fcbd96fb733923c22c097"
+    ],
+    "research/RHRC/graph/FILE_CLASSES.json": [
+      "100644",
+      "blob",
+      "a15891d77363c8269e31d9c05269432904f99595"
+    ],
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py": [
+      "100644",
+      "blob",
+      "9eed1497bc088d0f8132f2895821eee11209abae"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/BUILD_CONTRACT.json": [
+      "100644",
+      "blob",
+      "aeaf4020306a2c8c50e49037f9f0a4873a0f7677"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/README.md": [
+      "100644",
+      "blob",
+      "97c90355416716c4715e0ed3b524df52af1cba5b"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/acceptance.py": [
+      "100644",
+      "blob",
+      "202a119b7b6827ddae3edd08368de72986295bb5"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/alternate.py": [
+      "100644",
+      "blob",
+      "3b83c02edd624918d14fc7b37fdcf16f4f3d201b"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/alternate_merge.py": [
+      "100644",
+      "blob",
+      "25f50e3934535ace70f4be6c7becccfe4243cb23"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/gate_receipts.py": [
+      "100644",
+      "blob",
+      "f68d5cfa0ec4ea16d03716a10b7730d818436f82"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/generation_controller.py": [
+      "100644",
+      "blob",
+      "fbd13d2275359e81ca4dcf767e3478e8fffbabc8"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/graph_capsule.py": [
+      "100644",
+      "blob",
+      "19b9d76afea2c2492a8c22a1f1d3ae1744110727"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/harvest.py": [
+      "100644",
+      "blob",
+      "fcb734486adb21edab462a2d2b4d66ef7fa1ffd1"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/pipeline_canary.py": [
+      "100644",
+      "blob",
+      "7ab448cbf1e594811049c0aee8206bc9772011c0"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/provider_materialize.py": [
+      "100644",
+      "blob",
+      "4defe7bf2759362519c41870b8c30c65869e3e3a"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/provider_registry.py": [
+      "100644",
+      "blob",
+      "1959c28afc23fa0bfc5fb649e76edfd29d586a25"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/receipt_intake.py": [
+      "100644",
+      "blob",
+      "38c95e2ff09fdd403320486417588e9d1139852c"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/research_products.py": [
+      "100644",
+      "blob",
+      "77e9225a1654b71a071bcd4798523345574e5046"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/research_report.py": [
+      "100644",
+      "blob",
+      "c277ca42963361ef382f9c7d468cd69de6d8a354"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/test_round7.py": [
+      "100644",
+      "blob",
+      "4a809dd9e2ffd575e437f814c82b3b6329099e68"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/transport.py": [
+      "100644",
+      "blob",
+      "e84857bf6b835f22176ba1d5e1661c007be77193"
+    ]
+  },
+  "validator_template_blob": "4b1ef6705ab13395c4ff9c5d3fa12b6f2de0a9f4"
+}

@@ -32,6 +32,11 @@ class ReceiptControls(unittest.TestCase):
             "exact_rh": True, "axioms": ["propext"], "count": 3,
             "complete_structural_edges": True, "direct": refs, "required": refs, "forbidden": [],
         }
+        fixture_contract = {self.root: {"module": self.module, "exact_rh": True,
+            "required": refs, "direct": refs, "forbidden": []}}
+        patcher = patch.object(evidence, "root_contracts", return_value=fixture_contract)
+        self.addCleanup(patcher.stop)
+        patcher.start()
         self.terminal = {"name": self.root, "module": self.module, "type_refs": [],
                          "value_refs": refs, "structural_refs": [refs[0], refs[0]]}
         self.rows = sorted([self.terminal, *[
@@ -66,6 +71,15 @@ class ReceiptControls(unittest.TestCase):
         self.terminal["value_refs"] = []
         with self.assertRaisesRegex(ValueError, "route dependencies"):
             self.check()
+
+    def test_producer_cannot_weaken_required_policy(self):
+        self.record["required"] = []
+        with self.assertRaisesRegex(ValueError, "independent root dependency policy"):
+            self.check()
+
+    def test_duplicate_json_keys_refused(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON"):
+            json.loads('{"name":"one","name":"two"}', object_pairs_hook=evidence.unique_fields)
 
     def test_same_count_missing_structural_dependency(self):
         self.terminal["structural_refs"] = ["Missing.dependency"]

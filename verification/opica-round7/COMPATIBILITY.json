@@ -1,0 +1,59 @@
+{
+  "schema": "OPICA_R7_COMPATIBILITY_V1",
+  "base": "c5e9fdd52b7969f3f7ad6a5392a3845c2aeb1c63",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "rows": [
+    {
+      "path": "Zeta23/OPICAFollowup/RenormalizedCoPoisson.lean",
+      "before": "db457957859a2418b1e0e4836827f132a04b61a8",
+      "after": "a670c6aa92f23f7d7576364f0b29d38aca3f7f9a",
+      "replacements": [
+        {
+          "before": "lemma dilatedCombMeasure_map_neg (t : ℝ) :\r\n    Measure.map (fun x : ℝ => -x) (dilatedCombMeasure t) = dilatedCombMeasure t := by\r\n  unfold dilatedCombMeasure scaledLatticeMeasure\r\n  rw [Measure.map_smul]",
+          "after": "lemma dilatedCombMeasure_map_neg (t : ℝ) :\r\n    Measure.map (fun x : ℝ => -x) (dilatedCombMeasure t) = dilatedCombMeasure t := by\r\n  unfold dilatedCombMeasure scaledLatticeMeasure\r\n  rw [Measure.map_smul]\r\n  swap\r\n  · exact measurable_neg.aemeasurable"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/WeightedMixing.lean",
+      "before": "8ba7500bca0bd98d55a4d3ba701cfe6a2e63692e",
+      "after": "4b77ab80a0f51f36056e7933334e4e65bd87bf6e",
+      "replacements": [
+        {
+          "before": "    Measure.map_dirac, Real.log_exp]",
+          "after": "    Measure.map_dirac, Real.log_exp]\n  exact Real.measurable_log.aemeasurable"
+        },
+        {
+          "before": "  rw [MeasureTheory.dirac_withDensity, Measure.map_smul, Measure.map_dirac]\n",
+          "after": "  rw [MeasureTheory.dirac_withDensity, Measure.map_smul, Measure.map_dirac]\n  exact Real.measurable_log.aemeasurable\n"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/LogFourierSobolev.lean",
+      "before": "2a111657aa7fbddea13a83c2a8d811884a389bac",
+      "after": "f527ab153022b179258ddf31a417bab3b2f32491",
+      "replacements": [
+        {
+          "before": "(memLp_two_iff_integrable_sq_norm (Lp.memLp F).1).mp (Lp.memLp F)",
+          "after": "(memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable F)).mp (Lp.memLp F)"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    },
+    {
+      "path": "Zeta23/OPICAFollowup/NativeSourceTransforms.lean",
+      "before": "2e27c0e970f656903296535b613c4778eda3f3a2",
+      "after": "ef114d298634f2c4a37727394a73cdedbbbe685c",
+      "replacements": [
+        {
+          "before": "      rw [he,logDeriv_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n        (g := h) z (pow_ne_zero _ hzp) hhz (by fun_prop) hhaz.differentiableAt]",
+          "after": "      rw [he]\n      change logDeriv ((fun u : ℂ => (u-p)^analyticOrderNatAt f p) * h) z = _\n      rw [logDeriv_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n        (g := h) z (pow_ne_zero _ hzp) hhz (by fun_prop) hhaz.differentiableAt]"
+        }
+      ],
+      "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+theorem @RESULT@ : RiemannHypothesis := @P4@ @P5@

@@ -1,0 +1,43 @@
+{
+  "schema": "OPICA_R7_ACCEPTANCE_CONTRACT_V2",
+  "required": [
+    "SOURCE_SCOPE",
+    "HISTORICAL_RECEIPTS",
+    "EPOCH_COVERAGE",
+    "COMPILER_GRAPH",
+    "TYPE_ATLAS",
+    "FFBBP_CONTACTS",
+    "OOL_FRONTIER",
+    "SHARED_CORE",
+    "TARGET_FREEZE",
+    "GOVERNED_CAMPAIGN",
+    "INDEPENDENT_QUALIFICATION",
+    "FALSIFICATION",
+    "DURABLE_PRODUCTS",
+    "LEGACY_FRESHNESS",
+    "POST_GREEN_HARVEST"
+  ],
+  "disallowed": [
+    "SKIPPED",
+    "BLOCKED",
+    "MISSING",
+    "STALE",
+    "RESOURCE_EXHAUSTED"
+  ],
+  "no_shorter_chain_is_valid_only_after_campaign": true,
+  "RH": "OPEN",
+  "scope": "REPOSITORY_LOCAL_COMPACT_NATIVE",
+  "epoch_gate": {
+    "mandatory": [
+      "compact-native",
+      "historical-host",
+      "preimport-host"
+    ],
+    "optional": [
+      "original-direct"
+    ],
+    "historical_comparison": "AUTHENTICATED_TYPE_AND_DIRECT_EDGE_COMPARISON_WITH_EXPLICIT_MISMATCHES",
+    "proof_transport": "REQUIRED_ONLY_FOR_ACTUALLY_REUSED_PROOFS"
+  },
+  "release_requires_independent_review": true
+}

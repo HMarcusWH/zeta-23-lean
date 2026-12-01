@@ -1,0 +1,46 @@
+{
+  "schema": "ROUND7_REPAIR_SCOPE_V3",
+  "base": "8de994929ec1584f545d035b514bfced3367a8ad",
+  "base_tree": "6ffcb519c47d6ffffd2e341c99e03fed9f185266",
+  "authored": "0e4e45d596937f84932ea7ea80469b8a01a68034",
+  "authored_tree": "1c96d282399c92c68c224095d4371ed63b26cd42",
+  "added": {},
+  "edited": {
+    ".github/workflows/opica-round7-unified-compression.yml": [
+      "100644",
+      "blob",
+      "b43db20865c3ee74b7c082c4edc8b64fdd19673d"
+    ],
+    "research/RHRC/graph/FILE_CLASSES.json": [
+      "100644",
+      "blob",
+      "1e7ebbf28168a0077c676e90c088b0d5c3c4c0cf"
+    ],
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py": [
+      "100644",
+      "blob",
+      "2e3250ac04c0cf3bfe2d89d94efba05826e43eaa"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/campaign.py": [
+      "100644",
+      "blob",
+      "90e9cf109fae33fa5b5c3f0c14cc2f91f8dcf710"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/harvest.py": [
+      "100644",
+      "blob",
+      "9e612c8f9107fc6cedbb0260241bd75d0422245e"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/README.md": [
+      "100644",
+      "blob",
+      "4cb4d26c06ebd48b70f6a2360e6a7a71acb516f5"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/test_round7.py": [
+      "100644",
+      "blob",
+      "5ace6af95d594405035b5f2a653776bb5a864148"
+    ]
+  },
+  "validator_template_blob": "7738ecc6ad3fe6d744f3d58f99756d28cb700905"
+}

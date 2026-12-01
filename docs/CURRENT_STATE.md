@@ -1,3 +1,83 @@
+# Current source and verification state — 30 November 2026
+
+This is the navigation baseline after the proof-stack and paper merges, not a new
+proof receipt. The exact checkout used to start repository consolidation is
+[`24895bed922d8a24ed8937c1cac56547260d4ddf`](https://github.com/HMarcusWH/zeta-23-lean/tree/24895bed922d8a24ed8937c1cac56547260d4ddf),
+tree `8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2`.
+
+| Checkpoint | Meaning |
+| --- | --- |
+| [#323](https://github.com/HMarcusWH/zeta-23-lean/pull/323) | Strict compact/Perron proof source landed; its Lean/Nanoda evidence belongs to `75c200a9c90f96c5b67e468afd1d8a3afeda4188`. |
+| [#324](https://github.com/HMarcusWH/zeta-23-lean/pull/324), [#327](https://github.com/HMarcusWH/zeta-23-lean/pull/327) | Infrastructure and compact-window repairs landed. |
+| [#330](https://github.com/HMarcusWH/zeta-23-lean/pull/330) | Merged `a99ea70eecd9529dcede86d63689df701c938886`, tree `5d5e3ecec13569b5dd8c57375d5eabc1433fec4e`, preserving all four component heads #325/#326/#328/#329. |
+| [#331](https://github.com/HMarcusWH/zeta-23-lean/pull/331) | Six November 29 PDFs, manifest and guide added without changing Lean. Archive commit `f06909c160f3b3ce823cbae57b4219ca0d0b5510`. |
+
+## Exact mathematical and evidence boundary
+
+- I: [compact/Perron terminal](../Zeta23/RHReference/CompactEnergyAdapter.lean).
+  The [strict proof workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728)
+  checked the exact stock statement and separate Nanoda replay at its pinned
+  revision. Independent human mathematical review and project admission remain
+  pending; this is not a fresh receipt for the consolidated tree.
+- II: [native spectral terminal](../Zeta23/RHReference/NativeDirectWindowAdapter.lean)
+  consumes the native complete-window supplier via C1 and the generated pair.
+- III: [native displacement terminal](../Zeta23/RHReference/NativeDirectDisplacementAdapter.lean)
+  consumes the same supplier via an energy-growth contradiction. D3 is a
+  [weighted benchmark](../Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean).
+  Read [native qualification](../verification/native-three-proof/README.md).
+  Full dedicated qualification of II/III and the benchmark is not established
+  by ordinary repository CI.
+- [Generalized paper statements](master-paper-generalizations.md) include
+  real-moment localization, fixed-prime growth, quantitative/regional confinement,
+  and scale-resolved weighted-to-literal transfer. Source implementation and
+  historical compiler evidence have distinct scopes; all expected-type and
+  dependency receipts must be checked at their actual head.
+
+**RH_OPEN / C1 OPEN / Step 4 OPEN under the manual project admission rules.**
+This does not erase the historical successful strict proof receipt; it also
+does not promote alternative candidates or their open premises. The independent
+closing estimates of earlier research routes remain open at their own scope.
+
+## Integration and maintenance evidence
+
+The #330 head `f2574209fa11244577a78c2c712997f84dd99a2d` had identical tree
+to the GitHub test merge and the actual #330 merge. The
+[main Lean job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46304731163/job/141477450206)
+completed 9,113 build jobs, proof-escape scans of 166 and 683 files and the
+scoped axiom audits. The compiler extractor reported 22,198 declarations,
+1,280,018 dependency edges and 339 registered roots. These counts describe
+that run, not an expanded terminal-proof qualification.
+
+The [canonical producer](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46304731182/job/141490073160)
+built 9,459 jobs, regenerated and checked the candidate products, then correctly
+failed the committed freshness assertion. Nine derived files required refresh;
+the separate RHKG check found four of those nine. The #331 archive subsequently
+changed the source inventory again. The old artifact must not be applied as if
+it described this new tree.
+
+The #328 [diagnostic](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46194999629)
+had weighted/terminal compiler failures at `bc227ee2`. The repaired source
+blobs are retained in #330, but passing a later main build is not a new
+dedicated weighted/terminal qualification. Historical replays (including
+post-202 falsification and the bounded K3 boxes) keep their scientific
+dispositions. Do not promote a green replay to theorem authority.
+
+## Reproduction and publication
+
+Start from the [repository map](REPOSITORY_MAP.md), [reproduction guide](REPRODUCIBILITY.md),
+[authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) and the exact
+[paper index](../papers/README.md). Current source validation must authenticate
+the integrated stack, the November 29 archive and a versioned maintenance
+delta. Canonical generation and fresh proof qualification are separate gates.
+The final Short Account, Full Master and Journal Manuscript are still under
+preparation; this consolidation does not upload or claim to finalize them.
+
+The dated November 21 orientation below is retained as historical material.
+Its use of “current,” its incomplete-route assessment and its counts apply to
+that snapshot. Historical renderer blocks and original receipts are not rewritten.
+
+---
+
 # Frozen research orientation — 21 November 2026
 
 This page describes the mathematical source and research record preserved at
@@ -191,3 +271,7 @@ machine blocks and historical records. The
 explains the precedence rules.
 
 </details>
+
+## Unified discovery successor (Round 7)
+
+[Round 7 implementation](../research/RHRC/integration/opica_round7_unified_compression/README.md) extends the discovery system to the attributed arithmetic and native proof graphs. It preserves historical compiler epochs and the original 77-product contract. This source implementation is not a completed campaign or new theorem receipt. Launch is an explicit exact-head action after native preflight; release and RH admission remain separate.

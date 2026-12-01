@@ -1,0 +1,39 @@
+{
+  "schema": "OPICA_MSM_V4_REPAIR_EVIDENCE_V1",
+  "base": "530442b42a7d2bf380ac0770fde9fd8cf783932a",
+  "base_tree": "60607841879cd24d38ebd8f8bc58c3ffed786dec",
+  "authored_preintegration": "c982833b888fcc65e28ea9bbf576d85bdb113000",
+  "implementation_status": "PARTIAL_AUTHORED_NOT_HOSTED_QUALIFIED",
+  "implemented": [
+    "Exact provider context and conditional downstream accounting; no unexecuted search can be reported as executed.",
+    "Independent ordinary-lane and composition proof evidence verification.",
+    "Independent two-wave exchange reconciliation on a separate runner; wave-start provider snapshots and origin exclusions.",
+    "Pinned historical retrieval engines with independently reconciled common-current-input candidate retrieval and distinct qualification; not historical end-to-end trials.",
+    "Same-attempt candidate receipt recovery with real interrupt/resume canary and no compiled-object admission.",
+    "Exact historical D3 pole-neutral joint-index research proposition; original 12 goals unchanged, effective 13.",
+    "Typed-contact enumeration no longer independently suffices for historical execution acceptance."
+  ],
+  "open": [
+    "Private external source transport and approved complete recursive corpus; no private bytes published.",
+    "B-batch local reconstruction and R004 finite-to-infinite bridge exact target contracts.",
+    "Full historical end-to-end benchmark environments, complete trial peak RSS, independent full benchmark acceptance.",
+    "Source-matched requirement execution and historical falsification consumers.",
+    "Hosted qualification of ordinary, exchange and resume paths; full lane and cross-attempt recovery.",
+    "V3 compatibility regressions, canonical generated-state freshness, final exact-head preflight and independent release review."
+  ],
+  "counts": {
+    "original_msm_targets": 12,
+    "effective_msm_targets": 13,
+    "unassigned_historical_targets": 2,
+    "ablation_cells": 120,
+    "benchmark_slots": 288,
+    "provider_generations": 2,
+    "acceptance_gates": 28
+  },
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  },
+  "launch_authorized": false
+}

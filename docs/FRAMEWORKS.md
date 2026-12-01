@@ -1,5 +1,7 @@
 # Frameworks and governed deduction
 
+**Consolidated source baseline — 30 November 2026.** [PR #330](https://github.com/HMarcusWH/zeta-23-lean/pull/330) integrated the proof stacks; [PR #331](https://github.com/HMarcusWH/zeta-23-lean/pull/331) archived revised Papers XXX–XXXV. Read [current source and verification state](CURRENT_STATE.md) for the exact receipt boundary. The November 21 account below is retained as historical orientation, not a current proof-status assessment.
+
 FFBBP, OoL-MVS and Permansson help this project organize research, preserve
 evidence and check how results are used. OPICA connects their bounded interfaces
 to exact Lean theorem attempts. **RH, Step 4 and the independent closing
@@ -254,3 +256,7 @@ well. [CITATION.cff](../CITATION.cff) and the
 [UPSTREAM_README.md](../UPSTREAM_README.md) and [LICENSE](../LICENSE) retain
 inherited attribution and terms. This guide does not change the status or
 license of an external framework or its included material.
+
+## Unified discovery successor (Round 7)
+
+[Round 7 implementation](../research/RHRC/integration/opica_round7_unified_compression/README.md) extends the discovery system to the attributed arithmetic and native proof graphs. It preserves historical compiler epochs and the original 77-product contract. This source implementation is not a completed campaign or new theorem receipt. Launch is an explicit exact-head action after native preflight; release and RH admission remain separate.

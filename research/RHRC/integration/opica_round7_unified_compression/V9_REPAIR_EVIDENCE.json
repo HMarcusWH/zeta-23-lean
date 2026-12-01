@@ -1,0 +1,72 @@
+{
+  "schema": "OPICA_R9_REPAIR_EVIDENCE_V1",
+  "base": "db02518dbcd36052854ccc438b9711fbded4fae7",
+  "base_tree": "3f2209718a35ef446c1fb7f0bcb1b0dcf593e5b9",
+  "historical_run": 46413890870,
+  "attempt": 1,
+  "observed": {
+    "contracts": "PASS",
+    "native_preflight": "PASS_CALIBRATION_ONLY",
+    "archive_canary": {
+      "job": 141832422948,
+      "artifact": 15381825806,
+      "sha256": "b512d1ae68f171989072e7813a5a4fc0bb0ce14661274d89ee68f8b06b64b52d",
+      "status": "FAILED_FIVE_STRICT_PHASES",
+      "benchmark": "NOT_EXECUTED"
+    },
+    "pipeline_canary": {
+      "job": 141832423039,
+      "status": "FAILED_ALTERNATE_EXECUTABLE_RESOLUTION"
+    },
+    "target_preflight": "UNSETTLED_AT_REPAIR_INSPECTION"
+  },
+  "independent_byte_recheck": {
+    "run": 45992350728,
+    "attempt": 1,
+    "head": "75c200a9c90f96c5b67e468afd1d8a3afeda4188",
+    "tree": "407055394277264c2a804ba42c2413fc375cea87",
+    "roles": [
+      "source",
+      "perron",
+      "native",
+      "arithmetic",
+      "checker",
+      "common",
+      "independent",
+      "alternate"
+    ],
+    "source_sha256": "32f16f0e71632aff49aeb8916a7d573559d6d6e8499d3aae85737aa52f13ddeb",
+    "all_role_zip_digests_match": true,
+    "all_job_file_manifests_match": true,
+    "aggregate_role_links_match": true,
+    "shared_source_and_inherited_source_match": true,
+    "common_independent_audit_files_equal": true,
+    "reported_v7_identity_mismatch": "NOT_REPRODUCED_ON_DOWNLOADED_PINNED_BYTES",
+    "authority": "HISTORICAL_BYTE_AUDIT_NOT_CURRENT_COMPILER_QUALIFICATION",
+    "strict_checker_environment_match": true,
+    "strict_checker_preflight_marker_match": true
+  },
+  "current_v8_run": 46424542104,
+  "current_v8_observation": "PENDING_AT_REPAIR_INSPECTION",
+  "RH": "OPEN",
+  "independent_compact_byte_recheck": {
+    "run": 46167574354,
+    "attempt": 1,
+    "head": "699ae49d3838f555eeb4f687d1e083fa3cd5208c",
+    "tree": "b6d5947c0ad92a363ee392cb2a66bd9ddec444e7",
+    "roles": [
+      "source",
+      "common",
+      "independent",
+      "alternate-windows",
+      "alternate-displacement"
+    ],
+    "all_role_zip_digests_match": true,
+    "all_job_file_manifests_match": true,
+    "aggregate_role_links_match": true,
+    "shared_source_and_inherited_source_match": true,
+    "checker_preflight_and_command_match": true,
+    "independent_replay_markers_match": true,
+    "authority": "HISTORICAL_BYTE_AUDIT_NOT_CURRENT_COMPILER_QUALIFICATION"
+  }
+}

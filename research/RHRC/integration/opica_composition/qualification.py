@@ -680,7 +680,7 @@ def check_mathematical_support(repo,output,worker):
     worker=as_record(worker,WorkerConfig);repo=unlinked(repo).resolve();output=_external(repo,output,worker.production)
     gate=repo/'research/RHRC/integration/opica_round4/math_gate.py';require(gate.is_file(),'Actual mathematical support gate missing')
     version=_worker_version(repo,output,worker)
-    report={'schema':'OPICA_MATHEMATICAL_SUPPORT_QUALIFICATION_V1','status':'ENVIRONMENT_ERROR',
+    report={'schema':'OPICA_MATHEMATICAL_SUPPORT_QUALIFICATION_V2','status':'ENVIRONMENT_ERROR',
       'gate_sha256':file_hash(gate),'RH':'OPEN','Step4':'OPEN'}
     report['worker_version_command']=version
     try:
@@ -711,5 +711,7 @@ def check_mathematical_support(repo,output,worker):
             require(worker_environment(worker)==before,'Mathematical compiler/import environment changed')
             report['worker_environment']=before
         report.update({'status':'PASS_MATHEMATICAL_SUPPORT' if worker.production else 'DEVELOPMENT_MATHEMATICAL_SUPPORT',
-          'native_result':result,'native_result_sha256':file_hash(output/'native/result.json')});return report
+          'native_result_binding':{'path':'native/result.json','module_count':result['module_count'],
+              'declaration_count':result['declaration_count'],'semantic_mutation_count':result['semantic_mutation_count']},
+          'native_result_sha256':file_hash(output/'native/result.json')});return report
     finally:(output/'result.json').write_bytes(canonical_bytes(report)+b'\n')

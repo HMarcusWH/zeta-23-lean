@@ -1,5 +1,35 @@
 # Reproducing a result or a research check
 
+**Current integration:** [exact post-#331 baseline](CURRENT_STATE.md).
+Use the checked-out Lean and Mathlib pins; the strict proof receipt and
+native candidate qualification environments are deliberately separate.
+For the consolidated source, from a clean full-history checkout:
+
+```sh
+python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo .
+python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
+python3 -B -m unittest research.RHRC.integration.documentation_combined.test_merge_all_scope
+python3 -B -m unittest research.RHRC.integration.documentation_combined.test_maintenance_scope
+lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution
+python3 -B research/RHRC/tools/materialize_derived_state.py --check
+```
+
+If stale, run the same canonical producer with `--write`, then `--check`.
+Review the generated-only diff; preserve the 16 matching historical registered
+dependency shards and four frozen products. Run all checks again on the committed
+result. The first command is source-only; it is not theorem admission. Do not
+edit generated products to make the checker pass.
+
+Use [strict qualification](../verification/opica-strict-step4/README.md),
+[compact window qualification](../verification/compact-window/README.md),
+[native II/III qualification](../verification/native-three-proof/README.md)
+and [generalized statement map](master-paper-generalizations.md). The
+historical TopG/VWin [direct](../verification/direct-arithmetic-window/README.md)
+and [displacement](../verification/direct-displacement/README.md) routes are
+separate. Full resource-gated and dispatch-only checks must be deliberately
+run and their exact-head receipts harvested; a skipped workflow is not a pass.
+The older workflow inventory below is the historical guide.
+
 Choose the check that answers your question. Reading a declaration, replaying an
 exact finite calculation, compiling a module and qualifying a complete release
 produce different evidence. This guide gives a short path to each and names
@@ -495,3 +525,7 @@ snapshot and theorem names when you rely on formalized ingredients. State
 separately whether you performed a fresh compiler check, replayed a finite
 calculation or only read the cited source. Do not invent a DOI or describe
 manuscript consequences as independently compiled declarations.
+
+## Unified discovery successor (Round 7)
+
+[Round 7 implementation](../research/RHRC/integration/opica_round7_unified_compression/README.md) extends the discovery system to the attributed arithmetic and native proof graphs. It preserves historical compiler epochs and the original 77-product contract. This source implementation is not a completed campaign or new theorem receipt. Launch is an explicit exact-head action after native preflight; release and RH admission remain separate.

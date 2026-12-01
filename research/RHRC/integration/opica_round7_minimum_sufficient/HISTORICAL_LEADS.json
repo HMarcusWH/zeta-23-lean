@@ -1,0 +1,232 @@
+{
+  "schema": "OPICA_MSM_HISTORICAL_LEADS_V1",
+  "leads": [
+    {
+      "id": "mean-slope-spread",
+      "target": "msm-mean-slope-spread",
+      "paths": [
+        "Zeta23Arithmetic/New/Heights/Heights.lean",
+        "Zeta23Arithmetic/New/Rows/RowVolume.lean",
+        "Zeta23Arithmetic/New/Rows/LiftVolumeHeight.lean"
+      ],
+      "anchors": [
+        "M10",
+        "M11",
+        "M12",
+        "H19"
+      ],
+      "blocker": "actual weighted mean consumer not mapped",
+      "control": "MEAN_SPREAD",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "minimal-spectral-transport",
+      "target": "msm-minimal-spectral-transport",
+      "paths": [
+        "Zeta23Arithmetic/New/Rows/Carrier.lean",
+        "Zeta23Arithmetic/New/Rows/HeckeValueHeight.lean",
+        "Zeta23Arithmetic/New/Trace/LabelRigidity.lean",
+        "Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean"
+      ],
+      "anchors": [
+        "H19"
+      ],
+      "blocker": "CopyTw/SigSpan correspondence not established",
+      "control": "SPECTRAL_MASK",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "common-integer-gcd",
+      "target": "msm-common-integer-gcd",
+      "paths": [
+        "Zeta23Arithmetic/New/Selmer/RowsExist.lean",
+        "Zeta23Arithmetic/New/Heights/OneDeterminant.lean"
+      ],
+      "anchors": [
+        "H18"
+      ],
+      "blocker": "actual cohomological length transport open",
+      "control": "GCD_EDGE",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "sharp-rank-three-trace",
+      "target": "msm-sharp-rank-three-trace",
+      "paths": [
+        "Zeta23Arithmetic/Lib/GaloisRep/BaseChange/TwistedTraceSum.lean",
+        "Zeta23Arithmetic/Lib/DiscreteSeries/Character/WeylTrace.lean",
+        "Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean"
+      ],
+      "anchors": [
+        "H19"
+      ],
+      "blocker": "actual determinant and trace hypotheses unmapped",
+      "control": "RANK3_COLLISION",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "minimal-growing-host",
+      "target": "msm-minimal-growing-host",
+      "paths": [
+        "Zeta23Arithmetic/New/Exchange/RowLadder.lean",
+        "Zeta23Arithmetic/New/Filling/RowDimension.lean"
+      ],
+      "anchors": [
+        "H19",
+        "M10"
+      ],
+      "blocker": "original growing host conditions separate",
+      "control": "HOST_GROWTH",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": false
+    },
+    {
+      "id": "principal-only-supplier",
+      "target": "s1-independent-supplier",
+      "paths": [
+        "Zeta23Arithmetic/NativePrincipal.lean"
+      ],
+      "anchors": [
+        "M09",
+        "M10",
+        "M13",
+        "H18"
+      ],
+      "blocker": "independent supplier not established",
+      "control": "S1-N6",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "compact-star-comparison",
+      "target": "star-lower",
+      "paths": [
+        "Zeta23Arithmetic/New/ArithmeticOnly.lean"
+      ],
+      "anchors": [
+        "M10"
+      ],
+      "blocker": "retain existing lower and upper targets",
+      "control": "STAR_CANCEL",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "B-batch-local-reconstruction",
+      "target": null,
+      "paths": [],
+      "anchors": [
+        "H22"
+      ],
+      "blocker": "actual source-bound audit register required",
+      "control": "SOURCE_MAPPING",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "modern-A",
+      "target": "native-weighted-cut",
+      "paths": [],
+      "anchors": [
+        "H01",
+        "H02",
+        "H12"
+      ],
+      "blocker": "actual signed upper",
+      "control": "S1-N4",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "modern-B",
+      "target": "path-b-damping",
+      "paths": [],
+      "anchors": [
+        "H01",
+        "H02"
+      ],
+      "blocker": "actual residual or damping not forced by Gram",
+      "control": "FINITE_LIMIT",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "modern-C",
+      "target": "path-d-schur",
+      "paths": [],
+      "anchors": [
+        "H01",
+        "H04"
+      ],
+      "blocker": "actual original-detector full Schur loss; retain historical target ID",
+      "control": "SCHUR_LOSS",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "modern-D",
+      "target": null,
+      "paths": [],
+      "anchors": [
+        "H01",
+        "H13"
+      ],
+      "blocker": "pole-neutral full form contact; exact source mapping required",
+      "control": "POLE_NEUTRAL",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "R001",
+      "target": "r001-growth",
+      "paths": [],
+      "anchors": [
+        "H07"
+      ],
+      "blocker": "RH-equivalent translated bound",
+      "control": "CIRCULARITY",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "R002",
+      "target": "r002-bulk-bridge",
+      "paths": [],
+      "anchors": [
+        "H08"
+      ],
+      "blocker": "same witness bulk",
+      "control": "R002_BULK",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "R003",
+      "target": "native-literal-subpower",
+      "paths": [],
+      "anchors": [
+        "H09"
+      ],
+      "blocker": "complete source floor",
+      "control": "EMPTY_PREDECESSOR",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    },
+    {
+      "id": "R004",
+      "target": null,
+      "paths": [],
+      "anchors": [
+        "H10"
+      ],
+      "blocker": "commutator sign blindness and limit gap",
+      "control": "SCALAR_SHIFT",
+      "status": "SOURCE_MAPPING_REQUIRED",
+      "mandatory": true
+    }
+  ]
+}

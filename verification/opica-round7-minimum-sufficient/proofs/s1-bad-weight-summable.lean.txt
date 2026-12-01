@@ -1,0 +1,46 @@
+noncomputable section
+open ArithmeticFunction DirichletCharacter Complex Finset Real ZMod vonMangoldt LSeries
+open Filter Nat Set NumberTheorySymbols OPICAMSM
+open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
+open scoped BigOperators
+
+theorem @RESULT@ : ∀ b T : ℝ, 1/2 < b → 0 ≤ T → Summable (MassWeight (Bad b T)) := by
+  intro b T hb hT
+  classical
+  obtain ⟨η, hη, hη'⟩ :=
+    exists_pos_mul_lt (lt_min one_pos (sub_pos.2 hb)) 9
+  let P (n : ℕ) : Prop := ∃ h : n.Prime, (⟨n,h⟩ : Nat.Primes) ∈ Bad b T
+  have countBound : (fun x : ℕ => (∑ n ∈ Finset.Ioc 0 x,
+      ‖(if P n then (1:ℂ) else 0)‖)) =O[atTop]
+      fun x => (x:ℝ) ^ (1-η/2) := by
+    refine (.trans (.of_norm_le fun x => ?_) (.fun_sum (s := ⊤)
+      fun ξ _ => @zero_density_quadTwist 18480 _ ξ _ hη T))
+    simp [apply_ite norm, ← Nat.cast_sum, P]
+    grw [← Finset.card_biUnion_le, Finset.card_le_card]
+    intro n hn
+    simp only [Finset.mem_filter, Finset.mem_Ioc] at hn
+    obtain ⟨hp, hd⟩ := hn.2
+    have facts := allowed_prime_facts hd.1
+    have bad : ¬ TwistsAvoid (⟨n,hp⟩ : Nat.Primes) b T := hd.2
+    push Not at bad
+    obtain ⟨ξ, z, hz, ht, hzero⟩ := bad
+    apply Finset.mem_biUnion.mpr
+    refine ⟨ξ, by simp, ?_⟩
+    simp only [Finset.mem_filter, Finset.mem_Ioc]
+    exact ⟨hn.1, ⟨hp, facts.1, facts.2, z, by linarith, ht, hzero⟩⟩
+  have hs := LSeriesSummable_logMul_of_lt_re (s := 1)
+    ((LSeriesSummable_of_sum_norm_bigO (s := 1 - η / 2 / 2)
+      (f := fun n => if P n then (1:ℂ) else 0) countBound
+      (by grind) (by simpa)).abscissaOfAbsConv_le.trans_lt (mod_cast by simpa))
+  have hs' : Summable (fun n : ℕ =>
+      if h : n.Prime then MassWeight (Bad b T) ⟨n,h⟩ else 0) := by
+    apply hs.norm.of_norm_bounded
+    intro n
+    by_cases hn : n.Prime
+    · by_cases hm : (⟨n,hn⟩ : Nat.Primes) ∈ Bad b T
+      · simp [P, hn, hm, MassWeight, term, ← natCast_log, abs_of_nonneg,
+          Real.log_nonneg (by exact_mod_cast hn.one_lt.le : (1:ℝ) ≤ n)]
+      · simp [P, hn, hm, MassWeight, term]
+    · simp [P, hn, MassWeight, term]
+  have sub := hs'.subtype (fun n : ℕ => n.Prime)
+  simpa using sub

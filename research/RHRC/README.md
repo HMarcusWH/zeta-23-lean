@@ -3,8 +3,10 @@
 This directory preserves the RH-directed research built on Zeta23: finite
 Weil/CCM and exceptional-zero routes, source-faithful OPICA constructions,
 arithmetic experiments, countermodels and research-control infrastructure.
-The mathematical attempt is incomplete; its independent Step 4 estimates remain
-open in the [21 November research snapshot](../../docs/CURRENT_STATE.md).
+The [consolidated source and receipt state](../../docs/CURRENT_STATE.md) records
+the checked strict proof, native candidate terminals and manuscript archives.
+Earlier independent Step 4 estimates remain open in their historical scopes;
+RH, C1 and Step 4 remain OPEN under manual project admission.
 
 ## Read by purpose
 

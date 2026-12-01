@@ -28,8 +28,22 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def unique_fields(items):
+    result = dict(items)
+    require(len(result) == len(items), "duplicate JSON field")
+    return result
+
+
 def read(path):
-    return json.loads(path.read_bytes())
+    return json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
+
+
+def root_contracts():
+    data = read(HERE / "ROOT_CONTRACTS_V2.json")
+    require(data["schema"] == "NATIVE_THREE_PROOF_ROOT_CONTRACTS_V2", "wrong root contract schema")
+    wanted = {r for r, spec in ROOT_SPECS.items() if spec["qualification"] == "mandatory"}
+    require(set(data["roots"]) == wanted, "independent mandatory root inventory differs")
+    return data["roots"]
 
 
 def digest(path):
@@ -63,7 +77,10 @@ def identity(directory, route, head):
     return {"route": route, "head": head, "tree": data["tree"],
             "run": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
             "source": digest(source), "routes": digest(HERE / "ROUTES.json"),
-            "roots": digest(ROOTS_FILE)}
+            "roots": digest(ROOTS_FILE),
+            "root_contracts": digest(HERE / "ROOT_CONTRACTS_V2.json"),
+            "expected_types": digest(HERE / "ExpectedTypes.lean"),
+            "pole_controls": digest(HERE / "PoleDataControls.lean")}
 
 
 def check_audit(directory, route):
@@ -74,16 +91,23 @@ def check_audit(directory, route):
     require({p.stem for p in audits.glob("*.json")} == roots, "incorrect root inventory")
     require({p.name.removesuffix(".edges.jsonl") for p in audits.glob("*.edges.jsonl")} == roots,
             "incorrect dependency row inventory")
+    contracts = root_contracts()
     for root in sorted(roots):
         data = read(audits / f"{root}.json")
         require(data["schema"] == "NATIVE_THREE_PROOF_AUDIT_V1" and data["root"] == root
                 and set(data["axioms"]) <= AXIOMS and data["complete_structural_edges"] is True
                 and data["type_expr"], f"invalid theorem audit {root}")
+        contract = contracts[root]
+        require(data["module"] == contract["module"], "independent root origin differs")
+        require(data["exact_rh"] is contract["exact_rh"], "independent root type role differs")
+        for field in ("required", "direct", "forbidden"):
+            require(isinstance(data[field], list) and set(data[field]) == set(contract[field]),
+                    "independent root dependency policy differs: " + field)
         graph = {}
         previous = ""
         with (audits / f"{root}.edges.jsonl").open(encoding="utf-8") as stream:
             for line in stream:
-                row = json.loads(line)
+                row = json.loads(line, object_pairs_hook=unique_fields)
                 require(set(row) == {"name", "module", *EDGES} and row["module"],
                         f"incomplete dependency row for {root}")
                 name = row["name"]
@@ -132,6 +156,8 @@ def check_files(directory, phase, route):
                 "missing or changed compiler/package pins")
     if phase in {"common", "independent"}:
         require((directory / "stock-kernel.log").stat().st_size > 0, "missing stock check log")
+        for fixture in ("expected-types.log", "pole-controls.log"):
+            require((directory / fixture).is_file(), "missing mandatory fixture receipt: " + fixture)
         check_audit(directory, route)
     if phase == "independent":
         require((directory / "fresh-kernel.log").stat().st_size > 0, "missing fresh replay log")

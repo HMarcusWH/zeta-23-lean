@@ -1,5 +1,17 @@
 # Reusable mathematics and research tools
 
+## Later reusable candidates: Papers XXXIV–XXXV
+
+For the integrated generalized statements, use
+[the source and expected-type map](master-paper-generalizations.md).
+The useful interfaces include real-moment positive-energy localization
+(with a separate linear endpoint), fixed-prime and finite-population selection,
+regional confinement, extended-real growth invariants, compact autocorrelation,
+and weighted-to-literal rate transfer. Verify assumptions and import closures
+before extracting these components; their dedicated fresh proof receipts are
+not established by this catalogue. The original component inventory below is
+dated to the November 21 snapshot.
+
 This repository contains useful finite algebra, spectral calculus, approximation arguments and audit tooling in addition to its unfinished RH attempt. This catalogue starts from a problem someone might want to solve elsewhere and points to the exact implementation. The [results map](RESULTS_AND_FORMALIZATION.md) supplies the manuscript context; the [examples](EXAMPLES.md) supply small entry points.
 
 **Baseline:** the mathematical source at [7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9](https://github.com/HMarcusWH/zeta-23-lean/commit/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9), archived 21 November 2026. This catalogue verifies source locations and describes their types. It is not a new whole-repository compilation receipt or an assertion of mathematical priority. Follow [reproducibility](REPRODUCIBILITY.md) before reporting a fresh check.
@@ -267,3 +279,7 @@ For a new application, first choose an exact declaration and read its full type.
 The existing [examples](EXAMPLES.md) demonstrate the intended scale of a first consumer. Suggested uses in this catalogue are possible applications, not completed transfers. The final arithmetic-frontier and Round 6 source restrictions remain open even where the finite transfer lemma is proved.
 
 Retain [LICENSE](../LICENSE), [NOTICE](../NOTICE), applicable file headers and upstream attribution. Cite the exact code revision and the particular manuscript result separately; [citation instructions](REPRODUCIBILITY.md#citation) explain the distinction. None of the reusable results is a blanket claim that the accompanying PDF, the whole repository or the RH attempt has been fully verified.
+
+## Unified discovery successor (Round 7)
+
+[Round 7 implementation](../research/RHRC/integration/opica_round7_unified_compression/README.md) extends the discovery system to the attributed arithmetic and native proof graphs. It preserves historical compiler epochs and the original 77-product contract. This source implementation is not a completed campaign or new theorem receipt. Launch is an explicit exact-head action after native preflight; release and RH admission remain separate.

@@ -1,0 +1,107 @@
+{
+  "schema": "ROUND7_MINIMUM_SUFFICIENT_V5_SCOPE",
+  "base": "4ce4cffe9b5a240b532e84c540ea2e2bc4f7e059",
+  "base_tree": "ceb28056c2509258e2c8478e67633027cb5fb799",
+  "authored": "1f57e5801e7a319a2ada3461149191003bf427b5",
+  "authored_tree": "463e995d2adba6ecd9b9c1aa74b9f21d468d3266",
+  "added": {
+    "research/RHRC/integration/opica_round7_minimum_sufficient/HISTORICAL_TARGET_SUCCESSOR_V5.json": [
+      "100644",
+      "blob",
+      "59173d5be5a3fa43175b9608939c963040fe0854"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/V5_CORPUS_TRANSPORT.md": [
+      "100644",
+      "blob",
+      "b7dba89a1a2d0d33c72b8762f87757d7103b8946"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/V5_REPAIR_EVIDENCE.json": [
+      "100644",
+      "blob",
+      "13b7acdd290d57af6bedd030b37c3d32ab895cdc"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/benchmark_trial_v5.py": [
+      "100644",
+      "blob",
+      "9992c5b2528debd04f61c6eb5156c2dbed3f1135"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/falsification_v5.py": [
+      "100644",
+      "blob",
+      "2b555b40401fa5cd411dd25cf4ddb9665c2113f6"
+    ],
+    "verification/opica-round7-minimum-sufficient/R7Prop_MSM_R004_canonical_form_core.lean": [
+      "100644",
+      "blob",
+      "192c4034ce8b96649edd1987dddbb7ba511df3bb"
+    ]
+  },
+  "edited": {
+    ".github/workflows/opica-round7-unified-compression.yml": [
+      "100644",
+      "blob",
+      "388c3c422dbe57622f4817fd5da25632c9dad423"
+    ],
+    "research/RHRC/graph/FILE_CLASSES.json": [
+      "100644",
+      "blob",
+      "fc6efc3c1f60d73d5ab478841e3f5aae2e9fd8a5"
+    ],
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py": [
+      "100644",
+      "blob",
+      "a1cdb0c5188c51d72cf965f35505fc362afa54f5"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/benchmark.py": [
+      "100644",
+      "blob",
+      "6f5201e4271c13ba346f4478cff3b50d47cd9537"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/compiler.py": [
+      "100644",
+      "blob",
+      "75b0c873dc9b01679429d7c8f87120eba799504e"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/corpus_input_v2.py": [
+      "100644",
+      "blob",
+      "3e6381a696f17adcb34a45db6f0e6490cd9e87d9"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/exchange.py": [
+      "100644",
+      "blob",
+      "5476a32f88d5806d6eef2786a735b46b29b49f2c"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/exchange_audit_v4.py": [
+      "100644",
+      "blob",
+      "82e77d9c07dde8eadf88f647a07447c001269398"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/launch.py": [
+      "100644",
+      "blob",
+      "7f89ae3293aae2e8788022f9430acae8d0e38d15"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/policy.py": [
+      "100644",
+      "blob",
+      "0b0ce033a4ee5b139447d7a9a74f91b7c7e2b1f1"
+    ],
+    "research/RHRC/integration/opica_round7_minimum_sufficient/test_msm.py": [
+      "100644",
+      "blob",
+      "2391b5ac93fdb348ebb05804a61d0a732f88da3f"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/pipeline_canary.py": [
+      "100644",
+      "blob",
+      "1a75320237ef191262a1b175356a60129fe4df4f"
+    ],
+    "research/RHRC/integration/opica_round7_unified_compression/prepare_worker.py": [
+      "100644",
+      "blob",
+      "4839b16e62a8ba8821844e7bd28d1ac5e70ef6ca"
+    ]
+  },
+  "validator_template_blob": "20fcb70c06cc131a2e8056f0a9a32af5b6fd7ad1"
+}

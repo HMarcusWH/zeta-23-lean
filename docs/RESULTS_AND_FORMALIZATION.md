@@ -1,5 +1,29 @@
 # Results, manuscripts and formalization
 
+## November 29 terminal and generalized paper crosswalk
+
+Read [current state](CURRENT_STATE.md) before interpreting the older A01–A43
+map. The new [six-PDF archive](../papers/2026-11-29/README.md) is not a peer-review
+certificate. The following links locate representative source contracts;
+they are not a claim that every manuscript line is formalized.
+
+| Paper | Source entry points |
+| --- | --- |
+| XXX | [LiteralEnergyGrowth](../Zeta23/OPICATerminal/LiteralEnergyGrowth.lean), [PositiveEnergyWindow](../Zeta23/OPICATerminal/Analytic/PositiveEnergyWindow.lean) |
+| XXXI | [PowerDetectorSupply](../Zeta23/OPICATerminal/PowerDetectorSupply.lean), [cofinal energy closure](../Zeta23/RHReference/CofinalEnergyClosure.lean) |
+| XXXII | [DirectWindowSource](../Zeta23/RHReference/DirectWindowSource.lean), [principal supply](../Zeta23WindowArithmetic/PrincipalWindowSupply.lean) |
+| XXXIII | [CompactEnergyAdapter](../Zeta23/RHReference/CompactEnergyAdapter.lean), [compact repair](compact-window-repair.md) |
+| XXXIV | [GeneralWeightedGrowth](../Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedGrowth.lean), [RegionalDisplacement](../Zeta23/OPICATerminal/Analytic/Weighted/RegionalDisplacement.lean), [WeightedEnergyInvariant](../Zeta23/OPICATerminal/Analytic/Weighted/WeightedEnergyInvariant.lean) |
+| XXXV | [ExponentialAutocorrelation](../Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialAutocorrelation.lean), [GeneralizedLiteralRateTransfer](../Zeta23/RHReference/NativeDirect/GeneralizedLiteralRateTransfer.lean), [GeneralizedWindowSupply](../Zeta23/RHReference/NativeDirect/GeneralizedWindowSupply.lean) |
+
+The [full generalized source map](master-paper-generalizations.md) identifies
+expected types and verification inventory. The two new terminal compositions
+share their literal-window supplier; neither is qualified merely by being
+present in the merged tree. The earlier strict Lean/Nanoda evidence remains
+bound to its checked revision. RH admission remains OPEN.
+
+## Historical November 21 crosswalk
+
 This guide connects the mathematical outputs to their written statements and Lean sources. Start with the [project guide](PROJECT_GUIDE.md) for the argument, the [reuse catalogue](REUSABLE_COMPONENTS.md) for components, or the [paper reading routes](../papers/README.md#reading-guide) for prerequisites.
 
 **Source baseline:** [7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9](https://github.com/HMarcusWH/zeta-23-lean/commit/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9), the 21 November 2026 research archive. Relative Lean links below refer to those retained mathematical sources. Documentation descendants do not supply new theorem evidence. The [frozen current state](CURRENT_STATE.md) separates the source tree from historical compiler receipts.

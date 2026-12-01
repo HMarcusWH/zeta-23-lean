@@ -1,0 +1,1 @@
+theorem @RESULT@ : ∃ d : ℕ, d = 0 := ⟨0,rfl⟩

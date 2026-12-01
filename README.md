@@ -19,7 +19,30 @@ The repository also contains finite detectors, exact spectral and arithmetic
 identities, causal approximation tools, conditional criteria, counterexamples,
 and a formal research framework. Many of these results can be used independently.
 
-## Direct arithmetic-window candidate
+## Integrated terminal routes
+
+The November 29 integration preserves the checked compact/Perron proof and adds
+two native literal-window compositions. The exact source terminals are:
+
+| Route | Source | Handoff and receipt boundary |
+| --- | --- | --- |
+| I — compact/Perron | [CompactEnergyAdapter](Zeta23/RHReference/CompactEnergyAdapter.lean) | Stock Lean and Nanoda receipts at `75c200a9`; distinct compact repairs and fresh qualification remain revision-bound. |
+| II — native spectral | [NativeDirectWindowAdapter](Zeta23/RHReference/NativeDirectWindowAdapter.lean) | Shared native literal windows, C1 and the actual generated parity pair; full dedicated qualification pending. |
+| III — native displacement | [NativeDirectDisplacementAdapter](Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) | The same native window supplier with a quantitative displacement consumer; full dedicated qualification pending. |
+| D3 — weighted benchmark | [NativeWeightedDisplacementAdapter](Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean) | Separate weighted-energy comparison; not a receipt for II or III. |
+
+The two native terminals have distinct consumers but share
+[the supplier](Zeta23/RHReference/NativeDirect/WindowSupply.lean) and credited
+arithmetic inputs. They must not be described as fully independent proofs.
+The older TopG/VWin direct-window and direct-displacement candidates below are
+retained as separate source/verification profiles. Papers XXXIV and XXXV extend
+the method to general moments and windows; see the
+[generalized statement map](docs/master-paper-generalizations.md).
+[The November 29 paper archive](papers/2026-11-29/README.md) contains six revised
+and new manuscripts. The final consolidated manuscripts are not yet included.
+Formal claim admission and independent human review remain OPEN.
+
+## Historical direct arithmetic-window candidate
 
 A new [direct-window route](docs/direct-arithmetic-window.md) extracts complete
 cofinal arithmetic windows from the original Alpöge development before its
@@ -30,7 +53,7 @@ are under validation; this new terminal has no completed independent-checker
 receipt yet. The checked compact/Perron route and its receipts above retain
 their existing scope.
 
-## Direct displacement candidate
+## Historical direct displacement candidate
 
 The [direct displacement route](docs/direct-displacement.md) adds a second
 consumer of those same arithmetic windows. Their energy upper bound directly
@@ -57,7 +80,7 @@ separately.
 | --- | --- | --- |
 | Inspect the checked RH proof | [Terminal theorem](Zeta23/RHReference/CompactEnergyAdapter.lean) | [Native spectral handoff](Zeta23/RHReference/Step123MomentHandoff.lean), [Step 4 composition](Zeta23/RHReference/CompactEnergyClosure.lean) |
 | Understand what the RH attempt built | [Project guide](docs/PROJECT_GUIDE.md) | [Mathematical glossary](docs/MATHEMATICAL_GLOSSARY.md), [paper/result map](docs/RESULTS_AND_FORMALIZATION.md) |
-| Read the November 21 research snapshot | [Frozen current state](docs/CURRENT_STATE.md) | [Final arithmetic routes](research/RHRC/integration/opica_round6/README.md), [earlier closure alternatives](research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json) |
+| Inspect the consolidated source and historical checkpoints | [Current state](docs/CURRENT_STATE.md) | [Final arithmetic routes](research/RHRC/integration/opica_round6/README.md), [earlier closure alternatives](research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json) |
 | Reuse a theorem or technique | [Reusable components](docs/REUSABLE_COMPONENTS.md) | [Worked examples](docs/EXAMPLES.md), [reproduction recipes](docs/REPRODUCIBILITY.md) |
 | Inspect the Lean source and checks | [Repository map](docs/REPOSITORY_MAP.md) | [Results and formalization](docs/RESULTS_AND_FORMALIZATION.md), [reproducibility](docs/REPRODUCIBILITY.md) |
 | Understand or adapt the research tooling | [Framework guide](docs/FRAMEWORKS.md) | [Governed runner](research/RHRC/integration/opica_composition/README.md), [graph guide](research/RHRC/graph/README.md) |
@@ -237,3 +260,7 @@ RESEARCH / CONTROL FIREWALL
 <!-- RHRC_CURRENT_STATE_END -->
 
 </details>
+
+## Unified OPICA Round 7
+
+[Unified proof-chain compression](research/RHRC/integration/opica_round7_unified_compression/README.md) is a separate discovery and qualification campaign over the integrated mathematical source. Preflight and exact-source launch are distinct. No candidate is admitted by the existence of this implementation.

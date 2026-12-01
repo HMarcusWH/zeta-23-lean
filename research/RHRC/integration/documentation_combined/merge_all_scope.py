@@ -169,9 +169,8 @@ def classify_repair(original, current, active, policy):
             "deleted": [], "generated": sorted(changed & mutable)}
 
 
-def inspect_committed_tree(repo=combined.REPO):
-    repo = combined.unlinked(repo).resolve()
-    head = combined.value(repo, "rev-parse", "HEAD")
+def _inspect_integrated_tree(repo, head):
+    """Historical V1/V1 repair inspection on an explicit immutable tree."""
     for parent in (DIRECT, BASE):
         git(repo, "merge-base", "--is-ancestor", parent, head)
     expected, active, archive = baseline(repo)
@@ -215,6 +214,205 @@ def inspect_committed_tree(repo=combined.REPO):
         "proof_acceptance": False, "independent_approval": False, "canonical_admission": False,
         "RH": "OPEN", "C1": "OPEN", "Step4": "OPEN",
     }
+
+
+def inspect_committed_tree(repo=combined.REPO):
+    repo = combined.unlinked(repo).resolve()
+    head = combined.value(repo, "rev-parse", "HEAD")
+    # Dispatch by authenticated ancestry, not a mutable policy marker. A
+    # descendant cannot regain the historical scope by removing its new seal.
+    import subprocess
+    from . import maintenance_scope
+    # V8 is sealed by immutable first-authored ancestry.
+    msm_v8_anchor = "f8bd19f0f70b990b2745b56523b2483112ed8c46"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v8_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v8 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v8_anchor,head])
+        require(msm_v8.returncode in (0,1),"Cannot authenticate MSM V8 ancestry")
+        if msm_v8.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v8
+            return round7_minimum_sufficient_scope_v8.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V8_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V8 marker")
+    # V7 is sealed by immutable first-authored ancestry, never by a removable marker.
+    msm_v7_anchor = "71efe4c0e4c35ac8b72c6052fab17202643ffe46"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v7_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v7 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v7_anchor,head])
+        require(msm_v7.returncode in (0,1),"Cannot authenticate MSM V7 ancestry")
+        if msm_v7.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v7
+            return round7_minimum_sufficient_scope_v7.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V7_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V7 marker")
+    # The V6 repair checkpoint is identified by authenticated ancestry.
+    msm_v6_anchor = "60e48d13a222d10e1ea83525d7502e64b44252ea"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v6_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v6 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v6_anchor,head])
+        require(msm_v6.returncode in (0,1),"Cannot authenticate MSM V6 ancestry")
+        if msm_v6.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v6
+            return round7_minimum_sufficient_scope_v6.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V6_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V6 marker")
+    # The V5 repair checkpoint is identified by authenticated ancestry.
+    msm_v5_anchor = "362e4999f996e750ef80e90c8f69b4ddc6ac2c72"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v5_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v5 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v5_anchor,head])
+        require(msm_v5.returncode in (0,1),"Cannot authenticate MSM V5 ancestry")
+        if msm_v5.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v5
+            return round7_minimum_sufficient_scope_v5.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V5_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V5 marker")
+    # The V4 repair checkpoint is identified by authenticated ancestry.
+    msm_v4_anchor = "b7abdc9aef999bfa2b57616533fc34e9dff4fc1e"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v4_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v4 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v4_anchor,head])
+        require(msm_v4.returncode in (0,1),"Cannot authenticate MSM V4 ancestry")
+        if msm_v4.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v4
+            return round7_minimum_sufficient_scope_v4.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V4_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V4 marker")
+    # The V3 repair checkpoint is identified by authenticated ancestry.
+    msm_v3_anchor = "b5f8c3059c8191b0933a88229212a655d4dcd7e4"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v3_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v3 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v3_anchor,head])
+        require(msm_v3.returncode in (0,1),"Cannot authenticate MSM V3 ancestry")
+        if msm_v3.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v3
+            return round7_minimum_sufficient_scope_v3.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V3_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V3 marker")
+    # V2 repair is identified by its immutable first commit, not a removable marker.
+    msm_v2_anchor = "5c01f500a620b416436be860cea1b20e6b74e56b"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v2_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm_v2 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_v2_anchor,head])
+        require(msm_v2.returncode in (0,1),"Cannot authenticate MSM V2 ancestry")
+        if msm_v2.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v2
+            return round7_minimum_sufficient_scope_v2.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V2_SCOPE.json" not in tree(repo,head),"Unreviewed MSM V2 marker")
+    # MSM is an additive audited successor; it cannot downgrade to V10.
+    msm_anchor = "2458350c07f7d8fc6c15dddc7e4a129b2171f446"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        msm = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",msm_anchor,head])
+        require(msm.returncode in (0,1),"Cannot authenticate MSM successor ancestry")
+        if msm.returncode == 0:
+            from . import round7_minimum_sufficient_scope_v1
+            return round7_minimum_sufficient_scope_v1.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_MINIMUM_SUFFICIENT_V1_SCOPE.json" not in tree(repo,head),"Unreviewed MSM marker")
+    # V10 is the final planned completion successor, dispatched by ancestry.
+    v10_anchor = "1b38ce1fdfa62ab6d5a13e27321daf303cbfbdf9"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",v10_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        v10 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",v10_anchor,head])
+        require(v10.returncode in (0,1),"Cannot authenticate R10 completion ancestry")
+        if v10.returncode == 0:
+            from . import round7_scope_v10
+            return round7_scope_v10.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_COMPLETION_V10_SCOPE.json" not in tree(repo,head),"Unreviewed R10 completion marker")
+    # V9 is an immutable descendant of V8, never a marker-only downgrade.
+    v9_anchor = "6d448e0c1f0b0051e480402ca7a06d3310a3cb0b"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",v9_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        v9 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",v9_anchor,head])
+        require(v9.returncode in (0,1),"Cannot authenticate R9 repair ancestry")
+        if v9.returncode == 0:
+            from . import round7_scope_v9
+            return round7_scope_v9.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_REPAIR_V9_SCOPE.json" not in tree(repo,head),"Unreviewed R9 repair marker")
+    # V8 authenticates the exact execution successor, preserving all prior seals.
+    execution_anchor = "9d6c87465b80d9e893c055e6c3299390ad010dc6"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",execution_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        execution = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",execution_anchor,head])
+        require(execution.returncode in (0,1),"Cannot authenticate R8 execution ancestry")
+        if execution.returncode == 0:
+            from . import round7_scope_v8
+            return round7_scope_v8.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_EXECUTION_SCOPE.json" not in tree(repo,head),"Unreviewed R8 execution marker")
+    # V7 authenticates the exact reliability repair and all preceding seals.
+    reliability_anchor = "f53aa1358af26d9ea2ab9ae8e66b5bcd9ff03a2d"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",reliability_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        reliability = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",reliability_anchor,head])
+        require(reliability.returncode in (0,1),"Cannot authenticate R7 reliability ancestry")
+        if reliability.returncode == 0:
+            from . import round7_scope_v7
+            return round7_scope_v7.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_RELIABILITY_SCOPE.json" not in tree(repo,head),"Unreviewed R7 reliability marker")
+    # V6 retains every earlier source seal and authenticates retrieval repair.
+    retrieval_anchor = "88651576495a51083607fe24983b66c4f1837f17"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",retrieval_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        retrieval = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",retrieval_anchor,head])
+        require(retrieval.returncode in (0,1),"Cannot authenticate R7 retrieval ancestry")
+        if retrieval.returncode == 0:
+            from . import round7_scope_v6
+            return round7_scope_v6.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_RETRIEVAL_SCOPE.json" not in tree(repo,head),"Unreviewed R7 retrieval marker")
+    # V5 authenticates the exact historical-CI hardening successor.
+    hardened_anchor = "ddace679ab981045cb27db4e214b8a91f065269c"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",hardened_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        hardened = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",hardened_anchor,head])
+        require(hardened.returncode in (0,1),"Cannot authenticate R7 hardened ancestry")
+        if hardened.returncode == 0:
+            from . import round7_scope_v5
+            return round7_scope_v5.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_HARDENED_SCOPE.json" not in tree(repo,head),"Unreviewed R7 hardened marker")
+    # V4 seals the overnight implementation, never a mutable marker downgrade.
+    overnight_anchor = "9413920836ae071ec0de45faa70afda960567391"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",overnight_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        overnight = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",overnight_anchor,head])
+        require(overnight.returncode in (0,1),"Cannot authenticate R7 overnight ancestry")
+        if overnight.returncode == 0:
+            from . import round7_scope_v4
+            return round7_scope_v4.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_OVERNIGHT_SCOPE.json" not in tree(repo,head),"Unreviewed R7 overnight marker")
+    # V3 preserves the V2 launch seal and authenticates its exact repair delta.
+    repair_anchor = "e49f665ad3f040a8d087346257fb18424fcf39f9"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",repair_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        repair = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",repair_anchor,head])
+        require(repair.returncode in (0,1),"Cannot authenticate R7 repair ancestry")
+        if repair.returncode == 0:
+            from . import round7_scope_v3
+            return round7_scope_v3.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_REPAIR_SCOPE.json" not in tree(repo,head),"Unreviewed R7 repair marker")
+    # V2 is a separately sealed additive successor, not a rewrite of V1.
+    launch_anchor = "b86cdf23d259db8977eef0c364eac3d1a92c24ca"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",launch_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        launch = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",launch_anchor,head])
+        require(launch.returncode in (0,1),"Cannot authenticate R7 launch ancestry")
+        if launch.returncode == 0:
+            from . import round7_scope_v2
+            return round7_scope_v2.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_LAUNCH_SCOPE.json" not in tree(repo,head),"Unreviewed R7 launch marker")
+    # The first authored R7 commit is an immutable ancestry boundary. A
+    # descendant cannot drop the new policy and fall back to maintenance V1.
+    r7_anchor = "683918d8c41408128371e9af492c5d7de6323005"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",r7_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        r7 = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",r7_anchor,head])
+        require(r7.returncode in (0,1),"Cannot authenticate R7 ancestry")
+        if r7.returncode == 0:
+            from . import round7_scope
+            return round7_scope.inspect(repo,head)
+    require(combined.PREFIX+"ROUND7_SOURCE_SCOPE.json" not in tree(repo,head),"Unreviewed R7 marker")
+    result = subprocess.run(["git", "--no-replace-objects", "-C", str(repo),
+                             "merge-base", "--is-ancestor", maintenance_scope.BASE, head],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    require(result.returncode in (0, 1), "Cannot authenticate maintenance ancestry")
+    if result.returncode == 0:
+        return maintenance_scope.inspect(repo, head)
+    require(maintenance_scope.POLICY not in tree(repo, head),
+            "Unreviewed maintenance marker on historical source")
+    return _inspect_integrated_tree(repo, head)
 
 
 def validate_descendant(repo=combined.REPO, *, require_clean=False):

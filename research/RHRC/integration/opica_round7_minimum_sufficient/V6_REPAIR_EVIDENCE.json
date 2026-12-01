@@ -1,0 +1,21 @@
+{
+  "schema": "OPICA_MSM_V6_REPAIR_EVIDENCE_V1",
+  "reviewed_head": "ac652850a4ff09db3b0e8ac1c91a90c6cc8a598b",
+  "reviewed_tree": "88319570d56f261ffc1af9195dfeb8ef243f29a8",
+  "status": "IMPLEMENTED_AWAITING_HOSTED_QUALIFICATION",
+  "repairs": [
+    "Exact benchmark partition denominator and trial identity; resource receipts bind target, system, repetition, cache and epoch",
+    "Warm project-build cache observations require exact cold predecessor; no OS cache flush claim",
+    "Independent harvest reconstructs exact trial binding and comparison scope",
+    "MSM canary compiler preparation preserves separate qualification budget and final reserve"
+  ],
+  "tests": "Adversarial fixtures added to existing MSM test suite; hosted execution required",
+  "unclosed": [
+    "Full historical end-to-end benchmark adapters",
+    "Complete source-matched historical corpus and falsification",
+    "Cross-attempt recovery",
+    "Full production provider exchange qualification",
+    "Canonical regeneration and combined acceptance"
+  ],
+  "claims": "NO_NEW_THEOREM_OR_ADMISSION"
+}
