@@ -1,0 +1,30 @@
+{
+  "schema": "OPICA_MSM_V8_AUTHORED_REPAIR_RECORD",
+  "base": "eb36df939043d4e76809670c36094e510d1cb408",
+  "status": "AUTHORED_PENDING_HOSTED_QUALIFICATION",
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  },
+  "repairs": {
+    "R01": "Regenerate canonical products only on final sealed source; separate CI freshness gate unchanged.",
+    "R02_R04": "Retain V7 compatibility overlay; correct stale nine-row test for actual V3 inventory.",
+    "R05": "Local approved corpus packet builder and exact reviewed obligation bindings; external approved bytes/reviews still required.",
+    "R06": "Pinned historical registry replay, native stage/export/discovery preparation and cold/warm native runner; native historical measurements and campaign integration not qualified.",
+    "R07": "Exact historical and template obligations joined to independent base/MSM execution, independently reconstructed at combined harvest; actual source reviews and execution required.",
+    "R08": "Atomic wave visibility and ancestry checks on producer/consumer and real named canary; production qualification remains required.",
+    "R09": "Rerun exact finite fixtures and bind candidate/source scope; full historical source-matched control replay remains open.",
+    "R10": "Authenticated same-run earlier attempt raw evidence revalidation for provider-free exact semantic menus; provider-dependent contexts recompute, no recovered benchmark timings. Full production resume qualification remains open.",
+    "R11": "Separate cold/warm pair jobs per repetition; preserve 288 trial identities and raw measurement scope.",
+    "R12": "Keep all unqualified launch blockers and all 28 acceptance gates. Never authorize from authored code alone.",
+    "R13": "Request existing native literal-window qualification workflow on exact draft repair head; no automatic admission."
+  },
+  "not_claimed": [
+    "All repairs production-qualified",
+    "Complete historical corpus or historical proof equivalence",
+    "Complete native historical comparison metrics",
+    "Full source-matched historical falsification",
+    "Full campaign launch or RH admission"
+  ]
+}

@@ -2,7 +2,7 @@ name: Native literal-window formal qualification
 
 on:
   push:
-    branches: [qualify/native-rate-transfer-v2, 'run/opica-r7-*']
+    branches: [qualify/native-rate-transfer-v2, repair/post331-consolidation-20261130, 'run/opica-r7-*']
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ env:
 
 jobs:
   source:
-    if: github.ref_name == 'qualify/native-rate-transfer-v2' || github.ref_name == format('run/opica-r7-{0}', github.sha) || github.event_name == 'workflow_dispatch'
+    if: github.ref_name == 'qualify/native-rate-transfer-v2' || github.ref_name == 'repair/post331-consolidation-20261130' || github.ref_name == format('run/opica-r7-{0}', github.sha) || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:

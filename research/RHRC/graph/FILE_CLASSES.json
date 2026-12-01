@@ -36,6 +36,54 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "round7_msm_v8_exact_0",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/historical_end_to_end_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_1",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/corpus_builder_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_2",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/source_execution_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_3",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/falsification_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_4",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/checkpoint_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_5",
+      "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/V8_REPAIR_EVIDENCE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_6",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/round7_minimum_sufficient_scope_v8\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "round7_msm_v8_exact_7",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/ROUND7_MINIMUM_SUFFICIENT_V8_SCOPE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_msm_v7_exact_0",
       "pattern": "\\Averification/opica-round7/COMPATIBILITY_V3\\.json\\Z",
       "file_class": "RESEARCH_FIXTURE",

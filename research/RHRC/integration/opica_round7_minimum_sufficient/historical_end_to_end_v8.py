@@ -1,6 +1,6 @@
 """Native historical-system benchmark adapter; no current graph or proof transport."""
 from __future__ import annotations
-import argparse, os, resource, subprocess, sys, time
+import argparse, os, resource, shutil, subprocess, sys, time
 from pathlib import Path
 from .historical_retrieval_v4 import PINS
 from .policy import OPEN,read
@@ -110,6 +110,38 @@ c.write(out/"HISTORICAL_NATIVE_AUDIT.json",{"historical_epoch":ep,"target":tid,"
     "peak_rss_bytes":1024*max(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss),
     "rss_scope":"LINUX_MAX_INDIVIDUAL_PROCESS","claims":{"RH":"OPEN","C1":"OPEN","Step4":"OPEN"}})
 '''
+def prepare_native(system,checkout,stage,receipt,out,history):
+    """Run the pinned historical exporter and discovery, not current compiler code.
+
+    Stage and receipt must already come from the pinned native stage action and
+    its exact historical overlay. This deliberately does not install packages
+    or silently substitute the consumer's toolchain.
+    """
+    require(system in {"V9","V10"},"historical native exporter not available for this registered system")
+    ref,tree,_=PINS[system]
+    require(git("rev-parse","HEAD",repo=checkout).decode().strip()==ref and
+            git("rev-parse","HEAD^{tree}",repo=checkout).decode().strip()==tree and
+            not git("status","--porcelain","--untracked-files=all",repo=checkout),"historical checkout not exact and clean")
+    out=safe_output(out);lanes=out/"lanes";lanes.mkdir();checkout=checkout.resolve()
+    stage=stage.resolve();receipt=receipt.resolve();history=history.resolve()
+    module="research.RHRC.integration.opica_round7_unified_compression"
+    def command(name,*args):
+        return [sys.executable,"-B","-m",module+"."+name,*map(str,args)]
+    require(run(checkout,command("stage_overlay","verify",stage,receipt.parent),out/"historical-overlay-verify.log",600)==0,
+            "historical staged source verification failed")
+    for lane in ("roots","propositions","0","1","2","3"):
+        budget=remaining(17400);require(budget>300,"historical compiler preparation budget exhausted")
+        require(run(checkout,command("compiler_export",stage,receipt,lanes/lane,lane),out/("export-"+lane+".log"),budget)==0,
+                "historical compiler export blocked: "+lane)
+    require(run(checkout,command("campaign",lanes,out/"products",history,"--scope","full"),out/"historical-discovery.log",remaining(17400))==0,
+            "historical native discovery failed")
+    verify(out/"products");coverage=load(out/"products/SOURCE_COVERAGE.json")
+    require(coverage["complete_graph"] is True,"historical native graph incomplete")
+    write(out/"HISTORICAL_PREPARATION.json",{"schema":"OPICA_MSM_HISTORICAL_PREPARATION_V1","system":system,"head":ref,"tree":tree,
+        "epoch":load(out/"products/EPOCH_MANIFEST.json"),"products_sha256":sha(out/"products/TRANSPORT_MANIFEST.json"),
+        "status":"PREPARED_HISTORICAL_NATIVE_GRAPH_ONLY","claims":OPEN})
+    seal(out)
+
 def native_trial(system,tid,checkout,stage,receipt,products,lanes,out,expected_type,cache,rep):
     cap=capability(system,tid);out=safe_output(out)
     require(cache in {"COLD","WARM"} and type(rep)is int and 1<=rep<=3,"invalid historical trial key")
@@ -150,10 +182,30 @@ def native_trial(system,tid,checkout,stage,receipt,products,lanes,out,expected_t
 if __name__=="__main__":
     a=argparse.ArgumentParser();sub=a.add_subparsers(dest="mode",required=True)
     c=sub.add_parser("catalog");c.add_argument("out",type=Path)
+    prep=sub.add_parser("prepare");prep.add_argument("system",choices=["V9","V10"])
+    for n in ("checkout","stage","receipt","out","history"):prep.add_argument(n,type=Path)
+    pair=sub.add_parser("pair");pair.add_argument("system",choices=sorted(PINS));pair.add_argument("target")
+    for n in ("checkout","stage","receipt","products","lanes","out"):pair.add_argument(n,type=Path)
+    pair.add_argument("expected_type");pair.add_argument("rep",type=int)
     t=sub.add_parser("trial");t.add_argument("system",choices=sorted(PINS));t.add_argument("target")
     for n in ("checkout","stage","receipt","products","lanes","out"):t.add_argument(n,type=Path)
     t.add_argument("expected_type");t.add_argument("cache",choices=["COLD","WARM"]);t.add_argument("rep",type=int)
     x=a.parse_args()
     if x.mode=="catalog":
         p=read("BENCHMARK_POLICY.json");write(x.out,{"records":[capability(s,t) for s in sorted(PINS) for t in p["calibration"]+p["held_out"]],"claims":OPEN})
+    elif x.mode=="prepare":prepare_native(x.system,x.checkout,x.stage,x.receipt,x.out,x.history)
+    elif x.mode=="pair":
+        root=safe_output(x.out);rows=[]
+        cap=capability(x.system,x.target)
+        if cap["status"]=="EXACT_POLICY_REQUIRES_NATIVE_COMPILER_REPLAY":
+            require(x.stage.is_dir() and x.receipt.is_file() and not x.stage.resolve().is_relative_to(REPO) and
+                    not x.stage.resolve().is_relative_to(x.checkout.resolve()) and
+                    git("rev-parse","HEAD",repo=x.checkout).decode().strip()==cap["head"] and
+                    git("rev-parse","HEAD^{tree}",repo=x.checkout).decode().strip()==cap["tree"],"historical pair stage or checkout differs")
+            build=x.stage/".lake/build"
+            require(not build.is_symlink() and build.resolve().is_relative_to(x.stage.resolve()),"unsafe historical project build path")
+            if build.exists():shutil.rmtree(build)
+        for cache in ("COLD","WARM"):
+            rows.append(native_trial(x.system,x.target,x.checkout,x.stage,x.receipt,x.products,x.lanes,root/(str(x.rep)+"-"+cache),x.expected_type,cache,x.rep))
+        write(root/"HISTORICAL_NATIVE_PAIR.json",{"records":rows,"comparison_scope":SCOPE,"claims":OPEN});seal(root)
     else:native_trial(x.system,x.target,x.checkout,x.stage,x.receipt,x.products,x.lanes,x.out,x.expected_type,x.cache,x.rep)
