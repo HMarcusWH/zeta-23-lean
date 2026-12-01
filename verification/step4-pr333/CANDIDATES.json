@@ -572,6 +572,36 @@
       "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S3.01",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.average_range_projection_psd_le_one",
+      "expected": "Step4PR333Expected.Projection.Average",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S3.02",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.rank_gain_ge_trace",
+      "expected": "Step4PR333Expected.Projection.RankGain",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S3.03",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.exists_translate_gain_of_coverage",
+      "expected": "Step4PR333Expected.Projection.GainExists",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -597,7 +627,8 @@
     "NativeSuccessorExpected": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
     "NativeMoreExpected": "c3102a679e95b86591791a583947d233afebeaec",
     "GammaSuccessorExpected": "c3102a679e95b86591791a583947d233afebeaec",
-    "MatrixExpected": "62eba989e2d3c3ef3a691ed594ddd0792fb7a3ed"
+    "MatrixExpected": "62eba989e2d3c3ef3a691ed594ddd0792fb7a3ed",
+    "ProjectionExpected": "57f2103d672bca4c378c54e095704c1a79a4ae6b"
   },
   "expected_source_corrections": [
     {
@@ -675,6 +706,26 @@
       "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_confinement",
       "expected": "Step4PR333Expected.NativeSuccessor.PrefixMaxStandardConfinement",
       "file": "Zeta23/Step4Compression/Native/S5Prefix/UnboundedOrder.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S3.04",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.greedy_coverage_core",
+      "expected": "Step4PR333Expected.Projection.GreedyCore",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S3.07",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.coverage_of_block_tail_count_core",
+      "expected": "Step4PR333Expected.Projection.TailCount",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     }
