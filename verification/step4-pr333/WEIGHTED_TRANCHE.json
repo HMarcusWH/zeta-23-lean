@@ -1,0 +1,136 @@
+{
+  "expected_source_commit": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
+  "units": [
+    {
+      "unit_id": "S1.01",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S101",
+      "file": "Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S1.02",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.massInf_implies_countRich",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S102",
+      "file": "Zeta23/Step4Compression/Weighted/S1/MassCounting.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S1.04",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.countRich_twist_selection",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S104",
+      "file": "Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S1.05",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.displacement_le_of_countRich_good",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S105",
+      "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S1.06",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S106",
+      "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S1.07",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_cofinal_exponents",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S107",
+      "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S1.08",
+      "owner": "s1-n2",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.S1.general_weighted_displacement_le_of_countRich_good",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S108",
+      "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.02::complete-window",
+      "owner": "common-weighted",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.energy_upper_of_pointwise_premise_complete_window",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I33302Window",
+      "file": "Zeta23/Step4Compression/Weighted/CompleteWindow.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.04",
+      "owner": "common-weighted",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.rh_of_principal_upper_family",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I33304",
+      "file": "Zeta23/Step4Compression/Weighted/CompleteWindow.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.05::old-exponent",
+      "owner": "common-weighted",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Weighted.principal_upper_family_of_parameter_upper",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I33305Old",
+      "file": "Zeta23/Step4Compression/Weighted/CompleteWindow.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S34S.03",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.eventual_upper_of_strict_exponent_slack",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S34S03",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/WindowReceivers.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S34S.06",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.cofinal_weighted_energy_of_balanced_windows",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S34S06",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/WindowReceivers.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S34S.07::retained-window",
+      "owner": "s34slack",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.rh_of_countRich_balanced_windows_retained_window",
+      "expected": "Step4PR333Expected.WeightedSuccessor.S34S07Retained",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/WindowReceivers.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    }
+  ],
+  "authority": "UNCOMPILED_CANDIDATES_ONLY"
+}
