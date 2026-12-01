@@ -35,7 +35,7 @@ theorem mobius_common_divisor_indicator (N u v : ℕ) (hu : 0<u) (hN : u≤N) :
   rw [ArithmeticFunction.coe_mul_zeta_apply,ArithmeticFunction.one_apply] at hh
   by_cases hc : Nat.Coprime u v
   · have he : Nat.gcd u v=1 := hc
-    simp only [he,if_true] at hh
+    rw [if_pos he] at hh
     rw [if_pos hc]
     exact_mod_cast hh
   · have he : Nat.gcd u v≠1 := hc
@@ -80,10 +80,12 @@ theorem coprime_pair_mobius_expansion (s : Finset ℕ) (N : ℕ) (f : ℕ→ℝ)
     _ = _ := by
       apply Finset.sum_congr rfl
       intro r hr
-      rw [pow_two,Finset.sum_filter,Finset.mul_sum]
+      have he : (∑ u ∈ s.filter (fun u=>r∣u),f u)=
+          ∑ u ∈ s,if r∣u then f u else 0 := by
+        rw [Finset.sum_filter]
+      simp only [he,pow_two,Finset.sum_mul,Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro u hu
-      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro v hv
       by_cases hru : r∣u <;> by_cases hrv : r∣v <;> simp [hru,hrv]

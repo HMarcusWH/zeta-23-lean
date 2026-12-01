@@ -8,7 +8,7 @@ open scoped BigOperators ArithmeticFunction ArithmeticFunction.Moebius
 open Zeta23.Step4Compression.Common Zeta23.OPICARound6.PrimeDeficit
 namespace Zeta23.Step4Compression.Native.S5
 
-private theorem green_weighted_ramp_term (n : ℕ) (t : ℝ)
+theorem green_weighted_ramp_term (n : ℕ) (t : ℝ)
     (hn : 0<n) (hnt : (n:ℝ)≤exp t) :
     (ArithmeticFunction.vonMangoldt n / sqrt (n:ℝ)) *
       causalGreenOne (t-log n) =

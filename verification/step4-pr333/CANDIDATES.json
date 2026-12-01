@@ -862,6 +862,26 @@
       "file": "Zeta23/Step4Compression/Native/S5/WindowRates.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.03d",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.local_ramp_quotient_change_variables",
+      "expected": "Step4PR333Expected.WindowRateSuccessor.S503d",
+      "file": "Zeta23/Step4Compression/Native/S5/BackgroundQuotient.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P04",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_quad_and_subpower",
+      "expected": "Step4PR333Expected.WindowRateSuccessor.S5P04",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/PrefixPrice.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -885,7 +905,8 @@
     "S5.01d candidate: the same rational successor witnesses satisfy the smooth second-order Green recurrence and zero initial jets; induction gives the first nonzero right jet order 2j−1. No global seam derivative asserted.",
     "S5.01e candidate: all-order compact-support inverse via two finite integration-by-parts steps and the actual positive-branch ODE. Both endpoint terms paid; compact support alone provides integrability. No global tail Fubini assumed.",
     "New native join candidates S5.01g/S5.03b use exact finite history, compact-support Green inverse and closed-endpoint source cancellation. New research extension roots are recorded separately; no analytic asymptotic or supplier promoted.",
-    "S5.02c candidate uses literal ramp identity, exact padded inner native window, compact source convolution bound and normalized envelope. The inherited native window-rate dependency closure remains to be qualified."
+    "S5.02c candidate uses literal ramp identity, exact padded inner native window, compact source convolution bound and normalized envelope. The inherited native window-rate dependency closure remains to be qualified.",
+    "S5.P04 now also has a candidate fixed-order polylog prefactor bound and log-rate squeeze; the earlier finite inequality remains a separately checked helper. S5.03d uses the real Jacobian and exact local floor seam."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1023,16 +1044,6 @@
       "file": "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
-    },
-    {
-      "unit_id": "S5.P04",
-      "owner": "s5-prefix",
-      "epoch": "native",
-      "root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_quad",
-      "expected": "Step4PR333Expected.PrefixActual.S5P04",
-      "file": "Zeta23/Step4Compression/Native/S5Prefix/QuotientBounds.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
     }
   ],
   "helper_checks": [
@@ -1145,6 +1156,17 @@
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_quad",
+      "expected": "Step4PR333Expected.PrefixActual.S5P04",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/QuotientBounds.lean",
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false,
+      "label": "S5.P04 finite inequality retained separately",
+      "covers": []
     }
   ]
 }

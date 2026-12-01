@@ -9,7 +9,7 @@ noncomputable section
 open Real Set Filter MeasureTheory
 open scoped Topology BigOperators
 open Zeta23.CCM Zeta23.OPICAFollowup Zeta23.OPICARound6.PrimeDeficit
-open Zeta23.Step4Compression.Common
+open Zeta23.Step4Compression.Common Zeta23.Step4Compression.Native.S5Prefix
 namespace Zeta23.Step4Compression.Native.S5
 
 def literalNormalizedRamp (t : ℝ) : ℝ := exp(-t/2)*literalG(exp t)
