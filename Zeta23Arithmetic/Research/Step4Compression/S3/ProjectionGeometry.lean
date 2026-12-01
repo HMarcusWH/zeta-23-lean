@@ -19,7 +19,7 @@ private theorem complement_psd {d : ℕ} {P : Matrix (Fin d) (Fin d) ℂ}
     (hH : Pᴴ=P) (hI : P*P=P) : (1-P).PosSemidef :=
   projector_psd (by simp [Matrix.conjTranspose_sub,hH]) (complement_idem hI)
 
-private theorem trace_projector {d : ℕ} (P : Matrix (Fin d) (Fin d) ℂ)
+theorem trace_projector {d : ℕ} (P : Matrix (Fin d) (Fin d) ℂ)
     (hI : P*P=P) : P.trace.re=(P.rank:ℝ) := by
   classical
   have h : IsIdempotentElem P.toLin' := by

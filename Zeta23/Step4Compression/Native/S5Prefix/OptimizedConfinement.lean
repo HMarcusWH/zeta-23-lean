@@ -1,8 +1,8 @@
 import Zeta23.Step4Compression.Native.S5Prefix.Targets
-import Zeta23.OPICATerminal.DisplacementCore
+import Zeta23.Step4Compression.Common.Displacement
 
 noncomputable section
-open Zeta23.OPICATerminal
+open Zeta23.OPICATerminal Zeta23.Step4Compression.Common
 namespace Zeta23.Step4Compression.Native.S5Prefix
 
 /-- Optimize the two paid exponents, with alpha fixed before choosing

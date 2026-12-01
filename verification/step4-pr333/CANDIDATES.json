@@ -642,6 +642,36 @@
       "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S3.04",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.greedy_orbit_coverage",
+      "expected": "Step4PR333Expected.GreedyGeometry.Greedy",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedyGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S3.05",
+      "owner": "s3",
+      "epoch": "generic",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.enough_forms_of_spectral_coverage",
+      "expected": "Step4PR333Expected.GreedyGeometry.FewTranslates",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedyGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S4.Q05",
+      "owner": "s4q",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.heightLe_volume_rows_of_quotient_receipt",
+      "expected": "Step4PR333Expected.QuotientHeight.Height",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -671,7 +701,9 @@
     "ProjectionExpected": "57f2103d672bca4c378c54e095704c1a79a4ae6b",
     "NativeFiniteExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
     "QuotientSourceExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
-    "PrefixScalarExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7"
+    "PrefixScalarExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
+    "GreedyGeometryExpected": "d45630c6542e2117e367801f584705223ba1be8c",
+    "QuotientHeightExpected": "d45630c6542e2117e367801f584705223ba1be8c"
   },
   "expected_source_corrections": [
     {
@@ -739,16 +771,6 @@
       "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_confinement",
       "expected": "Step4PR333Expected.NativeSuccessor.PrefixMaxStandardConfinement",
       "file": "Zeta23/Step4Compression/Native/S5Prefix/UnboundedOrder.lean",
-      "status": "PARTIAL_SOURCE_RECEIVER",
-      "proof_authority": false
-    },
-    {
-      "unit_id": "S3.04",
-      "owner": "s3",
-      "epoch": "generic",
-      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.greedy_coverage_core",
-      "expected": "Step4PR333Expected.Projection.GreedyCore",
-      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean",
       "status": "PARTIAL_SOURCE_RECEIVER",
       "proof_authority": false
     },
