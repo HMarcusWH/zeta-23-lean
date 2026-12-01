@@ -9,6 +9,7 @@
   "Zeta23/Step4Compression/Common/Displacement.lean",
   "Zeta23/Step4Compression/Common/RateLemmas.lean",
   "Zeta23/Step4Compression/Native/DirectSampling/HistoryFactorization.lean",
+  "Zeta23/Step4Compression/Native/DirectSampling/ZeroModes.lean",
   "Zeta23/Step4Compression/Native/ParityInterpolation/FinitePopulation.lean",
   "Zeta23/Step4Compression/Native/RoughSurvivor/ActualMasks.lean",
   "Zeta23/Step4Compression/Native/RoughSurvivor/FiniteBudgets.lean",

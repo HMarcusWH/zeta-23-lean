@@ -9,12 +9,13 @@
     "Separate additive register; no original contract promotion from extension fragments.",
     "N04 is a complete finite source identity candidate. Other listed roots cover exactly their stated scopes, not the full parent research contracts.",
     "No private audit corpus, research manuscript, attributed arithmetic proof, or terminal claim is published.",
-    "Actual rough Möbius support/multiplicativity, coprime-cell Möbius inclusion-exclusion and primitive product grouping are candidates; the arbitrary d-class rescaling and asymptotic large-GCD saving remain separate."
+    "Actual rough Möbius support/multiplicativity, coprime-cell Möbius inclusion-exclusion and primitive product grouping are candidates; the arbitrary d-class rescaling and asymptotic large-GCD saving remain separate.",
+    "N01 uses actual source moments and the oriented substitution v=exp(-u); no Poisson summation or rapid-decay estimate claimed."
   ],
   "parents": [
     {
       "id": "S5.N01",
-      "status": "OPEN",
+      "status": "CANDIDATE_SOURCE_WRITTEN_UNCOMPILED",
       "proof_authority": false
     },
     {
@@ -432,6 +433,17 @@
       "root": "Zeta23.Step4Compression.Native.SignedPair.primitive_pair_product_grouping",
       "expected": "Step4PR333Expected.RoughArithmetic.PrimitiveProducts",
       "file": "Zeta23/Step4Compression/Native/SignedPair/ActualInclusionExclusion.lean",
+      "status": "EXTENSION_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "extension_id": "S5.N01",
+      "scope": "ACTUAL_TWO_SAMPLING_ZERO_MODES",
+      "owner": "research-native-direct",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.DirectSampling.native_integer_sampling_zero_modes",
+      "expected": "Step4PR333Expected.WindowRateSuccessor.N01",
+      "file": "Zeta23/Step4Compression/Native/DirectSampling/ZeroModes.lean",
       "status": "EXTENSION_CANDIDATE_UNCOMPILED",
       "proof_authority": false
     }

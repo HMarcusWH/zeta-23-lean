@@ -98,10 +98,8 @@ theorem quad_price_polylog (j : ℕ) (α X : ℝ) (hj : 1≤j)
   calc
     _ ≤ w*(T*w^(j-1))*T^2 := mul_le_mul
       (mul_le_mul_of_nonneg_left hg hw0) hs (sqrt_nonneg W) (by positivity)
-    _ = w^j*T^3 := by
-      have hj' : j-1+1=j := by omega
-      rw [← hj',pow_succ]
-      ring
+    _ = (w^(j-1)*w)*T^3 := by ring
+    _ = w^j*T^3 := by rw [← pow_succ,Nat.sub_add_cancel hj]
     _ ≤ (2*T)^j*T^3 := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hw0 hwT _) (by positivity)
     _ = _ := by rw [mul_pow,pow_add]; ring
 
