@@ -27,7 +27,7 @@ private theorem modeDerivative_degree (r : ℚ) (p : Polynomial ℚ) :
     (modeDerivative r p).natDegree≤p.natDegree := by
   unfold modeDerivative
   exact (Polynomial.natDegree_add_le _ _).trans
-    (max_le (Polynomial.natDegree_derivative_le p)
+    (max_le ((Polynomial.natDegree_derivative_le p).trans (Nat.sub_le _ _))
       (Polynomial.natDegree_C_mul_le _ _))
 
 theorem sampling_mode_pair_degree (r : ℚ) (p : Polynomial ℚ) (n : ℕ) :

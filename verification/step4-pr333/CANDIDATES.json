@@ -982,6 +982,16 @@
       "file": "Zeta23/Step4Compression/Native/S5/SamplingJets.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S5.05e",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.green_sampling_tail_bound",
+      "expected": "Step4PR333Expected.SamplingTail.Tail",
+      "file": "Zeta23/Step4Compression/Native/S5/SamplingTailBounds.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -1011,7 +1021,8 @@
     "S5.04b and S5.04c candidate bodies use the source-only literal envelope, exact local Volterra induction and background primitive, all-background observation through the infimum, and actual padded Paper X native window rate. Source/dependency and compiler qualification remain outstanding.",
     "Local quotient cofinal RH equivalences have candidate bodies; the long rate and quadratic-prefix terminal receiver have exact conditional bodies with the Type I/full-rate premises still exposed.",
     "S5.05b real-endpoint all-order Euler–Maclaurin candidate on the explicit continuous derivative chain, with complete unit-cell telescoping and exact partial final cell; the even-order remainder sign is negative. No use of Fourier/zeta-value theorem or derivative of the floor. Green-specific derivative/tail and background estimates still open.",
-    "S5.05c exact normalized multiplicative pullback jet recursion, smooth positive extension, inherited branch jets and leading endpoint derivative candidate; fixed-degree coefficient representation is a separate helper. No tail or improper-integral bound inferred."
+    "S5.05c exact normalized multiplicative pullback jet recursion, smooth positive extension, inherited branch jets and leading endpoint derivative candidate; fixed-degree coefficient representation is a separate helper. No tail or improper-integral bound inferred.",
+    "S5.05e candidate uses fixed polynomial coefficients, bounded periodic Bernoulli weight, exact separated derivative modes, and u/z half-power domination; integrates a genuine rpow tail, no smallness premise on the whole remainder."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1045,7 +1056,8 @@
     "FullDefectExpected": "08717e391657b470d178fe66041739f5136e6354",
     "BlockSpectrumExpected": "1984b49c7ae164bef80db567871bfbc820540b9c",
     "SmallDivisorExpected": "76ad11bb683d63c5af6f272102303bba02585181",
-    "SamplingJetExpected": "210a6980658fbf171f81453bba9aed775f18719a"
+    "SamplingJetExpected": "210a6980658fbf171f81453bba9aed775f18719a",
+    "SamplingTailExpected": "4f7721e19781282437c7ba2c51edf40f05132f95"
   },
   "expected_source_corrections": [
     {
