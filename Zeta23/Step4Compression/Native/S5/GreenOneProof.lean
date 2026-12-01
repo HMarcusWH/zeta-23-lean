@@ -1,0 +1,103 @@
+import Zeta23.Step4Compression.Native.S5.GreenKernel
+import Zeta23.Step4Compression.Native.S5.Targets
+
+noncomputable section
+open Set Filter Real
+open scoped Topology
+open Zeta23.Step4Compression.Common
+namespace Zeta23.Step4Compression.Native.S5
+
+private def smoothGreenOne (s : ℝ) : ℝ := exp (s/2)-exp (-s/2)
+private def smoothGreenOneD (s : ℝ) : ℝ := exp (s/2)/2+exp (-s/2)/2
+
+private theorem smoothGreenOne_derivative (s : ℝ) :
+    HasDerivAt smoothGreenOne (smoothGreenOneD s) s := by
+  have hp := (((hasDerivAt_id s).div_const 2).exp)
+  have hm := (((hasDerivAt_id s).neg.div_const 2).exp)
+  convert hp.sub hm using 1 <;> simp [smoothGreenOne,smoothGreenOneD] <;> ring
+
+private theorem smoothGreenOneD_derivative (s : ℝ) :
+    HasDerivAt smoothGreenOneD (smoothGreenOne s/4) s := by
+  have hp := ((((hasDerivAt_id s).div_const 2).exp).div_const 2)
+  have hm := ((((hasDerivAt_id s).neg.div_const 2).exp).div_const 2)
+  convert hp.add hm using 1 <;> simp [smoothGreenOne,smoothGreenOneD] <;> ring
+
+private theorem causalGreenOne_eventuallyEq {s : ℝ} (hs : 0<s) :
+    causalGreenOne =ᶠ[𝓝 s] smoothGreenOne := by
+  filter_upwards [Ioi_mem_nhds hs] with x hx
+  exact if_pos hx.le
+
+private theorem deriv_causalGreenOne_pos {s : ℝ} (hs : 0<s) :
+    deriv causalGreenOne s = smoothGreenOneD s := by
+  rw [(causalGreenOne_eventuallyEq hs).deriv_eq,(smoothGreenOne_derivative s).deriv]
+
+theorem causal_green_one :
+    Continuous causalGreenOne ∧ Monotone causalGreenOne ∧
+    (∀ s : ℝ, 0≤causalGreenOne s) ∧ (∀ s<0, causalGreenOne s=0) ∧
+    causalGreenOne 0=0 ∧ HasDerivWithinAt causalGreenOne 1 (Ici 0) 0 ∧
+    (∀ s>0, deriv (deriv causalGreenOne) s=causalGreenOne s/4) := by
+  refine ⟨causal_green_one_continuous,causal_green_one_mono,causal_green_one_nonneg,
+    fun s hs => if_neg (not_le_of_gt hs),causal_green_one_at_zero,?_,?_⟩
+  · have h := (smoothGreenOne_derivative 0).hasDerivWithinAt (s:=Ici (0:ℝ))
+    have he : causalGreenOne =ᶠ[𝓝[Ici (0:ℝ)] 0] smoothGreenOne := by
+      filter_upwards [self_mem_nhdsWithin] with x hx
+      exact if_pos hx
+    simpa [smoothGreenOneD] using h.congr_of_eventuallyEq he (by simp [causalGreenOne,smoothGreenOne])
+  · intro s hs
+    have he : deriv causalGreenOne =ᶠ[𝓝 s] smoothGreenOneD := by
+      filter_upwards [Ioi_mem_nhds hs] with x hx
+      exact deriv_causalGreenOne_pos hx
+    rw [he.deriv_eq,(smoothGreenOneD_derivative s).deriv]
+    simp [smoothGreenOne,causalGreenOne,hs.le]
+
+/-- Fixed first-order Green inversion by two genuine integrations by parts.
+The lower endpoint is in the vanishing region of the compact source.
+The positive branch is used at the right endpoint, not a nonexistent
+two-sided derivative of the causal extension. -/
+theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2 f)
+    (a t : ℝ) (hat : a≤t) (hf : f a=0) (hdf : deriv f a=0) :
+    (∫ u in a..t, causalGreenOne (t-u)*(deriv (deriv f) u-f u/4)) = f t := by
+  let k := fun u : ℝ => smoothGreenOne (t-u)
+  let kd := fun u : ℝ => -smoothGreenOneD (t-u)
+  have hK (u : ℝ) : HasDerivAt k (kd u) u := by
+    have hk := (smoothGreenOne_derivative (t-u)).comp u ((hasDerivAt_const u t).sub (hasDerivAt_id u))
+    convert hk using 1 <;> simp [k,kd] <;> ring
+  have hKD (u : ℝ) : HasDerivAt kd (k u/4) u := by
+    have hk := ((smoothGreenOneD_derivative (t-u)).comp u
+      ((hasDerivAt_const u t).sub (hasDerivAt_id u))).neg
+    convert hk using 1 <;> simp [k,kd] <;> ring
+  have hD : ContDiff ℝ 1 (deriv f) := h.deriv'
+  have hf' : ∀ u, HasDerivAt f (deriv f u) u :=
+    fun u => (h.differentiable (by norm_num) u).hasDerivAt
+  have hf'' : ∀ u, HasDerivAt (deriv f) (deriv (deriv f) u) u :=
+    fun u => (hD.differentiable (by norm_num) u).hasDerivAt
+  have hdfc : Continuous (deriv f) := hD.continuous
+  have hddfc : Continuous (deriv (deriv f)) := hD.continuous_deriv le_rfl
+  have hkc : Continuous k := by unfold k smoothGreenOne; fun_prop
+  have hkdc : Continuous kd := by unfold kd smoothGreenOneD; fun_prop
+  have I := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    (a:=a) (b:=t) (fun u _ => hK u) (fun u _ => hf'' u)
+    hkdc.intervalIntegrable hddfc.intervalIntegrable
+  have II := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    (a:=a) (b:=t) (fun u _ => hKD u) (fun u _ => hf' u)
+    (hkc.div_const 4).intervalIntegrable hdfc.intervalIntegrable
+  have he : (∫ u in a..t, causalGreenOne (t-u)*(deriv (deriv f) u-f u/4)) =
+      (∫ u in a..t, k u*(deriv (deriv f) u-f u/4)) := by
+    apply intervalIntegral.integral_congr
+    intro u hu
+    have hut : u≤t := (Set.mem_uIcc.mp hu).2.trans_eq (max_eq_right hat)
+    simp [causalGreenOne,k,smoothGreenOne,sub_nonneg.mpr hut]
+  rw [he]
+  have hkt : k t=0 := by simp [k,smoothGreenOne]
+  have hkdt : kd t=-1 := by norm_num [kd,smoothGreenOneD]
+  have hsplit : (∫ u in a..t, k u*(deriv (deriv f) u-f u/4)) =
+      (∫ u in a..t, k u*deriv (deriv f) u) -
+      (∫ u in a..t, (k u/4)*f u) := by
+    rw [← intervalIntegral.integral_sub
+      (hkc.mul hddfc).intervalIntegrable ((hkc.div_const 4).mul h.continuous).intervalIntegrable]
+    apply intervalIntegral.integral_congr
+    intro u _; ring
+  rw [hsplit,I,II,hkt,hkdt,hf,hdf]
+  ring
+
+end Zeta23.Step4Compression.Native.S5
