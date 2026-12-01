@@ -1,4 +1,4 @@
-name: Step4 successor - initial proof replay
+name: Step4 successor - contract replay
 on:
   pull_request:
     branches: [main]

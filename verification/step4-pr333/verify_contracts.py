@@ -38,21 +38,41 @@ def main():
     require(all(u["proof_status"] in {"NOT_COMPILED","OPEN","BLOCKED","NOT_CHECKED"} and u["proof_digest"] is None for u in rows),"uncompiled proof status")
     require(all(u["expected_type_digest"] is None for u in rows),"no preclaimed type qualification")
     require(all(x in units for u in rows for k in ("requires_proofs","requires_target_definitions") for x in u[k]),"dependencies")
-    frozen=candidates["expected_type_source_commit"]
-    subprocess.run(["git","-C",str(REPO),"merge-base","--is-ancestor",frozen,"HEAD"],check=True)
-    for p in (HERE/"expected").glob("*.lean"):
-        path=p.relative_to(REPO).as_posix()
+    expected=candidates["expected_type_sources"]
+    require({p.stem for p in (HERE/"expected").glob("*.lean")}==set(expected),"expected file inventory")
+    for name,frozen in expected.items():
+        subprocess.run(["git","-C",str(REPO),"merge-base","--is-ancestor",frozen,"HEAD"],check=True)
+        path="verification/step4-pr333/expected/"+name+".lean"
         require(git("rev-parse","HEAD:"+path)==git("rev-parse",frozen+":"+path),"expected source changed: "+path)
+    for correction in candidates["expected_source_corrections"]:
+        path="verification/step4-pr333/expected/"+correction["file"]
+        original=git("show",correction["original_commit"]+":"+path)
+        amended=git("show",correction["corrected_commit"]+":"+path)
+        require(re.sub(r"\bprefix\b","«prefix»",original)==amended,"challenge correction not purely lexical")
     roots=candidates["units"]
-    require(len(roots)==len({r["root"] for r in roots})==29,"root count")
+    partial=candidates["partial_receivers"]
+    helpers=candidates["helper_checks"]
+    all_roots=roots+partial+helpers
+    require(len(all_roots)==len({r["root"] for r in all_roots}),"unique proof roots")
     ids={r["unit_id"] for r in roots}
-    require(len(ids)==28,"candidate coverage")
     require(ids=={u["unit_id"] for u in rows if u["implementation_status"]=="CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"},"candidate mapping")
-    for r in roots:
-        u=units[r["unit_id"]]
-        require(r["owner"]==u["owner"] and not r["proof_authority"] and r["status"]=="CANDIDATE_UNCOMPILED","root status")
+    partial_ids={r["unit_id"] for r in partial}
+    require(partial_ids=={u["unit_id"] for u in rows if u["implementation_status"]=="PARTIAL_SOURCE_RECEIVER_UNCOMPILED"},"partial mapping")
+    alternative_ids={u for r in helpers for u in r["covers"]}
+    require(alternative_ids=={u["unit_id"] for u in rows if u["implementation_status"]=="ALTERNATIVE_HELPER_UNCOMPILED"},"alternative mapping")
+    require(not (ids & partial_ids or ids & alternative_ids or partial_ids & alternative_ids),"disjoint status sets")
+    for r in all_roots:
+        require(not r["proof_authority"],"proof authority")
         require(r["file"] in paths and (REPO/r["file"]).is_file(),"candidate source")
-        require(u["role"] in {"SUPPORT_PROOF","CONDITIONAL_PROOF","REQUIRED_SOURCE_JOIN_PROOF","CALIBRATION_PROOF"},"nonproof candidate role")
+        require(r["epoch"] in {"generic","native","compact"},"epoch")
+        require(r["expected"].split(".")[1]+"Expected" in expected,"expected source missing")
+        if "unit_id" in r:
+            u=units[r["unit_id"]]
+            require(r["owner"]==u["owner"],"owner mismatch")
+            require(u["role"] in {"SUPPORT_PROOF","CONDITIONAL_PROOF","REQUIRED_SOURCE_JOIN_PROOF","CALIBRATION_PROOF"},"nonproof candidate role")
+    require(all(r["status"]=="CANDIDATE_UNCOMPILED" for r in roots),"candidate status")
+    require(all(r["status"]=="PARTIAL_SOURCE_RECEIVER" for r in partial),"partial status")
+    require(all(r["status"]=="HELPER_CANDIDATE_UNCOMPILED" for r in helpers),"helper status")
     for p in paths:
         if p.endswith(".lean"):
             # A lexical guard only; compiler axiom audit is separate.
@@ -62,7 +82,8 @@ def main():
             require(not re.search(r"\b(?:sorry|admit|axiom|native_decide)\b",src),"untrusted source marker: "+p)
     print(json.dumps({"status":"SOURCE_SCOPE_AND_INVENTORY_PASS","head":git("rev-parse","HEAD"),
                       "tree":git("rev-parse","HEAD^{tree}"),"added_paths":len(paths),
-                      "units":186,"candidate_units":28,"proof_roots":29,
+                      "units":186,"candidate_units":len(ids),"proof_roots":len(roots),
+                      "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),
                       "target_definition_units":sum(u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" for u in rows),
                       "proof_authority":False},sort_keys=True))
 if __name__=="__main__":

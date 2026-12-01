@@ -27,9 +27,8 @@ c=read("CANDIDATES.json")
 reg=read("CONTRACTS.json")
 lock=read("SOURCE_LOCK.json")
 added=set(read("ADDED_PATHS.json"))
-roots=[r for r in c["units"] if r["epoch"]==epoch]
-expected_files={"generic":["GenericExpected"],"native":["NativeExpected"],
-                "compact":["WeightedExpected","AdditionalWeightedExpected"]}[epoch]
+roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"] if r["epoch"]==epoch]
+expected_files=sorted({r["expected"].split(".")[1]+"Expected" for r in roots})
 def expected_path(name): return "Step4PR333Expected/"+name+".lean"
 def target_epoch(u):
     p=u["target_definition_file"] or ""
@@ -53,7 +52,7 @@ def prepare():
         dest=stage/expected_path(name)
         require(not dest.exists(),"overwrites expected source")
         dest.parent.mkdir(parents=True,exist_ok=True)
-        dest.write_bytes(git("show",c["expected_type_source_commit"]+":verification/step4-pr333/expected/"+name+".lean"))
+        dest.write_bytes(git("show",c["expected_type_sources"][name]+":verification/step4-pr333/expected/"+name+".lean"))
     expected=lock["compact" if epoch=="compact" else "host"]
     require((stage/"lean-toolchain").read_text().strip()==expected["lean"],"compiler epoch")
     manifest=json.loads((stage/"lake-manifest.json").read_text())
@@ -92,9 +91,7 @@ def replay():
     expected_status={name:compile_one(expected_path(name)) for name in expected_files}
     results=[]
     for r in roots:
-        name=r["expected"].split(".")[1]
-        name={"Generic":"GenericExpected","Native":"NativeExpected","Weighted":"WeightedExpected",
-              "AdditionalWeighted":"AdditionalWeightedExpected"}[name]
+        name=r["expected"].split(".")[1]+"Expected"
         status="BLOCKED_EXPECTED_TYPE"
         if expected_status[name]:
             status="FAILED_CANDIDATE_BUILD"
@@ -115,7 +112,7 @@ def replay():
                     ax=set(a.strip() for a in match.group(1).split(",") if a.strip()) if match else set()
                     if (match or "does not depend on any axioms" in txt) and ax<=allowed:
                         status="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL"
-        results.append({"unit":r["unit_id"],"root":r["root"],"owner":r["owner"],"status":status})
+        results.append({"unit":r.get("unit_id"),"label":r.get("label"),"root":r["root"],"owner":r["owner"],"contract_match":r["status"]=="CANDIDATE_UNCOMPILED","status":status,"proof_authority":False})
     target_results=[]
     for u in targets:
         p=u["target_definition_file"]
@@ -128,11 +125,15 @@ def replay():
         target_results.append({"unit":u["unit_id"],"status":status})
     require(tracked_inventory()==original,"stage mutated after compile")
     report={"head":git("rev-parse","HEAD").decode().strip(),"epoch":epoch,
-            "expected_type_source_commit":c["expected_type_source_commit"],
+            "expected_type_sources":{name:c["expected_type_sources"][name] for name in expected_files},
             "expected":expected_status,"roots":results,"definitions":target_results,
             "qualification":"PROVISIONAL_REPLAY_ONLY","dependency_closure":"PENDING",
             "alternate_kernel":"PENDING","proof_authority":False}
     (out/"replay.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    for owner in sorted({r["owner"] for r in results}):
+        scoped={**report,"owner":owner,"roots":[r for r in results if r["owner"]==owner],
+                "definitions":[r for r in target_results if next(u["owner"] for u in reg["units"] if u["unit_id"]==r["unit"])==owner]}
+        (out/("lane-"+owner+".json")).write_text(json.dumps(scoped,indent=2,sort_keys=True)+"\n")
     require(all(expected_status.values()) and all(r["status"]=="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" for r in results)
             and all(r["status"]=="DEFINITION_ELABORATED_NOT_PROOF" for r in target_results),"replay incomplete")
 out.mkdir(parents=True,exist_ok=True)
