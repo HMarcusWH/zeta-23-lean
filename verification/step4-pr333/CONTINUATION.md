@@ -119,3 +119,9 @@ Every new root remains uncompiled/unqualified. The full actual native-rate, arit
 - I333.S34.DEFECT.C (CONDITIONAL_PROOF): SupplierS34Defect: one actual joint coverage/defect-priced family and scale budget on all required admissible rebased data implies stock RH.
 - I333.S34SLACK.POWER.C::gamma (CONDITIONAL_PROOF): RelaxedPowerSupplier → stock RH, with actual source scales/rebase, new GWIN.06 signed selector and strict slack; convert to PrincipalWeightedUpper via arbitrary tolerance adapter.
 - I333.S34SLACK.POWER.C::retained-window (CONDITIONAL_PROOF): Same conditional theorem with original signed-window lemma retained and costed; not new GWIN proof.
+
+## Joint source continuation
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":73,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":16,"NOT_IMPLEMENTED":87,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":10}
+
+Five further candidate units; four additional helper roots. Full local recombination and all-conjugate Schur-price receipts are explicit. Source coverage or admissible completion existence remains open. Compiler verification pending.

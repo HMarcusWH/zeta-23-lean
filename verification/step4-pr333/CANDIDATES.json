@@ -692,6 +692,56 @@
       "file": "Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
       "status": "CANDIDATE_UNCOMPILED",
       "proof_authority": false
+    },
+    {
+      "unit_id": "S34.01",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_coverage_short_family_receiver",
+      "expected": "Step4PR333Expected.Joint.S3401",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointCoverage.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S34.03",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_scale_tolerance_receiver",
+      "expected": "Step4PR333Expected.Joint.S3403",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointCoverage.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S34.09",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.star_of_joint_coverage_quotient_budget",
+      "expected": "Step4PR333Expected.Joint.S3409",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointCompletion.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34.C",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.rh_of_joint_coverage_quotient_supplier",
+      "expected": "Step4PR333Expected.Joint.S34C",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointCompletion.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S3.C::coverage",
+      "owner": "s3",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.rh_of_projected_coverage_supplier",
+      "expected": "Step4PR333Expected.Joint.S3C",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/SpectralClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
     }
   ],
   "helper_sources": [
@@ -706,7 +756,8 @@
     "S5.06b has separate pointwise and limit roots; the unit requires both.",
     "S5.P02 has a separate empty-sequence theorem; no actual prime prefix transfer claimed.",
     "No proof of any open supplier or terminal RH is provided.",
-    "New candidate source is not proof authority. Partial receivers and fixed-tilt alternative are not credited as exact contract implementations."
+    "New candidate source is not proof authority. Partial receivers and fixed-tilt alternative are not credited as exact contract implementations.",
+    "Joint tranche: actual source ranges and source short-form span extraction; full same-family quotient receipts with all conjugate and local determinants. Full-completion variants of existing partial receivers remain helpers, not blanket promotion. No existence of coverage, integral completion or independent supplier asserted."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -724,7 +775,8 @@
     "PrefixScalarExpected": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
     "GreedyGeometryExpected": "d45630c6542e2117e367801f584705223ba1be8c",
     "QuotientHeightExpected": "d45630c6542e2117e367801f584705223ba1be8c",
-    "GammaOriginalExpected": "45a67d38b20449dd2662a8bb7ba41c91a128189d"
+    "GammaOriginalExpected": "45a67d38b20449dd2662a8bb7ba41c91a128189d",
+    "JointExpected": "30521bed107ee5ff74a09d92ffb1214849a525c6"
   },
   "expected_source_corrections": [
     {
@@ -877,6 +929,50 @@
       "root": "Zeta23Arithmetic.Research.Step4Compression.Common.parameter_upper_of_star",
       "expected": "Step4PR333Expected.WeightedSuccessor.StarToPrimeUpper",
       "file": "Zeta23Arithmetic/Research/Step4Compression/Common/EndgameReceivers.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Same-family full quotient height bridge",
+      "owner": "s34",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.full_quotient_height_receipt",
+      "expected": "Step4PR333Expected.Joint.FullHeight",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointCompletion.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "Actual spectral range transport to enough forms",
+      "owner": "s3",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.exact_enough_of_source_spectral_coverage",
+      "expected": "Step4PR333Expected.Joint.ExactEnoughFromSpectral",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointCoverage.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S4Q full-completion sufficient variant",
+      "owner": "s4q",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier_full",
+      "expected": "Step4PR333Expected.Joint.S4QFullC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/FullClosure.lean",
+      "covers": [],
+      "status": "HELPER_CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "label": "S34Plus full-completion sufficient variant",
+      "owner": "s34plus",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier_full",
+      "expected": "Step4PR333Expected.Joint.S34PlusFullC",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/FullClosure.lean",
       "covers": [],
       "status": "HELPER_CANDIDATE_UNCOMPILED",
       "proof_authority": false
