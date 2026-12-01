@@ -25,6 +25,7 @@
   "Zeta23/Step4Compression/Native/S5Prefix/ActualCofactors.lean",
   "Zeta23/Step4Compression/Native/S5Prefix/GreenPowers.lean",
   "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean",
+  "Zeta23/Step4Compression/Native/S5Prefix/QuotientBounds.lean",
   "Zeta23/Step4Compression/Native/S5Prefix/SignedPrefix.lean",
   "Zeta23/Step4Compression/Native/S5Prefix/Targets.lean",
   "Zeta23/Step4Compression/Native/S5Prefix/UnboundedOrder.lean",

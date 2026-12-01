@@ -137,3 +137,9 @@ Four additional candidate units and one new open target definition. Exact signed
 {"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":78,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":81,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":10}
 
 S5.P03 candidate with finite original cofactor reindex and signed Abel weights. S5.P04/P05 still pending proof bodies. No compiler or supplier proof claimed.
+
+## Prefix quotient continuation
+
+{"CANDIDATE_SOURCE_WRITTEN_UNCOMPILED":79,"TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED":17,"NOT_IMPLEMENTED":79,"PARTIAL_SOURCE_RECEIVER_UNCOMPILED":11}
+
+Actual finite Cauchy and maximum prefix bounds with finite integrability and explicit cofactor count. S5.P04 remains partial until the fixed-order subpower prefactor is established. S5.P05 candidate. All remain uncompiled.
