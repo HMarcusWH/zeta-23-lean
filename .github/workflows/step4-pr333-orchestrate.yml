@@ -24,6 +24,8 @@ jobs:
           python -O verification/step4-pr333/verify_contracts.py
           python verification/step4-pr333/controls.py
           python -O verification/step4-pr333/controls.py
+          python verification/step4-pr333/research_controls.py
+          python -O verification/step4-pr333/research_controls.py
   replay:
     needs: source
     runs-on: ubuntu-latest

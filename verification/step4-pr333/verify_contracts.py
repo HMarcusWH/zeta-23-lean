@@ -54,7 +54,16 @@ def main():
     helpers=candidates["helper_checks"]
     extension=load("RESEARCH_EXTENSION_CONTRACTS.json")
     require(extension["claim"]=="RH_OPEN" and extension["c1"]=="C1_OPEN" and extension["independent_supplier"]=="OPEN","extension claim firewall")
+    parents=extension["parents"]
+    parent_ids={p["id"] for p in parents}
+    require(len(parents)==len(parent_ids)==49,"extension parent inventory")
+    require(extension["original_contract_count"]==186,"extension original unit count")
+    require(all(not p["proof_authority"] and p["status"] in {"OPEN","BLOCKED","PARTIAL_SOURCE_UNCOMPILED","CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"} for p in parents),"extension parent authority")
+    require(next(p for p in parents if p["id"]=="S5.N18")["status"]=="OPEN","independent native supplier still open")
+    require(next(p for p in parents if p["id"]=="S5.N19")["status"]=="BLOCKED","native terminal still blocked")
     eroots=extension["roots"]
+    require(all(any(r["extension_id"]==p or r["extension_id"].startswith(p+".") for p in parent_ids) or r["extension_id"]=="S5.P04.harmonic" for r in eroots),"extension root belongs to parent or scoped original helper")
+    require(all(any(r["extension_id"]==p["id"] or r["extension_id"].startswith(p["id"]+".") for r in eroots) for p in parents if p["status"] in {"PARTIAL_SOURCE_UNCOMPILED","CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"}),"extension candidate mapping")
     require(len({r["extension_id"] for r in eroots})==len(eroots),"unique research extension roots")
     require(all(r["status"]=="EXTENSION_CANDIDATE_UNCOMPILED" and not r["proof_authority"] for r in eroots),"extension candidate status")
     all_roots=roots+partial+helpers+eroots

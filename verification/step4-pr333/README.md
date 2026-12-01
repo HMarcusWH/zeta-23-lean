@@ -16,13 +16,19 @@ The old campaign continues under its original exact head. RH_OPEN; C1_OPEN;
 STEP4_INDEPENDENT_SUPPLIER_OPEN. The draft must not be merged as a completed
 support release before all required units and independent qualification pass.
 
-## Initial replay tranche
+## Current replay tranche
 
-29 candidate roots for 28 units; 16 target definition units. All remain
-unqualified. Expected statement sources were committed before candidate sources;
-formal elaboration is pending. The BigOperators scope and one explicit cast
-were corrected without changing the intended statements. The workflow performs
-source/registry checks, exact finite controls and two isolated stock Lean builds
-per epoch. It does not yet provide transitive dependency-closure or alternate
-kernel qualification, or a full eleven-lane admission workflow. A green run
-cannot close a supplier or RH. The remaining 142 units require implementation.
+88 full candidate roots across 87 original units,
+10 partial receivers, 17 target-definition units,
+and 72 original units not implemented.
+The separate RESEARCH_EXTENSION_CONTRACTS.json contains 17
+extension candidate roots in 49 parent slots. Full original inventory remains 186.
+All source and definition statuses are uncompiled/unelaborated, not qualified.
+The new research_controls.py finite checks ran successfully in ordinary and
+optimized Python (37,224 checks each); both are wired into the workflow.
+
+The workflow performs source/registry checks, exact finite controls and two
+isolated stock Lean builds per epoch. It does not yet provide transitive
+dependency-closure or alternate-kernel qualification, or a full eleven-lane
+admission workflow. A green run cannot close a supplier or RH.
+See CONTINUATION.md for the current remaining original work and historical snapshots.
