@@ -12,6 +12,9 @@ theorem defect_priced_scalar_bound (n d k H L V δ K J mr : ℝ)
 
 theorem star_of_defect_budget (n mr J B : ℝ) (hn : 0 < n)
     (h : n * mr ≤ J) (hJ : J ≤ n * B) : mr ≤ B :=
-  (mul_le_mul_left hn).mp (h.trans hJ)
+  by
+  by_contra! hbad
+  have hp := mul_pos hn (sub_pos.mpr hbad)
+  nlinarith only [h.trans hJ, hp]
 
 end Zeta23Arithmetic.Research.Step4Compression.S4
