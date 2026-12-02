@@ -13,7 +13,7 @@ theorem factor_count_divisor_expansion (s : Finset ℕ) (z : ℝ) :
   classical
   calc
     _ = ∏ i ∈ s,((z-1)+(1:ℝ)) := by simp
-    _ = ∑ t ∈ s.powerset,(∏ i ∈ t,z-1)*(∏ i ∈ s\t,(1:ℝ)) := by
+    _ = ∑ t ∈ s.powerset,(∏ i ∈ t,(z-1))*(∏ i ∈ s\t,(1:ℝ)) := by
       rw [Finset.prod_add]
     _ = _ := by simp
 
