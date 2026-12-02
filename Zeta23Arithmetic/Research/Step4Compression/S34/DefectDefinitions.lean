@@ -2,7 +2,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S34.JointDefinitions
 
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace
 namespace Zeta23Arithmetic.Research.Step4Compression.S34
 
 /-- Direct full-Gram price, not a quotient estimate. The same completion
@@ -26,7 +26,7 @@ def FullDefectCompletion (D : Data P) (n k : ℕ)
     (∀ U : Finset ℕ, ∑ l ∈ U, e l ≤ δ) ∧
     (∀ ι j, ∀ x∈Λ ι (j.comp (starRingEnd ℂ)), ∀ w∈Λ ι j, ‖j ⟪x,w⟫_ℂ‖ ≤ 1) ∧
     (∀ ι j, ∃ m : Matrix (Fin n⊕Fin k) (Fin n⊕Fin k) ℂ,
-      exp(-e ι.1)*‖j (γ ι)‖^k ≤ ‖j m.det‖ ∧
+      exp (-e ι.1)*‖j (γ ι)‖^k ≤ ‖j m.det‖ ∧
       ∀ i, ∑ l,m i l • D.Θ (θ ι) ((y ⊕ᵥ z) l) ∈ Λ ι j)
 
 def DefectHeightWitness (D : Data P) (n k : ℕ)

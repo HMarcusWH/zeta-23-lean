@@ -26,7 +26,17 @@ theorem pointwise_upper_of_balanced_residual (d : Nat.Primes) (M : ℕ) [NeZero 
     apply Real.exp_le_exp.mpr
     have hl := Real.log_nonneg hx1
     nlinarith only [hl, hs, mul_nonneg hl hs.le]
-  nlinarith only [hfirst, hsmall, htail]
+  calc
+    primeError (d : ℕ) M x =
+        (primeError (d : ℕ) M x - primeError (d : ℕ) M (Real.exp u) +
+          A * primeError (d : ℕ) 1 (Real.exp u)) +
+        (primeError (d : ℕ) M (Real.exp u) -
+          A * primeError (d : ℕ) 1 (Real.exp u)) := by ring
+    _ ≤ C * x ^ (-1 / 2 + s) + Real.exp (-((10 ^ 6 : ℝ) * Real.log x)) :=
+      add_le_add hfirst hsmall
+    _ ≤ C * x ^ (-1 / 2 + s) + x ^ (-1 / 2 + s) :=
+      add_le_add_left htail _
+    _ = _ := by ring
 
 end
 end Zeta23Arithmetic.Research.Step4Compression.S34Slack

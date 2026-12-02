@@ -4,7 +4,7 @@ import Zeta23Arithmetic.New.Endgame.OneSidedCriterion
 
 namespace Zeta23.Step4Compression.Weighted.S2
 open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
-open Zeta23.Step4Compression.Common Filter Real
+open Zeta23.Step4Compression.Common Filter Real Zeta23.CCM
 noncomputable section
 
 /-- Same selected prime throughout. Nonnegative real residue is required

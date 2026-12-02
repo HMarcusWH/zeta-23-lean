@@ -28,7 +28,13 @@ theorem gamma_weight_normalization (k : ℕ) :
   have hZ : 0 < (k.factorial : ℝ) / (3 : ℝ)^(k+1) := by positivity
   have I : ∫ v : ℝ in Ioi 0, v^k * Real.exp (-3*v) =
       (k.factorial : ℝ) / (3 : ℝ)^(k+1) := by
-    exact_mod_cast (laplace_pow (s := (3 : ℂ)) (by norm_num) k)
+    have h := Real.integral_rpow_mul_exp_neg_mul_Ioi
+      (a := (k:ℝ)+1) (r := 3) (by positivity) (by norm_num)
+    rw [show (k:ℝ)+1-1=(k:ℝ) by ring] at h
+    simp only [Real.rpow_natCast, Real.Gamma_nat_eq_factorial] at h
+    have hcast : ((k:ℝ)+1) = ((k+1:ℕ):ℝ) := by simp
+    rw [hcast, Real.rpow_natCast, one_div, inv_pow] at h
+    simpa only [neg_mul, div_eq_mul_inv, mul_comm] using h
   refine ⟨hZ, ?_⟩
   rw [integral_div, I, div_self (ne_of_gt hZ)]
 
