@@ -7,7 +7,7 @@ import Zeta23Arithmetic.New.Heights.Heights
 namespace Step4PR333Expected.Weighted
 open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
 open Zeta23.Step4Compression.Common Filter Set MeasureTheory
-open Zeta23Arithmetic.Principal
+open Zeta23Arithmetic.Principal Zeta23.CCM
 open scoped Topology
 noncomputable section
 
