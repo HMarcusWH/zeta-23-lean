@@ -11,6 +11,68 @@ def git(*args):
     return subprocess.check_output(["git","-C",str(REPO),*args]).decode().strip()
 def load(name):
     return json.loads((HERE/name).read_text())
+def validate_m29(candidates, paths):
+    repair=load("M29_REPAIRS.json")
+    require(repair["schema"]=="STEP4_PR333_M29_DIAGNOSTIC_REPAIR_V1"
+            and repair["status"]=="REPAIR_CANDIDATE_UNCOMPILED"
+            and not repair["proof_authority"] and repair["supplier_promotions"]==0
+            and repair["original_contract_units"]==186,"M29 authority firewall")
+    parent="df295b94c0fc1f56b8c609d5ff398499d0fde4a8"
+    repaired="9e081a58ee709b899783f695970fcd55d40f44a7"
+    require(repair["parent_m27"]==parent and repair["repaired_sources_commit"]==repaired,
+            "M29 immutable source pins")
+    for a,b in ((parent,repaired),(repaired,"HEAD")):
+        subprocess.run(["git","-C",str(REPO),"merge-base","--is-ancestor",a,b],check=True)
+    actual=set(git("diff","--name-only",parent,repaired).splitlines())
+    require(actual==set(repair["changed_lean_sources"]) and len(actual)==30
+            and all(p.endswith(".lean") and p in paths for p in actual),
+            "M29 repair source population")
+    for p in actual:
+        require(git("rev-parse","HEAD:"+p)==git("rev-parse",repaired+":"+p),
+                "M29 repaired source blob: "+p)
+    metadata=set(git("diff","--name-only",repaired,"HEAD").splitlines())
+    require(metadata==set(repair["metadata_delta"]) and metadata==set([".github/workflows/step4-pr333-m29-repair.yml","verification/step4-pr333/ADDED_PATHS.json","verification/step4-pr333/CANDIDATES.json","verification/step4-pr333/M29_REPAIRS.json","verification/step4-pr333/M29_REPAIR_NOTES.md","verification/step4-pr333/verify_contracts.py"]),
+            "M29 metadata-only successor scope")
+    for p in ("CONTRACTS.json","SOURCE_LOCK.json","RESEARCH_EXTENSION_CONTRACTS.json",
+              "M15_M22_INTAKE.json","M23_INTAKE.json","M24_M26_INTAKE.json"):
+        q="verification/step4-pr333/"+p
+        require(git("rev-parse","HEAD:"+q)==git("rev-parse",parent+":"+q),
+                "M29 historical record changed: "+q)
+    orig=json.loads(git("show",parent+":verification/step4-pr333/CANDIDATES.json"))
+    er=repair["expected_repairs"]
+    require(len(er)==11 and all(r["kind"]=="LEXICAL_ONLY_REQUIRES_ELABORATION" for r in er.values()),
+            "M29 expected correction inventory")
+    for name,r in er.items():
+        p="verification/step4-pr333/expected/"+name+".lean"
+        require(orig["expected_type_sources"][name]==r["old"] and
+                git("rev-parse",parent+":"+p)==git("rev-parse",r["old"]+":"+p) and
+                git("rev-parse",repaired+":"+p)==git("rev-parse",r["new"]+":"+p),
+                "M29 expected original/freeze identity: "+p)
+        before=git("show",r["old"]+":"+p)
+        after=git("show",r["new"]+":"+p)
+        def normalize_lexical(s):
+            return re.sub(r"\s+","",s).replace("«λs»","λs").replace("«λ»","λ")
+        require(normalize_lexical(before)==normalize_lexical(after),"M29 non-lexical statement edit: "+p)
+        orig["expected_type_sources"][name]=r["new"]
+    require(orig==candidates,"M29 candidate mappings changed outside lexical freeze")
+    old_paths=set(json.loads(git("show",parent+":verification/step4-pr333/ADDED_PATHS.json")))
+    require(paths==old_paths|set(["verification/step4-pr333/M29_REPAIRS.json","verification/step4-pr333/M29_REPAIR_NOTES.md",".github/workflows/step4-pr333-m29-repair.yml"]),"M29 added-path population")
+    record=repair["exact_prior_intake_replacement"]
+    p="Zeta23Arithmetic/Research/Step4Compression/Continuation/M20MetricScalar.lean"
+    require(record["path"]==p and record["original_blob"]=="0c7b159107d746c19d3bbbbb8b50a971deaca01c"
+            and record["repaired_blob"]=="cf244d2fd45ee4debdc74501e919f186af1054f5"
+            and git("rev-parse",parent+":"+p)==record["original_blob"]
+            and git("rev-parse",repaired+":"+p)==record["repaired_blob"],
+            "M29 exact M20 proof-body replacement")
+    def headers(s):
+        return re.findall(r"^theorem\s+.*?(?=\s*:=\s*by)",s,re.M|re.S)
+    h0=headers(git("show",parent+":"+p))
+    h1=headers(git("show",repaired+":"+p))
+    require(len(h0)==2 and h0==h1,"M29 M20 declaration headers changed")
+    require(record["expected_source"]==candidates["expected_type_sources"]["ContinuationScalarExpected"],
+            "M29 M20 independent expected source changed")
+    return record
+
 def main():
     lock=load("SOURCE_LOCK.json")
     reg=load("CONTRACTS.json")
@@ -119,9 +181,15 @@ def main():
     require(m23["candidate_bodies"]==len(new_names-fragment_names)==5 and
             set(m23["new_body_roots"])==new_names-fragment_names,
             "M23 new body count")
+    m29_replacement=validate_m29(candidates,paths)
     for record in (intake,m23):
         for p,blob in record["file_blobs"].items():
-            require(p in paths and git("rev-parse","HEAD:"+p)==blob,"continuation blob mismatch: "+p)
+            if record is intake and p==m29_replacement["path"]:
+                require(p in paths and blob==m29_replacement["original_blob"]
+                        and git("rev-parse","HEAD:"+p)==m29_replacement["repaired_blob"],
+                        "M29 historical M20 replacement mismatch")
+            else:
+                require(p in paths and git("rev-parse","HEAD:"+p)==blob,"continuation blob mismatch: "+p)
     for r in scope_roots:
         freeze=intake["expected_source_commit"] if r["root"] in old_names else m23["expected_source_commit"]
         require(not r["covers"] and expected[r["expected"].split(".")[1]+"Expected"]==freeze,
