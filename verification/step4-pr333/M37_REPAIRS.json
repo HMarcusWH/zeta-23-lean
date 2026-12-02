@@ -1,0 +1,128 @@
+{
+  "schema": "STEP4_PR333_M37_NATIVE_POPULATION_REPAIR_V1",
+  "status": "REPAIR_CANDIDATE_UNCOMPILED",
+  "proof_authority": false,
+  "supplier_promotions": 0,
+  "original_contract_units": 186,
+  "original_parent_contracts": 155,
+  "parent_m36": "1fe579622a6616fcc021518f51f7c5eec6ea5286",
+  "lexical_freeze": "93035497cdaf80cf00012eee1eab4c4c480078c8",
+  "source_repair_commit": "cafe3833cd670207a21ba31a3e3c68a085c76b00",
+  "source_repair_tree": "94c2e2e524db337f8a991f948f456ea3cc5f7fe1",
+  "diagnostic_run": 46888300793,
+  "diagnostic_jobs": {
+    "native_original": 143490154160,
+    "compact_population": 143490153915
+  },
+  "historical_artifacts": {
+    "native_original": {
+      "id": 15615621032,
+      "sha256": "6fe46c4257d2b0ebcd15046dc6c976d8622f0f4157a026e4e2265549b021a17a"
+    },
+    "compact_population": {
+      "id": 15618630618,
+      "sha256": "6886c843771d5b7301217b6b9efa72e7a329249b9187c0347775ea00647961f1"
+    }
+  },
+  "scope_counts": {
+    "native/original": 70,
+    "compact/continuation-intake-population": 3
+  },
+  "target_definitions": 5,
+  "expected_statement_changes": 0,
+  "expected_repairs": {
+    "LongBridgeExpected": {
+      "old_freeze": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "old_blob": "4313b9e2d2706f92b42d10acf6c4b3705e8563c6",
+      "new_blob": "7d725669ee81fe54115d269e1a7627fb0e940aaf",
+      "new_freeze": "93035497cdaf80cf00012eee1eab4c4c480078c8",
+      "kind": "WHITESPACE_ONLY_REQUIRES_ELABORATION"
+    },
+    "SmallDivisorExpected": {
+      "old_freeze": "76ad11bb683d63c5af6f272102303bba02585181",
+      "old_blob": "0128b5db3b3af7f4e31b6fe60514ac28f1d54658",
+      "new_blob": "7f49933c1a71321a37eadfcc331210524fdb5fee",
+      "new_freeze": "93035497cdaf80cf00012eee1eab4c4c480078c8",
+      "kind": "WHITESPACE_ONLY_REQUIRES_ELABORATION"
+    },
+    "TypeICompleteExpected": {
+      "old_freeze": "edf18e83fc39545cd9f86c6494e3d950c3515e8f",
+      "old_blob": "5c2bb616033018e2a2adf0f3db5f1291e3aca637",
+      "new_blob": "0ab0b927c41e8588b21162cb3a16e712761a99fd",
+      "new_freeze": "93035497cdaf80cf00012eee1eab4c4c480078c8",
+      "kind": "WHITESPACE_ONLY_REQUIRES_ELABORATION"
+    },
+    "VolterraCompleteExpected": {
+      "old_freeze": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "old_blob": "75fe6c226d384e8b98c73017863cded1c503b5db",
+      "new_blob": "23213d2f608f3d46c2f61e90ef54b88b9493e46b",
+      "new_freeze": "93035497cdaf80cf00012eee1eab4c4c480078c8",
+      "kind": "WHITESPACE_ONLY_REQUIRES_ELABORATION"
+    }
+  },
+  "changed_sources": {
+    "Zeta23/Step4Compression/Weighted/S1/MassCounting.lean": {
+      "old_blob": "d27708577330f40ac6c098cf2ac3b44a429f70af",
+      "new_blob": "e331ed08bc80b401a48f16f4b746b5d565a051a3",
+      "reason": "real rpow zero calc, explicit prime subtype shell/union, typed power bound and product"
+    },
+    "Zeta23/Step4Compression/Native/S5/SlowOrderDefinitions.lean": {
+      "old_blob": "aa02d89a68454fb4700f8f0630421c5ce15b6913",
+      "new_blob": "12814aae0d2a418ccf0538c76c845c87039c8c5b",
+      "reason": "whitespace-only definition repair"
+    },
+    "Zeta23/Step4Compression/Native/S5Prefix/GreenPowers.lean": {
+      "old_blob": "26f7fd6ba9e092c1e0169058b4e1bc060f680138",
+      "new_blob": "5d9479d4b84c2381f18c797c4940e209c86aa53e",
+      "reason": "explicit interval integrability on volume"
+    },
+    "Zeta23/Step4Compression/Native/S5/GreenOneProof.lean": {
+      "old_blob": "44d062718b7ddfda692a44cef9161112367cfdf1",
+      "new_blob": "da2138a0490a0ceb0e1624cf3b2387befae144f3",
+      "reason": "derivative algebra, right derivative normalization, integration API and unordered interval cases"
+    },
+    "Zeta23/Step4Compression/Native/S5/QuotientL1.lean": {
+      "old_blob": "cb975b1d876f07eb1e2c4c700d509375f7edba0c",
+      "new_blob": "9b0d2bf7c71a73392c24b81c921e866b842d9d9d",
+      "reason": "beta reduction and setIntegral_mono_on"
+    },
+    "Zeta23/Step4Compression/Native/S5/WindowGeometry.lean": {
+      "old_blob": "a198d10fd39f52c50459df182de11a21617db334",
+      "new_blob": "1c6dae3b2c1f01e9e61dded888a1482aaff88f3d",
+      "reason": "whitespace and explicit Tendsto limit"
+    },
+    "Zeta23/Step4Compression/Native/S5/ObservationRate.lean": {
+      "old_blob": "b3ed95660e46acc364c71582af78b3166a0ce850",
+      "new_blob": "cb1d71ef964027c774a92bb1dc7d8143806c2a4c",
+      "reason": "field_simp sequencing"
+    },
+    "Zeta23/Step4Compression/Native/S5/MobiusFactorization.lean": {
+      "old_blob": "1c41f57a20f78c9b3ddfa88f10474e2f975c3aa5",
+      "new_blob": "05ddededca656adadb1c4e37f7d8027330c55e58",
+      "reason": "lexical relation whitespace"
+    },
+    "Zeta23/Step4Compression/Native/S5Prefix/OptimizedConfinement.lean": {
+      "old_blob": "93dd4ce3b5b71dbd4cf138e9055bfe81a0f08412",
+      "new_blob": "41b3f2799bf31c6641375eef04a7e12bdeed4650",
+      "reason": "lexical max and explicit positive gap"
+    },
+    "Zeta23/Step4Compression/Native/DirectSampling/ZeroModes.lean": {
+      "old_blob": "236ac982903f80b33e0de599b04006a1cf928bcf",
+      "new_blob": "3b707daa0f8224827c7aee60d0ad3bdfdaec5943",
+      "reason": "whitespace-only application repair"
+    }
+  },
+  "metadata_paths": [
+    "verification/step4-pr333/M37_REPAIRS.json",
+    "verification/step4-pr333/M37_REPAIR_NOTES.md",
+    "verification/step4-pr333/m37_policy.py",
+    "verification/step4-pr333/verify_m37.py",
+    "verification/step4-pr333/test_m37.py",
+    "verification/step4-pr333/prepare_m37.sh",
+    "verification/step4-pr333/replay_m37.py",
+    ".github/workflows/step4-pr333-m37-repair.yml"
+  ],
+  "qualification": "STOCK_PROVISIONAL_ONLY",
+  "dependency_closure": "PENDING",
+  "alternate_kernel": "PENDING"
+}
