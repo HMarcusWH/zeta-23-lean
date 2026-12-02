@@ -29,12 +29,12 @@ def BlockTail : Prop :=
   ∀ (D r : ℕ) (d m : Fin r → ℕ)
     (e : (Σ b : Fin r, Fin (d b) × Fin (m b)) ≃ Fin D)
     (A : Matrix (Fin D) (Fin D) ℂ)
-    (λs : ∀ b, Fin (m b) → ℝ) (μ B : ℝ),
-    (∀ b, 0 < d b) → 0 ≤ μ → (∀ b i, 0 ≤ λs b i) →
+    («λs» : ∀ b, Fin (m b) → ℝ) (μ B : ℝ),
+    (∀ b, 0 < d b) → 0 ≤ μ → (∀ b i, 0 ≤ «λs» b i) →
     (∀ a b : (Σ c : Fin r, Fin (d c) × Fin (m c)),
-      A (e a) (e b) = if a=b then ((λs a.1 a.2.2 / (d a.1:ℝ):ℝ):ℂ) else 0) →
+      A (e a) (e b) = if a=b then ((«λs» a.1 a.2.2 / (d a.1:ℝ):ℝ):ℂ) else 0) →
     (∑ b,(d b:ℝ)*(Finset.univ.filter
-      (fun i : Fin (m b) => λs b i < (d b:ℝ)*μ)).card) ≤ 2*(D:ℝ)/B^2 →
+      (fun i : Fin (m b) => «λs» b i < (d b:ℝ)*μ)).card) ≤ 2*(D:ℝ)/B^2 →
     ∃ (H : Submodule ℂ (Fin D → ℂ)) (S : Matrix (Fin D) (Fin D) ℂ),
       IsRangeProjection S H ∧ (A-μ • S).PosSemidef ∧
       (1-2/B^2)*(D:ℝ) ≤ finrank ℂ H

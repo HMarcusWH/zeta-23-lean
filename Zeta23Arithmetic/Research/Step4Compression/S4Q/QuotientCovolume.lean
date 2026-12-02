@@ -46,7 +46,7 @@ theorem gram_block_schur_quotient_det
     _ = Y := by rw [hi,Matrix.mul_one]
   have hpp : P*P=P := calc
     _ = (P*Y)*A⁻¹*Yᴴ := by simp [P,Matrix.mul_assoc]
-    _ = P := by rw [hpy]; rfl
+    _ = P := by rw [hpy]
   have hr : LinearMap.range P.mulVecLin=LinearMap.range Y.mulVecLin := by
     apply le_antisymm
     · intro v hv
@@ -99,7 +99,10 @@ theorem psd_gram_singular_prefix_det_zero
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hz]))
   have hprefix := hpos.submatrix
     (e := (Sum.inl : Fin n → Fin n ⊕ Fin k)) Sum.inl_injective
-  have hA : A.PosDef := by simpa [F,Matrix.submatrix,Matrix.fromBlocks] using hprefix
+  have hEq : F.submatrix (Sum.inl : Fin n → Fin n ⊕ Fin k) Sum.inl = A := by
+    ext i j
+    rfl
+  have hA : A.PosDef := hEq ▸ hprefix
   exact (ne_of_gt hA.det_pos) ha
 
 /-- Spectral AM-GM with a separate empty-matrix branch. -/
@@ -113,25 +116,25 @@ theorem quotient_gram_det_le_trace_power
     subst k
     simp [Matrix.det_isEmpty]
   · intro hk
-    let λ := h.isHermitian.eigenvalues
-    have hλ : ∀ i, 0≤λ i := h.eigenvalues_nonneg
+    let eigs := h.isHermitian.eigenvalues
+    have hλ : ∀ i, 0≤eigs i := h.eigenvalues_nonneg
     have hn : (0:ℝ)<k := by exact_mod_cast hk
-    have hp : 0≤∏ i : Fin k,λ i := Finset.prod_nonneg fun i _=>hλ i
-    have hm : 0≤(∑ i : Fin k,λ i)/(k:ℝ) :=
+    have hp : 0≤∏ i : Fin k,eigs i := Finset.prod_nonneg fun i _=>hλ i
+    have hm : 0≤(∑ i : Fin k,eigs i)/(k:ℝ) :=
       div_nonneg (Finset.sum_nonneg fun i _=>hλ i) hn.le
     have ham := Real.geom_mean_le_arith_mean (Finset.univ : Finset (Fin k))
-      (fun _=> (1:ℝ)) λ (by simp) (by simpa using hn) (fun i _=>hλ i)
+      (fun _=> (1:ℝ)) eigs (by simp) (by simpa using hn) (fun i _=>hλ i)
     simp only [Real.rpow_one,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul, mul_one,one_mul] at ham
     have hprod := (Real.rpow_inv_le_iff_of_pos hp hm hn).mp ham
     rw [Real.rpow_natCast] at hprod
-    have hd : S.det.re=∏ i : Fin k, λ i := by
+    have hd : S.det.re=∏ i : Fin k, eigs i := by
       rw [h.isHermitian.det_eq_prod_eigenvalues]
       rw [← Complex.ofReal_prod]
-      simp [λ]
-    have ht : S.trace.re=∑ i : Fin k, λ i := by
+      simp [eigs]
+    have ht : S.trace.re=∑ i : Fin k, eigs i := by
       rw [h.isHermitian.trace_eq_sum_eigenvalues]
-      simp [λ,Complex.re_sum]
+      simp [eigs,Complex.re_sum]
     rw [hd,ht]
     exact hprod
 

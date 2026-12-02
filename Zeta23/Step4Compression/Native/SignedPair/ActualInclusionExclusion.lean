@@ -19,14 +19,14 @@ theorem mobius_common_divisor_indicator (N u v : ℕ) (hu : 0<u) (hN : u≤N) :
     exact hu.ne' (by simpa using hd)
   have hset : (range (N+1)).filter (fun r=>r∣u∧r∣v)=(Nat.gcd u v).divisors := by
     ext r
-    simp only [mem_filter,mem_range,Nat.mem_divisors,hg,not_false_eq_true,and_true]
+    simp only [mem_filter,mem_range,Nat.mem_divisors]
     constructor
     · intro hr
-      exact Nat.dvd_gcd hr.2.1 hr.2.2
+      exact ⟨Nat.dvd_gcd hr.2.1 hr.2.2,hg⟩
     · intro hr
-      have hru := dvd_trans hr (Nat.gcd_dvd_left u v)
+      have hru := dvd_trans hr.1 (Nat.gcd_dvd_left u v)
       exact ⟨Nat.lt_succ_of_le ((Nat.le_of_dvd hu hru).trans hN),
-        hru,dvd_trans hr (Nat.gcd_dvd_right u v)⟩
+        hru,dvd_trans hr.1 (Nat.gcd_dvd_right u v)⟩
   rw [← Finset.sum_filter,hset]
   have hh := congrArg (fun f : ArithmeticFunction ℤ=>f (Nat.gcd u v))
     ArithmeticFunction.moebius_mul_coe_zeta
@@ -88,8 +88,8 @@ theorem coprime_pair_mobius_expansion (s : Finset ℕ) (N : ℕ) (f : ℕ→ℝ)
       intro u hu
       apply Finset.sum_congr rfl
       intro v hv
-      by_cases hru : r∣u <;> by_cases hrv : r∣v <;> simp [hru,hrv]
-      <;> ring
+      by_cases hru : r∣u <;> by_cases hrv : r∣v <;>
+        simp [hru,hrv,mul_assoc]
 
 /-- Actual primitive product weights, including ordered factorization
 multiplicity. A divisor-count estimate of the weights alone is not
@@ -111,7 +111,15 @@ theorem primitive_pair_product_grouping (s : Finset ℕ) (N y : ℕ)
       · have hm : u*v∈range (N*N+1) :=
           mem_range.mpr (Nat.lt_succ_of_le (Nat.mul_le_mul (h u hu) (h v hv)))
         rw [if_pos hc,← rough_mobius_mul_of_coprime y u v hc]
-        simp [hc,Finset.sum_ite_eq',hm]
+        symm
+        calc
+          _ = (if Nat.Coprime u v∧u*v=u*v then roughMobius y (u*v) else 0) := by
+            apply Finset.sum_eq_single (u*v)
+            · intro z hz hne
+              simp [hc,Ne.symm hne]
+            · intro hnot
+              exact False.elim (hnot hm)
+          _ = _ := by simp [hc]
       · simp [hc]
     _ = ∑ u ∈ s,∑ z ∈ range (N*N+1),∑ v ∈ s,
         if Nat.Coprime u v∧u*v=z then roughMobius y z else 0 := by

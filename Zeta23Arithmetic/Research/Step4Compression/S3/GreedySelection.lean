@@ -52,6 +52,8 @@ theorem coverage_of_block_tail_count_core
     intro i hi
     rw [Nat.cast_sub (hbad i),mul_sub]
   rw [heq,hd']
-  linarith only [hbound]
+  calc
+    _ = (d:ℝ) - 2*(d:ℝ)/b^2 := by ring
+    _ ≤ _ := sub_le_sub_left hbound _
 
 end Zeta23Arithmetic.Research.Step4Compression.S3

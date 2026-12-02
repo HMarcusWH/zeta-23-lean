@@ -11,8 +11,8 @@ def greenSampling (j : ℕ) (z : ℝ) : ℝ :=
 /-- Full positive-branch sampling estimate, to be proved from the
 real-endpoint Euler–Maclaurin derivative and tail obligations. -/
 def GreenSamplingEM (j : ℕ) : Prop :=
-  ∃ (B : ℝ→ℝ) (C : ℝ), background j B ∧ 0≤C ∧
-    ∀ z≥1, |greenSampling j z-B (log z)|≤C*(1+log z)*z^(1/2-2*(j:ℝ))
+  ∃ (B : ℝ→ℝ) (C : ℝ), background j B ∧ 0 ≤ C ∧
+    ∀ z ≥ 1, |greenSampling j z-B (log z)| ≤ C*(1+log z)*z^(1/2-2*(j:ℝ))
 
 def smallFull (j : ℕ) (α X t : ℝ) : ℝ :=
   ∑ m ∈ Finset.Icc 1 (cutoff α X),
@@ -20,7 +20,7 @@ def smallFull (j : ℕ) (α X t : ℝ) : ℝ :=
 
 def smallEarlier (j : ℕ) (α X t : ℝ) : ℝ :=
   ∑ m ∈ Finset.Icc 1 (cutoff α X),
-    ∑ k ∈ Finset.Icc 1 (Nat.floor(firstScale X)/m),
+    ∑ k ∈ Finset.Icc 1 (Nat.floor (firstScale X)/m),
       (ArithmeticFunction.moebius m:ℝ)*log (k:ℝ)/
         sqrt ((m*k:ℕ):ℝ)*green j (t-log ((m*k:ℕ):ℝ))
 

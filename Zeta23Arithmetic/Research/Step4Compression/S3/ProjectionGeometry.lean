@@ -23,9 +23,9 @@ theorem trace_projector {d : ℕ} (P : Matrix (Fin d) (Fin d) ℂ)
     (hI : P*P=P) : P.trace.re=(P.rank:ℝ) := by
   classical
   have h : IsIdempotentElem P.toLin' := by
-    change P.toLin' * P.toLin'=P.toLin'
-    rw [LinearMap.mul_eq_comp,← Matrix.toLin'_mul,hI]
-  have ht := h.isProj_range.trace
+    change P.toLin'.comp P.toLin' = P.toLin'
+    rw [← Matrix.toLin'_mul,hI]
+  have ht := ((LinearMap.isProj_range_iff_isIdempotentElem P.toLin').mpr h).trace
   rw [Matrix.trace_toLin'_eq] at ht
   change P.trace = ((Module.finrank ℂ (LinearMap.range P.mulVecLin) : ℕ) : ℂ) at ht
   simpa [Matrix.rank] using congrArg Complex.re ht
@@ -49,7 +49,13 @@ theorem average_range_projection_psd_le_one
       (fun i _=>projector_psd (hP i).1 (hP i).2.1)).smul ha
   have hsum : (∑ i : I, (1-P i)) =
       (Fintype.card I:ℝ) • (1 : Matrix (Fin d) (Fin d) ℂ)-∑ i,P i := by
-    simp [Finset.sum_sub_distrib,natCast_smul_eq_nsmul]
+    rw [Finset.sum_sub_distrib]
+    congr 1
+    ext i j
+    by_cases hij : i=j
+    · subst j
+      simp [Matrix.sum_apply, Matrix.smul_apply, Complex.real_smul]
+    · simp [Matrix.sum_apply, Matrix.smul_apply, Matrix.one_apply, hij]
   have heq : a • (∑ i : I, (1-P i))=1-averageProjection P := by
     rw [hsum,smul_sub,smul_smul,inv_mul_cancel₀ hc.ne',one_smul]
     rfl
@@ -61,7 +67,9 @@ theorem average_range_projection_psd_le_one
   have htr : ∀ i, (P i).trace.re=((T i).rank:ℝ) := by
     intro i
     rw [trace_projector _ (hP i).2.1]
-    simp only [Matrix.rank,(hP i).2.2]
+    change (finrank ℂ (LinearMap.range (P i).mulVecLin):ℝ) =
+      (finrank ℂ (LinearMap.range (T i).mulVecLin):ℝ)
+    rw [(hP i).2.2]
   simp [averageProjection,Matrix.trace_smul,Matrix.trace_sum,Complex.re_sum,htr,
     div_eq_mul_inv,mul_comm]
 
@@ -72,8 +80,8 @@ private theorem trace_le_rank_of_contraction {d : ℕ}
     (hA : A.PosSemidef) (hB : (1-A).PosSemidef) :
     A.trace.re≤(A.rank:ℝ) := by
   classical
-  let λ := hA.isHermitian.eigenvalues
-  have hλ (i : Fin d) : λ i≤1 := by
+  let eigs := hA.isHermitian.eigenvalues
+  have hλ (i : Fin d) : eigs i≤1 := by
     let x := ⇑(hA.isHermitian.eigenvectorBasis i)
     have hmul := hA.isHermitian.mulVec_eigenvectorBasis i
     have hnorm : (star x ⬝ᵥ x).re=1 := by
@@ -84,19 +92,19 @@ private theorem trace_le_rank_of_contraction {d : ℕ}
     have hsub : (1-A)*ᵥx=x-(A*ᵥx) := by simp [Matrix.sub_mulVec]
     rw [hsub, dotProduct_sub, Complex.sub_re] at h
     change 0≤(star x ⬝ᵥ x).re-(star x ⬝ᵥ (A*ᵥx)).re at h
-    have hval : (star x ⬝ᵥ (A*ᵥx)).re=λ i := by
-      simpa [x,λ] using (hA.isHermitian.eigenvalues_eq i).symm
+    have hval : (star x ⬝ᵥ (A*ᵥx)).re=eigs i := by
+      simpa [x,eigs] using (hA.isHermitian.eigenvalues_eq i).symm
     rw [hnorm,hval] at h
     linarith
-  have hsum : (∑ i : Fin d, λ i)≤∑ i : Fin d, if λ i≠0 then (1:ℝ) else 0 := by
+  have hsum : (∑ i : Fin d, eigs i)≤∑ i : Fin d, if eigs i≠0 then (1:ℝ) else 0 := by
     apply Finset.sum_le_sum
     intro i hi
-    by_cases hz : λ i=0
+    by_cases hz : eigs i=0
     · simp [hz]
     · simpa [hz] using hλ i
-  have hcard : (∑ i : Fin d, if λ i≠0 then (1:ℝ) else 0)=(A.rank:ℝ) := by
+  have hcard : (∑ i : Fin d, if eigs i≠0 then (1:ℝ) else 0)=(A.rank:ℝ) := by
     rw [hA.isHermitian.rank_eq_card_non_zero_eigs]
-    simp [λ,← Finset.sum_filter,Fintype.card_subtype]
+    simp [eigs,← Finset.sum_filter,Fintype.card_subtype]
   rw [hA.isHermitian.trace_eq_sum_eigenvalues]
   simp only [Complex.re_sum,Complex.ofReal_re]
   exact hsum.trans_eq hcard
@@ -151,10 +159,10 @@ theorem rank_gain_ge_trace (d : ℕ) (F R : Submodule ℂ (Fin d → ℂ))
     intro v hv
     obtain ⟨x,rfl⟩ := LinearMap.mem_range.mp hv
     have hx : P.mulVecLin x∈E :=
-      le_sup_right (hP.2.2 ▸ LinearMap.mem_range_self P.mulVecLin x)
+      (show R ≤ E from le_sup_right) (hP.2.2 ▸ LinearMap.mem_range_self P.mulVecLin x)
     exact LinearMap.mem_range.mpr ⟨⟨P.mulVecLin x,hx⟩,by
       simp [f,Matrix.mulVecLin_mul]⟩
-  have hFker : ∀ x : F, f ⟨x.1,le_sup_left x.2⟩=0 := by
+  have hFker : ∀ x : F, f ⟨x.1,(show F ≤ E from le_sup_left) x.2⟩=0 := by
     intro x
     have hx : x.1∈LinearMap.range Q.mulVecLin := hQ.2.2.symm ▸ x.2
     obtain ⟨y,hy⟩ := LinearMap.mem_range.mp hx
@@ -170,7 +178,7 @@ theorem rank_gain_ge_trace (d : ℕ) (F R : Submodule ℂ (Fin d → ℂ))
     apply Subtype.ext
     exact congrArg (fun z : LinearMap.ker f => z.1.1) heq
   have hdim := LinearMap.finrank_range_add_finrank_ker f
-  have hker : finrank ℂ F≤finrank ℂ (LinearMap.ker f) := LinearMap.finrank_le_finrank_of_injective g hg
+  have hker : finrank ℂ F≤finrank ℂ (LinearMap.ker f) := LinearMap.finrank_le_finrank_of_injective hg
   have hrg : (N*P).rank≤finrank ℂ (LinearMap.range f) := by
     exact Submodule.finrank_mono hinc
   have hnat : (N*P*N).rank+finrank ℂ F≤finrank ℂ E := by omega
@@ -197,14 +205,17 @@ theorem exists_translate_gain_of_coverage
   have hN2 : N*N=N := complement_idem hQ.2.1
   have htrace := trace_product_nonneg hN hN2 hcov
   rw [Matrix.mul_sub,Matrix.mul_smul,Matrix.trace_sub,Matrix.trace_smul,
-    Complex.sub_re,Complex.real_smul_re] at htrace
+    Complex.sub_re,Complex.smul_re,smul_eq_mul] at htrace
   have hSH := trace_projector S hS.2.1
   have hQF := trace_projector Q hQ.2.1
-  simp only [Matrix.rank,hS.2.2] at hSH
-  simp only [Matrix.rank,hQ.2.2] at hQF
+  change S.trace.re=(finrank ℂ (LinearMap.range S.mulVecLin):ℝ) at hSH
+  rw [hS.2.2] at hSH
+  change Q.trace.re=(finrank ℂ (LinearMap.range Q.mulVecLin):ℝ) at hQF
+  rw [hQ.2.2] at hQF
   have ht := trace_product_le_projector_rank hQ.1 hQ.2.1 (complement_psd hS.1 hS.2.1)
   have ht' : (Q*S).trace.re≤(finrank ℂ F:ℝ) := by
-    simpa [Matrix.rank,hQ.2.2] using ht
+    change (Q*S).trace.re≤(finrank ℂ (LinearMap.range Q.mulVecLin):ℝ) at ht
+    rwa [hQ.2.2] at ht
   have hNS : (finrank ℂ H:ℝ)-(finrank ℂ F:ℝ)≤(N*S).trace.re := by
     dsimp [N]
     rw [Matrix.sub_mul,Matrix.one_mul,Matrix.trace_sub,Complex.sub_re,hSH]

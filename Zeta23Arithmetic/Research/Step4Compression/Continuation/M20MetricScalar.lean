@@ -22,7 +22,7 @@ theorem m20_large_test_margin
     rw [he]
     nlinarith only [h1, mul_nonneg ht0.le hd.le]
   have hs : Real.sqrt (19*d*t/b^4) ≤ 4*t/b :=
-    (Real.sqrt_le_iff (by positivity)).mpr hrad
+    Real.sqrt_le_iff.mpr ⟨by positivity, hrad⟩
   have hsmall : 3*d/b^4 ≤ 3*t/(2*b^2) := by
     apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
     have h := mul_le_mul_of_nonneg_right htd (show 0 ≤ 3*b^2 by positivity)
@@ -35,7 +35,7 @@ theorem m20_large_test_margin
     have hb2 : (1500:ℝ) ≤ b^2 := by
       nlinarith only [hb, sq_nonneg (b-1000)]
     nlinarith only [mul_le_mul_of_nonneg_right hb2 ht0.le]
-  linarith only [hs,hsmall,h4,h3]
+  linarith only [hs,hsmall,h4,h3,ht0]
 
 /-- If the original and lifted tested masses satisfy the one-sided
 Hilbert-Schmidt triangle inequality, a quadratic loss budget excludes
@@ -84,9 +84,16 @@ theorem m20_one_sided_tail
   have hmin : 2*c/b^2 ≤ u := by
     have h := mul_le_mul_of_nonneg_left ht (div_nonneg hc.le hd.le)
     have he : c/d*(2*d/b^2)=2*c/b^2 := by
-      field_simp [hd.ne',hb0.ne']; ring
+      field_simp [hd.ne',hb0.ne'] <;> ring
     rw [he] at h
     exact h
-  nlinarith only [hsquare,heta,hmin,show 0<c/b^2 by positivity]
+  have hmin' := mul_le_mul_of_nonneg_left hmin (show 0 ≤ (49/100:ℝ)^2 by positivity)
+  have hgap' : (2401/5000:ℝ)*(c/b^2) < eta := calc
+    _ = (49/100:ℝ)^2*(2*c/b^2) := by ring
+    _ ≤ _ := hmin'
+    _ < eta := hsquare
+  have heta' : eta ≤ (12/25:ℝ)*(c/b^2) := by
+    convert heta using 1 <;> ring
+  linarith only [hgap',heta',show 0<c/b^2 by positivity]
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation
