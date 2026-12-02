@@ -43,14 +43,14 @@ theorem coverage_of_block_tail_count_core
     (I : Type*) [Fintype I] (n bad mult : I → ℕ) (d : ℕ) (b : ℝ)
     (hbad : ∀ i, bad i≤n i) (hd : (∑ i,mult i*n i)=d)
     (hbound : (∑ i,(mult i:ℝ)*bad i)≤2*(d:ℝ)/b^2) :
-    (1-2/b^2)*(d:ℝ)≤∑ i,(mult i:ℝ)*(n i-bad i : ℕ) := by
+    (1-2/b^2)*(d:ℝ)≤∑ i,(mult i:ℝ)*((n i:ℝ)-(bad i:ℝ)) := by
   have hd' : (∑ i,(mult i:ℝ)*n i)=d := by exact_mod_cast hd
-  have heq : (∑ i,(mult i:ℝ)*(n i-bad i : ℕ)) =
+  have heq : (∑ i,(mult i:ℝ)*((n i:ℝ)-(bad i:ℝ))) =
       (∑ i,(mult i:ℝ)*n i)-(∑ i,(mult i:ℝ)*bad i) := by
     rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro i hi
-    rw [Nat.cast_sub (hbad i),mul_sub]
+    rw [mul_sub]
   rw [heq,hd']
   calc
     _ = (d:ℝ) - 2*(d:ℝ)/b^2 := by ring

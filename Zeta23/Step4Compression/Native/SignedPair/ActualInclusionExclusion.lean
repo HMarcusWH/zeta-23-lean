@@ -89,7 +89,7 @@ theorem coprime_pair_mobius_expansion (s : Finset ℕ) (N : ℕ) (f : ℕ→ℝ)
       apply Finset.sum_congr rfl
       intro v hv
       by_cases hru : r∣u <;> by_cases hrv : r∣v <;>
-        simp [hru,hrv,mul_assoc]
+        simp [hru,hrv,mul_assoc,mul_left_comm,mul_comm]
 
 /-- Actual primitive product weights, including ordered factorization
 multiplicity. A divisor-count estimate of the weights alone is not

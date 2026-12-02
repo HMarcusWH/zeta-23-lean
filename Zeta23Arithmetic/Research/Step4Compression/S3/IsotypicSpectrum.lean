@@ -198,7 +198,7 @@ theorem coverage_of_block_tail_count
     (e : (Σ b : Fin r, Fin (d b) × Fin (m b)) ≃ Fin D)
     (A : Matrix (Fin D) (Fin D) ℂ) («λs» : ∀ b,Fin (m b) → ℝ)
     (μ B : ℝ) (hd : ∀ b,0<d b) (hμ : 0 ≤ μ)
-    (hλ : ∀ b i,0 ≤ «λs» b i)
+    («hλ» : ∀ b i,0 ≤ «λs» b i)
     (hA : ∀ a b : (Σ c : Fin r,Fin (d c) × Fin (m c)),
       A (e a) (e b)=if a=b then ((«λs» a.1 a.2.2/(d a.1:ℝ):ℝ):ℂ) else 0)
     (hbound : (∑ b,(d b:ℝ)*(Finset.univ.filter
@@ -209,7 +209,7 @@ theorem coverage_of_block_tail_count
   classical
   let v (i : Fin D) : ℝ :=
     «λs» (e.symm i).1 (e.symm i).2.2/(d (e.symm i).1:ℝ)
-  have hv : ∀ i,0 ≤ v i := fun i=>div_nonneg (hλ _ _) (by positivity)
+  have hv : ∀ i,0 ≤ v i := fun i=>div_nonneg («hλ» _ _) (by positivity)
   have hdiag : A=Matrix.diagonal (fun i=>(v i:ℂ)) := by
     ext i j
     have he := hA (e.symm i) (e.symm j)

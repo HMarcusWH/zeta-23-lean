@@ -43,7 +43,7 @@ repeated irreducible eigenvalues. No selection of distinct eigenvalues. -/
 theorem coverage_of_diagonal_tail_count
     (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) («λs» : Fin d → ℝ)
     (μ b : ℝ)
-    (hμ : 0 ≤ μ) (hλ : ∀ i, 0 ≤ «λs» i)
+    (hμ : 0 ≤ μ) («hλ» : ∀ i, 0 ≤ «λs» i)
     (hA : A = Matrix.diagonal (fun i => («λs» i : ℂ)))
     (hbad : ((Finset.univ.filter (fun i : Fin d => «λs» i < μ)).card:ℝ) ≤ 2*(d:ℝ)/b^2) :
     ∃ (H : Submodule ℂ (Fin d → ℂ)) (S : Matrix (Fin d) (Fin d) ℂ),
@@ -82,7 +82,7 @@ theorem coverage_of_diagonal_tail_count
     intro i
     change 0 ≤ («λs» i:ℂ)-μ • v i
     by_cases hg : «λs» i<μ
-    · simpa [v,hg,Complex.nonneg_iff] using hλ i
+    · simpa [v,hg,Complex.nonneg_iff] using «hλ» i
     · have hgood : μ ≤ «λs» i := le_of_not_gt hg
       exact Complex.nonneg_iff.mpr ⟨by simpa [v,hg,Complex.smul_re,smul_eq_mul] using sub_nonneg.mpr hgood,
         by simp [v,hg,Complex.smul_im,smul_eq_mul]⟩

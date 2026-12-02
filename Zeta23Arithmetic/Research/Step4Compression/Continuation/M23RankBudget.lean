@@ -11,8 +11,10 @@ theorem m23_paid_rank_gain (c d t e x : ℝ) (hc : 0<c) (hd : 0<d)
     (hx : (c/d)*(t-Real.sqrt (19*e*d*t)-2*e*d)≤x) :
     (19/20:ℝ)*(c/d)*(t-103*e*d)≤x := by
   have hroot : Real.sqrt (19*e*d*t)≤t/20+95*e*d := by
-    apply (Real.sqrt_le_iff (by positivity)).mpr
-    nlinarith [sq_nonneg (t/20-95*e*d)]
+    apply Real.sqrt_le_iff.mpr
+    constructor
+    · positivity
+    · nlinarith only [sq_nonneg (t/20-95*e*d)]
   have h := mul_le_mul_of_nonneg_left
     (show (19/20:ℝ)*(t-103*e*d)≤t-Real.sqrt (19*e*d*t)-2*e*d by
       nlinarith [hroot,mul_nonneg he hd.le]) (div_nonneg hc.le hd.le)
@@ -95,15 +97,17 @@ theorem m23_direct_selection (I : Type*) [DecidableEq I]
       (Nat.ceil_lt_add_one (div_nonneg (by positivity) hμ.le)))
   have hcost := mul_le_mul_of_nonneg_right hceil hc.le
   have hformula : (4*Real.log b/μ+1)*c=(80/19:ℝ)*d*Real.log b+c := by
-    dsimp [μ]; field_simp [hc.ne',hd.ne']; <;> ring
+    dsimp [μ]
+    field_simp [hc.ne',hd.ne'] <;> ring_nf
   rw [hformula] at hcost
-  refine ⟨t,hcost,?_⟩
-  have hbound := hr.trans (mul_le_mul_of_nonneg_left hp hd.le)
-  dsimp [H] at hbound
-  rw [inv_eq_one_div] at hbound
-  have heq : (1-104/b^4)*d=(1-103/b^4)*d-d*(1/b^4) := by ring
-  rw [heq]
-  linarith only [hbound]
+  refine ⟨t,?_,?_⟩
+  · convert hcost using 1 <;> ring_nf
+  · have hbound := hr.trans (mul_le_mul_of_nonneg_left hp hd.le)
+    have htarget : (1-104/b^4)*d ≤ (rank t:ℝ) := by
+      calc
+        _ = H-d*(b^4)⁻¹ := by dsimp [H]; ring
+        _ ≤ _ := by linarith only [hbound]
+    convert htarget using 1 <;> simp only [inv_pow] <;> ring_nf
 
 /-- The sharper direct rank budget pays the same common completion and old
 coarse height, without assuming the actual existence of either witness. -/
