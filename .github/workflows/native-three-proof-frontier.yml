@@ -1,13 +1,13 @@
 # Branch-only Step4 launcher; do not merge into main.
 # This filename is registered for workflow_dispatch on main. The exact
 # historical candidate heads are checked out separately, never the launcher.
-name: Step4 M38 exact historical replay launcher
+name: Step4 M40 consolidated historical replay launcher
 on:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: step4-m38-${{ github.ref }}
+  group: step4-m40-${{ github.ref }}
   cancel-in-progress: false
 env:
   PYTHONDONTWRITEBYTECODE: '1'
@@ -17,28 +17,29 @@ env:
   M29_HEAD: '6ff8b966d0d70eafafb96b50bb2279916cace267'
   M36_HEAD: '1fe579622a6616fcc021518f51f7c5eec6ea5286'
   M37_HEAD: 'bc8d5226f006d2db2c2e05a22e48249dd59b2ba4'
+  M39_HEAD: 'c96129d922b43a20e2a7bc4d795bb03dc84347e3'
 jobs:
   source:
-    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.event_name == 'workflow_dispatch' && github.ref_name == 'ops/step4-m38-manual-replay-20261202'
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.event_name == 'workflow_dispatch' && github.ref_name == 'ops/step4-m40-consolidated-replay-20261202'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ env.M37_HEAD }}
+          ref: ${{ env.M39_HEAD }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.13'
-      - name: Authenticate immutable M29 M36 M37 sources and run their exact controls
+      - name: Authenticate immutable M29 M36 M37 M39 sources and run their exact controls
         shell: bash
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/m38-source"
+          out="$RUNNER_TEMP/m40-source"
           mkdir -p "$out"
-          test "$(git rev-parse HEAD)" = "$M37_HEAD"
-          test "$(git rev-parse HEAD^{tree})" = a28881c3023cbac4d6359c73e0858d0d57e6ea60
+          test "$(git rev-parse HEAD)" = "$M39_HEAD"
+          test "$(git rev-parse HEAD^{tree})" = 70cb5761449218d2c1b42ad77f5d224218242794
           git worktree add --detach "$RUNNER_TEMP/m29-frozen" "$M29_HEAD"
           (
             cd "$RUNNER_TEMP/m29-frozen"
@@ -59,27 +60,39 @@ jobs:
             python verification/step4-pr333/test_m36.py | tee "$out/m36-controls.json"
             python -O verification/step4-pr333/test_m36.py | tee "$out/m36-controls-optimized.json"
           )
-          python verification/step4-pr333/verify_m37.py | tee "$out/m37-source.json"
-          python -O verification/step4-pr333/verify_m37.py | tee "$out/m37-source-optimized.json"
-          python verification/step4-pr333/test_m37.py | tee "$out/m37-controls.json"
-          python -O verification/step4-pr333/test_m37.py | tee "$out/m37-controls-optimized.json"
+          git worktree add --detach "$RUNNER_TEMP/m37-frozen" "$M37_HEAD"
+          (
+            cd "$RUNNER_TEMP/m37-frozen"
+            test "$(git rev-parse HEAD)" = "$M37_HEAD"
+            test "$(git rev-parse HEAD^{tree})" = a28881c3023cbac4d6359c73e0858d0d57e6ea60
+            python verification/step4-pr333/verify_m37.py | tee "$out/m37-source.json"
+            python -O verification/step4-pr333/verify_m37.py | tee "$out/m37-source-optimized.json"
+            python verification/step4-pr333/test_m37.py | tee "$out/m37-controls.json"
+            python -O verification/step4-pr333/test_m37.py | tee "$out/m37-controls-optimized.json"
+          )
+          python verification/step4-pr333/verify_m39.py | tee "$out/m39-source.json"
+          python -O verification/step4-pr333/verify_m39.py | tee "$out/m39-source-optimized.json"
+          python verification/step4-pr333/test_m39.py | tee "$out/m39-controls.json"
+          python -O verification/step4-pr333/test_m39.py | tee "$out/m39-controls-optimized.json"
           cmp "$out/m29-source.json" "$out/m29-source-optimized.json"
           cmp "$out/m36-source.json" "$out/m36-source-optimized.json"
           cmp "$out/m37-source.json" "$out/m37-source-optimized.json"
           cmp "$out/m36-controls.json" "$out/m36-controls-optimized.json"
           cmp "$out/m37-controls.json" "$out/m37-controls-optimized.json"
+          cmp "$out/m39-source.json" "$out/m39-source-optimized.json"
+          cmp "$out/m39-controls.json" "$out/m39-controls-optimized.json"
           python - <<'PY' > "$out/launch.json"
           import json,os
           print(json.dumps({"launcher_sha":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
-              "run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"heads":{k:os.environ[k] for k in ("M29_HEAD","M36_HEAD","M37_HEAD")},
+              "run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"heads":{k:os.environ[k] for k in ("M29_HEAD","M36_HEAD","M37_HEAD","M39_HEAD")},
               "status":"SOURCE_GATES_PASS_PROVISIONAL","proof_authority":False},sort_keys=True))
           PY
       - name: Preserve source receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: step4-m38-source-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/m38-source
+          name: step4-m40-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/m40-source
           if-no-files-found: warn
   replay:
     needs: source
@@ -117,6 +130,27 @@ jobs:
             epoch: compact
             scope: continuation-intake-population
             roots: 3
+            definitions: 0
+          - tranche: m39
+            head: 'c96129d922b43a20e2a7bc4d795bb03dc84347e3'
+            tree: '70cb5761449218d2c1b42ad77f5d224218242794'
+            epoch: compact
+            scope: original
+            roots: 56
+            definitions: 22
+          - tranche: m39
+            head: 'c96129d922b43a20e2a7bc4d795bb03dc84347e3'
+            tree: '70cb5761449218d2c1b42ad77f5d224218242794'
+            epoch: compact
+            scope: continuation
+            roots: 12
+            definitions: 0
+          - tranche: m39
+            head: 'c96129d922b43a20e2a7bc4d795bb03dc84347e3'
+            tree: '70cb5761449218d2c1b42ad77f5d224218242794'
+            epoch: compact
+            scope: continuation-attributed
+            roots: 2
             definitions: 0
     name: Replay ${{ matrix.tranche }} / ${{ matrix.epoch }} / ${{ matrix.scope }}
     env:
@@ -160,6 +194,9 @@ jobs:
             m37/native|m37/compact)
               bash verification/step4-pr333/prepare_m37.sh "$EPOCH" "$stage" "$out"
               ;;
+            m39/compact)
+              bash verification/step4-pr333/prepare_m39.sh "$EPOCH" "$stage" "$out"
+              ;;
             *) exit 2 ;;
           esac
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
@@ -195,13 +232,13 @@ jobs:
                   len({x["root"] for x in r["roots"]})==len(r["roots"]),
                   all(x["proof_authority"] is False for x in r["roots"]))
           if not all(checks):
-              raise SystemExit("M38 receipt mismatch")
-          print("M38 exact candidate and denominator receipt check PASS; provisional only")
+              raise SystemExit("M40 receipt mismatch")
+          print("M40 exact candidate and denominator receipt check PASS; provisional only")
           PY
       - name: Preserve full provisional logs and receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: step4-m38-${{ matrix.tranche }}-${{ matrix.epoch }}-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: step4-m40-${{ matrix.tranche }}-${{ matrix.epoch }}-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/step4-receipt
           if-no-files-found: warn
