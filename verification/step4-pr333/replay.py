@@ -37,7 +37,7 @@ require(scope!="continuation-attributed" or epoch=="compact","attributed epoch")
 intake=read("M15_M22_INTAKE.json")
 roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"]+extension["roots"]
        if r["epoch"]==epoch and r.get("replay_scope","original")==scope]
-fragments=intake["compile_only_fragments"] if scope=="continuation" and epoch=="compact" else []
+fragments=[r for r in intake["compile_only_fragments"] if r["root"] not in {x["root"] for x in roots}] if scope=="continuation" and epoch=="compact" else []
 expected_files=sorted({r["expected"].split(".")[1]+"Expected" for r in roots})
 def expected_path(name): return "Step4PR333Expected/"+name+".lean"
 def target_epoch(u):

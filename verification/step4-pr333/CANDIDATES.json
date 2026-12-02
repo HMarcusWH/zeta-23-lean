@@ -1230,7 +1230,8 @@
     "S3.06 and S3.07 candidates now use actual irreducibility (invariant subspaces), pairwise inequivalence, finite group translation, trace, and an exact multiplicity-index equivalence. Actual production covariance and tail supply remain open.",
     "Optional slow-order source candidate uses fixed compact norms and actual Green EM coefficients in the paid-tail predicate, with common envelope constant excluded from order selection. Cofactor upper bound rate proved for arbitrary diverging schedule; no moving-order arithmetic cancellation claim.",
     "S2.03 uses the old upper only in the isolated calibration epoch. No independent proof or admission authority.",
-    "M15-M22: 16 separately scoped, uncompiled continuation helpers; four additional pre-spread fragments have module compile/axiom checks only, pending individual expected statements. Original 186-unit dispositions unchanged. Attributed generator refactor isolated from strict continuation and original support replays."
+    "M15-M22: 16 separately scoped, uncompiled continuation helpers; four additional pre-spread fragments have module compile/axiom checks only, pending individual expected statements. Original 186-unit dispositions unchanged. Attributed generator refactor isolated from strict continuation and original support replays.",
+    "M23 staging: four individual expected-type challenges replace prior compile-only checks of unchanged M21 fragments; five new conditional direct-rank/greedy/aggregate bodies. Original proof dispositions unchanged."
   ],
   "expected_type_sources": {
     "GenericExpected": "119d2c12183e7950321e66ae37509a5cae0fa236",
@@ -1274,7 +1275,10 @@
     "ContinuationScalarExpected": "b28fc826af9061360ac935b696128871b59fb9a8",
     "ContinuationCoverageExpected": "b28fc826af9061360ac935b696128871b59fb9a8",
     "ContinuationFillingExpected": "b28fc826af9061360ac935b696128871b59fb9a8",
-    "ContinuationCompletionExpected": "b28fc826af9061360ac935b696128871b59fb9a8"
+    "ContinuationCompletionExpected": "b28fc826af9061360ac935b696128871b59fb9a8",
+    "ContinuationActualRankExpected": "3ac3f6fa4284ded0726fe8712907e7561c2e2ded",
+    "ContinuationPreSpreadExpected": "3ac3f6fa4284ded0726fe8712907e7561c2e2ded",
+    "ContinuationRankExpected": "3ac3f6fa4284ded0726fe8712907e7561c2e2ded"
   },
   "expected_source_corrections": [
     {
@@ -1856,6 +1860,123 @@
       "proof_authority": false,
       "replay_scope": "continuation-attributed",
       "source_class": "attributed"
+    },
+    {
+      "covers": [],
+      "epoch": "generic",
+      "expected": "Step4PR333Expected.ContinuationRank.PaidRankGain",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean",
+      "label": "M23 m23_paid_rank_gain",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m23_paid_rank_gain",
+      "source_class": "conditional_scalar",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "generic",
+      "expected": "Step4PR333Expected.ContinuationRank.GreedyReal",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean",
+      "label": "M23 m23_greedy_real_target",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m23_greedy_real_target",
+      "source_class": "conditional_scalar",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "generic",
+      "expected": "Step4PR333Expected.ContinuationRank.DirectSelection",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean",
+      "label": "M23 m23_direct_selection",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m23_direct_selection",
+      "source_class": "conditional_scalar",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "generic",
+      "expected": "Step4PR333Expected.ContinuationRank.AggregateTwelve",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean",
+      "label": "M23 m23_aggregate_twelve",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m23_aggregate_twelve",
+      "source_class": "conditional_scalar",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "compact",
+      "expected": "Step4PR333Expected.ContinuationActualRank.ExactEnoughOfPaidGain",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M23ActualRankReceiver.lean",
+      "label": "M23 actual direct rank receiver",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m23_exact_enough_of_paid_gain",
+      "source_class": "conditional_source_receiver",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "compact",
+      "expected": "Step4PR333Expected.ContinuationPreSpread.NormalizedGram",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "label": "M21 fragment expected-type challenge m21_normalized_gram",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Filling.Fits.m21_normalized_gram",
+      "source_class": "retained_source_fragment",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "compact",
+      "expected": "Step4PR333Expected.ContinuationPreSpread.NormalizedEnergy",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "label": "M21 fragment expected-type challenge m21_normalized_energy",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Filling.Fits.m21_normalized_energy",
+      "source_class": "retained_source_fragment",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "compact",
+      "expected": "Step4PR333Expected.ContinuationPreSpread.BadMass",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "label": "M21 fragment expected-type challenge m21_bad_mass",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Filling.Fits.m21_bad_mass",
+      "source_class": "retained_source_fragment",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "covers": [],
+      "epoch": "compact",
+      "expected": "Step4PR333Expected.ContinuationPreSpread.PositiveRange",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "label": "M21 fragment expected-type challenge m21_positive_range",
+      "owner": "research-hybrid-continuation",
+      "proof_authority": false,
+      "replay_scope": "continuation",
+      "root": "Filling.Fits.m21_positive_range",
+      "source_class": "retained_source_fragment",
+      "status": "HELPER_CANDIDATE_UNCOMPILED"
     }
   ]
 }

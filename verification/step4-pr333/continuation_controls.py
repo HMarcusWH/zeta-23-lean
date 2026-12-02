@@ -6,7 +6,7 @@ def require(ok, msg):
         raise ValueError(msg)
 def main():
     report = {}
-    for name in ("m15_m18", "m20_m22"):
+    for name in ("m15_m18", "m20_m22", "m23"):
         expected = json.loads((HERE / (name + "_receipt.json")).read_text())
         normal = json.loads(subprocess.check_output([sys.executable, str(HERE / (name + "_controls.py"))], text=True))
         optimized = json.loads(subprocess.check_output([sys.executable, "-O", str(HERE / (name + "_controls.py"))], text=True))

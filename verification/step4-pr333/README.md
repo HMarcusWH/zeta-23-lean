@@ -58,3 +58,8 @@ Seven new additive candidate Lean modules (20 proof bodies) are staged from the 
 
 The two local synthetic control suites reproduce 21,187 and 8,133 checks per mode. Hosted checks have not yet been executed for this intake. The original source success belongs only to the previous head; no compiler success, dependency savings, supplier proof or RH closure is claimed. Exact source, type, value/structural/instance closure, alternate kernel and actual mathematical source joins remain open. See M15_M22_INTAKE.json for the scoped inventory and exact source blob pins.
 
+
+## M23 staging continuation (2026-12-02)
+
+Staging branch only; current PR exact head e6e1eee9736567a8a3b1c02de3c4c725a26f4a17 remains unchanged pending its hosted replay. Expected statement source freeze 3ac3f6fa4284ded0726fe8712907e7561c2e2ded. Four unchanged M21 pre-spread fragments receive individual expected-type source challenges; five new conditional M23 proof bodies (single-charge direct rank gain, real-valued greedy target, exact enough receiver and 12L budget). All nine checks are uncompiled scoped helpers with empty original contract coverage. Total 58 helper checks (33 original, 16 M15–M22, nine M23 tranche); 25 continuation bodies, all with expected-statement source, not elaborated type digests. Original 119 candidate roots and 186 verification-unit dispositions, 17 extension roots, source lock and original intake manifest unchanged. The two attributed roots remain isolated. New finite control suite 97,884 exact rational checks per mode, locally passed. No source-specific quotient-rank/HS bridge proof, actual supplier, terminal, fresh compiler result, dependency saving or independent/alternate kernel authority. See M23_INTAKE.json.
+

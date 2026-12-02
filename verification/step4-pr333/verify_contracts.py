@@ -92,22 +92,39 @@ def main():
     require(intake["schema"]=="STEP4_PR333_M15_M22_INTAKE_V1" and not intake["proof_authority"]
             and intake["supplier_promotions"]==0 and intake["original_contract_units"]==186,
             "continuation authority")
+    m23=load("M23_INTAKE.json")
+    require(m23["schema"]=="STEP4_PR333_M23_INTAKE_V1" and not m23["proof_authority"]
+            and m23["supplier_promotions"]==0 and m23["original_contract_units"]==186,
+            "M23 authority")
     scope_roots=[r for r in helpers if r.get("replay_scope") in {"continuation","continuation-attributed"}]
-    require(len(scope_roots)==16 and {r["root"] for r in scope_roots}==set(intake["expected_type_roots"]),
+    old_names=set(intake["expected_type_roots"])
+    new_names=set(m23["expected_type_roots"])
+    require(len(old_names)==16 and len(new_names)==9 and not old_names & new_names
+            and len(scope_roots)==25 and {r["root"] for r in scope_roots}==old_names|new_names,
             "continuation root inventory")
     fragments=intake["compile_only_fragments"]
-    require(len(fragments)==4 and len({r["root"] for r in fragments})==4 and
-            not ({r["root"] for r in fragments} & {r["root"] for r in all_roots}) and
+    fragment_names={r["root"] for r in fragments}
+    require(len(fragments)==len(fragment_names)==4 and
+            fragment_names==set(m23["fragment_expected_type_upgrades"]) and
+            fragment_names<=new_names and
             all(r["file"] in paths and not r["proof_authority"] and
                 r["status"]=="COMPILE_WITH_PARENT_EXACT_TYPE_PENDING" for r in fragments),
-            "continuation fragment inventory")
-    require(intake["candidate_bodies"]==len(scope_roots)+len(fragments)==20,
-            "continuation candidate count")
-    for p,blob in intake["file_blobs"].items():
-        require(p in paths and git("rev-parse","HEAD:"+p)==blob,"continuation blob mismatch: "+p)
+            "historic continuation fragment inventory")
+    require(all(any(r["root"]==f["root"] and r["file"]==f["file"] and
+                    r["source_class"]=="retained_source_fragment" for r in scope_roots) for f in fragments),
+            "fragment exact-type upgrade scope")
+    require(intake["candidate_bodies"]==len(old_names)+len(fragments)==20,
+            "original continuation candidate count")
+    require(m23["candidate_bodies"]==len(new_names-fragment_names)==5 and
+            set(m23["new_body_roots"])==new_names-fragment_names,
+            "M23 new body count")
+    for record in (intake,m23):
+        for p,blob in record["file_blobs"].items():
+            require(p in paths and git("rev-parse","HEAD:"+p)==blob,"continuation blob mismatch: "+p)
     for r in scope_roots:
-        require(not r["covers"] and expected[r["expected"].split(".")[1]+"Expected"]==
-                intake["expected_source_commit"],"continuation type or registry scope")
+        freeze=intake["expected_source_commit"] if r["root"] in old_names else m23["expected_source_commit"]
+        require(not r["covers"] and expected[r["expected"].split(".")[1]+"Expected"]==freeze,
+                "continuation type or registry scope")
         require((r.get("replay_scope")=="continuation-attributed")== (r.get("source_class")=="attributed"),
                 "attributed refactor scope")
     attributed_file="Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean"
@@ -129,7 +146,8 @@ def main():
                       "tree":git("rev-parse","HEAD^{tree}"),"added_paths":len(paths),
                       "units":186,"candidate_units":len(ids),"proof_roots":len(roots),
                       "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),"research_extension_roots":len(eroots),
-                      "continuation_expected_roots":len(scope_roots),"continuation_compile_only_fragments":len(fragments),
+                      "continuation_expected_roots":len(scope_roots),"continuation_compile_only_fragments":len(fragment_names-new_names),
+                      "continuation_former_fragments_with_type_source":len(fragment_names & new_names),
                       "target_definition_units":sum(u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" for u in rows),
                       "proof_authority":False},sort_keys=True))
 if __name__=="__main__":
