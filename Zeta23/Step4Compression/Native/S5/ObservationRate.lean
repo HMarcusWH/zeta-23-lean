@@ -41,11 +41,11 @@ theorem log_rate_of_norm_first_observation
         log (1+E T)/(2*T)-(log (1+L T)/T)/2 ≤
             (log (1+L T)+2*log (1+A T))/(2*T)-(log (1+L T)/T)/2 := by
               exact sub_le_sub_right (by simpa using hdiv) _
-        _ = log (1+A T)/T := by field_simp [hT.ne']; ring
+        _ = log (1+A T)/T := by field_simp [hT.ne'] <;> ring
     · calc
         log (1+A T)/T ≤ (a*T+log (1+U T))/T :=
           div_le_div_of_nonneg_right hu' hT.le
-        _ = a+log (1+U T)/T := by field_simp [hT.ne']; ring
+        _ = a+log (1+U T)/T := by field_simp [hT.ne'] <;> ring
   have hlow : Tendsto (fun T => log (1+E T)/(2*T)-(log (1+L T)/T)/2)
       atTop (𝓝 a) := by
     simpa using hE.sub (hL.div_const (2:ℝ))

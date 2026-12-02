@@ -30,7 +30,7 @@ theorem finite_divisor_triangle (N : ℕ) (F : ℕ→ℕ→ℝ) :
     _ = _ := by
       apply Finset.sum_congr rfl
       intro m hm
-      have hm0 : 0<m := by
+      have hm0 : 0 < m := by
         have := (Finset.mem_Icc.mp hm).1
         omega
       rw [← Finset.sum_filter]

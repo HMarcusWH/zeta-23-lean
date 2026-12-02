@@ -28,7 +28,7 @@ def normalizedBernoulli (k : ℕ) (x : ℝ) : ℝ :=
 def EndpointEM : Prop :=
   ∀ (m : ℕ) (z : ℝ) (F : ℕ→ℝ→ℝ), 1 ≤ m → 1 ≤ z →
     (∀ k ≤ m,ContinuousOn (F k) (Icc 1 z)) →
-    (∀ k<m,∀ x∈Ioo 1 z,HasDerivAt (F k) (F (k+1) x) x) →
+    (∀ k < m,∀ x∈Ioo 1 z,HasDerivAt (F k) (F (k+1) x) x) →
     (∑ k ∈ Finset.Icc 1 (Nat.floor z),F 0 k)=
       (∫ x in (1:ℝ)..z,F 0 x)+F 0 1+
       (∑ k ∈ Finset.Icc 1 m,(-1:ℝ)^k*

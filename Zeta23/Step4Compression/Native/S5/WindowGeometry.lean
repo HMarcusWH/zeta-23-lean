@@ -20,7 +20,7 @@ theorem inner_log_window_support (C C' : ℝ) (hC' : 1<C') (hCC : C'<C) :
   constructor
   · filter_upwards [hev,eventually_ge_atTop (1+s0)] with T ht hT
     have hS : 0<T-s0 := by linarith
-    change 0<T-s0 ∧ ∀ t∈Icc (T-s0-C'*log(T-s0)) (T-s0),
+    change 0<T-s0 ∧ ∀ t∈Icc (T-s0-C'*log (T-s0)) (T-s0),
       ∀ v∈Icc (-s0) s0,t+v∈Icc (T-C*log T) T
     refine ⟨hS,fun t ht' v hv=>⟨?_,?_⟩⟩
     have hl := Real.log_le_log hS (by linarith : T-s0≤T)
@@ -28,16 +28,18 @@ theorem inner_log_window_support (C C' : ℝ) (hC' : 1<C') (hCC : C'<C) :
     have h2 := (div_le_iff₀ hgap).mp ht
     nlinarith only [ht'.1,hv.1,h1,h2]
     linarith only [ht'.2,hv.2]
-  · have h := tendsto_const_nhds.div_atTop tendsto_id (c:=s0)
+  · have h : Tendsto (fun T : ℝ => s0 / T) atTop (𝓝 (0:ℝ)) :=
+      tendsto_const_nhds.div_atTop tendsto_id
     have hlim : Tendsto (fun T : ℝ=>1-s0/T) atTop (𝓝 (1:ℝ)) := by
       simpa using tendsto_const_nhds.sub h
     apply hlim.congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with T hT
-    dsimp [s0]; field_simp [hT.ne']
+    dsimp [s0]
+    field_simp [hT.ne'] <;> ring
 
 theorem long_divisor_cofactor_bound (j m k : ℕ) (X : ℝ)
     (hj : 1≤j) (hX : admissibleX X)
-    (hm : cutoff (standardAlpha j) X<m) (hmk : ((m*k:ℕ):ℝ)≤X) :
+    (hm : cutoff (standardAlpha j) X < m) (hmk : ((m*k:ℕ):ℝ)≤X) :
     (k:ℝ)≤X/((cutoff (standardAlpha j) X+1:ℕ):ℝ) ∧
     X/((cutoff (standardAlpha j) X+1:ℕ):ℝ)≤
       X^(standardAlpha j)*(log X)^(2*(1-standardAlpha j)) := by
@@ -56,7 +58,7 @@ theorem long_divisor_cofactor_bound (j m k : ℕ) (X : ℝ)
     have h := mul_le_mul_of_nonneg_left hm' (Nat.cast_nonneg k : (0:ℝ)≤k)
     push_cast at hmk
     nlinarith only [h,hmk]
-  · have hA0 : 0<firstScale X := by linarith
+  · have hA0 : 0 < firstScale X := by linarith
     have hpow : 0<(firstScale X)^(1-α) := Real.rpow_pos_of_pos hA0 _
     have hfloor : (firstScale X)^(1-α)<((M+1:ℕ):ℝ) := by
       dsimp [M,cutoff]

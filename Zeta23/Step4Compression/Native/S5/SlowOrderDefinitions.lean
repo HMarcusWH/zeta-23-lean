@@ -13,7 +13,7 @@ def sourceSlowPrice (M C : ℕ → ℝ) (j : ℕ) (T : ℝ) : ℝ :=
 /-- A paid order must work for every later horizon, not just at a single
 fortunate horizon. This predicate does not refer to zeros or displacement. -/
 def sourceOrderPaid (M C : ℕ → ℝ) (j : ℕ) (T : ℝ) : Prop :=
-  1≤j ∧ ∀ t≥T,1≤t ∧ log(1+sourceSlowPrice M C j t)/t≤1/(j:ℝ)
+  1≤j ∧ ∀ t≥T,1≤t ∧ log (1+sourceSlowPrice M C j t)/t≤1/(j:ℝ)
 
 def sourceSlowOrder (M C : ℕ → ℝ) (T : ℝ) : ℕ := by
   classical

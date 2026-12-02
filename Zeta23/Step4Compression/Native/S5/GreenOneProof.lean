@@ -14,13 +14,13 @@ private theorem smoothGreenOne_derivative (s : ℝ) :
     HasDerivAt smoothGreenOne (smoothGreenOneD s) s := by
   have hp := (((hasDerivAt_id s).div_const 2).exp)
   have hm := (((hasDerivAt_id s).neg.div_const 2).exp)
-  convert hp.sub hm using 1 <;> simp [smoothGreenOne,smoothGreenOneD] <;> ring
+  convert hp.sub hm using 1 <;> (try simp [smoothGreenOne,smoothGreenOneD,id]) <;> ring
 
 private theorem smoothGreenOneD_derivative (s : ℝ) :
     HasDerivAt smoothGreenOneD (smoothGreenOne s/4) s := by
   have hp := ((((hasDerivAt_id s).div_const 2).exp).div_const 2)
   have hm := ((((hasDerivAt_id s).neg.div_const 2).exp).div_const 2)
-  convert hp.add hm using 1 <;> simp [smoothGreenOne,smoothGreenOneD] <;> ring
+  convert hp.add hm using 1 <;> (try simp [smoothGreenOne,smoothGreenOneD,id]) <;> ring
 
 private theorem causalGreenOne_eventuallyEq {s : ℝ} (hs : 0<s) :
     causalGreenOne =ᶠ[𝓝 s] smoothGreenOne := by
@@ -42,7 +42,9 @@ theorem causal_green_one :
     have he : causalGreenOne =ᶠ[𝓝[Ici (0:ℝ)] 0] smoothGreenOne := by
       filter_upwards [self_mem_nhdsWithin] with x hx
       exact if_pos hx
-    simpa [smoothGreenOneD] using h.congr_of_eventuallyEq he (by simp [causalGreenOne,smoothGreenOne])
+    have hval : smoothGreenOneD 0 = 1 := by norm_num [smoothGreenOneD]
+    rw [hval] at h
+    exact h.congr_of_eventuallyEq he (by simp [causalGreenOne,smoothGreenOne])
   · intro s hs
     have he : deriv causalGreenOne =ᶠ[𝓝 s] smoothGreenOneD := by
       filter_upwards [Ioi_mem_nhds hs] with x hx
@@ -61,11 +63,11 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
   let kd := fun u : ℝ => -smoothGreenOneD (t-u)
   have hK (u : ℝ) : HasDerivAt k (kd u) u := by
     have hk := (smoothGreenOne_derivative (t-u)).comp u ((hasDerivAt_const u t).sub (hasDerivAt_id u))
-    convert hk using 1 <;> simp [k,kd] <;> ring
+    convert hk using 1 <;> (try simp [k,kd,id]) <;> ring
   have hKD (u : ℝ) : HasDerivAt kd (k u/4) u := by
     have hk := ((smoothGreenOneD_derivative (t-u)).comp u
       ((hasDerivAt_const u t).sub (hasDerivAt_id u))).neg
-    convert hk using 1 <;> simp [k,kd] <;> ring
+    convert hk using 1 <;> (try simp [k,kd,id]) <;> ring
   have hD : ContDiff ℝ 1 (deriv f) := h.deriv'
   have hf' : ∀ u, HasDerivAt f (deriv f u) u :=
     fun u => (h.differentiable (by norm_num) u).hasDerivAt
@@ -77,15 +79,18 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
   have hkdc : Continuous kd := by unfold kd smoothGreenOneD; fun_prop
   have I := intervalIntegral.integral_mul_deriv_eq_deriv_mul
     (a:=a) (b:=t) (fun u _ => hK u) (fun u _ => hf'' u)
-    hkdc.intervalIntegrable hddfc.intervalIntegrable
+    (hkdc.intervalIntegrable a t) (hddfc.intervalIntegrable a t)
   have II := intervalIntegral.integral_mul_deriv_eq_deriv_mul
     (a:=a) (b:=t) (fun u _ => hKD u) (fun u _ => hf' u)
-    (hkc.div_const 4).intervalIntegrable hdfc.intervalIntegrable
+    ((hkc.div_const 4).intervalIntegrable a t) (hdfc.intervalIntegrable a t)
   have he : (∫ u in a..t, causalGreenOne (t-u)*(deriv (deriv f) u-f u/4)) =
       (∫ u in a..t, k u*(deriv (deriv f) u-f u/4)) := by
     apply intervalIntegral.integral_congr
     intro u hu
-    have hut : u≤t := (Set.mem_uIcc.mp hu).2.trans_eq (max_eq_right hat)
+    have hut : u≤t := by
+      rcases Set.mem_uIcc.mp hu with h | h
+      · exact h.2
+      · exact h.2.trans hat
     simp [causalGreenOne,k,smoothGreenOne,sub_nonneg.mpr hut]
   rw [he]
   have hkt : k t=0 := by simp [k,smoothGreenOne]
@@ -94,7 +99,7 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
       (∫ u in a..t, k u*deriv (deriv f) u) -
       (∫ u in a..t, (k u/4)*f u) := by
     rw [← intervalIntegral.integral_sub
-      (hkc.mul hddfc).intervalIntegrable ((hkc.div_const 4).mul h.continuous).intervalIntegrable]
+      ((hkc.mul hddfc).intervalIntegrable a t) (((hkc.div_const 4).mul h.continuous).intervalIntegrable a t)]
     apply intervalIntegral.integral_congr
     intro u _; ring
   rw [hsplit,I,II,hkt,hkdt,hf,hdf]

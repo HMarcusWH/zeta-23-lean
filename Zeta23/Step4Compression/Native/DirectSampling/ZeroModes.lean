@@ -34,7 +34,7 @@ theorem sampling_g1_continuous_on_positive :
   exact (Real.continuousAt_log (ne_of_gt hv)).continuousWithinAt
 
 theorem sampling_g0_supported :
-    ∀ v∉Icc (exp(-UniversalSinc.fixedScale)) (exp UniversalSinc.fixedScale),
+    ∀ v∉Icc (exp (-UniversalSinc.fixedScale)) (exp UniversalSinc.fixedScale),
       samplingG0 v=0 := by
   intro v hv
   by_cases hp : 0<v
@@ -49,21 +49,21 @@ theorem sampling_g0_supported :
   · simp [samplingG0,hp]
 
 theorem sampling_g1_supported :
-    ∀ v∉Icc (exp(-UniversalSinc.fixedScale)) (exp UniversalSinc.fixedScale),
+    ∀ v∉Icc (exp (-UniversalSinc.fixedScale)) (exp UniversalSinc.fixedScale),
       samplingG1 v=0 := by
   intro v hv
   simp [samplingG1,sampling_g0_supported v hv]
 
 theorem sampling_g0_exp_neg (u : ℝ) :
-    samplingG0 (exp(-u))*exp(-u)=exp(-u/2)*sourceOrderFamily 0 u := by
+    samplingG0 (exp (-u))*exp (-u)=exp (-u/2)*sourceOrderFamily 0 u := by
   rw [samplingG0,if_pos (exp_pos _),Real.rpow_def_of_pos (exp_pos _),Real.log_exp,neg_neg]
   rw [show -u*(-1/2:ℝ)=u/2 by ring]
   calc
-    _ = (exp(u/2)*exp(-u))*sourceOrderFamily 0 u := by ring
+    _ = (exp (u/2)*exp (-u))*sourceOrderFamily 0 u := by ring
     _ = _ := by rw [←Real.exp_add,show u/2 + -u= -u/2 by ring]
 
 theorem sampling_g1_exp_neg (u : ℝ) :
-    samplingG1 (exp(-u))*exp(-u)= -u*exp(-u/2)*sourceOrderFamily 0 u := by
+    samplingG1 (exp (-u))*exp (-u)= -u*exp (-u/2)*sourceOrderFamily 0 u := by
   unfold samplingG1
   rw [Real.log_exp, mul_assoc,sampling_g0_exp_neg]
   ring
@@ -73,29 +73,29 @@ sampling interval. Reverse orientation and the exponential Jacobian
 are both included. -/
 theorem sampling_integral_substitution (g : ℝ→ℝ)
     (hc : ContinuousOn g (Ioi 0))
-    (hz : ∀ v∉Icc (exp(-UniversalSinc.fixedScale)) (exp UniversalSinc.fixedScale),g v=0) :
+    (hz : ∀ v∉Icc (exp (-UniversalSinc.fixedScale)) (exp UniversalSinc.fixedScale),g v=0) :
     (∫ v : ℝ,g v)=
       ∫ u in Icc (-UniversalSinc.fixedScale) UniversalSinc.fixedScale,
-        g (exp(-u))*exp(-u) := by
+        g (exp (-u))*exp (-u) := by
   let s := UniversalSinc.fixedScale
   have hs : 0≤s := by norm_num [s,UniversalSinc.fixedScale]
   have hI : -s≤s := by linarith
-  have hE : exp(-s)≤exp s := exp_le_exp.mpr hI
-  have hd : ∀ u∈uIcc (-s) s,HasDerivAt (fun u : ℝ=>exp(-u)) (-exp(-u)) u := by
+  have hE : exp (-s)≤exp s := exp_le_exp.mpr hI
+  have hd : ∀ u∈uIcc (-s) s,HasDerivAt (fun u : ℝ=>exp (-u)) (-exp (-u)) u := by
     intro u hu
     simpa using (hasDerivAt_id u).neg.exp
-  have hdc : ContinuousOn (fun u : ℝ=>-exp(-u)) (uIcc (-s) s) := by fun_prop
-  have hgc : ContinuousOn g ((fun u : ℝ=>exp(-u)) '' uIcc (-s) s) := by
+  have hdc : ContinuousOn (fun u : ℝ=>-exp (-u)) (uIcc (-s) s) := by fun_prop
+  have hgc : ContinuousOn g ((fun u : ℝ=>exp (-u)) '' uIcc (-s) s) := by
     apply hc.mono
     rintro v ⟨u,hu,rfl⟩
     exact exp_pos _
   have hsub := intervalIntegral.integral_comp_mul_deriv' hd hdc hgc
-  have hsub' : (∫ u in (-s)..s,-(g (exp(-u))*exp(-u))) =
-      ∫ v in exp s..exp(-s),g v := by
+  have hsub' : (∫ u in (-s)..s,-(g (exp (-u))*exp (-u))) =
+      ∫ v in exp s..exp (-s),g v := by
     simpa [Function.comp_def,neg_neg,mul_neg] using hsub
-  rw [intervalIntegral.integral_neg,intervalIntegral.integral_symm (f:=g) (a:=exp s) (b:=exp(-s))] at hsub'
-  have heq : (∫ u in (-s)..s,g (exp(-u))*exp(-u)) =
-      ∫ v in exp(-s)..exp s,g v := by linarith only [hsub']
+  rw [intervalIntegral.integral_neg,intervalIntegral.integral_symm (f:=g) (a:=exp s) (b:=exp (-s))] at hsub'
+  have heq : (∫ u in (-s)..s,g (exp (-u))*exp (-u)) =
+      ∫ v in exp (-s)..exp s,g v := by linarith only [hsub']
   rw [←setIntegral_eq_integral_of_forall_compl_eq_zero hz,
     integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hE,←heq,
     intervalIntegral.integral_of_le hI,←integral_Icc_eq_integral_Ioc]
@@ -108,11 +108,11 @@ theorem native_integer_sampling_zero_modes :
   have h0 := (sourceFamily_elementary_moments 0 0 (by omega)).2
   have h1 := (sourceFamily_elementary_moments 0 1 (by omega)).2
   have hz0 : ∀ u∉Icc (-UniversalSinc.fixedScale) UniversalSinc.fixedScale,
-      exp(-u/2)*sourceOrderFamily 0 u=0 := by
+      exp (-u/2)*sourceOrderFamily 0 u=0 := by
     intro u hu
     simp [sourceFamily_supported 0 u hu]
   have hz1 : ∀ u∉Icc (-UniversalSinc.fixedScale) UniversalSinc.fixedScale,
-      -u*exp(-u/2)*sourceOrderFamily 0 u=0 := by
+      -u*exp (-u/2)*sourceOrderFamily 0 u=0 := by
     intro u hu
     simp [sourceFamily_supported 0 u hu]
   constructor
@@ -120,8 +120,8 @@ theorem native_integer_sampling_zero_modes :
       sampling_g0_supported]
     simp_rw [sampling_g0_exp_neg]
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero hz0]
-    have he : (fun u : ℝ=>exp(-u/2)*sourceOrderFamily 0 u)=
-        fun u=>u^0*exp((-1/2:ℝ)*u)*sourceOrderFamily 0 u := by
+    have he : (fun u : ℝ=>exp (-u/2)*sourceOrderFamily 0 u)=
+        fun u=>u^0*exp ((-1/2:ℝ)*u)*sourceOrderFamily 0 u := by
       funext u
       rw [show -u/2=(-1/2:ℝ)*u by ring]
       simp
@@ -130,8 +130,8 @@ theorem native_integer_sampling_zero_modes :
       sampling_g1_supported]
     simp_rw [sampling_g1_exp_neg]
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero hz1]
-    have he : (fun u : ℝ=>-u*exp(-u/2)*sourceOrderFamily 0 u)=
-        fun u=>-(u^1*exp((-1/2:ℝ)*u)*sourceOrderFamily 0 u) := by
+    have he : (fun u : ℝ=>-u*exp (-u/2)*sourceOrderFamily 0 u)=
+        fun u=>-(u^1*exp ((-1/2:ℝ)*u)*sourceOrderFamily 0 u) := by
       funext u
       rw [show -u/2=(-1/2:ℝ)*u by ring]
       ring

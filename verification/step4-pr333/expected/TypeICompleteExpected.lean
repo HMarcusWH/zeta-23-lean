@@ -8,12 +8,12 @@ namespace Step4PR333Expected.TypeIComplete
 open Zeta23.Step4Compression.Native.S5 Zeta23.Step4Compression.Native.S5Prefix
 
 def errorPrice (j : ℕ) (α C X : ℝ) : ℝ :=
-  C*(1+log X)*(log X-log(firstScale X))*firstScale X^(1/2-2*(j:ℝ)*α)
+  C*(1+log X)*(log X-log (firstScale X))*firstScale X^(1/2-2*(j:ℝ)*α)
 
 def SmallStandard : Prop :=
   ∀ j : ℕ,1≤j → ∃ C : ℝ,0≤C ∧ ∀ X : ℝ,admissibleX X →
     ∃ B : ℝ→ℝ,background j B ∧
-      ∀ t∈Icc (log(firstScale X)) (log X),
+      ∀ t∈Icc (log (firstScale X)) (log X),
         |localRamp j X t-longMobius j (standardAlpha j) X t-B t|≤
           C*(1+log X)*(cutoff (standardAlpha j) X:ℝ)^(2*j)*
             firstScale X^(1/2-2*(j:ℝ)) ∧
@@ -27,11 +27,11 @@ def ArbitraryTypeI : Prop :=
         0≤errorPrice j α C X ∧
         |localQuotient j X-longQuotient j α X|≤errorPrice j α C X) ∧
       ∀ ε>0, ∀ᶠ X : ℝ in atTop,
-        log(1+errorPrice j α C X)/log X≤max 0 (1/2-2*(j:ℝ)*α)+ε
+        log (1+errorPrice j α C X)/log X≤ max 0 (1/2-2*(j:ℝ)*α)+ε
 
 def StandardRate : Prop :=
   ∀ j : ℕ,1≤j →
-    Tendsto (fun X : ℝ=>log(1+longStandard j X)/log X) atTop
+    Tendsto (fun X : ℝ=>log (1+longStandard j X)/log X) atTop
       (𝓝 Zeta23.OPICATerminal.displacement)
 
 def AbsoluteReceiver : Prop :=
@@ -52,14 +52,14 @@ def StrictSlack : Prop :=
       (∀ X : ℝ,admissibleX X →
         |localQuotient j X-longQuotient j α X|≤errorPrice j α C X) ∧
       Tendsto (fun X=>errorPrice j α C X/localQuotient j X) atTop (𝓝 0) ∧
-      Tendsto (fun X=>log(1+longQuotient j α X)/log X) atTop
+      Tendsto (fun X=>log (1+longQuotient j α X)/log X) atTop
         (𝓝 Zeta23.OPICATerminal.displacement)
 
 def MaxTradeoff : Prop :=
   ∀ (j : ℕ) (α b : ℝ),1≤j → 0<α → α<1 →
     (∀ ε>0,∀ B : ℝ,∃ X≥B,admissibleX X ∧
-      log(1+prefixMaxAll α X)/log X≤b+ε) →
-    Zeta23.OPICATerminal.displacement≤max (max 0 (1/2-2*(j:ℝ)*α)) (b+α/2)
+      log (1+prefixMaxAll α X)/log X≤b+ε) →
+    Zeta23.OPICATerminal.displacement≤ max (max 0 (1/2-2*(j:ℝ)*α)) (b+α/2)
 
 def AllAlphaConfinement : Prop :=
   ∀ (j : ℕ) (θ : ℝ),1≤j → 0≤θ → θ<1 →
