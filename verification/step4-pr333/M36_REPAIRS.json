@@ -1,0 +1,79 @@
+{
+  "schema": "STEP4_PR333_M36_REPAIR_V1",
+  "status": "REPAIR_CANDIDATE_UNCOMPILED",
+  "proof_authority": false,
+  "supplier_promotions": 0,
+  "original_contract_units": 186,
+  "original_parent_contracts": 155,
+  "parent_m29": "6ff8b966d0d70eafafb96b50bb2279916cace267",
+  "source_repair_commit": "d8d25f8df12c8abf25788bde59c1f5fe742b87ef",
+  "source_repair_tree": "17caa7a368005229cb6ce197c7a083c73273086f",
+  "diagnostic_run": 46888300793,
+  "diagnostic_jobs": {
+    "source": 143485205045,
+    "generic_original": 143490154038,
+    "generic_continuation": 143490154052,
+    "native_original": 143490154160,
+    "compact_population": 143490153915
+  },
+  "historical_artifacts": {
+    "generic_original": 15611735831,
+    "generic_continuation": 15615908929,
+    "native_original": 15615621032,
+    "compact_population": 15618630618
+  },
+  "scope_counts": {
+    "original": 42,
+    "continuation": 11
+  },
+  "expected_statement_changes": 0,
+  "changed_sources": {
+    "Zeta23/Step4Compression/Native/SignedPair/ActualInclusionExclusion.lean": {
+      "old_blob": "3a99acebc9d3c34efd54d6538b42287da866bf48",
+      "new_blob": "99a4d972c4ca8e09d5bca821c2cc0a09b1f59ef2",
+      "reason": "commutative product normalization"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean": {
+      "old_blob": "0fa69ef5f2b23cabb59dd5949ae04a9da5b241ff",
+      "new_blob": "2c59aef9dd6fab9168df2686ca2a8de4f5316a18",
+      "reason": "pinned sqrt iff and rank arithmetic normalization"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean": {
+      "old_blob": "26d39b43a41b1738e408426a0377bfc03b9e5c75",
+      "new_blob": "5acb04733225cf735c42ba918450b0eaedcf57a4",
+      "reason": "downstream lexical escape"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean": {
+      "old_blob": "4cb8f9cdbb57b217ee0566d6f50e7998d160f019",
+      "new_blob": "d751445349f7823329764458372efb600afac974",
+      "reason": "real subtraction to match frozen Projection.TailCount"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S3/IsotypicSpectrum.lean": {
+      "old_blob": "9426598363a0e725a7f5a8802dcb6fce281a65ef",
+      "new_blob": "fb33b42540441c6771245488d1eba5ab6a290fbd",
+      "reason": "downstream lexical escape"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean": {
+      "old_blob": "a3ec132e9cfbc8c2496bd754deaf2f09a2c635f9",
+      "new_blob": "58d6bbcbffc5d1df6528bc63a94f74bfc1126c89",
+      "reason": "local identifier rename"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean": {
+      "old_blob": "49ca0207e75e1879737fdd803ac120be9c077515",
+      "new_blob": "4be5c54c59a33c8b1d03e95adde82134c6151b69",
+      "reason": "local identifier rename"
+    }
+  },
+  "metadata_paths": [
+    "verification/step4-pr333/M36_REPAIRS.json",
+    "verification/step4-pr333/M36_REPAIR_NOTES.md",
+    "verification/step4-pr333/m36_policy.py",
+    "verification/step4-pr333/verify_m36.py",
+    "verification/step4-pr333/replay_m36.py",
+    "verification/step4-pr333/test_m36.py",
+    ".github/workflows/step4-pr333-m36-repair.yml"
+  ],
+  "qualification": "STOCK_PROVISIONAL_ONLY",
+  "dependency_closure": "PENDING",
+  "alternate_kernel": "PENDING"
+}
