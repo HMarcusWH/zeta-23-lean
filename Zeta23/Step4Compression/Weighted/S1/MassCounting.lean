@@ -49,8 +49,9 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
       (primeCountBelow G X:ℝ) ≤ C*(X:ℝ)^(1-ε) := by
     have hx : (1:ℝ) ≤ X := by exact_mod_cast hX
     have hpow : 1 ≤ (X:ℝ)^(1-ε) := by
-      rw [← Real.rpow_zero (X:ℝ)]
-      exact Real.rpow_le_rpow_of_exponent_le hx (by linarith)
+      calc
+        1 = (X:ℝ)^(0:ℝ) := (Real.rpow_zero _).symm
+        _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hx (by linarith only [hε1])
     by_cases hlate : max B 2 ≤ X
     · exact (hB X hlate).le.trans (by
         conv_lhs => rw [← one_mul ((X:ℝ)^(1-ε))]
@@ -76,7 +77,9 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
     have hnpos : 0 < (2:ℝ)^n := by positivity
     have hcards : (t.card:ℝ) ≤ C*((2^(n+1):ℕ):ℝ)^(1-ε) :=
       (by exact_mod_cast card_le_count G t (2^(n+1)) (fun p hp => ⟨(ht p hp).1,(ht p hp).2.2.le⟩) :
-        (t.card:ℝ) ≤ (primeCountBelow G (2^(n+1)):ℝ)).trans (count _ (by positivity))
+        (t.card:ℝ) ≤ (primeCountBelow G (2^(n+1)):ℝ)).trans (count _ (by
+          have hp : 0 < (2:ℕ)^(n+1) := by positivity
+          omega))
     have hw (p : Nat.Primes) (hp : p∈t) :
         MassWeight G p ≤ (2/ε)*((2:ℝ)^n)^(-1+ε/2) := by
       have hpos : 0 < (p:ℕ) := p.property.pos
@@ -101,21 +104,24 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
         rw [pow_succ, Real.mul_rpow (by positivity) (by norm_num : (0:ℝ)≤2)]
         have hprod : ((2:ℝ)^n)^(1-ε)*((2:ℝ)^n)^(-1+ε/2) = r^n := by
           rw [← Real.rpow_add hnpos, show (1-ε)+(-1+ε/2) = -ε/2 by ring]
-          rw [← Real.rpow_natCast_mul (by norm_num : (0:ℝ)≤2), mul_comm,
-            Real.rpow_mul_natCast (by norm_num : (0:ℝ)≤2)]
-          rfl
+          calc
+            ((2:ℝ)^n)^(-ε/2) = (2:ℝ)^((n:ℝ)*(-ε/2)) :=
+              (Real.rpow_natCast_mul (by norm_num : (0:ℝ)≤2) n (-ε/2)).symm
+            _ = r^n := by
+              dsimp [r]
+              rw [mul_comm (n:ℝ) (-ε/2), Real.rpow_mul_natCast (by norm_num : (0:ℝ)≤2)]
         dsimp [A]; rw [← hprod]; ring
   apply hG
   apply summable_of_sum_le (massWeight_nonneg G) (c := ∑' n : ℕ, A*r^n)
   intro t
-  let tG := t.filter (·∈G)
+  let tG : Finset Nat.Primes := t.filter (fun p : Nat.Primes => p ∈ G)
   have hfilter : ∑ p ∈ t, MassWeight G p = ∑ p ∈ tG, MassWeight G p := by
     symm
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro p hp hnot
     have hn : p∉G := fun hh => hnot (Finset.mem_filter.mpr ⟨hp,hh⟩)
     simp [MassWeight,hn]
-  let F (n : ℕ) := tG.filter (fun p => (p:ℕ)<2^n)
+  let F (n : ℕ) : Finset Nat.Primes := tG.filter (fun p : Nat.Primes => p.val < (2:ℕ)^n)
   have hpart : ∀ n : ℕ, ∑ p ∈ F n, MassWeight G p ≤ ∑ i ∈ range n, A*r^i := by
     intro n
     induction n with
@@ -126,7 +132,7 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
         simp [F, show ¬ (p:ℕ)<1 by omega]
       simp [hz]
     | succ n ih =>
-      let S := tG.filter (fun p => 2^n ≤ (p:ℕ) ∧ (p:ℕ)<2^(n+1))
+      let S : Finset Nat.Primes := tG.filter (fun p : Nat.Primes => (2:ℕ)^n ≤ p.val ∧ p.val < 2^(n+1))
       have hd : Disjoint (F n) S := by
         rw [Finset.disjoint_left]
         intro p hp hs
@@ -136,12 +142,15 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
         simp only [F,S,Finset.mem_filter,Finset.mem_union]
         have hpow : (2:ℕ)^n ≤ 2^(n+1) := by rw [pow_succ]; omega
         omega
-      have hs := shell S n (by intro p hp; have hh := Finset.mem_filter.mp hp;
+      have hs := shell S n (by
+        intro p hp
+        have hh : p ∈ tG ∧ (2:ℕ)^n ≤ p.val ∧ p.val < 2^(n+1) :=
+          Finset.mem_filter.mp hp
         exact ⟨(Finset.mem_filter.mp hh.1).2,hh.2.1,hh.2.2⟩)
       rw [heq,Finset.sum_union hd,Finset.sum_range_succ]
       exact add_le_add ih hs
   obtain ⟨N,hN⟩ : ∃ N : ℕ, ∀ p∈tG, (p:ℕ)<2^N := by
-    let M := tG.sup (fun p => (p:ℕ))
+    let M : ℕ := tG.sup (fun p : Nat.Primes => p.val)
     refine ⟨M+1,fun p hp => ?_⟩
     have hh : (p:ℕ)≤M := Finset.le_sup hp
     have hpow : M<2^(M+1) := by

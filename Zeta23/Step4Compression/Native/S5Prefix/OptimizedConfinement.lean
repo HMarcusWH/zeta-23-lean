@@ -10,7 +10,7 @@ the cofinal horizon. The cofinal-to-exponent transfer is a separate premise. -/
 theorem optimized_cutoff_confinement (a θ : ℝ) (j : ℕ)
     (ha : 0≤a) (ha1 : a≤1/2) (hθ : 0≤θ) (hθ1 : θ<1) (hj : 1≤j)
     (h : ∀ α : ℝ,0<α → α<1 →
-      a≤max (max 0 (1/2-2*(j:ℝ)*α)) (θ*a+α/2)) :
+      a≤ max (max 0 (1/2-2*(j:ℝ)*α)) (θ*a+α/2)) :
     a≤1/(2*(1+4*(j:ℝ)*(1-θ))) := by
   have hj' : (1:ℝ)≤j := by exact_mod_cast hj
   let α : ℝ := (1/2-θ*a)/(2*(j:ℝ)+1/2)
@@ -33,6 +33,7 @@ theorem optimized_cutoff_confinement (a θ : ℝ) (j : ℕ)
   have hαlower : 2*(1-θ)*a≤α := by nlinarith only [hh]
   have hmul := mul_le_mul_of_nonneg_right hαlower hd.le
   rw [he] at hmul
+  have hθp : 0 < 1-θ := sub_pos.mpr hθ1
   have hfinal : a*(2*(1+4*(j:ℝ)*(1-θ)))≤1 := by nlinarith only [hmul]
   exact (le_div_iff₀ (by positivity : 0<2*(1+4*(j:ℝ)*(1-θ)))).mpr hfinal
 
@@ -42,11 +43,12 @@ supplier. -/
 theorem rh_of_unbounded_optimized_confinement (θ : ℝ) (hθ : 0≤θ) (hθ1 : θ<1)
     (hs : ∀ J : ℕ, ∃ j : ℕ,max 1 J≤j ∧
       ∀ α : ℝ,0<α → α<1 →
-        displacement≤max (max 0 (1/2-2*(j:ℝ)*α))
+        displacement≤ max (max 0 (1/2-2*(j:ℝ)*α))
           (θ*displacement+α/2)) : RiemannHypothesis := by
   apply (displacement_zero_iff_stock_rh).mp
   apply le_antisymm ?_ displacement_nonneg
   by_contra! ha
+  have hθp : 0 < 1-θ := sub_pos.mpr hθ1
   have hden : 0<8*(1-θ)*displacement := by positivity
   obtain ⟨J,hJ⟩ := exists_nat_gt (1/(8*(1-θ)*displacement))
   obtain ⟨j,hj,h⟩ := hs J

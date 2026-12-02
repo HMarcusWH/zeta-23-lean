@@ -17,6 +17,7 @@ theorem background_add {j : ℕ} {B C : ℝ→ℝ}
   refine ⟨p+p',q+q',(Polynomial.natDegree_add_le _ _).trans (max_le hp hp'),
     (Polynomial.natDegree_add_le _ _).trans (max_le hq hq'),?_⟩
   intro t
+  change B t+C t = _
   rw [hB,hC,Polynomial.eval_add,Polynomial.eval_add]
   ring
 
@@ -105,7 +106,7 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
           (∫ t in I, |g t-B t|)+(∫ t in I, |e t|) :=
         integral_add (hg.sub (hBg B hB)).abs he.abs
       rw [← hsum]
-      apply integral_mono_on
+      apply setIntegral_mono_on
       · exact (hf.sub ((hBg B hB).add (hBg B₀ hB₀))).abs
       · exact ((hg.sub (hBg B hB)).abs).add he.abs
       · exact measurableSet_Icc
@@ -130,7 +131,7 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
           (∫ t in I, |f t-B t|)+(∫ t in I, |e t|) :=
         integral_add (hf.sub (hBg B hB)).abs he.abs
       rw [← hsum]
-      apply integral_mono_on
+      apply setIntegral_mono_on
       · exact (hg.sub ((hBg B hB).sub (hBg B₀ hB₀))).abs
       · exact ((hf.sub (hBg B hB)).abs).add he.abs
       · exact measurableSet_Icc

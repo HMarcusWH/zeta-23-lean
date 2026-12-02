@@ -70,8 +70,9 @@ theorem causal_green_nonneg_monotone (j : ℕ) (hj : 1 ≤ j) :
       have hpos : 0 ≤ ∫ u in s..t, F t u :=
         intervalIntegral.integral_nonneg_of_forall hst
           (fun u => mul_nonneg (causal_green_one_nonneg _) (hn u))
-      have hadd := intervalIntegral.integral_add_adjacent_intervals
-        ((hF t).intervalIntegrable 0 s) ((hF t).intervalIntegrable s t)
+      have h0s : IntervalIntegrable (F t) volume 0 s := (hF t).intervalIntegrable 0 s
+      have hstI : IntervalIntegrable (F t) volume s t := (hF t).intervalIntegrable s t
+      have hadd := intervalIntegral.integral_add_adjacent_intervals h0s hstI
       simp only [green,if_pos hs,if_pos ht]
       change (∫ u in 0..s,F s u) ≤ ∫ u in 0..t,F t u
       linarith only [hmono,hpos,hadd]
