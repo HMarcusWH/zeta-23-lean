@@ -196,25 +196,25 @@ the weighted multiplicity tail, not the count of distinct eigenvalues. -/
 theorem coverage_of_block_tail_count
     (D r : ℕ) (d m : Fin r → ℕ)
     (e : (Σ b : Fin r, Fin (d b) × Fin (m b)) ≃ Fin D)
-    (A : Matrix (Fin D) (Fin D) ℂ) (λs : ∀ b,Fin (m b) → ℝ)
-    (μ B : ℝ) (hd : ∀ b,0<d b) (hμ : 0≤μ)
-    (hλ : ∀ b i,0≤λs b i)
+    (A : Matrix (Fin D) (Fin D) ℂ) («λs» : ∀ b,Fin (m b) → ℝ)
+    (μ B : ℝ) (hd : ∀ b,0<d b) (hμ : 0 ≤ μ)
+    (hλ : ∀ b i,0 ≤ «λs» b i)
     (hA : ∀ a b : (Σ c : Fin r,Fin (d c) × Fin (m c)),
-      A (e a) (e b)=if a=b then ((λs a.1 a.2.2/(d a.1:ℝ):ℝ):ℂ) else 0)
+      A (e a) (e b)=if a=b then ((«λs» a.1 a.2.2/(d a.1:ℝ):ℝ):ℂ) else 0)
     (hbound : (∑ b,(d b:ℝ)*(Finset.univ.filter
-      (fun i : Fin (m b)=>λs b i<(d b:ℝ)*μ)).card)≤2*(D:ℝ)/B^2) :
+      (fun i : Fin (m b)=>«λs» b i<(d b:ℝ)*μ)).card) ≤ 2*(D:ℝ)/B^2) :
     ∃ (H : Submodule ℂ (Fin D → ℂ)) (S : Matrix (Fin D) (Fin D) ℂ),
       IsRangeProjection S H ∧ (A-μ • S).PosSemidef ∧
-      (1-2/B^2)*(D:ℝ)≤finrank ℂ H := by
+      (1-2/B^2)*(D:ℝ) ≤ finrank ℂ H := by
   classical
   let v (i : Fin D) : ℝ :=
-    λs (e.symm i).1 (e.symm i).2.2/(d (e.symm i).1:ℝ)
-  have hv : ∀ i,0≤v i := fun i=>div_nonneg (hλ _ _) (by positivity)
+    «λs» (e.symm i).1 (e.symm i).2.2/(d (e.symm i).1:ℝ)
+  have hv : ∀ i,0 ≤ v i := fun i=>div_nonneg (hλ _ _) (by positivity)
   have hdiag : A=Matrix.diagonal (fun i=>(v i:ℂ)) := by
     ext i j
     have he := hA (e.symm i) (e.symm j)
     simpa [v,Matrix.diagonal_apply,e.symm.injective.eq_iff] using he
-  let bad (b : Fin r) (i : Fin (m b)) : Prop := λs b i<(d b:ℝ)*μ
+  let bad (b : Fin r) (i : Fin (m b)) : Prop := «λs» b i<(d b:ℝ)*μ
   have hbad (a : (Σ b : Fin r,Fin (d b) × Fin (m b))) :
       v(e a)<μ ↔ bad a.1 a.2.2 := by
     simp only [v,e.symm_apply_apply,bad]
