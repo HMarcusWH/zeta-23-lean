@@ -9,16 +9,16 @@ open Zeta23.Step4Compression.Native.S5 Zeta23.Step4Compression.Native.S5Prefix
 namespace Step4PR333Expected.LongBridge
 
 def S5P09Conditional : Prop :=
-  ∀ (j : ℕ) (θ : ℝ), 1≤j → 0≤θ → θ<1 →
-    Tendsto (fun X=>log(1+longStandard j X)/log X) atTop
+  ∀ (j : ℕ) (θ : ℝ), 1 ≤ j → 0 ≤ θ → θ<1 →
+    Tendsto (fun X=>log (1+longStandard j X)/log X) atTop
       (𝓝 Zeta23.OPICATerminal.displacement) →
     quadContraction j θ → RiemannHypothesis
 
 def LongRateConditional : Prop :=
-  ∀ (j : ℕ) (E : ℝ→ℝ), 1≤j →
-    (∀ᶠ X in atTop,0≤E X ∧ |localQuotient j X-longStandard j X|≤E X) →
-    Tendsto (fun X=>log(1+E X)/log X) atTop (𝓝 0) →
-    Tendsto (fun X=>log(1+longStandard j X)/log X) atTop
+  ∀ (j : ℕ) (E : ℝ→ℝ), 1 ≤ j →
+    (∀ᶠ X in atTop,0 ≤ E X ∧ |localQuotient j X-longStandard j X| ≤ E X) →
+    Tendsto (fun X=>log (1+E X)/log X) atTop (𝓝 0) →
+    Tendsto (fun X=>log (1+longStandard j X)/log X) atTop
       (𝓝 Zeta23.OPICATerminal.displacement)
 
 def normalizedBernoulli (k : ℕ) (x : ℝ) : ℝ :=
@@ -26,8 +26,8 @@ def normalizedBernoulli (k : ℕ) (x : ℝ) : ℝ :=
     (k.factorial:ℝ)
 
 def EndpointEM : Prop :=
-  ∀ (m : ℕ) (z : ℝ) (F : ℕ→ℝ→ℝ), 1≤m → 1≤z →
-    (∀ k≤m,ContinuousOn (F k) (Icc 1 z)) →
+  ∀ (m : ℕ) (z : ℝ) (F : ℕ→ℝ→ℝ), 1 ≤ m → 1 ≤ z →
+    (∀ k ≤ m,ContinuousOn (F k) (Icc 1 z)) →
     (∀ k<m,∀ x∈Ioo 1 z,HasDerivAt (F k) (F (k+1) x) x) →
     (∑ k ∈ Finset.Icc 1 (Nat.floor z),F 0 k)=
       (∫ x in (1:ℝ)..z,F 0 x)+F 0 1+

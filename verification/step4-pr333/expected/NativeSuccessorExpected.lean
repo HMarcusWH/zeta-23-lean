@@ -31,7 +31,7 @@ def S501f : Prop :=
     exp (-t/2)*literalG (exp t) =
       (∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
         ArithmeticFunction.vonMangoldt n / Real.sqrt (n:ℝ) *
-          causalGreenOne (t-log n))+(1+Real.eulerMascheroniConstant-t)*exp(t/2)
+          causalGreenOne (t-log n))+(1+Real.eulerMascheroniConstant-t)*exp (t/2)
 
 def S502a : Prop :=
   ∀ C C' : ℝ, 1 < C' → C' < C →
