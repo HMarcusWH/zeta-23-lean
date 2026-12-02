@@ -81,7 +81,7 @@ private theorem trace_le_rank_of_contraction {d : ℕ}
     A.trace.re≤(A.rank:ℝ) := by
   classical
   let eigs := hA.isHermitian.eigenvalues
-  have hλ (i : Fin d) : eigs i≤1 := by
+  have heigs_le_one (i : Fin d) : eigs i≤1 := by
     let x := ⇑(hA.isHermitian.eigenvectorBasis i)
     have hmul := hA.isHermitian.mulVec_eigenvectorBasis i
     have hnorm : (star x ⬝ᵥ x).re=1 := by
@@ -101,7 +101,7 @@ private theorem trace_le_rank_of_contraction {d : ℕ}
     intro i hi
     by_cases hz : eigs i=0
     · simp [hz]
-    · simpa [hz] using hλ i
+    · simpa [hz] using heigs_le_one i
   have hcard : (∑ i : Fin d, if eigs i≠0 then (1:ℝ) else 0)=(A.rank:ℝ) := by
     rw [hA.isHermitian.rank_eq_card_non_zero_eigs]
     simp [eigs,← Finset.sum_filter,Fintype.card_subtype]

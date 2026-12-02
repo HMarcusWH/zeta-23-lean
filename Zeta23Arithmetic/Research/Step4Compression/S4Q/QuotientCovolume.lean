@@ -117,13 +117,13 @@ theorem quotient_gram_det_le_trace_power
     simp [Matrix.det_isEmpty]
   · intro hk
     let eigs := h.isHermitian.eigenvalues
-    have hλ : ∀ i, 0≤eigs i := h.eigenvalues_nonneg
+    have heigs_nonneg : ∀ i, 0≤eigs i := h.eigenvalues_nonneg
     have hn : (0:ℝ)<k := by exact_mod_cast hk
-    have hp : 0≤∏ i : Fin k,eigs i := Finset.prod_nonneg fun i _=>hλ i
+    have hp : 0≤∏ i : Fin k,eigs i := Finset.prod_nonneg fun i _=>heigs_nonneg i
     have hm : 0≤(∑ i : Fin k,eigs i)/(k:ℝ) :=
-      div_nonneg (Finset.sum_nonneg fun i _=>hλ i) hn.le
+      div_nonneg (Finset.sum_nonneg fun i _=>heigs_nonneg i) hn.le
     have ham := Real.geom_mean_le_arith_mean (Finset.univ : Finset (Fin k))
-      (fun _=> (1:ℝ)) eigs (by simp) (by simpa using hn) (fun i _=>hλ i)
+      (fun _=> (1:ℝ)) eigs (by simp) (by simpa using hn) (fun i _=>heigs_nonneg i)
     simp only [Real.rpow_one,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul, mul_one,one_mul] at ham
     have hprod := (Real.rpow_inv_le_iff_of_pos hp hm hn).mp ham
