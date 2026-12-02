@@ -25,6 +25,7 @@ theorem background_neg {j : ℕ} {B : ℝ→ℝ} (hB : background j B) :
   obtain ⟨p,q,hp,hq,hB⟩ := hB
   refine ⟨-p,-q,by simpa using hp,by simpa using hq,?_⟩
   intro t
+  change -B t = _
   rw [hB,Polynomial.eval_neg,Polynomial.eval_neg]
   ring
 
@@ -36,7 +37,7 @@ theorem background_sub {j : ℕ} {B C : ℝ→ℝ}
 theorem background_continuous {j : ℕ} {B : ℝ→ℝ} (hB : background j B) :
     Continuous B := by
   obtain ⟨p,q,_,_,h⟩ := hB
-  have he : B=(fun t=>exp(t/2)*p.eval t+exp(-t/2)*q.eval t) := funext h
+  have he : B=(fun t=>exp (t/2)*p.eval t+exp (-t/2)*q.eval t) := funext h
   rw [he]
   fun_prop
 
@@ -58,12 +59,12 @@ theorem quotientCosts_bddBelow (j : ℕ) (X : ℝ) (f : ℝ→ℝ) :
 best exponential-polynomial fit. Finite integrability is a separate premise
 in the metric/transport theorem; the real cost set itself is nonnegative. -/
 theorem quotient_l1_nonneg_and_approx (j : ℕ) (X : ℝ) (f : ℝ→ℝ) :
-    0≤quotientL1 j X f ∧
+    0 ≤ quotientL1 j X f ∧
     (∀ B : ℝ→ℝ, background j B →
-      quotientL1 j X f≤∫ t in Icc (log (firstScale X)) (log X), |f t-B t|) ∧
+      quotientL1 j X f ≤ ∫ t in Icc (log (firstScale X)) (log X), |f t-B t|) ∧
     ∀ ε>0, ∃ B : ℝ→ℝ, background j B ∧
       (∫ t in Icc (log (firstScale X)) (log X), |f t-B t|)<quotientL1 j X f+ε := by
-  change 0≤sInf (quotientCosts j X f) ∧ _ ∧ _
+  change 0 ≤ sInf (quotientCosts j X f) ∧ _ ∧ _
   refine ⟨?_,?_,?_⟩
   · apply le_csInf (quotientCosts_nonempty j X f)
     rintro r ⟨B,hB,rfl⟩
@@ -84,23 +85,26 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
     (hg : IntegrableOn g (Icc (log (firstScale X)) (log X)))
     (he : IntegrableOn e (Icc (log (firstScale X)) (log X)))
     (hB₀ : background j B₀) (hfg : ∀ t,f t=g t+B₀ t+e t) :
-    |quotientL1 j X f-quotientL1 j X g|≤
+    |quotientL1 j X f-quotientL1 j X g| ≤
       ∫ t in Icc (log (firstScale X)) (log X), |e t| := by
   let I := Icc (log (firstScale X)) (log X)
   let E := ∫ t in I, |e t|
   have hBg (B : ℝ→ℝ) (hB : background j B) : IntegrableOn B I :=
     (background_continuous hB).continuousOn.integrableOn_compact isCompact_Icc
-  have forward : quotientL1 j X f≤quotientL1 j X g+E := by
+  have forward : quotientL1 j X f ≤ quotientL1 j X g+E := by
     by_contra hn
     let ε := (quotientL1 j X f-quotientL1 j X g-E)/2
     have hε : 0<ε := by dsimp [ε]; linarith
     obtain ⟨B,hB,hcost⟩ := (quotient_l1_nonneg_and_approx j X g).2.2 ε hε
     have hFB := (quotient_l1_nonneg_and_approx j X f).2.1 _
       (background_add hB hB₀)
-    have hmono : (∫ t in I, |f t-(B t+B₀ t)|)≤
+    have hmono : (∫ t in I, |f t-(B t+B₀ t)|) ≤
         (∫ t in I, |g t-B t|)+E := by
       dsimp [E]
-      rw [← integral_add (hg.sub (hBg B hB)).abs he.abs]
+      have hsum : (∫ t in I, (|g t-B t|+|e t|)) =
+          (∫ t in I, |g t-B t|)+(∫ t in I, |e t|) :=
+        integral_add (hg.sub (hBg B hB)).abs he.abs
+      rw [← hsum]
       apply integral_mono_on
       · exact (hf.sub ((hBg B hB).add (hBg B₀ hB₀))).abs
       · exact ((hg.sub (hBg B hB)).abs).add he.abs
@@ -111,17 +115,21 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
         congr 1; ring
     dsimp [I] at hmono
     dsimp [ε] at hcost
-    linarith only [hFB,hmono,hcost]
-  have backward : quotientL1 j X g≤quotientL1 j X f+E := by
+    have hfail : quotientL1 j X g+E < quotientL1 j X f := lt_of_not_ge hn
+    linarith only [hFB,hmono,hcost,hfail]
+  have backward : quotientL1 j X g ≤ quotientL1 j X f+E := by
     by_contra hn
     let ε := (quotientL1 j X g-quotientL1 j X f-E)/2
     have hε : 0<ε := by dsimp [ε]; linarith
     obtain ⟨B,hB,hcost⟩ := (quotient_l1_nonneg_and_approx j X f).2.2 ε hε
     have hGB := (quotient_l1_nonneg_and_approx j X g).2.1 _ (background_sub hB hB₀)
-    have hmono : (∫ t in I, |g t-(B t-B₀ t)|)≤
+    have hmono : (∫ t in I, |g t-(B t-B₀ t)|) ≤
         (∫ t in I, |f t-B t|)+E := by
       dsimp [E]
-      rw [← integral_add (hf.sub (hBg B hB)).abs he.abs]
+      have hsum : (∫ t in I, (|f t-B t|+|e t|)) =
+          (∫ t in I, |f t-B t|)+(∫ t in I, |e t|) :=
+        integral_add (hf.sub (hBg B hB)).abs he.abs
+      rw [← hsum]
       apply integral_mono_on
       · exact (hg.sub ((hBg B hB).sub (hBg B₀ hB₀))).abs
       · exact ((hf.sub (hBg B hB)).abs).add he.abs
@@ -133,7 +141,8 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
         convert h using 1 <;> congr 1 <;> ring
     dsimp [I] at hmono
     dsimp [ε] at hcost
-    linarith only [hGB,hmono,hcost]
+    have hfail : quotientL1 j X f+E < quotientL1 j X g := lt_of_not_ge hn
+    linarith only [hGB,hmono,hcost,hfail]
   exact abs_le.mpr ⟨by linarith only [backward],by linarith only [forward]⟩
 
 end Zeta23.Step4Compression.Native.S5

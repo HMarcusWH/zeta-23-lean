@@ -44,14 +44,14 @@ private theorem next_green_nonneg (n : ℕ)
 and is monotone. The induction only uses finite interval integrals. -/
 theorem causal_green_nonneg_monotone (j : ℕ) (hj : 1 ≤ j) :
     Continuous (green j) ∧ green j 0=0 ∧
-    (∀ s : ℝ, 0≤green j s) ∧ Monotone (green j) := by
+    (∀ s : ℝ, 0 ≤ green j s) ∧ Monotone (green j) := by
   obtain ⟨n,rfl⟩ : ∃ n : ℕ, j=n+1 := ⟨j-1,by omega⟩
   induction n with
   | zero =>
     exact ⟨causal_green_one_continuous,causal_green_one_at_zero,
       causal_green_one_nonneg,causal_green_one_mono⟩
   | succ n ih =>
-    obtain ⟨hc,hz,hn,hm⟩ := ih
+    obtain ⟨hc,hz,hn,hm⟩ := ih (by omega)
     refine ⟨next_green_continuous n hc,by simp [green],
       next_green_nonneg n hn,?_⟩
     intro s t hst

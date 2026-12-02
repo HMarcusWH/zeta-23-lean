@@ -9,12 +9,12 @@ open Zeta23.Step4Compression.Common Zeta23.OPICARound6.PrimeDeficit
 namespace Zeta23.Step4Compression.Native.S5
 
 theorem green_weighted_ramp_term (n : ℕ) (t : ℝ)
-    (hn : 0<n) (hnt : (n:ℝ)≤exp t) :
+    (hn : 0<n) (hnt : (n:ℝ) ≤ exp t) :
     (ArithmeticFunction.vonMangoldt n / sqrt (n:ℝ)) *
       causalGreenOne (t-log n) =
     exp (-t/2)*(ArithmeticFunction.vonMangoldt n*(exp t/(n:ℝ)-1)) := by
   have hn0 : 0<(n:ℝ) := by exact_mod_cast hn
-  have hl : log (n:ℝ)≤t := by
+  have hl : log (n:ℝ) ≤ t := by
     have hh := Real.log_le_log hn0 hnt
     rwa [Real.log_exp] at hh
   have hs : sqrt (n:ℝ)=exp (log (n:ℝ)/2) := by
@@ -35,17 +35,19 @@ theorem green_weighted_ramp_term (n : ℕ) (t : ℝ)
     rw [← Real.exp_add]; congr 1; ring
   rw [hterm1,hterm2]
   field_simp [Real.exp_ne_zero,hn0.ne']
-  nlinarith only [hsq,hmul]
+  have hneg : -(t/2) = -t/2 := by ring
+  simp only [hneg, hsq, ← hmul]
+  <;> ring
 
 /-- Exact literal ramp expansion including n=1 and the inclusive floor seam. -/
 theorem normalized_ramp_eq_green_sum (t : ℝ) :
     exp (-t/2)*literalG (exp t) =
       (∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
         ArithmeticFunction.vonMangoldt n / sqrt (n:ℝ) *
-          causalGreenOne (t-log n))+(1+Real.eulerMascheroniConstant-t)*exp(t/2) := by
+          causalGreenOne (t-log n))+(1+Real.eulerMascheroniConstant-t)*exp (t/2) := by
   have hs : (∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
       ArithmeticFunction.vonMangoldt n / sqrt (n:ℝ)*causalGreenOne (t-log n)) =
-      exp(-t/2)*(∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
+      exp (-t/2)*(∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
         ArithmeticFunction.vonMangoldt n*(exp t/(n:ℝ)-1)) := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -54,12 +56,12 @@ theorem normalized_ramp_eq_green_sum (t : ℝ) :
     exact green_weighted_ramp_term n t hn0
       ((Nat.le_floor_iff' hn0.ne').mp (Finset.mem_Icc.mp hn).2)
   rw [hs,literalG,Real.log_exp]
-  have hmul : exp(-t/2)*exp t=exp(t/2) := by
+  have hmul : exp (-t/2)*exp t=exp (t/2) := by
     rw [← Real.exp_add]; congr 1; ring
   calc
-    _ = exp(-t/2)*(∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
+    _ = exp (-t/2)*(∑ n ∈ Finset.Icc 1 (Nat.floor (exp t)),
         ArithmeticFunction.vonMangoldt n*(exp t/(n:ℝ)-1))+
-        (1+Real.eulerMascheroniConstant-t)*(exp(-t/2)*exp t) := by ring
+        (1+Real.eulerMascheroniConstant-t)*(exp (-t/2)*exp t) := by ring
     _ = _ := by rw [hmul]
 
 /-- The arithmetic coefficient expansion is exactly the library's
