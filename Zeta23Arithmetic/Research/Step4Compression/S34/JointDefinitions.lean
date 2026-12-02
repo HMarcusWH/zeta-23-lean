@@ -6,7 +6,7 @@ definitions make the arithmetic hypotheses visible, but do not establish
 the existence of any of the witnesses. -/
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace Fint
 namespace Zeta23Arithmetic.Research.Step4Compression.S34
 open Zeta23Arithmetic.Research.Step4Compression.Common
 open Zeta23Arithmetic.Research.Step4Compression.S3
@@ -73,7 +73,7 @@ def FullQuotientCompletion (D : Data P) (n k : ℕ)
     (∀ U : Finset ℕ, ∑ l ∈ U, e l ≤ δ) ∧
     (∀ ι j, ∀ x∈Λ ι (j.comp (starRingEnd ℂ)), ∀ w∈Λ ι j, ‖j ⟪x,w⟫_ℂ‖ ≤ 1) ∧
     (∀ ι j, ∃ m : Matrix (Fin n⊕Fin k) (Fin n⊕Fin k) ℂ,
-      exp(-e ι.1)*‖j (γ ι)‖^k ≤ ‖j m.det‖ ∧
+      exp (-e ι.1)*‖j (γ ι)‖^k ≤ ‖j m.det‖ ∧
       ∀ i, ∑ l,m i l • D.Θ (θ ι) ((y ⊕ᵥ z) l) ∈ Λ ι j)
 
 def JointQuotientReceipt (D : Data P) : Prop :=

@@ -95,29 +95,53 @@ lemma Fits.m21_bad_mass [WeilData E] {g} [Module.Finite ℂ V]
         4*(S.b^4)⁻¹*S.columnDim := by
   apply S.of_size_bounds
   intros
-  let R := ρ.asAlgebraHom (piTensorElem g)
   have G := IsCentralProj.piTensorElem hg
   have B := S.amplitudeSum_split .univ (S.ratMiddle E).besselSᶜ
   have o i := (hg i).one_sub
   have pr {z} (hz : IsCentralProj z) y : ⟪_, _⟫_ℂ = _ :=
     (hz.self_adjoint ρ 1 (innerₛₗ ℂ) hρ y _).trans
       congr(⟪y, $(hz.1.map ρ.asAlgebraHom) y⟫_ℂ)
-  have hb' i := add_le_add (S.re_trace_besselS_le (o i) (hb i))
-    ((sum_norm_amplitudeSum_le i (o i)).trans'
-      (sum_le_sum fun a _ ↦ (PiLp.norm_apply_le _ a).trans' (re_le_norm _)))
-  have k := univ.sum_nonneg' fun y ↦ pr (.piTensorElem o) (P (.single y 1)) ▸ inner_self_nonneg
-  simp [add_div, show piTensorElem (1-g ·) = ∑ i,
-    piTensorElem (Pi.mulSingle i (1-g i))-(1-piTensorElem g) by
-    ext; simp [← map_one piTensorElem,-map_one]; ring,
-    ↓@norm_sq_eq_re_inner ℂ, ↓hρ, columnDim, ↓pr G.one_sub, mul_add, mul_sum,
-    @sum_comm (_ × _), asAlgebraHom_piTensorElem_mulSingle, B,
-    asAlgebraHom_eq_sum (ρ.comp _), by simpa using (hu · 1)] at k hb' ⊢
-  have h0 := hb' 0
-  have h1 := hb' 1
-  linarith
+  let mass (z : MonoidAlgebra ℂ S.GRes) : ℝ :=
+    ∑ x : S.Classes × S.BesselCoord,
+      (⟪P (.single x 1), ρ.asAlgebraHom z (P (.single x 1))⟫_ℂ).re
+  have hmass {z : MonoidAlgebra ℂ S.GRes} (hz : IsCentralProj z) :
+      mass z = ∑ x : S.Classes × S.BesselCoord,
+        ‖ρ.asAlgebraHom z (P (.single x 1))‖^2 := by
+    unfold mass
+    apply Finset.sum_congr rfl
+    intro x hx
+    rw [← pr hz (P (.single x 1)), ← norm_sq_eq_re_inner ℂ]
+  have hsingle (i : Fin 2) :
+      mass (piTensorElem (Pi.mulSingle i (1-g i))) ≤
+        2*(S.b^4)⁻¹*S.columnDim := by
+    have hh := add_le_add (S.re_trace_besselS_le (o i) (hb i))
+      ((sum_norm_amplitudeSum_le i (o i)).trans'
+        (sum_le_sum fun a _ ↦ (PiLp.norm_apply_le _ a).trans' (re_le_norm _)))
+    simp [mass,add_div,B,mul_add,mul_sum, @sum_comm (_ × _),
+      asAlgebraHom_piTensorElem_mulSingle, asAlgebraHom_eq_sum (ρ.comp _),
+      by simpa using (hu · 1)] at hh ⊢
+    linarith only [hh]
+  have hidentity : piTensorElem (1-g ·) =
+      (∑ i, piTensorElem (Pi.mulSingle i (1-g i)))-(1-piTensorElem g) := by
+    ext
+    simp [← map_one piTensorElem,-map_one]
+    ring
+  have hsplit : mass (piTensorElem (1-g ·)) =
+      mass (piTensorElem (Pi.mulSingle 0 (1-g 0))) +
+        mass (piTensorElem (Pi.mulSingle 1 (1-g 1))) -
+          mass (1-piTensorElem g) := by
+    rw [hidentity, Fin.sum_univ_two]
+    simp only [mass,map_sub,map_add,LinearMap.sub_apply,LinearMap.add_apply,
+      inner_sub_right,inner_add_right,Complex.sub_re,Complex.add_re,
+      Finset.sum_sub_distrib,Finset.sum_add_distrib]
+  have hnon : 0 ≤ mass (piTensorElem (1-g ·)) := by
+    rw [hmass (.piTensorElem o)]
+    positivity
+  rw [← hmass G.one_sub]
+  linarith only [hsingle 0,hsingle 1,hsplit,hnon]
 
 /-- Positive row range from F1 and F2, before the original spread proof.
-The auxiliary dyad lemma is applied only at the zero output subspace.
+The normalized Gram diagonal is tested on each unit column directly.
 The conclusion is not obtained by evaluating an old spread theorem. -/
 lemma Fits.m21_positive_range [WeilData E] {g c} [Module.Finite ℂ V]
     {ρ : Representation ℂ S.GRes V}
@@ -137,20 +161,38 @@ lemma Fits.m21_positive_range [WeilData E] {g c} [Module.Finite ℂ V]
     Submodule.finrank_eq_zero.mp (Nat.eq_zero_of_le_zero hn)
   have hz : ρ.asAlgebraHom (piTensorElem g)=0 := LinearMap.range_eq_bot.mp hbot
   have hR : ρ.asAlgebraHom (1-piTensorElem g)=1 := by simp [hz]
-  have h := finrank_sub_le_re_inner_dyadSum (stdOrthonormalBasis ℂ V) P
-    (ρ.asAlgebraHom (1-piTensorElem g)) ⊤ ⊥ hgram (by simp [hR])
-  have hdim : (finrank ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)):ℝ)=S.columnDim := by
-    simp [Filling.columnDim]
-  simp [hR,dyadSum,hdim] at h
-  simp [hR] at hbad
+  let J := P.adjoint ∘ₗ P - 1
+  have htrace (x : S.Classes × S.BesselCoord) :
+      1-‖P (.single x 1)‖^2 ≤ ‖J (.single x 1)‖ := by
+    let u : EuclideanSpace ℂ (S.Classes × S.BesselCoord) := .single x 1
+    have hu1 : ‖u‖=1 := by simp [u]
+    have hi : (⟪u,J u⟫_ℂ).re=‖P u‖^2-1 := by
+      simp only [J,LinearMap.sub_apply,LinearMap.comp_apply,LinearMap.one_apply,
+        inner_sub_right,Complex.sub_re,LinearMap.adjoint_inner_right,
+        ← norm_sq_eq_re_inner ℂ,hu1,one_pow]
+    have hh := Complex.re_le_norm (-⟪u,J u⟫_ℂ)
+    rw [Complex.neg_re,norm_neg,hi] at hh
+    have hn := norm_inner_le_norm u (J u)
+    rw [hu1,one_mul] at hn
+    change 1-‖P u‖^2 ≤ ‖J u‖
+    linarith only [hh,hn]
+  have hsum := Finset.sum_le_sum (s := Finset.univ)
+    (fun x _ => htrace x)
+  rw [Finset.sum_sub_distrib] at hsum
+  simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] at hsum
+  have hdim : (Fintype.card (S.Classes × S.BesselCoord):ℝ)=S.columnDim := by
+    simp [Filling.columnDim,Fintype.card_prod]
+  rw [hdim] at hsum
+  have hgram' : ∑ x, ‖J (.single x 1)‖ ≤ (S.b^4)⁻¹*S.columnDim := hgram
+  simp only [hR,LinearMap.one_apply] at hbad
   have hb0 : 0<S.b := by linarith [S.thousand_le_b]
   have he : 5*(S.b^4)⁻¹<1 := by
-    rw [mul_inv_eq_div]
+    rw [← div_eq_mul_inv]
     apply (div_lt_iff₀ (by positivity)).mpr
     have hb4 := pow_le_pow_left₀ (show (0:ℝ)≤1000 by norm_num) S.thousand_le_b 4
     norm_num at hb4
     linarith
-  nlinarith only [h,hbad,mul_pos (sub_pos.mpr he) hcols]
+  nlinarith only [hsum,hgram',hbad,mul_pos (sub_pos.mpr he) hcols]
 
 end Filling
 
@@ -184,5 +226,5 @@ kernel loss directly and does not invoke any spread theorem. -/
 lemma Data.m21_ramifying_kernel_loss {P} (D : Data P) :
     (finrank ℂ (LinearMap.ker (D.ramifyingOp .univ)):ℝ) ≤
       D.f * (D.N-1:ℝ)⁻¹ * finrank ℂ D.Column := by
-  simpa [LinearMap.ker,card_piPlaces] using
-    (D.ramifyingOp_finrank_comap_and_short .univ ⊥).1
+  have h := (D.ramifyingOp_finrank_comap_and_short .univ ⊥).1
+  simpa only [LinearMap.ker,Submodule.finrank_bot,Nat.cast_zero,zero_add,card_piPlaces] using h

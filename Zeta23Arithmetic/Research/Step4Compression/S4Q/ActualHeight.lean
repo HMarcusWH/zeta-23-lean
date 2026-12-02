@@ -3,7 +3,7 @@ import Zeta23Arithmetic.New.Heights.OneDeterminant
 
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace
 namespace Zeta23Arithmetic.Research.Step4Compression.S4Q
 
 /-- The original one-determinant input is fully exposed on the actual
@@ -18,12 +18,12 @@ theorem heightLe_volume_rows_of_quotient_receipt
       Set (LevelPlaces.LevelForm _ _ (D.lastLevelChar (θ ι)) D.columnsY (D.lastEntry D.m)))
     (hu : Function.Injective (D.Θ 1))
     (hi : LinearIndependent ℂ (y ⊕ᵥ z)) (hk : D.rowDim=n+k)
-    (hV : ∀ σ,covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤exp(V+Q))
+    (hV : ∀ σ,covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤ exp (V+Q))
     (hγ0 : ∀ ι,γ ι≠0) (hγ : HeightLe g (fun ι=>(‖γ ι‖^2:)⁻¹))
     (he : ∀ U : Finset ℕ, ∑ l ∈ U,e l≤δ)
     (w : ∀ ι j,∀ x∈Λ ι (j.comp (starRingEnd ℂ)),∀ w∈Λ ι j,‖j ⟪x,w⟫_ℂ‖≤1)
     (l : ∀ ι j,∃ m : Matrix (Fin n⊕Fin k) (Fin n⊕Fin k) ℂ,
-      exp(-e ι.1)*‖j (γ ι)‖^k≤‖j m.det‖ ∧
+      exp (-e ι.1)*‖j (γ ι)‖^k≤‖j m.det‖ ∧
       ∀ i, ∑ l,m i l • D.Θ (θ ι) ((y ⊕ᵥ z) l)∈Λ ι j) :
     HeightLe (V+2*δ+Q+k*g) (fun ι=>D.𝔷 (θ ι)/D.𝔷 1) := by
   have hdim : finrank ℂ D.rows=Fintype.card (Fin n⊕Fin k) := by

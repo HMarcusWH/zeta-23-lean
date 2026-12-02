@@ -6,7 +6,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S34.JointDefinitions
 old proofs. Both propositions are independent supplier targets. -/
 namespace Zeta23Arithmetic.Research.Step4Compression.S3
 open Finset LinearMap Real Submodule Module Matrix Parameters
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace Fint
 noncomputable section
 
 def data_rowdim_pos_independent_target : Prop :=

@@ -11,7 +11,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S34.JointBudget
 
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators Fint
 namespace Zeta23Arithmetic.Research.Step4Compression.S34
 open Zeta23Arithmetic.Research.Step4Compression.Common
 open Zeta23Arithmetic.Research.Step4Compression.S3
