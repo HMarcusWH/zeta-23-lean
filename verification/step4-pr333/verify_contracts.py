@@ -1,5 +1,6 @@
 """Fail-closed, additive source/registry check. Not a proof verifier."""
 import json, pathlib, re, subprocess
+from intake_gate import validate_new_intake
 
 HERE=pathlib.Path(__file__).resolve().parent
 REPO=HERE.parent.parent
@@ -127,16 +128,21 @@ def main():
                 "continuation type or registry scope")
         require((r.get("replay_scope")=="continuation-attributed")== (r.get("source_class")=="attributed"),
                 "attributed refactor scope")
-    attributed_file="Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean"
-    attributed_module=attributed_file.removesuffix(".lean").replace("/",".")
+    intake27=load("M24_M26_INTAKE.json")
+    intake27_summary=validate_new_intake(intake27,paths,helpers,expected,git,lambda p:(REPO/p).read_text())
+    for p,b in intake27["tool_blobs"].items():
+        require(p in paths and git("rev-parse","HEAD:"+p)==b,"M27 tool blob mismatch: "+p)
+    attributed_files=set(intake27["attributed_modules"])
+    attributed_modules={p.removesuffix(".lean").replace("/",".") for p in attributed_files}
     calibration_file="Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
     calibration_module=calibration_file.removesuffix(".lean").replace("/",".")
     for p in paths:
         if p.endswith(".lean"):
             if p!=calibration_file:
                 require(not re.search(r"^import\s+"+re.escape(calibration_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"historical calibration import: "+p)
-            if p!=attributed_file:
-                require(not re.search(r"^import\s+"+re.escape(attributed_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"attributed refactor import: "+p)
+            if p not in attributed_files:
+                require(not any(re.search(r"^import\s+"+re.escape(mod)+r"\s*$",(REPO/p).read_text(),flags=re.M)
+                    for mod in attributed_modules),"attributed refactor import: "+p)
             # A lexical guard only; compiler axiom audit is separate.
             src=(REPO/p).read_text()
             src=re.sub(r"/-.*?-/","",src,flags=re.S)
@@ -148,6 +154,7 @@ def main():
                       "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),"research_extension_roots":len(eroots),
                       "continuation_expected_roots":len(scope_roots),"continuation_compile_only_fragments":len(fragment_names-new_names),
                       "continuation_former_fragments_with_type_source":len(fragment_names & new_names),
+                      "m24_m26_intake":intake27_summary,
                       "target_definition_units":sum(u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" for u in rows),
                       "proof_authority":False},sort_keys=True))
 if __name__=="__main__":

@@ -4,6 +4,7 @@ This does not implement the final dependency or alternate-kernel gates.
 Failures are recorded as failures; a successful replay is provisional.
 """
 import hashlib,json,os,pathlib,re,subprocess,sys
+from intake_gate import NEW_SCOPES, challenge as exact_type_challenge, permitted as intake_permitted
 HERE=pathlib.Path(__file__).resolve().parent
 REPO=HERE.parent.parent
 epoch,stage_arg,out_arg,mode=sys.argv[1:]
@@ -30,11 +31,13 @@ added=set(read("ADDED_PATHS.json"))
 extension=read("RESEARCH_EXTENSION_CONTRACTS.json")
 scope=os.environ.get("STEP4_REPLAY_SCOPE","original")
 purpose=os.environ.get("STEP4_REPLAY_PURPOSE","stock")
-require(scope in {"original","continuation","continuation-attributed"},"invalid replay scope")
+require(scope in {"original","continuation","continuation-attributed"}|NEW_SCOPES,"invalid replay scope")
+require(scope not in NEW_SCOPES or epoch=="compact","M24-M26 compact epoch only")
 require(purpose in {"stock","independent-repeat"},"invalid replay purpose")
 require(scope=="original" or epoch in {"generic","compact"},"continuation epoch")
 require(scope!="continuation-attributed" or epoch=="compact","attributed epoch")
 intake=read("M15_M22_INTAKE.json")
+intake27=read("M24_M26_INTAKE.json")
 roots=[r for r in c["units"]+c["partial_receivers"]+c["helper_checks"]+extension["roots"]
        if r["epoch"]==epoch and r.get("replay_scope","original")==scope]
 fragments=[r for r in intake["compile_only_fragments"] if r["root"] not in {x["root"] for x in roots}] if scope=="continuation" and epoch=="compact" else []
@@ -46,10 +49,9 @@ def target_epoch(u):
 targets=[u for u in reg["units"] if scope=="original" and u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" and target_epoch(u)==epoch]
 all_new={p for p in added if p.endswith(".lean") and not p.startswith("verification/")}
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
-ATTRIBUTED_FILE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean"
 def permitted(path):
     return ((epoch=="calibration" or path!=CALIBRATION_FILE) and
-            (scope=="continuation-attributed" or path!=ATTRIBUTED_FILE))
+            intake_permitted(path,scope,intake27))
 def stage_sources():
     return {p for p in all_new if permitted(p)}
 def tracked_inventory():
@@ -110,15 +112,18 @@ def replay():
     for r in roots:
         name=r["expected"].split(".")[1]+"Expected"
         status="BLOCKED_EXPECTED_TYPE"
+        candidate_ok=compile_one(r["file"]) if scope in NEW_SCOPES else None
         if expected_status[name]:
             status="FAILED_CANDIDATE_BUILD"
-            if compile_one(r["file"]):
+            if (candidate_ok if candidate_ok is not None else compile_one(r["file"])):
                 # Exact inhabitation check against separately authored expected Prop.
                 check=out/("check-"+r["root"]+".lean")
-                check.write_text("import "+module(expected_path(name))+"\nimport "+module(r["file"])+"\n"
+                check.write_text(("import Lean\n" if scope in NEW_SCOPES else "")+
+                                 "import "+module(expected_path(name))+"\nimport "+module(r["file"])+"\n"
                                  +"set_option pp.universes true\n"
                                  +"#check @"+r["root"]+"\n"
                                  +"example : "+r["expected"]+" := @"+r["root"]+"\n"
+                                 +(exact_type_challenge(r["root"],r["expected"]) if scope in NEW_SCOPES else "")
                                  +"#print axioms "+r["root"]+"\n")
                 label="check-"+r["root"]
                 status="FAILED_EXPECTED_OR_AXIOM"
@@ -127,9 +132,15 @@ def replay():
                     match=re.search(r"depends on axioms:\s*\[([^\]]*)\]",txt)
                     allowed={"propext","Classical.choice","Quot.sound"}
                     ax=set(a.strip() for a in match.group(1).split(",") if a.strip()) if match else set()
-                    if (match or "does not depend on any axioms" in txt) and ax<=allowed:
+                    exact_marker=(scope not in NEW_SCOPES or txt.count("STEP4_M27_EXACT_TYPE_PASS")==1)
+                    if exact_marker and (match or "does not depend on any axioms" in txt) and ax<=allowed:
                         status="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL"
         results.append({"unit":r.get("unit_id"),"extension_id":r.get("extension_id"),"scope":r.get("scope"),"label":r.get("label"),"root":r["root"],"owner":r["owner"],"contract_match":r["status"]=="CANDIDATE_UNCOMPILED","status":status,"proof_authority":False})
+        if scope in NEW_SCOPES:
+            results[-1].update({"expected_name":r["expected"],"expected_provenance":r["expected_provenance"],
+                "expected_build":expected_status[name],"candidate_build":candidate_ok,
+                "candidate_source_blob":git("rev-parse","HEAD:"+r["file"]).decode().strip(),
+                "exact_type_check":"PASS_PROVISIONAL" if status=="STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" else "NOT_QUALIFIED"})
     fragment_results=[]
     for r in fragments:
         status="FAILED_FRAGMENT_MODULE"
@@ -160,7 +171,7 @@ def replay():
             "fragments":fragment_results,
             "expected_type_sources":{name:c["expected_type_sources"][name] for name in expected_files},
             "expected":expected_status,"roots":results,"definitions":target_results,
-            "qualification":"HISTORICAL_CALIBRATION_ONLY" if epoch=="calibration" else ("ATTRIBUTED_RECONSTRUCTION_PROVISIONAL" if scope=="continuation-attributed" else "PROVISIONAL_REPLAY_ONLY"),"dependency_closure":"PENDING",
+            "qualification":"HISTORICAL_CALIBRATION_ONLY" if epoch=="calibration" else ("ATTRIBUTED_RECONSTRUCTION_PROVISIONAL" if scope in {"continuation-attributed","continuation-intake-attributed"} else "PROVISIONAL_REPLAY_ONLY"),"dependency_closure":"PENDING",
             "alternate_kernel":"PENDING","proof_authority":False}
     (out/"replay.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     for owner in sorted({r["owner"] for r in results}):
