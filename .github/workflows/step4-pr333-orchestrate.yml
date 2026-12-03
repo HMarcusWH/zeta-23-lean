@@ -166,6 +166,30 @@ jobs:
           - epoch: native
             scope: continuation-st2-st3-sawtooth
             purpose: stock
+          - epoch: native
+            scope: continuation-st2-st3-floor
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m30-metric
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m31-occupation
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m32-vacuum
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m47-coordinates
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m33-m35-core
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m33-m34-words
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m35-invariant
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}

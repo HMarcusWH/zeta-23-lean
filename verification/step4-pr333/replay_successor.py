@@ -303,6 +303,285 @@ RESEARCH_INTAKES = {
                  "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtooth.lean"),
         },
     },
+    "continuation-st2-st3-floor": {
+        "owner": "ST2-ST3-CONTINUUM",
+        "expected_freeze": "989f29a8b5ff518472043936a11bcad345eca63d",
+        "expected_parent": "e502e02c6a16cf1f0abfcf77b7e52ce19b4da0d7",
+        "expected_file": "StrategicSawtoothContinuumExpected",
+        "expected_blob": "40225d7008f69c8c2c840b23d5e28cbbc323358b",
+        "source_blobs": {
+            "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtoothContinuum.lean":
+                "b7c94e6cf6ca22f3cfcb91d19dffde372554ec5b",
+        },
+        "roots": {
+            "Zeta23.Step4Compression.Native.DirectSampling.integral_floor_div_eq_cofactor":
+                ("StrategicSawtoothContinuumExpected.FloorIntegral",
+                 "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtoothContinuum.lean"),
+            "Zeta23.Step4Compression.Native.DirectSampling.integral_floor_div_eq_harmonic":
+                ("StrategicSawtoothContinuumExpected.HarmonicIntegral",
+                 "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtoothContinuum.lean"),
+        },
+    },
+    "continuation-m30-metric": {
+        "owner": "M30",
+        "expected_freeze": "6ebb7eba2cd7ab8805fade216355af071ade5971",
+        "expected_parent": "b0dccf44d26c7262a3c76f8603ff7612a0d7cf71",
+        "expected_file": "M30MetricBandExpected",
+        "expected_blob": "8284093ebe99158c18879ab50cc9361d205735d5",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M30MetricBandScalar.lean":
+                "bf342c6f1098e1dc98caeb2a0cf48416eb63b50f",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m30_band_test_margin":
+                ("Step4PR333Expected.M30MetricBand.TestMargin",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M30MetricBandScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m30_band_large_mass":
+                ("Step4PR333Expected.M30MetricBand.LargeMass",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M30MetricBandScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m30_band_rank_tail":
+                ("Step4PR333Expected.M30MetricBand.RankTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M30MetricBandScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m30_band_angle_tail":
+                ("Step4PR333Expected.M30MetricBand.AngleTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M30MetricBandScalar.lean"),
+        },
+    },
+    "continuation-m31-occupation": {
+        "owner": "M31",
+        "expected_freeze": "8593316ea88233ec938c6869df977d4cbab6e858",
+        "expected_parent": "9f1175933a5ca7a1cead270ae7c5a5471c86fe0c",
+        "expected_file": "M31OccupationExpected",
+        "expected_blob": "59fbe7398770b07c2f453efe6e523f3514c54172",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean":
+                "05950437c1590a1479d28762b42057e038839789",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m31_occupation_rank_price":
+                ("Step4PR333Expected.M31Occupation.RankPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m31_occupation_square_cap":
+                ("Step4PR333Expected.M31Occupation.SquareCap",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m31_narrow_band_rank_obstruction":
+                ("Step4PR333Expected.M31Occupation.RankObstruction",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m31_separated_band_cost_obstruction":
+                ("Step4PR333Expected.M31Occupation.CostObstruction",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m31_two_band_angle_identity":
+                ("Step4PR333Expected.M31Occupation.AngleIdentity",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m31_low_band_tail":
+                ("Step4PR333Expected.M31Occupation.NecessaryLowTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M31OccupationScalar.lean"),
+        },
+    },
+    "continuation-m32-vacuum": {
+        "owner": "M32",
+        "expected_freeze": "4132efaeba419fa1e5a3b08845323fbcf654cde4",
+        "expected_parent": "70b721ec22f8862a53ed3ed2da6dba1afe7e1387",
+        "expected_file": "M32VacuumExpected",
+        "expected_blob": "49d6a33692d6eb42fec71ce9b98f0ecdcd29a97e",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32OrderedProduct.lean":
+                "0ecf65fc93817c31203c8f33d68bfa139c3929d9",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean":
+                "cd1d08521807102132a903098704b440bbb93869",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_complement_product":
+                ("Step4PR333Expected.M32Vacuum.ComplementProduct",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_inverse_product_tail":
+                ("Step4PR333Expected.M32Vacuum.InverseProductTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_global_vacuum_price":
+                ("Step4PR333Expected.M32Vacuum.GlobalVacuumPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_one_sub_power":
+                ("Step4PR333Expected.M32Vacuum.OneSubPower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_chain_condition_ratio":
+                ("Step4PR333Expected.M32Vacuum.ChainConditionRatio",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_near_identity_norm":
+                ("Step4PR333Expected.M32Vacuum.NearIdentityNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m32_ordered_product_norm":
+                ("Step4PR333Expected.M32Vacuum.OrderedProductNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M32VacuumScalar.lean"),
+        },
+    },
+    "continuation-m47-coordinates": {
+        "owner": "M47-COORDINATES",
+        "expected_freeze": "a687c8ae49c3697399a16acd75d202d75c42fc4b",
+        "expected_parent": "c4678b80761edccfa850de308d4ef6ac9d2a2338",
+        "expected_file": "M47CoordinatesExpected",
+        "expected_blob": "450fa49d8aaadcc33d14d4e13bdaed056659b5e3",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47HilbertCoordinates.lean":
+                "f30f4af0efd1924dea0a528fa0b0afc4e0bbf689",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_coord_inner":
+                ("M47CoordinatesExpected.Inner",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47HilbertCoordinates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_action":
+                ("M47CoordinatesExpected.Action",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47HilbertCoordinates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_projection":
+                ("M47CoordinatesExpected.Projection",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47HilbertCoordinates.lean"),
+        },
+    },
+    "continuation-m33-m35-core": {
+        "owner": "M33-M35",
+        "expected_freeze": "2349bb77987b1d96e3915e9340ee43d7ec4be867",
+        "expected_parent": "a687c8ae49c3697399a16acd75d202d75c42fc4b",
+        "expected_file": "M33M35CoreExpected",
+        "expected_blob": "98a6161b589e04e056a6ada6687d7387b2ef2912",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33PairingTail.lean":
+                "0d74e1ac17379655b3f6e0f69c175ed61d671127",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ResidueCount.lean":
+                "1ebb5a4af96be81b47d2ad784b4fe36078c03afb",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ProjectionEnergy.lean":
+                "427a52a1b29db1b2ec474b7f272c56f144cae8cd",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_weighted_pairing_tail":
+                ("M33M35CoreExpected.WeightedPairingTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33PairingTail.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_pairing_to_vector_bound":
+                ("M33M35CoreExpected.PairingToVectorBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33PairingTail.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_normalized_factor":
+                ("M33M35CoreExpected.NormalizeFactor",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33PairingTail.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_residue_hyperplanes_le":
+                ("M33M35CoreExpected.ResidueHyperplaneCount",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ResidueCount.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_residue_lines_le":
+                ("M33M35CoreExpected.ResidueLineCount",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ResidueCount.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_cross_price":
+                ("M33M35CoreExpected.CrossPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ProjectionEnergy.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_projection_pairing":
+                ("M33M35CoreExpected.ProjectionPairing",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ProjectionEnergy.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_projection_dual_upper":
+                ("M33M35CoreExpected.ProjectionDualUpper",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ProjectionEnergy.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_projection_dual_lower":
+                ("M33M35CoreExpected.ProjectionDualLower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ProjectionEnergy.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_energy_transfer":
+                ("M33M35CoreExpected.EnergyTransfer",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ProjectionEnergy.lean"),
+        },
+    },
+    "continuation-m33-m34-words": {
+        "owner": "M33-M34",
+        "expected_freeze": "d647a518c7ce5916eb8f240c7852f774780fd3d3",
+        "expected_parent": "ba3d70c19498db744ddfacc96d99cc3e4c91a2bb",
+        "expected_file": "M33M34WalkWordsExpected",
+        "expected_blob": "0ff07a77fee5a97e15296c7a9296bce848c45b76",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean":
+                "eb4b669362c6a80664af51876201e2628d925f83",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean":
+                "6bd0eab4e0c76a9f5762c440d5c5ff810b71ccbb",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean":
+                "b088ff694591f25ff65444d969de5176f943d1da",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_coarse_step_weight":
+                ("M33M34WalkWordsExpected.CoarseStepWeight",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_finite_path_receipt":
+                ("M33M34WalkWordsExpected.FinitePathReceipt",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_geometric_partial":
+                ("M33M34WalkWordsExpected.GeometricPartial",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_geometric_price":
+                ("M33M34WalkWordsExpected.GeometricPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_hasSum_of_finite_bound":
+                ("M33M34WalkWordsExpected.HasSumOfFiniteBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_large_rank_power":
+                ("M33M34WalkWordsExpected.LargeRankPower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_pow_two_dominates":
+                ("M33M34WalkWordsExpected.PowTwoDominates",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_rational_tail_finite":
+                ("M33M34WalkWordsExpected.RationalTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_selected_path_mass_le":
+                ("M33M34WalkWordsExpected.SelectedPathMass",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_walk_mass_bound":
+                ("M33M34WalkWordsExpected.WalkMassBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_walk_mass_eq_path_sum":
+                ("M33M34WalkWordsExpected.WalkMassPathSum",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_walk_tail_bound":
+                ("M33M34WalkWordsExpected.WalkTailBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_finite_word_bound":
+                ("M33M34WalkWordsExpected.FiniteWordBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_mem_words":
+                ("M33M34WalkWordsExpected.MemWords",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_normalize_word":
+                ("M33M34WalkWordsExpected.NormalizeWord",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_word_mass":
+                ("M33M34WalkWordsExpected.WordMass",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_word_price_nonneg":
+                ("M33M34WalkWordsExpected.WordPriceNonneg",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean"),
+        },
+    },
+    "continuation-m35-invariant": {
+        "owner": "M35-INVARIANT",
+        "expected_freeze": "4fd7a97de9f9959833ce8e0871537e6a8338b13c",
+        "expected_parent": "ef68387f92ddea353bd6220a8d35a89a79cc0a90",
+        "expected_file": "M35InvariantExpected",
+        "expected_blob": "a1f47deca97fae463a16362aa2c92f9f30cbe99d",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean":
+                "9d61a068fd1b366bab16c5019a24e6251df434bf",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_minimal_invariant":
+                ("M35InvariantExpected.MinimalInvariant",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_invariant_orthogonal":
+                ("M35InvariantExpected.InvariantOrthogonal",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_orthogonal_residual":
+                ("M35InvariantExpected.OrthogonalResidual",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_residual_rank_drop":
+                ("M35InvariantExpected.ResidualRankDrop",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_split_invariant":
+                ("M35InvariantExpected.SplitInvariant",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_eigenspace_invariant":
+                ("M35InvariantExpected.EigenspaceInvariant",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"),
+        },
+    },
 }
 RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
@@ -318,6 +597,14 @@ ROOT_COUNTS = {
     ("generic", "continuation-m55-finite"): 12,
     ("generic", "continuation-st27-retained"): 3,
     ("native", "continuation-st2-st3-sawtooth"): 2,
+    ("native", "continuation-st2-st3-floor"): 2,
+    ("generic", "continuation-m30-metric"): 4,
+    ("generic", "continuation-m31-occupation"): 6,
+    ("generic", "continuation-m32-vacuum"): 7,
+    ("generic", "continuation-m47-coordinates"): 3,
+    ("generic", "continuation-m33-m35-core"): 10,
+    ("generic", "continuation-m33-m34-words"): 17,
+    ("generic", "continuation-m35-invariant"): 6,
     ("generic", "original"): 42,
     ("native", "original"): 70,
     ("native", "source-joins"): 2,
