@@ -12,17 +12,19 @@ the actual standard cutoff. This is not a proof of the Type I error. -/
 theorem long_mobius_quotient_exact_rate_of_subpower_error
     (j : ℕ) (E : ℝ→ℝ) (hj : 1≤j)
     (h : ∀ᶠ X in atTop,0≤E X ∧ |localQuotient j X-longStandard j X|≤E X)
-    (hE : Tendsto (fun X=>log(1+E X)/log X) atTop (𝓝 0)) :
-    Tendsto (fun X=>log(1+longStandard j X)/log X) atTop
+    (hE : Tendsto (fun X=>log (1+E X)/log X) atTop (𝓝 0)) :
+    Tendsto (fun X=>log (1+longStandard j X)/log X) atTop
       (𝓝 Zeta23.OPICATerminal.displacement) := by
   let D (T : ℝ) := localQuotient j (exp T)
   let L (T : ℝ) := longStandard j (exp T)
   let F (T : ℝ) := E (exp T)
   have hD : Tendsto (logRate D) atTop (𝓝 Zeta23.OPICATerminal.displacement) := by
-    simpa only [logRate,D,Function.comp_def,Real.log_exp] using
+    change Tendsto (fun T => log (1 + D T) / T) atTop _
+    simpa only [D, Function.comp_def, Real.log_exp] using
       (local_quotient_exact_rate j hj).comp Real.tendsto_exp_atTop
   have hF : Tendsto (logRate F) atTop (𝓝 0) := by
-    simpa only [logRate,F,Function.comp_def,Real.log_exp] using
+    change Tendsto (fun T => log (1 + F T) / T) atTop _
+    simpa only [F, Function.comp_def, Real.log_exp] using
       hE.comp Real.tendsto_exp_atTop
   have hh : ∀ᶠ T : ℝ in atTop,0≤D T ∧ 0≤L T ∧ 0≤F T ∧ |D T-L T|≤F T := by
     filter_upwards [Real.tendsto_exp_atTop.eventually h] with T ht

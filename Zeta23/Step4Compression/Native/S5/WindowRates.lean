@@ -12,7 +12,7 @@ open Zeta23.CCM Zeta23.OPICAFollowup Zeta23.OPICARound6.PrimeDeficit
 open Zeta23.Step4Compression.Common Zeta23.Step4Compression.Native.S5Prefix
 namespace Zeta23.Step4Compression.Native.S5
 
-def literalNormalizedRamp (t : ℝ) : ℝ := exp(-t/2)*literalG(exp t)
+def literalNormalizedRamp (t : ℝ) : ℝ := exp (-t/2)*literalG (exp t)
 
 def literalAbsWindow (C T : ℝ) : ℝ :=
   ∫ t in Icc (T-C*log T) T, |literalNormalizedRamp t|
@@ -20,12 +20,12 @@ def literalAbsWindow (C T : ℝ) : ℝ :=
 theorem normalized_literal_continuous : Continuous literalNormalizedRamp := by
   apply continuous_iff_continuousAt.mpr
   intro u
-  let f (t : ℝ) := (∑ n ∈ Finset.Icc 1 (Nat.floor (exp(u+1))),
+  let f (t : ℝ) := (∑ n ∈ Finset.Icc 1 (Nat.floor (exp (u+1))),
     nativePrimeCoefficient n*green 1 (t-log n))+literalRampBackground t
   have hc : Continuous f := by
     unfold f
     apply Continuous.add
-    · exact continuous_finset_sum _ (fun n _=>continuous_const.mul
+    · exact continuous_finsetSum _ (fun n _=>continuous_const.mul
         ((causal_green_nonneg_monotone 1 le_rfl).1.comp
           (continuous_id.sub continuous_const)))
     · exact background_continuous literal_ramp_background_legal
@@ -44,7 +44,7 @@ theorem source_family_uniform_abs_bound (j : ℕ) :
   refine ⟨max M 0,le_max_right _ _,fun v=>?_⟩
   by_cases hv : v∈Icc (-UniversalSinc.fixedScale) UniversalSinc.fixedScale
   · exact (hM ⟨v,hv,rfl⟩).trans (le_max_left _ _)
-  · simp [sourceFamily_supported j v hv,le_max_right]
+  · simp [sourceFamily_supported j v hv]
 
 /-- Compact support reduces the full convolution to the observed physical
 window. The Lebesgue translation/reflection change of variables is exact. -/
@@ -53,23 +53,24 @@ theorem convolution_abs_le_window (J H : ℝ→ℝ) (s U V t M : ℝ)
     (hzero : ∀ v∉Icc (-s) s,J v=0)
     (hH : IntegrableOn (fun u=>|H u|) (Icc U V))
     (hwin : ∀ v∈Icc (-s) s,t-v∈Icc U V) :
-    |∫ v : ℝ,J v*H(t-v)|≤M*∫ u in Icc U V,|H u| := by
+    |∫ v : ℝ,J v*H (t-v)|≤M*∫ u in Icc U V,|H u| := by
   let G := (Icc U V).indicator (fun u : ℝ=>|H u|)
   have hGi : Integrable G := (integrable_indicator_iff measurableSet_Icc).2 hH
-  have hGti : Integrable (fun v : ℝ=>M*G(t-v)) :=
+  have hGti : Integrable (fun v : ℝ=>M*G (t-v)) :=
     (hGi.comp_sub_left t).const_mul M
   have hG0 (u : ℝ) : 0≤G u := by
     by_cases hu : u∈Icc U V <;> simp [G,hu]
   calc
-    _ ≤ ∫ v : ℝ,|J v*H(t-v)| := by
+    _ ≤ ∫ v : ℝ,|J v*H (t-v)| := by
       simpa only [Real.norm_eq_abs] using
-        (norm_integral_le_integral_norm (fun v : ℝ=>J v*H(t-v)))
-    _ ≤ ∫ v : ℝ,M*G(t-v) := by
+        (norm_integral_le_integral_norm (fun v : ℝ=>J v*H (t-v)))
+    _ ≤ ∫ v : ℝ,M*G (t-v) := by
       apply integral_mono_of_nonneg (Eventually.of_forall (fun _=>abs_nonneg _)) hGti
       apply Eventually.of_forall
       intro v
+      change |J v * H (t - v)| ≤ M * G (t - v)
       by_cases hv : v∈Icc (-s) s
-      · rw [show G(t-v)=|H(t-v)| by simp [G,hwin v hv],abs_mul]
+      · rw [show G (t-v)=|H (t-v)| by simp [G,hwin v hv],abs_mul]
         exact mul_le_mul_of_nonneg_right (hJ v) (abs_nonneg _)
       · rw [hzero v hv,zero_mul,abs_zero]
         exact mul_nonneg hM (hG0 _)
@@ -86,8 +87,8 @@ theorem log_div_self_atTop_zero :
 rate. The constant and rate normalization are kept explicit. -/
 theorem log_rate_linear_majorant (f : ℝ→ℝ) (K : ℝ) (hK : 0≤K)
     (h : ∀ᶠ T : ℝ in atTop,0≤f T ∧ f T≤K*T) :
-    Tendsto (fun T=>log(1+f T)/T) atTop (𝓝 0) := by
-  have hu : Tendsto (fun T : ℝ=>log(1+K)/T+log T/T) atTop (𝓝 0) := by
+    Tendsto (fun T=>log (1+f T)/T) atTop (𝓝 0) := by
+  have hu : Tendsto (fun T : ℝ=>log (1+K)/T+log T/T) atTop (𝓝 0) := by
     simpa using (tendsto_const_nhds.div_atTop
       (tendsto_id : Tendsto (fun T : ℝ=>T) atTop atTop)).add log_div_self_atTop_zero
   have hlo : Tendsto (fun _ : ℝ=>(0:ℝ)) atTop (𝓝 0) := tendsto_const_nhds
@@ -117,8 +118,8 @@ ramp. The lower estimate is taken on one padded inner native window.
 This consumes the existing native window-rate theorem, which still
 requires its independent dependency audit. -/
 theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
-    Tendsto (fun T : ℝ=>log(1+(∫ t in Icc (T-C*log T) T,
-      |exp(-t/2)*literalG(exp t)|))/T) atTop
+    Tendsto (fun T : ℝ=>log (1+(∫ t in Icc (T-C*log T) T,
+      |exp (-t/2)*literalG (exp t)|))/T) atTop
       (𝓝 Zeta23.OPICATerminal.displacement) := by
   let a := Zeta23.OPICATerminal.displacement
   let C' : ℝ := (C+1)/2
@@ -130,12 +131,12 @@ theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
   obtain ⟨K,hK,henvelope⟩ := normalized_literal_envelope
   let A := literalAbsWindow C
   let E (T : ℝ) := nativeWindowEnergy 0 C' (T-s)
-  let L (T : ℝ) := (M^2*C')*log(T-s)
+  let L (T : ℝ) := (M^2*C')*log (T-s)
   let U (T : ℝ) := (K*C)*log T
   have ha : 0≤a := Zeta23.OPICATerminal.displacement_nonneg
   have hgeom := inner_log_window_support C C' hC' hCC
   have hgeom' : ∀ᶠ T : ℝ in atTop, 0<T-s ∧
-      ∀ t∈Icc (T-s-C'*log(T-s)) (T-s),∀ v∈Icc (-s) s,
+      ∀ t∈Icc (T-s-C'*log (T-s)) (T-s),∀ v∈Icc (-s) s,
         t+v∈Icc (T-C*log T) T := by
     simpa only [s,UniversalSinc.fixedScale] using hgeom.1
   have hratio : Tendsto (fun T : ℝ=>(T-s)/T) atTop (𝓝 1) := by
@@ -145,30 +146,30 @@ theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
     intro b
     filter_upwards [eventually_ge_atTop (b+s)] with T hT
     linarith
-  have hE0 : Tendsto (fun T : ℝ=>log(1+E T)/(2*(T-s))) atTop (𝓝 a) := by
-    simpa [E,nativeWindowEnergy,a,native_displacement_eq_terminal] using
+  have hE0 : Tendsto (fun T : ℝ=>log (1+E T)/(2*(T-s))) atTop (𝓝 a) := by
+    simpa [E,nativeWindowEnergy,a,native_displacement_eq_terminal,Function.comp_def] using
       (native_fixed_source_window_rate 0 C' hC').comp hshift
-  have hE : Tendsto (fun T=>log(1+E T)/(2*T)) atTop (𝓝 a) := by
+  have hE : Tendsto (fun T=>log (1+E T)/(2*T)) atTop (𝓝 a) := by
     have hprod := hE0.mul hratio
-    apply (show Tendsto (fun T=>log(1+E T)/(2*(T-s))*((T-s)/T))
+    apply (show Tendsto (fun T=>log (1+E T)/(2*(T-s))*((T-s)/T))
       atTop (𝓝 a) by simpa using hprod).congr'
     filter_upwards [eventually_ge_atTop (1+s)] with T ht
     have hT : T≠0 := by linarith
     have hS : T-s≠0 := by linarith
     field_simp [hT,hS]
-  have hL : Tendsto (fun T=>log(1+L T)/T) atTop (𝓝 0) := by
+  have hL : Tendsto (fun T=>log (1+L T)/T) atTop (𝓝 0) := by
     apply log_rate_linear_majorant L (M^2*C') (by positivity)
     filter_upwards [eventually_ge_atTop (1+s)] with T ht
     have hS : 1≤T-s := by linarith
     refine ⟨mul_nonneg (by positivity) (log_nonneg hS),?_⟩
     exact mul_le_mul_of_nonneg_left
       ((Real.log_le_self (by linarith : 0≤T-s)).trans (by linarith)) (by positivity)
-  have hU : Tendsto (fun T=>log(1+U T)/T) atTop (𝓝 0) := by
+  have hU : Tendsto (fun T=>log (1+U T)/T) atTop (𝓝 0) := by
     apply log_rate_linear_majorant U (K*C) (by positivity)
     filter_upwards [eventually_ge_atTop (1:ℝ)] with T ht
     exact ⟨mul_nonneg (by positivity) (log_nonneg ht),
       mul_le_mul_of_nonneg_left (Real.log_le_self (by linarith)) (by positivity)⟩
-  change Tendsto (fun T=>log(1+A T)/T) atTop (𝓝 a)
+  change Tendsto (fun T=>log (1+A T)/T) atTop (𝓝 a)
   apply log_rate_of_norm_first_observation A E L U a ha _ hL hU hE
   filter_upwards [hgeom',literal_window_start_eventually C,eventually_ge_atTop (1+s)]
     with T hg hstart hT
@@ -178,7 +179,7 @@ theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
   have hLi : 0≤L T := mul_nonneg (by positivity) (log_nonneg hS1)
   have hUi : 0≤U T := mul_nonneg (by positivity) (log_nonneg hT1)
   refine ⟨hAT,nativeWindowEnergy_nonneg _ _ _,hLi,hUi,?_,?_⟩
-  · have hJ (t : ℝ) (ht : t∈Icc (T-s-C'*log(T-s)) (T-s)) :
+  · have hJ (t : ℝ) (ht : t∈Icc (T-s-C'*log (T-s)) (T-s)) :
         |primeFieldFamily 0 t|≤M*A T := by
       rw [native_field_eq_ramp_convolution]
       apply convolution_abs_le_window (sourceOrderFamily 1) literalNormalizedRamp
@@ -187,14 +188,14 @@ theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
       intro v hv
       have hv' : -v∈Icc (-s) s := ⟨by linarith [hv.2],by linarith [hv.1]⟩
       simpa only [sub_eq_add_neg] using hg.2 t ht (-v) hv'
-    have hI : T-s-C'*log(T-s)≤T-s :=
+    have hI : T-s-C'*log (T-s)≤T-s :=
       sub_le_self _ (mul_nonneg (by linarith) (log_nonneg hS1))
-    change (∫ t in Icc (T-s-C'*log(T-s)) (T-s),|primeFieldFamily 0 t|^2)
+    change (∫ t in Icc (T-s-C'*log (T-s)) (T-s),|primeFieldFamily 0 t|^2)
       ≤ L T*(A T)^2
     calc
-      _ ≤ ∫ t in Icc (T-s-C'*log(T-s)) (T-s),(M*A T)^2 := by
-        apply integral_mono_on (nativeWindowEnergy_integrable 0 C' (T-s))
-          (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)) measurableSet_Icc
+      _ ≤ ∫ t in Icc (T-s-C'*log (T-s)) (T-s),(M*A T)^2 := by
+        apply setIntegral_mono_on (nativeWindowEnergy_integrable 0 C' (T-s))
+          (integrableOn_const isCompact_Icc.measure_lt_top.ne) measurableSet_Icc
         intro t ht
         exact pow_le_pow_left₀ (abs_nonneg _) (hJ t ht) 2
       _ = _ := by
@@ -203,12 +204,12 @@ theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
         dsimp [L]
         ring
   · have hI : T-C*log T≤T := sub_le_self _ (mul_nonneg (by linarith) (log_nonneg hT1))
-    change (∫ t in Icc (T-C*log T) T,|literalNormalizedRamp t|)≤exp(a*T)*U T
+    change (∫ t in Icc (T-C*log T) T,|literalNormalizedRamp t|)≤exp (a*T)*U T
     calc
-      _ ≤ ∫ t in Icc (T-C*log T) T,K*exp(a*T) := by
-        apply integral_mono_on
+      _ ≤ ∫ t in Icc (T-C*log T) T,K*exp (a*T) := by
+        apply setIntegral_mono_on
           (normalized_literal_continuous.continuousOn.abs.integrableOn_compact isCompact_Icc)
-          (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)) measurableSet_Icc
+          (integrableOn_const isCompact_Icc.measure_lt_top.ne) measurableSet_Icc
         intro t ht
         exact (henvelope t (hstart.trans ht.1)).trans
           (mul_le_mul_of_nonneg_left

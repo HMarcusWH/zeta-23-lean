@@ -17,21 +17,21 @@ theorem local_field_conv_eq_native (j : ℕ) (X t : ℝ)
     (hright : t+UniversalSinc.fixedScale≤log X)
     (B : ℝ→ℝ) (hB : background j B) :
     primeFieldFamily 0 t =
-      ∫ v : ℝ,sourceOrderFamily j v*(localRamp j X (t-v)-B(t-v)) := by
+      ∫ v : ℝ,sourceOrderFamily j v*(localRamp j X (t-v)-B (t-v)) := by
   classical
-  let S := (Icc 1 (Nat.floor X)).filter (fun n=>firstScale X<(n:ℝ))
+  let S := (Finset.Icc 1 (Nat.floor X)).filter (fun n : ℕ => firstScale X < (n : ℝ))
   have hX0 : 0<X := (Real.exp_pos _).trans_le hX.1
   have hA0 : 0<firstScale X := by linarith [hX.2]
   have hfin := finite_green_source_eval j hj S nativePrimeCoefficient t
-  have hbi : Integrable (fun v : ℝ=>sourceOrderFamily j v*B(t-v)) :=
+  have hbi : Integrable (fun v : ℝ=>sourceOrderFamily j v*B (t-v)) :=
     ((sourceFamily_contDiff j).continuous.mul
       ((background_continuous hB).comp
         (continuous_const.sub continuous_id))).integrable_of_hasCompactSupport
       (sourceFamily_hasCompactSupport j).mul_right
-  have he : (fun v : ℝ=>sourceOrderFamily j v*(localRamp j X (t-v)-B(t-v))) =
+  have he : (fun v : ℝ=>sourceOrderFamily j v*(localRamp j X (t-v)-B (t-v))) =
       fun v : ℝ=>sourceOrderFamily j v*
         (∑ n ∈ S,nativePrimeCoefficient n*green j (t-v-log n))-
-        sourceOrderFamily j v*B(t-v) := by
+        sourceOrderFamily j v*B (t-v) := by
     funext v
     by_cases hv : v∈Set.Icc (-UniversalSinc.fixedScale) UniversalSinc.fixedScale
     · have ht : t-v≤log X := by linarith [hv.1]
@@ -51,7 +51,8 @@ theorem local_field_conv_eq_native (j : ℕ) (X t : ℝ)
     unfold nativeHistoryCutoff
     rw [sub_add_cancel,Real.exp_log hX0]
   rw [hc] at hh
-  rw [hh,S,Finset.sum_filter]
+  rw [hh]
+  simp only [S, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro n hn
   by_cases hnA : firstScale X<(n:ℝ)
@@ -70,10 +71,10 @@ theorem local_ramp_eq_literal_scaled (X x : ℝ) (hx : 0<x) :
       (∑ n ∈ Finset.Icc 1 (Nat.floor x),
         if firstScale X<(n:ℝ) then ArithmeticFunction.vonMangoldt n*(x/n-1) else 0)
           /sqrt x := by
-  have hs : sqrt x=exp(log x/2) := by
+  have hs : sqrt x=exp (log x/2) := by
     rw [Real.sqrt_eq_rpow,Real.rpow_def_of_pos hx]
     congr 1 <;> ring
-  have he : exp(-log x/2)=1/sqrt x := by
+  have he : exp (-log x/2)=1/sqrt x := by
     rw [hs,show -log x/2=-(log x/2) by ring,Real.exp_neg,one_div]
   unfold localRamp
   rw [Real.exp_log hx,Finset.sum_div]
@@ -87,7 +88,7 @@ theorem local_ramp_eq_literal_scaled (X x : ℝ) (hx : 0<x) :
       (by simpa [Real.exp_log hx] using hnx)
     rw [Real.exp_log hx,he] at hterm
     change ArithmeticFunction.vonMangoldt n/sqrt (n:ℝ)*
-      causalGreenOne(log x-log n)=_
+      causalGreenOne (log x-log n)=_
     rw [hterm]
     ring
   · simp [h]
@@ -100,7 +101,7 @@ theorem local_ramp_quotient_change_variables (X : ℝ) (B : ℝ→ℝ)
       ∫ x in Set.Icc (firstScale X) X,
         |(∑ n ∈ Finset.Icc 1 (Nat.floor x),
           if firstScale X<(n:ℝ) then ArithmeticFunction.vonMangoldt n*(x/n-1) else 0)
-          -sqrt x*B(log x)|/(sqrt x*x) := by
+          -sqrt x*B (log x)|/(sqrt x*x) := by
   let A := firstScale X
   have hX0 : 0<X := (Real.exp_pos _).trans_le hX.1
   have hA0 : 0<A := by dsimp [A]; linarith [hX.2]
@@ -142,8 +143,8 @@ theorem local_ramp_quotient_change_variables (X : ℝ) (B : ℝ→ℝ)
   rw [local_ramp_eq_literal_scaled X x hp]
   let R : ℝ := ∑ n ∈ Finset.Icc 1 (Nat.floor x),
     if firstScale X<(n:ℝ) then ArithmeticFunction.vonMangoldt n*(x/n-1) else 0
-  change |R/sqrt x-B(log x)|*x⁻¹=|R-sqrt x*B(log x)|/(sqrt x*x)
-  have he : R/sqrt x-B(log x)=(R-sqrt x*B(log x))/sqrt x := by
+  change |R/sqrt x-B (log x)| * x⁻¹=|R-sqrt x*B (log x)|/(sqrt x*x)
+  have he : R/sqrt x-B (log x)=(R-sqrt x*B (log x))/sqrt x := by
     field_simp [hs.ne']
   rw [he,abs_div,abs_of_nonneg hs.le]
   ring
