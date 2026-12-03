@@ -17,6 +17,7 @@ run_both() {
 }
 
 e1=e6e1eee9736567a8a3b1c02de3c4c725a26f4a17
+m27=df295b94c0fc1f56b8c609d5ff398499d0fde4a8
 m29=6ff8b966d0d70eafafb96b50bb2279916cace267
 m36=1fe579622a6616fcc021518f51f7c5eec6ea5286
 m37=bc8d5226f006d2db2c2e05a22e48249dd59b2ba4
@@ -32,6 +33,17 @@ git -C "$repo" worktree add --detach "$work/e1" "$e1"
   run_both e1-reconciler "$prefix/reconcile.py" --self-test
   run_both e1-continuation-controls "$prefix/continuation_controls.py"
 )
+git -C "$repo" worktree remove "$work/e1"
+
+git -C "$repo" worktree add --detach "$work/m27" "$m27"
+(
+  cd "$work/m27"
+  run_both m27-source "$prefix/verify_contracts.py"
+  run_both m27-controls "$prefix/test_intake_gate.py"
+  python3 -B "$prefix/intake_controls.py" > "$out/m27-intake-finite.log" 2>&1 ||
+    { cat "$out/m27-intake-finite.log"; exit 1; }
+)
+git -C "$repo" worktree remove "$work/m27"
 
 git -C "$repo" worktree add --detach "$work/m29" "$m29"
 (
@@ -39,6 +51,7 @@ git -C "$repo" worktree add --detach "$work/m29" "$m29"
   run_both m29-source "$prefix/verify_contracts.py"
   run_both m29-controls "$prefix/test_intake_gate.py"
 )
+git -C "$repo" worktree remove "$work/m29"
 
 for batch in m36 m37 m39; do
   pin="${!batch}"
@@ -48,4 +61,6 @@ for batch in m36 m37 m39; do
     run_both "$batch-source" "$prefix/verify_$batch.py"
     run_both "$batch-controls" "$prefix/test_$batch.py"
   )
+  git -C "$repo" worktree remove "$work/$batch"
 done
+rmdir "$work"

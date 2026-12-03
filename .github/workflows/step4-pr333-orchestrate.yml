@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: step4-successor-${{ github.event.pull_request.head.ref || github.sha }}
+  group: step4-successor-${{ github.ref }}
   cancel-in-progress: true
 
 env:

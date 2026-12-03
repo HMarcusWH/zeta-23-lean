@@ -1,18 +1,12 @@
 name: Step4 M24-M26 staged intake - provisional replay
+# The landing PR uses the successor orchestrator for the immutable source
+# guards and current compact replays. This workflow replays the historical branch.
 on:
   push:
     branches: [research/pr333-e2-h1-m23-20261202]
     paths:
       - 'Zeta23Arithmetic/Research/Step4Compression/Continuation/**'
       - 'verification/step4-pr333/**'
-      - '.github/workflows/step4-pr333-intake.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24*.lean'
-      - 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25*.lean'
-      - 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26*.lean'
-      - 'verification/step4-pr333/M24_M26_INTAKE.json'
       - '.github/workflows/step4-pr333-intake.yml'
 permissions:
   contents: read

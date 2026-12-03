@@ -10,8 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: step4-canonical-${{ github.event.pull_request.head.sha || github.sha }}
-  cancel-in-progress: false
+  # A newer staging push supersedes the earlier preview. PR receipts remain SHA-bound.
+  group: step4-canonical-${{ github.event_name == 'push' && github.ref || github.event.pull_request.head.sha }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}

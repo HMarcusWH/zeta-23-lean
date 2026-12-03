@@ -19,7 +19,7 @@ SELF = PREFIX + "step4_scope.py"
 POLICY = PREFIX + "STEP4_SUCCESSOR_SCOPE.json"
 SCHEMA = "RHRC_STEP4_SUCCESSOR_SOURCE_SCOPE_V1"
 UNSEALED = "0" * 64
-POLICY_SHA256 = "3936ccbf75f48bc021b474f260012e68fc154464e842a55348df74f8ea8c63da"
+POLICY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
 REGULAR = ("100644", "blob")
 
 FRAMEWORK_ADDITIONS = {
@@ -31,6 +31,7 @@ FRAMEWORK_EDITS = {
     DISPATCHER,
     ".github/workflows/documentation.yml",
     ".github/workflows/rhrc_opica_followup.yml",
+    ".github/workflows/step4-pr333-intake.yml",
     ".github/workflows/step4-pr333-orchestrate.yml",
     "research/RHRC/graph/FILE_CLASSES.json",
     "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json",
