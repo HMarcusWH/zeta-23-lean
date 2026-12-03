@@ -14,8 +14,10 @@ theorem exists_range_projection (d : ℕ) (F : Submodule ℂ (Fin d→ℂ)) :
     ∃ Q : Matrix (Fin d) (Fin d) ℂ, IsRangeProjection Q F := by
   classical
   let b := Module.finBasis ℂ F
-  let Y : Matrix (Fin d) (Fin (finrank ℂ F)) ℂ := fun i l=>b l i
-  have hc : Y.col=F.subtype ∘ b := rfl
+  let Y : Matrix (Fin d) (Fin (finrank ℂ F)) ℂ := fun i l=>F.subtype (b l) i
+  have hc : Y.col=F.subtype ∘ b := by
+    funext j i
+    rfl
   have hi : LinearIndependent ℂ Y.col := by
     rw [hc]
     exact b.linearIndependent.map' F.subtype
@@ -34,7 +36,9 @@ theorem exists_range_projection (d : ℕ) (F : Submodule ℂ (Fin d→ℂ)) :
 private theorem spanRanges_insert {d : ℕ} {I : Type*} [DecidableEq I]
     (R : I→Submodule ℂ (Fin d→ℂ)) (i : I) (t : Finset I) :
     spanRanges R (insert i t)=spanRanges R t⊔R i := by
-  simp [spanRanges,Finset.iSup_insert,sup_comm]
+  unfold spanRanges
+  rw [Finset.iSup_insert]
+  exact sup_comm (R i) (⨆ j ∈ t, R j)
 
 private theorem range_le_spanRanges {d : ℕ} {I : Type*}
     (R : I→Submodule ℂ (Fin d→ℂ)) (i : I) (t : Finset I) (hi : i∈t) :
@@ -68,16 +72,19 @@ theorem greedy_orbit_coverage
     obtain ⟨i,hi,hnew⟩ := exists_translate_gain_of_coverage d I R P
       (spanRanges R t) H Q S μ hP hQ hS hμ hcov ht
     refine ⟨i,fun hit=>hnew (range_le_spanRanges R i t hit),?_⟩
-    simpa only [rank,spanRanges_insert] using hi
+    change μ*((finrank ℂ H:ℝ)-(finrank ℂ (spanRanges R t):ℝ)) ≤
+      (finrank ℂ (spanRanges R (insert i t)):ℝ)-(finrank ℂ (spanRanges R t):ℝ)
+    rw [spanRanges_insert R i t]
+    exact hi
   obtain ⟨t,ht,hd⟩ := greedy_coverage_core I rank d (finrank ℂ H) q μ hμ hμ1
     (dim_le_d d H) (fun t=>dim_le_d d (spanRanges R t)) hgain
   have hq : log (1/ε)/μ ≤ (q:ℝ) := Nat.le_ceil _
   have hqμ : log (1/ε) ≤ (q:ℝ)*μ := (div_le_iff₀ hμ).mp hq
-  have hbase : 1-μ ≤ exp(-μ) := by linarith [Real.add_one_le_exp (-μ)]
+  have hbase : 1-μ ≤ exp (-μ) := by linarith [Real.add_one_le_exp (-μ)]
   have hp : (1-μ)^q ≤ ε := calc
-    _ ≤ exp(-μ)^q := pow_le_pow_left₀ (sub_nonneg.mpr hμ1) hbase _
-    _ = exp(-(q:ℝ)*μ) := by rw [← Real.exp_nat_mul]; congr 1; ring
-    _ ≤ exp(-log (1/ε)) := Real.exp_le_exp.mpr (by linarith)
+    _ ≤ (exp (-μ))^q := pow_le_pow_left₀ (sub_nonneg.mpr hμ1) hbase _
+    _ = exp (-(q:ℝ)*μ) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ ≤ exp (-log (1/ε)) := Real.exp_le_exp.mpr (by linarith)
     _ = ε := by rw [Real.exp_neg,Real.exp_log (by positivity)]; field_simp
   have hdε := mul_le_mul_of_nonneg_left hp (show 0 ≤ (d:ℝ) by positivity)
   refine ⟨t,ht,?_⟩
@@ -118,11 +125,13 @@ theorem enough_forms_of_spectral_coverage
     abel
   have hcompress := hpos.conjTranspose_mul_mul_same S
   have heq : Sᴴ*(1-μ • S)*S=(1-μ) • S := by
-    rw [hS.1,Matrix.mul_sub,Matrix.mul_one,Matrix.mul_smul,Matrix.sub_mul,
-      Matrix.smul_mul_assoc,hS.2.1,hS.2.1,sub_smul,one_smul]
+    simp only [hS.1,Matrix.mul_sub,Matrix.mul_one,Matrix.mul_smul,Matrix.sub_mul,
+      Matrix.smul_mul,hS.2.1,sub_smul,one_smul]
   rw [heq] at hcompress
-  have htrace := trace_projector S hS.2.1
-  simp only [Matrix.rank,hS.2.2] at htrace
+  have htrace : S.trace.re=(finrank ℂ H:ℝ) := by
+    rw [trace_projector S hS.2.1]
+    change (finrank ℂ (LinearMap.range S.mulVecLin):ℝ)=_
+    rw [hS.2.2]
   have ht := (Complex.nonneg_iff.mp hcompress.trace_nonneg).1
   rw [Matrix.trace_smul,Complex.smul_re,smul_eq_mul,htrace] at ht
   have hμ1 : μ ≤ 1 := by
@@ -138,7 +147,10 @@ theorem enough_forms_of_spectral_coverage
     (show (t.card:ℝ) ≤ (Nat.ceil (log (1/ε)/μ):ℝ) by exact_mod_cast ht).trans_lt
       (Nat.ceil_lt_add_one (div_nonneg (Real.log_nonneg (by
         apply (le_div_iff₀ hε).mpr; linarith)) hμ.le))
-  have hc4 : (c:ℝ) ≤ 4*d := (div_le_iff₀ (by positivity)).mp hμ1
+  have hc4 : (c:ℝ) ≤ 4*d := by
+    have hden : 0<4*(d:ℝ) := by positivity
+    have hratio : (c:ℝ)/(4*(d:ℝ))≤1 := hμ1
+    simpa only [one_mul] using (div_le_iff₀ hden).mp hratio
   have hl : log (1/ε) ≤ log (1+b^2) := by
     apply Real.log_le_log (by positivity)
     dsimp [ε]
@@ -151,17 +163,19 @@ theorem enough_forms_of_spectral_coverage
     have h : exp 4 ≤ 1+b^2 := by rw [he]; nlinarith
     simpa using Real.log_le_log (exp_pos _) h
   have hcceil := mul_le_mul_of_nonneg_right hceil.le hc0.le
-  have hcost : (t.card:ℝ)*c ≤ 4*d*log (1/ε)+c := by
-    convert hcceil using 1
-    dsimp [μ]
-    field_simp
-    <;> ring
+  have hcost : (t.card:ℝ)*c ≤ 4*d*log (1/ε)+c := calc
+    _ ≤ (log (1/ε)/μ+1)*(c:ℝ) := hcceil
+    _ = _ := by
+      change (log (1/ε)/((c:ℝ)/(4*(d:ℝ)))+1)*(c:ℝ)=_
+      field_simp [hc0.ne',hd0.ne'] <;> ring_nf
   have hcost' : (t.card:ℝ)*c ≤ 5*d*log (1+b^2) := by
     have h1 := mul_le_mul_of_nonneg_left hl (show 0 ≤ 4*(d:ℝ) by positivity)
     have h2 := mul_le_mul_of_nonneg_left hlog4 hd0.le
     nlinarith only [hcost,hc4,h1,h2]
   refine ⟨t,hcost',?_⟩
   dsimp [ε] at hrank
-  nlinarith only [hrank]
+  calc
+    _ = (d:ℝ)-(2/b^2)*d-(2/b^2)*d := by ring
+    _ ≤ _ := hrank
 
 end Zeta23Arithmetic.Research.Step4Compression.S3

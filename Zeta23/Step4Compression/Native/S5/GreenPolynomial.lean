@@ -112,7 +112,9 @@ theorem rational_exp_poly_integral (c : ℚ) (p q : Polynomial ℚ)
     simp only [ratEval_add, ratEval_mul, ratEval_C] at hh
     change ratEval q.derivative x + (c:ℝ)*ratEval q x = ratEval p x at hh
     rw [← hh]
-    convert he.mul (ratEval_hasDerivAt q x) using 1 <;> ring
+    rw [show exp ((c:ℝ)*x) * (ratEval q.derivative x + (c:ℝ)*ratEval q x) =
+      exp ((c:ℝ)*x)*(c:ℝ)*ratEval q x + exp ((c:ℝ)*x)*ratEval q.derivative x by ring]
+    exact he.mul (ratEval_hasDerivAt q x)
   have hi : Continuous (fun u=>exp ((c:ℝ)*u)*ratEval p u) :=
     (Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul (ratEval_continuous p)
   have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -173,7 +175,7 @@ theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
     apply intervalIntegral.integral_congr
     intro u hu
     have hu' : u∈Icc (0:ℝ) s := by simpa [uIcc_of_le hs] using hu
-    rw [causalGreenOne,if_pos (sub_nonneg.mpr hu'.2),hgreen u hu'.1]
+    simp only [causalGreenOne, if_pos (sub_nonneg.mpr hu'.2), hgreen u hu'.1]
     dsimp [fA,fB,gA,gB]
     rw [show (s-u)/2=s/2-u/2 by ring,Real.exp_sub,
       show -(s-u)/2= -s/2+u/2 by ring,Real.exp_add]
@@ -189,8 +191,8 @@ theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
     simpa [fB] using rational_exp_poly_integral (-1) B Q hQe s
   have hPe' : (∫ u in (0:ℝ)..s,gA u)=exp s*ratEval P s-ratEval P 0 := by
     simpa [gA] using rational_exp_poly_integral 1 A P hPe s
-  change green (n+2) s=_
-  rw [green,if_pos hs,heq,
+  change (if 0≤s then ∫ u in (0:ℝ)..s,causalGreenOne (s-u)*green (n+1) u else 0)=_
+  rw [if_pos hs,heq,
     intervalIntegral.integral_sub ((iA.add iB).const_mul _) ((iC.add iD).const_mul _),
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
     intervalIntegral.integral_add iA iB,intervalIntegral.integral_add iC iD,
@@ -213,11 +215,12 @@ theorem green_rational_modes (j : ℕ) (hj : 1≤j) :
     ∃ A B : Polynomial ℚ,A.natDegree≤j-1 ∧ B.natDegree≤j-1 ∧
       ∀ s≥0,green j s=exp (s/2)*ratEval A s+exp (-s/2)*ratEval B s := by
   obtain ⟨n,rfl⟩ : ∃ n : ℕ,j=n+1 := ⟨j-1,by omega⟩
+  clear hj
   induction n with
   | zero =>
     refine ⟨Polynomial.C 1,Polynomial.C (-1),by simp,by simp,?_⟩
     intro s hs
-    simp [green,causalGreenOne,hs,sub_eq_add_neg]
+    simp [green,causalGreenOne,hs,sub_eq_add_neg,ratEval]
   | succ n ih =>
     obtain ⟨A,B,hA,hB,hgreen⟩ := ih
     obtain ⟨P,hP,hPe⟩ := exists_rational_exp_primitive (1:ℚ) one_ne_zero n A (by simpa using hA)

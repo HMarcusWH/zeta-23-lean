@@ -18,7 +18,9 @@ private theorem smoothGreenOne_derivative (s : ℝ) :
     ((hasDerivAt_id s).neg.div_const 2).exp
   change HasDerivAt (fun x : ℝ => exp (x/2) - exp (-x/2))
     (exp (s/2)/2 + exp (-s/2)/2) s
-  convert hp.sub hm using 1 <;> ring
+  rw [show exp (s/2)/2 + exp (-s/2)/2 =
+    exp (s/2)*(1/2) - exp (-s/2)*(-1/2) by ring]
+  exact hp.sub hm
 
 private theorem smoothGreenOneD_derivative (s : ℝ) :
     HasDerivAt smoothGreenOneD (smoothGreenOne s/4) s := by
@@ -28,7 +30,9 @@ private theorem smoothGreenOneD_derivative (s : ℝ) :
     ((hasDerivAt_id s).neg.div_const 2).exp
   change HasDerivAt (fun x : ℝ => exp (x/2)/2 + exp (-x/2)/2)
     ((exp (s/2) - exp (-s/2))/4) s
-  convert (hp.div_const 2).add (hm.div_const 2) using 1 <;> ring
+  rw [show (exp (s/2) - exp (-s/2))/4 =
+    exp (s/2)*(1/2)/2 + exp (-s/2)*(-1/2)/2 by ring]
+  exact (hp.div_const 2).add (hm.div_const 2)
 
 private theorem causalGreenOne_eventuallyEq {s : ℝ} (hs : 0<s) :
     causalGreenOne =ᶠ[𝓝 s] smoothGreenOne := by
@@ -72,12 +76,12 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
   have hK (u : ℝ) : HasDerivAt k (kd u) u := by
     have hk := (smoothGreenOne_derivative (t-u)).comp u ((hasDerivAt_const u t).sub (hasDerivAt_id u))
     change HasDerivAt (fun x : ℝ => smoothGreenOne (t-x)) (-smoothGreenOneD (t-u)) u
-    simpa only [Function.comp_apply, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
+    simpa only [Function.comp_def, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
   have hKD (u : ℝ) : HasDerivAt kd (k u/4) u := by
     have hk := ((smoothGreenOneD_derivative (t-u)).comp u
       ((hasDerivAt_const u t).sub (hasDerivAt_id u))).neg
     change HasDerivAt (fun x : ℝ => -smoothGreenOneD (t-x)) (smoothGreenOne (t-u)/4) u
-    simpa only [Function.comp_apply, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
+    simpa only [Function.comp_def, Pi.neg_apply, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
   have hD : ContDiff ℝ 1 (deriv f) := h.deriv'
   have hf' : ∀ u, HasDerivAt f (deriv f u) u :=
     fun u => (h.differentiable (by norm_num) u).hasDerivAt

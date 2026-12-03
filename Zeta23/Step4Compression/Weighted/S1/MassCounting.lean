@@ -128,8 +128,7 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
     | zero =>
       have hz : F 0 = ∅ := by
         ext p
-        have hp : 2 ≤ (p:ℕ) := p.property.two_le
-        simp [F, show ¬ (p:ℕ)<1 by omega]
+        simp [F, p.property.ne_zero]
       simp [hz]
     | succ n ih =>
       let S : Finset Nat.Primes := tG.filter (fun p : Nat.Primes => (2:ℕ)^n ≤ p.val ∧ p.val < 2^(n+1))

@@ -12,7 +12,7 @@ namespace Zeta23.Step4Compression.Native.S5
 not a proof of the rate. -/
 theorem rh_of_long_mobius_strict_contraction (j : ℕ) (θ : ℝ)
     (_hj : 1≤j) (_hθ0 : 0≤θ) (hθ : θ<1)
-    (hRate : Tendsto (fun X=>log(1+longStandard j X)/log X) atTop (𝓝 displacement))
+    (hRate : Tendsto (fun X=>log (1+longStandard j X)/log X) atTop (𝓝 displacement))
     (hS : S5Contract j θ) : RiemannHypothesis := by
   apply displacement_zero_iff_stock_rh.mp
   apply zero_of_strict_rate_contraction displacement θ displacement_nonneg hθ
@@ -24,12 +24,12 @@ theorem rh_of_long_mobius_strict_contraction (j : ℕ) (θ : ℝ)
     (show displacement-ε<displacement by linarith)))
   obtain ⟨X,hX,_,hu⟩ := hS ε hε B
   have hl := hB X hX
-  change displacement-ε<log(1+longStandard j X)/log X at hl
+  change displacement-ε<log (1+longStandard j X)/log X at hl
   dsimp [ε] at hl hu
   linarith
 
 theorem rh_of_long_mobius_cofinal_subpower (j : ℕ) (hj : 1≤j)
-    (hRate : Tendsto (fun X=>log(1+longStandard j X)/log X) atTop (𝓝 displacement))
+    (hRate : Tendsto (fun X=>log (1+longStandard j X)/log X) atTop (𝓝 displacement))
     (hS : S5Abs j) : RiemannHypothesis := by
   apply rh_of_long_mobius_strict_contraction j 0 hj (by norm_num) (by norm_num) hRate
   intro ε hε B

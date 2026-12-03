@@ -62,7 +62,8 @@ theorem long_divisor_cofactor_bound (j m k : ℕ) (X : ℝ)
     have hpow : 0<(firstScale X)^(1-α) := Real.rpow_pos_of_pos hA0 _
     have hfloor : (firstScale X)^(1-α)<((M+1:ℕ):ℝ) := by
       dsimp [M,cutoff]
-      exact Nat.lt_floor_add_one _
+      simpa only [Nat.cast_add, Nat.cast_one] using
+        Nat.lt_floor_add_one (firstScale X ^ (1 - α))
     calc
       X/((M+1:ℕ):ℝ)≤X/(firstScale X)^(1-α) :=
         div_le_div_of_nonneg_left hX0.le hpow hfloor.le
@@ -72,7 +73,8 @@ theorem long_divisor_cofactor_bound (j m k : ℕ) (X : ℝ)
           ← Real.rpow_mul hT.le]
         calc
           X / (X^(1-α) / (log X)^(2*(1-α))) =
-              (X / X^(1-α)) * (log X)^(2*(1-α)) := by ring
+              (X / X^(1-α)) * (log X)^(2*(1-α)) := by
+            simp only [div_div_eq_mul_div, div_mul_eq_mul_div]
           _ = X^α * (log X)^(2*(1-α)) := by
             congr 1
             calc

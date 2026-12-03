@@ -49,7 +49,7 @@ theorem local_ramp_continuous_on (j : ℕ) (X : ℝ) (hj : 1≤j) (hX : 0<X) :
   classical
   let f (n : ℕ) (t : ℝ) :=
     if firstScale X < (n:ℝ) then
-      ArithmeticFunction.vonMangoldt n / sqrt (n:ℝ)*green j(t-log (n:ℝ))
+      ArithmeticFunction.vonMangoldt n / sqrt (n:ℝ)*green j (t-log (n:ℝ))
     else 0
   have hf (n : ℕ) : Continuous (f n) := by
     unfold f

@@ -18,7 +18,7 @@ theorem orbit_average_entry_contraction
   classical
   let c : ℝ := (Fintype.card I:ℝ)⁻¹
   have he (s : I) : (U s * P * (U s)ᴴ) i j =
-      ∑ a : Fin d, ∑ b : Fin d, P a b*(U s i a*star(U s j b)) := by
+      ∑ a : Fin d, ∑ b : Fin d, P a b*(U s i a*star (U s j b)) := by
     simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,Finset.sum_mul]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
@@ -34,8 +34,7 @@ theorem orbit_average_entry_contraction
   rw [Finset.sum_comm,Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro b hb
-  rw [← Finset.mul_sum,mul_smul_comm]
-  rfl
+  rw [← Finset.mul_sum,mul_smul_comm] <;> rfl
 
 /-- In a verified diagonal eigenbasis, the good-coordinate projector
 is constructed explicitly; its rank pays every coordinate, including
@@ -90,7 +89,13 @@ theorem coverage_of_diagonal_tail_count
   change S.trace.re=(finrank ℂ H:ℝ) at ht
   have hcount : S.trace.re =
       ((Finset.univ.filter (fun i : Fin d=>¬ «λs» i<μ)).card:ℝ) := by
-    simp [S,v,Matrix.trace,Complex.re_sum,←Finset.sum_filter]
+    rw [show S=Matrix.diagonal v by rfl,Matrix.trace_diagonal,Complex.re_sum]
+    calc
+      (∑ i : Fin d, (v i).re) = ∑ i : Fin d, if ¬ «λs» i<μ then (1:ℝ) else 0 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        by_cases h : «λs» i<μ <;> simp [v,h]
+      _ = _ := Finset.sum_boole _ _
   have hpart := Finset.card_filter_add_card_filter_not
     (s:=(Finset.univ : Finset (Fin d))) (fun i=>«λs» i<μ)
   have hpart' : ((Finset.univ.filter (fun i : Fin d=>«λs» i<μ)).card:ℝ)+
@@ -98,6 +103,8 @@ theorem coverage_of_diagonal_tail_count
     exact_mod_cast (by simpa using hpart)
   refine ⟨H,S,⟨hH,hI,rfl⟩,hcov,?_⟩
   rw [hcount] at ht
-  linarith only [ht,hpart',hbad]
+  calc
+    _ = (d:ℝ)-2*(d:ℝ)/b^2 := by ring
+    _ ≤ _ := by linarith only [ht,hpart',hbad]
 
 end Zeta23Arithmetic.Research.Step4Compression.S3
