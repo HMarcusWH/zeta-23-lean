@@ -26,6 +26,22 @@ SLOW_ORDER_BLOB = "3a634d52b8d365db7c8c015c9e369da9e0fa2f18"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-m42-frame": {
+        "owner": "M42",
+        "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
+        "expected_parent": "a6f9db221dff92e9a741fb8b61f44824d7181168",
+        "expected_file": "M42FrameChargeExpected",
+        "expected_blob": "4586f984364bf8a17de32fb5f08a63d71d2f0f06",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean":
+                "3ee9eeada50c3e919a1bddafc37632af603ecb0f",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_projector_excess":
+                ("M42FrameChargeExpected.ProjectorExcess",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean"),
+        },
+    },
     "continuation-m49": {
         "owner": "M49",
         "expected_file": "M49BudgetExpected",
@@ -68,10 +84,12 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 ROOT_COUNTS = {
+    ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m49"): 2,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "original"): 42,
     ("native", "original"): 70,
+    ("native", "source-joins"): 2,
     ("compact", "original"): 56,
     ("calibration", "original"): 1,
     ("generic", "continuation"): 11,
@@ -173,6 +191,17 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
     require(key in ROOT_COUNTS, "unsupported epoch and scope")
     declarations = candidates["units"] + candidates["partial_receivers"] + candidates["helper_checks"] + extension["roots"]
     roots = [r for r in declarations if r["epoch"] == epoch and r.get("replay_scope", "original") == scope]
+    if scope == "source-joins":
+        require(not roots, "unexpected preassigned native join scope")
+        units = {"S5.00a", "S5.00b"}
+        joins = {u["unit_id"]: u for u in registry["units"] if u["unit_id"] in units}
+        require(set(joins) == units and all(u["role"] == "REQUIRED_SOURCE_JOIN_PROOF"
+                                            and u["support_release_required"] for u in joins.values()),
+                "changed required native source joins")
+        roots = [r for r in candidates["units"] if r["epoch"] == epoch and r["unit_id"] in units]
+        require({r["unit_id"] for r in roots} == units and all(
+            r["root"] == joins[r["unit_id"]]["planned_root"] and r["file"] == joins[r["unit_id"]]["planned_file"]
+            for r in roots), "native source-join candidates differ from frozen contracts")
     if scope in RESEARCH_INTAKES:
         require(not roots, "Frozen registry unexpectedly contains supplemental research roots")
         record = RESEARCH_INTAKES[scope]
@@ -420,6 +449,15 @@ def main():
         receipt = audit_m49(stage, out, roots, logrun)
         write_json(out / "m49-dependency-closure.json", {
             **context, **receipt, "schema": "STEP4_M49_DEPENDENCY_CLOSURE_RECEIPT_V1",
+            "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "job": os.environ.get("GITHUB_JOB"), "proof_authority": False,
+        })
+    if scope == "source-joins" and purpose == "independent-repeat":
+        from closure_successor import audit_native_source_joins
+
+        receipt = audit_native_source_joins(stage, out, roots, logrun)
+        write_json(out / "native-source-join-dependency-closure.json", {
+            **context, **receipt, "schema": "STEP4_NATIVE_SOURCE_JOIN_DEPENDENCY_CLOSURE_RECEIPT_V1",
             "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
             "job": os.environ.get("GITHUB_JOB"), "proof_authority": False,
         })

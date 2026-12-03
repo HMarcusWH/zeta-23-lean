@@ -15,8 +15,8 @@ cutoff and causal zero for every added term. -/
 theorem long_mobius_fixed_cofactors (j : ℕ) (α X t : ℝ)
     (hX : 0<X) (ht : t≤log X) :
     longMobius j α X t =
-      ∑ k ∈ Icc 2 (cofactorCutoff α X), (log k/sqrt k)*
-        ∑ m ∈ Icc (Nat.floor (lowerCutoff α X k)+1) (Nat.floor (X/k)),
+      ∑ k ∈ Finset.Icc 2 (cofactorCutoff α X), (log k/sqrt k)*
+        ∑ m ∈ Finset.Icc (Nat.floor (lowerCutoff α X k)+1) (Nat.floor (X/k)),
           (ArithmeticFunction.moebius m:ℝ)*(green j (t-log ((m*k:ℕ):ℝ))/sqrt m) := by
   rw [long_mobius_cofactor_reindex j α X t hX ht]
   apply Finset.sum_congr rfl
@@ -32,7 +32,7 @@ theorem long_mobius_fixed_cofactors (j : ℕ) (α X t : ℝ)
       (div_le_div_of_nonneg_right he hk0.le))⟩
   · intro m hm hnot
     have hh := Finset.mem_Icc.mp hm
-    have hm0 : 0<m := by omega
+    have hm0 : 0 < m := by omega
     have hlt : exp t/k<(m:ℝ) := by
       by_contra! h
       exact hnot (Finset.mem_Icc.mpr ⟨hh.1,(Nat.le_floor_iff' hm0.ne').mpr h⟩)
@@ -40,7 +40,7 @@ theorem long_mobius_fixed_cofactors (j : ℕ) (α X t : ℝ)
       simpa [Nat.cast_mul] using (div_lt_iff₀ hk0).mp hlt
     have hlog := Real.log_lt_log (exp_pos _) hprod
     rw [Real.log_exp] at hlog
-    simp [green_zero_of_neg j _ (sub_neg.mpr hlog)]
+    rw [green_zero_of_neg j _ (sub_neg.mpr hlog), zero_div, mul_zero]
 
 theorem long_mobius_continuous_on (j : ℕ) (α X : ℝ) (hj : 1≤j) (hX : 0<X) :
     ContinuousOn (longMobius j α X) (Iic (log X)) := by
@@ -51,8 +51,8 @@ theorem long_mobius_continuous_on (j : ℕ) (α X : ℝ) (hj : 1≤j) (hX : 0<X)
   have hf (k m : ℕ) : Continuous (f k m) :=
     continuous_const.mul ((hg.comp (continuous_id.sub continuous_const)).div_const _)
   let g (t : ℝ) : ℝ :=
-    ∑ k ∈ Icc 2 (cofactorCutoff α X),(log k/sqrt k)*
-      ∑ m ∈ Icc (Nat.floor (lowerCutoff α X k)+1) (Nat.floor (X/k)), f k m t
+    ∑ k ∈ Finset.Icc 2 (cofactorCutoff α X),(log k/sqrt k)*
+      ∑ m ∈ Finset.Icc (Nat.floor (lowerCutoff α X k)+1) (Nat.floor (X/k)), f k m t
   have hc : Continuous g := continuous_finset_sum _ (fun k _=>
     continuous_const.mul (continuous_finset_sum _ (fun m _=>hf k m)))
   exact hc.continuousOn.congr (fun t ht=>long_mobius_fixed_cofactors j α X t hX ht)
@@ -80,7 +80,8 @@ theorem long_quotient_of_uniform_bound (j : ℕ) (α X C : ℝ)
   have hUT : U≤T := log_first_scale_le X hX
   have hc := (long_mobius_continuous_on j α X hj ((Real.exp_pos _).trans_le hX.1)).mono
     (show Set.Icc U T ⊆ Set.Iic T from fun _ ht=>ht.2)
-  have hi := hc.abs.integrableOn_compact isCompact_Icc
+  have hi : IntegrableOn (fun t => |longMobius j α X t|) (Set.Icc U T) volume :=
+    hc.abs.integrableOn_compact isCompact_Icc
   have hcost := (quotient_l1_nonneg_and_approx j X (longMobius j α X)).2.1 _
     (background_zero j)
   change longQuotient j α X≤(T-U)*C
@@ -88,8 +89,8 @@ theorem long_quotient_of_uniform_bound (j : ℕ) (α X C : ℝ)
     _ ≤ ∫ t in Set.Icc U T, |longMobius j α X t| := by
       simpa [longQuotient,U,T] using hcost
     _ ≤ ∫ t in Set.Icc U T, C := by
-      apply integral_mono_on hi (integrableOn_const.2 (Or.inr
-        isCompact_Icc.measure_lt_top)) measurableSet_Icc
+      apply setIntegral_mono_on hi (integrableOn_const
+        isCompact_Icc.measure_lt_top.ne) measurableSet_Icc
       exact h
     _ = _ := by
       rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hUT,
@@ -112,9 +113,9 @@ prefactor is separately certified, not inferred from Cauchy alone. -/
 theorem long_quotient_le_prefix_quad (j : ℕ) (α X : ℝ)
     (hj : 1≤j) (hα0 : 0<α) (hα1 : α<1) (hX : admissibleX X) :
     longQuotient j α X≤(log X-log (firstScale X))*green j (log X-log (firstScale X))*
-      sqrt (∑ k ∈ Icc 2 (cofactorCutoff α X),(log (k:ℝ))^2/k)*sqrt (prefixQuad α X) := by
+      sqrt (∑ k ∈ Finset.Icc 2 (cofactorCutoff α X),(log (k:ℝ))^2/k)*sqrt (prefixQuad α X) := by
   let w := log X-log (firstScale X)
-  let S := Icc 2 (cofactorCutoff α X)
+  let S := Finset.Icc 2 (cofactorCutoff α X)
   let f (k : ℕ) := log k/sqrt k
   let g := normalizedPrefix α X
   have hsum : (∑ k ∈ S,(f k)^2)=∑ k ∈ S,(log (k:ℝ))^2/k := by
@@ -139,7 +140,7 @@ theorem prefix_max_all_bdd (α X : ℝ) :
     BddAbove (insert 0 {a : ℝ | ∃ k : ℕ, 2≤k ∧ k≤cofactorCutoff α X ∧
       a=normalizedPrefix α X k}) := by
   classical
-  let S := Icc 2 (cofactorCutoff α X)
+  let S := Finset.Icc 2 (cofactorCutoff α X)
   refine ⟨∑ k ∈ S,normalizedPrefix α X k,?_⟩
   intro a ha
   rcases Set.mem_insert_iff.mp ha with rfl|ha
@@ -152,26 +153,27 @@ theorem prefix_max_all_nonneg (α X : ℝ) : 0≤prefixMaxAll α X :=
   le_csSup (prefix_max_all_bdd α X) (Set.mem_insert _ _)
 
 theorem normalized_prefix_le_all (α X : ℝ) (k : ℕ)
-    (hk : k∈Icc 2 (cofactorCutoff α X)) :
+    (hk : k∈Finset.Icc 2 (cofactorCutoff α X)) :
     normalizedPrefix α X k≤prefixMaxAll α X := by
   apply le_csSup (prefix_max_all_bdd α X)
   exact Set.mem_insert_of_mem _ ⟨k,(Finset.mem_Icc.mp hk).1,(Finset.mem_Icc.mp hk).2,rfl⟩
 
 /-- The factor 2 sqrt K is paid even when no cancellation is available. -/
 theorem sum_inv_sqrt_le (K : ℕ) :
-    ∑ k ∈ Icc 2 K, (1:ℝ)/sqrt k≤2*sqrt K := by
+    ∑ k ∈ Finset.Icc 2 K, (1:ℝ)/sqrt k≤2*sqrt K := by
   induction K with
   | zero => simp
   | succ n ih =>
     by_cases hn : 1≤n
-    · have hset : Icc 2 (n+1)=insert (n+1) (Icc 2 n) := by
+    · have hset : Finset.Icc 2 (n+1)=insert (n+1) (Finset.Icc 2 n) := by
         ext k
         simp only [Finset.mem_Icc,Finset.mem_insert]
         omega
-      have hnot : n+1∉Icc 2 n := by simp
+      have hnot : n+1∉Finset.Icc 2 n := by simp
       rw [hset,Finset.sum_insert hnot]
       have hpos : 0<sqrt ((n+1:ℕ):ℝ) := by positivity
-      have hs := Real.sqrt_le_sqrt (by exact_mod_cast (show n≤n+1 by omega))
+      have hs : sqrt (n:ℝ) ≤ sqrt ((n+1:ℕ):ℝ) :=
+        Real.sqrt_le_sqrt (by exact_mod_cast (show n≤n+1 by omega))
       have he : sqrt ((n+1:ℕ):ℝ)^2-sqrt (n:ℝ)^2=1 := by
         rw [sq_sqrt (by positivity),sq_sqrt (Nat.cast_nonneg n),Nat.cast_succ]
         ring
@@ -193,8 +195,8 @@ theorem actual_cofactor_cutoff_le (α X : ℝ) (hX : admissibleX X) :
   have hT0 : 0<log X := by linarith
   have hA : 0<firstScale X := by linarith [hX.2]
   have hpow : 0<(firstScale X)^(1-α) := Real.rpow_pos_of_pos hA _
-  have hf : (firstScale X)^(1-α)<((cutoff α X+1:ℕ):ℝ) :=
-    Nat.lt_floor_add_one _
+  have hf : (firstScale X)^(1-α)<((cutoff α X+1:ℕ):ℝ) := by
+    simpa only [cutoff, Nat.cast_add, Nat.cast_one] using Nat.lt_floor_add_one ((firstScale X)^(1-α))
   calc
     _ ≤ X/((cutoff α X+1:ℕ):ℝ) := Nat.floor_le (by positivity)
     _ ≤ X/(firstScale X)^(1-α) :=
@@ -205,7 +207,9 @@ theorem actual_cofactor_cutoff_le (α X : ℝ) (hX : admissibleX X) :
         ← Real.rpow_mul hT0.le]
       calc
         X/(X^(1-α)/(log X)^(2*(1-α))) =
-            (X/X^(1-α))*(log X)^(2*(1-α)) := by ring
+            (X/X^(1-α))*(log X)^(2*(1-α)) := by
+          rw [div_div_eq_mul_div]
+          ring
         _ = _ := by
           congr 1
           calc
@@ -221,7 +225,7 @@ theorem long_quotient_le_prefix_max (j : ℕ) (α X : ℝ)
     (cofactorCutoff α X:ℝ)≤X^α*(log X)^(2*(1-α)) := by
   let w := log X-log (firstScale X)
   let K := cofactorCutoff α X
-  let S := Icc 2 K
+  let S := Finset.Icc 2 K
   let B := prefixMaxAll α X
   have hX0 : 0<X := (Real.exp_pos _).trans_le hX.1
   have hT := Real.log_le_log (exp_pos (4:ℝ)) hX.1

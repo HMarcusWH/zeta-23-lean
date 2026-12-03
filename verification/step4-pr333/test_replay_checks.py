@@ -72,9 +72,11 @@ def test_scope_denominators(directory):
     expected = (
         ("generic", "original", 42, 0),
         ("native", "original", 70, 5),
+        ("native", "source-joins", 2, 0),
         ("compact", "original", 56, 22),
         ("calibration", "original", 1, 0),
         ("generic", "continuation", 11, 0),
+        ("generic", "continuation-m42-frame", 1, 0),
         ("generic", "continuation-m49", 2, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),

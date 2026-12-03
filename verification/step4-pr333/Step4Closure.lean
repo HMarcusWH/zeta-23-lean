@@ -88,12 +88,23 @@ private def inspectInstances (env : Environment) (refs : List Expr) : CommandEla
       result := result.union (← instanceRefs e)
     return result
 
+private def checkNativeTheorem (env : Environment) (name origin : Name) (info : ConstantInfo) :
+    CommandElabM Unit := do
+  if origin.toString.startsWith "Zeta23." then
+    if let .thmInfo _ := info then
+      let isRH ← liftTermElabM <| Lean.withEnv env <| Meta.withNewMCtxDepth <|
+        Meta.isDefEq info.type (mkConst `RiemannHypothesis)
+      if isRH then throwError "Unconditional stock RH dependency {name}"
+
 /-- Each declaration appears once in the union of the complete root closures. -/
-def exportClosure (roots : Array (Name × Name)) (output : String) : CommandElabM Unit := do
+def exportClosure (roots : Array (Name × Name)) (output : String) (nativeSourceJoins : Bool := false) :
+    CommandElabM Unit := do
   let env := (← getEnv).setExporting false
   let mut pending : Array Name := #[]
   let mut scheduled : NameHashSet := {}
   if roots.isEmpty then throwError "empty Step 4 closure roots"
+  if nativeSourceJoins && !env.contains `RiemannHypothesis then
+    throwError "native source-join audit is missing the stock RH statement"
   for (root, expectedModule) in roots do
     if scheduled.contains root then throwError "duplicated Step 4 root {root}"
     let some (.thmInfo _) := env.find? root | throwError "expected compiled Step 4 theorem {root}"
@@ -108,6 +119,8 @@ def exportClosure (roots : Array (Name × Name)) (output : String) : CommandElab
     index := index + 1
     let some info := env.find? name | throwError "missing closure declaration {name}"
     let origin ← moduleOf env name
+    if nativeSourceJoins then
+      checkNativeTheorem env name origin info
     let value := info.value? (allowOpaque := true)
     let tag := kind info
     if value.isNone && (tag == "THEOREM" || tag == "DEFINITION" || tag == "OPAQUE") then

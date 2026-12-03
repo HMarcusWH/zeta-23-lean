@@ -76,6 +76,9 @@ jobs:
           - epoch: native
             scope: original
             purpose: independent-repeat
+          - epoch: native
+            scope: source-joins
+            purpose: independent-repeat
           - epoch: compact
             scope: original
             purpose: stock
@@ -87,6 +90,12 @@ jobs:
             purpose: stock
           - epoch: calibration
             scope: original
+            purpose: independent-repeat
+          - epoch: generic
+            scope: continuation-m42-frame
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m42-frame
             purpose: independent-repeat
           - epoch: generic
             scope: continuation-m49
@@ -190,8 +199,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
         run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
-      - name: Replay both M49 roots through fresh Lean4Lean kernels
-        if: matrix.scope == 'continuation-m49' && matrix.purpose == 'independent-repeat'
+      - name: Replay the scoped host roots through fresh Lean4Lean kernels
+        if: (matrix.scope == 'continuation-m49' || matrix.scope == 'source-joins') && matrix.purpose == 'independent-repeat'
         shell: bash
         run: |
           set -euo pipefail
@@ -221,15 +230,32 @@ jobs:
             lake build +Lean4Lean.Replay
           ) > "$receipt/lean4lean-build.log" 2>&1 || { tail -100 "$receipt/lean4lean-build.log"; exit 1; }
           cd "$stage"
-          module_path=Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget
-          test "$(git hash-object "$module_path.lean")" = ffd2e77b6b82e5e786a9cd06aaca3765eff89acf
+          case "$STEP4_REPLAY_SCOPE" in
+            continuation-m49)
+              module_path=Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget
+              module_blob=ffd2e77b6b82e5e786a9cd06aaca3765eff89acf
+              driver=m49_alternate.lean
+              log=lean4lean-m49-budget.log
+              markers=(M49_FRESH_ALTERNATE_PASS M49_CANCEL_FRESH_ALTERNATE_PASS)
+              ;;
+            source-joins)
+              module_path=Zeta23/Step4Compression/Native/S5/SourceIdentity
+              module_blob=7f90ae60c80dba1d35a45aafa67d8c663dc05046
+              driver=native_source_join_alternate.lean
+              log=lean4lean-native-source-joins.log
+              markers=(S500A_FRESH_ALTERNATE_PASS S500B_FRESH_ALTERNATE_PASS)
+              ;;
+            *) exit 2 ;;
+          esac
+          test "$(git hash-object "$module_path.lean")" = "$module_blob"
           printf '%s\n' "$pin" "$tree" "$batteries" > "$receipt/lean4lean-pins.txt"
           sha256sum "$module_path.lean" ".lake/build/lib/lean/$module_path.olean" > "$receipt/lean4lean-inputs.sha256"
           lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean --run "$2"' _ \
-            "$checker/.lake/build/lib/lean" "$GITHUB_WORKSPACE/verification/step4-pr333/m49_alternate.lean" \
-            | tee "$receipt/lean4lean-m49-budget.log"
-          test "$(grep -c '^M49_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations$' "$receipt/lean4lean-m49-budget.log")" = 1
-          test "$(grep -c '^M49_CANCEL_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations$' "$receipt/lean4lean-m49-budget.log")" = 1
+            "$checker/.lake/build/lib/lean" "$GITHUB_WORKSPACE/verification/step4-pr333/$driver" \
+            | tee "$receipt/$log"
+          for marker in "${markers[@]}"; do
+            test "$(grep -c "^$marker [1-9][0-9]* replayed declarations$" "$receipt/$log")" = 1
+          done
       - name: Collect provisional evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

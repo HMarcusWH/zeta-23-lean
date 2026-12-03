@@ -1,4 +1,4 @@
-"""Export and verify the compiler closure of the two Mathlib-only M49 roots."""
+"""Export and verify the closure of the Mathlib-only M49 roots and native source joins."""
 
 import hashlib
 import json
@@ -16,6 +16,10 @@ STANDARD = {"Init", "Lean", "Std", "Mathlib", "Aesop", "Batteries", "Qq", "Plaus
 PREFIX = "Zeta23Arithmetic.Research.Step4Compression.Continuation."
 M49_MODULE = PREFIX + "M49Budget"
 M49_ROOTS = [(PREFIX + name, M49_MODULE) for name in ("m49_budget_eleven_half", "m49_scalar_cancel")]
+NATIVE_PREFIX = "Zeta23.Step4Compression.Native.S5."
+NATIVE_SOURCE_MODULE = NATIVE_PREFIX + "SourceIdentity"
+NATIVE_SOURCE_ROOTS = [(NATIVE_PREFIX + name, NATIVE_SOURCE_MODULE)
+                       for name in ("native_displacement_eq_terminal", "native_prime_coefficient_eq")]
 
 
 def sha256(path):
@@ -27,7 +31,7 @@ def module(path):
     return path.removesuffix(".lean").replace("/", ".")
 
 
-def outputs(graph):
+def outputs(graph, roots=M49_ROOTS, native_source_joins=False):
     """Reject wrong origins, extra or missing records, and any open edge."""
     nodes = {}
     edges = dict.fromkeys(CHANNELS, 0)
@@ -36,15 +40,16 @@ def outputs(graph):
             row = json.loads(line)
             if "schema" in row:
                 require(row == {"schema": "STEP4_DEPENDENCY_CLOSURE_V1", "count": len(nodes),
-                                "roots": [list(pair) for pair in M49_ROOTS]}, "closure denominator or roots differ")
+                                "roots": [list(pair) for pair in roots]}, "closure denominator or roots differ")
                 require(not f.read(1), "records follow the closure terminator")
                 break
             name, origin = row["name"], row["module"]
             require(name and name not in nodes, f"missing or duplicate closure declaration {name}")
             require(row["kind"] in KINDS, f"unknown declaration kind {name}")
             require(row["kind"] != "AXIOM" or name in AXIOMS, f"unapproved closure axiom {name}")
-            require(origin == M49_MODULE or origin.split(".", 1)[0] in STANDARD,
-                    f"unapproved M49 origin {origin}: {name}")
+            allowed_project = origin.startswith("Zeta23.") if native_source_joins else origin == M49_MODULE
+            require(allowed_project or origin.split(".", 1)[0] in STANDARD,
+                    f"unapproved closure origin {origin}: {name}")
             for channel in CHANNELS:
                 refs = row[channel]
                 require(isinstance(refs, list) and all(isinstance(n, str) and n for n in refs)
@@ -58,7 +63,7 @@ def outputs(graph):
 
     reached = set()
     root_receipts = []
-    for root, expected_module in M49_ROOTS:
+    for root, expected_module in roots:
         require(root in nodes and nodes[root][:2] == (expected_module, "THEOREM"), f"wrong root or origin {root}")
         scope = set()
         pending = [root]
@@ -74,13 +79,23 @@ def outputs(graph):
     require(len(reached) == len(nodes), "closure contains unrequested declarations")
     return {"declarations": len(nodes), "closure_sha256": sha256(graph),
             "edges": edges, "roots": root_receipts,
-            "project_declarations": sorted(name for name, (origin, _, _) in nodes.items() if origin == M49_MODULE)}
+            "project_declarations": sorted(name for name, (origin, _, _) in nodes.items()
+                                           if origin.split(".", 1)[0] in {"Zeta23", "Zeta23Arithmetic"})}
 
 
 def audit_m49(stage, out, roots, logrun):
+    return audit_scope(stage, out, roots, logrun, M49_MODULE, M49_ROOTS)
+
+
+def audit_native_source_joins(stage, out, roots, logrun):
+    return audit_scope(stage, out, roots, logrun, NATIVE_SOURCE_MODULE, NATIVE_SOURCE_ROOTS,
+                       native_source_joins=True)
+
+
+def audit_scope(stage, out, roots, logrun, source_module, registered_roots, native_source_joins=False):
     """Use isolated audit objects so replay source inventory stays unchanged."""
     named_roots = sorted((root["root"], module(root["file"])) for root in roots)
-    require(named_roots == M49_ROOTS, "unexpected M49 audit root population")
+    require(named_roots == registered_roots, "unexpected closure audit root population")
     objects = out / "closure-audit-objects"
     objects.mkdir()
     source = HERE / "Step4Closure.lean"
@@ -90,18 +105,20 @@ def audit_m49(stage, out, roots, logrun):
     driver = out / "ClosureAudit.lean"
     graph = out / "dependency-closure.jsonl"
     driver.write_text(
-        f"import Step4Closure\nimport {M49_MODULE}\n"
+        f"import Step4Closure\nimport {source_module}\n"
         + "set_option maxHeartbeats 0 in\nset_option maxRecDepth 8192 in\nrun_cmd do\n"
         + "  Step4Closure.exportClosure #[\n"
         + ",\n".join(f"    (`{name}, `{origin})" for name, origin in named_roots)
-        + f"\n  ] {json.dumps(str(graph), ensure_ascii=False)}\n", encoding="utf-8")
+        + f"\n  ] {json.dumps(str(graph), ensure_ascii=False)}"
+        + (" true\n" if native_source_joins else "\n"), encoding="utf-8")
     require(logrun(["lake", "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$2" "$3"',
                     "_", str(objects), f"--root={out}", str(driver)], "closure-audit"), "compiler dependency export failed")
-    receipt = outputs(graph)
+    receipt = outputs(graph, registered_roots, native_source_joins)
+    module_path = source_module.replace(".", "/")
     receipt["module_object_sha256"] = sha256(
-        stage / ".lake/build/lib/lean" / (M49_MODULE.replace(".", "/") + ".olean"))
+        stage / ".lake/build/lib/lean" / (module_path + ".olean"))
     receipt["extractor_source_sha256"] = sha256(source)
     receipt["compiler_log_sha256"] = sha256(out / "lean-version.log")
-    receipt["candidate_source_sha256"] = sha256(stage / (M49_MODULE.replace(".", "/") + ".lean"))
+    receipt["candidate_source_sha256"] = sha256(stage / (module_path + ".lean"))
     receipt["stage_inventory_sha256"] = sha256(out / "stage-inventory.json")
     return receipt

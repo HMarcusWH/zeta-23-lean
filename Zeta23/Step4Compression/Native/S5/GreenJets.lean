@@ -2,26 +2,38 @@ import Zeta23.Step4Compression.Native.S5.GreenPolynomial
 
 noncomputable section
 open Real Polynomial Set
+open Zeta23.Step4Compression.Common
 namespace Zeta23.Step4Compression.Native.S5
 
 /-- Smooth positive branch, defined separately from the causal kernel. -/
 def smoothGreenBranch (A B : Polynomial ℚ) (s : ℝ) : ℝ :=
-  exp(s/2)*ratEval A s+exp(-s/2)*ratEval B s
+  exp (s/2)*ratEval A s+exp (-s/2)*ratEval B s
 
 def modeDerivative (r : ℚ) (p : Polynomial ℚ) : Polynomial ℚ :=
   p.derivative+Polynomial.C r*p
 
 theorem smoothGreenBranch_smooth (A B : Polynomial ℚ) :
     ContDiff ℝ ⊤ (smoothGreenBranch A B) := by
-  unfold smoothGreenBranch ratEval
-  fun_prop
+  have hA : ContDiff ℝ ⊤ (ratEval A) := by
+    change ContDiff ℝ ⊤ (fun s : ℝ => (A.map (algebraMap ℚ ℝ)).eval s)
+    simpa only [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map] using
+      (A.contDiff_aeval (𝕜 := ℝ) ⊤)
+  have hB : ContDiff ℝ ⊤ (ratEval B) := by
+    change ContDiff ℝ ⊤ (fun s : ℝ => (B.map (algebraMap ℚ ℝ)).eval s)
+    simpa only [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map] using
+      (B.contDiff_aeval (𝕜 := ℝ) ⊤)
+  exact ((contDiff_id.div_const 2).exp.mul hA).add
+    ((contDiff_id.neg.div_const 2).exp.mul hB)
 
 theorem exp_rat_mode_hasDerivAt (r : ℚ) (p : Polynomial ℚ) (s : ℝ) :
-    HasDerivAt (fun x : ℝ=>exp((r:ℝ)*x)*ratEval p x)
-      (exp((r:ℝ)*s)*ratEval (modeDerivative r p) s) s := by
-  have hh := (((hasDerivAt_id s).const_mul (r:ℝ)).exp).mul (ratEval_hasDerivAt p s)
-  convert hh using 1
-  simp [modeDerivative]
+    HasDerivAt (fun x : ℝ=>exp ((r:ℝ)*x)*ratEval p x)
+      (exp ((r:ℝ)*s)*ratEval (modeDerivative r p) s) s := by
+  have hExp : HasDerivAt (fun x : ℝ => exp ((r:ℝ)*x))
+      (exp ((r:ℝ)*s) * (r:ℝ)) s := by
+    simpa only [id_eq, mul_one] using ((hasDerivAt_id s).const_mul (r:ℝ)).exp
+  have hh := hExp.fun_mul (ratEval_hasDerivAt p s)
+  refine hh.congr_deriv ?_
+  simp only [modeDerivative, ratEval_add, ratEval_mul, ratEval_C]
   ring
 
 theorem smoothGreenBranch_deriv (A B : Polynomial ℚ) :
@@ -31,13 +43,13 @@ theorem smoothGreenBranch_deriv (A B : Polynomial ℚ) :
   have hA := exp_rat_mode_hasDerivAt (1/2) A s
   have hB := exp_rat_mode_hasDerivAt (-1/2) B s
   have he : smoothGreenBranch A B =
-      (fun x : ℝ=>exp(((1/2:ℚ):ℝ)*x)*ratEval A x+
-        exp(((-1/2:ℚ):ℝ)*x)*ratEval B x) := by
+      (fun x : ℝ=>exp (((1/2:ℚ):ℝ)*x)*ratEval A x+
+        exp (((-1/2:ℚ):ℝ)*x)*ratEval B x) := by
     funext x
     unfold smoothGreenBranch
     push_cast
     congr 2 <;> ring
-  rw [he,(hA.add hB).deriv]
+  rw [he,(hA.fun_add hB).deriv]
   unfold smoothGreenBranch
   push_cast
   congr 2 <;> ring
@@ -100,17 +112,16 @@ theorem next_mode_zero_jets (A B P Q : Polynomial ℚ)
       deriv (smoothGreenBranch (greenNextA A P Q) (greenNextB B P Q)) 0=0 := by
   constructor
   · simp [smoothGreenBranch,greenNextA,greenNextB]
-    ring
   · rw [smoothGreenBranch_deriv]
     have hp := congrArg (fun p : Polynomial ℚ=>ratEval p 0) hP
     have hq := congrArg (fun p : Polynomial ℚ=>ratEval p 0) hQ
-    simp only [ratEval_add,ratEval_mul,ratEval_C,ratEval_zero_point] at hp hq
-    push_cast at hp hq
+    simp only [ratEval_add,ratEval_mul,ratEval_C] at hp hq
     simp only [smoothGreenBranch,modeDerivative,greenNextA,greenNextB,zero_div,neg_zero,
       Real.exp_zero,one_mul,Polynomial.derivative_add,Polynomial.derivative_sub,
       Polynomial.derivative_C,rationalPrimitive_derivative,sub_zero,add_zero,ratEval_add,
-      ratEval_sub,ratEval_mul,ratEval_C,ratEval_zero_point]
-    push_cast
+      ratEval_sub,ratEval_mul,ratEval_C]
+    simp only [ratEval_zero_point] at hp hq ⊢
+    norm_num at hp hq ⊢
     linarith only [hp,hq]
 
 /-- Iterated derivatives of the smooth extension obey the causal
@@ -140,11 +151,12 @@ theorem green_positive_branch_jets (j : ℕ) (hj : 1≤j) :
       (∀ k : ℕ,k≤2*j-2 → iteratedDeriv k (smoothGreenBranch A B) 0=0) ∧
       iteratedDeriv (2*j-1) (smoothGreenBranch A B) 0=1 := by
   obtain ⟨n,rfl⟩ : ∃ n : ℕ,j=n+1 := ⟨j-1,by omega⟩
+  clear hj
   induction n with
   | zero =>
     refine ⟨Polynomial.C 1,Polynomial.C (-1),by simp,by simp,?_,?_,?_⟩
     · intro s hs
-      simp [green,causalGreenOne,hs,smoothGreenBranch,sub_eq_add_neg]
+      simp [green,causalGreenOne,hs,smoothGreenBranch,ratEval,sub_eq_add_neg]
     · intro k hk
       have hk0 : k=0 := by omega
       subst k
@@ -173,7 +185,7 @@ theorem green_positive_branch_jets (j : ℕ) (hj : 1≤j) :
         rcases k with _|k
         · simpa only [iteratedDeriv_zero] using hf0
         rcases k with _|k
-        · simpa only [iteratedDeriv_one] using hf1
+        · simpa only [Nat.zero_add, iteratedDeriv_one, f] using hf1
         · have hk' : k≤2*(n+1)-2 := by omega
           change iteratedDeriv (k+2) f 0=0
           rw [hrec,hzero k hk',ih k (by omega) (by omega)]
@@ -182,7 +194,7 @@ theorem green_positive_branch_jets (j : ℕ) (hj : 1≤j) :
       have h := hrec (2*n+1)
       have hp : iteratedDeriv (2*n+1) (smoothGreenBranch A B) 0=1 := by
         convert hlead using 2 <;> omega
-      rw [hp,hz _ (by omega)] at h
+      rw [hp,hz (2*n+1) (by omega)] at h
       simpa using h
     refine ⟨A',B',by simpa [A'] using hA',by simpa [B'] using hB',hrepr,?_,?_⟩
     · intro k hk
@@ -192,11 +204,11 @@ theorem green_positive_branch_jets (j : ℕ) (hj : 1≤j) :
 /-- Exact independent expected statement for the right jets. -/
 theorem green_right_endpoint_jets (j : ℕ) (hj : 1≤j) :
     ∃ A B : Polynomial ℚ,A.natDegree≤j-1 ∧ B.natDegree≤j-1 ∧
-      let f : ℝ→ℝ := fun s=>exp(s/2)*(A.map (algebraMap ℚ ℝ)).eval s+
-        exp(-s/2)*(B.map (algebraMap ℚ ℝ)).eval s
+      let f : ℝ→ℝ := fun s=>exp (s/2)*(A.map (algebraMap ℚ ℝ)).eval s+
+        exp (-s/2)*(B.map (algebraMap ℚ ℝ)).eval s
       (∀ s≥0,green j s=f s) ∧
       (∀ k : ℕ,k≤2*j-2 → iteratedDeriv k f 0=0) ∧
       iteratedDeriv (2*j-1) f 0=1 := by
-  simpa only [smoothGreenBranch,ratEval] using green_positive_branch_jets j hj
+  exact green_positive_branch_jets j hj
 
 end Zeta23.Step4Compression.Native.S5
