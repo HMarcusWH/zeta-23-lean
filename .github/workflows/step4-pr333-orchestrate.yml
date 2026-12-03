@@ -145,6 +145,27 @@ jobs:
           - epoch: compact
             scope: continuation-intake-attributed
             purpose: independent-repeat
+          - epoch: generic
+            scope: continuation-m47-frame
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m48-tagged
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m50-scalar
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m53-m54-core
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m55-finite
+            purpose: stock
+          - epoch: generic
+            scope: continuation-st27-retained
+            purpose: stock
+          - epoch: native
+            scope: continuation-st2-st3-sawtooth
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}

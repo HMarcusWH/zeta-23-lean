@@ -79,6 +79,230 @@ RESEARCH_INTAKES = {
                 ("M51Expected.LinearWindow", "Zeta23/Step4Compression/Analytic/GWIN/M51LinearWindow.lean"),
         },
     },
+    "continuation-m47-frame": {
+        "owner": "M47",
+        "expected_freeze": "4aa86741c26f3130f30310da1b5bdc5a0987b0f8",
+        "expected_parent": "707f966cc80afc6439f3a21ae3a2409780f1b90a",
+        "expected_file": "M47FrameRankExpected",
+        "expected_blob": "bcf4b46f2b913a79d74ed0aefa1a2d9b38cfa6d6",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean":
+                "16f497390237557dcfdd6ef8ea55de3057447f7b",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_family_mass_le":
+                ("M47FrameRankExpected.FamilyMass",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_kernel_rank_bound":
+                ("M47FrameRankExpected.KernelRank",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_good_image_rank":
+                ("M47FrameRankExpected.GoodImageRank",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean"),
+        },
+    },
+    "continuation-m48-tagged": {
+        "owner": "M48",
+        "expected_freeze": "45c3dedaffd8ffe28f78c6dd156b2bf72e0176fc",
+        "expected_parent": "9c3641b9f8f73851d81cff40223b7a4dfe46b560",
+        "expected_file": "M48TaggedBasisExpected",
+        "expected_blob": "b60c779cc329619f18ecdefd29ebd46872e76649",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean":
+                "38847e477dc77d80df7ea1420601dbd6d73b40d3",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean":
+                "cecf780988d956d06abe1e602eedee7afe3e63b1",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_span_translates":
+                ("M48TaggedBasisExpected.SpanTranslates",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_tagged_basis_exists":
+                ("M48TaggedBasisExpected.TaggedBasisExists",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean"),
+        },
+    },
+    "continuation-m50-scalar": {
+        "owner": "M50",
+        "expected_freeze": "1acd8d2ed4a6adda753204a4c9f6969c016ed817",
+        "expected_parent": "516442bb3be1a0c6e6fe0ba7bfe68b10a7a16fc7",
+        "expected_file": "M50ScalarExpected",
+        "expected_blob": "49b7d2c6c80d83c6c131074a715776dac39af1fa",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean":
+                "775546093fb169beac60b4f6735d46317eb15dde",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_choose_epsilon":
+                ("M50Expected.ChooseEpsilon",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_coefficient_envelope":
+                ("M50Expected.CoefficientEnvelope",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_square_root_tail":
+                ("M50Expected.Tail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean"),
+        },
+    },
+    "continuation-m53-m54-core": {
+        "owner": "M53-M54",
+        "expected_freeze": "0b5c2d7d8c2a3e131041e6d1854e6237f7dc2ffd",
+        "expected_parent": "4aa86741c26f3130f30310da1b5bdc5a0987b0f8",
+        "expected_file": "M53M54CoreExpected",
+        "expected_blob": "39e8e267bb75b9503400ac852cfa3d5703437446",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean":
+                "eb60f0902ed86b7dc75c3188ac7897c3c7d6a05b",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean":
+                "579002bf08bea20a7ba6ce35cf3e9b45e7acb501",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean":
+                "4d25f0e943f64e2d0ea77eba74e3a54b24634aaa",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_dual_test_separates":
+                ("M53M54CoreExpected.DualTestsSeparate",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_normalized_coefficient":
+                ("M53M54CoreExpected.NormalizeCoefficient",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_scale_append":
+                ("M53M54CoreExpected.ScaleComplement",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_span_image_top":
+                ("M53M54CoreExpected.MapSpanningFamily",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_empty_append":
+                ("M53M54CoreExpected.AppendEmpty",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_empty_of_quartic":
+                ("M53M54CoreExpected.EmptyFromQuarticBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_self_test_square":
+                ("M53M54CoreExpected.SquareBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_end_period_exponent":
+                ("M53M54CoreExpected.EndPeriodBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_hook_log_charge":
+                ("M53M54CoreExpected.LogHookBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_price_three":
+                ("M53M54CoreExpected.ThreefoldPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_price_four":
+                ("M53M54CoreExpected.FourfoldPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_price_subcubic":
+                ("M53M54CoreExpected.SubcubicPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_level_index_cancel":
+                ("M53M54CoreExpected.CancelLevelIndex",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_int_bilinear_map":
+                ("M53M54CoreExpected.IntegerBilinearTransport",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_hook_bound":
+                ("M53M54CoreExpected.IntegerHookPayment",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_paid_self_test":
+                ("M53M54CoreExpected.PayDualSelfTest",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_clock_price":
+                ("M53M54CoreExpected.ClockPayment",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean"),
+        },
+    },
+    "continuation-m55-finite": {
+        "owner": "M55",
+        "expected_freeze": "b880d39bf67c3499a9ad4da97581995eb10f5f1a",
+        "expected_parent": "0b5c2d7d8c2a3e131041e6d1854e6237f7dc2ffd",
+        "expected_file": "M55FiniteEvaluationExpected",
+        "expected_blob": "b8e2fc5d9ba8f7db7dcf7c7daddf8108f80f1c07",
+        "expected_provenance": "M55_MIXED_ARCHIVE_CONTRACTS_AND_RESTATED_SIGNATURES",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean":
+                "b949ff3d1c5ef0491359b0c365a04cd04f51d422",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_phase_mul":
+                ("M55FiniteEvaluationExpected.PhaseMul",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_phase_norm":
+                ("M55FiniteEvaluationExpected.PhaseNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_scaled_phase_bound":
+                ("M55FiniteEvaluationExpected.ScaledPhaseBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_finite_arch_bound":
+                ("M55FiniteEvaluationExpected.FiniteArchBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_finite_ultra_bound":
+                ("M55FiniteEvaluationExpected.FiniteUltraBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_finite_local_bound":
+                ("M55FiniteEvaluationExpected.FiniteLocalBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_envelope_phase":
+                ("M55FiniteEvaluationExpected.EnvelopePhase",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_unpack_sum":
+                ("M55FiniteEvaluationExpected.UnpackSum",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_trace_joint_bounds":
+                ("M55FiniteEvaluationExpected.TraceJointBounds",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_order_budget":
+                ("M55FiniteEvaluationExpected.OrderBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_paid_arch_count":
+                ("M55FiniteEvaluationExpected.PaidArchCount",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_logarithmic_price":
+                ("M55FiniteEvaluationExpected.LogarithmicPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean"),
+        },
+    },
+    "continuation-st27-retained": {
+        "owner": "ST27",
+        "expected_freeze": "4ef26df81d5176bd32c271336e2eac3365d15d8f",
+        "expected_parent": "b880d39bf67c3499a9ad4da97581995eb10f5f1a",
+        "expected_file": "ST27RetainedScaleExpected",
+        "expected_blob": "486c8ab2c121f6cff328708b862cfa1784ac4f73",
+        "source_blobs": {
+            "Zeta23/Step4Compression/Analytic/GWIN/ST27RetainedScale.lean":
+                "68702db1fd45ffcd90c5b468f7ae39f4d46aa898",
+        },
+        "roots": {
+            "Zeta23.Step4Compression.Analytic.GWIN.retained_scale_remainder_bound":
+                ("ST27RetainedScaleExpected.ChangeOfScale",
+                 "Zeta23/Step4Compression/Analytic/GWIN/ST27RetainedScale.lean"),
+            "Zeta23.Step4Compression.Analytic.GWIN.retained_scale_signed_correction_bound":
+                ("ST27RetainedScaleExpected.SecondScale",
+                 "Zeta23/Step4Compression/Analytic/GWIN/ST27RetainedScale.lean"),
+            "Zeta23.Step4Compression.Analytic.GWIN.retained_scale_one_sided_upper":
+                ("ST27RetainedScaleExpected.OriginalScale",
+                 "Zeta23/Step4Compression/Analytic/GWIN/ST27RetainedScale.lean"),
+        },
+    },
+    "continuation-st2-st3-sawtooth": {
+        "owner": "ST2-ST3",
+        "expected_freeze": "d50b0c6801b52090b06b3f45df6261487cdfdbf0",
+        "expected_parent": "d9d4cb1492e840078894983c50c317f5f6e32dc7",
+        "expected_file": "StrategicSawtoothExpected",
+        "expected_blob": "cf3ae872f015df80713fd574b39670760d4c8e78",
+        "source_blobs": {
+            "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtooth.lean":
+                "db68eeffb6539a138d68ded6811391e6d6914e8f",
+        },
+        "roots": {
+            "Zeta23.Step4Compression.Native.DirectSampling.factorial_sawtooth":
+                ("StrategicSawtoothExpected.FactorialSawtooth",
+                 "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtooth.lean"),
+            "Zeta23.Step4Compression.Native.DirectSampling.high_tail_sawtooth":
+                ("StrategicSawtoothExpected.HighTailSawtooth",
+                 "Zeta23/Step4Compression/Native/DirectSampling/StrategicSawtooth.lean"),
+        },
+    },
 }
 RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
@@ -87,6 +311,13 @@ ROOT_COUNTS = {
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m49"): 2,
     ("generic", "continuation-m51-gamma"): 2,
+    ("generic", "continuation-m47-frame"): 3,
+    ("generic", "continuation-m48-tagged"): 2,
+    ("generic", "continuation-m50-scalar"): 3,
+    ("generic", "continuation-m53-m54-core"): 17,
+    ("generic", "continuation-m55-finite"): 12,
+    ("generic", "continuation-st27-retained"): 3,
+    ("native", "continuation-st2-st3-sawtooth"): 2,
     ("generic", "original"): 42,
     ("native", "original"): 70,
     ("native", "source-joins"): 2,
@@ -209,7 +440,8 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
             {"root": root, "expected": expected, "expected_file": record["expected_file"],
              "file": source, "owner": record["owner"], "scope": scope, "proof_authority": False,
              "status": "RESEARCH_CANDIDATE_UNCOMPILED",
-             "expected_provenance": f"{record['owner']}_PAPER_DERIVATION_SEPARATELY_STATED"}
+             "expected_provenance": record.get(
+                 "expected_provenance", f"{record['owner']}_PAPER_DERIVATION_SEPARATELY_STATED")}
             for root, (expected, source) in record["roots"].items()
         ]
     root_names = {r["root"] for r in roots}

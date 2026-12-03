@@ -70,6 +70,13 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("generic", "continuation-m47-frame", 3, 0),
+        ("generic", "continuation-m48-tagged", 2, 0),
+        ("generic", "continuation-m50-scalar", 3, 0),
+        ("generic", "continuation-m53-m54-core", 17, 0),
+        ("generic", "continuation-m55-finite", 12, 0),
+        ("generic", "continuation-st27-retained", 3, 0),
+        ("native", "continuation-st2-st3-sawtooth", 2, 0),
         ("generic", "original", 42, 0),
         ("native", "original", 70, 5),
         ("native", "source-joins", 2, 0),
