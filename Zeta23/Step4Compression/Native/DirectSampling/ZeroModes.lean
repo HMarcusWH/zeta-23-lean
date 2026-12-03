@@ -93,7 +93,8 @@ theorem sampling_integral_substitution (g : ℝ→ℝ)
   have hsub' : (∫ u in (-s)..s,-(g (exp (-u))*exp (-u))) =
       ∫ v in exp s..exp (-s),g v := by
     simpa [Function.comp_def,neg_neg,mul_neg] using hsub
-  rw [intervalIntegral.integral_neg,intervalIntegral.integral_symm (f:=g) (a:=exp s) (b:=exp (-s))] at hsub'
+  rw [intervalIntegral.integral_neg,
+    intervalIntegral.integral_symm (f := g) (a := exp (-s)) (b := exp s)] at hsub'
   have heq : (∫ u in (-s)..s,g (exp (-u))*exp (-u)) =
       ∫ v in exp (-s)..exp s,g v := by linarith only [hsub']
   rw [←setIntegral_eq_integral_of_forall_compl_eq_zero hz,

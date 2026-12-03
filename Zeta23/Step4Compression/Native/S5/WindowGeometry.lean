@@ -52,7 +52,7 @@ theorem long_divisor_cofactor_bound (j m k : ℕ) (X : ℝ)
   let α := standardAlpha j
   let M := cutoff α X
   have hM : 0<((M+1:ℕ):ℝ) := by positivity
-  have hm' : ((M+1:ℕ):ℝ)≤m := by exact_mod_cast Nat.succ_le_of_lt hm
+  have hm' : ((M+1:ℕ):ℝ) ≤ m := by exact_mod_cast Nat.succ_le_of_lt hm
   constructor
   · apply (le_div_iff₀ hM).2
     have h := mul_le_mul_of_nonneg_left hm' (Nat.cast_nonneg k : (0:ℝ)≤k)

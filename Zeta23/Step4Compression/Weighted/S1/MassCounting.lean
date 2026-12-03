@@ -141,7 +141,14 @@ theorem massInf_implies_countRich (G : Set Nat.Primes) (hG : MassInf G) :
         ext p
         simp only [F,S,Finset.mem_filter,Finset.mem_union]
         have hpow : (2:ℕ)^n ≤ 2^(n+1) := by rw [pow_succ]; omega
-        omega
+        constructor
+        · rintro ⟨hp, hnext⟩
+          by_cases hsmall : p.val < (2:ℕ)^n
+          · exact Or.inl ⟨hp, hsmall⟩
+          · exact Or.inr ⟨hp, Nat.le_of_not_gt hsmall, hnext⟩
+        · rintro (⟨hp, hsmall⟩ | ⟨hp, _, hnext⟩)
+          · exact ⟨hp, hsmall.trans_le hpow⟩
+          · exact ⟨hp, hnext⟩
       have hs := shell S n (by
         intro p hp
         have hh : p ∈ tG ∧ (2:ℕ)^n ≤ p.val ∧ p.val < 2^(n+1) :=

@@ -43,7 +43,7 @@ theorem finite_divisor_triangle (N : ℕ) (F : ℕ→ℕ→ℝ) :
       · rintro ⟨hk1,hkdiv⟩
         have hprod : m*k≤N := by
           simpa [Nat.mul_comm] using (Nat.le_div_iff_mul_le hm0).mp hkdiv
-        have hmk1 : 1≤m*k := Nat.one_le_iff_ne_zero.mpr
+        have hmk1 : 1 ≤ m * k := Nat.one_le_iff_ne_zero.mpr
           (Nat.mul_ne_zero hm0.ne' (by omega))
         have hkN : k≤N := calc
           k = 1*k := by simp

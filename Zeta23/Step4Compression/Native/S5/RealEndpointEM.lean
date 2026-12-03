@@ -58,13 +58,15 @@ private theorem cellBernoulli_derivative (k n : ℕ) (x : ℝ) :
   let p := (Polynomial.bernoulli (k+1)).map (algebraMap ℚ ℝ)
   let q := (Polynomial.bernoulli k).map (algebraMap ℚ ℝ)
   have he : p.derivative=Polynomial.C ((k:ℝ)+1)*q := by
-    simp [p,q,Polynomial.derivative_map,Polynomial.derivative_bernoulli_add_one,
-      Nat.cast_succ, ← Polynomial.C_eq_natCast]
+    have hk : (k : Polynomial ℝ) + 1 = Polynomial.C ((k : ℝ) + 1) := by
+      rw [Polynomial.C_add, Polynomial.C_1, Polynomial.C_eq_natCast]
+    simp only [p, q, Polynomial.derivative_map, Polynomial.derivative_bernoulli_add_one,
+      Polynomial.map_mul, Polynomial.map_add, Polynomial.map_natCast, Polynomial.map_one, hk]
   have hd := ((p.hasDerivAt (x-(n:ℝ))).comp x
     ((hasDerivAt_id x).sub (hasDerivAt_const x (n:ℝ)))).div_const
       (((k+1).factorial:ℕ):ℝ)
   refine hd.congr_deriv ?_
-  simp only [id_eq, sub_zero, mul_one]
+  simp only [sub_zero, mul_one]
   rw [he, Polynomial.eval_mul, Polynomial.eval_C]
   simp only [cellBernoulli, bernoulliBase, Nat.factorial_succ, Nat.cast_mul,
     Nat.cast_succ, q]

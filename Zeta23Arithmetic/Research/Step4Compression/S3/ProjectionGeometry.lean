@@ -85,13 +85,16 @@ private theorem trace_le_rank_of_contraction {d : ℕ}
     let x := ⇑(hA.isHermitian.eigenvectorBasis i)
     have hmul := hA.isHermitian.mulVec_eigenvectorBasis i
     have hnorm : (star x ⬝ᵥ x).re=1 := by
-      change RCLike.re (star x ⬝ᵥ x)=1
-      rw [← EuclideanSpace.inner_eq_star_dotProduct,inner_self_eq_norm_sq_to_K]
-      simp [x,hA.isHermitian.eigenvectorBasis.orthonormal.1]
+      change RCLike.re (star (WithLp.ofLp (hA.isHermitian.eigenvectorBasis i)) ⬝ᵥ
+        WithLp.ofLp (hA.isHermitian.eigenvectorBasis i)) = 1
+      rw [dotProduct_comm]
+      simp only [← EuclideanSpace.inner_eq_star_dotProduct, inner_self_eq_norm_sq_to_K,
+        hA.isHermitian.eigenvectorBasis.orthonormal.1 i, one_pow, algebraMap.coe_one, RCLike.one_re]
     have h := hB.re_dotProduct_nonneg x
     have hsub : (1-A)*ᵥx=x-(A*ᵥx) := by simp [Matrix.sub_mulVec]
-    rw [hsub, dotProduct_sub, Complex.sub_re] at h
-    change 0≤(star x ⬝ᵥ x).re-(star x ⬝ᵥ (A*ᵥx)).re at h
+    rw [hsub, dotProduct_sub] at h
+    change 0 ≤ ((star x ⬝ᵥ x) - (star x ⬝ᵥ (A *ᵥ x))).re at h
+    rw [Complex.sub_re] at h
     have hval : (star x ⬝ᵥ (A*ᵥx)).re=eigs i := by
       simpa [x,eigs] using (hA.isHermitian.eigenvalues_eq i).symm
     rw [hnorm,hval] at h
@@ -104,7 +107,9 @@ private theorem trace_le_rank_of_contraction {d : ℕ}
     · simpa [hz] using heigs_le_one i
   have hcard : (∑ i : Fin d, if eigs i≠0 then (1:ℝ) else 0)=(A.rank:ℝ) := by
     rw [hA.isHermitian.rank_eq_card_non_zero_eigs]
-    simp [eigs,← Finset.sum_filter,Fintype.card_subtype]
+    change (∑ i : Fin d, if eigs i ≠ 0 then (1 : ℝ) else 0) =
+      (Fintype.card {i : Fin d // eigs i ≠ 0} : ℝ)
+    rw [Finset.sum_boole, Fintype.card_subtype]
   rw [hA.isHermitian.trace_eq_sum_eigenvalues]
   simp only [Complex.re_sum,Complex.ofReal_re]
   exact hsum.trans_eq hcard

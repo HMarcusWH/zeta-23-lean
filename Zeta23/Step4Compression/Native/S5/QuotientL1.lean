@@ -136,10 +136,11 @@ theorem quotient_l1_lipschitz_mod_background (j : ℕ) (X : ℝ)
       · exact ((hf.sub (hBg B hB)).abs).add he.abs
       · exact measurableSet_Icc
       · intro t ht
-        have h := abs_add_le (f t-B t) (-e t)
-        rw [abs_neg] at h
-        rw [hfg] at h
-        convert h using 1 <;> congr 1 <;> ring
+        have hpoint : g t - (B t - B₀ t) = (f t - B t) + (-e t) := by
+          rw [hfg t]
+          ring
+        rw [hpoint]
+        simpa only [abs_neg] using abs_add_le (f t - B t) (-e t)
     dsimp [I] at hmono
     dsimp [ε] at hcost
     have hfail : quotientL1 j X f+E < quotientL1 j X g := lt_of_not_ge hn

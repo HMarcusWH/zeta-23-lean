@@ -12,15 +12,23 @@ private def smoothGreenOneD (s : ℝ) : ℝ := exp (s/2)/2+exp (-s/2)/2
 
 private theorem smoothGreenOne_derivative (s : ℝ) :
     HasDerivAt smoothGreenOne (smoothGreenOneD s) s := by
-  have hp := (((hasDerivAt_id s).div_const 2).exp)
-  have hm := (((hasDerivAt_id s).neg.div_const 2).exp)
-  convert hp.sub hm using 1 <;> (try simp [smoothGreenOne,smoothGreenOneD,id]) <;> ring
+  have hp : HasDerivAt (fun x : ℝ => exp (x/2)) (exp (s/2)*(1/2)) s :=
+    ((hasDerivAt_id s).div_const 2).exp
+  have hm : HasDerivAt (fun x : ℝ => exp (-x/2)) (exp (-s/2)*(-1/2)) s :=
+    ((hasDerivAt_id s).neg.div_const 2).exp
+  change HasDerivAt (fun x : ℝ => exp (x/2) - exp (-x/2))
+    (exp (s/2)/2 + exp (-s/2)/2) s
+  convert hp.sub hm using 1 <;> ring
 
 private theorem smoothGreenOneD_derivative (s : ℝ) :
     HasDerivAt smoothGreenOneD (smoothGreenOne s/4) s := by
-  have hp := ((((hasDerivAt_id s).div_const 2).exp).div_const 2)
-  have hm := ((((hasDerivAt_id s).neg.div_const 2).exp).div_const 2)
-  convert hp.add hm using 1 <;> (try simp [smoothGreenOne,smoothGreenOneD,id]) <;> ring
+  have hp : HasDerivAt (fun x : ℝ => exp (x/2)) (exp (s/2)*(1/2)) s :=
+    ((hasDerivAt_id s).div_const 2).exp
+  have hm : HasDerivAt (fun x : ℝ => exp (-x/2)) (exp (-s/2)*(-1/2)) s :=
+    ((hasDerivAt_id s).neg.div_const 2).exp
+  change HasDerivAt (fun x : ℝ => exp (x/2)/2 + exp (-x/2)/2)
+    ((exp (s/2) - exp (-s/2))/4) s
+  convert (hp.div_const 2).add (hm.div_const 2) using 1 <;> ring
 
 private theorem causalGreenOne_eventuallyEq {s : ℝ} (hs : 0<s) :
     causalGreenOne =ᶠ[𝓝 s] smoothGreenOne := by
@@ -63,11 +71,13 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
   let kd := fun u : ℝ => -smoothGreenOneD (t-u)
   have hK (u : ℝ) : HasDerivAt k (kd u) u := by
     have hk := (smoothGreenOne_derivative (t-u)).comp u ((hasDerivAt_const u t).sub (hasDerivAt_id u))
-    convert hk using 1 <;> (try simp [k,kd,id]) <;> ring
+    change HasDerivAt (fun x : ℝ => smoothGreenOne (t-x)) (-smoothGreenOneD (t-u)) u
+    simpa only [Function.comp_apply, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
   have hKD (u : ℝ) : HasDerivAt kd (k u/4) u := by
     have hk := ((smoothGreenOneD_derivative (t-u)).comp u
       ((hasDerivAt_const u t).sub (hasDerivAt_id u))).neg
-    convert hk using 1 <;> (try simp [k,kd,id]) <;> ring
+    change HasDerivAt (fun x : ℝ => -smoothGreenOneD (t-x)) (smoothGreenOne (t-u)/4) u
+    simpa only [Function.comp_apply, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
   have hD : ContDiff ℝ 1 (deriv f) := h.deriv'
   have hf' : ∀ u, HasDerivAt f (deriv f u) u :=
     fun u => (h.differentiable (by norm_num) u).hasDerivAt
@@ -98,10 +108,14 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
   have hsplit : (∫ u in a..t, k u*(deriv (deriv f) u-f u/4)) =
       (∫ u in a..t, k u*deriv (deriv f) u) -
       (∫ u in a..t, (k u/4)*f u) := by
-    rw [← intervalIntegral.integral_sub
-      ((hkc.mul hddfc).intervalIntegrable a t) (((hkc.div_const 4).mul h.continuous).intervalIntegrable a t)]
-    apply intervalIntegral.integral_congr
-    intro u _; ring
+    calc
+      _ = ∫ u in a..t, (k u*deriv (deriv f) u) - (k u/4)*f u := by
+        apply intervalIntegral.integral_congr
+        intro u _
+        ring
+      _ = _ := intervalIntegral.integral_sub
+        ((hkc.mul hddfc).intervalIntegrable a t)
+        (((hkc.div_const 4).mul h.continuous).intervalIntegrable a t)
   rw [hsplit,I,II,hkt,hkdt,hf,hdf]
   ring
 

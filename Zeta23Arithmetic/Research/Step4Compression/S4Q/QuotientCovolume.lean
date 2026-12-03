@@ -130,8 +130,9 @@ theorem quotient_gram_det_le_trace_power
     rw [Real.rpow_natCast] at hprod
     have hd : S.det.re=∏ i : Fin k, eigs i := by
       rw [h.isHermitian.det_eq_prod_eigenvalues]
-      rw [← Complex.ofReal_prod]
-      simp [eigs]
+      exact (congrArg Complex.re
+        (Complex.ofReal_prod (s := (Finset.univ : Finset (Fin k))) eigs).symm).trans
+        (Complex.ofReal_re _)
     have ht : S.trace.re=∑ i : Fin k, eigs i := by
       rw [h.isHermitian.trace_eq_sum_eigenvalues]
       simp [eigs,Complex.re_sum]

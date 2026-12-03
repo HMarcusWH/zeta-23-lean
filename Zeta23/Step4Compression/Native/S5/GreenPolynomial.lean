@@ -79,12 +79,15 @@ def ratEval (p : Polynomial ℚ) (s : ℝ) : ℝ :=
 @[simp] theorem ratEval_mul (p q : Polynomial ℚ) (s : ℝ) :
     ratEval (p*q) s=ratEval p s*ratEval q s := by simp [ratEval]
 @[simp] theorem ratEval_zero_point (p : Polynomial ℚ) :
-    ratEval p 0=(p.eval 0:ℝ) := by simp [ratEval]
+    ratEval p 0=((p.eval 0 : ℚ) : ℝ) :=
+  Polynomial.eval_zero_map (algebraMap ℚ ℝ) p
 
 theorem ratEval_hasDerivAt (p : Polynomial ℚ) (s : ℝ) :
     HasDerivAt (ratEval p) (ratEval p.derivative s) s := by
-  simpa only [ratEval,Polynomial.derivative_map] using
-    (p.map (algebraMap ℚ ℝ)).hasDerivAt s
+  change HasDerivAt (fun u : ℝ => (p.map (algebraMap ℚ ℝ)).eval u)
+    ((p.derivative.map (algebraMap ℚ ℝ)).eval s) s
+  rw [← Polynomial.derivative_map]
+  exact (p.map (algebraMap ℚ ℝ)).hasDerivAt s
 
 theorem ratEval_continuous (p : Polynomial ℚ) : Continuous (ratEval p) := by
   exact continuous_iff_continuousAt.mpr (fun s=>(ratEval_hasDerivAt p s).continuousAt)
@@ -103,14 +106,13 @@ theorem rational_exp_poly_integral (c : ℚ) (p q : Polynomial ℚ)
       exp ((c:ℝ)*s)*ratEval q s-ratEval q 0 := by
   have hderiv (x : ℝ) : HasDerivAt (fun u=>exp ((c:ℝ)*u)*ratEval q u)
       (exp ((c:ℝ)*x)*ratEval p x) x := by
-    have he := ((hasDerivAt_id x).const_mul (c:ℝ)).exp
-    have hd := he.mul (ratEval_hasDerivAt q x)
-    have hh := congrArg (fun r : Polynomial ℚ=>ratEval r x) h
-    simp only [ratEval_add,ratEval_mul,ratEval_C] at hh
-    convert hd using 1
-    simp only [id_eq,mul_one]
+    have he : HasDerivAt (fun u : ℝ => exp ((c:ℝ)*u)) (exp ((c:ℝ)*x)*(c:ℝ)) x := by
+      simpa only [id_eq, mul_one] using ((hasDerivAt_id x).const_mul (c:ℝ)).exp
+    have hh := congrArg (fun r : Polynomial ℚ => ratEval r x) h
+    simp only [ratEval_add, ratEval_mul, ratEval_C] at hh
+    change ratEval q.derivative x + (c:ℝ)*ratEval q x = ratEval p x at hh
     rw [← hh]
-    ring
+    convert he.mul (ratEval_hasDerivAt q x) using 1 <;> ring
   have hi : Continuous (fun u=>exp ((c:ℝ)*u)*ratEval p u) :=
     (Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul (ratEval_continuous p)
   have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -142,22 +144,22 @@ theorem green_next_degrees (n : ℕ) (A B P Q : Polynomial ℚ)
 /-- Actual finite convolution step, with the same rational witnesses
 available to the endpoint-jet proof. -/
 theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
-    (hgreen : ∀ s≥0,green (n+1) s=exp(s/2)*ratEval A s+exp(-s/2)*ratEval B s)
+    (hgreen : ∀ s≥0,green (n+1) s=exp (s/2)*ratEval A s+exp (-s/2)*ratEval B s)
     (hPe : P.derivative+Polynomial.C (1:ℚ)*P=A)
     (hQe : Q.derivative+Polynomial.C (-1:ℚ)*Q=B) :
     ∀ s≥0,green (n+2) s=
-      exp(s/2)*ratEval (greenNextA A P Q) s+
-      exp(-s/2)*ratEval (greenNextB B P Q) s := by
+      exp (s/2)*ratEval (greenNextA A P Q) s+
+      exp (-s/2)*ratEval (greenNextB B P Q) s := by
   intro s hs
   let IA := rationalPrimitive A
   let IB := rationalPrimitive B
   let A' := greenNextA A P Q
   let B' := greenNextB B P Q
-  change green (n+2) s=exp(s/2)*ratEval A' s+exp(-s/2)*ratEval B' s
+  change green (n+2) s=exp (s/2)*ratEval A' s+exp (-s/2)*ratEval B' s
   have hcA := ratEval_continuous A
   have hcB := ratEval_continuous B
   let fA (u : ℝ) := ratEval A u
-  let fB (u : ℝ) := exp(-u)*ratEval B u
+  let fB (u : ℝ) := exp (-u)*ratEval B u
   let gA (u : ℝ) := exp u*ratEval A u
   let gB (u : ℝ) := ratEval B u
   have iA : IntervalIntegrable fA volume 0 s := hcA.intervalIntegrable _ _
@@ -167,7 +169,7 @@ theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
     (Real.continuous_exp.mul hcA).intervalIntegrable _ _
   have iD : IntervalIntegrable gB volume 0 s := hcB.intervalIntegrable _ _
   have heq : (∫ u in (0:ℝ)..s,causalGreenOne (s-u)*green (n+1) u)=
-    ∫ u in (0:ℝ)..s,exp(s/2)*(fA u+fB u)-exp(-s/2)*(gA u+gB u) := by
+    ∫ u in (0:ℝ)..s,exp (s/2)*(fA u+fB u)-exp (-s/2)*(gA u+gB u) := by
     apply intervalIntegral.integral_congr
     intro u hu
     have hu' : u∈Icc (0:ℝ) s := by simpa [uIcc_of_le hs] using hu
@@ -175,17 +177,15 @@ theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
     dsimp [fA,fB,gA,gB]
     rw [show (s-u)/2=s/2-u/2 by ring,Real.exp_sub,
       show -(s-u)/2= -s/2+u/2 by ring,Real.exp_add]
-    have h1 : exp(u/2)*exp(-u/2)=1 := by rw [← Real.exp_add,show u/2+-u/2=0 by ring,Real.exp_zero]
-    have h2 : exp(-u)=exp(-u/2)*exp(-u/2) := by rw [← Real.exp_add]; congr 1; ring
-    have h3 : exp u=exp(u/2)*exp(u/2) := by rw [← Real.exp_add]; congr 1; ring
-    rw [h2,h3]
-    field_simp [Real.exp_ne_zero]
-    nlinarith only [h1]
+    have h2 : exp (-u)=exp (-u/2)*exp (-u/2) := by rw [← Real.exp_add]; congr 1; ring
+    have h3 : exp u=exp (u/2)*exp (u/2) := by rw [← Real.exp_add]; congr 1; ring
+    rw [h2, h3, show (-u)/2 = -(u/2) by ring, Real.exp_neg]
+    field_simp [Real.exp_ne_zero] <;> ring
   have hIAe : (∫ u in (0:ℝ)..s,fA u)=ratEval IA s-ratEval IA 0 :=
     rational_poly_integral A s
   have hIBe : (∫ u in (0:ℝ)..s,gB u)=ratEval IB s-ratEval IB 0 :=
     rational_poly_integral B s
-  have hQe' : (∫ u in (0:ℝ)..s,fB u)=exp(-s)*ratEval Q s-ratEval Q 0 := by
+  have hQe' : (∫ u in (0:ℝ)..s,fB u)=exp (-s)*ratEval Q s-ratEval Q 0 := by
     simpa [fB] using rational_exp_poly_integral (-1) B Q hQe s
   have hPe' : (∫ u in (0:ℝ)..s,gA u)=exp s*ratEval P s-ratEval P 0 := by
     simpa [gA] using rational_exp_poly_integral 1 A P hPe s
@@ -195,23 +195,23 @@ theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
     intervalIntegral.integral_add iA iB,intervalIntegral.integral_add iC iD,
     hIAe,hIBe,hQe',hPe']
-  have hplus : exp(s/2)*exp(-s)=exp(-s/2) := by
+  have hplus : exp (s/2)*exp (-s)=exp (-s/2) := by
     rw [← Real.exp_add]; congr 1; ring
-  have hminus : exp(-s/2)*exp s=exp(s/2) := by
+  have hminus : exp (-s/2)*exp s=exp (s/2) := by
     rw [← Real.exp_add]; congr 1; ring
   simp only [A',B',greenNextA,greenNextB,ratEval_add,ratEval_sub,ratEval_C,ratEval_zero_point]
   calc
-    _ = exp(s/2)*(ratEval IA s-(IA.eval 0:ℝ)-(Q.eval 0:ℝ))-
-        exp(-s/2)*((-(P.eval 0:ℝ))+ratEval IB s-(IB.eval 0:ℝ))+
-        (exp(s/2)*exp(-s))*ratEval Q s-
-        (exp(-s/2)*exp s)*ratEval P s := by ring
+    _ = exp (s/2)*(ratEval IA s-((IA.eval 0 : ℚ) : ℝ)-((Q.eval 0 : ℚ) : ℝ))-
+        exp (-s/2)*((-((P.eval 0 : ℚ) : ℝ))+ratEval IB s-((IB.eval 0 : ℚ) : ℝ))+
+        (exp (s/2)*exp (-s))*ratEval Q s-
+        (exp (-s/2)*exp s)*ratEval P s := by ring
     _ = _ := by rw [hplus,hminus]; ring
 
 /-- Exponential-polynomial successor on the positive half-line. The
 polynomials are rational, and the degree only increases by one. -/
 theorem green_rational_modes (j : ℕ) (hj : 1≤j) :
     ∃ A B : Polynomial ℚ,A.natDegree≤j-1 ∧ B.natDegree≤j-1 ∧
-      ∀ s≥0,green j s=exp(s/2)*ratEval A s+exp(-s/2)*ratEval B s := by
+      ∀ s≥0,green j s=exp (s/2)*ratEval A s+exp (-s/2)*ratEval B s := by
   obtain ⟨n,rfl⟩ : ∃ n : ℕ,j=n+1 := ⟨j-1,by omega⟩
   induction n with
   | zero =>
@@ -230,8 +230,8 @@ theorem green_rational_modes (j : ℕ) (hj : 1≤j) :
 theorem green_exponential_polynomial (j : ℕ) (hj : 1≤j) :
     ∃ A B : Polynomial ℚ,A.natDegree≤j-1 ∧ B.natDegree≤j-1 ∧
       ∀ s≥0,green j s=
-      exp(s/2)*(A.map (algebraMap ℚ ℝ)).eval s+
-      exp(-s/2)*(B.map (algebraMap ℚ ℝ)).eval s := by
+      exp (s/2)*(A.map (algebraMap ℚ ℝ)).eval s+
+      exp (-s/2)*(B.map (algebraMap ℚ ℝ)).eval s := by
   simpa only [ratEval] using green_rational_modes j hj
 
 end Zeta23.Step4Compression.Native.S5
