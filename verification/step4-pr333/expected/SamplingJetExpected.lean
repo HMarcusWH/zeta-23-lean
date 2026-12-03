@@ -16,8 +16,8 @@ def Endpoint : Prop :=
   ∀ j : ℕ, 1≤j →
     ∃ A B : Polynomial ℚ, A.natDegree≤j-1 ∧ B.natDegree≤j-1 ∧
       (∀ s≥0, green j s=
-        exp(s/2)*(A.map (algebraMap ℚ ℝ)).eval s+
-        exp(-s/2)*(B.map (algebraMap ℚ ℝ)).eval s) ∧
+        exp (s/2)*(A.map (algebraMap ℚ ℝ)).eval s+
+        exp (-s/2)*(B.map (algebraMap ℚ ℝ)).eval s) ∧
       ∀ z≥1, ContDiffOn ℝ ⊤ (f A B z) (Ioi 0) ∧
         (∀ k : ℕ, k≤2*j-2 → iteratedDeriv k (f A B z) z=0) ∧
         iteratedDeriv (2*j-1) (f A B z) z = -log z*z^(1/2-2*(j:ℝ)) ∧
@@ -33,9 +33,9 @@ def PolynomialRepresentation : Prop :=
       ∀ (z u : ℝ), 0<z → 0<u →
         iteratedDeriv n (f A B z) u =
           u^(-(n:ℝ)-1/2) *
-          (log u * (exp((log z-log u)/2)*ratEval p (log z-log u)+
-            exp(-(log z-log u)/2)*ratEval r (log z-log u))+
-            (exp((log z-log u)/2)*ratEval q (log z-log u)+
-             exp(-(log z-log u)/2)*ratEval s (log z-log u)))
+          (log u * (exp ((log z-log u)/2)*ratEval p (log z-log u)+
+            exp (-(log z-log u)/2)*ratEval r (log z-log u))+
+            (exp ((log z-log u)/2)*ratEval q (log z-log u)+
+             exp (-(log z-log u)/2)*ratEval s (log z-log u)))
 
 end Step4PR333Expected.SamplingJet

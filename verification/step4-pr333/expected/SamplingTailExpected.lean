@@ -39,7 +39,7 @@ def EM : Prop :=
   ∀ j : ℕ,1≤j →
     ∃ p q : Polynomial ℝ, p.natDegree≤j+1 ∧ q.natDegree≤j+1 ∧
       ∃ C : ℝ,0≤C ∧ ∀ z≥1,
-        |greenSampling j z-(exp(log z/2)*p.eval (log z)+
-          exp(-log z/2)*q.eval (log z))|≤C*(1+log z)*z^(1/2-2*(j:ℝ))
+        |greenSampling j z-(exp (log z/2)*p.eval (log z)+
+          exp (-log z/2)*q.eval (log z))|≤C*(1+log z)*z^(1/2-2*(j:ℝ))
 
 end Step4PR333Expected.SamplingTail
