@@ -97,7 +97,7 @@ theorem long_quotient_of_uniform_bound (j : ℕ) (α X C : ℝ)
         intervalIntegral.integral_const,smul_eq_mul]
 
 theorem finite_real_cauchy (s : Finset ℕ) (f g : ℕ→ℝ) :
-    ∑ i ∈ s,f i*g i≤sqrt (∑ i ∈ s,(f i)^2)*sqrt (∑ i ∈ s,(g i)^2) := by
+    ∑ i ∈ s,f i*g i ≤ sqrt (∑ i ∈ s,(f i)^2)*sqrt (∑ i ∈ s,(g i)^2) := by
   have h := Finset.sum_mul_sq_le_sq_mul_sq s f g
   have hF : 0≤∑ i ∈ s,(f i)^2 := Finset.sum_nonneg (fun _ _=>sq_nonneg _)
   have hG : 0≤∑ i ∈ s,(g i)^2 := Finset.sum_nonneg (fun _ _=>sq_nonneg _)
@@ -105,7 +105,7 @@ theorem finite_real_cauchy (s : Finset ℕ) (f g : ℕ→ℝ) :
       (∑ i ∈ s,(f i)^2)*(∑ i ∈ s,(g i)^2) := by
     rw [mul_pow,sq_sqrt hF,sq_sqrt hG]
   rw [← he] at h
-  have hpos : 0≤sqrt (∑ i ∈ s,(f i)^2)*sqrt (∑ i ∈ s,(g i)^2) := by positivity
+  have hpos : 0 ≤ sqrt (∑ i ∈ s,(f i)^2)*sqrt (∑ i ∈ s,(g i)^2) := by positivity
   nlinarith only [h,hpos]
 
 /-- S5.P04 finite inequality. The fixed-order subpower growth of the
