@@ -33,7 +33,7 @@ private theorem twirl_commutes {G : Type} [Group G] [Fintype G] {d e : ℕ}
         rw [hU,hV,Matrix.conjTranspose_mul]
         simp only [Matrix.mul_assoc]
       _ = ∑ s : G, U s*M*(V s)ᴴ := by
-        exact (Equiv.mulLeft g).sum_comp (fun s => U s*M*(V s)ᴴ)
+        exact Equiv.sum_comp (Equiv.mulLeft g) (fun s => U s*M*(V s)ᴴ)
   have he := congrArg (fun A => A * V g) h
   simpa only [Matrix.mul_assoc,hunit g,Matrix.mul_one] using he
 
@@ -57,9 +57,8 @@ private theorem intertwiner_zero {G : Type} {d e : ℕ}
     apply ht
     apply Matrix.ext_of_mulVec_single
     intro j
-    change L (Pi.single j 1) = _
-    rw [hz]
-    simp
+    change L (Pi.single j 1) = (0 : Matrix (Fin d) (Fin e) ℂ) *ᵥ Pi.single j 1
+    rw [hz, LinearMap.zero_apply, Matrix.zero_mulVec]
   have hk : LinearMap.ker L = ⊥ := by
     rcases hV (LinearMap.ker L) (by
       intro g x hx
@@ -68,8 +67,9 @@ private theorem intertwiner_zero {G : Type} {d e : ℕ}
     · exact hbot
     · exfalso
       apply hL
-      ext x
-      have hx : x ∈ LinearMap.ker L := by rw [htop]; trivial
+      apply LinearMap.ext
+      intro x
+      have hx : x ∈ LinearMap.ker L := by rw [htop]; exact Submodule.mem_top
       exact LinearMap.mem_ker.mp hx
   have hr : LinearMap.range L = ⊤ := by
     rcases hU (LinearMap.range L) (by
@@ -78,7 +78,8 @@ private theorem intertwiner_zero {G : Type} {d e : ℕ}
       exact ⟨(V g).mulVecLin x,(hc g x).symm⟩) with hbot|htop
     · exfalso
       apply hL
-      ext x
+      apply LinearMap.ext
+      intro x
       have hx : L x ∈ LinearMap.range L := ⟨x,rfl⟩
       rw [hbot,Submodule.mem_bot] at hx
       exact hx
@@ -177,7 +178,8 @@ theorem orbit_average_block_formula
     have hs : (Fintype.card G:ℝ)⁻¹ • (∑ s : G,isotypicSlice e (P s) b c i k) =
         twirl (U b) (U c) (isotypicSlice e (P 1) b c i k) := by
       unfold twirl
-      simp_rw [hcov b c i k]
+      congr 1
+      exact Finset.sum_congr rfl (fun s _ => hcov b c i k s)
     rw [←hs]
     ext v w
     simp [isotypicSlice,averageProjection,Matrix.sum_apply,Matrix.smul_apply]
@@ -216,7 +218,7 @@ theorem coverage_of_block_tail_count
     simpa [v,Matrix.diagonal_apply,e.symm.injective.eq_iff] using he
   let bad (b : Fin r) (i : Fin (m b)) : Prop := «λs» b i<(d b:ℝ)*μ
   have hbad (a : (Σ b : Fin r,Fin (d b) × Fin (m b))) :
-      v(e a)<μ ↔ bad a.1 a.2.2 := by
+      v (e a) < μ ↔ bad a.1 a.2.2 := by
     simp only [v,e.symm_apply_apply,bad]
     rw [div_lt_iff₀ (by exact_mod_cast hd a.1),mul_comm]
   let E : {i : Fin D // v i<μ} ≃

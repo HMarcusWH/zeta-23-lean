@@ -14,6 +14,7 @@
   },
   "standalone_module_roles": {
     "Zeta23.Step4Compression.Analytic.GWIN.GammaMoments": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Analytic.GWIN.M51GammaCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.GammaTails": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.GammaWindow": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.OriginalGammaTails": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",

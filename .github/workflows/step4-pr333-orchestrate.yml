@@ -95,6 +95,12 @@ jobs:
             scope: continuation-m49
             purpose: independent-repeat
           - epoch: generic
+            scope: continuation-m51-gamma
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m51-gamma
+            purpose: independent-repeat
+          - epoch: generic
             scope: continuation
             purpose: stock
           - epoch: generic
@@ -154,7 +160,7 @@ jobs:
           test: false
           lint: false
           use-github-cache: false
-          use-mathlib-cache: true
+          use-mathlib-cache: false
       - name: Verify the pinned Mathlib import and recover incomplete caches
         shell: bash
         run: |
@@ -163,23 +169,73 @@ jobs:
           receipt="$RUNNER_TEMP/step4-receipt"
           probe="$receipt/check-mathlib-import.lean"
           printf '%s\n' 'import Mathlib' > "$probe"
-          if ! lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
-            echo 'Cached imports are incomplete. Retrying the pinned cache download.'
-            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-retry.log" 2>&1; then
-              tail -30 "$receipt/mathlib-cache-retry.log"
-            fi
-            if ! lake env lean "$probe" > "$receipt/mathlib-import-retry.log" 2>&1; then
-              echo 'Building missing dependencies from the pinned sources.'
-              lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
-              lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
-            fi
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
           fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
       - name: Challenge the checker in the actual compiler epoch
         run: |
           cd "$RUNNER_TEMP/step4-stage"
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
         run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Replay the M49 budget through a fresh Lean4Lean kernel
+        if: matrix.scope == 'continuation-m49' && matrix.purpose == 'independent-repeat'
+        shell: bash
+        run: |
+          set -euo pipefail
+          checker="$RUNNER_TEMP/step4-lean4lean"
+          stage="$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          pin=5518bf83860bab48e8d53f1f447cdd6c50c30c3f
+          tree=f6dc8afe8c916c03f89fe94a4ae7150da28f9e37
+          batteries=76e1c118b0700b4ceafe99532e887d6431625e1a
+          git init -q "$checker"
+          git -C "$checker" fetch --depth=1 https://github.com/digama0/lean4lean.git "$pin"
+          git -C "$checker" checkout --detach FETCH_HEAD
+          test "$(git -C "$checker" rev-parse HEAD)" = "$pin"
+          test "$(git -C "$checker" rev-parse 'HEAD^{tree}')" = "$tree"
+          cmp "$checker/lean-toolchain" "$stage/lean-toolchain"
+          python3 -B - "$batteries" "$checker/lake-manifest.json" "$stage/lake-manifest.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          for path in sys.argv[2:]:
+              manifest = json.loads(Path(path).read_bytes())
+              pins = [p["rev"] for p in manifest["packages"] if p["name"] == "batteries"]
+              if pins != [sys.argv[1]]:
+                  raise SystemExit(f"Pinned Batteries identity differs in {path}")
+          PY
+          (
+            cd "$checker"
+            lake build +Lean4Lean.Replay
+          ) > "$receipt/lean4lean-build.log" 2>&1 || { tail -100 "$receipt/lean4lean-build.log"; exit 1; }
+          cd "$stage"
+          module_path=Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget
+          test "$(git hash-object "$module_path.lean")" = ffd2e77b6b82e5e786a9cd06aaca3765eff89acf
+          printf '%s\n' "$pin" "$tree" "$batteries" > "$receipt/lean4lean-pins.txt"
+          sha256sum "$module_path.lean" ".lake/build/lib/lean/$module_path.olean" > "$receipt/lean4lean-inputs.sha256"
+          lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean --run "$2"' _ \
+            "$checker/.lake/build/lib/lean" "$GITHUB_WORKSPACE/verification/step4-pr333/m49_alternate.lean" \
+            | tee "$receipt/lean4lean-m49-budget.log"
+          test "$(grep -c '^M49_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-successor-${{ matrix.epoch }}-${{ matrix.scope }}-${{ matrix.purpose }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn
+ "$receipt/lean4lean-m49-budget.log")" = 1
       - name: Collect provisional evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -25,19 +25,45 @@ SLOW_ORDER_FREEZE = "ac1f14e833d7067f0b1ebb78a238163023cd94d4"
 SLOW_ORDER_BLOB = "3a634d52b8d365db7c8c015c9e369da9e0fa2f18"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
-M49_SCOPE = "continuation-m49"
-M49_EXPECTED = "M49BudgetExpected"
-M49_FREEZE = "723712cad79851917e189533971f8fab2984bdb9"
-M49_FREEZE_PARENT = "06020dcc018d0ba5d21e43442786f406f9d0ea33"
-M49_EXPECTED_BLOB = "8efc8adf31bc16ea5be93a0966276419542e35bb"
-M49_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean"
-M49_SOURCE_BLOB = "ffd2e77b6b82e5e786a9cd06aaca3765eff89acf"
-M49_ROOTS = {
-    "m49_budget_eleven_half": "M49Expected.Budget",
-    "m49_scalar_cancel": "M49Expected.Cancel",
+RESEARCH_INTAKES = {
+    "continuation-m49": {
+        "owner": "M49",
+        "expected_file": "M49BudgetExpected",
+        "expected_freeze": "723712cad79851917e189533971f8fab2984bdb9",
+        "expected_parent": "06020dcc018d0ba5d21e43442786f406f9d0ea33",
+        "expected_blob": "8efc8adf31bc16ea5be93a0966276419542e35bb",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean": "ffd2e77b6b82e5e786a9cd06aaca3765eff89acf",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_budget_eleven_half":
+                ("M49Expected.Budget", "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_scalar_cancel":
+                ("M49Expected.Cancel", "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean"),
+        },
+    },
+    "continuation-m51-gamma": {
+        "owner": "M51",
+        "expected_file": "M51Expected",
+        "expected_freeze": "b8abb68d6888d07b1f6354c07936dfb61bb8dc0d",
+        "expected_parent": "7dd7ebee52d7a4e0b08a141142128b8b124c354a",
+        "expected_blob": "0ece3cceccf1e2dc11273371372399545fb31e7e",
+        "source_blobs": {
+            "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean":
+                "da7867bc4ea89c0f6a6af6ceb175d396eef7c5ee",
+        },
+        "roots": {
+            "Zeta23.Step4Compression.Analytic.GWIN.m51_gamma_integral":
+                ("M51Expected.GammaIntegral", "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean"),
+        },
+    },
+}
+RESEARCH_SOURCE_SCOPES = {
+    source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 ROOT_COUNTS = {
-    ("generic", M49_SCOPE): 2,
+    ("generic", "continuation-m49"): 2,
+    ("generic", "continuation-m51-gamma"): 1,
     ("generic", "original"): 42,
     ("native", "original"): 70,
     ("compact", "original"): 56,
@@ -77,8 +103,8 @@ def expected_stage_path(name):
 
 
 def expected_name(root):
-    if root["file"] == M49_SOURCE:
-        return M49_EXPECTED
+    if "expected_file" in root:
+        return root["expected_file"]
     return root["expected"].split(".")[1] + "Expected"
 
 
@@ -118,18 +144,22 @@ def authenticate_expected_sources(initial, head, successor_freeze):
     return sources
 
 
-def authenticate_m49(head):
-    path = expected_repo_path(M49_EXPECTED)
-    require(git("rev-list", "--parents", "-n", "1", M49_FREEZE).decode().split() ==
-            [M49_FREEZE, M49_FREEZE_PARENT], "M49 expected-source freeze parent differs")
-    require(git("merge-base", M49_FREEZE, head).decode().strip() == M49_FREEZE,
-            "M49 expected-source freeze is not an ancestor")
-    require(git("diff", "--name-status", "--no-renames", M49_FREEZE_PARENT, M49_FREEZE).decode().splitlines() ==
-            [f"A\t{path}"], "M49 freeze changed more than its expected statements")
-    require(revision(f"{M49_FREEZE}:{path}") == revision(f"{head}:{path}") == M49_EXPECTED_BLOB,
-            "M49 expected-source blob differs")
-    require(revision(f"{head}:{M49_SOURCE}") == M49_SOURCE_BLOB, "M49 candidate source differs")
-    return M49_FREEZE
+def authenticate_research_intake(head, record):
+    freeze = record["expected_freeze"]
+    parent = record["expected_parent"]
+    path = expected_repo_path(record["expected_file"])
+    owner = record["owner"]
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() ==
+            [freeze, parent], f"{owner} expected-source freeze parent differs")
+    require(git("merge-base", freeze, head).decode().strip() == freeze,
+            f"{owner} expected-source freeze is not an ancestor")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"A\t{path}"], f"{owner} freeze changed more than its expected statements")
+    require(revision(f"{freeze}:{path}") == revision(f"{head}:{path}") == record["expected_blob"],
+            f"{owner} expected-source blob differs")
+    for source, blob in record["source_blobs"].items():
+        require(revision(f"{head}:{source}") == blob, f"{owner} candidate source differs: {source}")
+    return freeze
 
 
 def select_scope(candidates, extension, intake, registry, epoch, scope):
@@ -137,15 +167,15 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
     require(key in ROOT_COUNTS, "unsupported epoch and scope")
     declarations = candidates["units"] + candidates["partial_receivers"] + candidates["helper_checks"] + extension["roots"]
     roots = [r for r in declarations if r["epoch"] == epoch and r.get("replay_scope", "original") == scope]
-    if key == ("generic", M49_SCOPE):
-        require(not roots, "Frozen registry unexpectedly contains M49 roots")
-        namespace = module(M49_SOURCE).rsplit(".", 1)[0]
+    if scope in RESEARCH_INTAKES:
+        require(not roots, "Frozen registry unexpectedly contains supplemental research roots")
+        record = RESEARCH_INTAKES[scope]
         roots = [
-            {"root": f"{namespace}.{root}", "expected": expected, "file": M49_SOURCE,
-             "owner": "M49", "scope": M49_SCOPE, "proof_authority": False,
+            {"root": root, "expected": expected, "expected_file": record["expected_file"],
+             "file": source, "owner": record["owner"], "scope": scope, "proof_authority": False,
              "status": "RESEARCH_CANDIDATE_UNCOMPILED",
-             "expected_provenance": "M49_PAPER_DERIVATION_SEPARATELY_STATED"}
-            for root, expected in M49_ROOTS.items()
+             "expected_provenance": f"{record['owner']}_PAPER_DERIVATION_SEPARATELY_STATED"}
+            for root, (expected, source) in record["roots"].items()
         ]
     root_names = {r["root"] for r in roots}
     require(len(roots) == len(root_names) == ROOT_COUNTS[key], "replay root denominator")
@@ -211,11 +241,12 @@ def main():
     intake = frozen_json(M39_HEAD, "M15_M22_INTAKE.json")
     staged_intake = frozen_json(M39_HEAD, "M24_M26_INTAKE.json")
     added = frozen_json(M39_HEAD, "ADDED_PATHS.json")
-    all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")} | {M49_SOURCE}
+    all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")} | set(RESEARCH_SOURCE_SCOPES)
     roots, fragments, targets = select_scope(candidates, extension, intake, registry, epoch, scope)
     expected_sources = authenticate_expected_sources(candidates["expected_type_sources"], head, freeze)
-    if scope == M49_SCOPE:
-        expected_sources[M49_EXPECTED] = authenticate_m49(head)
+    if scope in RESEARCH_INTAKES:
+        record = RESEARCH_INTAKES[scope]
+        expected_sources[record["expected_file"]] = authenticate_research_intake(head, record)
     expected_files = sorted({expected_name(r) for r in roots})
     context = {
         "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
@@ -226,7 +257,7 @@ def main():
 
     def permitted(path):
         return ((epoch == "calibration" or path != CALIBRATION_FILE)
-                and (scope == M49_SCOPE or path != M49_SOURCE)
+                and RESEARCH_SOURCE_SCOPES.get(path, scope) == scope
                 and intake_permitted(path, scope, staged_intake))
 
     if args.mode == "prepare":
