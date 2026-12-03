@@ -228,14 +228,7 @@ jobs:
           lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean --run "$2"' _ \
             "$checker/.lake/build/lib/lean" "$GITHUB_WORKSPACE/verification/step4-pr333/m49_alternate.lean" \
             | tee "$receipt/lean4lean-m49-budget.log"
-          test "$(grep -c '^M49_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: step4-successor-${{ matrix.epoch }}-${{ matrix.scope }}-${{ matrix.purpose }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/step4-receipt
-          if-no-files-found: warn
- "$receipt/lean4lean-m49-budget.log")" = 1
+          test "$(grep -c '^M49_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations$' "$receipt/lean4lean-m49-budget.log")" = 1
       - name: Collect provisional evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
