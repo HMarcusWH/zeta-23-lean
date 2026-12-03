@@ -35,8 +35,8 @@ Only the final upper derivative and actual tail are charged as error. -/
 theorem green_sampling_em (j : ℕ) (hj : 1≤j) :
     ∃ p q : Polynomial ℝ,p.natDegree≤j+1 ∧ q.natDegree≤j+1 ∧
       ∃ C : ℝ,0≤C ∧ ∀ z≥1,
-        |greenSampling j z-(exp(log z/2)*p.eval(log z)+
-          exp(-log z/2)*q.eval(log z))|≤C*(1+log z)*z^(1/2-2*(j:ℝ)) := by
+        |greenSampling j z-(exp (log z/2)*p.eval (log z)+
+          exp (-log z/2)*q.eval (log z))|≤C*(1+log z)*z^(1/2-2*(j:ℝ)) := by
   obtain ⟨A,B,hA,hB,hgreen,hjets⟩ := green_sampling_endpoint_bound j hj
   obtain ⟨I,L,R,hI,hL,hR,hbg⟩ := green_sampling_background j A B hj hA hB
   obtain ⟨C,hC,hTail⟩ := green_sampling_tail_bound j A B hj hA hB
@@ -52,7 +52,7 @@ theorem green_sampling_em (j : ℕ) (hj : 1≤j) :
     intro k hk u hu
     exact (smooth_sampling_jet_hasDerivAt A B z u k
       (zero_lt_one.trans_le hu.1)).continuousAt.continuousWithinAt
-  have hd : ∀ k<n,∀ u∈Ioo 1 z,HasDerivAt (F k) (F(k+1) u) u := by
+  have hd : ∀ k<n,∀ u∈Ioo 1 z,HasDerivAt (F k) (F (k+1) u) u := by
     intro k hk u hu
     exact smooth_sampling_jet_hasDerivAt A B z u k (zero_lt_one.trans hu.1)
   have hem := em_real_endpoint n z F hn hz hc hd
@@ -63,8 +63,8 @@ theorem green_sampling_em (j : ℕ) (hj : 1≤j) :
   have hsign : (-1:ℝ)^n=1 := by dsimp [n]; rw [pow_mul]; norm_num
   have hsign' : (-1:ℝ)^(n+1)= -1 := by rw [pow_succ,hsign]; ring
   have htop : (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*
-      (normalizedBernoulli k z*F(k-1) z))=
-        normalizedBernoulli n z*F(n-1) z := by
+      (normalizedBernoulli k z*F (k-1) z))=
+        normalizedBernoulli n z*F (n-1) z := by
     rw [Finset.sum_eq_single n]
     · rw [hsign,one_mul]
     · intro k hk hkn
@@ -79,12 +79,12 @@ theorem green_sampling_em (j : ℕ) (hj : 1≤j) :
     · intro h
       exact False.elim (h (Finset.mem_Icc.mpr ⟨hn,le_rfl⟩))
   have hsplit : (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*
-      (normalizedBernoulli k z*F(k-1) z-normalizedBernoulli k 1*F(k-1) 1))=
-      normalizedBernoulli n z*F(n-1) z-
-        (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*normalizedBernoulli k 1*F(k-1) 1) := by
+      (normalizedBernoulli k z*F (k-1) z-normalizedBernoulli k 1*F (k-1) 1))=
+      normalizedBernoulli n z*F (n-1) z-
+        (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*normalizedBernoulli k 1*F (k-1) 1) := by
     calc
-      _ = ∑ k ∈ Finset.Icc 1 n,((-1:ℝ)^k*(normalizedBernoulli k z*F(k-1) z)-
-          (-1:ℝ)^k*normalizedBernoulli k 1*F(k-1) 1) := by
+      _ = ∑ k ∈ Finset.Icc 1 n,((-1:ℝ)^k*(normalizedBernoulli k z*F (k-1) z)-
+          (-1:ℝ)^k*normalizedBernoulli k 1*F (k-1) 1) := by
         apply Finset.sum_congr rfl
         intro k hk
         ring
@@ -96,24 +96,24 @@ theorem green_sampling_em (j : ℕ) (hj : 1≤j) :
   change greenSampling j z=(∫ u in (1:ℝ)..z,smoothSampling A B z u)+
       smoothSampling A B z 1+
         (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*
-          (normalizedBernoulli k z*F(k-1) z-normalizedBernoulli k 1*F(k-1) 1))+
+          (normalizedBernoulli k z*F (k-1) z-normalizedBernoulli k 1*F (k-1) 1))+
         (-1:ℝ)^(n+1)*(∫ u in (1:ℝ)..z,normalizedBernoulli n u*F n u) at hem
   rw [hsplit,hsign',neg_one_mul,←hIz] at hem
-  change L(log z)=smoothSampling A B z 1 -
-    (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*normalizedBernoulli k 1*F(k-1) 1) at hLz
-  have hres : greenSampling j z-H(log z)=normalizedBernoulli n z*F(n-1) z+
+  change L (log z)=smoothSampling A B z 1 -
+    (∑ k ∈ Finset.Icc 1 n,(-1:ℝ)^k*normalizedBernoulli k 1*F (k-1) 1) at hLz
+  have hres : greenSampling j z-H (log z)=normalizedBernoulli n z*F (n-1) z+
       (∫ u in Ioi z,samplingWeightedJet A B n z u) := by
     dsimp only [H]
     linarith only [hem,hLz,hRz,hInt]
-  have hH' : H(log z)=exp(log z/2)*p.eval(log z)+exp(-log z/2)*q.eval(log z) :=
+  have hH' : H (log z)=exp (log z/2)*p.eval (log z)+exp (-log z/2)*q.eval (log z) :=
     hH (log z)
   rw [←hH',hres]
   calc
-    _ ≤ |normalizedBernoulli n z*F(n-1) z|+
+    _ ≤ |normalizedBernoulli n z*F (n-1) z|+
         |∫ u in Ioi z,samplingWeightedJet A B n z u| := abs_add_le _ _
-    _ ≤ |normalizedBernoulli n z*F(n-1) z|+
+    _ ≤ |normalizedBernoulli n z*F (n-1) z|+
         (∫ u in Ioi z,|samplingWeightedJet A B n z u|) := by
-      apply add_le_add_left
+      apply add_le_add (le_refl _)
       simpa only [Real.norm_eq_abs] using
         (norm_integral_le_integral_norm (samplingWeightedJet A B n z)
           (μ:=volume.restrict (Ioi z)))
@@ -121,7 +121,7 @@ theorem green_sampling_em (j : ℕ) (hj : 1≤j) :
 
 theorem green_sampling_em_predicate (j : ℕ) (hj : 1≤j) : GreenSamplingEM j := by
   obtain ⟨p,q,hp,hq,C,hC,h⟩ := green_sampling_em j hj
-  exact ⟨fun t=>exp(t/2)*p.eval t+exp(-t/2)*q.eval t,C,
+  exact ⟨fun t=>exp (t/2)*p.eval t+exp (-t/2)*q.eval t,C,
     ⟨p,q,hp,hq,fun _=>rfl⟩,hC,h⟩
 
 end Zeta23.Step4Compression.Native.S5

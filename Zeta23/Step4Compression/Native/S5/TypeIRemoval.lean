@@ -17,12 +17,8 @@ private theorem floor_div_nat_exact (x : ℝ) (hx : 0≤x) (m : ℕ) (hm : 0<m) 
     have h := Nat.div_mul_le_self (Nat.floor x) m
     exact (by exact_mod_cast h : ((Nat.floor x/m:ℕ):ℝ)*m≤(Nat.floor x:ℝ)).trans (Nat.floor_le hx)
   · apply (div_lt_iff₀ hm').mpr
-    have hn : Nat.floor x < (Nat.floor x/m+1)*m := by
-      have hh := Nat.mod_lt (Nat.floor x) hm
-      have he := Nat.mod_add_div (Nat.floor x) m
-      omega
     have hcast : ((Nat.floor x:ℝ)+1)≤((Nat.floor x/m:ℕ):ℝ)*m+m := by
-      have h := Nat.succ_le_of_lt hn
+      have h := Nat.succ_le_of_lt (Nat.lt_div_mul_add (a := Nat.floor x) hm)
       exact_mod_cast h
     linarith [Nat.lt_floor_add_one x]
 
@@ -53,7 +49,7 @@ private theorem cutoff_le_firstScale (α X : ℝ) (hα : 0<α) (hα1 : α<1)
 terms through the real left endpoint are removed, including its seam. -/
 theorem small_divisor_exact_split (j : ℕ) (α X t : ℝ)
     (hα : 0<α) (hα1 : α<1) (hX : admissibleX X)
-    (ht : t∈Icc (log(firstScale X)) (log X)) :
+    (ht : t∈Icc (log (firstScale X)) (log X)) :
     localRamp j X t=longMobius j α X t+smallFull j α X t-smallEarlier j α X t := by
   classical
   let A := firstScale X
@@ -80,7 +76,7 @@ theorem small_divisor_exact_split (j : ℕ) (α X t : ℝ)
     apply Finset.sum_congr rfl
     intro k hk
     have hk0 : 0<(k:ℝ) := by exact_mod_cast (show 0<k from by have := (Finset.mem_Icc.mp hk).1; omega)
-    have hlog : log(exp t/m)-log k=t-log ((m*k:ℕ):ℝ) := by
+    have hlog : log (exp t/m)-log k=t-log ((m*k:ℕ):ℝ) := by
       rw [Real.log_div (Real.exp_ne_zero _) hm'.ne',Real.log_exp,Nat.cast_mul,
         Real.log_mul hm'.ne' hk0.ne']
       ring
@@ -112,7 +108,8 @@ theorem small_divisor_exact_split (j : ℕ) (α X t : ℝ)
     rw [←Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro k hk
-    by_cases h : A<((m*k:ℕ):ℝ) <;> simp [h]
+    by_cases h : A<((m*k:ℕ):ℝ) <;>
+      simp only [h, if_true, if_false, not_true_eq_false, not_false_eq_true, sub_zero, sub_self]
   rw [local_mobius_factorization]
   change (∑ m ∈ Finset.Icc 1 N,∑ k ∈ Finset.Icc 1 (N/m),
       if A<((m*k:ℕ):ℝ) then f m k else 0)=_
@@ -132,18 +129,19 @@ theorem small_divisor_exact_split (j : ℕ) (α X t : ℝ)
 
 /-- The actual space is stable under every fixed shift and scalar. -/
 theorem background_shift_scale (j : ℕ) (B : ℝ→ℝ) (r c : ℝ)
-    (hB : background j B) : background j (fun t=>r*B(t-c)) := by
+    (hB : background j B) : background j (fun t=>r*B (t-c)) := by
   obtain ⟨p,q,hp,hq,h⟩ := hB
   let L : Polynomial ℝ := Polynomial.X-Polynomial.C c
   have hL : L.natDegree≤1 := (Polynomial.natDegree_sub_le _ _).trans (by simp)
   have hdeg (P : Polynomial ℝ) : (P.comp L).natDegree≤P.natDegree := by
-    apply (Polynomial.natDegree_comp_le _ _).trans
+    apply Polynomial.natDegree_comp_le.trans
     simpa using Nat.mul_le_mul_left P.natDegree hL
-  refine ⟨Polynomial.C (r*exp(-c/2))*p.comp L,
-    Polynomial.C (r*exp(c/2))*q.comp L,
+  refine ⟨Polynomial.C (r*exp (-c/2))*p.comp L,
+    Polynomial.C (r*exp (c/2))*q.comp L,
     (Polynomial.natDegree_C_mul_le _ _).trans ((hdeg p).trans hp),
     (Polynomial.natDegree_C_mul_le _ _).trans ((hdeg q).trans hq),?_⟩
   intro t
+  dsimp only
   rw [h,Polynomial.eval_mul,Polynomial.eval_mul,Polynomial.eval_C,Polynomial.eval_C,
     Polynomial.eval_comp,Polynomial.eval_comp]
   simp only [L,Polynomial.eval_sub,Polynomial.eval_X,Polynomial.eval_C]
@@ -155,17 +153,17 @@ theorem background_shift_scale (j : ℕ) (B : ℝ→ℝ) (r c : ℝ)
 the actual observation interval. No earlier-history error is dropped. -/
 theorem small_earlier_background (j : ℕ) (α X : ℝ) (hj : 1≤j) :
     ∃ B : ℝ→ℝ,background j B ∧
-      ∀ t≥log(firstScale X),0<firstScale X→smallEarlier j α X t=B t := by
+      ∀ t≥log (firstScale X),0<firstScale X→smallEarlier j α X t=B t := by
   obtain ⟨p,q,hp,hq,hgreen⟩ := green_rational_modes j hj
-  let G (t : ℝ) := exp(t/2)*ratEval p t+exp(-t/2)*ratEval q t
+  let G (t : ℝ) := exp (t/2)*ratEval p t+exp (-t/2)*ratEval q t
   have hG : background j G := by
     refine ⟨p.map (algebraMap ℚ ℝ),q.map (algebraMap ℚ ℝ),?_,?_,fun _=>rfl⟩
-    · exact (Polynomial.natDegree_map_le _ _).trans (by omega)
-    · exact (Polynomial.natDegree_map_le _ _).trans (by omega)
+    · exact Polynomial.natDegree_map_le.trans (by omega)
+    · exact Polynomial.natDegree_map_le.trans (by omega)
   let F (m k : ℕ) (t : ℝ) := (ArithmeticFunction.moebius m:ℝ)*log (k:ℝ)/
     sqrt ((m*k:ℕ):ℝ)*G (t-log ((m*k:ℕ):ℝ))
   let B (t : ℝ) := ∑ m ∈ Finset.Icc 1 (cutoff α X),
-    ∑ k ∈ Finset.Icc 1 (Nat.floor(firstScale X)/m),F m k t
+    ∑ k ∈ Finset.Icc 1 (Nat.floor (firstScale X)/m),F m k t
   refine ⟨B,background_finset_sum j _ _ (fun m hm=>background_finset_sum j _ _
     (fun k hk=>background_shift_scale j G _ _ hG)),?_⟩
   intro t ht hA
@@ -176,11 +174,11 @@ theorem small_earlier_background (j : ℕ) (α X : ℝ) (hj : 1≤j) :
   intro k hk
   have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
   have hk0 : 0<k := by have := (Finset.mem_Icc.mp hk).1; omega
-  have hmk : m*k≤Nat.floor(firstScale X) := by
+  have hmk : m*k≤Nat.floor (firstScale X) := by
     have h := (Nat.le_div_iff_mul_le hm0).mp (Finset.mem_Icc.mp hk).2
     simpa [Nat.mul_comm] using h
   have hmk' : ((m*k:ℕ):ℝ)≤firstScale X :=
-    (by exact_mod_cast hmk : ((m*k:ℕ):ℝ)≤(Nat.floor(firstScale X):ℝ)).trans (Nat.floor_le hA.le)
+    (by exact_mod_cast hmk : ((m*k:ℕ):ℝ)≤(Nat.floor (firstScale X):ℝ)).trans (Nat.floor_le hA.le)
   have hlog := (Real.log_le_log (by positivity : 0<((m*k:ℕ):ℝ)) hmk').trans ht
   dsimp [F,G]
   rw [hgreen _ (sub_nonneg.mpr hlog)]

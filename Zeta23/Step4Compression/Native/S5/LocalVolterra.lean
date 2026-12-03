@@ -23,17 +23,18 @@ theorem background_finset_sum (j : ℕ) {ι : Type*} (S : Finset ι)
 original normalization and every prime-power coefficient retained. -/
 theorem first_local_ramp_background (X : ℝ) (hX : admissibleX X) :
     ∃ B : ℝ→ℝ,background 1 B ∧
-      ∀ t∈Set.Icc (log(firstScale X)) (log X),
-        localRamp 1 X t-B t=exp(-t/2)*literalG(exp t) := by
+      ∀ t∈Set.Icc (log (firstScale X)) (log X),
+        localRamp 1 X t-B t=exp (-t/2)*literalG (exp t) := by
   let S := Finset.Icc 1 (Nat.floor X)
   let F (n : ℕ) (t : ℝ) := if firstScale X<(n:ℝ) then 0 else
-    exp(t/2)*(nativePrimeCoefficient n*exp(-log (n:ℝ)/2))+
-    exp(-t/2)*(-nativePrimeCoefficient n*exp(log (n:ℝ)/2))
+    exp (t/2)*(nativePrimeCoefficient n*exp (-log (n:ℝ)/2))+
+    exp (-t/2)*(-nativePrimeCoefficient n*exp (log (n:ℝ)/2))
   have hF (n : ℕ) : background 1 (F n) := by
     by_cases hn : firstScale X<(n:ℝ)
     · simpa [F,hn] using background_zero 1
-    · refine ⟨Polynomial.C (nativePrimeCoefficient n*exp(-log (n:ℝ)/2)),
-        Polynomial.C (-nativePrimeCoefficient n*exp(log (n:ℝ)/2)),by simp,by simp,?_⟩
+    · refine ⟨Polynomial.C (nativePrimeCoefficient n*exp (-log (n:ℝ)/2)),
+        Polynomial.C (-nativePrimeCoefficient n*exp (log (n:ℝ)/2)),
+        by rw [Polynomial.natDegree_C]; omega, by rw [Polynomial.natDegree_C]; omega,?_⟩
       intro t
       simp [F,hn]
   let B : ℝ→ℝ := fun t=>-(literalRampBackground t+∑ n ∈ S,F n t)
@@ -55,13 +56,13 @@ theorem first_local_ramp_background (X : ℝ) (hX : admissibleX X) :
     · have hn0 : 0<(n:ℝ) := by
         exact_mod_cast (show 0<n from (Finset.mem_Icc.mp hn).1)
       have hl := (Real.log_le_log hn0 (le_of_not_gt h)).trans ht.1
-      rw [show green 1 (t-log (n:ℝ))=causalGreenOne(t-log n) by rfl,
+      rw [show green 1 (t-log (n:ℝ))=causalGreenOne (t-log n) by rfl,
         causalGreenOne,if_pos (sub_nonneg.mpr hl)]
       simp only [F,h,if_false,zero_add]
       rw [show (t-log (n:ℝ))/2=t/2+(-log (n:ℝ)/2) by ring,Real.exp_add,
         show -(t-log (n:ℝ))/2= -t/2+log (n:ℝ)/2 by ring,Real.exp_add]
       ring
-  change exp(-t/2)*literalG(exp t)=
+  change exp (-t/2)*literalG (exp t)=
     (∑ n ∈ S,nativePrimeCoefficient n*green 1 (t-log n))+literalRampBackground t at hfull
   rw [hsum] at hfull
   dsimp [B]
@@ -77,8 +78,8 @@ theorem green_successor_integral (j : ℕ) (hj : 1≤j) (s : ℝ)
     (hs : 0≤s) :
     green (j+1) s=∫ v in (0:ℝ)..s,green 1 (s-v)*green j v := by
   obtain ⟨n,rfl⟩ : ∃ n : ℕ,j=n+1 := ⟨j-1,by omega⟩
-  change green (n+2) s=∫ v in (0:ℝ)..s,causalGreenOne(s-v)*green (n+1) v
-  rw [green,if_pos hs]
+  change green (n+2) s=∫ v in (0:ℝ)..s,causalGreenOne (s-v)*green (n+1) v
+  simp only [green, if_pos hs]
 
 /-- Reflection of the bounded convolution interval. No global
 integrability or unbounded Fubini exchange is used. -/
@@ -132,7 +133,7 @@ theorem translated_causal_atom (j l : ℕ) (hj : 1≤j) (hl : 1≤l)
           rw [Set.uIcc_of_le hUc] at hv
           exact hz v hv.2
         _ = 0 := by simp
-    have hadd := intervalIntegral.integral_add_adjacent_intervals
+    have hadd := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
       (hc.intervalIntegrable U c) (hc.intervalIntegrable c t)
     rw [hzero,zero_add] at hadd
     change (∫ u in U..t,f u)=_
@@ -166,13 +167,13 @@ private theorem green_atom_successor_comm (j : ℕ) (hj : 1≤j)
 
 private theorem local_ramp_convolution_of_atoms (j l r : ℕ) (hj : 1≤j)
     (hl : 1≤l) (X t : ℝ) (hX : admissibleX X)
-    (ht : t∈Set.Icc (log(firstScale X)) (log X))
-    (hAtom : ∀ c≥log(firstScale X),
-      (∫ u in log(firstScale X)..t,green j (t-u)*green l (u-c))=
+    (ht : t∈Set.Icc (log (firstScale X)) (log X))
+    (hAtom : ∀ c≥log (firstScale X),
+      (∫ u in log (firstScale X)..t,green j (t-u)*green l (u-c))=
         green r (t-c)) :
-    localRamp r X t=∫ u in log(firstScale X)..t,green j (t-u)*localRamp l X u := by
+    localRamp r X t=∫ u in log (firstScale X)..t,green j (t-u)*localRamp l X u := by
   classical
-  let U := log(firstScale X)
+  let U := log (firstScale X)
   let S := Finset.Icc 1 (Nat.floor X)
   let c (n : ℕ) : ℝ := if firstScale X<(n:ℝ) then nativePrimeCoefficient n else 0
   have hX0 : 0<X := (exp_pos _).trans_le hX.1
@@ -189,6 +190,7 @@ private theorem local_ramp_convolution_of_atoms (j l r : ℕ) (hj : 1≤j)
     apply intervalIntegral.integral_congr
     intro u hu
     rw [Set.uIcc_of_le ht.1] at hu
+    change green j (t-u)*localRamp l X u=_
     rw [hhist l u (hu.2.trans ht.2),Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro n hn
@@ -210,9 +212,9 @@ private theorem local_ramp_convolution_of_atoms (j l r : ℕ) (hj : 1≤j)
 /-- A direct bounded-interval recurrence useful for induction. -/
 theorem local_ramp_successor_volterra (j : ℕ) (X t : ℝ)
     (hj : 1≤j) (hX : admissibleX X)
-    (ht : t∈Set.Icc (log(firstScale X)) (log X)) :
+    (ht : t∈Set.Icc (log (firstScale X)) (log X)) :
     localRamp (j+1) X t=
-      ∫ u in log(firstScale X)..t,green 1 (t-u)*localRamp j X u :=
+      ∫ u in log (firstScale X)..t,green 1 (t-u)*localRamp j X u :=
   local_ramp_convolution_of_atoms 1 j (j+1) le_rfl hj X t hX ht
     (fun c hc=>green_atom_successor j hj _ c t hc ht.1)
 
@@ -220,9 +222,9 @@ theorem local_ramp_successor_volterra (j : ℕ) (X t : ℝ)
 unbounded convolution or infinite prime history. -/
 theorem local_green_volterra_transport (j : ℕ) (X t : ℝ)
     (hj : 1≤j) (hX : admissibleX X)
-    (ht : t∈Set.Icc (log(firstScale X)) (log X)) :
+    (ht : t∈Set.Icc (log (firstScale X)) (log X)) :
     localRamp (j+1) X t=
-      ∫ u in log(firstScale X)..t,green j (t-u)*localRamp 1 X u :=
+      ∫ u in log (firstScale X)..t,green j (t-u)*localRamp 1 X u :=
   local_ramp_convolution_of_atoms j 1 (j+1) hj le_rfl X t hX ht
     (fun c hc=>green_atom_successor_comm j hj _ c t hc ht.1)
 

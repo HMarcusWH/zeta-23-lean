@@ -74,14 +74,15 @@ theorem real_poly_integral (p : Polynomial ℝ) (U t : ℝ) :
 
 theorem real_exp_poly_integral (c : ℝ) (p q : Polynomial ℝ)
     (h : q.derivative+Polynomial.C c*q=p) (U t : ℝ) :
-    (∫ u in U..t,exp(c*u)*p.eval u)=
-      exp(c*t)*q.eval t-exp(c*U)*q.eval U := by
+    (∫ u in U..t,exp (c*u)*p.eval u)=
+      exp (c*t)*q.eval t-exp (c*U)*q.eval U := by
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt
   · intro u hu
-    have hd := (((hasDerivAt_id u).const_mul c).exp).mul (q.hasDerivAt u)
+    have hd := (((hasDerivAt_id u).const_mul c).exp).fun_mul (q.hasDerivAt u)
     have he := congrArg (fun r : Polynomial ℝ=>r.eval u) h
     simp only [Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C] at he
-    convert hd using 1
+    refine hd.congr_deriv ?_
+    simp only [id, mul_one]
     rw [←he]
     ring
   · exact ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul
@@ -99,27 +100,29 @@ theorem background_green_one_primitive (j : ℕ) (U : ℝ) (B : ℝ→ℝ)
   obtain ⟨Q,hQ,hQe⟩ := exists_real_exp_primitive (-1:ℝ) (by norm_num) (j+1) q hq
   let I := realPrimitive p
   let J := realPrimitive q
-  let A := I-Polynomial.C (I.eval U+exp(-U)*Q.eval U)-P
+  let A := I-Polynomial.C (I.eval U+exp (-U)*Q.eval U)-P
   let D := Q+Polynomial.C (exp U*P.eval U+J.eval U)-J
-  let C (t : ℝ) := exp(t/2)*A.eval t+exp(-t/2)*D.eval t
+  let C (t : ℝ) := exp (t/2)*A.eval t+exp (-t/2)*D.eval t
   have hI : I.natDegree≤j+2 := (realPrimitive_degree p).trans (by omega)
   have hJ : J.natDegree≤j+2 := (realPrimitive_degree q).trans (by omega)
   have hA : A.natDegree≤j+2 := by
     dsimp [A]
     apply (Polynomial.natDegree_sub_le _ _).trans
     apply max_le
-    · exact (Polynomial.natDegree_sub_le _ _).trans (by simpa using hI)
+    · exact (Polynomial.natDegree_sub_le _ _).trans
+        (max_le hI ((Polynomial.natDegree_C _).trans_le (Nat.zero_le _)))
     · omega
   have hD : D.natDegree≤j+2 := by
     dsimp [D]
     apply (Polynomial.natDegree_sub_le _ _).trans
     apply max_le
-    · exact (Polynomial.natDegree_add_le _ _).trans (by simp; omega)
+    · exact (Polynomial.natDegree_add_le _ _).trans
+        (max_le (hQ.trans (Nat.le_succ _)) ((Polynomial.natDegree_C _).trans_le (Nat.zero_le _)))
     · exact hJ
   refine ⟨C,⟨A,D,by omega,by omega,fun _=>rfl⟩,?_⟩
   intro t ht
   let f (u : ℝ) := p.eval u
-  let g (u : ℝ) := exp(-u)*q.eval u
+  let g (u : ℝ) := exp (-u)*q.eval u
   let h (u : ℝ) := exp u*p.eval u
   let k (u : ℝ) := q.eval u
   have hf : Continuous f := p.continuous
@@ -127,46 +130,41 @@ theorem background_green_one_primitive (j : ℕ) (U : ℝ) (B : ℝ→ℝ)
   have hh : Continuous h := Real.continuous_exp.mul p.continuous
   have hk : Continuous k := q.continuous
   have he : (∫ u in U..t,green 1 (t-u)*B u)=
-      ∫ u in U..t,exp(t/2)*(f u+g u)-exp(-t/2)*(h u+k u) := by
+      ∫ u in U..t,exp (t/2)*(f u+g u)-exp (-t/2)*(h u+k u) := by
     apply intervalIntegral.integral_congr
     intro u hu
     rw [Set.uIcc_of_le ht] at hu
-    change causalGreenOne(t-u)*B u=_
+    change causalGreenOne (t-u)*B u=_
     rw [causalGreenOne,if_pos (sub_nonneg.mpr hu.2),hB]
     dsimp [f,g,h,k]
     rw [show (t-u)/2=t/2+(-u/2) by ring,Real.exp_add,
       show -(t-u)/2= -t/2+u/2 by ring,Real.exp_add,
-      show exp(-u)=exp(-u/2)*exp(-u/2) by rw [←Real.exp_add]; congr 1 <;> ring,
-      show exp u=exp(u/2)*exp(u/2) by rw [←Real.exp_add]; congr 1 <;> ring]
-    have hprod : exp(-u/2)*exp(u/2)=1 := by
+      show exp (-u)=exp (-u/2)*exp (-u/2) by rw [←Real.exp_add]; congr 1 <;> ring,
+      show exp u=exp (u/2)*exp (u/2) by rw [←Real.exp_add]; congr 1 <;> ring]
+    have hprod : exp (-u/2)*exp (u/2)=1 := by
       rw [←Real.exp_add,show -u/2+u/2=0 by ring,Real.exp_zero]
-    nlinarith only [hprod, congrArg (fun x : ℝ=>x*exp(t/2)*p.eval u) hprod,
-      congrArg (fun x : ℝ=>x*exp(-t/2)*q.eval u) hprod]
+    nlinarith only [hprod, congrArg (fun x : ℝ=>x*exp (t/2)*p.eval u) hprod,
+      congrArg (fun x : ℝ=>x*exp (-t/2)*q.eval u) hprod]
   have hP' : (∫ u in U..t,h u)=exp t*P.eval t-exp U*P.eval U := by
     simpa [h] using real_exp_poly_integral 1 p P hPe U t
-  have hQ' : (∫ u in U..t,g u)=exp(-t)*Q.eval t-exp(-U)*Q.eval U := by
+  have hQ' : (∫ u in U..t,g u)=exp (-t)*Q.eval t-exp (-U)*Q.eval U := by
     simpa [g] using real_exp_poly_integral (-1) q Q hQe U t
-  rw [he,intervalIntegral.integral_sub
-      (((hf.add hg).const_mul _).intervalIntegrable _ _)
-      (((hh.add hk).const_mul _).intervalIntegrable _ _),
+  have hfg : IntervalIntegrable (fun u => exp (t/2)*(f u+g u)) volume U t :=
+    ((hf.add hg).const_mul _).intervalIntegrable _ _
+  have hhk : IntervalIntegrable (fun u => exp (-t/2)*(h u+k u)) volume U t :=
+    ((hh.add hk).const_mul _).intervalIntegrable _ _
+  rw [he,intervalIntegral.integral_sub hfg hhk,
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
     intervalIntegral.integral_add (hf.intervalIntegrable _ _) (hg.intervalIntegrable _ _),
     intervalIntegral.integral_add (hh.intervalIntegrable _ _) (hk.intervalIntegrable _ _),
     show (∫ u in U..t,f u)=I.eval t-I.eval U from real_poly_integral p U t,
     show (∫ u in U..t,k u)=J.eval t-J.eval U from real_poly_integral q U t,hP',hQ']
-  have hplus : exp(t/2)*exp(-t)=exp(-t/2) := by
+  have hplus : exp (t/2)*exp (-t)=exp (-t/2) := by
     rw [←Real.exp_add]; congr 1 <;> ring
-  have hminus : exp(-t/2)*exp t=exp(t/2) := by
+  have hminus : exp (-t/2)*exp t=exp (t/2) := by
     rw [←Real.exp_add]; congr 1 <;> ring
   simp only [C,A,D,Polynomial.eval_add,Polynomial.eval_sub,Polynomial.eval_C]
-  calc
-    _ = exp(t/2)*(I.eval t-I.eval U-exp(-U)*Q.eval U)-exp(-t/2)*
-        (J.eval t-J.eval U-exp U*P.eval U)+
-        (exp(t/2)*exp(-t))*Q.eval t-(exp(-t/2)*exp t)*P.eval t := by
-          rw [hplus,hminus]
-          ring
-    _ = _ := by
-      rw [hplus,hminus]
-      ring
+  nlinarith only [congrArg (fun x : ℝ => x * Q.eval t) hplus,
+    congrArg (fun x : ℝ => x * P.eval t) hminus]
 
 end Zeta23.Step4Compression.Native.S5

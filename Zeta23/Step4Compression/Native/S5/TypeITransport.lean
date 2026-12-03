@@ -25,7 +25,7 @@ theorem small_divisor_bound_of_sampling (j : ℕ) (hj : 1≤j)
     (hEM : GreenSamplingEM j) :
     ∃ C : ℝ,0≤C ∧ ∀ (α X : ℝ),0<α→α<1→admissibleX X→
       ∃ B : ℝ→ℝ,background j B ∧
-        ∀ t∈Icc (log(firstScale X)) (log X),
+        ∀ t∈Icc (log (firstScale X)) (log X),
           |localRamp j X t-longMobius j α X t-B t|≤
             C*(1+log X)*(cutoff α X:ℝ)^(2*j)*firstScale X^(1/2-2*(j:ℝ)) := by
   obtain ⟨B,C,hB,hC,h⟩ := hEM
@@ -46,7 +46,7 @@ theorem small_divisor_bound_of_sampling (j : ℕ) (hj : 1≤j)
     _ = _ := Real.rpow_one _
   obtain ⟨B₀,hB₀,hEarlier⟩ := small_earlier_background j α X hj
   let w (m : ℕ) : ℝ := (ArithmeticFunction.moebius m:ℝ)/sqrt (m:ℝ)
-  let B₁ (t : ℝ) := ∑ m ∈ Finset.Icc 1 M,w m*B(t-log m)
+  let B₁ (t : ℝ) := ∑ m ∈ Finset.Icc 1 M,w m*B (t-log m)
   have hB₁ : background j B₁ := background_finset_sum j _ _
     (fun m _=>background_shift_scale j B (w m) (log m) hB)
   refine ⟨fun t=>B₁ t-B₀ t,background_sub hB₁ hB₀,?_⟩
@@ -55,19 +55,19 @@ theorem small_divisor_bound_of_sampling (j : ℕ) (hj : 1≤j)
     rw [←Real.exp_log hA0]
     exact exp_le_exp.mpr ht.1
   have heq : localRamp j X t-longMobius j α X t-(B₁ t-B₀ t)=
-      ∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B(t-log m)) := by
+      ∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B (t-log m)) := by
     rw [small_divisor_exact_split j α X t hα hα1 hX ht,
       hEarlier t ht.1 hA0]
     unfold smallFull B₁
-    rw [show (∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B(t-log m)))=
+    rw [show (∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B (t-log m)))=
       (∑ m ∈ Finset.Icc 1 M,w m*greenSampling j (exp t/m))-
-        ∑ m ∈ Finset.Icc 1 M,w m*B(t-log m) by
+        ∑ m ∈ Finset.Icc 1 M,w m*B (t-log m) by
           simp_rw [mul_sub]; rw [Finset.sum_sub_distrib]]
     change _ = _
     ring
   rw [heq]
   have hpoint (m : ℕ) (hm : m∈Finset.Icc 1 M) :
-      |w m*(greenSampling j (exp t/m)-B(t-log m))|≤
+      |w m*(greenSampling j (exp t/m)-B (t-log m))|≤
         C*(1+T)*A^r*(m:ℝ)^(2*j-1) := by
     have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
     have hm' : 0<(m:ℝ) := by exact_mod_cast hm0
@@ -103,7 +103,7 @@ theorem small_divisor_bound_of_sampling (j : ℕ) (hj : 1≤j)
       _ ≤ (1/sqrt (m:ℝ))*(C*(1+log z)*z^r) := by
         apply mul_le_mul (div_le_div_of_nonneg_right hμ (sqrt_nonneg _))
           _ (abs_nonneg _) (by positivity)
-        simpa [hzlog] using hE
+        simpa [hzlog, z, r] using hE
       _ ≤ (1/sqrt (m:ℝ))*(C*(1+T)*z^r) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
@@ -117,7 +117,7 @@ theorem small_divisor_bound_of_sampling (j : ℕ) (hj : 1≤j)
               (mul_le_mul_of_nonneg_right hprice (by positivity)) (by positivity)
           _ = _ := by ring
   calc
-    _ ≤ ∑ m ∈ Finset.Icc 1 M,|w m*(greenSampling j (exp t/m)-B(t-log m))| :=
+    _ ≤ ∑ m ∈ Finset.Icc 1 M,|w m*(greenSampling j (exp t/m)-B (t-log m))| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ m ∈ Finset.Icc 1 M,C*(1+T)*A^r*(m:ℝ)^(2*j-1) :=
       Finset.sum_le_sum hpoint
@@ -156,7 +156,7 @@ background on the entire local interval. -/
 theorem small_divisor_removed_background (j : ℕ) (hj : 1≤j) :
     ∃ C : ℝ,0≤C ∧ ∀ X : ℝ,admissibleX X →
       ∃ B : ℝ→ℝ,background j B ∧
-        ∀ t∈Icc (log(firstScale X)) (log X),
+        ∀ t∈Icc (log (firstScale X)) (log X),
           |localRamp j X t-longMobius j (standardAlpha j) X t-B t|≤
             C*(1+log X)*(cutoff (standardAlpha j) X:ℝ)^(2*j)*
               firstScale X^(1/2-2*(j:ℝ)) ∧
@@ -178,7 +178,7 @@ theorem small_divisor_removed_background (j : ℕ) (hj : 1≤j) :
     _ = _ := by ring
 
 def typeIErrorPrice (j : ℕ) (α C X : ℝ) : ℝ :=
-  C*(1+log X)*(log X-log(firstScale X))*firstScale X^(1/2-2*(j:ℝ)*α)
+  C*(1+log X)*(log X-log (firstScale X))*firstScale X^(1/2-2*(j:ℝ)*α)
 
 /-- Quotient transport uses a true finite integrable residual and the
 same background, not a minimizer or a cardinality surrogate. -/
@@ -190,7 +190,7 @@ theorem typeI_quotient_error (j : ℕ) (α : ℝ) (hj : 1≤j)
   obtain ⟨C,hC,h⟩ := small_divisor_bound_of_sampling j hj
     (green_sampling_em_predicate j hj)
   refine ⟨C,hC,fun X hX=>?_⟩
-  let U := log(firstScale X)
+  let U := log (firstScale X)
   let T := log X
   let w := T-U
   let A := firstScale X
@@ -227,18 +227,19 @@ theorem typeI_quotient_error (j : ℕ) (α : ℝ) (hj : 1≤j)
     _ ≤ ∫ t in I,|e t| := hi
     _ ≤ ∫ t in I,D :=
       setIntegral_mono_on (he.abs.integrableOn_compact isCompact_Icc)
-        (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)) measurableSet_Icc hpoint
+        (integrableOn_const isCompact_Icc.measure_lt_top.ne) measurableSet_Icc hpoint
     _ = w*D := by
-      rw [I,integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hUT,
+      change (∫ t in Icc U T, D) = w * D
+      rw [integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hUT,
         intervalIntegral.integral_const,smul_eq_mul]
     _ = _ := by dsimp [D,typeIErrorPrice,w,U,T,A]; ring
 
 theorem typeI_error_rate_upper (j : ℕ) (α C : ℝ) (hC : 0≤C) :
     ∀ ε>0, ∀ᶠ X : ℝ in atTop,
-      log(1+typeIErrorPrice j α C X)/log X≤max 0 (1/2-2*(j:ℝ)*α)+ε := by
+      log (1+typeIErrorPrice j α C X)/log X≤max 0 (1/2-2*(j:ℝ)*α)+ε := by
   let e := max 0 (1/2-2*(j:ℝ)*α)
   have he : 0≤e := le_max_left _ _
-  have hlim : Tendsto (fun X : ℝ=>log(1+4*C*(log X)^2)/log X) atTop (𝓝 0) := by
+  have hlim : Tendsto (fun X : ℝ=>log (1+4*C*(log X)^2)/log X) atTop (𝓝 0) := by
     apply log_rate_polylog_zero _ (4*C) 2 (by positivity)
     filter_upwards [eventually_gt_atTop (0:ℝ)] with X hX
     exact ⟨by positivity,le_rfl⟩
@@ -261,12 +262,12 @@ theorem typeI_error_rate_upper (j : ℕ) (α C : ℝ) (hC : 0≤C) :
     ring
   have hw0 : 0≤w := sub_nonneg.mpr (log_first_scale_le X hX)
   have hw' : w≤2*T := by rw [hw]; linarith [Real.log_le_self hT0.le]
-  have hp : A^(1/2-2*(j:ℝ)*α)≤exp(e*T) := by
+  have hp : A^(1/2-2*(j:ℝ)*α)≤exp (e*T) := by
     calc
       _ ≤ A^e := Real.rpow_le_rpow_of_exponent_le hA1 (le_max_right _ _)
       _ ≤ X^e := Real.rpow_le_rpow hA0.le hAX he
       _ = _ := by rw [Real.rpow_def_of_pos hX0]; congr 1 <;> ring
-  have hE : typeIErrorPrice j α C X≤(4*C*T^2)*exp(e*T) := by
+  have hE : typeIErrorPrice j α C X≤(4*C*T^2)*exp (e*T) := by
     change C*(1+T)*w*A^(1/2-2*(j:ℝ)*α)≤_
     have h1 : C*(1+T)*w≤4*C*T^2 := by
       calc
@@ -277,12 +278,12 @@ theorem typeI_error_rate_upper (j : ℕ) (α C : ℝ) (hC : 0≤C) :
   have hE0 : 0≤typeIErrorPrice j α C X := by
     change 0≤C*(1+T)*w*A^(1/2-2*(j:ℝ)*α)
     positivity
-  have hexp : 1≤exp(e*T) := Real.one_le_exp_iff.mpr (by positivity)
+  have hexp : 1≤exp (e*T) := Real.one_le_exp_iff.mpr (by positivity)
   have hlog := Real.log_le_log (by linarith : 0<1+typeIErrorPrice j α C X)
-    (show 1+typeIErrorPrice j α C X≤(1+4*C*T^2)*exp(e*T) by
+    (show 1+typeIErrorPrice j α C X≤(1+4*C*T^2)*exp (e*T) by
       nlinarith only [hE,hexp])
   rw [Real.log_mul (by positivity : 1+4*C*T^2≠0) (Real.exp_ne_zero _),Real.log_exp] at hlog
-  have hsmall' : log(1+4*C*T^2)<ε*T := (div_lt_iff₀ hT0).mp hsmall
+  have hsmall' : log (1+4*C*T^2)<ε*T := (div_lt_iff₀ hT0).mp hsmall
   exact (div_le_iff₀ hT0).mpr (by linarith only [hlog,hsmall'])
 
 end Zeta23.Step4Compression.Native.S5

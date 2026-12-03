@@ -69,7 +69,7 @@ theorem finite_green_source_eval (j : ℕ) (hj : 1≤j) (S : Finset ℕ)
   rw [hh]
 
 def literalRampBackground (t : ℝ) : ℝ :=
-  (1+Real.eulerMascheroniConstant-t)*exp(t/2)
+  (1+Real.eulerMascheroniConstant-t)*exp (t/2)
 
 theorem literal_ramp_background_legal : background 1 literalRampBackground := by
   refine ⟨Polynomial.C (1+Real.eulerMascheroniConstant)-Polynomial.X,0,?_,by simp,?_⟩
@@ -81,7 +81,7 @@ theorem literal_ramp_background_legal : background 1 literalRampBackground := by
 /-- All entering atoms in the normalized ramp use a fixed finite horizon.
 Additional terms vanish by causality, including the inclusive seam. -/
 theorem normalized_ramp_fixed_green_history (u T : ℝ) (hu : u≤T) :
-    exp(-u/2)*literalG(exp u) =
+    exp (-u/2)*literalG (exp u) =
       (∑ n ∈ Icc 1 (Nat.floor (exp T)),
         nativePrimeCoefficient n*green 1 (u-log n)) + literalRampBackground u := by
   rw [normalized_ramp_eq_green_sum]
@@ -108,26 +108,26 @@ integrability assumption on either history or Green tail. -/
 theorem native_field_eq_ramp_convolution (t : ℝ) :
     primeFieldFamily 0 t =
       ∫ v : ℝ,sourceOrderFamily 1 v *
-        (exp (-(t-v)/2)*literalG (exp(t-v))) := by
+        (exp (-(t-v)/2)*literalG (exp (t-v))) := by
   let S := Icc 1 (nativeHistoryCutoff UniversalSinc.fixedScale t)
   have hfin := finite_green_source_eval 1 le_rfl S nativePrimeCoefficient t
-  have hbi : Integrable (fun v : ℝ=>sourceOrderFamily 1 v*literalRampBackground(t-v)) :=
+  have hbi : Integrable (fun v : ℝ=>sourceOrderFamily 1 v*literalRampBackground (t-v)) :=
     ((sourceFamily_contDiff 1).continuous.mul
       ((background_continuous literal_ramp_background_legal).comp
         (continuous_const.sub continuous_id))).integrable_of_hasCompactSupport
       (sourceFamily_hasCompactSupport 1).mul_right
   have he : (fun v : ℝ=>sourceOrderFamily 1 v*
-      (exp(-(t-v)/2)*literalG(exp(t-v)))) =
+      (exp (-(t-v)/2)*literalG (exp (t-v)))) =
       fun v : ℝ=>sourceOrderFamily 1 v*
         (∑ n ∈ S,nativePrimeCoefficient n*green 1 (t-v-log n))+
-        sourceOrderFamily 1 v*literalRampBackground(t-v) := by
+        sourceOrderFamily 1 v*literalRampBackground (t-v) := by
     funext v
     by_cases hv : v∈Set.Icc (-UniversalSinc.fixedScale) UniversalSinc.fixedScale
     · have hT : t-v≤t+UniversalSinc.fixedScale := by linarith [hv.1]
       rw [normalized_ramp_fixed_green_history (t-v) _ hT]
       change sourceOrderFamily 1 v *
           ((∑ n ∈ S,nativePrimeCoefficient n*green 1 (t-v-log n))+
-          literalRampBackground(t-v))=_
+          literalRampBackground (t-v))=_
       ring
     · simp [sourceFamily_supported 1 v hv]
   rw [he,integral_add hfin.1 hbi,hfin.2,
