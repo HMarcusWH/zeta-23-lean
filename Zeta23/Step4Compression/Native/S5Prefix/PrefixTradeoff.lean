@@ -15,7 +15,7 @@ theorem typeI_cutoff_exponent_tradeoff (j : ℕ) (α : ℝ)
       (∀ X : ℝ,admissibleX X→0≤typeIErrorPrice j α C X ∧
         |localQuotient j X-longQuotient j α X|≤typeIErrorPrice j α C X) ∧
       ∀ ε>0,∀ᶠ X : ℝ in atTop,
-        log(1+typeIErrorPrice j α C X)/log X≤max 0 (1/2-2*(j:ℝ)*α)+ε := by
+        log (1+typeIErrorPrice j α C X)/log X≤max 0 (1/2-2*(j:ℝ)*α)+ε := by
   obtain ⟨C,hC,h⟩ := typeI_quotient_error j α hj hα hα1
   exact ⟨C,hC,h,typeI_error_rate_upper j α C hC⟩
 
