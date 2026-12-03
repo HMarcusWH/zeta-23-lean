@@ -39,7 +39,7 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
     have hh := mul_le_mul_of_nonneg_right hm' (Nat.cast_nonneg k : (0:ℝ)≤k)
     nlinarith only [hh,hprod,hN,he]
   have hrow (m : ℕ) (hm : m∈R) :
-      Icc 1 (N/m) = C.filter (fun k=>m*k≤N) := by
+      Finset.Icc 1 (N/m) = C.filter (fun k=>m*k≤N) := by
     have hm0 : 0 < m := by have := (Finset.mem_Icc.mp hm).1; omega
     ext k
     simp only [C,Finset.mem_filter,Finset.mem_Icc]
@@ -53,13 +53,13 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
       exact ⟨⟨hk,hkN.trans (le_max_left _ _)⟩,hp⟩
     · rintro ⟨⟨hk,_⟩,hp⟩
       exact ⟨hk,(Nat.le_div_iff_mul_le hm0).mpr (by simpa [Nat.mul_comm] using hp)⟩
-  have hcol (k : ℕ) (hk : k∈Icc 2 K) :
+  have hcol (k : ℕ) (hk : k∈Finset.Icc 2 K) :
       R.filter (fun m=>m*k≤N ∧ A<((m*k:ℕ):ℝ)) =
-        Icc (Nat.floor (lowerCutoff α X k)+1) (Nat.floor (exp t/k)) := by
+        Finset.Icc (Nat.floor (lowerCutoff α X k)+1) (Nat.floor (exp t/k)) := by
     have hk0 : 0<k := by have := (Finset.mem_Icc.mp hk).1; omega
     have hkR : 0<(k:ℝ) := by exact_mod_cast hk0
     ext m
-    simp only [Finset.mem_filter,Finset.mem_Icc]
+    simp only [R,Finset.mem_filter,Finset.mem_Icc]
     constructor
     · rintro ⟨⟨hm,hmu⟩,hp,hA⟩
       have hm0 : 0 < m := by omega
@@ -115,8 +115,8 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
           have hk1 : k=1 := by
             by_contra hn
             exact hnot (Finset.mem_Icc.mpr ⟨by omega,hkK⟩)
-          simp [hp,hk1,F]
-        · simp [hp]
+          simp [hk1,F]
+        · rw [if_neg hp]
     _ = _ := by
       apply Finset.sum_congr rfl
       intro k hk
@@ -213,11 +213,13 @@ theorem actual_cofactor_abel_bound (j : ℕ) (α X t : ℝ) (k : ℕ)
   by_cases hlu : l≤u
   · let n := u-l
     let a (i : ℕ) := (ArithmeticFunction.moebius (l+i):ℝ)
-    let v (i : ℕ) := green j (t-log (((l+i)*k:ℕ):ℝ))/sqrt (l+i)
+    let v (i : ℕ) := green j (t-log (((l+i)*k:ℕ):ℝ))/sqrt ((l+i:ℕ):ℝ)
     have hshift : (∑ m ∈ Icc l u,(ArithmeticFunction.moebius m:ℝ)*
         (green j (t-log ((m*k:ℕ):ℝ))/sqrt m))=∑ i ∈ Finset.range (n+1),a i*v i := by
       symm
-      exact sum_interval_shift _ l u hlu
+      exact sum_interval_shift
+        (fun m => (ArithmeticFunction.moebius m:ℝ) *
+          (green j (t-log ((m*k:ℕ):ℝ))/sqrt m)) l u hlu
     rw [hshift]
     have hv (i : ℕ) : 0≤v i := div_nonneg (hgreen _) (sqrt_nonneg _)
     have hvm (i : ℕ) (_hi : i<n) : v (i+1)≤v i := by
@@ -229,7 +231,7 @@ theorem actual_cofactor_abel_bound (j : ℕ) (α X t : ℝ) (k : ℕ)
       have hh := hmono (sub_le_sub_left (Real.log_le_log hp hp') t)
       dsimp [v]
       calc
-        _ ≤ green j (t-log (((l+i)*k:ℕ):ℝ))/sqrt (l+(i+1)) :=
+        _ ≤ green j (t-log (((l+i)*k:ℕ):ℝ))/sqrt ((l+(i+1):ℕ):ℝ) :=
           div_le_div_of_nonneg_right hh (sqrt_nonneg _)
         _ ≤ _ := div_le_div_of_nonneg_left (hgreen _) (sqrt_pos.2 hmR)
           (Real.sqrt_le_sqrt (by exact_mod_cast (show l+i≤l+(i+1) by omega)))
@@ -242,7 +244,7 @@ theorem actual_cofactor_abel_bound (j : ℕ) (α X t : ℝ) (k : ℕ)
         have heL : L≤e := hl.le.trans (by exact_mod_cast he)
         have hU : (u:ℝ)≤exp t/k := Nat.floor_le (by positivity)
         have heX : (e:ℝ)≤X/k := calc
-          _ ≤ u := by exact_mod_cast heu
+          _ ≤ (u:ℝ) := by exact_mod_cast heu
           _ ≤ exp t/k := hU
           _ ≤ X/k := div_le_div_of_nonneg_right
             (by simpa [Real.exp_log hX0] using Real.exp_le_exp.mpr ht.2) hk0.le
@@ -262,14 +264,13 @@ theorem actual_cofactor_abel_bound (j : ℕ) (α X t : ℝ) (k : ℕ)
       linarith [ht.2]
     have hv0 : v 0≤green j w/sqrt L := by
       dsimp [v]
-      simp only [Nat.add_zero]
       exact (div_le_div_of_nonneg_right hg (sqrt_nonneg _)).trans
         (div_le_div_of_nonneg_left (hgreen _) (sqrt_pos.2 hL) (sqrt_le_sqrt hl.le))
     calc
       _ ≤ B*v 0 := hab
       _ ≤ B*(green j w/sqrt L) := mul_le_mul_of_nonneg_left hv0 hB
       _ = _ := by ring
-  · have hempty : Icc l u=∅ := by
+  · have hempty : Finset.Icc l u=∅ := by
       apply Finset.eq_empty_iff_forall_notMem.mpr
       intro m hm
       exact hlu ((Finset.mem_Icc.mp hm).1.trans (Finset.mem_Icc.mp hm).2)

@@ -219,21 +219,25 @@ theorem coverage_of_block_tail_count
   let bad (b : Fin r) (i : Fin (m b)) : Prop := «λs» b i<(d b:ℝ)*μ
   have hbad (a : (Σ b : Fin r,Fin (d b) × Fin (m b))) :
       v (e a) < μ ↔ bad a.1 a.2.2 := by
-    simp only [v,e.symm_apply_apply,bad]
+    have hv_e : v (e a) = «λs» a.1 a.2.2/(d a.1:ℝ) :=
+      congrArg (fun z : (Σ b : Fin r,Fin (d b) × Fin (m b)) =>
+        «λs» z.1 z.2.2/(d z.1:ℝ)) (e.symm_apply_apply a)
+    rw [hv_e]
+    unfold bad
     rw [div_lt_iff₀ (by exact_mod_cast hd a.1),mul_comm]
-  let E : {i : Fin D // v i<μ} ≃
+  let toSource : {a : (Σ b : Fin r,Fin (d b) × Fin (m b)) // bad a.1 a.2.2} ≃
+      {i : Fin D // v i<μ} := Equiv.subtypeEquiv e fun a => (hbad a).symm
+  let splitBad : {a : (Σ b : Fin r,Fin (d b) × Fin (m b)) // bad a.1 a.2.2} ≃
       (Σ b : Fin r,Fin (d b) × {i : Fin (m b) // bad b i}) :=
-    { toFun := fun i => ⟨(e.symm i.1).1,((e.symm i.1).2.1,
-        ⟨(e.symm i.1).2.2,(hbad (e.symm i.1)).mp (by simpa using i.2)⟩)⟩
-      invFun := fun a => ⟨e ⟨a.1,(a.2.1,a.2.2.1)⟩,
-        (hbad ⟨a.1,(a.2.1,a.2.2.1)⟩).mpr a.2.2.2⟩
+    { toFun := fun a => ⟨a.1.1,(a.1.2.1,⟨a.1.2.2,a.2⟩)⟩
+      invFun := fun a => ⟨⟨a.1,(a.2.1,a.2.2.1)⟩,a.2.2.2⟩
       left_inv := by
-        intro i
-        apply Subtype.ext
-        simp
+        rintro ⟨⟨b,w,i⟩,hi⟩
+        rfl
       right_inv := by
         rintro ⟨b,w,i,hi⟩
-        simp }
+        rfl }
+  let E := toSource.symm.trans splitBad
   have hc := Fintype.card_congr E
   simp only [Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin,Fintype.card_subtype] at hc
   change (Finset.univ.filter (fun i : Fin D=>v i<μ)).card =
