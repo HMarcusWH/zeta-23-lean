@@ -1,0 +1,169 @@
+"""Exercise the rigid-type and exact-root axiom checks without the research corpus."""
+
+import argparse
+import json
+import pathlib
+import subprocess
+
+from intake_successor import MARKER, challenge
+from m36_policy import parse_axiom_report
+from replay_successor import select_scope
+
+
+ROOT = "ReplayFixture.root"
+REPORT = f"'{ROOT}'"
+OTHER_REPORT = "'ReplayFixture.other' does not depend on any axioms\n"
+POSITIVE_FIXTURE = """import Lean
+
+namespace ReplayFixture
+
+def expected.{u} : Prop := ∀ α : Type u, α → True
+theorem root.{u} : ∀ α : Type u, α → True := fun _ _ => True.intro
+
+def expectedClassical.{u} : Prop := ∀ α : Type u, Nonempty α → Nonempty α
+theorem classical.{u} : ∀ α : Type u, Nonempty α → Nonempty α :=
+  fun _ h => ⟨Classical.choice h⟩
+
+axiom untrusted : True
+def expectedTrust : Prop := True
+theorem outsideAllowlist : True := untrusted
+
+end ReplayFixture
+"""
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def test_reports():
+    cases = (
+        (f"{REPORT} does not depend on any axioms\n", []),
+        (
+            f"{REPORT} depends on axioms: [propext,\r\n Classical.choice.{{u}}, Quot.sound.{{u_1}}]\r\n",
+            ["Classical.choice", "Quot.sound", "propext"],
+        ),
+        (OTHER_REPORT + f"{REPORT} depends on axioms: [Quot.sound]\n", ["Quot.sound"]),
+        (OTHER_REPORT, None),
+        (f"'{ROOT}Suffix' does not depend on any axioms\n", None),
+        (OTHER_REPORT + f"{REPORT} depends on axioms: [ReplayFixture.untrusted]\n", None),
+        (f"{REPORT} depends on axioms: [sorryAx]\n" + OTHER_REPORT, None),
+        (f"{REPORT} depends on axioms: [propext,\n" + OTHER_REPORT, None),
+        (f"{REPORT} depends on axioms: [propext]\n{REPORT} does not depend on any axioms\n", None),
+        (f"{REPORT} depends on axioms: [Classical.choice, Classical.choice.{{u}}]\n", None),
+        (f"{REPORT} depends on axioms: [Quot.sound.{{u}}.extra]\n", None),
+        (f"{REPORT} depends on axioms: [propext] extra text\n", None),
+    )
+    for report, expected in cases:
+        require(parse_axiom_report(ROOT, report) == expected, repr(report))
+    require(challenge(ROOT, "ReplayFixture.expected").count(MARKER) == 1, "unique marker")
+    return len(cases) + 1
+
+
+def test_scope_denominators(directory):
+    def read(name):
+        return json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+
+    candidates = read("CANDIDATES")
+    extension = read("RESEARCH_EXTENSION_CONTRACTS")
+    intake = read("M15_M22_INTAKE")
+    registry = read("CONTRACTS")
+    expected = (
+        ("generic", "original", 42, 0),
+        ("native", "original", 70, 5),
+        ("compact", "original", 56, 22),
+        ("calibration", "original", 1, 0),
+        ("generic", "continuation", 11, 0),
+        ("compact", "continuation", 12, 0),
+        ("compact", "continuation-attributed", 2, 0),
+        ("compact", "continuation-intake-core", 46, 0),
+        ("compact", "continuation-intake-attributed", 10, 0),
+        ("compact", "continuation-intake-population", 3, 0),
+    )
+    for epoch, scope, root_count, definition_count in expected:
+        roots, fragments, definitions = select_scope(candidates, extension, intake, registry, epoch, scope)
+        require((len(roots), len(fragments), len(definitions)) == (root_count, 0, definition_count),
+                f"unexpected denominators for {epoch}/{scope}")
+
+    def rejected(candidates, intake, registry, epoch, scope, message):
+        try:
+            select_scope(candidates, extension, intake, registry, epoch, scope)
+        except ValueError as exc:
+            require(message in str(exc), str(exc))
+        else:
+            raise ValueError(f"{epoch}/{scope} accepted invalid data")
+
+    rejected(candidates, intake, registry, "native", "continuation-attributed", "unsupported")
+    bad_candidates = {**candidates, "units": [
+        *candidates["units"], next(r for r in candidates["units"] if r["epoch"] == "generic"),
+    ]}
+    rejected(bad_candidates, intake, registry, "generic", "original", "root denominator")
+    stale_intake = {**intake, "compile_only_fragments": [
+        *intake["compile_only_fragments"], {"root": "Unreviewed.fragment"},
+    ]}
+    rejected(candidates, stale_intake, registry, "compact", "continuation", "unupgraded fragment")
+    bad_registry = {**registry, "units": [
+        u for u in registry["units"] if u["implementation_status"] != "TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED"
+    ]}
+    rejected(candidates, intake, bad_registry, "compact", "original", "definition denominator")
+    return len(expected) + 4
+
+
+def run_lean(lean, source):
+    return subprocess.run(
+        [lean, "--stdin"],
+        input=source,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+        timeout=120,
+    )
+
+
+def test_stock_lean(lean):
+    accepted = (
+        (ROOT, "ReplayFixture.expected", []),
+        ("ReplayFixture.classical", "ReplayFixture.expectedClassical", ["Classical.choice"]),
+        ("ReplayFixture.outsideAllowlist", "ReplayFixture.expectedTrust", None),
+    )
+    positive = POSITIVE_FIXTURE + "".join(
+        f"example : {expected} := @{root}\n"
+        + challenge(root, expected)
+        + f"set_option pp.universes false\n#print axioms {root}\n"
+        for root, expected, _ in accepted
+    )
+    done = run_lean(lean, positive)
+    require(done.returncode == 0, done.stdout)
+    require(done.stdout.count(MARKER) == len(accepted), done.stdout)
+    require("'ReplayFixture.outsideAllowlist' depends on axioms:" in done.stdout, done.stdout)
+    for root, _, axioms in accepted:
+        require(parse_axiom_report(root, done.stdout) == axioms, done.stdout)
+
+    negative = POSITIVE_FIXTURE + """namespace ReplayFixture
+def wrongType.{u} : Prop := ∀ α : Type u, α → False
+def wrongArity : Prop := ∀ α : Type, α → True
+end ReplayFixture
+example : ReplayFixture.wrongArity := @ReplayFixture.root
+""" + challenge(ROOT, "ReplayFixture.wrongType") + challenge(ROOT, "ReplayFixture.wrongArity")
+    done = run_lean(lean, negative)
+    require(done.returncode != 0, done.stdout)
+    require(MARKER not in done.stdout, done.stdout)
+    require("M27 exact elaborated type mismatch" in done.stdout, done.stdout)
+    require("M27 rigid universe arity mismatch" in done.stdout, done.stdout)
+    return len(accepted) + 2
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--lean", help="path to a pinned Lean executable for the smoke checks")
+    cli.add_argument("--registry-dir", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parent)
+    args = cli.parse_args()
+    print(json.dumps({
+        "status": "PASS",
+        "parser_and_generator_checks": test_reports(),
+        "scope_checks": test_scope_denominators(args.registry_dir),
+        "stock_lean_checks": test_stock_lean(args.lean) if args.lean else 0,
+        "proof_authority": False,
+    }, sort_keys=True))

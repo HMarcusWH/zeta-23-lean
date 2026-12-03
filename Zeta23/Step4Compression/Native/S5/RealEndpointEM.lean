@@ -37,8 +37,7 @@ private theorem cellBernoulli_continuous (k n : ℕ) : Continuous (cellBernoulli
 
 @[simp] theorem normalizedBernoulli_one_nat (n : ℕ) :
     normalizedBernoulli 1 (n:ℝ)= -(1/2:ℝ) := by
-  simp [normalizedBernoulli,Polynomial.bernoulli_one,Int.fract]
-  norm_num
+  simp [normalizedBernoulli, Polynomial.bernoulli_one, Int.fract]
 
 private theorem bernoulliBase_endpoint (k : ℕ) :
     bernoulliBase (k+1) 1=bernoulliBase (k+1) 0+(if k=0 then 1 else 0) := by
@@ -60,23 +59,24 @@ private theorem cellBernoulli_derivative (k n : ℕ) (x : ℝ) :
   let q := (Polynomial.bernoulli k).map (algebraMap ℚ ℝ)
   have he : p.derivative=Polynomial.C ((k:ℝ)+1)*q := by
     simp [p,q,Polynomial.derivative_map,Polynomial.derivative_bernoulli_add_one,
-      Nat.cast_succ,Polynomial.natCast_eq_C]
+      Nat.cast_succ, ← Polynomial.C_eq_natCast]
   have hd := ((p.hasDerivAt (x-(n:ℝ))).comp x
     ((hasDerivAt_id x).sub (hasDerivAt_const x (n:ℝ)))).div_const
       (((k+1).factorial:ℕ):ℝ)
-  convert hd using 1
-  · rfl
-  · rw [he,Polynomial.eval_mul,Polynomial.eval_C]
-    simp only [id_eq,sub_zero,mul_one,cellBernoulli,bernoulliBase,Nat.factorial_succ,
-      Nat.cast_mul,Nat.cast_succ,q]
-    field_simp [show (k.factorial:ℝ)≠0 by positivity,
-      show (k:ℝ)+1≠0 by positivity] <;> ring
+  refine hd.congr_deriv ?_
+  simp only [id_eq, sub_zero, mul_one]
+  rw [he, Polynomial.eval_mul, Polynomial.eval_C]
+  simp only [cellBernoulli, bernoulliBase, Nat.factorial_succ, Nat.cast_mul,
+    Nat.cast_succ, q]
+  field_simp [show (k.factorial : ℝ) ≠ 0 by positivity,
+    show (k : ℝ) + 1 ≠ 0 by positivity] <;> ring
 
 private theorem cell_eq_periodic (k n : ℕ) (x : ℝ)
     (hx : x∈Ico (n:ℝ) ((n:ℝ)+1)) :
     cellBernoulli k n x=normalizedBernoulli k x := by
-  have hf : Int.floor x=(n:ℤ) := Int.floor_eq_iff.mpr (by
-    simpa only [Int.cast_natCast] using hx)
+  have hf : Int.floor x = (n : ℤ) := Int.floor_eq_iff.mpr
+    ⟨by simpa only [Int.cast_natCast] using hx.1,
+     by simpa only [Int.cast_natCast] using hx.2⟩
   simp [cellBernoulli,bernoulliBase,normalizedBernoulli,Int.fract,hf]
 
 /-- At the right endpoint, only B1 jumps; all higher Bernoulli weights
@@ -106,14 +106,16 @@ private theorem periodic_cell_integrable (k n : ℕ) (b : ℝ) (g : ℝ→ℝ)
     (hn : (n:ℝ)≤b) (hb : b≤(n:ℝ)+1)
     (hg : ContinuousOn g (Icc (n:ℝ) b)) :
     IntervalIntegrable (fun x=>normalizedBernoulli k x*g x) volume n b := by
-  apply (intervalIntegrable_iff_integrableOn_Icc_of_le hn).2
-  apply integrableOn_Icc_iff_integrableOn_Ico.mpr
-  have hi : IntegrableOn (fun x=>cellBernoulli k n x*g x) (Icc (n:ℝ) b) :=
+  apply (intervalIntegrable_iff_integrableOn_Ico_of_le hn).2
+  have hi : IntegrableOn (fun x => cellBernoulli k n x * g x) (Icc (n : ℝ) b) :=
     ((cellBernoulli_continuous k n).continuousOn.mul hg).integrableOn_compact
       isCompact_Icc
-  apply (integrableOn_Icc_iff_integrableOn_Ico.mp hi).congr_fun _ measurableSet_Ico
+  have hcell := (intervalIntegrable_iff_integrableOn_Icc_of_le hn).2 hi
+  refine ((intervalIntegrable_iff_integrableOn_Ico_of_le hn).1 hcell).congr_fun ?_
+    measurableSet_Ico
   intro x hx
-  rw [cell_eq_periodic k n x ⟨hx.1,hx.2.trans_le hb⟩]
+  change cellBernoulli k n x * g x = normalizedBernoulli k x * g x
+  rw [cell_eq_periodic k n x ⟨hx.1, hx.2.trans_le hb⟩]
 
 private theorem periodic_cell_integral_eq (k n : ℕ) (b : ℝ) (g : ℝ→ℝ)
     (hn : (n:ℝ)≤b) (hb : b≤(n:ℝ)+1) :
@@ -121,7 +123,8 @@ private theorem periodic_cell_integral_eq (k n : ℕ) (b : ℝ) (g : ℝ→ℝ)
       ∫ x in (n:ℝ)..b,cellBernoulli k n x*g x := by
   apply intervalIntegral.integral_congr_Ioo_of_le hn
   intro x hx
-  rw [cell_eq_periodic k n x ⟨hx.1.le,hx.2.trans_le hb⟩]
+  change normalizedBernoulli k x * g x = cellBernoulli k n x * g x
+  rw [cell_eq_periodic k n x ⟨hx.1.le, hx.2.trans_le hb⟩]
 
 /-- Bounded-cell integration by parts with the genuine right-value seam.
 A jump term is paid only for k=0 (primitive B1). -/
@@ -149,7 +152,7 @@ private theorem periodic_cell_ibp (k n : ℕ) (b : ℝ) (f g : ℝ→ℝ)
 
 private theorem sum_Icc_insert_top (f : ℕ→ℝ) (l n : ℕ) (h : l≤n+1) :
     (∑ i ∈ Finset.Icc l (n+1),f i)=
-      (∑ i ∈ Finset.Icc l n,f i)+f(n+1) := by
+      (∑ i ∈ Finset.Icc l n,f i)+f (n+1) := by
   classical
   have he : Finset.Icc l (n+1)=insert (n+1) (Finset.Icc l n) := by
     ext x
@@ -185,7 +188,7 @@ private theorem real_endpoint_telescope (A B C J : ℝ→ℝ) (z : ℝ)
       have hnz : ((m+1:ℕ):ℝ)≤z := by
         have hcast : ((m+1:ℕ):ℝ)≤((m+1+1:ℕ):ℝ) := by exact_mod_cast (show m+1≤m+1+1 by omega)
         exact hcast.trans hmz
-      obtain ⟨ha,hc,he⟩ := ih hnz
+      obtain ⟨ha,hc,he⟩ := ih (by omega) hnz
       have hn1 : ((m+1+1:ℕ):ℝ)=((m+1:ℕ):ℝ)+1 := by push_cast; ring
       obtain ⟨ha',hc',he'⟩ := hcell (m+1) (by omega) hnz
         ((m+1+1:ℕ):ℝ) (by rw [hn1]; linarith) hn1.le hmz
@@ -240,17 +243,17 @@ theorem periodic_bernoulli_ibp (k : ℕ) (z : ℝ) (f g : ℝ→ℝ) (hz : 1≤z
 
 /-- Exact Euler–Maclaurin on a real endpoint for every positive order.
 The finite derivative chain is the actual closed-interval smoothness
-data: F 0 is f, F(k+1) differentiates F k on the interior, and every jet
+data: F 0 is f, F (k+1) differentiates F k on the interior, and every jet
 through m is continuous to both endpoints. No derivative of floor is taken.
 Even order 2j gives the required negative remainder sign. -/
 theorem em_real_endpoint (m : ℕ) (z : ℝ) (F : ℕ→ℝ→ℝ)
     (hm : 1≤m) (hz : 1≤z)
     (hc : ∀ k≤m,ContinuousOn (F k) (Icc 1 z))
-    (hd : ∀ k<m,∀ x∈Ioo 1 z,HasDerivAt (F k) (F(k+1) x) x) :
+    (hd : ∀ k<m,∀ x∈Ioo 1 z,HasDerivAt (F k) (F (k+1) x) x) :
     (∑ k ∈ Finset.Icc 1 (Nat.floor z),F 0 k)=
       (∫ x in (1:ℝ)..z,F 0 x)+F 0 1+
       (∑ k ∈ Finset.Icc 1 m,(-1:ℝ)^k*
-        (normalizedBernoulli k z*F(k-1) z-normalizedBernoulli k 1*F(k-1) 1))+
+        (normalizedBernoulli k z*F (k-1) z-normalizedBernoulli k 1*F (k-1) 1))+
       (-1:ℝ)^(m+1)*(∫ x in (1:ℝ)..z,normalizedBernoulli m x*F m x) := by
   induction m with
   | zero => omega
@@ -272,7 +275,7 @@ theorem em_real_endpoint (m : ℕ) (z : ℝ) (F : ℕ→ℝ→ℝ)
     · have hm' : 1≤m := by omega
       have hp := ih hm' (fun k hk=>hc k (by omega))
         (fun k hk=>hd k (by omega))
-      have hI := periodic_bernoulli_ibp m z (F m) (F(m+1)) hz
+      have hI := periodic_bernoulli_ibp m z (F m) (F (m+1)) hz
         (hc m (by omega)) (hc (m+1) le_rfl) (hd m (by omega))
       simp only [h,if_false,Finset.sum_const_zero,add_zero] at hI
       rw [hp,hI,sum_Icc_insert_top _ 1 m (by omega)]

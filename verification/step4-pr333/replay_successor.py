@@ -1,0 +1,341 @@
+"""Replay the preserved Step 4 scopes at one successor head, provisionally."""
+
+import argparse
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+
+from intake_gate import permitted as intake_permitted
+from intake_successor import MARKER, challenge
+from m36_policy import parse_axiom_report, require
+from m37_policy import check_lexical
+
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+PREFIX = "verification/step4-pr333/"
+M37_HEAD = "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4"
+M39_HEAD = "c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+EXPECTED_FREEZE_ENV = "STEP4_SUCCESSOR_EXPECTED_FREEZE"
+SLOW_ORDER_EXPECTED = "SlowOrderExpected"
+SLOW_ORDER_FREEZE = "ac1f14e833d7067f0b1ebb78a238163023cd94d4"
+SLOW_ORDER_BLOB = "3a634d52b8d365db7c8c015c9e369da9e0fa2f18"
+CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
+COMPACT_EPOCHS = {"compact", "calibration"}
+ROOT_COUNTS = {
+    ("generic", "original"): 42,
+    ("native", "original"): 70,
+    ("compact", "original"): 56,
+    ("calibration", "original"): 1,
+    ("generic", "continuation"): 11,
+    ("compact", "continuation"): 12,
+    ("compact", "continuation-attributed"): 2,
+    ("compact", "continuation-intake-core"): 46,
+    ("compact", "continuation-intake-attributed"): 10,
+    ("compact", "continuation-intake-population"): 3,
+}
+DEFINITION_COUNTS = {("native", "original"): 5, ("compact", "original"): 22}
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(REPO), *args])
+
+
+def revision(ref):
+    return git("rev-parse", ref).decode().strip()
+
+
+def frozen_json(commit, name):
+    return json.loads(git("show", f"{commit}:{PREFIX}{name}"))
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def expected_repo_path(name):
+    return f"{PREFIX}expected/{name}.lean"
+
+
+def expected_stage_path(name):
+    return f"Step4PR333Expected/{name}.lean"
+
+
+def expected_name(root):
+    return root["expected"].split(".")[1] + "Expected"
+
+
+def authenticate_expected_sources(initial, head, successor_freeze):
+    sources = initial.copy()
+    for historical_head, filename in (
+        (M37_HEAD, "M37_REPAIRS.json"),
+        (M39_HEAD, "M39_REPAIRS.json"),
+    ):
+        repairs = frozen_json(historical_head, filename)["expected_repairs"]
+        require(len(repairs) == 4, f"historical expected-source count at {historical_head}")
+        for name, repair in repairs.items():
+            path = expected_repo_path(name)
+            require(sources[name] == repair["old_freeze"], f"expected source chain for {name}")
+            require(revision(f"{sources[name]}:{path}") == repair["old_blob"], f"old blob for {name}")
+            freeze = repair["new_freeze"]
+            require(revision(f"{freeze}:{path}") == repair["new_blob"], f"new blob for {name}")
+            require(revision(f"{historical_head}:{path}") == repair["new_blob"], f"historical head blob for {name}")
+            sources[name] = freeze
+
+    require(successor_freeze == SLOW_ORDER_FREEZE, f"set {EXPECTED_FREEZE_ENV} to the exact freeze commit")
+    require(revision(f"{successor_freeze}^{{commit}}") == successor_freeze, "expected-source freeze must be a commit")
+    require(git("rev-list", "--parents", "-n", "1", successor_freeze).decode().split() ==
+            [successor_freeze, M39_HEAD], "expected-source freeze must directly succeed M39")
+    require(git("merge-base", successor_freeze, head).decode().strip() == successor_freeze, "freeze must be in successor ancestry")
+    path = expected_repo_path(SLOW_ORDER_EXPECTED)
+    require(git("diff", "--name-status", "--no-renames", M39_HEAD, successor_freeze).decode().splitlines() ==
+            [f"M\t{path}"], "unexpected changes in SlowOrderExpected freeze")
+    require(revision(f"{sources[SLOW_ORDER_EXPECTED]}:{path}") == revision(f"{M39_HEAD}:{path}"), "historical SlowOrderExpected blob")
+    require(revision(f"{successor_freeze}:{path}") == SLOW_ORDER_BLOB, "SlowOrderExpected freeze blob")
+    check_lexical(git("show", f"{M39_HEAD}:{path}").decode("utf-8"),
+                  git("show", f"{successor_freeze}:{path}").decode("utf-8"))
+    sources[SLOW_ORDER_EXPECTED] = successor_freeze
+    for name, freeze in sources.items():
+        path = expected_repo_path(name)
+        require(revision(f"{head}:{path}") == revision(f"{freeze}:{path}"), f"unexpected expected-source blob for {name}")
+    return sources
+
+
+def select_scope(candidates, extension, intake, registry, epoch, scope):
+    key = (epoch, scope)
+    require(key in ROOT_COUNTS, "unsupported epoch and scope")
+    declarations = candidates["units"] + candidates["partial_receivers"] + candidates["helper_checks"] + extension["roots"]
+    roots = [r for r in declarations if r["epoch"] == epoch and r.get("replay_scope", "original") == scope]
+    root_names = {r["root"] for r in roots}
+    require(len(roots) == len(root_names) == ROOT_COUNTS[key], "replay root denominator")
+    require(all(r["proof_authority"] is False for r in roots), "unexpected root authority")
+
+    fragments = []
+    if key == ("compact", "continuation"):
+        fragments = [r for r in intake["compile_only_fragments"] if r["root"] not in root_names]
+    require(not fragments, "unexpected unupgraded fragment at the preserved pin")
+
+    targets = [
+        unit for unit in registry["units"]
+        if scope == "original"
+        and unit["implementation_status"] == "TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED"
+        and epoch == ("native" if "/Native/" in unit["target_definition_file"] else "compact")
+    ]
+    require(len(targets) == DEFINITION_COUNTS.get(key, 0), "replay definition denominator")
+    return roots, fragments, targets
+
+
+def tracked_inventory(stage):
+    return {
+        p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in stage.rglob("*.lean")
+        if ".lake" not in p.relative_to(stage).parts
+    }
+
+
+def materialize(source, destination):
+    require(not destination.exists(), f"overwrites staged source: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(source)
+
+
+def module(path):
+    return path.removesuffix(".lean").replace("/", ".")
+
+
+def parse_report(check, out, root):
+    return parse_axiom_report(root, (out / f"{check.stem}.log").read_text(encoding="utf-8"))
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("epoch", choices=sorted({epoch for epoch, _ in ROOT_COUNTS}))
+    cli.add_argument("stage", type=pathlib.Path)
+    cli.add_argument("out", type=pathlib.Path)
+    cli.add_argument("mode", choices=("prepare", "replay"))
+    args = cli.parse_args()
+    epoch, stage, out = args.epoch, args.stage.resolve(), args.out.resolve()
+    scope = os.environ.get("STEP4_REPLAY_SCOPE", "original")
+    purpose = os.environ.get("STEP4_REPLAY_PURPOSE", "stock")
+    require((epoch, scope) in ROOT_COUNTS, "unsupported epoch and scope")
+    require(purpose in {"stock", "independent-repeat"}, "unsupported replay purpose")
+
+    head, tree = revision("HEAD"), revision("HEAD^{tree}")
+    freeze = os.environ.get(EXPECTED_FREEZE_ENV, "")
+    candidates = frozen_json(M39_HEAD, "CANDIDATES.json")
+    registry = frozen_json(M39_HEAD, "CONTRACTS.json")
+    lock = frozen_json(M39_HEAD, "SOURCE_LOCK.json")
+    extension = frozen_json(M39_HEAD, "RESEARCH_EXTENSION_CONTRACTS.json")
+    require(registry["claim"] == lock["claim"] == extension["claim"] == "RH_OPEN", "claim firewall")
+    intake = frozen_json(M39_HEAD, "M15_M22_INTAKE.json")
+    staged_intake = frozen_json(M39_HEAD, "M24_M26_INTAKE.json")
+    added = frozen_json(M39_HEAD, "ADDED_PATHS.json")
+    all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")}
+    roots, fragments, targets = select_scope(candidates, extension, intake, registry, epoch, scope)
+    expected_sources = authenticate_expected_sources(candidates["expected_type_sources"], head, freeze)
+    expected_files = sorted({expected_name(r) for r in roots})
+    context = {
+        "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
+        "expected_source_freeze": freeze,
+        "expected_type_sources": {name: expected_sources[name] for name in expected_files},
+    }
+    out.mkdir(parents=True, exist_ok=True)
+
+    def permitted(path):
+        return (epoch == "calibration" or path != CALIBRATION_FILE) and intake_permitted(path, scope, staged_intake)
+
+    if args.mode == "prepare":
+        if epoch in COMPACT_EPOCHS:
+            for path in sorted(p for p in all_new if permitted(p)):
+                materialize(git("show", f"{head}:{path}"), stage / path)
+        else:
+            stage_head = subprocess.check_output(["git", "-C", str(stage), "rev-parse", "HEAD"]).decode().strip()
+            require(stage_head == head, "host stage is not the successor checkout")
+        for name in expected_files:
+            materialize(git("show", f"{expected_sources[name]}:{expected_repo_path(name)}"),
+                        stage / expected_stage_path(name))
+        compiler = lock["compact" if epoch in COMPACT_EPOCHS else "host"]
+        require((stage / "lean-toolchain").read_text(encoding="utf-8").strip() == compiler["lean"], "compiler epoch")
+        manifest = json.loads((stage / "lake-manifest.json").read_text(encoding="utf-8"))
+        require([p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"] == [compiler["mathlib"]],
+                "mathlib epoch")
+        write_json(out / "successor-inputs.json", context)
+        write_json(out / "stage-inventory.json", tracked_inventory(stage))
+        return
+
+    require(json.loads((out / "successor-inputs.json").read_text(encoding="utf-8")) == context,
+            "replay inputs changed after preparation")
+    inventory = json.loads((out / "stage-inventory.json").read_text(encoding="utf-8"))
+    require(tracked_inventory(stage) == inventory, "stage mutated before compile")
+
+    def logrun(command, name):
+        path = out / f"{name}.log"
+        with path.open("wb") as stream:
+            run = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT, check=False)
+        if run.returncode:
+            print("FAILED", name, path.read_text(encoding="utf-8", errors="replace")[-6000:], flush=True)
+        return run.returncode == 0
+
+    require(logrun(["lean", "--version"], "lean-version"), "Lean unavailable")
+    finished = {}
+
+    def compile_one(path):
+        if path in finished:
+            return finished[path]
+        require(permitted(path), f"scope-excluded module: {path}")
+        source = stage / path
+        require(source.is_file(), f"missing source {path}")
+        imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$", source.read_text(encoding="utf-8"), re.M)
+        for imported in imports:
+            dep = imported.replace(".", "/") + ".lean"
+            require(permitted(dep), f"scope-excluded dependency: {dep}")
+            if dep in all_new or dep.startswith("Step4PR333Expected/"):
+                ok = compile_one(dep)
+            elif not imported.startswith(("Mathlib", "Lean", "Std", "Init")):
+                key = "@" + imported
+                if key not in finished:
+                    finished[key] = logrun(["lake", "build", imported], "dependency-" + imported)
+                ok = finished[key]
+            else:
+                continue
+            if not ok:
+                finished[path] = False
+                return False
+        obj = stage / ".lake/build/lib/lean" / pathlib.Path(path).with_suffix(".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        finished[path] = logrun(["lake", "env", "lean", "-o", str(obj), path], "module-" + module(path))
+        return finished[path]
+
+    expected_status = {name: compile_one(expected_stage_path(name)) for name in expected_files}
+    results = []
+    for r in roots:
+        name, root, source = expected_name(r), r["root"], r["file"]
+        candidate_ok = compile_one(source)
+        status = "BLOCKED_EXPECTED_TYPE"
+        if expected_status[name]:
+            status = "FAILED_CANDIDATE_BUILD"
+            if candidate_ok:
+                check = out / f"check-{root}.lean"
+                check.write_text(
+                    f"import Lean\nimport {module(expected_stage_path(name))}\nimport {module(source)}\n"
+                    f"set_option pp.universes true\n#check @{root}\nexample : {r['expected']} := @{root}\n"
+                    + challenge(root, r["expected"])
+                    + f"set_option pp.universes false\n#print axioms {root}\n",
+                    encoding="utf-8",
+                )
+                status = "FAILED_EXPECTED_OR_AXIOM"
+                if logrun(["lake", "env", "lean", str(check)], check.stem):
+                    txt = (out / f"{check.stem}.log").read_text(encoding="utf-8")
+                    if txt.count(MARKER) == 1 and parse_axiom_report(root, txt) is not None:
+                        status = "STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL"
+        results.append({
+            "unit": r.get("unit_id"), "extension_id": r.get("extension_id"),
+            "scope": r.get("scope"), "label": r.get("label"), "root": root, "owner": r["owner"],
+            "contract_match": r["status"] == "CANDIDATE_UNCOMPILED", "status": status,
+            "proof_authority": False, "expected_name": r["expected"],
+            "expected_provenance": r.get("expected_provenance"),
+            "expected_source_commit": expected_sources[name], "expected_build": expected_status[name],
+            "candidate_build": candidate_ok, "candidate_source_blob": revision(f"{head}:{source}"),
+            "exact_type_check": "PASS_PROVISIONAL" if status == "STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" else "NOT_QUALIFIED",
+        })
+
+    fragment_results = []
+    for r in fragments:
+        root, source = r["root"], r["file"]
+        status = "FAILED_FRAGMENT_MODULE"
+        if compile_one(source):
+            check = out / f"fragment-{root}.lean"
+            check.write_text(f"import {module(source)}\n#check @{root}\n"
+                             f"set_option pp.universes false\n#print axioms {root}\n", encoding="utf-8")
+            status = "FAILED_FRAGMENT_AXIOM_OR_NAME"
+            if logrun(["lake", "env", "lean", str(check)], check.stem) and parse_report(check, out, root) is not None:
+                status = "FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING"
+        fragment_results.append({"root": root, "status": status, "proof_authority": False})
+
+    target_results = []
+    for unit in targets:
+        source = unit["target_definition_file"]
+        status = "FAILED_DEFINITION_BUILD"
+        if compile_one(source):
+            check = out / ("definition-" + unit["unit_id"].replace(":", "_") + ".lean")
+            check.write_text(f"import {module(source)}\n#check @{unit['target_definition']}\n", encoding="utf-8")
+            if logrun(["lake", "env", "lean", str(check)], check.stem):
+                status = "DEFINITION_ELABORATED_NOT_PROOF"
+        target_results.append({"unit": unit["unit_id"], "status": status})
+
+    require(tracked_inventory(stage) == inventory, "stage mutated after compile")
+    qualification = "PROVISIONAL_REPLAY_ONLY"
+    if epoch == "calibration":
+        qualification = "HISTORICAL_CALIBRATION_ONLY"
+    elif scope in {"continuation-attributed", "continuation-intake-attributed"}:
+        qualification = "ATTRIBUTED_RECONSTRUCTION_PROVISIONAL"
+    report = {
+        **context, "campaign": "STEP4_SUCCESSOR_REPLAY", "rigid_expected_type": True,
+        "scope_denominator": len(roots), "definition_denominator": len(targets),
+        "independence": ("FRESH_REPEAT_ONLY_NOT_INDEPENDENT_QUALIFICATION"
+                         if purpose == "independent-repeat" else "STOCK_PROVISIONAL"),
+        "fragments": fragment_results, "expected": expected_status, "roots": results,
+        "definitions": target_results, "qualification": qualification,
+        "dependency_closure": "PENDING", "alternate_kernel": "PENDING", "proof_authority": False,
+    }
+    write_json(out / "replay.json", report)
+    units = {unit["unit_id"]: unit["owner"] for unit in targets}
+    for owner in sorted({r["owner"] for r in results}):
+        write_json(out / f"lane-{owner}.json", {
+            **report, "owner": owner, "roots": [r for r in results if r["owner"] == owner],
+            "definitions": [r for r in target_results if units[r["unit"]] == owner],
+        })
+    require(
+        all(expected_status.values())
+        and all(r["status"] == "STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" for r in results)
+        and all(r["status"] == "DEFINITION_ELABORATED_NOT_PROOF" for r in target_results)
+        and all(r["status"] == "FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING" for r in fragment_results),
+        "replay incomplete",
+    )
+
+
+if __name__ == "__main__":
+    main()

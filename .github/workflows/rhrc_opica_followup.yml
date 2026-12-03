@@ -331,6 +331,7 @@ jobs:
         with:
           python-version: '3.13.5'
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        id: followup_lean
         with:
           auto-config: false
           build: false
@@ -381,7 +382,7 @@ jobs:
           fi
           python -B "$FOLLOWUP/continuation/2026-10-22/run_candidate_checks.py" --lake lake --output-dir /tmp/opica-current-candidates/narrow
       - name: W01 same-output word/jet compiler and standard-axiom check (narrow)
-        if: ${{ always() && matrix.lane == 'heat' }}
+        if: ${{ !cancelled() && matrix.lane == 'heat' && steps.followup_lean.outcome == 'success' }}
         shell: bash
         run: |
           if [ -n "${OPICA_ANCESTOR_PROJECTION:-}" ]; then
@@ -420,7 +421,7 @@ jobs:
           print('W01 compiler, independent 22-clause type, actual-domain consumer and five standard-only axiom closures: PASS; full100 still OPEN')
           PY
       - name: W04 W07 actual foundation modules and independently stated domains
-        if: ${{ always() && matrix.lane == 'heat' }}
+        if: ${{ !cancelled() && matrix.lane == 'heat' && steps.followup_lean.outcome == 'success' }}
         shell: bash
         run: |
           if [ -n "${OPICA_ANCESTOR_PROJECTION:-}" ]; then
@@ -848,7 +849,7 @@ jobs:
           print('W04/W07 foundation and fifty-two independent domain/axiom checks: PASS. Full original roots OPEN')
           PY
       - name: W06 logarithmic mixing weights and independent integer-dilation types
-        if: ${{ always() && matrix.lane == 'heat' }}
+        if: ${{ !cancelled() && matrix.lane == 'heat' && steps.followup_lean.outcome == 'success' }}
         shell: bash
         run: |
           if [ -n "${OPICA_ANCESTOR_PROJECTION:-}" ]; then

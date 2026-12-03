@@ -223,6 +223,22 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    step4_anchor = "c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+    step4_policy = combined.PREFIX + "STEP4_SUCCESSOR_SCOPE.json"
+    present = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "-e", step4_anchor + "^{commit}"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if present.returncode == 0:
+        ancestry = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor", step4_anchor, head]
+        )
+        require(ancestry.returncode in (0, 1), "Cannot authenticate Step 4 ancestry")
+        if ancestry.returncode == 0:
+            require(step4_policy in tree(repo, head), "Missing reviewed Step 4 successor seal")
+            from . import step4_scope
+            return step4_scope.inspect(repo, head)
+    require(step4_policy not in tree(repo, head), "Unreviewed Step 4 successor marker")
     # V8 is sealed by immutable first-authored ancestry.
     msm_v8_anchor = "f8bd19f0f70b990b2745b56523b2483112ed8c46"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v8_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)

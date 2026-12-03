@@ -6,115 +6,140 @@ on:
       - 'Zeta23/Step4Compression/**'
       - 'Zeta23Arithmetic/Research/Step4Compression/**'
       - 'verification/step4-pr333/**'
+      - 'research/RHRC/integration/documentation_combined/**'
       - '.github/workflows/step4-pr333-orchestrate.yml'
+  push:
+    branches: [research/step4-pr333-integration-20261203]
+
 permissions:
   contents: read
+
+concurrency:
+  group: step4-successor-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+
 jobs:
   source:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - run: |
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d870651
+        with:
+          python-version: '3.13'
+      - name: Authenticate candidate tree and replay frozen source controls
+        shell: bash
+        run: |
           set -euo pipefail
-          python verification/step4-pr333/verify_contracts.py
-          python -O verification/step4-pr333/verify_contracts.py
-          python verification/step4-pr333/controls.py
-          python -O verification/step4-pr333/controls.py
-          python verification/step4-pr333/research_controls.py
-          python -O verification/step4-pr333/research_controls.py
-          python verification/step4-pr333/native_sampling_controls.py
-          python -O verification/step4-pr333/native_sampling_controls.py
-
-          python3 verification/step4-pr333/reconcile.py --self-test
-
-          python3 -O verification/step4-pr333/reconcile.py --self-test
-  replay:
-    needs: source
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        epoch: [generic, native, compact, calibration]
-        replay: [stock, independent]
-    env:
-      PYTHONDONTWRITEBYTECODE: '1'
-      STEP4_REPLAY_SCOPE: original
-      STEP4_REPLAY_PURPOSE: ${{ matrix.replay == 'independent' && 'independent-repeat' || 'stock' }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Materialize isolated epoch
-        run: bash verification/step4-pr333/prepare.sh "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
-        with:
-          lake-package-directory: ${{ runner.temp }}/step4-stage
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
-          use-mathlib-cache: true
-      - name: Replay expected types and candidate roots
-        run: python verification/step4-pr333/replay.py "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
-      - name: Collect provisional evidence
+          out="$RUNNER_TEMP/step4-source"
+          mkdir -p "$out"
+          python3 -B -c 'import json; from pathlib import Path; from research.RHRC.integration.documentation_combined.merge_all_scope import check_classification; print(json.dumps(check_classification(Path.cwd()), sort_keys=True))' > "$out/current-classification.json"
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0
+          python3 -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy.json"
+          python3 -O -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy-optimized.json"
+          cmp "$out/replay-policy.json" "$out/replay-policy-optimized.json"
+          bash verification/step4-pr333/audit_historical_successor.sh "$out"
+      - name: Preserve source evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: step4-${{ matrix.epoch }}-${{ matrix.replay }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/step4-receipt
+          name: step4-successor-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-source
           if-no-files-found: warn
 
-  continuation_source:
+  replay:
     needs: source
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.13'
-      - run: |
-          python -m pip install --disable-pip-version-check sympy==1.14.0
-          python verification/step4-pr333/continuation_controls.py
-          python -O verification/step4-pr333/continuation_controls.py
-  continuation_replay:
-    needs: continuation_source
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 5
       matrix:
         include:
           - epoch: generic
+            scope: original
+            purpose: stock
+          - epoch: generic
+            scope: original
+            purpose: independent-repeat
+          - epoch: native
+            scope: original
+            purpose: stock
+          - epoch: native
+            scope: original
+            purpose: independent-repeat
+          - epoch: compact
+            scope: original
+            purpose: stock
+          - epoch: compact
+            scope: original
+            purpose: independent-repeat
+          - epoch: calibration
+            scope: original
+            purpose: stock
+          - epoch: calibration
+            scope: original
+            purpose: independent-repeat
+          - epoch: generic
             scope: continuation
+            purpose: stock
+          - epoch: generic
+            scope: continuation
+            purpose: independent-repeat
           - epoch: compact
             scope: continuation
+            purpose: stock
+          - epoch: compact
+            scope: continuation
+            purpose: independent-repeat
           - epoch: compact
             scope: continuation-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-attributed
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-intake-population
+            purpose: stock
+          - epoch: compact
+            scope: continuation-intake-population
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-intake-core
+            purpose: stock
+          - epoch: compact
+            scope: continuation-intake-core
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-intake-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-intake-attributed
+            purpose: independent-repeat
+    name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
-      PYTHONDONTWRITEBYTECODE: '1'
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
-      STEP4_REPLAY_PURPOSE: stock
+      STEP4_REPLAY_PURPOSE: ${{ matrix.purpose }}
+      STEP4_REPLAY_EPOCH: ${{ matrix.epoch }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d870651
+        with:
+          python-version: '3.13'
       - name: Materialize isolated epoch
-        run: bash verification/step4-pr333/prepare.sh "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+        run: bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ runner.temp }}/step4-stage
@@ -124,12 +149,16 @@ jobs:
           lint: false
           use-github-cache: false
           use-mathlib-cache: true
-      - name: Replay frozen continuation statements and candidates (provisional)
-        run: python verification/step4-pr333/replay.py "${{ matrix.epoch }}" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Challenge the checker in the actual compiler epoch
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay frozen expected statements and stock axioms
+        run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
       - name: Collect provisional evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: step4-${{ matrix.scope }}-${{ matrix.epoch }}-stock-${{ github.run_attempt }}
+          name: step4-successor-${{ matrix.epoch }}-${{ matrix.scope }}-${{ matrix.purpose }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/step4-receipt
           if-no-files-found: warn
