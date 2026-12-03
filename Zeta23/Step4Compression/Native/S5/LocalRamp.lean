@@ -24,13 +24,13 @@ theorem prime_field_history_Icc (d : ℕ) (T t : ℝ) (ht : t≤T) :
         nativePrimeCoefficient n*sourceOrderFamily d (t-log n) := by
   rw [primeFieldFamily_history d ht]
   let N := nativeHistoryCutoff UniversalSinc.fixedScale T
-  have hs : range (N+1)=insert 0 (Icc 1 N) := by
+  have hs : Finset.range (N+1)=insert 0 (Finset.Icc 1 N) := by
     ext n
-    simp only [mem_range, mem_insert, mem_Icc]
+    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
     omega
-  change (∑ n ∈ range (N+1),nativePrimeCoefficient n*sourceOrderFamily d (t-log n))=_
+  change (∑ n ∈ Finset.range (N+1),nativePrimeCoefficient n*sourceOrderFamily d (t-log n))=_
   rw [hs, sum_insert (by simp)]
-  simp [nativePrimeCoefficient]
+  simp [N, nativePrimeCoefficient]
 
 /-- Integrate a finite family of translated Green kernels against the
 literal differential source. Compact support pays every integral before
@@ -42,7 +42,7 @@ theorem finite_green_source_eval (j : ℕ) (hj : 1≤j) (S : Finset ℕ)
     (∫ v : ℝ,sourceOrderFamily j v *
       ∑ n ∈ S,c n*green j (t-v-log n)) =
       ∑ n ∈ S,c n*sourceOrderFamily 0 (t-log n) := by
-  have h (n : ℕ) := green_inverse_compact j (sourceOrderFamily 0) hj
+  have h (n : ℕ) := green_inverse_compact_infty j (sourceOrderFamily 0) hj
     (sourceFamily_contDiff 0) (sourceFamily_hasCompactSupport 0) (t-log n)
   have hi (n : ℕ) : Integrable (fun v : ℝ=>
       c n*(green j ((t-log n)-v)*sourceOrderFamily j v)) := by
@@ -86,7 +86,7 @@ theorem normalized_ramp_fixed_green_history (u T : ℝ) (hu : u≤T) :
         nativePrimeCoefficient n*green 1 (u-log n)) + literalRampBackground u := by
   rw [normalized_ramp_eq_green_sum]
   congr 1
-  change (∑ n ∈ Icc 1 (Nat.floor (exp u)),
+  change (∑ n ∈ Finset.Icc 1 (Nat.floor (exp u)),
     nativePrimeCoefficient n*green 1 (u-log n))=_
   apply Finset.sum_subset
   · intro n hn
@@ -109,7 +109,7 @@ theorem native_field_eq_ramp_convolution (t : ℝ) :
     primeFieldFamily 0 t =
       ∫ v : ℝ,sourceOrderFamily 1 v *
         (exp (-(t-v)/2)*literalG (exp (t-v))) := by
-  let S := Icc 1 (nativeHistoryCutoff UniversalSinc.fixedScale t)
+  let S := Finset.Icc 1 (nativeHistoryCutoff UniversalSinc.fixedScale t)
   have hfin := finite_green_source_eval 1 le_rfl S nativePrimeCoefficient t
   have hbi : Integrable (fun v : ℝ=>sourceOrderFamily 1 v*literalRampBackground (t-v)) :=
     ((sourceFamily_contDiff 1).continuous.mul
