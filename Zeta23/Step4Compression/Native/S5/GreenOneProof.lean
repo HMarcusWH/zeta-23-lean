@@ -78,10 +78,12 @@ theorem green_one_conv_differential_interval (f : ℝ→ℝ) (h : ContDiff ℝ 2
     change HasDerivAt (fun x : ℝ => smoothGreenOne (t-x)) (-smoothGreenOneD (t-u)) u
     simpa only [Function.comp_def, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
   have hKD (u : ℝ) : HasDerivAt kd (k u/4) u := by
-    have hk := ((smoothGreenOneD_derivative (t-u)).comp u
-      ((hasDerivAt_const u t).sub (hasDerivAt_id u))).neg
+    have hneg : HasDerivAt (fun x : ℝ => -smoothGreenOneD x)
+        (-(smoothGreenOne (t-u)/4)) (t-u) :=
+      (smoothGreenOneD_derivative (t-u)).fun_neg
+    have hk := hneg.comp u ((hasDerivAt_const u t).sub (hasDerivAt_id u))
     change HasDerivAt (fun x : ℝ => -smoothGreenOneD (t-x)) (smoothGreenOne (t-u)/4) u
-    simpa only [Function.comp_def, Pi.neg_apply, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
+    simpa only [Function.comp_def, id_eq, zero_sub, mul_neg, mul_one, neg_neg] using hk
   have hD : ContDiff ℝ 1 (deriv f) := h.deriv'
   have hf' : ∀ u, HasDerivAt f (deriv f u) u :=
     fun u => (h.differentiable (by norm_num) u).hasDerivAt

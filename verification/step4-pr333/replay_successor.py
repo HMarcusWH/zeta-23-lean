@@ -51,10 +51,16 @@ RESEARCH_INTAKES = {
         "source_blobs": {
             "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean":
                 "da7867bc4ea89c0f6a6af6ceb175d396eef7c5ee",
+            "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean":
+                "1c44c1d937bf3dae5b86e12264e1765378b3fe68",
+            "Zeta23/Step4Compression/Analytic/GWIN/M51LinearWindow.lean":
+                "4f8a9217a1900c793a63a2bfee1f47a790ee6f98",
         },
         "roots": {
             "Zeta23.Step4Compression.Analytic.GWIN.m51_gamma_integral":
                 ("M51Expected.GammaIntegral", "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean"),
+            "Zeta23.Step4Compression.Analytic.GWIN.m51_linear_window_of_fixed":
+                ("M51Expected.LinearWindow", "Zeta23/Step4Compression/Analytic/GWIN/M51LinearWindow.lean"),
         },
     },
 }
@@ -63,7 +69,7 @@ RESEARCH_SOURCE_SCOPES = {
 }
 ROOT_COUNTS = {
     ("generic", "continuation-m49"): 2,
-    ("generic", "continuation-m51-gamma"): 1,
+    ("generic", "continuation-m51-gamma"): 2,
     ("generic", "original"): 42,
     ("native", "original"): 70,
     ("compact", "original"): 56,
@@ -408,6 +414,15 @@ def main():
         and all(r["status"] == "FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING" for r in fragment_results),
         "replay incomplete",
     )
+    if scope == "continuation-m49" and purpose == "independent-repeat":
+        from closure_successor import audit_m49
+
+        receipt = audit_m49(stage, out, roots, logrun)
+        write_json(out / "m49-dependency-closure.json", {
+            **context, **receipt, "schema": "STEP4_M49_DEPENDENCY_CLOSURE_RECEIPT_V1",
+            "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "job": os.environ.get("GITHUB_JOB"), "proof_authority": False,
+        })
 
 
 if __name__ == "__main__":

@@ -190,7 +190,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
         run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
-      - name: Replay the M49 budget through a fresh Lean4Lean kernel
+      - name: Replay both M49 roots through fresh Lean4Lean kernels
         if: matrix.scope == 'continuation-m49' && matrix.purpose == 'independent-repeat'
         shell: bash
         run: |
@@ -229,6 +229,7 @@ jobs:
             "$checker/.lake/build/lib/lean" "$GITHUB_WORKSPACE/verification/step4-pr333/m49_alternate.lean" \
             | tee "$receipt/lean4lean-m49-budget.log"
           test "$(grep -c '^M49_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations$' "$receipt/lean4lean-m49-budget.log")" = 1
+          test "$(grep -c '^M49_CANCEL_FRESH_ALTERNATE_PASS [1-9][0-9]* replayed declarations$' "$receipt/lean4lean-m49-budget.log")" = 1
       - name: Collect provisional evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

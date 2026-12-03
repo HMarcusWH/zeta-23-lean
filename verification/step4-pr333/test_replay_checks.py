@@ -76,7 +76,7 @@ def test_scope_denominators(directory):
         ("calibration", "original", 1, 0),
         ("generic", "continuation", 11, 0),
         ("generic", "continuation-m49", 2, 0),
-        ("generic", "continuation-m51-gamma", 1, 0),
+        ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
         ("compact", "continuation-attributed", 2, 0),
         ("compact", "continuation-intake-core", 46, 0),

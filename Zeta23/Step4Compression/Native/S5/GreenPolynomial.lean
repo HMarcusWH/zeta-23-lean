@@ -191,7 +191,7 @@ theorem green_rational_step (n : ℕ) (A B P Q : Polynomial ℚ)
     simpa [fB] using rational_exp_poly_integral (-1) B Q hQe s
   have hPe' : (∫ u in (0:ℝ)..s,gA u)=exp s*ratEval P s-ratEval P 0 := by
     simpa [gA] using rational_exp_poly_integral 1 A P hPe s
-  change (if 0≤s then ∫ u in (0:ℝ)..s,causalGreenOne (s-u)*green (n+1) u else 0)=_
+  change (if 0 ≤ s then ∫ u in (0:ℝ)..s,causalGreenOne (s-u)*green (n+1) u else 0) = _
   rw [if_pos hs,heq,
     intervalIntegral.integral_sub ((iA.add iB).const_mul _) ((iC.add iD).const_mul _),
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,

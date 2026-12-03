@@ -25,14 +25,14 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
   let M := cutoff α X
   let K := cofactorCutoff α X
   let A := firstScale X
-  let R := Icc (M+1) N
-  let C := Icc 1 (max N K)
+  let R := Finset.Icc (M+1) N
+  let C := Finset.Icc 1 (max N K)
   let F (m k : ℕ) : ℝ :=
     (ArithmeticFunction.moebius m:ℝ)*log k/sqrt ((m*k:ℕ):ℝ)*green j (t-log ((m*k:ℕ):ℝ))
   have he : exp t≤X := by simpa [Real.exp_log hX] using Real.exp_le_exp.mpr ht
   have hN : (N:ℝ)≤exp t := Nat.floor_le (exp_nonneg _)
   have hK (m k : ℕ) (hm : m∈R) (hk : 0<k) (hp : m*k≤N) : k≤K := by
-    have hm' : ((M+1:ℕ):ℝ)≤m := by exact_mod_cast (Finset.mem_Icc.mp hm).1
+    have hm' : ((M+1:ℕ):ℝ) ≤ m := by exact_mod_cast (Finset.mem_Icc.mp hm).1
     have hprod : (m:ℝ)*k≤N := by exact_mod_cast hp
     apply (Nat.le_floor_iff' hk.ne').mpr
     apply (le_div_iff₀ (by positivity : 0<((M+1:ℕ):ℝ))).mpr
@@ -40,7 +40,7 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
     nlinarith only [hh,hprod,hN,he]
   have hrow (m : ℕ) (hm : m∈R) :
       Icc 1 (N/m) = C.filter (fun k=>m*k≤N) := by
-    have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
+    have hm0 : 0 < m := by have := (Finset.mem_Icc.mp hm).1; omega
     ext k
     simp only [C,Finset.mem_filter,Finset.mem_Icc]
     constructor
@@ -62,9 +62,9 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
     simp only [Finset.mem_filter,Finset.mem_Icc]
     constructor
     · rintro ⟨⟨hm,hmu⟩,hp,hA⟩
-      have hm0 : 0<m := by omega
-      have hmR : (M:ℝ)<m := by exact_mod_cast (show M<m by omega)
-      have hA' : A/(k:ℝ)<m := by
+      have hm0 : 0 < m := by omega
+      have hmR : (M:ℝ) < m := by exact_mod_cast (show M < m by omega)
+      have hA' : A/(k:ℝ) < m := by
         apply (div_lt_iff₀ hkR).mpr
         exact_mod_cast hA
       have hl : lowerCutoff α X k < m := max_lt_iff.mpr ⟨hmR,hA'⟩
@@ -72,11 +72,11 @@ theorem long_mobius_cofactor_reindex (j : ℕ) (α X t : ℝ)
       exact ⟨Nat.succ_le_of_lt ((Nat.floor_lt' hm0.ne').mpr hl),
         (Nat.le_floor_iff' hm0.ne').mpr ((le_div_iff₀ hkR).mpr (hprod.trans hN))⟩
     · rintro ⟨hm,hu⟩
-      have hm0 : 0<m := by omega
-      have hl : lowerCutoff α X k<m :=
+      have hm0 : 0 < m := by omega
+      have hl : lowerCutoff α X k < m :=
         (Nat.floor_lt' hm0.ne').mp (by omega)
       have hmax := max_lt_iff.mp hl
-      have hmM : M<m := by exact_mod_cast hmax.1
+      have hmM : M < m := by exact_mod_cast hmax.1
       have hA : A<((m*k:ℕ):ℝ) := by
         simpa [Nat.cast_mul] using (div_lt_iff₀ hkR).mp hmax.2
       have hprod : ((m*k:ℕ):ℝ)≤exp t := by
@@ -206,7 +206,8 @@ theorem actual_cofactor_abel_bound (j : ℕ) (α X t : ℝ) (k : ℕ)
   have hk0 : 0<(k:ℝ) := by exact_mod_cast (show 0<k by omega)
   have hB : 0≤B := prefix_max_nonneg α X k
   obtain ⟨_,_,hgreen,hmono⟩ := causal_green_nonneg_monotone j hj
-  have hl : L<l := Nat.lt_floor_add_one _
+  have hl : L<l := by
+    simpa only [l, Nat.cast_add, Nat.cast_one] using Nat.lt_floor_add_one L
   change |∑ m ∈ Icc l u, (ArithmeticFunction.moebius m:ℝ)*
       (green j (t-log ((m*k:ℕ):ℝ))/sqrt m)|≤green j w*(B/sqrt L)
   by_cases hlu : l≤u
