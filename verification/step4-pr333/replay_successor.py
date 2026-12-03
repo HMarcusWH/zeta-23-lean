@@ -23,6 +23,16 @@ EXPECTED_FREEZE_ENV = "STEP4_SUCCESSOR_EXPECTED_FREEZE"
 SLOW_ORDER_EXPECTED = "SlowOrderExpected"
 SLOW_ORDER_FREEZE = "ac1f14e833d7067f0b1ebb78a238163023cd94d4"
 SLOW_ORDER_BLOB = "3a634d52b8d365db7c8c015c9e369da9e0fa2f18"
+SAMPLING_EXPECTED_PARENT = "816f31d0facd7bc329940789d4ef43488beaaf3b"
+SAMPLING_EXPECTED_FREEZE = "07cc58257f74e0f20003d0e896f6b65a4823f500"
+SAMPLING_EXPECTED_REPAIRS = {
+    "SamplingJetExpected": (
+        "55f78f8b5885f95bd05d0f8a00fa2fb2f3b7f7bd", "7c5f990ee68987a788b8266213d4314cd01de9af",
+    ),
+    "SamplingTailExpected": (
+        "fb1e0fd83c39270a914d8430dc303a3e947df414", "cb160a7af1e716d3c8db1fd09c3813d66746ee86",
+    ),
+}
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
@@ -680,6 +690,26 @@ def authenticate_expected_sources(initial, head, successor_freeze):
     check_lexical(git("show", f"{M39_HEAD}:{path}").decode("utf-8"),
                   git("show", f"{successor_freeze}:{path}").decode("utf-8"))
     sources[SLOW_ORDER_EXPECTED] = successor_freeze
+
+    parent, freeze = SAMPLING_EXPECTED_PARENT, SAMPLING_EXPECTED_FREEZE
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() ==
+            [freeze, parent], "sampling expected-source freeze parent differs")
+    require(git("merge-base", freeze, head).decode().strip() == freeze,
+            "sampling expected-source freeze must be in successor ancestry")
+    changes = [f"M\t{expected_repo_path(name)}" for name in sorted(SAMPLING_EXPECTED_REPAIRS)]
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            changes, "unexpected changes in sampling expected-source freeze")
+    for name, (old_blob, new_blob) in SAMPLING_EXPECTED_REPAIRS.items():
+        path = expected_repo_path(name)
+        require(revision(f"{sources[name]}:{path}") == revision(f"{parent}:{path}") == old_blob,
+                f"historical {name} blob differs")
+        require(revision(f"{freeze}:{path}") == new_blob, f"{name} freeze blob differs")
+        before = git("show", f"{parent}:{path}").decode("utf-8")
+        after = git("show", f"{freeze}:{path}").decode("utf-8")
+        check_lexical(before, after)
+        require(re.sub(r"\bexp\(", "exp (", before) == after, f"{name} parser correction differs")
+        sources[name] = freeze
+
     for name, freeze in sources.items():
         path = expected_repo_path(name)
         require(revision(f"{head}:{path}") == revision(f"{freeze}:{path}"), f"unexpected expected-source blob for {name}")

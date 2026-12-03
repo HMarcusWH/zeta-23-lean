@@ -1,6 +1,7 @@
 import Zeta23.Step4Compression.Native.S5.GreenJets
 import Zeta23.Step4Compression.Native.S5.SamplingDefinitions
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 noncomputable section
 open Real Set Polynomial Filter
@@ -109,26 +110,25 @@ theorem sampling_pullback_jet_derivative (A B : Polynomial ℚ) (n : ℕ)
   have hb : HasDerivAt b (deriv b w) w :=
     ((sampling_jetB_smooth A B n).differentiable (by simp)).differentiableAt.hasDerivAt
   have hl := Real.hasDerivAt_log hu.ne'
-  have hw : HasDerivAt (fun x : ℝ=>v-log x) (-u⁻¹) u := by
-    simpa using (hasDerivAt_const u v).sub hl
+  have hw : HasDerivAt (fun x : ℝ => v - log x) (-u⁻¹) u := hl.const_sub v
   have hp := Real.hasDerivAt_rpow_const (p:=r) (Or.inl hu.ne')
-  have h := hp.mul ((hl.mul (ha.comp u hw)).add (hb.comp u hw))
+  have h := hp.fun_mul ((hl.fun_mul (ha.comp u hw)).fun_add (hb.comp u hw))
   have hr : -(↑(n+1):ℝ)-1/2=r-1 := by dsimp [r]; push_cast; ring
   have hpow : u^r*u⁻¹=u^(r-1) := by rw [Real.rpow_sub_one hu.ne',div_eq_mul_inv]
-  convert h using 1
-  · rfl
-  · unfold samplingPullbackJet
-    rw [sampling_jetA_succ,sampling_jetB_succ,hr]
-    simp only [Pi.sub_apply,Pi.neg_apply]
-    change u^(r-1)*(log u*(-deriv a w-((n:ℝ)+1/2)*a w)+
-      (a w-deriv b w-((n:ℝ)+1/2)*b w)) =
-        r*u^(r-1)*(log u*a w+b w)+
-        u^r*(u⁻¹*a w+log u*(deriv a w * -u⁻¹)+deriv b w * -u⁻¹)
-    have hsplit : u^r*(u⁻¹*a w+log u*(deriv a w * -u⁻¹)+deriv b w * -u⁻¹)=
-        (u^r*u⁻¹)*(a w-log u*deriv a w-deriv b w) := by ring
-    rw [hsplit,hpow]
-    dsimp [r]
-    ring
+  refine h.congr_deriv ?_
+  symm
+  unfold samplingPullbackJet
+  rw [sampling_jetA_succ,sampling_jetB_succ,hr]
+  simp only [Pi.sub_apply,Pi.neg_apply]
+  change u^(r-1)*(log u*(-deriv a w-((n:ℝ)+1/2)*a w)+
+    (a w-deriv b w-((n:ℝ)+1/2)*b w)) =
+      r*u^(r-1)*(log u*a w+b w)+
+      u^r*(u⁻¹*a w+log u*(deriv a w * -u⁻¹)+deriv b w * -u⁻¹)
+  have hsplit : u^r*(u⁻¹*a w+log u*(deriv a w * -u⁻¹)+deriv b w * -u⁻¹)=
+      (u^r*u⁻¹)*(a w-log u*deriv a w-deriv b w) := by ring
+  rw [hsplit,hpow]
+  dsimp [r]
+  ring
 
 theorem smooth_sampling_eq_zero_jet (A B : Polynomial ℚ) (z u : ℝ) (hu : 0<u) :
     smoothSampling A B z u=samplingPullbackJet A B 0 (log z) u := by
@@ -160,7 +160,7 @@ theorem smooth_sampling_smooth_positive (A B : Polynomial ℚ) (z : ℝ) :
   intro u hu
   have hu0 : 0<u := hu
   have hlog : ContDiffAt ℝ ⊤ log u := by fun_prop (disch := exact hu0.ne')
-  have hsqrt : ContDiffAt ℝ ⊤ sqrt u := by fun_prop (disch := positivity)
+  have hsqrt : ContDiffAt ℝ ⊤ sqrt u := Real.contDiffAt_sqrt hu0.ne'
   have hw : ContDiffAt ℝ ⊤ (fun x : ℝ=>log z-log x) u :=
     contDiffAt_const.sub hlog
   have hbranch : ContDiffAt ℝ ⊤
@@ -177,10 +177,10 @@ theorem sampling_derivative_polynomial_representation (A B : Polynomial ℚ) (n 
       ∀ (z u : ℝ),0<z→0<u→
         iteratedDeriv n (smoothSampling A B z) u=
           u^(-(n:ℝ)-1/2)*
-          (log u*(exp((log z-log u)/2)*ratEval p (log z-log u)+
-            exp(-(log z-log u)/2)*ratEval r (log z-log u))+
-            (exp((log z-log u)/2)*ratEval q (log z-log u)+
-             exp(-(log z-log u)/2)*ratEval s (log z-log u))) := by
+          (log u*(exp ((log z - log u) / 2)*ratEval p (log z-log u)+
+            exp (-(log z - log u) / 2)*ratEval r (log z-log u))+
+            (exp ((log z - log u) / 2)*ratEval q (log z-log u)+
+             exp (-(log z - log u) / 2)*ratEval s (log z-log u))) := by
   obtain ⟨hp,hq⟩ := sampling_mode_pair_degree (1/2) A n
   obtain ⟨hr,hs⟩ := sampling_mode_pair_degree (-1/2) B n
   refine ⟨(samplingModePair (1/2) A n).1,(samplingModePair (1/2) A n).2,
@@ -204,8 +204,8 @@ private theorem sampling_jetA_iterated_succ (A B : Polynomial ℚ) (n k : ℕ) :
     exact ((smoothGreenBranch_smooth _ _).of_le le_top).contDiffAt
   have hc : ContDiffAt ℝ k (fun w=>c*a w) 0 := contDiffAt_const.mul ha
   rw [sampling_jetA_succ]
-  change iteratedDeriv k (-deriv a-(fun w=>c*a w)) 0=_
-  rw [iteratedDeriv_sub hd.neg hc,iteratedDeriv_neg,iteratedDeriv_const_mul c ha,
+  change iteratedDeriv k (fun w => -deriv a w - c * a w) 0 = _
+  rw [iteratedDeriv_fun_sub hd.neg hc, iteratedDeriv_fun_neg, iteratedDeriv_const_mul c ha,
     ←iteratedDeriv_succ']
 
 private theorem sampling_jetB_iterated_succ (A B : Polynomial ℚ) (n k : ℕ) :
@@ -226,8 +226,8 @@ private theorem sampling_jetB_iterated_succ (A B : Polynomial ℚ) (n k : ℕ) :
     exact ((smoothGreenBranch_smooth _ _).of_le le_top).contDiffAt
   have hc : ContDiffAt ℝ k (fun w=>c*b w) 0 := contDiffAt_const.mul hb
   rw [sampling_jetB_succ]
-  change iteratedDeriv k (a-deriv b-(fun w=>c*b w)) 0=_
-  rw [iteratedDeriv_sub (ha.sub hd) hc,iteratedDeriv_sub ha hd,
+  change iteratedDeriv k (fun w => a w - deriv b w - c * b w) 0 = _
+  rw [iteratedDeriv_fun_sub (ha.sub hd) hc, iteratedDeriv_fun_sub ha hd,
     iteratedDeriv_const_mul c hb,←iteratedDeriv_succ']
 
 /-- A zero of order m in the smooth Green branch propagates through

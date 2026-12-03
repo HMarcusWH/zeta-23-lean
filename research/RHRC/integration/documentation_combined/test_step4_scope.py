@@ -78,16 +78,24 @@ class Step4ScopeTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaisesRegex(ContractError, "outside reviewed scope"):
                 self.make_policy(authored={**self.authored, path: row("9")})
 
-    def test_only_the_reviewed_slow_order_expected_blob_can_replace_a_frozen_statement(self):
-        path, blob = next(iter(scope.REVIEWED_EXPECTED_REPAIRS.items()))
-        self.stack[self.challenge.replace("Expected.lean", "SlowOrderExpected.lean")] = self.stack.pop(self.challenge)
-        authored = {**self.authored, path: (*scope.REGULAR, blob)}
+    def test_only_the_reviewed_expected_blobs_can_replace_frozen_statements(self):
+        baseline = self.stack.pop(self.challenge)
+        authored = self.authored.copy()
         del authored[self.challenge]
-        reviewed = {"added": [scope.SELF], "edited": [*self.reviewed["edited"], path]}
-        self.assertEqual(self.make_policy(reviewed, authored)["stack_to_authored"]["edited"][path][2], blob)
-        authored[path] = row("9")
-        with self.assertRaisesRegex(ContractError, "outside reviewed scope"):
-            self.make_policy(reviewed, authored)
+        for path, blob in scope.REVIEWED_EXPECTED_REPAIRS.items():
+            with self.subTest(path=path):
+                stack = {**self.stack, path: baseline}
+                reviewed = {"added": [scope.SELF], "edited": [*self.reviewed["edited"], path]}
+                policy = scope.make_policy(
+                    self.base, stack, {**authored, path: (*scope.REGULAR, blob)}, self.active,
+                    reviewed, self.authored_commit, self.authored_tree,
+                )
+                self.assertEqual(policy["stack_to_authored"]["edited"][path][2], blob)
+                with self.assertRaisesRegex(ContractError, "outside reviewed scope"):
+                    scope.make_policy(
+                        self.base, stack, {**authored, path: row("9")}, self.active,
+                        reviewed, self.authored_commit, self.authored_tree,
+                    )
 
     def test_rejects_mode_changes_when_authoring_or_refreshing(self):
         with self.assertRaisesRegex(ContractError, "source type or mode"):

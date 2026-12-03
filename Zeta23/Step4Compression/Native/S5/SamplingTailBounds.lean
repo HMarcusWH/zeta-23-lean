@@ -20,7 +20,7 @@ theorem polynomial_eval_abs_bound (p : Polynomial ℝ) (d : ℕ)
   calc
     _ ≤ ∑ k ∈ Finset.range (d+1),|p.coeff k*x^k| :=
       Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ k ∈ Finset.range (d+1),|p.coeff k|*(1+|x|)^d := by
+    _ ≤ ∑ k ∈ Finset.range (d+1),|p.coeff k| * (1+|x|)^d := by
       apply Finset.sum_le_sum
       intro k hk
       rw [abs_mul,abs_pow]
@@ -28,7 +28,7 @@ theorem polynomial_eval_abs_bound (p : Polynomial ℝ) (d : ℕ)
       have hk' : k≤d := by have := Finset.mem_range.mp hk; omega
       exact (pow_le_pow_left₀ (abs_nonneg _) (by linarith : |x|≤1+|x|) k).trans
         (pow_le_pow_right₀ (by linarith [abs_nonneg x] : 1≤1+|x|) hk')
-    _ = _ := by rw [←Finset.sum_mul]; rfl
+    _ = _ := by rw [←Finset.sum_mul]
 
 /-- A fixed logarithmic power is dominated on the entire positive
 half-line u>=1 by a constant times sqrt u. The exponent is paid
@@ -40,7 +40,7 @@ theorem one_add_log_pow_le_half_rpow (d : ℕ) :
   refine ⟨(1+c)^d,by positivity,fun u hu=>?_⟩
   have hu0 : 0<u := by linarith
   have hlog := Real.log_nonneg hu
-  have he : exp(log u/c)=u^(1/c:ℝ) := by
+  have he : exp (log u/c)=u^(1/c:ℝ) := by
     rw [Real.rpow_def_of_pos hu0]
     congr 1 <;> ring
   have hp : 1≤u^(1/c:ℝ) := by
@@ -97,18 +97,20 @@ theorem log_polynomial_pair_bound (p q : Polynomial ℝ) (d : ℕ)
     (hp : p.natDegree≤d) (hq : q.natDegree≤d) :
     ∃ C : ℝ,0≤C ∧ ∀ z u : ℝ,1≤z→z≤u→
       |logPolynomialPair p q (log z) u|≤
-        C*(1+log z)*(1+log(u/z))^(d+1) := by
+        C*(1+log z)*(1+log (u/z))^(d+1) := by
   obtain ⟨Cp,hCp,hp'⟩ := polynomial_eval_abs_bound p d hp
   obtain ⟨Cq,hCq,hq'⟩ := polynomial_eval_abs_bound q d hq
   refine ⟨Cp+Cq,by positivity,fun z u hz hzu=>?_⟩
   have hz0 : 0<z := by linarith
   have hu0 : 0<u := hz0.trans_le hzu
-  let w := log(u/z)
+  let w := log (u/z)
   have hw : w=log u-log z := Real.log_div hu0.ne' hz0.ne'
   have hw0 : 0≤w := Real.log_nonneg ((le_div_iff₀ hz0).mpr (by simpa using hzu))
   have hzlog : 0≤log z := Real.log_nonneg hz
   have hulog : 0≤log u := Real.log_nonneg (hz.trans hzu)
-  have habs : |log z-log u|=w := by rw [hw,abs_of_nonpos]; linarith
+  have habs : |log z - log u| = w := by
+    rw [abs_of_nonpos (by linarith only [hw, hw0]), hw]
+    ring
   have hp'' := hp' (log z-log u)
   have hq'' := hq' (log z-log u)
   rw [habs] at hp'' hq''
@@ -139,24 +141,24 @@ and the tail. -/
 theorem sampling_pullback_jet_two_modes (A B : Polynomial ℚ) (n : ℕ)
     (v u : ℝ) (hu : 0<u) :
     samplingPullbackJet A B n v u=
-      exp(v/2)*u^(-(n:ℝ)-1)*
+      exp (v/2)*u^(-(n:ℝ)-1)*
         logPolynomialPair ((samplingModePair (1/2) A n).1.map (algebraMap ℚ ℝ))
           ((samplingModePair (1/2) A n).2.map (algebraMap ℚ ℝ)) v u+
-      exp(-v/2)*u^(-(n:ℝ))*
+      exp (-v/2)*u^(-(n:ℝ))*
         logPolynomialPair ((samplingModePair (-1/2) B n).1.map (algebraMap ℚ ℝ))
           ((samplingModePair (-1/2) B n).2.map (algebraMap ℚ ℝ)) v u := by
-  have hp : u^(-(n:ℝ)-1/2)*exp((v-log u)/2)=exp(v/2)*u^(-(n:ℝ)-1) := by
+  have hp : u^(-(n:ℝ)-1/2)*exp ((v-log u)/2)=exp (v/2)*u^(-(n:ℝ)-1) := by
     rw [Real.rpow_def_of_pos hu,Real.rpow_def_of_pos hu,←Real.exp_add,←Real.exp_add]
     congr 1 <;> ring
-  have hm : u^(-(n:ℝ)-1/2)*exp(-(v-log u)/2)=exp(-v/2)*u^(-(n:ℝ)) := by
+  have hm : u^(-(n:ℝ)-1/2)*exp (-(v-log u)/2)=exp (-v/2)*u^(-(n:ℝ)) := by
     rw [Real.rpow_def_of_pos hu,Real.rpow_def_of_pos hu,←Real.exp_add,←Real.exp_add]
     congr 1 <;> ring
   unfold samplingPullbackJet samplingJetA samplingJetB smoothGreenBranch logPolynomialPair ratEval
   calc
-    _ = (u^(-(n:ℝ)-1/2)*exp((v-log u)/2))*
+    _ = (u^(-(n:ℝ)-1/2)*exp ((v-log u)/2))*
         (log u*((samplingModePair (1/2) A n).1.map (algebraMap ℚ ℝ)).eval (v-log u)+
           ((samplingModePair (1/2) A n).2.map (algebraMap ℚ ℝ)).eval (v-log u))+
-      (u^(-(n:ℝ)-1/2)*exp(-(v-log u)/2))*
+      (u^(-(n:ℝ)-1/2)*exp (-(v-log u)/2))*
         (log u*((samplingModePair (-1/2) B n).1.map (algebraMap ℚ ℝ)).eval (v-log u)+
           ((samplingModePair (-1/2) B n).2.map (algebraMap ℚ ℝ)).eval (v-log u)) := by ring
     _ = _ := by rw [hp,hm]
@@ -179,9 +181,9 @@ theorem weighted_log_polynomial_integrable (n : ℕ) (r : ℝ)
     intro u hu
     have hu0 : 0<u := zero_lt_one.trans (show 1<u from hu)
     have hlog := (Real.continuousAt_log hu0.ne')
-    have hP : ContinuousAt (fun x : ℝ=>p.eval(0-log x)) u :=
+    have hP : ContinuousAt (fun x : ℝ=>p.eval (0-log x)) u :=
       p.continuous.continuousAt.comp (continuousAt_const.sub hlog)
-    have hQ : ContinuousAt (fun x : ℝ=>q.eval(0-log x)) u :=
+    have hQ : ContinuousAt (fun x : ℝ=>q.eval (0-log x)) u :=
       q.continuous.continuousAt.comp (continuousAt_const.sub hlog)
     exact ((Real.continuousAt_rpow_const u r (Or.inl hu0.ne')).mul
       ((hlog.mul hP).add hQ)).continuousWithinAt
@@ -200,7 +202,7 @@ theorem weighted_log_polynomial_integrable (n : ℕ) (r : ℝ)
   have hu1 : 1≤u := le_of_lt hu
   have hu0 : 0<u := zero_lt_one.trans_le hu1
   have h := hbound 1 u le_rfl hu1
-  simp only [Real.log_one,zero_add,one_mul,div_one] at h
+  simp only [Real.log_one, add_zero, mul_one, div_one] at h
   have hpoly := h.trans (mul_le_mul_of_nonneg_left (hpow u hu1) hC)
   rw [Real.norm_eq_abs,abs_mul,abs_mul,abs_of_nonneg (Real.rpow_nonneg hu0.le r)]
   calc
@@ -246,77 +248,79 @@ theorem sampling_weighted_tail_integral (A B : Polynomial ℚ) (n : ℕ) (hn : 2
     have hzu : z≤u := le_of_lt hu
     have hu0 : 0<u := hz0.trans_le hzu
     have huv : 1≤u/z := (le_div_iff₀ hz0).mpr (by simpa using hzu)
-    let w := log(u/z)
+    let w := log (u/z)
     let P := (1+log z)*(1+w)^(d+1)
-    have hP : 0≤P := by dsimp [P,w]; positivity
-    have h₁ := hp z u hz hzu
-    have h₂ := hr z u hz hzu
-    change |logPolynomialPair p q (log z) u|≤Cp*P at h₁
-    change |logPolynomialPair r s (log z) u|≤Cr*P at h₂
-    have hplus : exp(log z/2)*u^(-(n:ℝ)-1)≤
-        exp(-log z/2)*u^(-(n:ℝ)) := by
-      have he : exp(log z/2)*u^(-(n:ℝ)-1)=
-          (exp(-log z/2)*u^(-(n:ℝ)))*(z/u) := by
+    have hP : 0 ≤ P :=
+      mul_nonneg (by linarith [Real.log_nonneg hz])
+        (pow_nonneg (by linarith [Real.log_nonneg huv]) _)
+    have h₁ : |logPolynomialPair p q (log z) u| ≤ Cp * P := by
+      simpa only [P, w, mul_assoc] using hp z u hz hzu
+    have h₂ : |logPolynomialPair r s (log z) u| ≤ Cr * P := by
+      simpa only [P, w, mul_assoc] using hr z u hz hzu
+    have hplus : exp (log z/2)*u^(-(n:ℝ)-1)≤
+        exp (-log z/2)*u^(-(n:ℝ)) := by
+      have he : exp (log z/2)*u^(-(n:ℝ)-1)=
+          (exp (-log z/2)*u^(-(n:ℝ)))*(z/u) := by
         rw [Real.rpow_sub_one hu0.ne']
-        have h : exp(-log z/2)*z=exp(log z/2) := by
-          rw [←Real.exp_log hz0,←Real.exp_add]
-          congr 1 <;> ring
+        have h : exp (-log z / 2) * z = exp (log z / 2) := by
+          calc
+            _ = exp (-log z / 2) * exp (log z) := by rw [Real.exp_log hz0]
+            _ = _ := by rw [←Real.exp_add]; congr 1 <;> ring
         calc
-          _ = exp(log z/2)*u^(-(n:ℝ))/u := by ring
+          _ = exp (log z/2)*u^(-(n:ℝ))/u := by ring
           _ = _ := by rw [←h]; ring
       rw [he]
       exact mul_le_of_le_one_right (by positivity) ((div_le_iff₀ hu0).mpr (by simpa using hzu))
-    have hweight : exp(-log z/2)*u^(-(n:ℝ))*((u/z)^(1/2:ℝ))=
+    have hweight : exp (-log z/2)*u^(-(n:ℝ))*((u/z)^(1/2:ℝ))=
         z⁻¹*u^(1/2-(n:ℝ)) := by
-      have hzhalf : exp(-log z/2)=z^(-1/2:ℝ) := by
+      have hzhalf : exp (-log z/2)=z^(-1/2:ℝ) := by
         rw [Real.rpow_def_of_pos hz0]; congr 1 <;> ring
-      rw [hzhalf,Real.div_rpow hu0.le hz0.le,div_eq_mul_inv,
-        ←Real.rpow_neg hz0.le]
+      rw [hzhalf, Real.div_rpow hu0.le hz0.le,
+        div_eq_mul_inv (u ^ (1 / 2 : ℝ)) (z ^ (1 / 2 : ℝ)), ←Real.rpow_neg hz0.le,
+        show -(1 / 2 : ℝ) = -1 / 2 by ring]
       calc
         _ = (z^(-1/2:ℝ)*z^(-1/2:ℝ))*(u^(1/2:ℝ)*u^(-(n:ℝ))) := by ring
         _ = _ := by rw [←Real.rpow_add hz0,←Real.rpow_add hu0,
           show (-1/2:ℝ)+(-1/2) = -1 by ring,Real.rpow_neg_one]; congr 2 <;> ring
     have hjet : |iteratedDeriv n (smoothSampling A B z) u|≤
-        exp(-log z/2)*u^(-(n:ℝ))*((Cp+Cr)*P) := by
+        exp (-log z/2)*u^(-(n:ℝ))*((Cp+Cr)*P) := by
       rw [smooth_sampling_iterated_jet A B z n u hu0,
         sampling_pullback_jet_two_modes A B n (log z) u hu0]
-      change |exp(log z/2)*u^(-(n:ℝ)-1)*logPolynomialPair p q (log z) u+
-        exp(-log z/2)*u^(-(n:ℝ))*logPolynomialPair r s (log z) u|≤_
+      change |exp (log z/2)*u^(-(n:ℝ)-1)*logPolynomialPair p q (log z) u+
+        exp (-log z/2)*u^(-(n:ℝ))*logPolynomialPair r s (log z) u|≤_
       calc
-        _ ≤ |exp(log z/2)*u^(-(n:ℝ)-1)*logPolynomialPair p q (log z) u|+
-          |exp(-log z/2)*u^(-(n:ℝ))*logPolynomialPair r s (log z) u| := abs_add_le _ _
-        _ ≤ (exp(-log z/2)*u^(-(n:ℝ)))*(Cp*P)+
-          (exp(-log z/2)*u^(-(n:ℝ)))*(Cr*P) := by
-          rw [abs_mul,abs_mul,abs_of_nonneg (by positivity : 0≤exp(log z/2)),
-            abs_of_nonneg (Real.rpow_nonneg hu0.le _),
-            abs_of_nonneg (by positivity : 0≤exp(-log z/2)),
+        _ ≤ |exp (log z/2)*u^(-(n:ℝ)-1)*logPolynomialPair p q (log z) u|+
+          |exp (-log z/2)*u^(-(n:ℝ))*logPolynomialPair r s (log z) u| := abs_add_le _ _
+        _ ≤ (exp (-log z/2)*u^(-(n:ℝ)))*(Cp*P)+
+          (exp (-log z/2)*u^(-(n:ℝ)))*(Cr*P) := by
+          simp only [abs_mul, abs_of_nonneg (Real.exp_nonneg _),
             abs_of_nonneg (Real.rpow_nonneg hu0.le _)]
           exact add_le_add (mul_le_mul hplus h₁ (abs_nonneg _) (by positivity))
             (mul_le_mul_of_nonneg_left h₂ (by positivity))
         _ = _ := by ring
     have hpoly : P≤(1+log z)*(D*(u/z)^(1/2:ℝ)) :=
-      mul_le_mul_of_nonneg_left (hpow (u/z) huv) (by positivity)
+      mul_le_mul_of_nonneg_left (hpow (u/z) huv) (by linarith [Real.log_nonneg hz])
     unfold samplingWeightedJet
     rw [abs_mul]
     calc
-      _ ≤ K*(exp(-log z/2)*u^(-(n:ℝ))*((Cp+Cr)*P)) :=
+      _ ≤ K*(exp (-log z/2)*u^(-(n:ℝ))*((Cp+Cr)*P)) :=
         mul_le_mul (hbern u) hjet (abs_nonneg _) hK
-      _ ≤ K*(exp(-log z/2)*u^(-(n:ℝ))*((Cp+Cr)*((1+log z)*(D*(u/z)^(1/2:ℝ))))) :=
+      _ ≤ K*(exp (-log z/2)*u^(-(n:ℝ))*((Cp+Cr)*((1+log z)*(D*(u/z)^(1/2:ℝ))))) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left hpoly (by positivity)) (by positivity)) hK
       _ = G u := by
         dsimp [G,C₀]
         calc
           _ = K*(Cp+Cr)*D*(1+log z)*
-              (exp(-log z/2)*u^(-(n:ℝ))*((u/z)^(1/2:ℝ))) := by ring
+              (exp (-log z/2)*u^(-(n:ℝ))*((u/z)^(1/2:ℝ))) := by ring
           _ = _ := by rw [hweight]; ring
   have hcont : ContinuousOn (iteratedDeriv n (smoothSampling A B z)) (Ioi z) := by
-    apply ContinuousOn.congr _ (fun u hu=>(smooth_sampling_iterated_jet A B z n u
-      (hz0.trans (show z<u from hu))).symm)
+    refine ContinuousOn.congr (s := Set.Ioi z) ?_ (fun u hu =>
+      smooth_sampling_iterated_jet A B z n u (hz0.trans hu))
     intro u hu
     have hu0 := hz0.trans (show z<u from hu)
     have hl := Real.continuousAt_log hu0.ne'
-    have hw := continuousAt_const.sub hl
+    have hw : ContinuousAt (fun x : ℝ => log z - log x) u := continuousAt_const.sub hl
     have hA := (sampling_jetA_smooth A B n).continuous.continuousAt.comp hw
     have hB := (sampling_jetB_smooth A B n).continuous.continuousAt.comp hw
     exact ((Real.continuousAt_rpow_const u _ (Or.inl hu0.ne')).mul
@@ -335,11 +339,14 @@ theorem sampling_weighted_tail_integral (A B : Polynomial ℚ) (n : ℕ) (hn : 2
       rw [integral_const_mul,integral_Ioi_rpow_of_lt (by linarith : 1/2-(n:ℝ)< -1) hz0]
       have hp : z⁻¹*z^(1/2-(n:ℝ)+1)=z^(1/2-(n:ℝ)) := by
         rw [Real.rpow_add_one hz0.ne']; field_simp [hz0.ne']
+      have hq : -z ^ (1 / 2 - (n:ℝ) + 1) / (1 / 2 - (n:ℝ) + 1) =
+          z ^ (1 / 2 - (n:ℝ) + 1) / ((n:ℝ) - 3 / 2) := by
+        rw [neg_div, ←div_neg]
+        congr 1 <;> ring
+      rw [hq]
       calc
         _ = C₀/((n:ℝ)-3/2)*(1+log z)*
-          (z⁻¹*z^(1/2-(n:ℝ)+1)) := by
-            field_simp [show (n:ℝ)-3/2≠0 by linarith,
-              show 1/2-(n:ℝ)+1≠0 by linarith] <;> ring
+          (z⁻¹*z^(1/2-(n:ℝ)+1)) := by ring
         _ = _ := by rw [hp]
 
 /-- S5.05e: actual absolute tail plus the last top-endpoint derivative.
