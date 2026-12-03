@@ -11,11 +11,11 @@ open Zeta23.Step4Compression.Native.ParityInterpolation
 namespace Zeta23.Step4Compression.Native.S5Prefix
 
 def quadPrice (j : ℕ) (α X : ℝ) : ℝ :=
-  (log X-log(firstScale X))*green j (log X-log(firstScale X))*
+  (log X-log (firstScale X))*green j (log X-log (firstScale X))*
     sqrt (∑ k ∈ Finset.Icc 2 (cofactorCutoff α X),(log (k:ℝ))^2/k)
 
 theorem eventually_admissible_X : ∀ᶠ X : ℝ in atTop,admissibleX X := by
-  have h := (Real.tendsto_exp_div_rpow_atTop (2:ℝ)).comp Real.tendsto_log_atTop
+  have h := (tendsto_exp_div_rpow_atTop (2:ℝ)).comp Real.tendsto_log_atTop
   have hA : Tendsto firstScale atTop atTop := by
     apply h.congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with X hx
@@ -53,7 +53,7 @@ theorem quadratic_cofactor_weight_le (α X : ℝ) (hX : admissibleX X) :
         have hkn := Real.log_nonneg hk1
         have hsq : (log (k:ℝ))^2≤T^2 := by
           exact pow_le_pow_left₀ hkn hkl 2
-        simpa [mul_one_div] using div_le_div_of_nonneg_right hsq (Nat.cast_nonneg k)
+        simpa only [div_eq_mul_inv, one_mul] using div_le_div_of_nonneg_right hsq (Nat.cast_nonneg k)
       _ = T^2*(∑ k ∈ Finset.Icc 2 K,(1:ℝ)/k) := by rw [Finset.mul_sum]
       _ ≤ T^2*T := mul_le_mul_of_nonneg_left (hh.trans hlog) (sq_nonneg T)
       _ = T^3 := by ring
@@ -66,7 +66,7 @@ theorem quad_price_polylog (j : ℕ) (α X : ℝ) (hj : 1≤j)
     (hX : admissibleX X) :
     0≤quadPrice j α X ∧ quadPrice j α X≤(2:ℝ)^j*(log X)^(j+3) := by
   let T := log X
-  let w := log X-log(firstScale X)
+  let w := log X-log (firstScale X)
   let W := ∑ k ∈ Finset.Icc 2 (cofactorCutoff α X),(log (k:ℝ))^2/k
   have hX0 : 0<X := (exp_pos _).trans_le hX.1
   have hT : 4≤T := by
@@ -79,7 +79,7 @@ theorem quad_price_polylog (j : ℕ) (α X : ℝ) (hj : 1≤j)
     ring
   have hw0 : 0≤w := by rw [hw]; exact mul_nonneg (by norm_num) (log_nonneg (by linarith))
   have hwT : w≤2*T := by rw [hw]; linarith [Real.log_le_self hT0.le]
-  have he : exp(w/2)=T := by rw [hw,show 2*log T/2=log T by ring,Real.exp_log hT0]
+  have he : exp (w/2)=T := by rw [hw,show 2*log T/2=log T by ring,Real.exp_log hT0]
   have hG := (causal_green_nonneg_monotone j hj).2.2.1 w
   have hW : 0≤W := by
     exact Finset.sum_nonneg (fun _ _=>div_nonneg (sq_nonneg _) (Nat.cast_nonneg _))
@@ -91,7 +91,7 @@ theorem quad_price_polylog (j : ℕ) (α X : ℝ) (hj : 1≤j)
     simpa [Real.sqrt_sq (sq_nonneg T)] using h
   have hfac : (1:ℝ)≤((j-1).factorial:ℝ) := by exact_mod_cast Nat.factorial_pos (j-1)
   have hg : green j w≤T*w^(j-1) := calc
-    _ ≤ exp(w/2)*w^(j-1)/((j-1).factorial:ℝ) := causal_green_pow_bound j hj w hw0
+    _ ≤ exp (w/2)*w^(j-1)/((j-1).factorial:ℝ) := causal_green_pow_bound j hj w hw0
     _ ≤ T*w^(j-1) := by rw [he]; exact div_le_self (by positivity) hfac
   change 0≤w*green j w*sqrt W ∧ w*green j w*sqrt W≤(2:ℝ)^j*T^(j+3)
   refine ⟨mul_nonneg (mul_nonneg hw0 hG) (sqrt_nonneg _),?_⟩
@@ -106,10 +106,10 @@ theorem quad_price_polylog (j : ℕ) (α X : ℝ) (hj : 1≤j)
 /-- Elementary rate squeeze for a fixed power of log X. -/
 theorem log_rate_polylog_zero (f : ℝ→ℝ) (K : ℝ) (m : ℕ) (hK : 0≤K)
     (h : ∀ᶠ X : ℝ in atTop,0≤f X ∧ f X≤K*(log X)^m) :
-    Tendsto (fun X=>log(1+f X)/log X) atTop (𝓝 0) := by
-  have hu : Tendsto (fun X : ℝ=>log(1+K)/log X+(m:ℝ)*(log(log X)/log X))
+    Tendsto (fun X=>log (1+f X)/log X) atTop (𝓝 0) := by
+  have hu : Tendsto (fun X : ℝ=>log (1+K)/log X+(m:ℝ)*(log (log X)/log X))
       atTop (𝓝 0) := by
-    have h1 := (tendsto_const_nhds (x:=log(1+K))).div_atTop Real.tendsto_log_atTop
+    have h1 := (tendsto_const_nhds (x:=log (1+K))).div_atTop Real.tendsto_log_atTop
     have h2 := (tendsto_const_nhds (x:=(m:ℝ))).mul
       (log_div_self_atTop_zero.comp Real.tendsto_log_atTop)
     simpa [Function.comp_def] using h1.add h2
@@ -130,8 +130,8 @@ theorem log_rate_polylog_zero (f : ℝ→ℝ) (K : ℝ) (m : ℕ) (hK : 0≤K)
 and the subpower rate of its actual prefactor. -/
 theorem long_quotient_le_prefix_quad_and_subpower (j : ℕ) (α : ℝ)
     (hj : 1≤j) (hα0 : 0<α) (hα1 : α<1) :
-    (∀ X : ℝ, admissibleX X→longQuotient j α X≤quadPrice j α X*sqrt(prefixQuad α X)) ∧
-    Tendsto (fun X=>log(1+quadPrice j α X)/log X) atTop (𝓝 0) := by
+    (∀ X : ℝ, admissibleX X→longQuotient j α X≤quadPrice j α X*sqrt (prefixQuad α X)) ∧
+    Tendsto (fun X=>log (1+quadPrice j α X)/log X) atTop (𝓝 0) := by
   refine ⟨fun X hX=>long_quotient_le_prefix_quad j α X hj hα0 hα1 hX,?_⟩
   apply log_rate_polylog_zero (quadPrice j α) ((2:ℝ)^j) (j+3) (by positivity)
   filter_upwards [eventually_admissible_X] with X hX
