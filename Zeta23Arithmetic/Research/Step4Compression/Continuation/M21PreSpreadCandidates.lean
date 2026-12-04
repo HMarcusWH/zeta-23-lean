@@ -166,13 +166,16 @@ lemma Fits.m21_positive_range [WeilData E] {g c} [Module.Finite ℂ V]
       1-‖P (.single x 1)‖^2 ≤ ‖J (.single x 1)‖ := by
     let u : EuclideanSpace ℂ (S.Classes × S.BesselCoord) := .single x 1
     have hu1 : ‖u‖=1 := by simp [u]
+    have hPu : (⟪P u,P u⟫_ℂ).re=‖P u‖^2 :=
+      (norm_sq_eq_re_inner (𝕜 := ℂ) _).symm
+    have huu : (⟪u,u⟫_ℂ).re=1 :=
+      (norm_sq_eq_re_inner (𝕜 := ℂ) _).symm.trans (by simp only [hu1,one_pow])
     have hi : (⟪u,J u⟫_ℂ).re=‖P u‖^2-1 := by
-      simp only [J,LinearMap.sub_apply,LinearMap.comp_apply,LinearMap.one_apply,
-        inner_sub_right,Complex.sub_re,LinearMap.adjoint_inner_right,
-        ← norm_sq_eq_re_inner ℂ,hu1,one_pow]
+      simp only [J,LinearMap.sub_apply,LinearMap.comp_apply,Module.End.one_apply,
+        inner_sub_right,Complex.sub_re,LinearMap.adjoint_inner_right,hPu,huu]
     have hh := Complex.re_le_norm (-⟪u,J u⟫_ℂ)
     rw [Complex.neg_re,norm_neg,hi] at hh
-    have hn := norm_inner_le_norm u (J u)
+    have hn := norm_inner_le_norm (𝕜 := ℂ) u (J u)
     rw [hu1,one_mul] at hn
     change 1-‖P u‖^2 ≤ ‖J u‖
     linarith only [hh,hn]
@@ -184,7 +187,7 @@ lemma Fits.m21_positive_range [WeilData E] {g c} [Module.Finite ℂ V]
     simp [Filling.columnDim,Fintype.card_prod]
   rw [hdim] at hsum
   have hgram' : ∑ x, ‖J (.single x 1)‖ ≤ (S.b^4)⁻¹*S.columnDim := hgram
-  simp only [hR,LinearMap.one_apply] at hbad
+  simp only [hR,Module.End.one_apply] at hbad
   have hb0 : 0<S.b := by linarith [S.thousand_le_b]
   have he : 5*(S.b^4)⁻¹<1 := by
     rw [← div_eq_mul_inv]
@@ -227,4 +230,8 @@ lemma Data.m21_ramifying_kernel_loss {P} (D : Data P) :
     (finrank ℂ (LinearMap.ker (D.ramifyingOp .univ)):ℝ) ≤
       D.f * (D.N-1:ℝ)⁻¹ * finrank ℂ D.Column := by
   have h := (D.ramifyingOp_finrank_comap_and_short .univ ⊥).1
-  simpa only [LinearMap.ker,Submodule.finrank_bot,Nat.cast_zero,zero_add,card_piPlaces] using h
+  have hplaces : (Finset.univ : Finset D.piPlaces).card = D.f := by
+    rw [Finset.card_univ,Fintype.card_coe,card_piPlaces]
+  change (finrank ℂ (Submodule.comap (D.ramifyingOp .univ) ⊥):ℝ) ≤ _
+  rw [finrank_bot,Nat.cast_zero,zero_add,hplaces] at h
+  exact h
