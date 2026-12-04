@@ -72,6 +72,7 @@ def test_scope_denominators(directory):
     expected = (
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
+        ("compact", "continuation-m55-end-period-attributed", 2, 0),
         ("compact", "continuation-m42-normalized-trace-attributed", 1, 0),
         ("generic", "continuation-m47-frame", 3, 0),
         ("generic", "continuation-m48-tagged", 2, 0),
@@ -198,7 +199,16 @@ def test_research_scope_imports(directory):
     require(not permitted_source(retained, "compact", scope, intake), "M42 requires an authenticated retained source")
     require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M42 retained source")
     require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M42 core leaked into original")
-    return len(cases) + 3
+    m55_scope = "continuation-m55-end-period-attributed"
+    m55_candidate = prefix + "M55EndPeriodSet.lean"
+    m55_shared = prefix + "M55FiniteEvaluationCore.lean"
+    require(permitted_source(m55_candidate, "compact", m55_scope, intake), "M55 actual source rejected")
+    require(permitted_source(m55_shared, "compact", m55_scope, intake), "M55 generic prerequisite rejected")
+    require(not permitted_source(m55_candidate, "generic", "continuation-m55-finite", intake),
+            "M55 attributed source leaked into the generic scope")
+    require(not permitted_source(retained, "compact", m55_scope, intake, (retained,)),
+            "Unrelated retained source leaked into the M55 scope")
+    return len(cases) + 7
 
 
 def test_stock_lean(lean):

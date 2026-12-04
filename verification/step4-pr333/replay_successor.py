@@ -108,6 +108,27 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean"),
         },
     },
+    "continuation-m55-end-period-attributed": {
+        "owner": "M55",
+        "attributed": True,
+        "expected_file": "M55EndPeriodSetExpected",
+        "expected_parent": "748bccd98c44d38f6afa3c22d978c975e46348c0",
+        "expected_freeze": "3e998ea43769584631594a7c4efa009636f586eb",
+        "expected_blob": "ab613fdeecedeb864035d47a8b4ac83239e10c7e",
+        "expected_provenance": "M55_ARCHIVE_ACTUAL_END_PERIOD_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55EndPeriodSet.lean":
+                "65a30aa9c37e708fe348fb92ce98d39795c9d995",
+        },
+        "roots": {
+            "Data.m55_endPeriod_mem_labelled":
+                ("M55EndPeriodSetExpected.Labelled",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55EndPeriodSet.lean"),
+            "Data.m55_endPeriod_mem_set":
+                ("M55EndPeriodSetExpected.PhaseClosed",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55EndPeriodSet.lean"),
+        },
+    },
     "continuation-m55-finite-class-count": {
         "owner": "M55",
         "expected_file": "M55FiniteClassCountExpected",
@@ -670,6 +691,9 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m55-end-period-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean",
+    ),
     "continuation-m42-normalized-trace-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -682,6 +706,7 @@ ROOT_COUNTS = {
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
     ("generic", "continuation-m55-finite-class-count"): 1,
+    ("compact", "continuation-m55-end-period-attributed"): 2,
     ("compact", "continuation-m42-normalized-trace-attributed"): 1,
     ("generic", "continuation-m49"): 2,
     ("generic", "continuation-m51-gamma"): 2,
