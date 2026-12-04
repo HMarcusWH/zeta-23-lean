@@ -75,6 +75,88 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m48-retained-short-attributed": {
+        "owner": "M48-RETAINED-SHORT",
+        "attributed": True,
+        "expected_file": "M48AttributedShortExpected",
+        "expected_parent": "108ca3cedc9847109240c505b56c92d4682542b7",
+        "expected_freeze": "04f9eca8a1920b7844b56f6d355393e86b6c57c8",
+        "expected_blob": "378b4725f9fb18f1b60a165aab389f6416b905f4",
+        "expected_provenance": "M48_ARCHIVED_ATTRIBUTED_SOURCE_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48RetainedShort.lean": "3bbaed3693219daf33e6db17b3844a4ae5632894",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "08638b66b043b61613d650a6a425a64777de7217",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_retained_normalization_candidate":
+                ("Step4PR333Expected.M48AttributedShort.Normalization",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48RetainedShort.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_retained_exact_short_from_m47_candidate":
+                ("Step4PR333Expected.M48AttributedShort.ExactShortOfRetainedSource",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48RetainedShort.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_retained_strong_prefix_candidate":
+                ("Step4PR333Expected.M48AttributedShort.StrongPrefix",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48RetainedShort.lean"),
+        },
+    },
+    "continuation-m48-attributed-short-source": {
+        "owner": "M48-ATTRIBUTED-SHORT",
+        "attributed": True,
+        "expected_file": "M48AttributedShortExpected",
+        "expected_parent": "108ca3cedc9847109240c505b56c92d4682542b7",
+        "expected_freeze": "04f9eca8a1920b7844b56f6d355393e86b6c57c8",
+        "expected_blob": "378b4725f9fb18f1b60a165aab389f6416b905f4",
+        "expected_provenance": "M48_ARCHIVED_ATTRIBUTED_SOURCE_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48AttributedShort.lean": "6b83435f53302af499c4ea32de9848440f6f9dd2",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "08638b66b043b61613d650a6a425a64777de7217",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean": "25a76d6fe151db09fef7208440d9e560db250cda",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_attributed_normalization_candidate":
+                ("Step4PR333Expected.M48AttributedShort.Normalization",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48AttributedShort.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_attributed_strong_prefix_candidate":
+                ("Step4PR333Expected.M48AttributedShort.StrongPrefix",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48AttributedShort.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_attributed_short_type_candidate":
+                ("Step4PR333Expected.M48AttributedShort.ExactShortOfAttributedSource",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48AttributedShort.lean"),
+        },
+    },
+    "continuation-m48-fixed-prefix-bridge": {
+        "owner": "M48-FIXED-PREFIX-BRIDGE",
+        "attributed": True,
+        "expected_file": "M48FixedPrefixBridgeExpected",
+        "expected_parent": "04f9eca8a1920b7844b56f6d355393e86b6c57c8",
+        "expected_freeze": "fff1eee7db046bb932d3679e32c0c8b583a39f85",
+        "expected_blob": "1eedc862d1d9bab1f2395964ddb6b69b791ea50b",
+        "expected_provenance": "M48_ARCHIVED_ATTRIBUTED_SOURCE_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48M25BridgeDefs.lean": "5c16a9a6c5a0047ffc52f59b747737eff244cb50",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48M25Bridge.lean": "6fbf4aca7b9ae8718dd8d2e0925878738e28123d",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean": "d6e05f828f656af0ea70252506d78ba7fd46695c",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean": "beade4cd856d705ec158e43d8d31a5b55bc84a98",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean": "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean": "42757bcd5045f9200772d9dc4b9e675d480b2bd0",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_strong_short_of_prefix":
+                ("Step4PR333Expected.M48FixedPrefixBridge.StrongShort",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48M25Bridge.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_common_quotient_of_fixed_prefix":
+                ("Step4PR333Expected.M48FixedPrefixBridge.CommonQuotient",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48M25Bridge.lean"),
+        },
+    },
     'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
      'attributed': True,
      'expected_file': 'M51PolarExpected',
@@ -1923,6 +2005,47 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m48-retained-short-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+    ),
+    "continuation-m48-attributed-short-source": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+    ),
+    "continuation-m48-fixed-prefix-bridge": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+    ),
     "continuation-m51-polar-attributed": (
         "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
         "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
@@ -2124,6 +2247,9 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m48-retained-short-attributed"): 3,
+    ("compact", "continuation-m48-attributed-short-source"): 3,
+    ("compact", "continuation-m48-fixed-prefix-bridge"): 2,
     ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", GWIN02_SCOPE): 1,
     ("generic", SLACK_SCOPE): 1,
@@ -2416,6 +2542,12 @@ def authenticate_research_intake(head, record):
     return freeze
 
 
+def m48_retained_attributed_source(path, scope, staged_intake):
+    return (scope == "continuation-m48-attributed-short-source"
+            and path == "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean"
+            and path in staged_intake["attributed_modules"])
+
+
 def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
     pins = RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
     require(not pins or epoch == "compact", "Retained core sources require the compact epoch")
@@ -2430,9 +2562,15 @@ def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
                 "continuation-m50-wide-rebase-attributed",
             }
         )
-        require((path in staged_intake["candidate_modules"] or retained_rebase_definition)
-                and path not in staged_intake["attributed_modules"]
-                and path not in RESEARCH_SOURCE_SCOPES, f"Not a retained non-attributed core source: {path}")
+        retained_completion_definition = (
+            path == "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean"
+            and path in staged_intake["definition_modules"]
+            and scope == "continuation-m48-fixed-prefix-bridge"
+        )
+        retained_core = ((path in staged_intake["candidate_modules"] or retained_rebase_definition
+                          or retained_completion_definition) and path not in staged_intake["attributed_modules"])
+        require((retained_core or m48_retained_attributed_source(path, scope, staged_intake))
+                and path not in RESEARCH_SOURCE_SCOPES, f"Source is outside the retained scope: {path}")
         archived_blob = staged_intake["file_blobs"][path]
         require(revision(f"{M39_HEAD}:{path}") == archived_blob, f"Archived core source differs: {path}")
         require(revision(f"{head}:{path}") == current_blob, f"Retained core source differs: {path}")
@@ -2541,7 +2679,8 @@ def tracked_inventory(stage):
 def permitted_source(path, epoch, scope, staged_intake, retained_core=()):
     retained = (epoch == "compact" and path in retained_core
                 and path in RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
-                and path not in staged_intake["attributed_modules"])
+                and (path not in staged_intake["attributed_modules"]
+                     or m48_retained_attributed_source(path, scope, staged_intake)))
     return ((epoch == "calibration" or path != CALIBRATION_FILE)
             and (RESEARCH_SOURCE_SCOPES.get(path, scope) == scope
                  or path in RESEARCH_SHARED_SOURCES.get(scope, ()))
