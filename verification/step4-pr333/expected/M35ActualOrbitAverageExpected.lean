@@ -3,6 +3,7 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M35ActualOrbitDef
 /-! Expected statements for the actual mean in the archived M35 source. -/
 open Module Finset Submodule
 open scoped InnerProductSpace BigOperators
+open scoped Fint
 
 namespace Step4PR333Expected.M35ActualOrbitAverage
 

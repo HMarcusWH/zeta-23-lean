@@ -7,7 +7,7 @@ coordinates. Uses the actual ramified range, not a surrogate c-column
 matrix or the physical theta norm. No Rallis metric premise. Uncompiled. -/
 noncomputable section
 open Module Matrix Finset Fintype Submodule LinearMap OrthonormalBasis Real
-open scoped InnerProductSpace Matrix BigOperators ComplexOrder
+open scoped InnerProductSpace Matrix BigOperators ComplexOrder Fint
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.S3
 variable {W C I : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
@@ -118,7 +118,7 @@ lemma m47_direct_spectral_candidate : SourceSpectralCoverage D := by
     dsimp [μ]
     exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by linarith)
   have hE' (x : D.rows) : μ*‖H.starProjection x‖^2≤
-      (∑ s : D.G,‖(R s).starProjection x‖^2)/(Fintype.card D.G:ℝ) :=
+      (∑ s : D.G,‖(R s).starProjection (𝕜 := ℂ) x‖^2)/(Fintype.card D.G:ℝ) :=
     (mul_le_mul_of_nonneg_right hμ (sq_nonneg _)).trans (hE x)
   have hcov := m47_matrix_coverage b R H μ hE'
   have hdim : finrank ℂ (H.map (m47Coord b).toLinearMap)=finrank ℂ H := by

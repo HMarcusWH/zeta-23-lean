@@ -6,6 +6,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S3.Targets
 noncomputable section
 open Module Matrix Finset Fintype Submodule LinearMap
 open scoped InnerProductSpace Matrix BigOperators
+open scoped Fint
 open Zeta23Arithmetic.Research.Step4Compression.S3
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
@@ -29,7 +30,9 @@ lemma m35_isotypic_of_physical_blocks (h : D.M35LiftedEnergyReceipt)
     have hh := henergy z
     rw [Submodule.starProjection_eq_self_iff.mpr hz] at hh
     exact hh
-  have hcount := m35_diagonal_tail D.rowDim B.coord D.m35_lifted_dim
+  have hlift : finrank ℂ D.m35LiftedRows = D.rowDim :=
+    D.m35LiftEquiv.finrank_eq.symm
+  have hcount := m35_diagonal_tail D.rowDim B.coord hlift
     (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2) f H mu hi hgap B.norm_eq B.energy_diagonal hhigh
   have hcount' : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2 < mu)).card:ℝ)+
       (finrank ℂ H:ℝ)≤D.rowDim := by exact_mod_cast hcount
