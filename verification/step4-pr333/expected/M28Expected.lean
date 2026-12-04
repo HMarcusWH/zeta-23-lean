@@ -8,6 +8,7 @@ The candidate's new definition is repeated locally to expose its fields. -/
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters InnerProductSpace
 open scoped Matrix ComplexOrder BigOperators
+open scoped Fint
 namespace Step4PR333Expected.ContinuationM28
 open Zeta23Arithmetic.Research.Step4Compression.S3
 open Zeta23Arithmetic.Research.Step4Compression.S34
