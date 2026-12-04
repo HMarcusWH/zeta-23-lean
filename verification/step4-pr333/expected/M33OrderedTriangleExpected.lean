@@ -4,6 +4,7 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M33TriangleOrdere
 The fixed recursive product and retained triangle are prior definitions. -/
 noncomputable section
 open ComplexInnerProductSpace Finset Module ComplexConjugate
+open scoped InnerProductSpace
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 
 namespace Step4PR333Expected.M33OrderedTriangle

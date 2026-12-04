@@ -73,7 +73,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCoreDefs.lean":
                 "ed43f3e9774899d8963307e9afc55b2ecbc28d93",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean":
-                "b9c7b27ef526a1e637be93694017a1dfa677048b",
+                "7a36543eaf98df7326f2affec0c52eec446cfec2",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_one_sub_pow":
@@ -107,11 +107,16 @@ RESEARCH_INTAKES = {
         "expected_freeze": "bf5b0f89628142c0dd63de84c9cee576771b80b2",
         "expected_blob": "ecf07a2203c55a4b00181f9d57d3b6ea65678704",
         "expected_provenance": "M33_ARCHIVED_ORDERED_TRIANGLE_SEPARATELY_STATED",
+        "expected_notation_scope_repair": {
+            "parent": "6a3ceee938dfd1dc1e2486640418c83c9d0f2091",
+            "freeze": "3db5b4c6690600a24a8f5cbb805f51e1983bd9f2",
+            "blob": "9a65b7436c9c18b71b4027ae4fe208d30f723599",
+        },
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrderedDefs.lean":
                 "6d76e44716c635980bf2da8e1007f7b494d983d8",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrdered.lean":
-                "7d55c7cb315c26dfef875b97a1c03a380292aa60",
+                "9a2fdabe4db6a778ef92131e258e211e5c198757",
         },
         "roots": {
             "IsTriangle.m33_first_gram_exists":
@@ -1207,8 +1212,33 @@ def authenticate_research_intake(head, record):
             f"{owner} expected-source freeze is not an ancestor")
     require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
             [f"A\t{path}"], f"{owner} freeze changed more than its expected statements")
-    require(revision(f"{freeze}:{path}") == revision(f"{head}:{path}") == record["expected_blob"],
-            f"{owner} expected-source blob differs")
+    require(revision(f"{freeze}:{path}") == record["expected_blob"],
+            f"{owner} original expected-source blob differs")
+    repair = record.get("expected_notation_scope_repair")
+    if repair is not None:
+        require(owner == "M33-ORDERED-TRIANGLE" and record["expected_file"] == "M33OrderedTriangleExpected",
+                "unexpected notation-scope repair owner or fixture")
+        repaired_freeze = repair["freeze"]
+        repaired_parent = repair["parent"]
+        require(git("rev-list", "--parents", "-n", "1", repaired_freeze).decode().split() ==
+                [repaired_freeze, repaired_parent], f"{owner} repaired fixture parent differs")
+        require(git("merge-base", freeze, repaired_parent).decode().strip() == freeze
+                and git("merge-base", repaired_freeze, head).decode().strip() == repaired_freeze,
+                f"{owner} repaired fixture is outside original freeze ancestry")
+        require(git("diff", "--name-status", "--no-renames", repaired_parent, repaired_freeze)
+                .decode().splitlines() == [f"M\t{path}"], f"{owner} repair changed more than its fixture")
+        require(revision(f"{repaired_parent}:{path}") == record["expected_blob"]
+                and revision(f"{repaired_freeze}:{path}") == revision(f"{head}:{path}") == repair["blob"],
+                f"{owner} repaired fixture source bytes differ")
+        expected = git("show", f"{freeze}:{path}")
+        anchor = b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n"
+        require(expected.count(anchor) == 1
+                and git("show", f"{repaired_freeze}:{path}") ==
+                expected.replace(anchor, anchor + b"open scoped InnerProductSpace\n"),
+                f"{owner} fixture changes more than activating the explicit inner product notation")
+        freeze = repaired_freeze
+    else:
+        require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
     for source, blob in record["source_blobs"].items():
         require(revision(f"{head}:{source}") == blob, f"{owner} candidate source differs: {source}")
     return freeze
