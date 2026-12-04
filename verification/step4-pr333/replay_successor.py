@@ -118,7 +118,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M55_ACTUAL_TRACE_WITH_SEPARATE_DEFINITION_AND_STATEMENT_FREEZES",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TraceDefinitions.lean":
-                "0ee377a29b3e353670dccecf44fd6ed51a4906f7",
+                "a81db9bde7e8f4f0a32142be19d1d8e6cfa9d05e",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean":
                 "096511f94679f7d09e15ea74083a4d8bd8b20b7d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean":
