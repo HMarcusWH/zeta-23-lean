@@ -1,0 +1,128 @@
+name: Step 4 generic quotient-covolume qualification
+on:
+  push:
+    branches: [research/step4-qmatrix-qualification-20261204]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SOURCE_SHA: f105599ecd915326a9c17f2c4857e029aef58392
+  STEP4_REPLAY_EPOCH: generic
+  STEP4_REPLAY_SCOPE: original
+  STEP4_REPLAY_PURPOSE: independent-repeat
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+
+jobs:
+  matrices:
+    name: S4.Q01–S4.Q03 stock, closure and Lean4Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate the diagnostic harness and sealed source
+        shell: bash
+        run: |
+          set -euo pipefail
+          driver=verification/step4-pr333-diagnostics/qmatrix
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git log -1 --format=%P HEAD)" = "$STEP4_SOURCE_SHA"
+          diff -u <(printf '%s\n' ".github/workflows/step4-qmatrix-qualification.yml" "$driver/alternate.lean" "$driver/qualify.py") <(git diff --name-only --no-renames HEAD^ HEAD)
+          cp -r "$driver" "$RUNNER_TEMP/qmatrix"
+          git checkout --detach "$STEP4_SOURCE_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = bf3d1a83e9da64c9de62d86eaecaf39baaf087d9
+          receipt="$RUNNER_TEMP/step4-receipt"
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B verification/step4-pr333/qualify_alternate_source.py prepare "$receipt"
+          python3 -B "$RUNNER_TEMP/qmatrix/qualify.py" controls . "$receipt"
+      - name: Materialize the frozen host source and expected statements
+        run: bash verification/step4-pr333/prepare_successor.sh generic "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Challenge the stock checker and verify each frozen root
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          (cd "$stage" && python3 -B "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean) > "$receipt/checker-canary.json"
+          python3 -B "$RUNNER_TEMP/qmatrix/qualify.py" stock "$stage" "$receipt"
+      - name: Export and verify the per-root compiler closures
+        run: python3 -B "$RUNNER_TEMP/qmatrix/qualify.py" closure "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Replay each exact theorem in a fresh pinned Lean4Lean environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          checker="$RUNNER_TEMP/step4-qmatrix-lean4lean"
+          pin=5518bf83860bab48e8d53f1f447cdd6c50c30c3f
+          tree=f6dc8afe8c916c03f89fe94a4ae7150da28f9e37
+          batteries=76e1c118b0700b4ceafe99532e887d6431625e1a
+          test ! -e "$checker"
+          git init -q "$checker"
+          git -C "$checker" fetch --depth=1 https://github.com/digama0/lean4lean.git "$pin"
+          git -C "$checker" checkout --detach FETCH_HEAD
+          test "$(git -C "$checker" rev-parse HEAD)" = "$pin"
+          test "$(git -C "$checker" rev-parse 'HEAD^{tree}')" = "$tree"
+          cmp "$checker/lean-toolchain" "$stage/lean-toolchain"
+          python3 -B - "$batteries" "$checker/lake-manifest.json" "$stage/lake-manifest.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          for path in sys.argv[2:]:
+          manifest = json.loads(Path(path).read_bytes())
+          if [p["rev"] for p in manifest["packages"] if p["name"] == "batteries"] != [sys.argv[1]]:
+              raise SystemExit(f"Pinned Batteries identity differs in {path}")
+          PY
+          (
+            cd "$checker"
+            lake build +Lean4Lean.Replay
+          ) > "$receipt/lean4lean-build.log" 2>&1 || { tail -100 "$receipt/lean4lean-build.log"; exit 1; }
+          printf '%s\n' "$pin" "$tree" "$batteries" > "$receipt/lean4lean-pins.txt"
+          (cd "$stage" && lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean --run "$2"' _ "$checker/.lake/build/lib/lean" "$RUNNER_TEMP/qmatrix/alternate.lean") | tee "$receipt/lean4lean-qmatrix.log"
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B verification/step4-pr333/qualify_alternate_source.py alternate "$receipt"
+          python3 -B "$RUNNER_TEMP/qmatrix/qualify.py" finish "$stage" "$receipt"
+      - name: Preserve qualification or failure receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-qmatrix-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: error
