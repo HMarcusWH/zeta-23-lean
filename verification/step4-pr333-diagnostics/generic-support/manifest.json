@@ -1,0 +1,349 @@
+{
+  "modules": {
+    "Step4PR333Expected.GenericExpected": {
+      "blob": "d63725a1a10837e135730afea8114617d4bb8767",
+      "file": "Step4PR333Expected/GenericExpected.lean",
+      "freeze": "119d2c12183e7950321e66ae37509a5cae0fa236",
+      "frozen_file": "verification/step4-pr333/expected/GenericExpected.lean",
+      "imports": [
+        "Zeta23.Step4Compression.Common.Definitions"
+      ]
+    },
+    "Step4PR333Expected.GreedyGeometryExpected": {
+      "blob": "f4ae01d6f45a0b48c45657969ea1df20b9241987",
+      "file": "Step4PR333Expected/GreedyGeometryExpected.lean",
+      "freeze": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "frozen_file": "verification/step4-pr333/expected/GreedyGeometryExpected.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionDefinitions"
+      ]
+    },
+    "Step4PR333Expected.IsotypicExpected": {
+      "blob": "61df6d3b2a0c26ce934e1f3d527949cbdca58a25",
+      "file": "Step4PR333Expected/IsotypicExpected.lean",
+      "freeze": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "frozen_file": "verification/step4-pr333/expected/IsotypicExpected.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicDefinitions"
+      ]
+    },
+    "Step4PR333Expected.ProjectionExpected": {
+      "blob": "12cd0fdeaec91f594886a72e564dd0d82433c50c",
+      "file": "Step4PR333Expected/ProjectionExpected.lean",
+      "freeze": "57f2103d672bca4c378c54e095704c1a79a4ae6b",
+      "frozen_file": "verification/step4-pr333/expected/ProjectionExpected.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionDefinitions"
+      ]
+    },
+    "Zeta23.Step4Compression.Common.Definitions": {
+      "blob": "8551dde2f3642299b6d962cc3b25b9cfd9d62e3a",
+      "file": "Zeta23/Step4Compression/Common/Definitions.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "Zeta23.Step4Compression.Native.S5.LongMobiusRate": {
+      "blob": "c83856ff412be6f7c2bb8c1775ffd6b757631f6a",
+      "file": "Zeta23/Step4Compression/Native/S5/LongMobiusRate.lean",
+      "imports": [
+        "Zeta23.Step4Compression.Common.Definitions"
+      ]
+    },
+    "Zeta23.Step4Compression.Native.S5Prefix.SignedPrefix": {
+      "blob": "c8e413c7d84d63fe65a5643ef168262c267300f6",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/SignedPrefix.lean",
+      "imports": [
+        "Zeta23.Step4Compression.Common.Definitions"
+      ]
+    },
+    "Zeta23.Step4Compression.Weighted.S1.PopulationCounting": {
+      "blob": "1ca779b4b4b2324e4a27f4121e9534844d256a08",
+      "file": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+      "imports": [
+        "Zeta23.Step4Compression.Common.Definitions"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.BlockSpectrum": {
+      "blob": "2eab057ff3900b4c60a4985ef422d3852d1a1f47",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionGeometry"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.GreedyGeometry": {
+      "blob": "8364c2e1e0f00f7770a0c5044f6744de1b5a9a6a",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedyGeometry.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionGeometry",
+        "Zeta23Arithmetic.Research.Step4Compression.S3.GreedySelection",
+        "Zeta23Arithmetic.Research.Step4Compression.S4Q.QuotientCovolume"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.GreedySelection": {
+      "blob": "d751445349f7823329764458372efb600afac974",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionDefinitions"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicDefinitions": {
+      "blob": "f45c27ccd0664c0fface961af3e8c9a2476df4b2",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/IsotypicDefinitions.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionDefinitions",
+        "Mathlib.LinearAlgebra.Eigenspace.Triangularizable"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicSpectrum": {
+      "blob": "121631f09b4325a9bd3a14d53ab6995c38913b70",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/IsotypicSpectrum.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicDefinitions",
+        "Zeta23Arithmetic.Research.Step4Compression.S3.BlockSpectrum"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionDefinitions": {
+      "blob": "2751c2bf9c14848731255d6af2236049b7f4d4c7",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionGeometry": {
+      "blob": "2a3ad6cfb97e76b030a767bf5d8767dae94f9033",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean",
+      "imports": [
+        "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionDefinitions"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudget": {
+      "blob": "42cf6007875cbfc25aa57bf170294fc986c22d6d",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudget.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.AggregateCovolume": {
+      "blob": "d0687add006948aac5fbd1ac69924394d6e61c9b",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/AggregateCovolume.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S4.DefectHeight": {
+      "blob": "1d22b11b8694609b20ea742ffea31afc124429d0",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4/DefectHeight.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S4Q.QuotientCompletion": {
+      "blob": "977608f8aab40e21faecb777735f6db707f48d03",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCompletion.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "Zeta23Arithmetic.Research.Step4Compression.S4Q.QuotientCovolume": {
+      "blob": "0a4fe66a43d170c15262d15bad94354371aad825",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  },
+  "roots": [
+    {
+      "expected": "Step4PR333Expected.Generic.S103Select",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "finite",
+      "key": "S1.03",
+      "module": "Zeta23.Step4Compression.Weighted.S1.PopulationCounting",
+      "root": "Zeta23.Step4Compression.Weighted.S1.countRich_not_subset_power_saving",
+      "unit": "S1.03"
+    },
+    {
+      "expected": "Step4PR333Expected.Projection.Average",
+      "fixture": "Step4PR333Expected.ProjectionExpected",
+      "group": "geometry",
+      "key": "S3.01",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionGeometry",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.average_range_projection_psd_le_one",
+      "unit": "S3.01"
+    },
+    {
+      "expected": "Step4PR333Expected.Projection.RankGain",
+      "fixture": "Step4PR333Expected.ProjectionExpected",
+      "group": "geometry",
+      "key": "S3.02",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionGeometry",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.rank_gain_ge_trace",
+      "unit": "S3.02"
+    },
+    {
+      "expected": "Step4PR333Expected.Projection.GainExists",
+      "fixture": "Step4PR333Expected.ProjectionExpected",
+      "group": "geometry",
+      "key": "S3.03",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.ProjectionGeometry",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.exists_translate_gain_of_coverage",
+      "unit": "S3.03"
+    },
+    {
+      "expected": "Step4PR333Expected.GreedyGeometry.Greedy",
+      "fixture": "Step4PR333Expected.GreedyGeometryExpected",
+      "group": "geometry",
+      "key": "S3.04",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.GreedyGeometry",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.greedy_orbit_coverage",
+      "unit": "S3.04"
+    },
+    {
+      "expected": "Step4PR333Expected.GreedyGeometry.FewTranslates",
+      "fixture": "Step4PR333Expected.GreedyGeometryExpected",
+      "group": "geometry",
+      "key": "S3.05",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.GreedyGeometry",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.enough_forms_of_spectral_coverage",
+      "unit": "S3.05"
+    },
+    {
+      "expected": "Step4PR333Expected.Isotypic.BlockFormula",
+      "fixture": "Step4PR333Expected.IsotypicExpected",
+      "group": "geometry",
+      "key": "S3.06",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicSpectrum",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.orbit_average_block_formula",
+      "unit": "S3.06"
+    },
+    {
+      "expected": "Step4PR333Expected.Isotypic.BlockTail",
+      "fixture": "Step4PR333Expected.IsotypicExpected",
+      "group": "geometry",
+      "key": "S3.07",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicSpectrum",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.coverage_of_block_tail_count",
+      "unit": "S3.07"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S402",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S4.02",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.DefectHeight",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4.defect_priced_scalar_bound",
+      "unit": "S4.02"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S403",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S4.03",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.DefectHeight",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4.star_of_defect_budget",
+      "unit": "S4.03"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S4Q06",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S4.Q06",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4Q.QuotientCompletion",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.quotient_priced_scalar_bound",
+      "unit": "S4.Q06"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S3406",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34.06",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudget",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.defect_budget_rewrite",
+      "unit": "S34.06"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S3407",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34.07",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudget",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.quotient_joint_budget_rewrite",
+      "unit": "S34.07"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S3402",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34.02",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudget",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_tolerance_overhead_budget",
+      "unit": "S34.02"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S34P01",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34P.01",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.AggregateCovolume",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.nonzero_rows_of_nonempty_independent_family",
+      "unit": "S34P.01"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S34P02a",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34P.02-aggregate-2L",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.AggregateCovolume",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.aggregate_covolume_budget_cancel",
+      "unit": "S34P.02::aggregate-2L"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S34P02b",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34P.02-old-long-3L",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.AggregateCovolume",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.aggregate_covolume_budget_cancel_old_long",
+      "unit": "S34P.02::old-long-3L"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S34P07",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "budgets",
+      "key": "S34P.07",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.AggregateCovolume",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.star_of_aggregate_budget",
+      "unit": "S34P.07"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S506bPointwise",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "finite",
+      "key": "S5.06b-S506bPointwise",
+      "module": "Zeta23.Step4Compression.Native.S5.LongMobiusRate",
+      "root": "Zeta23.Step4Compression.Native.S5.log_rate_stable_subpower_error",
+      "unit": "S5.06b"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S506bRate",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "finite",
+      "key": "S5.06b-S506bRate",
+      "module": "Zeta23.Step4Compression.Native.S5.LongMobiusRate",
+      "root": "Zeta23.Step4Compression.Native.S5.log_rate_stable_subpower_error_limit",
+      "unit": "S5.06b"
+    },
+    {
+      "expected": "Step4PR333Expected.Generic.S5P02",
+      "fixture": "Step4PR333Expected.GenericExpected",
+      "group": "finite",
+      "key": "S5.P02",
+      "module": "Zeta23.Step4Compression.Native.S5Prefix.SignedPrefix",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.finite_abel_prefix_max_bound",
+      "unit": "S5.P02"
+    }
+  ],
+  "source": "cfd066f1d2a9d926d04dae073f32bed2796d10b0",
+  "tree": "e17c53833cb562480ce358e9d8201a05274e0f58"
+}
