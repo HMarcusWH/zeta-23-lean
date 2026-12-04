@@ -108,12 +108,13 @@ theorem green_add_volterra (j k : ℕ) (hj : 1≤j) (hk : 1≤k) :
       apply intervalIntegral.integral_congr
       intro v hv
       rw [uIcc_of_le hs] at hv
-      rw [ih v hv.1]
+      exact congrArg (fun z : ℝ => green 1 (s-v) * z) (ih (by omega) v hv.1)
     rw [heq,h]
     apply intervalIntegral.integral_congr
     intro u hu
     rw [uIcc_of_le hs] at hu
-    rw [←green_successor_integral (n+1) (by omega) (s-u) (sub_nonneg.mpr hu.2)]
+    exact congrArg (fun z : ℝ => z * green k u)
+      (green_successor_integral (n+1) (by omega) (s-u) (sub_nonneg.mpr hu.2)).symm
 
 /-- S5.01b: continuity, support, nonnegativity, the factorial envelope,
 and the actual additive Volterra composition. No global L1 assertion. -/
@@ -151,7 +152,7 @@ theorem background_green_power_primitive (j l : ℕ) (hj : 1≤j)
   | zero =>
     simpa using background_green_one_primitive l U B hB
   | succ n ih =>
-    obtain ⟨C,hC,hc⟩ := ih
+    obtain ⟨C,hC,hc⟩ := ih (by omega)
     obtain ⟨D,hD,hd⟩ := background_green_one_primitive (l+(n+1)) U C hC
     refine ⟨D,by simpa only [Nat.add_assoc] using hD,fun t ht=>?_⟩
     rw [hd t ht,shifted_volterra (green 1) C U t,
@@ -167,9 +168,9 @@ theorem background_green_power_primitive (j l : ℕ) (hj : 1≤j)
       apply intervalIntegral.integral_congr
       intro v hv
       rw [uIcc_of_le hs] at hv
-      rw [hc (U+v) (by linarith [hv.1]),shifted_volterra (green (n+1)) B U (U+v)]
-      simp only [add_sub_cancel_left]
-      rfl
+      apply congrArg (fun z : ℝ => green 1 (s-v) * z)
+      refine (hc (U+v) (by linarith [hv.1])).trans ?_
+      simpa only [add_sub_cancel_left, H] using shifted_volterra (green (n+1)) B U (U+v)
     change (∫ v in (0:ℝ)..s,green 1 (s-v)*C (U+v))=
       ∫ u in (0:ℝ)..s,green (n+1+1) (s-u)*H u
     rw [he,bounded_volterra_associative (green 1) (green (n+1)) H
@@ -179,7 +180,8 @@ theorem background_green_power_primitive (j l : ℕ) (hj : 1≤j)
     apply intervalIntegral.integral_congr
     intro u hu
     rw [uIcc_of_le hs] at hu
-    rw [←green_successor_integral (n+1) (by omega) (s-u) (sub_nonneg.mpr hu.2)]
+    exact congrArg (fun z : ℝ => z * H u)
+      (green_successor_integral (n+1) (by omega) (s-u) (sub_nonneg.mpr hu.2)).symm
 
 /-- S5.04a: the actual order-j residual is precisely the Volterra
 primitive of the normalized literal ramp, after subtracting one legal
@@ -220,7 +222,7 @@ theorem local_green_volterra_transport_complete (j : ℕ) (X : ℝ)
   intro u hu
   rw [uIcc_of_le ht.1] at hu
   have hu' : u∈Icc U T := ⟨hu.1,hu.2.trans ht.2⟩
-  rw [←hFirst u hu']
-  ring
+  exact (mul_sub (green (j-1) (t-u)) (localRamp 1 X u) (B u)).symm.trans
+    (congrArg (fun z : ℝ => green (j-1) (t-u) * z) (hFirst u hu'))
 
 end Zeta23.Step4Compression.Native.S5

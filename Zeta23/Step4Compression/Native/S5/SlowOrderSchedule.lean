@@ -218,7 +218,7 @@ private theorem local_width_identity (T : ℝ) (hT : 0<T) :
 
 
 private theorem slow_price_nonneg (M C : ℕ→ℝ) (j : ℕ) (T : ℝ)
-    (hC : 0≤C j) (hT : 1≤T) : 0≤sourceSlowPrice M C j T := by
+    (hC : 0≤C j) (hT : 1≤T) : 0 ≤ sourceSlowPrice M C j T := by
   unfold sourceSlowPrice
   positivity
 
@@ -285,7 +285,7 @@ private theorem slow_order_eventually_paid (M C : ℕ→ℝ) (hC : 0≤C 1) :
   exact Nat.findGreatest_spec hf hp
 
 private theorem slow_order_ge_one (M C : ℕ→ℝ) (T : ℝ) :
-    1≤sourceSlowOrder M C T := by unfold sourceSlowOrder; exact le_max_left _ _
+    1 ≤ sourceSlowOrder M C T := by unfold sourceSlowOrder; exact le_max_left _ _
 
 private theorem slow_price_rate (M C : ℕ→ℝ) (hC : ∀ j≥1,0≤C j) :
     Tendsto (fun T=>log (1+sourceSlowPrice M C (sourceSlowOrder M C T) T)/T)

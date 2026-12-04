@@ -236,7 +236,7 @@ theorem typeI_quotient_error (j : ℕ) (α : ℝ) (hj : 1≤j)
 
 theorem typeI_error_rate_upper (j : ℕ) (α C : ℝ) (hC : 0≤C) :
     ∀ ε>0, ∀ᶠ X : ℝ in atTop,
-      log (1+typeIErrorPrice j α C X)/log X≤max 0 (1/2-2*(j:ℝ)*α)+ε := by
+      log (1+typeIErrorPrice j α C X)/log X ≤ max 0 (1/2-2*(j:ℝ)*α)+ε := by
   let e := max 0 (1/2-2*(j:ℝ)*α)
   have he : 0≤e := le_max_left _ _
   have hlim : Tendsto (fun X : ℝ=>log (1+4*C*(log X)^2)/log X) atTop (𝓝 0) := by
@@ -244,7 +244,9 @@ theorem typeI_error_rate_upper (j : ℕ) (α C : ℝ) (hC : 0≤C) :
     filter_upwards [eventually_gt_atTop (0:ℝ)] with X hX
     exact ⟨by positivity,le_rfl⟩
   intro ε hε
-  filter_upwards [eventually_admissible_X,hlim.eventually (Iio_mem_nhds hε)] with X hX hsmall
+  have hsmall_event : ∀ᶠ X : ℝ in atTop, log (1+4*C*(log X)^2)/log X < ε :=
+    hlim.eventually (Iio_mem_nhds (show (0 : ℝ) < ε from hε))
+  filter_upwards [eventually_admissible_X,hsmall_event] with X hX hsmall
   let T := log X
   let A := firstScale X
   let w := T-log A
