@@ -70,6 +70,8 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "gwin02-root-qualification", 1, 0),
+        ("generic", "s34slack-root-qualification", 1, 0),
         ("compact", "continuation-m35-block-trace", 9, 0),
         ("compact", "continuation-m43-basis-evaluation", 1, 0),
         ("compact", "continuation-m43-common-basis", 4, 0),
@@ -160,7 +162,37 @@ def test_scope_denominators(directory):
         u for u in registry["units"] if u["implementation_status"] != "TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED"
     ]}
     rejected(candidates, intake, bad_registry, "compact", "original", "definition denominator")
-    return len(expected) + 4
+    scope = "gwin02-root-qualification"
+    roots, _, _ = select_scope(candidates, extension, intake, registry, "compact", scope)
+    require(roots == [r for r in candidates["units"] if r["unit_id"] == "GWIN.02"],
+            "GWIN.02 diagnostic must reuse the exact registered root")
+    wrong_fixture = {**candidates, "units": [
+        ({**r, "expected": "Step4PR333Expected.GammaOriginal.GWIN01"}
+         if r["unit_id"] == "GWIN.02" else r) for r in candidates["units"]
+    ]}
+    rejected(wrong_fixture, intake, registry, "compact", scope, "GWIN.02 frozen candidate differs")
+    optional_contract = {**registry, "units": [
+        ({**u, "support_release_required": False}
+         if u["unit_id"] == "GWIN.02" else u) for u in registry["units"]
+    ]}
+    rejected(candidates, intake, optional_contract, "compact", scope, "mandatory frozen support proof")
+    rejected(candidates, intake, registry, "calibration", scope, "unsupported")
+    scope = "s34slack-root-qualification"
+    roots, _, _ = select_scope(candidates, extension, intake, registry, "generic", scope)
+    require(roots == [r for r in candidates["units"] if r["unit_id"] == "S34S.01"],
+            "S34S.01 diagnostic must reuse the exact registered root")
+    wrong_fixture = {**candidates, "units": [
+        ({**r, "expected": "Step4PR333Expected.Generic.S34P07"} if r["unit_id"] == "S34S.01" else r)
+        for r in candidates["units"]
+    ]}
+    rejected(wrong_fixture, intake, registry, "generic", scope, "S34S.01 frozen candidate differs")
+    optional_contract = {**registry, "units": [
+        ({**r, "support_release_required": False} if r["unit_id"] == "S34S.01" else r)
+        for r in registry["units"]
+    ]}
+    rejected(candidates, intake, optional_contract, "generic", scope, "mandatory frozen support proof")
+    rejected(candidates, intake, registry, "compact", scope, "unsupported")
+    return len(expected) + 12
 
 
 def run_lean(lean, source):
