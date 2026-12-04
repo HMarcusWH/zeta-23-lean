@@ -36,9 +36,10 @@ lemma Fits.m47_good_rank [WeilData E] {g c} [Module.Finite ℂ V]
   have h' : (S.columnDim:ℝ) - (∑ i, ‖(A.adjoint ∘ₗ A - 1) (.single i 1)‖) -
       (∑ i, ‖ρ.asAlgebraHom (1-piTensorElem g) (A (.single i 1))‖^2) ≤
       (finrank ℂ (R ∘ₗ A).range:ℝ) := by
-    simpa [hcard, R, EuclideanSpace.basisFun_apply, map_sub, map_one] using h
+    rw [← hcard, map_sub, map_one]
+    simpa only [EuclideanSpace.basisFun_apply] using h
   have hle : (finrank ℂ (R ∘ₗ A).range:ℝ)≤finrank ℂ R.range := by
-    exact_mod_cast Submodule.finrank_mono (LinearMap.range_comp_le_range R A)
+    exact_mod_cast Submodule.finrank_mono (LinearMap.range_comp_le_range A R)
   change ∑ i, ‖(A.adjoint ∘ₗ A - 1) (.single i 1)‖ ≤ (S.b^4)⁻¹*S.columnDim at hgram
   nlinarith only [h',hgram,hbad,hle]
 end Filling
@@ -62,7 +63,8 @@ lemma m47_actual_row_rank_candidate :
     D.nat_lt_of_hasLogBound D.le_of_hasLogBound le_rfl D.le_of_hasLogBound).trans
     (filling.eq_1 D ▸ D.le_of_hasLogBound)) (measureReal_pos_of_isLevel (K := D.chosenLevel))
   erw [(?_ : Representation.asAlgebraHom _ _ = (principalRep ..).asAlgebraHom D.e₀)] at h
-  · simpa only [←hcol,filling] using h
+  · rw [hcol]
+    exact h
   open Fint in simp_rw [asAlgebraHom_eq_sum, reindex_equiv (Equiv.piCurry _)]
   simp [e₀,goodTupleFamilies,tupleIdem,Finset.prod_univ_sum,Fintype.prod_sigma]; rfl
 

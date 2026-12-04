@@ -136,7 +136,7 @@ lemma Fits.m42_unramified_trace [WeilData E] {g c} [Module.Finite ℂ V]
       apply LinearMap.ext
       intro x
       simp [P',P,map_smul_of_tower,Complex.ofReal_smul]
-    rw [hmap,range_smul _ ht0]
+    rw [hmap, LinearMap.range_smul _ _ ht0]
   have h := htrace n z hz
   simp_rw [hrange] at h
   simpa only [Filling.columnDim,Fintype.card_prod,d,W,R] using h

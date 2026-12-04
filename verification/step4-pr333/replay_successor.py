@@ -1193,7 +1193,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
-                "66c608069be711b1c0c603b62550098e74492e58",
+                "361a5a1200223a76808835035383e9d295de30af",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -1249,9 +1249,9 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_FRAME_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean":
-                "dd15e2335694c01fb7e6d0bb4bc0c7a7ebb9cd4a",
+                "994274d4099210d0ade294260a0433c69cc16d05",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean":
-                "ec05c73e5f8e0ba231cdef576ee05e134013f50a",
+                "adae3858de5782e5ec212aa78179bb146aa4429c",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47RowPosTargets.lean":
                 "dfa5e6054556758789579083512cbf5f1d9f34b7",
         },
@@ -1292,10 +1292,15 @@ RESEARCH_INTAKES = {
             "freeze": "74213cb6534e53bcd75730dcc9ccae3f508b567e",
             "blob": "3f5f3da013f1e27c2d6be43295419cc24c5f769d",
         },
+        "expected_projection_instance_repair": {
+            "parent": "f57748460f54631b937ad4310117279a0c1f4774",
+            "freeze": "531faae994a6bea0d16e78673c311ff8249c953d",
+            "blob": "adb0302c115fa90eb5a11ee51f56f13c9c453a11",
+        },
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
-                "4c711f8013dc2f72d652103a8e9b1db505916aab",
+                "5d0e9837b2feb421e8534d5c577e922cf8c2ae4c",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
                 "e7afb255ec984e1d10b79ddf2b4f08adcd4d2889",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
@@ -3294,6 +3299,11 @@ def authenticate_research_intake(head, record):
     repair = record.get("expected_notation_scope_repair")
     projection_repair = record.get("expected_projection_scalar_repair")
     require(repair is None or projection_repair is None, f"{owner} has incompatible fixture repairs")
+    projection_instance_repair = record.get("expected_projection_instance_repair")
+    require(projection_instance_repair is None or
+            (projection_repair is not None and (owner, record["expected_file"]) ==
+             ("M47-DIRECT-S3", "M47DirectS3Expected")),
+            "unexpected projection-instance repair owner or fixture")
     if projection_repair is not None:
         require((owner, record["expected_file"]) in {
             ("M42-ACTUAL-DATA-TRACE", "M42ActualTraceExpected"),
@@ -3326,8 +3336,10 @@ def authenticate_research_intake(head, record):
                 f"{owner} repaired fixture is outside original freeze ancestry")
         require(git("diff", "--name-status", "--no-renames", repaired_parent, repaired_freeze)
                 .decode().splitlines() == [f"M\t{path}"], f"{owner} repair changed more than its fixture")
+        active_repair = projection_instance_repair or repair
         require(revision(f"{repaired_parent}:{path}") == record["expected_blob"]
-                and revision(f"{repaired_freeze}:{path}") == revision(f"{head}:{path}") == repair["blob"],
+                and revision(f"{repaired_freeze}:{path}") == repair["blob"]
+                and revision(f"{head}:{path}") == active_repair["blob"],
                 f"{owner} repaired fixture source bytes differ")
         expected = git("show", f"{freeze}:{path}")
         after = git("show", f"{repaired_freeze}:{path}")
@@ -3348,6 +3360,32 @@ def authenticate_research_intake(head, record):
             require(expected.count(scope_anchor) == 1 and expected.count(projection_anchor) == 1
                     and after == expected.replace(scope_anchor, scoped).replace(projection_anchor, annotated),
                     f"{owner} fixture changes more than the retained finite-group scope and complex scalar")
+        if projection_instance_repair is not None:
+            second_parent = projection_instance_repair["parent"]
+            second_freeze = projection_instance_repair["freeze"]
+            require(git("rev-list", "--parents", "-n", "1", second_freeze).decode().split() ==
+                    [second_freeze, second_parent], f"{owner} carrier repair parent differs")
+            require(git("merge-base", repaired_freeze, second_parent).decode().strip() == repaired_freeze
+                    and git("merge-base", second_freeze, head).decode().strip() == second_freeze,
+                    f"{owner} carrier repair is outside first repair ancestry")
+            require(git("diff", "--name-status", "--no-renames", second_parent, second_freeze)
+                    .decode().splitlines() == [f"M\t{path}"],
+                    f"{owner} carrier repair changed more than its fixture")
+            require(revision(f"{second_parent}:{path}") == repair["blob"]
+                    and revision(f"{second_freeze}:{path}") == projection_instance_repair["blob"],
+                    f"{owner} carrier repair fixture source differs")
+            binder = "def HalfSpectrum : Prop :=\n  ∀ {P} (D : Data P),\n".encode("utf-8")
+            instance = ("    letI : AddCommGroup D.ramifiedColumns := "
+                        "Module.addCommMonoidToAddCommGroup ℂ\n").encode("utf-8")
+            projection = ("∀ x : D.rows, ((finrank ℂ D.Column : ℝ) / (2 * D.rowDim)) * "
+                          "‖H.starProjection x‖").encode("utf-8")
+            explicit_projection = projection.replace(b"H.starProjection x",
+                "H.starProjection (𝕜 := ℂ) x".encode("utf-8"))
+            require(after.count(binder) == after.count(projection) == 1 and
+                    git("show", f"{second_freeze}:{path}") ==
+                    after.replace(binder, binder + instance).replace(projection, explicit_projection),
+                    f"{owner} carrier repair extends beyond the two canonical instance selections")
+            repaired_freeze = second_freeze
         freeze = repaired_freeze
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")

@@ -64,7 +64,8 @@ lemma m42_unramified_trace_candidate :
       exact equiv.symm.sum_comp (fun s : D.G=>∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖^2)
     have hcard : Fintype.card D.filling.GRes=Fintype.card D.G := Fintype.card_congr equiv.symm
     rw [hsum,hcard] at hv
-    simpa only [←hcol,filling] using hv
+    rw [hcol]
+    exact hv
   open Fint in simp_rw [asAlgebraHom_eq_sum, reindex_equiv (Equiv.piCurry _)]
   simp [e₀,goodTupleFamilies,tupleIdem,Finset.prod_univ_sum,Fintype.prod_sigma]; rfl
 

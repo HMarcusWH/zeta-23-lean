@@ -15,11 +15,13 @@ variable {P} (D : Data P)
 /-- Exact stronger literal row receipt, isolated from the Rallis chain so
 this proof can be compiled without first qualifying M32-M35. -/
 lemma m42_actual_half80_candidate :
+    letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
     0<D.rowDim ∧ 0<finrank ℂ D.Column ∧ 1000≤D.b ∧
     ∃ H : Submodule ℂ D.rows,
       (1-80/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H ∧
-      ∀ x : D.rows, ((finrank ℂ D.Column:ℝ)/(2*D.rowDim))*‖H.starProjection x‖^2≤
+      ∀ x : D.rows, ((finrank ℂ D.Column:ℝ)/(2*D.rowDim))*‖H.starProjection (𝕜 := ℂ) x‖^2≤
       (∑ s : D.G,‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) x‖^2)/(Fintype.card D.G:ℝ) := by
+  letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
   obtain ⟨hd,hc,hb,htrace⟩ := D.m42_actual_trace_candidate
   have h := m42_half_from_trace (fun s : D.G=>(D.projectedPoincare s).range)
     (finrank ℂ D.Column:ℝ) (D.b^4)⁻¹ (by exact_mod_cast hc) hd (by positivity) htrace
