@@ -69,3 +69,15 @@ Staging branch only; current PR exact head e6e1eee9736567a8a3b1c02de3c4c725a26f4
 Staging branch only; active draft PR #333 head remains unchanged. Expected-statement and definition-only source freeze: 07a44e20b5acfc817c2a7f6341105999fb6aee15. The 59 new candidate bodies in 17 proof modules are the byte-identical M24/M25/M26 archived bodies (22/15/22); two definition-only modules and nine expected-statement files are staged separately. 45 previously proposed statements plus 14 **source-header transcriptions, not independently reviewed expected types**. New scopes: 46 retained-source/conditional core roots, 3 population roots, 10 attributed reconstruction roots. Total helper checks 117 (33 original + 84 continuation). Original 155 contracts / 186 verification units, 119 original candidate roots, 17 extension roots, 49 extension parents and all previous intake source blobs remain unchanged. The separate staging workflow runs an exact source gate, finite controls, then isolated compact stock replays with both an inhabitation challenge and a rigid-universe definitional type comparison. Exact comparison may conservatively fail on universe ordering; repair or review rather than weaken. Attributed proof modules are not available in core or population replay, including the old M22 attributed period refactor. The two adapted arithmetic donor proof mechanisms retain Alpöge / Claude / Anthropic attribution and license. Scope separation is not a transitive compiler dependency audit.
 
 Local archived M24–M26 finite suites reproduced byte-for-byte in both modes (325,610 checks per mode; 651,220 executions). The new intake gate passed 300 finite mutation/source controls per mode. Hosted exact-head source and compiler checks remain pending. No new supplier, proof, dependency cut, independent replay or alternate-kernel authority. See M24_M26_INTAKE.json; continue to treat all original supplier targets as open.
+
+## Canonical product handoff
+
+The canonical relay reconstructs the independently checked candidate and uploads
+its receipt. When generated products change, the relay also includes a Git
+bundle that carries the exact reviewed candidate and requires the sealed source
+commit as its prerequisite.
+
+Import the bundle into a checkout containing that prerequisite. Confirm that
+the candidate SHA, parent, tree and generated product hashes match the
+independent receipt before publishing it through a repository identity with
+write access to the target ref. The relay itself only needs read permissions.

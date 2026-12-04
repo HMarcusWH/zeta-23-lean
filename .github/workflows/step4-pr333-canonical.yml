@@ -99,7 +99,7 @@ jobs:
   relay:
     needs: [producer, independent]
     permissions:
-      contents: write
+      contents: read
       actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -120,38 +120,32 @@ jobs:
         with:
           name: step4-canonical-independent-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/step4-canonical-independent
-      - name: Reconstruct and verify the independently checked Git commit
-        run: |
-          python3 -B verification/step4-pr333/canonical_successor.py publish-check \
-            "$SOURCE_SHA" "$RUNNER_TEMP/step4-canonical-producer" \
-            --checker "$RUNNER_TEMP/step4-canonical-independent/step4-canonical-independent.json" \
-            > "$RUNNER_TEMP/step4-canonical-relay.json"
-      - name: Publish only the isolated generated review ref
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify and package the independently checked Git commit
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          handoff="$RUNNER_TEMP/step4-canonical-relay"
+          mkdir "$handoff"
+          python3 -B verification/step4-pr333/canonical_successor.py publish-check \
+            "$SOURCE_SHA" "$RUNNER_TEMP/step4-canonical-producer" \
+            --checker "$RUNNER_TEMP/step4-canonical-independent/step4-canonical-independent.json" \
+            > "$handoff/step4-canonical-relay.json"
+          test -z "$(git status --porcelain --untracked-files=all)"
           candidate=$(git rev-parse HEAD)
           if [[ "$candidate" == "$SOURCE_SHA" ]]; then
             echo 'The requested source already has current generated products.'
             exit 0
           fi
           test "$(git show -s --format=%P HEAD)" = "$SOURCE_SHA"
-          test -z "$(git status --porcelain --untracked-files=all)"
-          ref="refs/heads/ops/step4-generated-$SOURCE_SHA"
-          header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          remote=$(git -c "http.https://github.com/.extraheader=$header" ls-remote origin "$ref")
-          if [[ -n "$remote" ]]; then
-            test "$remote" = "$(printf '%s\t%s' "$candidate" "$ref")"
-          else
-            git -c "http.https://github.com/.extraheader=$header" \
-              push --force-with-lease="$ref:" origin "HEAD:$ref"
-          fi
-          printf 'Reviewed candidate %s at %s\n' "$candidate" "$ref"
+          # Publish the exact reviewed object through the artifact handoff.
+          # The bundle requires the sealed source commit already present locally.
+          bundle="$handoff/step4-canonical-candidate.bundle"
+          git bundle create "$bundle" HEAD "^$SOURCE_SHA"
+          git bundle verify "$bundle"
+          test "$(git bundle list-heads "$bundle")" = "$candidate HEAD"
+          printf 'Reviewed candidate %s for source %s is ready in the relay artifact.\n' "$candidate" "$SOURCE_SHA"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: step4-canonical-relay-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/step4-canonical-relay.json
+          path: ${{ runner.temp }}/step4-canonical-relay
           if-no-files-found: error

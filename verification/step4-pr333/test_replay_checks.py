@@ -7,7 +7,7 @@ import subprocess
 
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
-from replay_successor import select_real_exponent_successor, select_scope
+from replay_successor import permitted_source, select_real_exponent_successor, select_scope
 
 
 ROOT = "ReplayFixture.root"
@@ -177,6 +177,22 @@ def test_versioned_contract_selection(directory):
     return 5 + len(bad_records)
 
 
+def test_research_scope_imports(directory):
+    intake = json.loads((directory / "M24_M26_INTAKE.json").read_text(encoding="utf-8"))
+    prefix = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
+    cases = (
+        ("M42FrameCharge.lean", "continuation-m42-frame", True),
+        ("M42FrameCharge.lean", "continuation-m47-frame", True),
+        ("M42FrameCharge.lean", "continuation-m48-tagged", False),
+        ("M47FrameRank.lean", "continuation-m42-frame", False),
+        ("M47FrameRank.lean", "continuation-m47-frame", True),
+    )
+    for source, scope, allowed in cases:
+        require(permitted_source(prefix + source, "generic", scope, intake) == allowed,
+                f"unexpected research import permission for {source} in {scope}")
+    return len(cases)
+
+
 def test_stock_lean(lean):
     accepted = (
         (ROOT, "ReplayFixture.expected", []),
@@ -219,6 +235,7 @@ if __name__ == "__main__":
         "status": "PASS",
         "parser_and_generator_checks": test_reports(),
         "scope_checks": test_scope_denominators(args.registry_dir),
+        "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),
         "stock_lean_checks": test_stock_lean(args.lean) if args.lean else 0,
         "proof_authority": False,

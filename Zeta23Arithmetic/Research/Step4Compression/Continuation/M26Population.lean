@@ -21,7 +21,10 @@ theorem m26_allowed_massInf : MassInf {d | AllowedPrime d} := by
     decide
   let f : ℕ → ℝ := fun n => if (n:ZMod 18480)=9239 then log (n:ℝ)/n else 0
   have hs : Summable (f ∘ (Subtype.val : Nat.Primes → ℕ)) := by
-    simpa [f,Function.comp_apply,MassWeight,AllowedPrime] using h
+    refine h.congr ?_
+    intro d
+    change MassWeight {p | AllowedPrime p} d = f d.1
+    simp only [MassWeight, Set.mem_setOf_eq, AllowedPrime, f]
   have hi : Summable ({n : ℕ | n.Prime}.indicator f) :=
     (summable_subtype_iff_indicator (s:={n : ℕ | n.Prime}) (f:=f)).mp hs
   apply ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div ha

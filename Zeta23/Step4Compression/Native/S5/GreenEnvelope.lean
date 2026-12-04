@@ -21,7 +21,7 @@ theorem causal_green_pow_bound (j : ℕ) (hj : 1 ≤ j) (s : ℝ) (hs : 0 ≤ s)
       (causal_green_one_continuous.comp (continuous_const.sub continuous_id)).mul hc
     let C : ℝ := exp (s/2)/(n.factorial:ℝ)
     have hG : Continuous (fun u : ℝ=>C*u^n) := continuous_const.mul (continuous_id.pow n)
-    have hle : (∫ u in 0..s,causalGreenOne (s-u)*green (n+1) u) ≤ 
+    have hle : (∫ u in 0..s,causalGreenOne (s-u)*green (n+1) u) ≤
         ∫ u in 0..s,C*u^n := by
       apply intervalIntegral.integral_mono_on hs (hF.intervalIntegrable _ _)
         (hG.intervalIntegrable _ _)

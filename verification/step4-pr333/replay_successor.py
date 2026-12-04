@@ -596,6 +596,11 @@ RESEARCH_INTAKES = {
 RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
+RESEARCH_SHARED_SOURCES = {
+    "continuation-m47-frame": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+    ),
+}
 ROOT_COUNTS = {
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m49"): 2,
@@ -788,6 +793,13 @@ def tracked_inventory(stage):
     }
 
 
+def permitted_source(path, epoch, scope, staged_intake):
+    return ((epoch == "calibration" or path != CALIBRATION_FILE)
+            and (RESEARCH_SOURCE_SCOPES.get(path, scope) == scope
+                 or path in RESEARCH_SHARED_SOURCES.get(scope, ()))
+            and intake_permitted(path, scope, staged_intake))
+
+
 def select_real_exponent_successor(roots, registry, record):
     unit = "S5.04d::fixed-j-subpower"
     require(record["schema"] == "STEP4_CONTRACT_SUCCESSOR_V1"
@@ -871,6 +883,11 @@ def main():
     if scope in RESEARCH_INTAKES:
         record = RESEARCH_INTAKES[scope]
         expected_sources[record["expected_file"]] = authenticate_research_intake(head, record)
+    shared_sources = {}
+    for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
+        provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
+        authenticate_research_intake(head, provider)
+        shared_sources[path] = provider["source_blobs"][path]
     expected_files = sorted({expected_name(r) for r in roots})
     context = {
         "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
@@ -879,16 +896,13 @@ def main():
     }
     if contract_successor is not None:
         context["contract_successor"] = contract_successor
+    if shared_sources:
+        context["shared_source_blobs"] = shared_sources
     out.mkdir(parents=True, exist_ok=True)
-
-    def permitted(path):
-        return ((epoch == "calibration" or path != CALIBRATION_FILE)
-                and RESEARCH_SOURCE_SCOPES.get(path, scope) == scope
-                and intake_permitted(path, scope, staged_intake))
 
     if args.mode == "prepare":
         if epoch in COMPACT_EPOCHS:
-            for path in sorted(p for p in all_new if permitted(p)):
+            for path in sorted(p for p in all_new if permitted_source(p, epoch, scope, staged_intake)):
                 materialize(git("show", f"{head}:{path}"), stage / path)
         else:
             stage_head = subprocess.check_output(["git", "-C", str(stage), "rev-parse", "HEAD"]).decode().strip()
@@ -924,13 +938,13 @@ def main():
     def compile_one(path):
         if path in finished:
             return finished[path]
-        require(permitted(path), f"scope-excluded module: {path}")
+        require(permitted_source(path, epoch, scope, staged_intake), f"scope-excluded module: {path}")
         source = stage / path
         require(source.is_file(), f"missing source {path}")
         imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$", source.read_text(encoding="utf-8"), re.M)
         for imported in imports:
             dep = imported.replace(".", "/") + ".lean"
-            require(permitted(dep), f"scope-excluded dependency: {dep}")
+            require(permitted_source(dep, epoch, scope, staged_intake), f"scope-excluded dependency: {dep}")
             if dep in all_new or dep.startswith("Step4PR333Expected/"):
                 ok = compile_one(dep)
             elif not imported.startswith(("Mathlib", "Lean", "Std", "Init")):
