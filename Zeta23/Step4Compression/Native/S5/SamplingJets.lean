@@ -234,12 +234,12 @@ private theorem sampling_jetB_iterated_succ (A B : Polynomial ℚ) (n k : ℕ) :
 the logarithmic pullback, with the exact leading coefficient (-1)^n.
 This is the actual endpoint calculation, not a differentiation of floor. -/
 theorem sampling_pullback_zero_jets (A B : Polynomial ℚ) (m : ℕ)
-    (hz : ∀ k<m,iteratedDeriv k (smoothGreenBranch A B) 0=0)
+    (hz : ∀ k < m,iteratedDeriv k (smoothGreenBranch A B) 0=0)
     (hlead : iteratedDeriv m (smoothGreenBranch A B) 0=1) :
     ∀ n : ℕ,
-      (∀ k : ℕ,k+n<m→iteratedDeriv k (samplingJetA A B n) 0=0) ∧
+      (∀ k : ℕ,k+n < m→iteratedDeriv k (samplingJetA A B n) 0=0) ∧
       (∀ k : ℕ,k+n=m→iteratedDeriv k (samplingJetA A B n) 0=(-1:ℝ)^n) ∧
-      (∀ k : ℕ,k+n≤m→iteratedDeriv k (samplingJetB A B n) 0=0) := by
+      (∀ k : ℕ,k+n ≤ m→iteratedDeriv k (samplingJetB A B n) 0=0) := by
   intro n
   induction n with
   | zero =>
@@ -278,7 +278,7 @@ theorem green_sampling_endpoint_bound (j : ℕ) (hj : 1≤j) :
   refine ⟨A,B,hA,hB,hgreen,fun z hz=>⟨smooth_sampling_smooth_positive A B z,?_,?_,?_⟩⟩
   · intro k hk
     have hz0 : 0<z := by linarith
-    have hk' : k<m := by dsimp [m]; omega
+    have hk' : k < m := by dsimp [m]; omega
     obtain ⟨ha,_,hb⟩ := hjets k
     rw [smooth_sampling_iterated_jet A B z k z hz0]
     unfold samplingPullbackJet

@@ -255,7 +255,7 @@ theorem local_quotient_exact_rate (j : ℕ) (hj : 1≤j) :
   let a := Zeta23.OPICATerminal.displacement
   let s := UniversalSinc.fixedScale
   let C' : ℝ := 3/2
-  have hs : 0≤s := by norm_num [s,UniversalSinc.fixedScale]
+  have hs : 0 ≤ s := by norm_num [s,UniversalSinc.fixedScale]
   have ha : 0≤a := Zeta23.OPICATerminal.displacement_nonneg
   obtain ⟨K,hK,hupper⟩ := local_quotient_upper
   obtain ⟨M,hM,hobs⟩ := local_quotient_native_observation j hj

@@ -126,7 +126,7 @@ theorem literal_abs_short_window_rate (C : ℝ) (hC : 1<C) :
   have hC' : 1<C' := by dsimp [C']; linarith
   have hCC : C'<C := by dsimp [C']; linarith
   let s := UniversalSinc.fixedScale
-  have hs : 0≤s := by norm_num [s,UniversalSinc.fixedScale]
+  have hs : 0 ≤ s := by norm_num [s,UniversalSinc.fixedScale]
   obtain ⟨M,hM,hsource⟩ := source_family_uniform_abs_bound 1
   obtain ⟨K,hK,henvelope⟩ := normalized_literal_envelope
   let A := literalAbsWindow C

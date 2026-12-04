@@ -8,10 +8,10 @@ open Real Set Finset
 open scoped BigOperators ArithmeticFunction ArithmeticFunction.Moebius
 namespace Zeta23.Step4Compression.Native.S5
 
-private theorem floor_div_nat_exact (x : ℝ) (hx : 0≤x) (m : ℕ) (hm : 0<m) :
+private theorem floor_div_nat_exact (x : ℝ) (hx : 0≤x) (m : ℕ) (hm : 0 < m) :
     Nat.floor (x/m)=Nat.floor x/m := by
   apply Nat.floor_eq_iff (by positivity) |>.mpr
-  have hm' : (0:ℝ)<m := by exact_mod_cast hm
+  have hm' : (0:ℝ) < m := by exact_mod_cast hm
   constructor
   · apply (le_div_iff₀ hm').mpr
     have h := Nat.div_mul_le_self (Nat.floor x) m
@@ -70,7 +70,7 @@ theorem small_divisor_exact_split (j : ℕ) (α X t : ℝ)
     unfold smallFull greenSampling
     apply Finset.sum_congr rfl
     intro m hm
-    have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
+    have hm0 : 0 < m := by have := (Finset.mem_Icc.mp hm).1; omega
     have hm' : 0<(m:ℝ) := by exact_mod_cast hm0
     rw [floor_div_nat_exact (exp t) (exp_nonneg _) m hm0,Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -87,7 +87,7 @@ theorem small_divisor_exact_split (j : ℕ) (α X t : ℝ)
   have hinner (m : ℕ) (hm : m∈Finset.Icc 1 M) :
       (∑ k ∈ Finset.Icc 1 (N/m),if A<((m*k:ℕ):ℝ) then f m k else 0)=
         (∑ k ∈ Finset.Icc 1 (N/m),f m k)-∑ k ∈ Finset.Icc 1 (N₀/m),f m k := by
-    have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
+    have hm0 : 0 < m := by have := (Finset.mem_Icc.mp hm).1; omega
     have hdiv : N₀/m≤N/m := Nat.div_le_div_right hN
     have hiff (k : ℕ) (hk : k∈Finset.Icc 1 (N/m)) :
         ¬A<((m*k:ℕ):ℝ) ↔ k≤N₀/m := by
@@ -172,7 +172,7 @@ theorem small_earlier_background (j : ℕ) (α X : ℝ) (hj : 1≤j) :
   intro m hm
   apply Finset.sum_congr rfl
   intro k hk
-  have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
+  have hm0 : 0 < m := by have := (Finset.mem_Icc.mp hm).1; omega
   have hk0 : 0<k := by have := (Finset.mem_Icc.mp hk).1; omega
   have hmk : m*k≤Nat.floor (firstScale X) := by
     have h := (Nat.le_div_iff_mul_le hm0).mp (Finset.mem_Icc.mp hk).2

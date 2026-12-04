@@ -75,7 +75,7 @@ theorem green_zero_of_nonpos (j : ℕ) (hj : 1≤j) (s : ℝ)
   · exact (causal_green_nonneg_monotone j hj).2.1
 
 theorem green_successor_integral (j : ℕ) (hj : 1≤j) (s : ℝ)
-    (hs : 0≤s) :
+    (hs : 0 ≤ s) :
     green (j+1) s=∫ v in (0:ℝ)..s,green 1 (s-v)*green j v := by
   obtain ⟨n,rfl⟩ : ∃ n : ℕ,j=n+1 := ⟨j-1,by omega⟩
   change green (n+2) s=∫ v in (0:ℝ)..s,causalGreenOne (s-v)*green (n+1) v
@@ -84,7 +84,7 @@ theorem green_successor_integral (j : ℕ) (hj : 1≤j) (s : ℝ)
 /-- Reflection of the bounded convolution interval. No global
 integrability or unbounded Fubini exchange is used. -/
 theorem green_successor_integral_comm (j : ℕ) (hj : 1≤j) (s : ℝ)
-    (hs : 0≤s) :
+    (hs : 0 ≤ s) :
     green (j+1) s=∫ v in (0:ℝ)..s,green j (s-v)*green 1 v := by
   let f (v : ℝ) := green 1 (s-v)*green j v
   rw [green_successor_integral j hj s hs]

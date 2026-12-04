@@ -24,7 +24,7 @@ rectangle equipped with two finite restricted Lebesgue measures.
 The middle kernel's causal support removes both surplus triangles. -/
 theorem bounded_volterra_associative (f g h : ℝ→ℝ)
     (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
-    (hzero : ∀ x≤0,g x=0) (s : ℝ) (hs : 0≤s) :
+    (hzero : ∀ x≤0,g x=0) (s : ℝ) (hs : 0 ≤ s) :
     (∫ v in (0:ℝ)..s,f (s-v)*(∫ u in (0:ℝ)..v,g (v-u)*h u))=
       ∫ u in (0:ℝ)..s,(∫ v in (0:ℝ)..(s-u),f (s-u-v)*g v)*h u := by
   let F (v u : ℝ) := f (s-v)*g (v-u)*h u
@@ -157,7 +157,7 @@ theorem background_green_power_primitive (j l : ℕ) (hj : 1≤j)
     rw [hd t ht,shifted_volterra (green 1) C U t,
       shifted_volterra (green (n+1+1)) B U t]
     let s := t-U
-    have hs : 0≤s := sub_nonneg.mpr ht
+    have hs : 0 ≤ s := sub_nonneg.mpr ht
     let H (u : ℝ) := B (U+u)
     have hH : Continuous H :=
       (background_continuous hB).comp (continuous_const.add continuous_id)

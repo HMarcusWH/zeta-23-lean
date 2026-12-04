@@ -69,7 +69,7 @@ theorem small_divisor_bound_of_sampling (j : ℕ) (hj : 1≤j)
   have hpoint (m : ℕ) (hm : m∈Finset.Icc 1 M) :
       |w m*(greenSampling j (exp t/m)-B (t-log m))|≤
         C*(1+T)*A^r*(m:ℝ)^(2*j-1) := by
-    have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
+    have hm0 : 0 < m := by have := (Finset.mem_Icc.mp hm).1; omega
     have hm' : 0<(m:ℝ) := by exact_mod_cast hm0
     have hm1 : 1≤(m:ℝ) := by exact_mod_cast (Finset.mem_Icc.mp hm).1
     have hmM : (m:ℝ)≤M := by exact_mod_cast (Finset.mem_Icc.mp hm).2
