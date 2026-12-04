@@ -73,7 +73,7 @@
     },
     {
       "id": "step4_successor_workflow",
-      "pattern": "\\A(?:\\.github/workflows/step4-pr333-canonical\\.yml|\\.github/workflows/step4-pr333-intake\\.yml|\\.github/workflows/step4-pr333-m29-repair\\.yml|\\.github/workflows/step4-pr333-m36-repair\\.yml|\\.github/workflows/step4-pr333-m37-repair\\.yml|\\.github/workflows/step4-pr333-orchestrate\\.yml|\\.github/workflows/step4\\-pr333\\-alternate\\.yml)\\Z",
+      "pattern": "\\A(?:\\.github/workflows/step4-pr333-canonical\\.yml|\\.github/workflows/step4-pr333-intake\\.yml|\\.github/workflows/step4-pr333-m29-repair\\.yml|\\.github/workflows/step4-pr333-m36-repair\\.yml|\\.github/workflows/step4-pr333-m37-repair\\.yml|\\.github/workflows/step4-pr333-orchestrate\\.yml|\\.github/workflows/step4\\-pr333\\-alternate\\.yml|\\.github/workflows/step4\\-m28\\-qualification\\.yml)\\Z",
       "file_class": "CI_WORKFLOW",
       "trust_zone": "AUDIT_ONLY"
     },
