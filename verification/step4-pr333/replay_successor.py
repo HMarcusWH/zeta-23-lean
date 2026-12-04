@@ -1032,7 +1032,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M35_EXACT_ARCHIVED_PETERSSON_RECEIPT",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean":
-                "947cc0f12b42f7da26390729cc260984e711a7b1",
+                "02f25ac9188e46f0ac96889b4596fa4995789a37",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42M35Bridge.lean":
                 "617e76a8fdac617994586bbf08d958127b8cc37e",
         },

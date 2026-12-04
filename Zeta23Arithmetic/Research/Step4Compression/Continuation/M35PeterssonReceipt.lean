@@ -7,7 +7,7 @@ The actual theta-lift metric comparison is a separate proof input. -/
 
 noncomputable section
 open Module Fintype Submodule LinearMap
-open scoped InnerProductSpace BigOperators
+open scoped InnerProductSpace BigOperators Fint
 namespace Data
 variable {P} (D : Data P)
 
@@ -18,6 +18,6 @@ def M35PeterssonHalfReceipt : Prop :=
   ∃ H : Submodule ℂ D.rows,
     (1-81/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H ∧
     ∀ z : D.rows, ((finrank ℂ D.Column:ℝ)/(2*D.rowDim))*‖H.starProjection z‖^2≤
-      (∑ s : D.G,‖((D.projectedPoincare s).range).starProjection z‖^2)/(card D.G:ℝ)
+      (∑ s : D.G,‖((D.projectedPoincare s).range).starProjection (𝕜 := ℂ) z‖^2)/(card D.G:ℝ)
 
 end Data
