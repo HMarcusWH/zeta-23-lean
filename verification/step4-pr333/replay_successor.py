@@ -75,6 +75,27 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-st28-actual-height-attributed": {
+        "owner": "ST28-ACTUAL-HEIGHT",
+        "attributed": True,
+        "expected_parent": "087629a6e864ba2cbc4e094ee2a41d905c6781a0",
+        "expected_freeze": "0d1d3bd4133cda1d5068c39e28465d9404ce531c",
+        "expected_file": "ST28ActualHeightExpected",
+        "expected_blob": "63b1087f85608d4279c0aa2f9a0636ce156dea89",
+        "expected_provenance": "ST28_SECTION_3_ACTUAL_HEIGHT_AND_LABELLED_NORMALIZERS",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28ActualHeight.lean":
+                "88e020c1c6772caa67fb0a2efe427e61c22eb0c2",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.st28_heightLe_of_pointwise_pow_eq":
+                ("Step4PR333Expected.ST28ActualHeight.RootDivision",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28ActualHeight.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.st28_labelled_normalizer_height":
+                ("Step4PR333Expected.ST28ActualHeight.LabelledNormalizer",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28ActualHeight.lean"),
+        },
+    },
     'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
      'attributed': True,
      'expected_file': 'M51PolarExpected',
@@ -1923,6 +1944,9 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-st28-actual-height-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28HeightRoot.lean",
+    ),
     "continuation-m51-polar-attributed": (
         "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
         "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
@@ -2124,6 +2148,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-st28-actual-height-attributed"): 2,
     ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", GWIN02_SCOPE): 1,
     ("generic", SLACK_SCOPE): 1,

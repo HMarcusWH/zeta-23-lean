@@ -102,6 +102,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-rh2-continuum-center", 1, 0),
         ("generic", "continuation-rh2-rational-centering", 3, 0),
         ("generic", "continuation-st28-height-root", 1, 0),
+        ("compact", "continuation-st28-actual-height-attributed", 2, 0),
         ("generic", "continuation-st31-weyl-denominator", 2, 0),
         ("compact", "continuation-m42-spectral-trace", 7, 0),
         ("generic", "continuation-m42-m47-trace", 6, 0),
