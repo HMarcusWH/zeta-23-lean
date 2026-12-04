@@ -57,6 +57,29 @@ M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-rh2-rational-centering": {
+        "owner": "RH2",
+        "expected_parent": "d9f9d395eb6d2353385aa119096407e3290e10ff",
+        "expected_freeze": "9d863e37156c831efcc04e3c857a1a102fb81ebd",
+        "expected_file": "RationalCutoffCenteringExpected",
+        "expected_blob": "3eabbb67f2abad3096db1a0c3fd880d600b22308",
+        "expected_provenance": "RH2_SECTION_3_INDEPENDENT_FINITE_CENTERING_STATEMENTS",
+        "source_blobs": {
+            "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean":
+                "9f6ab1e09702ca4c3755638395300da3739ff23a",
+        },
+        "roots": {
+            "Zeta23.Step4Compression.Native.DirectSampling.rh2_divisor_center_exchange":
+                ("RationalCutoffCenteringExpected.DivisorExchange",
+                 "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
+            "Zeta23.Step4Compression.Native.DirectSampling.rh2_moebius_center_discretization":
+                ("RationalCutoffCenteringExpected.FloorPayment",
+                 "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
+            "Zeta23.Step4Compression.Native.DirectSampling.rh2_log_center_error":
+                ("RationalCutoffCenteringExpected.LogPayment",
+                 "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
+        },
+    },
     "continuation-m42-frame": {
         "owner": "M42",
         "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
@@ -740,6 +763,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("generic", "continuation-rh2-rational-centering"): 3,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
