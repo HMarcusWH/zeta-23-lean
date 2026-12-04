@@ -75,6 +75,29 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m43-orbit-matrix": {
+        "owner": "M43-FINITE-ORBIT-MATRIX",
+        "expected_file": "M43OrbitMatrixExpected",
+        "expected_parent": "04d5f156dd2c42f85a0c65b23fd3a1bd24d2efb4",
+        "expected_freeze": "3ce44f92a9726b2f898b0644a482a69fdfc8560b",
+        "expected_blob": "d2958d609356e6f87beb7923ae8e77466e8ebf7b",
+        "expected_provenance": "M43_ACTUAL_BLOCKS_GENERIC_ORBIT_TRANSPORT_STATEMENTS",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43OrbitMatrixCore.lean":
+                "9ad6b61f3b70379be1c5d8090d70365f307511d9",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m43_matrix_mean":
+                ("Step4PR333Expected.M43OrbitMatrix.AverageCoordinates",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43OrbitMatrixCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m43_matrix_covariance":
+                ("Step4PR333Expected.M43OrbitMatrix.CovariantProjection",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43OrbitMatrixCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m43_invariant_copy_matrix":
+                ("Step4PR333Expected.M43OrbitMatrix.FixedCopyProjection",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43OrbitMatrixCore.lean"),
+        },
+    },
     'continuation-m35-physical-blocks-receiver-attributed': {'owner': 'M35-PHYSICAL-BLOCKS-RECEIVER',
          'attributed': True,
          'expected_file': 'M35PhysicalBlocksReceiverExpected',
@@ -2409,6 +2432,14 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m43-orbit-matrix": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCoreDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43CoordinateDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43Coordinates.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenGroupingDefs.lean",
+    ),
     "continuation-m35-physical-blocks-receiver-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean",
@@ -2813,6 +2844,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m43-orbit-matrix"): 3,
     ("compact", "continuation-m35-physical-blocks-receiver-attributed"): 1,
     ("compact", "continuation-m35-actual-orbit-average-attributed"): 4,
     ('compact', 'continuation-m35-actual-physical-attributed'): 5,
