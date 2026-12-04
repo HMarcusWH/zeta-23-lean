@@ -127,6 +127,7 @@
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M17SourceJoinCandidates": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M20MetricScalar": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M21PreSpreadCandidates": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M42TraceMean": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M22AttributedGeneratorRefactor": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M22DefectCompletionCandidate": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M23ActualRankReceiver": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",

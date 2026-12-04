@@ -86,6 +86,28 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean"),
         },
     },
+    "continuation-m42-normalized-trace-attributed": {
+        "owner": "M42",
+        "attributed": True,
+        "expected_file": "M42NormalizedTraceExpected",
+        "expected_parent": "52b9afe7a17fdc2ba41e20f6212cf029e75bf5d9",
+        "expected_freeze": "fc5b73eb72410bbe8bd49e85ecf1c962a8259faa",
+        "expected_blob": "1642bdad81434e67a70fd937a84553973baf4940",
+        "expected_provenance": "M42_NORMALIZED_FRAME_ARCHIVE_STATEMENT_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean":
+                "f82518bb8951431083013d0e8d711731eaf0793e",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
+                "d47d87c2fa9939da9add0058929d169e86240fa1",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_normalized_trace":
+                ("Step4PR333Expected.M42NormalizedTrace.NormalizedTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean"),
+        },
+    },
     "continuation-m55-finite-class-count": {
         "owner": "M55",
         "expected_file": "M55FiniteClassCountExpected",
@@ -648,6 +670,10 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m42-normalized-trace-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+    ),
     "continuation-m47-frame": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
     ),
@@ -656,6 +682,7 @@ ROOT_COUNTS = {
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
     ("generic", "continuation-m55-finite-class-count"): 1,
+    ("compact", "continuation-m42-normalized-trace-attributed"): 1,
     ("generic", "continuation-m49"): 2,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
@@ -792,6 +819,21 @@ def authenticate_research_intake(head, record):
     return freeze
 
 
+def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
+    pins = RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
+    require(not pins or epoch == "compact", "Retained core sources require the compact epoch")
+    retained = {}
+    for path, current_blob in sorted(pins.items()):
+        require(path in staged_intake["candidate_modules"]
+                and path not in staged_intake["attributed_modules"]
+                and path not in RESEARCH_SOURCE_SCOPES, f"Not a retained non-attributed core source: {path}")
+        archived_blob = staged_intake["file_blobs"][path]
+        require(revision(f"{M39_HEAD}:{path}") == archived_blob, f"Archived core source differs: {path}")
+        require(revision(f"{head}:{path}") == current_blob, f"Retained core source differs: {path}")
+        retained[path] = {"archived_blob": archived_blob, "source_blob": current_blob}
+    return retained
+
+
 def select_scope(candidates, extension, intake, registry, epoch, scope):
     key = (epoch, scope)
     require(key in ROOT_COUNTS, "unsupported epoch and scope")
@@ -846,11 +888,14 @@ def tracked_inventory(stage):
     }
 
 
-def permitted_source(path, epoch, scope, staged_intake):
+def permitted_source(path, epoch, scope, staged_intake, retained_core=()):
+    retained = (epoch == "compact" and path in retained_core
+                and path in RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
+                and path not in staged_intake["attributed_modules"])
     return ((epoch == "calibration" or path != CALIBRATION_FILE)
             and (RESEARCH_SOURCE_SCOPES.get(path, scope) == scope
                  or path in RESEARCH_SHARED_SOURCES.get(scope, ()))
-            and intake_permitted(path, scope, staged_intake))
+            and (intake_permitted(path, scope, staged_intake) or retained))
 
 
 def select_real_exponent_successor(roots, registry, record):
@@ -941,6 +986,7 @@ def main():
         provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
         authenticate_research_intake(head, provider)
         shared_sources[path] = provider["source_blobs"][path]
+    retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
     context = {
         "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
@@ -951,11 +997,13 @@ def main():
         context["contract_successor"] = contract_successor
     if shared_sources:
         context["shared_source_blobs"] = shared_sources
+    if retained_core:
+        context["retained_core_source_blobs"] = retained_core
     out.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "prepare":
         if epoch in COMPACT_EPOCHS:
-            for path in sorted(p for p in all_new if permitted_source(p, epoch, scope, staged_intake)):
+            for path in sorted(p for p in all_new if permitted_source(p, epoch, scope, staged_intake, retained_core)):
                 materialize(git("show", f"{head}:{path}"), stage / path)
         else:
             stage_head = subprocess.check_output(["git", "-C", str(stage), "rev-parse", "HEAD"]).decode().strip()
@@ -991,13 +1039,13 @@ def main():
     def compile_one(path):
         if path in finished:
             return finished[path]
-        require(permitted_source(path, epoch, scope, staged_intake), f"scope-excluded module: {path}")
+        require(permitted_source(path, epoch, scope, staged_intake, retained_core), f"scope-excluded module: {path}")
         source = stage / path
         require(source.is_file(), f"missing source {path}")
         imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$", source.read_text(encoding="utf-8"), re.M)
         for imported in imports:
             dep = imported.replace(".", "/") + ".lean"
-            require(permitted_source(dep, epoch, scope, staged_intake), f"scope-excluded dependency: {dep}")
+            require(permitted_source(dep, epoch, scope, staged_intake, retained_core), f"scope-excluded dependency: {dep}")
             if dep in all_new or dep.startswith("Step4PR333Expected/"):
                 ok = compile_one(dep)
             elif not imported.startswith(("Mathlib", "Lean", "Std", "Init")):
@@ -1077,7 +1125,8 @@ def main():
     qualification = "PROVISIONAL_REPLAY_ONLY"
     if epoch == "calibration":
         qualification = "HISTORICAL_CALIBRATION_ONLY"
-    elif scope in {"continuation-attributed", "continuation-intake-attributed"}:
+    elif (scope in {"continuation-attributed", "continuation-intake-attributed"}
+          or RESEARCH_INTAKES.get(scope, {}).get("attributed", False)):
         qualification = "ATTRIBUTED_RECONSTRUCTION_PROVISIONAL"
     report = {
         **context, "campaign": "STEP4_SUCCESSOR_REPLAY", "rigid_expected_type": True,

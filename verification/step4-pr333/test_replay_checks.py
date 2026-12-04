@@ -72,6 +72,7 @@ def test_scope_denominators(directory):
     expected = (
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
+        ("compact", "continuation-m42-normalized-trace-attributed", 1, 0),
         ("generic", "continuation-m47-frame", 3, 0),
         ("generic", "continuation-m48-tagged", 2, 0),
         ("generic", "continuation-m50-scalar", 3, 0),
@@ -192,7 +193,12 @@ def test_research_scope_imports(directory):
     for source, scope, allowed in cases:
         require(permitted_source(prefix + source, "generic", scope, intake) == allowed,
                 f"unexpected research import permission for {source} in {scope}")
-    return len(cases)
+    retained = prefix + "M24DyadGeometry.lean"
+    scope = "continuation-m42-normalized-trace-attributed"
+    require(not permitted_source(retained, "compact", scope, intake), "M42 requires an authenticated retained source")
+    require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M42 retained source")
+    require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M42 core leaked into original")
+    return len(cases) + 3
 
 
 def test_stock_lean(lean):
