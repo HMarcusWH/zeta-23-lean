@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m42-m35-petersson-attributed", 1, 0),
         ("compact", "continuation-m42-actual-trace-attributed", 3, 0),
         ("compact", "continuation-m42-m47-direct-s3-attributed", 13, 0),
         ("compact", "continuation-m42-m47-actual-frame-attributed", 6, 0),
@@ -236,7 +237,19 @@ def test_research_scope_imports(directory):
             path = prefix + name + ".lean"
             require(not permitted_source(path, "compact", scope, intake), f"unauthenticated donor {name}")
             require(permitted_source(path, "compact", scope, intake, (path,)), f"authenticated donor {name}")
-    return len(cases) + 33
+    petersson_scope = "continuation-m42-m35-petersson-attributed"
+    for name in ("M35PeterssonReceipt", "M42M35Bridge"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", petersson_scope, intake), f"missing bridge source {name}")
+        require(not permitted_source(path, "compact", direct_scope, intake), f"Petersson bridge leaked {name}")
+    require(permitted_source(prefix + "M42SpectralHalf.lean", "compact", petersson_scope, intake),
+            "missing exact prior half-spectrum receipt")
+    require(not permitted_source(prefix + "M47DirectSpectral.lean", "compact", petersson_scope, intake),
+            "unrelated M47 receiver leaked into Petersson scope")
+    path = prefix + "M24SourceRankTransport.lean"
+    require(not permitted_source(path, "compact", petersson_scope, intake), "unauthenticated ramification donor")
+    require(permitted_source(path, "compact", petersson_scope, intake, (path,)), "authenticated ramification donor")
+    return len(cases) + 41
 
 
 def test_stock_lean(lean):

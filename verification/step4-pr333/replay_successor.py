@@ -57,6 +57,32 @@ M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-m42-m35-petersson-attributed": {
+        "owner": "M42-M35-ACTUAL-PETERSSON",
+        "attributed": True,
+        "expected_file": "M42M35PeterssonExpected",
+        "expected_parent": "848dea6706c08bf0d2048fc3078d0fdad6f039f9",
+        "expected_freeze": "109b42daa50ecdcfc172586b0667a75a0d5d022f",
+        "expected_blob": "bcc06fc640876a8738352e0304eeea8455f842f1",
+        "expected_provenance": "M42_M35_EXACT_ARCHIVED_PETERSSON_RECEIPT",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean":
+                "947cc0f12b42f7da26390729cc260984e711a7b1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42M35Bridge.lean":
+                "617e76a8fdac617994586bbf08d958127b8cc37e",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
+                "d47d87c2fa9939da9add0058929d169e86240fa1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
+                "08638b66b043b61613d650a6a425a64777de7217",
+        },
+        "roots": {
+            "Data.m42_actual_petersson_half_candidate":
+                ("Step4PR333Expected.M42M35Petersson.Bridge",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42M35Bridge.lean"),
+        },
+    },
     "continuation-m42-actual-trace-attributed": {
         "owner": "M42-ACTUAL-DATA-TRACE",
         "attributed": True,
@@ -863,6 +889,16 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m42-m35-petersson-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42LowCount.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean",
+    ),
     "continuation-m42-actual-trace-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -900,6 +936,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m42-m35-petersson-attributed"): 1,
     ("compact", "continuation-m42-actual-trace-attributed"): 3,
     ("compact", "continuation-m42-m47-direct-s3-attributed"): 13,
     ("compact", "continuation-m42-m47-actual-frame-attributed"): 6,
