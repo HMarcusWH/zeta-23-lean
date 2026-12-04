@@ -36,6 +36,84 @@ SAMPLING_EXPECTED_REPAIRS = {
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-m50-tagged-selector-attributed": {
+        "owner": "M50-TAGGED",
+        "attributed": True,
+        "expected_file": "M50TaggedSelectorExpected",
+        "expected_parent": "0bd9f4d3d416c3f18cb5b819661f10ca8bea027c",
+        "expected_freeze": "c32667490613396a2408cee65f7b227429c5d9aa",
+        "expected_blob": "de541b3f1a02601dae50012ec42c471fa6be8c68",
+        "expected_provenance": "M50_ARCHIVED_CONDITIONAL_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRatesData.lean":
+                "44cb993fee5b91568d5531dd0755c442929246cf",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorData.lean":
+                "c88e10086169db8639a91f2545cea1d6c276eece",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49QuotientReceipt.lean":
+                "daf52744d9d2b19d2b05f50502f82c368ecff72f",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean":
+                "0ec07d7539663fcd8cb77249ae30edf42b6bfa38",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean":
+                "2153d07d724865193fb3ce8de36f7ef76a42e705",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean":
+                "42757bcd5045f9200772d9dc4b9e675d480b2bd0",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean":
+                "87984918e3d2f1080b39ded1615367fc1a4f4d36",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean":
+                "45f3e4d58249897874cc4c373b4dee928d8efac6",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_schur_price":
+                ("Step4PR333Expected.M50TaggedSelector.SchurPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49QuotientReceipt.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_quotient_receipt":
+                ("Step4PR333Expected.M50TaggedSelector.QuotientReceipt",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49QuotientReceipt.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_tagged_wide":
+                ("Step4PR333Expected.M50TaggedSelector.TaggedWide",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_tagged_exact_budget":
+                ("Step4PR333Expected.M50TaggedSelector.ExactBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_aggregate_of_tagged":
+                ("Step4PR333Expected.M50TaggedSelector.AggregateOfTagged",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_full_of_tagged":
+                ("Step4PR333Expected.M50TaggedSelector.FullOfTagged",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_relaxed_zero_of_tagged":
+                ("Step4PR333Expected.M50TaggedSelector.RelaxedPower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_tagged_rate":
+                ("Step4PR333Expected.M50TaggedSelector.TaggedRate",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_wide_rates":
+                ("Step4PR333Expected.M50TaggedSelector.WideRates",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_restricted_of_signed":
+                ("Step4PR333Expected.M50TaggedSelector.RestrictedOfSigned",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_selector_at_of_restricted":
+                ("Step4PR333Expected.M50TaggedSelector.SelectorAtOfRestricted",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_schedule_of_restricted":
+                ("Step4PR333Expected.M50TaggedSelector.ScheduleOfRestricted",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_schedule_of_all_wide":
+                ("Step4PR333Expected.M50TaggedSelector.ScheduleOfAllWide",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_upper_at_epsilon":
+                ("Step4PR333Expected.M50TaggedSelector.UpperAtEpsilon",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_parameter_tolerance":
+                ("Step4PR333Expected.M50TaggedSelector.ParameterTolerance",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+        },
+    },
     "continuation-m50-wide-rebase-attributed": {
         "owner": "M50-WIDE",
         "attributed": True,
@@ -854,6 +932,25 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m50-tagged-selector-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightScale.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedReceiptData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50PaidResidual.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50WideRebase.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50WideRebaseData.lean",
+    ),
     "continuation-m48-m49-tagged-handoff": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
@@ -871,6 +968,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m50-tagged-selector-attributed"): 15,
     ("compact", "continuation-m50-wide-rebase-attributed"): 5,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
