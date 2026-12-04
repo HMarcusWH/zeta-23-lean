@@ -44,9 +44,16 @@ theorem m48_strong_prefix_of_normalization (D : Data P)
   have hn : 0 < w.basis.n := by
     have hp : 0 < (1-104/D.b^4)*(D.rowDim:ℝ) := mul_pos (by linarith) hd0
     exact_mod_cast hp.trans_le hr
-  exact ⟨{t := t, w := w, c_pos := hc, d_pos := hd, col_le := hc2,
-    n_pos := hn, strong_cost := hstrong, strong_rank := hr,
-    old_cost := m48_old_cost_of_strong _ _ _ _ hb hd0.le hc2 hstrong,
-    old_rank := m48_old_rank_of_strong _ _ _ hb hd0.le hr}⟩
+  exact ⟨{
+    t := t
+    w := w
+    c_pos := hc
+    d_pos := hd
+    col_le := hc2
+    n_pos := hn
+    strong_cost := hstrong
+    strong_rank := hr
+    old_cost := m48_old_cost_of_strong _ _ _ _ hb hd0.le hc2 hstrong
+    old_rank := m48_old_rank_of_strong _ _ _ hb hd0.le hr }⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

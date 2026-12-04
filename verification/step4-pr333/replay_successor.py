@@ -38,6 +38,11 @@ WEIGHTED_EXPECTED_PARENT = "748bccd98c44d38f6afa3c22d978c975e46348c0"
 WEIGHTED_EXPECTED_FREEZE = "46e3063f8931354e04540e227074ed683371cc70"
 WEIGHTED_EXPECTED_OLD_BLOB = "7bf40584cd4db67853a922b79cac23ab2a1a1e5e"
 WEIGHTED_EXPECTED_BLOB = "e734402c1d91a78a59154b7e8b0c5ef22ad2b414"
+REBASE_EXPECTED = "RebaseExpected"
+REBASE_EXPECTED_PARENT = "44c46750b966b45f00895cab61e7c2067bea3ea6"
+REBASE_EXPECTED_FREEZE = "ad5f5905baec10993596b390f4c39ce026fbd488"
+REBASE_EXPECTED_OLD_BLOB = "d9bc40a769ca1585dee70c76db52e2efa3f4f3a5"
+REBASE_EXPECTED_BLOB = "b0fb0603c4dbc803f74b70a0e0f0a3ee349935b8"
 M15_COVERAGE_EXPECTED = "ContinuationCoverageExpected"
 M15_COVERAGE_EXPECTED_HISTORICAL = "b28fc826af9061360ac935b696128871b59fb9a8"
 M15_COVERAGE_EXPECTED_PARENT = "a10824fcc869687a78470aaa0ce857a64f3dbd18"
@@ -1369,7 +1374,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M48_ARCHIVE_ACTUAL_PREFIX_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean":
-                "73b0fe21436a555e29a52f6fb789152b8fa13ac0",
+                "f724566c155cdf584c934ba191efc997efbc92e0",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -1393,9 +1398,9 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M48_M49_ARCHIVE_TAGGED_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean":
-                "fc804b3be32b1abd128a4c013236d5b6cb04ee11",
+                "d169c1e3c9e7e835e504bbd37e2cbce100ba33a8",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean":
-                "e5b81b1c9b7ffd451286579c39102f8f54a9aeaf",
+                "99a55bf1ca8144b2239ae94120752a6fa6db3a6c",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean":
                 "a1b1e85cf6615de9d09fe107b3e7c416fd937d57",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean":
@@ -1466,7 +1471,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M49_ARCHIVE_HEIGHT_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean":
-                "6713f61d99ab47642b58bf5c770d6bd0b7326816",
+                "e627b43be60dd7a6fa20598703421cec066a5a70",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean":
                 "7107a8de2aae095721322a32944ac7c5ed6a340d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean":
@@ -1537,7 +1542,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M53_ARCHIVE_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean":
-                "660994d157523fa2d1d85ff70c9bf55218e7b8f3",
+                "536623f648154c33783a70d633b55134857df06d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean":
                 "e11fd2de544c2d462b2035e43157aa1e7fea1220",
         },
@@ -1661,7 +1666,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M54_ARCHIVE_FIXED_PREFIX_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean":
-                "6ed2894e54fdc9f5cccff41b63ac9654895c01a0",
+                "6ce89bd4bcb61ce2a14391c4a24fed4ab41ae72a",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_selected_period_completion_sharp":
@@ -1712,7 +1717,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean":
                 "b89e4c0d76091ce0356217c1f764d8864cb73abd",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55CountBudget.lean":
-                "e7d746bd1cd97ff12067dccda2c9f990766bec4a",
+                "b4723cad7f5a93bee27122b27b987bea346c023b",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualArchPrice.lean":
                 "eaea77392af82f4a72e271a9e386f8884afd1342",
         },
@@ -3282,6 +3287,23 @@ def authenticate_expected_sources(initial, head, successor_freeze):
             "M15 coverage expected-source freeze must only activate Fint")
     sources[M15_COVERAGE_EXPECTED] = freeze
 
+    parent, freeze = REBASE_EXPECTED_PARENT, REBASE_EXPECTED_FREEZE
+    path = expected_repo_path(REBASE_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent]
+            and git("merge-base", freeze, head).decode().strip() == freeze,
+            "rebase expected-source freeze differs in ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "rebase expected-source freeze must change only its fixture")
+    require(revision(f"{sources[REBASE_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            REBASE_EXPECTED_OLD_BLOB and revision(f"{freeze}:{path}") == REBASE_EXPECTED_BLOB,
+            "rebase expected-source blob differs")
+    before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+    previous_open = b"open Real Set Filter Parameters\n"
+    require(before.count(previous_open) == 1
+            and before.replace(previous_open, previous_open + b"open scoped Finset\n") == after,
+            "rebase fixture must only activate Finset notation")
+    sources[REBASE_EXPECTED] = freeze
+
     for name, freeze in sources.items():
         path = expected_repo_path(name)
         require(revision(f"{head}:{path}") == revision(f"{freeze}:{path}"), f"unexpected expected-source blob for {name}")
@@ -3493,7 +3515,7 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "26fd8725bed1624fcdd72eb718791d4ace1adeec"
+    active_blob = "d7afdd75b72cacf0af892739e4a8bf4d0378c34c"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")

@@ -6,31 +6,29 @@ open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelF
 open scoped Matrix ComplexOrder BigOperators InnerProductSpace
 namespace Zeta23Arithmetic.Research.Step4Compression.S4Q
 
-/-- Specialize one determinant to the retained row and level-form carriers.
-The Gram bound is supplied directly so this check is independent of the
-quotient estimate and of the final ordering of the height costs. -/
-private theorem actual_rows_volume_of_gram
-    (P : Parameters) (D : Data P) (n k : ℕ) (x : Fin n ⊕ Fin k → D.rows)
-    (α δ g : ℝ) (θ : PrimePadicIso → D.MFoldTwist) (γ : PrimePadicIso → ℂ)
-    (e : ℕ → ℝ)
-    (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) →
-      Set (LevelPlaces.LevelForm _ _ (D.lastLevelChar (θ ι)) D.columnsY (D.lastEntry D.m)))
-    (hu : Function.Injective (D.Θ 1)) (hi : LinearIndependent ℂ x)
-    (hdim : finrank ℂ D.rows = Fintype.card (Fin n ⊕ Fin k))
-    (hGram : ∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (D.Θ 1 ∘ x)).det‖ ≤ exp α)
+/-- Apply the determinant estimate on abstract Hilbert spaces. The volume
+identity is checked at a variable twist before specializing to the two
+members of the height ratio. -/
+private theorem volume_ratio_of_gram
+    {T W S : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Module.Finite ℂ W]
+    {H : T → Type} [∀ t, NormedAddCommGroup (H t)] [∀ t, InnerProductSpace ℂ (H t)]
+    [Fintype S] (u : ∀ t, W →ₗ[ℂ] H t) (volume : T → ℂ)
+    (hvol : ∀ t, volume t = ((u t).normDet : ℂ) ^ 2)
+    (o : T) (θ : PrimePadicIso → T) (x : S → W) (α δ g : ℝ) (k : ℕ)
+    (γ : PrimePadicIso → ℂ) (e : ℕ → ℝ)
+    (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) → Set (H (θ ι)))
+    (hu : Function.Injective (u o)) (hi : LinearIndependent ℂ x)
+    (hdim : finrank ℂ W = Fintype.card S)
+    (hGram : ∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (u o ∘ x)).det‖ ≤ exp α)
     (hγ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g (fun ι => (‖γ ι‖ ^ 2 :)⁻¹))
     (he : ∀ U : Finset ℕ, ∑ l ∈ U, e l ≤ δ)
     (w : ∀ ι j, ∀ a ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ b ∈ Λ ι j, ‖j ⟪a,b⟫_ℂ‖ ≤ 1)
-    (l : ∀ ι j, ∃ m : Matrix (Fin n ⊕ Fin k) (Fin n ⊕ Fin k) ℂ,
-      exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j m.det‖ ∧
-      ∀ i, ∑ p, m i p • D.Θ (θ ι) (x p) ∈ Λ ι j) :
-    HeightLe (α + 2 * δ + k * g)
-      (fun ι => D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist)) :=
-  one_determinant (Θ := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
-    (θ := θ) (H := fun ϑ =>
-      LevelPlaces.LevelForm _ _ (D.lastLevelChar ϑ) D.columnsY (D.lastEntry D.m))
-    (o := (1 : D.MFoldTwist)) (x := x) (α := α) (δ := δ) (g := g) (γ := γ) (e := e)
-    D.Θ hu hi hdim hGram hγ0 hγ he Λ k w l
+    (l : ∀ ι j, ∃ m : Matrix S S ℂ, exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j m.det‖ ∧
+      ∀ i, ∑ p, m i p • u (θ ι) (x p) ∈ Λ ι j) :
+    HeightLe (α + 2 * δ + k * g) (fun ι => volume (θ ι) / volume o) := by
+  simp only [hvol]
+  exact one_determinant (θ := θ) (o := o) (x := x) (α := α) (δ := δ) (g := g)
+    (γ := γ) (e := e) u hu hi hdim hGram hγ0 hγ he Λ k w l
 
 /-- The original one-determinant input is fully exposed on the actual
 source maps. One basis, one family and both local pairing recombinations
@@ -59,7 +57,9 @@ theorem heightLe_volume_rows_of_quotient_receipt
     intro σ
     exact norm_map_det_gram_le (y := D.Θ 1 ∘ (y ⊕ᵥ z)) (V := V + Q) (σ := σ) hV
   have h : HeightLe (V + Q + 2 * δ + k * g) (fun ι => D.𝔷 (θ ι) / D.𝔷 1) :=
-    actual_rows_volume_of_gram P D n k (y ⊕ᵥ z) (V + Q) δ g θ γ e Λ hu hi hdim
+    volume_ratio_of_gram (T := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
+      (H := fun t => LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
+      D.Θ D.𝔷 (fun _ => rfl) 1 θ (y ⊕ᵥ z) (V + Q) δ g k γ e Λ hu hi hdim
       hGram hγ0 hγ he w l
   exact h.mono (by linarith) (fun _ => le_rfl)
 

@@ -102,20 +102,20 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
     exact hiz.ne_zero (Sum.inr i) (by simpa using hz0)
   let h : ℂ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
   have hh : h ≠ 0 := by dsimp [h]; simp
-  let λ : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
-  have hλ : λ ≠ 0 := by dsimp [λ]; simp [hh,hN,hβ,hν]
-  let ψ : Fin k → D.principalForms (D.spaceY 0) := fun i => λ • r (φ i)
-  let z' : Fin k → D.rows := fun i => λ • z i
+  let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
+  have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
+  let ψ : Fin k → D.principalForms (D.spaceY 0) := fun i => scale • r (φ i)
+  let z' : Fin k → D.rows := fun i => scale • z i
   have hz' : ∀ i, D.goodProjTranslate 1 (ψ i) = z' i := by
     intro i
     simp only [ψ,z',map_smul]
-    exact congrArg (λ • ·) (hφeq i)
+    exact congrArg (scale • ·) (hφeq i)
   have ht ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ
-      (((c ϑ/c 1:ℂ) • D.ι ϑ (λ • r φ)).1 x) =
+      (((c ϑ/c 1:ℂ) • D.ι ϑ (scale • r φ)).1 x) =
       h*((N:ℂ)*endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1)) := by
     have H := m53_normalized_coefficient _ _ (c ϑ:ℂ) (c 1:ℂ) β ν h (N:ℂ)
       (by simp) (by simp) hβ hν (raw ϑ x v φ)
-    simpa [λ,map_smul,Matrix.mulVec_smul,dotProduct_smul,smul_eq_mul,mul_assoc] using H
+    simpa [scale,map_smul,Matrix.mulVec_smul,dotProduct_smul,smul_eq_mul,mul_assoc] using H
   -- Local integrality on the selected raw inputs. This test passage uses
   -- the retained Weyl gauge theorem and the integer left inverse, with
   -- the hook cancelled only after applying that inverse.
@@ -155,9 +155,22 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
       (le_exp_of_log_le (by simpa [log_mul,← exp_half,NeZero.ne] using D.le_of_hasLogBound))
   obtain ⟨θ,hfit⟩ := exists_isFitFamily D
   obtain ⟨eLoss,heLoss,hindex⟩ := hI
-  exact ⟨{ k:=k, z:=z', period:=c, period_cost:=hc,
-    generator:=ψ, generator_eq:=hz', generator_integral:=hint, generator_norm:=hnorm,
-    θ:=θ, fit:=hfit, e:=eLoss, sum_e:=heLoss, prefix_index:=hindex,
-    independent:=m53_scale_append y z λ hλ hiz, dim_eq:=hdim, prefix_cov:=hy }⟩
+  exact ⟨{
+    k := k
+    z := z'
+    period := c
+    period_cost := hc
+    generator := ψ
+    generator_eq := hz'
+    generator_integral := hint
+    generator_norm := hnorm
+    θ := θ
+    fit := hfit
+    e := eLoss
+    sum_e := heLoss
+    prefix_index := hindex
+    independent := m53_scale_append y z scale hscale hiz
+    dim_eq := hdim
+    prefix_cov := hy }⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

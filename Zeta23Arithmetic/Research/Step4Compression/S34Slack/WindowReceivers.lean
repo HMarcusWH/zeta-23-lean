@@ -24,7 +24,7 @@ theorem eventual_upper_of_strict_exponent_slack (R : ℝ→ℝ) (C ε σ η : �
   have he : (-10^6:ℝ)≤a := by dsimp [a]; norm_num; linarith
   calc
     R x ≤ C*x^a+x^(-10^6:ℝ) := hx
-    _ ≤ C*x^a+x^a := add_le_add_left (Real.rpow_le_rpow_of_exponent_le hx1 he) _
+    _ ≤ C*x^a+x^a := add_le_add le_rfl (Real.rpow_le_rpow_of_exponent_le hx1 he)
     _ = (C+1)*x^a := by ring
     _ ≤ x^b := (hB x hxB).le
 

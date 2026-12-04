@@ -30,10 +30,23 @@ theorem m49_fixed_completion_exists (D : Data P) (n : ℕ) (y : Fin n → D.rows
       (by simp [range_smul,NeZero.ne,Module.End.one_eq_id]; rfl))
   choose ψ hψ ez using hz
   obtain ⟨θ,hfit⟩ := exists_isFitFamily D
-  exact ⟨{k := k, z := z, period := c, period_cost := hc,
-    generator := ψ, generator_eq := ez, generator_integral := fun a => (hψ a).1,
-    generator_norm := fun a => (hψ a).2, θ := θ, fit := hfit, e := e, sum_e := he,
-    prefix_index := hindex, independent := hiz, dim_eq := hdim, prefix_cov := hy}⟩
+  exact ⟨{
+    k := k
+    z := z
+    period := c
+    period_cost := hc
+    generator := ψ
+    generator_eq := ez
+    generator_integral := fun a => (hψ a).1
+    generator_norm := fun a => (hψ a).2
+    θ := θ
+    fit := hfit
+    e := e
+    sum_e := he
+    prefix_index := hindex
+    independent := hiz
+    dim_eq := hdim
+    prefix_cov := hy }⟩
 
 /-- The good projection surcharge is paid on each of the same appended
 rows, uniformly at all actual conjugate embeddings. -/

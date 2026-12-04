@@ -34,7 +34,7 @@ structure M48Normalization (D : Data P) where
 
 /-- Ramified columns use the additive group induced by their complex module.
 Keep it available when dependent tagged-basis fields are projected. -/
-instance (priority := low) m48RamifiedColumnsAddCommGroup (D : Data P) :
+instance (priority := high) m48RamifiedColumnsAddCommGroup (D : Data P) :
     AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
 
 /-- A single actual witness. The smaller index price is not inferred by

@@ -2,6 +2,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S34Slack.RebaseDefinitions
 
 noncomputable section
 open Real Set Filter Parameters
+open scoped Finset
 open Zeta23Arithmetic.Research.Step4Compression.S34Slack
 open Zeta23Arithmetic.Research.Step4Compression.Common
 namespace Step4PR333Expected.Rebase

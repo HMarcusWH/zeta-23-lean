@@ -105,20 +105,20 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
     exact hiz.ne_zero (Sum.inr i) (by simpa using hz0)
   let h : ℂ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
   have hh : h ≠ 0 := by dsimp [h]; simp
-  let λ : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
-  have hλ : λ ≠ 0 := by dsimp [λ]; simp [hh,hN,hβ,hν]
-  let ψ : Fin k → D.principalForms (D.spaceY 0) := fun i => λ • r (φ i)
-  let z' : Fin k → D.rows := fun i => λ • z i
+  let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
+  have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
+  let ψ : Fin k → D.principalForms (D.spaceY 0) := fun i => scale • r (φ i)
+  let z' : Fin k → D.rows := fun i => scale • z i
   have hz' : ∀ i, D.goodProjTranslate 1 (ψ i) = z' i := by
     intro i
     simp only [ψ,z',map_smul]
-    exact congrArg (λ • ·) (hφeq i)
+    exact congrArg (scale • ·) (hφeq i)
   have ht ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ
-      (((c ϑ/c 1:ℂ) • D.ι ϑ (λ • r φ)).1 x) =
+      (((c ϑ/c 1:ℂ) • D.ι ϑ (scale • r φ)).1 x) =
       h*((N:ℂ)*endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1)) := by
     have H := m53_normalized_coefficient _ _ (c ϑ:ℂ) (c 1:ℂ) β ν h (N:ℂ)
       (by simp) (by simp) hβ hν (raw ϑ x v φ)
-    simpa [λ,map_smul,Matrix.mulVec_smul,dotProduct_smul,smul_eq_mul,mul_assoc] using H
+    simpa [scale,map_smul,Matrix.mulVec_smul,dotProduct_smul,smul_eq_mul,mul_assoc] using H
   -- Local integrality on the selected raw inputs. This test passage uses
   -- the retained Weyl gauge theorem and the integer left inverse, with
   -- the hook cancelled only after applying that inverse.
@@ -153,10 +153,10 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
         (by simp [D.classAut_eq_bot_of_le_chosenLevel (levelY_le_chosenLevel ..) (a false zero_le),comp_def])) (hs.2 σ))
     let p : ℂ := endPeriod (Φ 1) (·.rec (Ξ 1 x (σ.symm ∘ w)) (φ i).1)
     have htransport : w ⬝ᵥ A.map (↑) *ᵥ (σ ∘ (D.ι 1 (ψ i)).1 x) =
-        σ ((σ.symm ∘ w) ⬝ᵥ A.map (↑) *ᵥ (((c 1/c 1:ℂ) • D.ι 1 (λ • r (φ i))).1 x)) := by
+        σ ((σ.symm ∘ w) ⬝ᵥ A.map (↑) *ᵥ (((c 1/c 1:ℂ) • D.ι 1 (scale • r (φ i))).1 x)) := by
       simpa [ψ,Function.comp_def] using
         (m54_int_bilinear_map A σ (σ.symm ∘ w)
-          (((c 1/c 1:ℂ) • D.ι 1 (λ • r (φ i))).1 x)).symm
+          (((c 1/c 1:ℂ) • D.ι 1 (scale • r (φ i))).1 x)).symm
     have heq : (weylNormSq w:ℂ) = σ (h*((N:ℂ)*p)) :=
       (PolyRep.coe_weylNormSq w).trans ((v w).symm.trans
         (htransport.trans (by simpa [p] using congrArg σ (ht 1 x (σ.symm ∘ w) (φ i)))))
@@ -177,11 +177,23 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
   obtain ⟨θ,hfit⟩ := exists_isFitFamily D
   obtain ⟨eLoss,heLoss,hindex⟩ := hI
   let w : M49FixedCompletion D n y V δ :=
-    { k:=k, z:=z', period:=c, period_cost:=hc,
-    generator:=ψ, generator_eq:=hz', generator_integral:=hint,
-    generator_norm:=fun i σ x => (hnorm i σ x).trans (Real.exp_le_exp.mpr hcompat),
-    θ:=θ, fit:=hfit, e:=eLoss, sum_e:=heLoss, prefix_index:=hindex,
-    independent:=m53_scale_append y z λ hλ hiz, dim_eq:=hdim, prefix_cov:=hy }
+    {
+      k := k
+      z := z'
+      period := c
+      period_cost := hc
+      generator := ψ
+      generator_eq := hz'
+      generator_integral := hint
+      generator_norm := fun i σ x => (hnorm i σ x).trans (Real.exp_le_exp.mpr hcompat)
+      θ := θ
+      fit := hfit
+      e := eLoss
+      sum_e := heLoss
+      prefix_index := hindex
+      independent := m53_scale_append y z scale hscale hiz
+      dim_eq := hdim
+      prefix_cov := hy }
   exact ⟨w, by simpa [w] using hnorm⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

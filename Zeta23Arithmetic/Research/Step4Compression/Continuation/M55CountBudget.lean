@@ -28,14 +28,14 @@ theorem m55_actual_count_bound {P : Parameters} (D : Data P) (ϑ : D.MFoldTwist)
       _ = _ := by simp
   unfold Data.M55TermCount
   push_cast
-  have hcf := hc false
-  have hct := hc true
-  simp at hcf hct
   calc
     _ = (N:ℝ)*(∏ j ∈ range (D.m+1), (Nat.card (StdClasses (D.endLevel ϑ false j)):ℝ))*
       (∏ j ∈ range D.m, (Nat.card (StdClasses (D.endLevel ϑ true j)):ℝ)) := by
-        simp [Fintype.prod_bool]; ring
-    _ ≤ G^n*G^(D.m+1)*G^D.m := by gcongr
+        simp; ring
+    _ ≤ G^n*G^(D.m+1)*G^D.m := by
+      gcongr
+      · exact hc false
+      · exact hc true
     _ = _ := by
       rw [← pow_add,← pow_add]
       congr 1; omega

@@ -26,8 +26,14 @@ theorem m48_normalization_of_literal (D : Data P)
     Nonempty (M48Normalization D) := by
   obtain ⟨q,hq,B,hB,⟨S,hS,hspan,hnorm⟩,hindex⟩ := h
   subst B
-  exact ⟨{q := q, q_pos := hq, S := S, integral := hS, spanning := hspan,
-    norm_bound := hnorm, index_bound := hindex}⟩
+  exact ⟨{
+    q := q
+    q_pos := hq
+    S := S
+    integral := hS
+    spanning := hspan
+    norm_bound := hnorm
+    index_bound := hindex }⟩
 
 /-- The second rational scale is nonzero. The seesaw scalar in the
 original projectedPoincare is kept exactly, not selected again. -/
@@ -42,6 +48,8 @@ theorem m48_short_witness (D : Data P) (N : M48Normalization D) (t : Finset D.G)
     Nonempty (M48ShortWitness D t) := by
   classical
   letI : AddCommGroup D.ramifiedColumns := m48RamifiedColumnsAddCommGroup D
+  letI : Module.Finite ℂ D.Column := Module.Finite.equiv D.columnCoords.symm
+  letI : Module.Finite ℂ D.ramifiedColumns := Module.Finite.range (D.ramifyingOp univ)
   obtain ⟨A⟩ := m48_tagged_basis_exists (m48ScaledMap D N.q) t N.S N.spanning
   have hR (s : D.G) := m48_scaled_range D N.q N.q_pos s
   have ho : span ℂ (Set.range A.y) = ⨆ s ∈ t, (D.projectedPoincare s).range := by
@@ -66,9 +74,17 @@ theorem m48_short_witness (D : Data P) (N : M48Normalization D) (t : Finset D.G)
       exp (A.n*(D.mainHeight-D.m*D.remainder+D.logB*D.budget)) := by
     intro σ
     exact covolumeSq_le (fun i => hn i σ)
-  exact ⟨{normalization := N, basis := A, original_span := ho, used_span := hu,
-    original_dim := hdo, used_dim := hdu, member_integral_image := hm,
-    index := N.index_bound A.used A.n A.y hm, norm_all := hn, covolume := hc}⟩
+  exact ⟨{
+    normalization := N
+    basis := A
+    original_span := ho
+    used_span := hu
+    original_dim := hdo
+    used_dim := hdu
+    member_integral_image := hm
+    index := N.index_bound A.used A.n A.y hm
+    norm_all := hn
+    covolume := hc }⟩
 
 /-- New actual budget bound, valid for all selected families, without
 claiming that an index bound may be decreased by monotonicity. -/
