@@ -983,11 +983,8 @@ RESEARCH_SOURCE_SCOPES = {
 }
 RESEARCH_SHARED_SOURCES = {
     "continuation-m50-population-attributed": (
-        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
-        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
-        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
@@ -1007,11 +1004,8 @@ RESEARCH_SHARED_SOURCES = {
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50WideRebaseData.lean",
     ),
     "continuation-m50-tagged-selector-attributed": (
-        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
-        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
-        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
