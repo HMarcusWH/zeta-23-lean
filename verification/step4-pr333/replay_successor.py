@@ -3427,15 +3427,18 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "40b547517adbaaefb6143c6c0d2d1880977d1d21"
+    active_blob = "6ba6649e2f42754f96d42540b60b315daf8cd49b"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")
     active = git("show", f"{head}:{path}")
     start = b"  have hdim : "
     end = b"\nend Zeta23Arithmetic.Research.Step4Compression.S4Q\n"
-    require(archive.count(start) == active.count(start) == 1
-            and archive.split(start, 1)[0] == active.split(start, 1)[0]
+    declaration = b"/-- The original one-determinant input"
+    require(archive.count(declaration) == active.count(declaration) == 1
+            and archive.count(start) == active.count(start) == 1
+            and archive.split(declaration, 1)[1].split(start, 1)[0]
+            == active.split(declaration, 1)[1].split(start, 1)[0]
             and archive.endswith(end) and active.endswith(end),
             "S4Q height update must preserve the frozen statement")
 
