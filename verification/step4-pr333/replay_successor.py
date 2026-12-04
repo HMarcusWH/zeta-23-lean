@@ -75,6 +75,84 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m33-vacuum-source-attributed": {
+        "owner": "M33-VACUUM-SOURCE",
+        "attributed": True,
+        "expected_file": "M33VacuumSourceExpected",
+        "expected_parent": "141502663bb3dd3c072c4150b2b5b59c21a46b8e",
+        "expected_freeze": "90f7ef2697a73d6d64a8d00d9cceb3acf184c7d3",
+        "expected_blob": "e0df1170af7b54455691a0ff4b87ac1c55b7b477",
+        "expected_provenance": "M33_ARCHIVED_ACTUAL_SUPPORT_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSourceDefs.lean":
+                "92f7ae98d2acea1aab664076cb38398d0ae6d06c",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean":
+                "faec8578ea07674ff57d0699c4b96085a05d9376",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_vacuum_even_index":
+                ("Step4PR333Expected.M33VacuumSource.EvenMultiplier",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_inverse_index_equal":
+                ("Step4PR333Expected.M33VacuumSource.InverseIndex",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_cosetRep_mk":
+                ("Step4PR333Expected.M33VacuumSource.ChosenRepresentative",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_local_coset_tuple_injective":
+                ("Step4PR333Expected.M33VacuumSource.LocalCosetInjection",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_identity_rep_mem_Kf":
+                ("Step4PR333Expected.M33VacuumSource.IdentityIntegral",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_identity_rep_levelOf":
+                ("Step4PR333Expected.M33VacuumSource.IdentityReductionLevel",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m33_identity_vacuum_norm":
+                ("Step4PR333Expected.M33VacuumSource.IdentityVacuumNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean"),
+        },
+    },
+    "continuation-m33-actual-chain-attributed": {
+        "owner": "M33-ACTUAL-CHAIN",
+        "attributed": True,
+        "expected_file": "M33ActualChainExpected",
+        "expected_parent": "90f7ef2697a73d6d64a8d00d9cceb3acf184c7d3",
+        "expected_freeze": "136ec8f6863912815d9e220ae4d8fb7597eeac93",
+        "expected_blob": "fbe17ecacea82b2601a86342e6fb25443c221179",
+        "expected_provenance": "M33_ARCHIVED_ACTUAL_SUPPORT_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrowDefs.lean":
+                "c5434b902026d98d99fd2823bbe5ceae28549fba",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean":
+                "dd26f7c9750fd27bb3363aa0cf849475e483fcf2",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualChain.lean":
+                "a5cc725e9847eb29d2ae2c1fdf560df73c25257f",
+        },
+        "roots": {
+            "Data.m33_degree_rank_budget":
+                ("Step4PR333Expected.M33ActualChain.RankBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean"),
+            "Data.m33_first_arrow_ranks":
+                ("Step4PR333Expected.M33ActualChain.FirstArrowRanks",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean"),
+            "Data.m33_arrow_identity_mem_level":
+                ("Step4PR333Expected.M33ActualChain.IdentityLevel",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean"),
+            "Data.m33_arrow_identity_vacuum_norm":
+                ("Step4PR333Expected.M33ActualChain.IdentityCoefficientNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean"),
+            "Data.m33_first_arrow_pairing_candidate":
+                ("Step4PR333Expected.M33ActualChain.FirstArrowPairing",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean"),
+            "Data.m33_actual_chain_gram_candidate":
+                ("Step4PR333Expected.M33ActualChain.ChainGram",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualChain.lean"),
+            "Data.m33_actual_chain_factors_candidate":
+                ("Step4PR333Expected.M33ActualChain.ChainFactors",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualChain.lean"),
+        },
+    },
     'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
      'attributed': True,
      'expected_file': 'M51PolarExpected',
@@ -1923,6 +2001,13 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m33-actual-chain-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33PairingTail.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrderedDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrdered.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSourceDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean",
+    ),
     "continuation-m51-polar-attributed": (
         "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
         "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
@@ -2124,6 +2209,8 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m33-vacuum-source-attributed"): 7,
+    ("compact", "continuation-m33-actual-chain-attributed"): 7,
     ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", GWIN02_SCOPE): 1,
     ("generic", SLACK_SCOPE): 1,
