@@ -101,6 +101,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m42-frame", 1, 0),
         ("generic", "continuation-m49", 2, 0),
         ("compact", "continuation-m48-m49-tagged-handoff", 14, 0),
+        ("compact", "continuation-m48-actual-prefix", 1, 0),
         ("compact", "continuation-m49-fixed-height", 16, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
@@ -258,7 +259,40 @@ def test_research_scope_imports(directory):
             "tagged handoff requires the authenticated scale-price source")
     require(permitted_source(retained, "compact", tagged_scope, intake, (retained,)),
             "approved tagged handoff scale-price source")
-    return len(cases) + 50
+    actual_prefix = "continuation-m48-actual-prefix"
+    providers = (
+        "M42ActualTrace",
+        "M42FillingTrace",
+        "M42FrameCharge",
+        "M42TraceMean",
+        "M42TraceTests",
+        "M47ActualRowRank",
+        "M47DirectEnough",
+        "M47FrameRank",
+        "M47TraceRank",
+        "M48ShortWitness",
+        "M48ShortWitnessData",
+        "M48StrongPrefix",
+        "M48StrongPrefixData",
+        "M48TaggedBasis",
+        "M48TaggedBasisData",
+    )
+    for name in providers:
+        require(permitted_source(prefix + name + ".lean", "compact", actual_prefix, intake),
+                f"missing exact M48 actual-prefix provider {name}")
+    for name in ("M47DirectSpectral", "M49TaggedCore", "M24AttributedShortNormalization"):
+        require(not permitted_source(prefix + name + ".lean", "compact", actual_prefix, intake),
+                f"unrelated source leaked into actual-prefix scope: {name}")
+    for other in ("original", "continuation-m48-m49-tagged-handoff", "continuation-m42-m47-direct-s3-attributed"):
+        require(not permitted_source(prefix + "M48ActualPrefix.lean", "compact", other, intake),
+                f"actual-prefix source leaked into {other}")
+    for name in ("M24DyadGeometry", "M24SourceRankTransport"):
+        path = prefix + name + ".lean"
+        require(not permitted_source(path, "compact", actual_prefix, intake),
+                f"actual-prefix source needs its exact donor pin: {name}")
+        require(permitted_source(path, "compact", actual_prefix, intake, (path,)),
+                f"missing authenticated actual-prefix donor {name}")
+    return len(cases) + 75
 
 
 def test_stock_lean(lean):

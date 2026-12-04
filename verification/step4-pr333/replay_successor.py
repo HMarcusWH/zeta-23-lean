@@ -334,6 +334,30 @@ RESEARCH_INTAKES = {
                 ("M49Expected.Cancel", "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean"),
         },
     },
+    "continuation-m48-actual-prefix": {
+        "owner": "M48-ACTUAL-STRONG-PREFIX",
+        "attributed": True,
+        "expected_file": "M48ActualPrefixExpected",
+        "expected_parent": "498d7a54a6fbb7c4598e2cc7a76d8f7b826a3b85",
+        "expected_freeze": "491629c5b0facfc6fb159c5ec79cfcba3027ee9f",
+        "expected_blob": "7e1bfb1d149a77515e5a39fbafe0a68dbf7f18df",
+        "expected_provenance": "M48_ARCHIVE_ACTUAL_PREFIX_CONDITIONAL_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean":
+                "73b0fe21436a555e29a52f6fb789152b8fa13ac0",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
+                "d47d87c2fa9939da9add0058929d169e86240fa1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
+                "08638b66b043b61613d650a6a425a64777de7217",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_strong_prefix_of_normalization":
+                ("Step4PR333Expected.M48ActualPrefix.StrongPrefix",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean"),
+        },
+    },
     "continuation-m48-m49-tagged-handoff": {
         "owner": "M48-M49-TAGGED-HANDOFF",
         "attributed": True,
@@ -1007,6 +1031,23 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m48-actual-prefix": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+    ),
     "continuation-m48-m49-tagged-handoff": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
@@ -1062,6 +1103,7 @@ ROOT_COUNTS = {
     ("compact", "continuation-m42-normalized-trace-attributed"): 1,
     ("generic", "continuation-m49"): 2,
     ("compact", "continuation-m48-m49-tagged-handoff"): 14,
+    ("compact", "continuation-m48-actual-prefix"): 1,
     ("compact", "continuation-m49-fixed-height"): 16,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
