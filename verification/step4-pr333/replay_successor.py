@@ -1272,10 +1272,15 @@ RESEARCH_INTAKES = {
         "expected_parent": "cedfefc44d39b375f9ee96e56734bd420ac0dfea",
         "expected_freeze": "028402371cbe5fba39e040f7a0aa2fe96707cb22",
         "expected_blob": "ddddc1f5a1abe5e654485d8cd910e7575e410685",
+        "expected_projection_scalar_repair": {
+            "parent": "8cfd00d31335c2245e7e148036984d6c992c9657",
+            "freeze": "74213cb6534e53bcd75730dcc9ccae3f508b567e",
+            "blob": "3f5f3da013f1e27c2d6be43295419cc24c5f769d",
+        },
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
-                "41c25c557bd26e8636f82a317831203b60489cbd",
+                "4c711f8013dc2f72d652103a8e9b1db505916aab",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
                 "4492a569c67e18761db4c8ce47a404c7edc43067",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
@@ -3253,8 +3258,10 @@ def authenticate_research_intake(head, record):
     projection_repair = record.get("expected_projection_scalar_repair")
     require(repair is None or projection_repair is None, f"{owner} has incompatible fixture repairs")
     if projection_repair is not None:
-        require(owner == "M42-ACTUAL-DATA-TRACE" and record["expected_file"] == "M42ActualTraceExpected",
-                "unexpected projection scalar repair owner or fixture")
+        require((owner, record["expected_file"]) in {
+            ("M42-ACTUAL-DATA-TRACE", "M42ActualTraceExpected"),
+            ("M47-DIRECT-S3", "M47DirectS3Expected"),
+        }, "unexpected projection scalar repair owner or fixture")
         repair = projection_repair
     if repair is not None:
         if projection_repair is None:
@@ -3279,11 +3286,19 @@ def authenticate_research_intake(head, record):
             require(expected.count(anchor) == 1
                     and after == expected.replace(anchor, anchor + b"open scoped InnerProductSpace\n"),
                     f"{owner} fixture changes more than activating the explicit inner product notation")
-        else:
+        elif owner == "M42-ACTUAL-DATA-TRACE":
             anchor = b".range.starProjection (z j)"
             annotated = ".range.starProjection (𝕜 := ℂ) (z j)".encode("utf-8")
             require(expected.count(anchor) == 2 and after == expected.replace(anchor, annotated),
                     f"{owner} fixture changes more than two explicit projection scalars")
+        else:
+            scope_anchor = b"open scoped InnerProductSpace Matrix BigOperators ComplexOrder\n"
+            scoped = b"open scoped InnerProductSpace Matrix BigOperators ComplexOrder Fint\n"
+            projection_anchor = b".range.starProjection x"
+            annotated = ".range.starProjection (𝕜 := ℂ) x".encode("utf-8")
+            require(expected.count(scope_anchor) == 1 and expected.count(projection_anchor) == 1
+                    and after == expected.replace(scope_anchor, scoped).replace(projection_anchor, annotated),
+                    f"{owner} fixture changes more than the retained finite-group scope and complex scalar")
         freeze = repaired_freeze
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
