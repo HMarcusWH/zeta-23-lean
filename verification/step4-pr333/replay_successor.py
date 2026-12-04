@@ -73,7 +73,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWordDefs.lean":
                 "3ec7d00ceeafceffb52ec27eca1002ec344bf0ba",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean":
-                "7e52500cfa023cfb1da3f846074f68fc6d61c20f",
+                "6fd77cf258e7522aa08b08032464430c5b66eadc",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_smith_units":

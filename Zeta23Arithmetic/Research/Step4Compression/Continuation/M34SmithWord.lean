@@ -68,8 +68,9 @@ private lemma m34_diagGL_separate_powers {K : Type} [Field K] (u : Kˣ)
   congr 1
   funext i
   change d i = u ^ (a i) * (u ^ (-a i) * d i)
-  rw [← mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, one_mul]
+  rw [← mul_assoc, ← _root_.zpow_add, add_neg_cancel, zpow_zero, one_mul]
 
+set_option maxHeartbeats 12000000 in
 /-- Absorb the valuation-zero unit of each diagonal entry into the right
 integral matrix, leaving literal uniformizer powers. -/
 theorem m34_local_smith_powers (g : GL n (LocField w)) :
