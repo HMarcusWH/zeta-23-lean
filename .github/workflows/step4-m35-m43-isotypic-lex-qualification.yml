@@ -1,0 +1,206 @@
+name: Step 4 M35 and M43 actual isotypic lexical replay
+
+on:
+  push:
+    branches: [research/step4-m35-m43-isotypic-lex-qualification-20261204]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-m35-m43-isotypic-lex-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_EPOCH: compact
+  STEP4_REPLAY_PURPOSE: stock
+  STEP4_M35_REPAIR_SOURCE: 4a82641c0197540ac09854ebdc90dc600c252ff5
+  STEP4_DIAGNOSTIC_SOURCE: 96758040a2b0f5085c1a93ea3c274ad15def5639
+
+jobs:
+  replay:
+    name: Provisional stock / ${{ matrix.scope }}
+    if: github.repository == 'HMarcusWH/zeta-23-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - scope: continuation-m35-physical-blocks-receiver-attributed
+            roots: 1
+          - scope: continuation-m43-actual-isotypic-attributed
+            roots: 4
+    env:
+      STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
+      STEP4_EXPECTED_ROOT_COUNT: ${{ matrix.roots }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate the exact diagnostic and source actors
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$STEP4_DIAGNOSTIC_SOURCE"
+          test "$(git rev-parse "$STEP4_DIAGNOSTIC_SOURCE^")" = "$STEP4_M35_REPAIR_SOURCE"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/step4-m35-m43-isotypic-lex-qualification.yml"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          mkdir -p "$receipt"
+          python3 -B verification/step4-pr333/test_replay_checks.py > "$receipt/replay-policy.json"
+          python3 -O -B verification/step4-pr333/test_replay_checks.py > "$receipt/replay-policy-optimized.json"
+          cmp "$receipt/replay-policy.json" "$receipt/replay-policy-optimized.json"
+      - name: Materialize the exact compact scope
+        run: bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Verify the staged providers and frozen types
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          sys.path.insert(0, 'verification/step4-pr333')
+          import replay_successor as replay
+
+          root = Path(os.environ['RUNNER_TEMP'])
+          stage = root / 'step4-stage'
+          context = json.loads((root / 'step4-receipt/successor-inputs.json').read_text())
+          scope = os.environ['STEP4_REPLAY_SCOPE']
+          record = replay.RESEARCH_INTAKES[scope]
+          assert replay.ROOT_COUNTS[('compact', scope)] == int(os.environ['STEP4_EXPECTED_ROOT_COUNT'])
+          assert context['head'] == os.environ['GITHUB_SHA'] and context['scope'] == scope
+          assert context['expected_type_sources'] == {record['expected_file']: record['expected_freeze']}
+          prefix = 'Zeta23Arithmetic/Research/Step4Compression/Continuation/'
+          pinned = {
+              prefix + 'M35BlockTrace.lean': 'c0bf3dba10ab1688b4d409963ed23a324eeace85',
+              prefix + 'M35IsotypicReceiverCore.lean': 'a595f938dd9f292a551da7c8455088b035d74d32',
+              prefix + 'M35IsotypicReceiver.lean': 'ff3d9c14639ca87a90345b6ac7fa3f8cba778440',
+          }
+          if scope == 'continuation-m43-actual-isotypic-attributed':
+              pinned[prefix + 'M42FillingTrace.lean'] = 'dd15e2335694c01fb7e6d0bb4bc0c7a7ebb9cd4a'
+          for path, want in pinned.items():
+              assert subprocess.check_output(
+                  ['git', 'hash-object', stage / path], text=True).strip() == want, path
+          PY
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Restore and verify the pinned Mathlib environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          out="$RUNNER_TEMP/step4-receipt"
+          probe="$out/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if ! lake env lean "$probe" > "$out/mathlib-import.log" 2>&1; then
+            for attempt in 1 2; do
+              if ! lake exe cache get Mathlib > "$out/mathlib-cache-$attempt.log" 2>&1; then
+                tail -30 "$out/mathlib-cache-$attempt.log"
+              fi
+              if lake env lean "$probe" > "$out/mathlib-import-$attempt.log" 2>&1; then
+                break
+              fi
+              if [[ "$attempt" == 2 ]]; then
+                lake build +Mathlib > "$out/mathlib-build.log" 2>&1 || { tail -100 "$out/mathlib-build.log"; exit 1; }
+                lake env lean "$probe" > "$out/mathlib-import-rebuilt.log" 2>&1 || { cat "$out/mathlib-import-rebuilt.log"; exit 1; }
+              fi
+            done
+          fi
+          mathlib=.lake/packages/mathlib
+          order=Mathlib/Combinatorics/Matroid/Minor/Order.lean
+          test "$(git -C "$mathlib" rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          test "$(git -C "$mathlib" hash-object "$order")" = 0c3dd1dcd53fdc8f7ccfebd9eaff3e06f4c9d560
+          grep -F 'infixl:50 " <m " => Matroid.IsStrictMinor' "$mathlib/$order" > "$out/matroid-notation.txt"
+      - name: Exercise the pinned stock Lean checker canaries
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay the scoped stock proofs and frozen types
+        id: proof
+        run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Check the nine exact finite trace types using their compiled objects
+        if: ${{ !cancelled() && matrix.scope == 'continuation-m35-physical-blocks-receiver-attributed' && steps.proof.outcome != 'skipped' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          sys.path.insert(0, 'verification/step4-pr333')
+          import replay_successor as replay
+
+          root = Path(os.environ['RUNNER_TEMP'])
+          stage = root / 'step4-stage'
+          out = root / 'step4-receipt'
+          objects = stage / '.lake/build/lib/lean'
+          record = replay.RESEARCH_INTAKES['continuation-m35-block-trace']
+          roots = record['roots']
+          assert len(roots) == 9
+          sources = sorted({item[1] for item in roots.values()})
+          missing = [path for path in sources if not (objects / Path(path).with_suffix('.olean')).is_file()]
+          if missing:
+              (out / 'finite-trace-exact-types.json').write_text(json.dumps(
+                  {'status': 'BLOCKED_BY_SOURCE_BUILD', 'missing_objects': missing}) + '\n')
+              raise SystemExit('Finite trace objects were unavailable after the stock source build')
+          freeze = replay.authenticate_research_intake(os.environ['GITHUB_SHA'], record)
+          expected_path = replay.expected_stage_path(record['expected_file'])
+          expected = stage / expected_path
+          expected.parent.mkdir(parents=True, exist_ok=True)
+          if expected.exists():
+              raise SystemExit('Finite trace fixture already exists in the receiver stage')
+          expected.write_bytes(replay.git('show', f'{freeze}:{replay.expected_repo_path(record["expected_file"])}'))
+          output = objects / Path(expected_path).with_suffix('.olean')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          with (out / 'finite-trace-fixture-build.log').open('wb') as log:
+              subprocess.run(['lake', 'env', 'lean', '-o', output, expected_path],
+                             cwd=stage, stdout=log, stderr=subprocess.STDOUT, check=True)
+          check = out / 'finite-trace-exact-types.lean'
+          check.write_text('import Lean\n' + ''.join('import ' + replay.module(path) + '\n'
+              for path in [expected_path, *sources]) + ''.join(
+                  f'example : {item[0]} := @{root}\n'
+                  + replay.challenge(root, item[0])
+                  + f'set_option pp.universes false\n#print axioms {root}\n'
+                  for root,item in roots.items()))
+          log_path = out / 'finite-trace-exact-types.log'
+          with log_path.open('wb') as log:
+              subprocess.run(['lake', 'env', 'lean', check], cwd=stage, stdout=log,
+                             stderr=subprocess.STDOUT, check=True)
+          text = log_path.read_text()
+          assert text.count(replay.MARKER) == len(roots)
+          axioms = {root: replay.parse_axiom_report(root, text) for root in roots}
+          assert all(a is not None for a in axioms.values())
+          (out / 'finite-trace-exact-types.json').write_text(json.dumps(
+              {'status': 'STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL', 'expected_freeze': freeze,
+               'proof_authority': False, 'roots': axioms}, indent=2, sort_keys=True) + '\n')
+          PY
+      - name: Preserve provisional diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m35-m43-isotypic-lex-${{ matrix.scope }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn
