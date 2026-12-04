@@ -57,6 +57,23 @@ M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-st28-height-root": {
+        "owner": "ST28",
+        "expected_parent": "d9f9d395eb6d2353385aa119096407e3290e10ff",
+        "expected_freeze": "f11b5b44fe2d6ae507fe507b37eca7cfe4df3ce1",
+        "expected_file": "ST28HeightRootExpected",
+        "expected_blob": "7a8657bc61e2631bf75e1e3ddf7ef4c76433d986",
+        "expected_provenance": "ST28_SECTION_3_INDEPENDENT_HEIGHT_WITNESS_STATEMENT",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28HeightRoot.lean":
+                "8e21d0a5ef2ab3f0bb8df6de774fa131804d6f32",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.st28_height_witness_root":
+                ("ST28HeightRootExpected.WitnessRoot",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28HeightRoot.lean"),
+        },
+    },
     "continuation-m42-frame": {
         "owner": "M42",
         "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
@@ -740,6 +757,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("generic", "continuation-st28-height-root"): 1,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
