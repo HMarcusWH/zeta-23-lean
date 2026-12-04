@@ -70,6 +70,21 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m33-vacuum-source-attributed", 7, 0),
+        ("compact", "continuation-m33-actual-chain-attributed", 7, 0),
+        ("compact", "continuation-st28-actual-height-attributed", 2, 0),
+        ("generic", "continuation-m34-word-assembly", 7, 0),
+        ("generic", "continuation-m35-finite-orbit-average", 5, 0),
+        ("compact", "continuation-m34-saturation-core", 4, 0),
+        ("compact", "continuation-m48-retained-short-attributed", 3, 0),
+        ("compact", "continuation-m48-attributed-short-source", 3, 0),
+        ("compact", "continuation-m48-fixed-prefix-bridge", 2, 0),
+        ("compact", "continuation-m49-remaining-receivers-attributed", 4, 0),
+        ("generic", "continuation-m28-scalar", 4, 0),
+        ("compact", "continuation-m28-paid-source-attributed", 5, 0),
+        ("compact", "continuation-m47-physical-covariance-attributed", 12, 0),
+        ("compact", "continuation-m49-attributed-handoff-source", 6, 0),
+        ("compact", "continuation-m50-attributed-handoff-source", 2, 0),
         ("compact", "continuation-m51-polar-attributed", 3, 0),
         ("compact", "gwin02-root-qualification", 1, 0),
         ("generic", "s34slack-root-qualification", 1, 0),
@@ -446,6 +461,17 @@ def test_research_scope_imports(directory):
                 f"actual-prefix source needs its exact donor pin: {name}")
         require(permitted_source(path, "compact", actual_prefix, intake, (path,)),
                 f"missing authenticated actual-prefix donor {name}")
+    retained_attributed = prefix + "M24AttributedShortNormalization.lean"
+    attributed_short = "continuation-m48-attributed-short-source"
+    require(permitted_source(retained_attributed, "compact", attributed_short, intake, (retained_attributed,)),
+            "the attributed M48 adapter lost its exact retained normalization")
+    require(not permitted_source(retained_attributed, "compact", attributed_short, intake),
+            "the M48 adapter requires an authenticated donor")
+    require(not permitted_source(retained_attributed, "generic", attributed_short, intake, (retained_attributed,)),
+            "the retained normalization donor requires the compact epoch")
+    for other in (actual_prefix, "continuation-m48-retained-short-attributed", "continuation-m48-fixed-prefix-bridge"):
+        require(not permitted_source(retained_attributed, "compact", other, intake, (retained_attributed,)),
+                f"the attributed normalization donor leaked into {other}")
     petersson_scope = "continuation-m42-m35-petersson-attributed"
     for name in ("M35PeterssonReceipt", "M42M35Bridge"):
         path = prefix + name + ".lean"

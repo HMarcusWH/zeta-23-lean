@@ -41,6 +41,8 @@ theorem m48_scaled_range (D : Data P) (q : ℚ) (hq : 0 < q) (s : D.G) :
 theorem m48_short_witness (D : Data P) (N : M48Normalization D) (t : Finset D.G) :
     Nonempty (M48ShortWitness D t) := by
   classical
+  letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
+  letI : AddCommGroup D.rows := Module.addCommMonoidToAddCommGroup ℂ
   obtain ⟨A⟩ := m48_tagged_basis_exists (m48ScaledMap D N.q) t N.S N.spanning
   have hR (s : D.G) := m48_scaled_range D N.q N.q_pos s
   have ho : span ℂ (Set.range A.y) = ⨆ s ∈ t, (D.projectedPoincare s).range := by

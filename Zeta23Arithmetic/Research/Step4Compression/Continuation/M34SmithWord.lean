@@ -48,22 +48,32 @@ theorem m34_local_smith_powers (g : GL n (LocField w)) :
   let e (i : n) : (LocField w)ˣ := (uniformizer w)^(-a i)*d i
   have he (i : n) : v (e i).1 = 1 := by
     dsimp [e]
-    rw [Units.val_mul,map_mul,m34_uniformizer_valuation]
+    rw [map_mul, m34_uniformizer_valuation]
     have hv : v (d i).1 ≠ 0 := by simp
     dsimp [a]
     rw [neg_neg,WithZero.exp_neg,WithZero.exp_log hv,inv_mul_cancel₀ hv]
+  have heInt (i : n) : (e i).1 ∈ LocInt w ∧ ((e i)⁻¹).1 ∈ LocInt w :=
+    (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one
+      (R := 𝓞 E) (K := E) (v := w)).2 (he i)
   have heK : diagGL e ∈ Kw n w := by
     rw [mem_intGL]
     constructor <;> intro i j
-    · by_cases hij : i=j <;> simp [Matrix.diagonal_apply,hij,he,LocInt]
-    · by_cases hij : i=j <;> simp [← map_inv,Matrix.diagonal_apply,hij,he,LocInt]
+    · by_cases hij : i = j
+      · subst i
+        simpa using (heInt j).1
+      · simp [Matrix.diagonal_apply, hij]
+    · rw [← map_inv]
+      by_cases hij : i = j
+      · subst i
+        simpa using (heInt j).2
+      · simp [Matrix.diagonal_apply, hij]
   refine ⟨k,hk,diagGL e*l,mul_mem heK hl,a,?_⟩
   have hdiag : diagGL d = diagGL (fun i => (uniformizer w)^(a i))*diagGL e := by
     rw [← map_mul]
     congr 1
-    ext i
-    dsimp [e]
-    rw [Pi.mul_apply,← mul_assoc,← zpow_add]
+    funext i
+    change d i = (uniformizer w) ^ (a i) * ((uniformizer w) ^ (-a i) * d i)
+    rw [← mul_assoc, ← zpow_add]
     simp
   rw [hd,hdiag]
   simp only [mul_assoc]
@@ -88,7 +98,10 @@ theorem m34_diagonal_steps (a : n → ℤ) (U : Finset n) :
         (uniformizer w)^(a i) else 1) := by
   classical
   induction U using Finset.induction_on with
-  | empty => exact ⟨[],by simp⟩
+  | empty =>
+    refine ⟨[], by simp, by simp, ?_⟩
+    simp only [List.map_nil, List.prod_nil, Finset.notMem_empty, if_false]
+    exact (map_one (diagGL : (n → (LocField w)ˣ) →* GL n (LocField w))).symm
   | @insert j U hj ih =>
     obtain ⟨l,hlen,hstep,hprod⟩ := ih
     obtain ⟨ha,hb,hc⟩ := m34_atom_word_spec w j (a j)
