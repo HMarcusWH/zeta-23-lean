@@ -999,10 +999,15 @@ RESEARCH_INTAKES = {
         "expected_parent": "ea78b9eccc1493debd44faa0a3ba1fe09107b978",
         "expected_freeze": "cedfefc44d39b375f9ee96e56734bd420ac0dfea",
         "expected_blob": "360a5bef5edc9092eb22067d6aeb81719aa3cb3c",
+        "expected_projection_scalar_repair": {
+            "parent": "b5881995fa6290bbf10d7aab67729af50a20bf53",
+            "freeze": "ba6b300a228ed5e414dc4a1b651981a4898660e0",
+            "blob": "4670cf084e9dc073bdab966df991eac222f581b2",
+        },
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
-                "0749e3f4128ff62a7dbb0a714cd9bce0a570e21c",
+                "66c608069be711b1c0c603b62550098e74492e58",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -2891,9 +2896,16 @@ def authenticate_research_intake(head, record):
     require(revision(f"{freeze}:{path}") == record["expected_blob"],
             f"{owner} original expected-source blob differs")
     repair = record.get("expected_notation_scope_repair")
+    projection_repair = record.get("expected_projection_scalar_repair")
+    require(repair is None or projection_repair is None, f"{owner} has incompatible fixture repairs")
+    if projection_repair is not None:
+        require(owner == "M42-ACTUAL-DATA-TRACE" and record["expected_file"] == "M42ActualTraceExpected",
+                "unexpected projection scalar repair owner or fixture")
+        repair = projection_repair
     if repair is not None:
-        require(owner == "M33-ORDERED-TRIANGLE" and record["expected_file"] == "M33OrderedTriangleExpected",
-                "unexpected notation-scope repair owner or fixture")
+        if projection_repair is None:
+            require(owner == "M33-ORDERED-TRIANGLE" and record["expected_file"] == "M33OrderedTriangleExpected",
+                    "unexpected notation-scope repair owner or fixture")
         repaired_freeze = repair["freeze"]
         repaired_parent = repair["parent"]
         require(git("rev-list", "--parents", "-n", "1", repaired_freeze).decode().split() ==
@@ -2907,11 +2919,17 @@ def authenticate_research_intake(head, record):
                 and revision(f"{repaired_freeze}:{path}") == revision(f"{head}:{path}") == repair["blob"],
                 f"{owner} repaired fixture source bytes differ")
         expected = git("show", f"{freeze}:{path}")
-        anchor = b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n"
-        require(expected.count(anchor) == 1
-                and git("show", f"{repaired_freeze}:{path}") ==
-                expected.replace(anchor, anchor + b"open scoped InnerProductSpace\n"),
-                f"{owner} fixture changes more than activating the explicit inner product notation")
+        after = git("show", f"{repaired_freeze}:{path}")
+        if projection_repair is None:
+            anchor = b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n"
+            require(expected.count(anchor) == 1
+                    and after == expected.replace(anchor, anchor + b"open scoped InnerProductSpace\n"),
+                    f"{owner} fixture changes more than activating the explicit inner product notation")
+        else:
+            anchor = b".range.starProjection (z j)"
+            annotated = ".range.starProjection (𝕜 := ℂ) (z j)".encode("utf-8")
+            require(expected.count(anchor) == 2 and after == expected.replace(anchor, annotated),
+                    f"{owner} fixture changes more than two explicit projection scalars")
         freeze = repaired_freeze
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
