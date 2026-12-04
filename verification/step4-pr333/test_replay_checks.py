@@ -96,6 +96,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation", 11, 0),
         ("generic", "continuation-m42-frame", 1, 0),
         ("generic", "continuation-m49", 2, 0),
+        ("compact", "continuation-m49-fixed-height", 16, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
         ("compact", "continuation-attributed", 2, 0),
@@ -198,7 +199,12 @@ def test_research_scope_imports(directory):
     require(not permitted_source(retained, "compact", scope, intake), "M42 requires an authenticated retained source")
     require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M42 retained source")
     require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M42 core leaked into original")
-    return len(cases) + 3
+    retained = prefix + "M25ScalePrice.lean"
+    scope = "continuation-m49-fixed-height"
+    require(not permitted_source(retained, "compact", scope, intake), "M49 requires an authenticated retained source")
+    require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M49 retained source")
+    require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M49 core leaked into original")
+    return len(cases) + 6
 
 
 def test_stock_lean(lean):
