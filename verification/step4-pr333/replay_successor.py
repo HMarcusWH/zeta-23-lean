@@ -49,6 +49,8 @@ RESEARCH_INTAKES = {
                 "481ca86d594d4aaa87e1bff5b5c61d74ba311e1e",
         },
         "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean":
+                "de4f0ceb7ea5925b661b35ee8dfcb0d116c335a2",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
                 "e63a9588937e726ca6b1839ded81d8dca5efd89f",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean":
@@ -101,6 +103,8 @@ RESEARCH_INTAKES = {
                 "2153d07d724865193fb3ce8de36f7ef76a42e705",
         },
         "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean":
+                "de4f0ceb7ea5925b661b35ee8dfcb0d116c335a2",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
                 "e63a9588937e726ca6b1839ded81d8dca5efd89f",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean":
@@ -175,6 +179,8 @@ RESEARCH_INTAKES = {
                 "570d46030a535f27395e3765dae3dc0fbbdd1b0f",
         },
         "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean":
+                "de4f0ceb7ea5925b661b35ee8dfcb0d116c335a2",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean":
                 "87984918e3d2f1080b39ded1615367fc1a4f4d36",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean":
@@ -1185,8 +1191,9 @@ def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
     pins = RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
     require(not pins or epoch == "compact", "Retained core sources require the compact epoch")
     retained = {}
+    eligible = set(staged_intake["candidate_modules"]) | set(staged_intake["definition_modules"])
     for path, current_blob in sorted(pins.items()):
-        require(path in staged_intake["candidate_modules"]
+        require(path in eligible
                 and path not in staged_intake["attributed_modules"]
                 and path not in RESEARCH_SOURCE_SCOPES, f"Not a retained non-attributed core source: {path}")
         archived_blob = staged_intake["file_blobs"][path]

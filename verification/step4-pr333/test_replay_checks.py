@@ -223,7 +223,20 @@ def test_research_scope_imports(directory):
             "tagged handoff requires the authenticated scale-price source")
     require(permitted_source(retained, "compact", tagged_scope, intake, (retained,)),
             "approved tagged handoff scale-price source")
-    return len(cases) + 20
+
+    retained_definition = prefix + "M26RebaseDefinitions.lean"
+    for layer in ("wide-rebase", "tagged-selector", "population"):
+        scope = f"continuation-m50-{layer}-attributed"
+        require(not permitted_source(retained_definition, "compact", scope, intake),
+                "M50 rebase definitions require their exact retained pin")
+        require(permitted_source(retained_definition, "compact", scope, intake, (retained_definition,)),
+                "M50 permitted definition-only module is missing")
+        unrelated = prefix + "M26AttributedComposition.lean"
+        require(not permitted_source(unrelated, "compact", scope, intake, (unrelated,)),
+                "M26 attributed composition leaked into an M50 core slice")
+    require(not permitted_source(retained_definition, "compact", "original", intake, (retained_definition,)),
+            "M50 definition-only module leaked into original")
+    return len(cases) + 30
 
 
 def test_stock_lean(lean):
