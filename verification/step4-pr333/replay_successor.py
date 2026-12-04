@@ -70,7 +70,7 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.st28_height_witness_root":
-                ("ST28HeightRootExpected.WitnessRoot",
+                ("Step4PR333Expected.ST28HeightRoot.WitnessRoot",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28HeightRoot.lean"),
         },
     },
