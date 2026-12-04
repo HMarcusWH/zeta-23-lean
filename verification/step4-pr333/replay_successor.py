@@ -57,6 +57,47 @@ M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-m42-m47-actual-frame-attributed": {
+        "owner": "M42-M47-ACTUAL-FRAME",
+        "attributed": True,
+        "expected_file": "M42M47ActualFrameExpected",
+        "expected_parent": "d9f9d395eb6d2353385aa119096407e3290e10ff",
+        "expected_freeze": "95299ce05b181868373b6b9179febf23e38ed4d9",
+        "expected_blob": "5888af58ae6e1137493fc2778fbf4b4f09c19276",
+        "expected_provenance": "M42_M47_ARCHIVE_FRAME_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean":
+                "4b1c8c71be5fdcfcf30638185ba41de6eab1f973",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean":
+                "ec05c73e5f8e0ba231cdef576ee05e134013f50a",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47RowPosTargets.lean":
+                "dfa5e6054556758789579083512cbf5f1d9f34b7",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
+                "d47d87c2fa9939da9add0058929d169e86240fa1",
+        },
+        "roots": {
+            "Filling.Fits.m42_unramified_trace":
+                ("Step4PR333Expected.M42M47ActualFrame.UnramifiedFillingTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean"),
+            "Filling.Fits.m47_good_rank":
+                ("Step4PR333Expected.M42M47ActualFrame.FillingGoodRangeRank",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean"),
+            "Data.m47_actual_row_rank_candidate":
+                ("Step4PR333Expected.M42M47ActualFrame.ActualRowRank",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean"),
+            "Data.m47_actual_positive_row_candidate":
+                ("Step4PR333Expected.M42M47ActualFrame.ActualRowPositive",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_rowdim_supplier_candidate":
+                ("Step4PR333Expected.M42M47ActualFrame.S3RowPositive",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47RowPosTargets.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_rowdim_exact_covolume_supplier_candidate":
+                ("Step4PR333Expected.M42M47ActualFrame.S34PlusRowPositive",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47RowPosTargets.lean"),
+        },
+    },
     "continuation-m42-frame": {
         "owner": "M42",
         "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
@@ -728,6 +769,12 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m42-m47-actual-frame-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean",
+    ),
     "continuation-m42-spectral-trace": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
     ),
@@ -740,6 +787,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m42-m47-actual-frame-attributed"): 6,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,

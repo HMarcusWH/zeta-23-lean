@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m42-m47-actual-frame-attributed", 6, 0),
         ("compact", "continuation-m42-spectral-trace", 7, 0),
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
@@ -203,7 +204,22 @@ def test_research_scope_imports(directory):
     require(not permitted_source(retained, "compact", scope, intake), "M42 requires an authenticated retained source")
     require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M42 retained source")
     require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M42 core leaked into original")
-    return len(cases) + 3
+    actual_scope = "continuation-m42-m47-actual-frame-attributed"
+    for name in ("M42FillingTrace", "M47ActualRowRank", "M47RowPosTargets"):
+        require(permitted_source(prefix + name + ".lean", "compact", actual_scope, intake),
+                f"missing actual-frame source {name}")
+        require(not permitted_source(prefix + name + ".lean", "compact", "original", intake),
+                f"actual-frame source leaked into original scope {name}")
+    for name in ("M42FrameCharge", "M42TraceTests", "M42TraceMean", "M47FrameRank"):
+        require(permitted_source(prefix + name + ".lean", "compact", actual_scope, intake),
+                f"missing exact actual-frame provider {name}")
+    require(not permitted_source(retained, "compact", actual_scope, intake),
+            "actual frame requires an authenticated donor")
+    require(permitted_source(retained, "compact", actual_scope, intake, (retained,)),
+            "approved actual-frame donor")
+    require(not permitted_source(prefix + "M47HilbertCoordinates.lean", "compact", actual_scope, intake),
+            "unrelated coordinate scope leaked into actual-frame scope")
+    return len(cases) + 16
 
 
 def test_stock_lean(lean):
