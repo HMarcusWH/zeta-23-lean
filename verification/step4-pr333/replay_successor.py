@@ -75,6 +75,40 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m47-physical-covariance-attributed': {'owner': 'M47-PHYSICAL-COVARIANCE',
+         'attributed': True,
+         'expected_file': 'M47PhysicalCovarianceExpected',
+         'expected_parent': '3464efd469de1c660b174e3d65869c036ddafc2f',
+         'expected_freeze': '5bbf8f678a8f56d103828c851a22e520966d0852',
+         'expected_blob': '40d5deb2d6c44cc4ab119bb76c1bfa2453c4f114',
+         'expected_provenance': 'M47_ARCHIVE_PHYSICAL_COVARIANCE_SEPARATELY_STATED',
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean': 'fa228db04f3e115c061639a51a041e54ca1d8c00',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '491e29e824358862422db52c0f60f1caaa9b0181',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'acb7325826d97cfa5f895558de472226a012d575'},
+         'roots': {'Data.m47_theta_injective': ('Step4PR333Expected.M47PhysicalCovariance.ThetaInjective',
+                                                'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_lift_map_injective': ('Step4PR333Expected.M47PhysicalCovariance.LiftMapInjective',
+                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_lifted_dim': ('Step4PR333Expected.M47PhysicalCovariance.LiftedDimension',
+                                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_good_commute': ('Step4PR333Expected.M47PhysicalCovariance.GoodProjectorCommutes',
+                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_row_rep_coe': ('Step4PR333Expected.M47PhysicalCovariance.ActualRowAction',
+                                            'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_actual_orbit_maps': ('Step4PR333Expected.M47PhysicalCovariance.ActualOrbitMaps',
+                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_principal_metric_invariant': ('Step4PR333Expected.M47PhysicalCovariance.PrincipalMetricInvariant',
+                                                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_row_metric_invariant': ('Step4PR333Expected.M47PhysicalCovariance.RowMetricInvariant',
+                                                     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_physical_rep_apply': ('Step4PR333Expected.M47PhysicalCovariance.LiftIntertwines',
+                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_physical_unitary': ('Step4PR333Expected.M47PhysicalCovariance.PhysicalUnitary',
+                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_physical_range_covariance': ('Step4PR333Expected.M47PhysicalCovariance.PhysicalRangeCovariance',
+                                                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
+                   'Data.m47_actual_covariance_candidate': ('Step4PR333Expected.M47PhysicalCovariance.ProposedCovarianceReceipt',
+                                                            'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean')}},
     'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
      'attributed': True,
      'expected_file': 'M51PolarExpected',
@@ -1923,6 +1957,7 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m47-physical-covariance-attributed": ("Zeta23Arithmetic/Research/Step4Compression/Continuation/M47HilbertCoordinates.lean",),
     "continuation-m51-polar-attributed": (
         "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
         "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
@@ -2124,6 +2159,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m47-physical-covariance-attributed"): 12,
     ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", GWIN02_SCOPE): 1,
     ("generic", SLACK_SCOPE): 1,

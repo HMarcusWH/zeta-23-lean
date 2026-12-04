@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m47-physical-covariance-attributed", 12, 0),
         ("compact", "continuation-m51-polar-attributed", 3, 0),
         ("compact", "gwin02-root-qualification", 1, 0),
         ("generic", "s34slack-root-qualification", 1, 0),
