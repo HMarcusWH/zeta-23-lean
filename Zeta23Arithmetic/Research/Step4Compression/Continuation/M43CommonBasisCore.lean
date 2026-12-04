@@ -20,10 +20,10 @@ theorem m43_vectors_orthonormal
   rintro ⟨b,v,i⟩ ⟨c,w,k⟩
   by_cases h : (⟨b,i⟩ : Σ b : Fin B.r,Fin (B.m b))=⟨c,k⟩
   · cases h
-    change ⟪B.iso b i (stdOrthonormalBasis ℂ (F (B.rep b)) v),
-      B.iso b i (stdOrthonormalBasis ℂ (F (B.rep b)) w)⟫_ℂ = _
-    rw [(B.iso b i).inner_map_map]
-    rw [orthonormal_iff_ite.mp (stdOrthonormalBasis ℂ (F (B.rep b))).orthonormal]
+    let e : OrthonormalBasis (Fin (m43Dim B b)) ℂ (F (B.rep b)) :=
+      stdOrthonormalBasis ℂ (F (B.rep b))
+    change ⟪B.iso b i (e v), B.iso b i (e w)⟫_ℂ = _
+    rw [(B.iso b i).inner_map_map, orthonormal_iff_ite.mp e.orthonormal]
     simp
   · have hj : B.copies ⟨b,i⟩≠B.copies ⟨c,k⟩ := fun H=>h (B.copies.injective H)
     have hx : m43Vector B ⟨b,v,i⟩ ∈ F (B.copies ⟨b,i⟩) := by exact (B.iso b i _).2
@@ -45,11 +45,15 @@ theorem m43_vectors_span (hspan : (⨆ j,F j)=⊤) :
   let y : F (B.copies ⟨b,i⟩) := ⟨x,hx⟩
   let L : F (B.rep b) →ₗ[ℂ] W := (F (B.copies ⟨b,i⟩)).subtype.comp (B.iso b i).toLinearMap
   let z := (B.iso b i).symm y
-  have he : x=∑ v : Fin (m43Dim B b),
-      (stdOrthonormalBasis ℂ (F (B.rep b))).repr z v • m43Vector B ⟨b,v,i⟩ := by
-    have H := congrArg L ((stdOrthonormalBasis ℂ (F (B.rep b))).sum_repr z)
-    simp only [map_sum,map_smul] at H
-    simpa [L,z,y,m43Vector,m43Copy] using H.symm
+  let e : OrthonormalBasis (Fin (m43Dim B b)) ℂ (F (B.rep b)) :=
+    stdOrthonormalBasis ℂ (F (B.rep b))
+  have hz : L z = x := by simp [L,z,y]
+  have he : x=∑ v : Fin (m43Dim B b), e.repr z v • m43Vector B ⟨b,v,i⟩ := by
+    calc
+      x = L z := hz.symm
+      _ = L (∑ v, e.repr z v • e v) := congrArg L (e.sum_repr z).symm
+      _ = ∑ v, e.repr z v • L (e v) := by simp only [map_sum,map_smul]
+      _ = ∑ v, e.repr z v • m43Vector B ⟨b,v,i⟩ := rfl
   rw [he]
   apply K.sum_mem
   intro v hv
@@ -73,8 +77,12 @@ theorem m43_vector_block_entry (rho : G →* End ℂ W)
     ⟪m43Vector B ⟨b,v,i⟩,rho g (m43Vector B ⟨b,w,i⟩)⟫_ℂ =
       ⟪stdOrthonormalBasis ℂ (F (B.rep b)) v,
         R (B.rep b) g (stdOrthonormalBasis ℂ (F (B.rep b)) w)⟫_ℂ := by
-  rw [←hR]
-  change ⟪B.iso b i _,R (B.copies ⟨b,i⟩) g (B.iso b i _)⟫_ℂ = _
-  rw [←B.equivariant,(B.iso b i).inner_map_map]
+  let e : OrthonormalBasis (Fin (m43Dim B b)) ℂ (F (B.rep b)) :=
+    stdOrthonormalBasis ℂ (F (B.rep b))
+  change ⟪(B.iso b i (e v) : W), rho g (B.iso b i (e w) : W)⟫_ℂ =
+    ⟪e v, R (B.rep b) g (e w)⟫_ℂ
+  rw [←hR (B.copies ⟨b,i⟩) g (B.iso b i (e w))]
+  change ⟪B.iso b i (e v), R (B.copies ⟨b,i⟩) g (B.iso b i (e w))⟫_ℂ = _
+  rw [←B.equivariant b i g (e w), (B.iso b i).inner_map_map]
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

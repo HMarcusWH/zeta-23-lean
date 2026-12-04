@@ -18,8 +18,12 @@ theorem m43_coord_apply (x : W) (i : Fin n) : m43Coord b x i=⟪b i,x⟫_ℂ := 
   simp [m43Coord,Module.Basis.equivFun_apply,OrthonormalBasis.repr_apply_apply]
 
 theorem m43_coord_inner (x y : W) : (∑ i,star (m43Coord b x i)*m43Coord b y i)=⟪x,y⟫_ℂ := by
-  simp_rw [m43_coord_apply,inner_conj_symm]
-  exact b.sum_inner_mul_inner x y
+  calc
+    _ = ∑ i, ⟪x, b i⟫_ℂ * ⟪b i, y⟫_ℂ := by
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [m43_coord_apply, ← starRingEnd_apply, inner_conj_symm]
+    _ = _ := b.sum_inner_mul_inner x y
 
 theorem m43_coord_norm (x : W) : ∑ i,‖m43Coord b x i‖^2=‖x‖^2 := by
   simp_rw [m43_coord_apply]
@@ -31,8 +35,10 @@ theorem m43_matrix_entry (T : End ℂ W) (i j : Fin n) :
 
 theorem m43_matrix_action (T : End ℂ W) (x : W) :
     (m43Matrix b T).mulVecLin (m43Coord b x)=m43Coord b (T x) := by
-  simpa [m43Matrix,m43Coord,Module.Basis.equivFun_apply,Matrix.mulVecLin_apply] using
-    LinearMap.toMatrix_mulVec_repr b.toBasis b.toBasis T x
+  change (T.toMatrix b.toBasis b.toBasis).mulVecLin (b.toBasis.equivFun x) =
+    b.toBasis.equivFun (T x)
+  rw [Matrix.mulVecLin_apply, Module.Basis.equivFun_apply, Module.Basis.equivFun_apply]
+  exact LinearMap.toMatrix_mulVec_repr b.toBasis b.toBasis T x
 
 theorem m43_matrix_mul (S T : End ℂ W) :
     m43Matrix b (S*T)=m43Matrix b S*m43Matrix b T := by
@@ -77,8 +83,9 @@ theorem m43_matrix_projection (F : Submodule ℂ W) :
   refine ⟨?_,?_,?_⟩
   · ext i j
     simp only [Matrix.conjTranspose_apply,m43_matrix_entry]
-    rw [inner_conj_symm]
-    exact F.inner_starProjection_left_eq_right _ _
+    change (starRingEnd ℂ) ⟪b j, F.starProjection (b i)⟫_ℂ =
+      ⟪b i, F.starProjection (b j)⟫_ℂ
+    rw [inner_conj_symm, F.inner_starProjection_left_eq_right]
   · rw [←m43_matrix_mul]
     congr 1
     ext x
@@ -92,8 +99,7 @@ theorem m43_matrix_projection (F : Submodule ℂ W) :
     · rintro ⟨z,hz,rfl⟩
       refine ⟨m43Coord b z,?_⟩
       rw [m43_matrix_action]
-      congr 1
-      exact F.starProjection_eq_self_iff.mpr hz
+      exact congrArg (fun w : W => m43Coord b w) (F.starProjection_eq_self_iff.mpr hz)
 
 /-- The actual matrix of an invariant copy projection is its basis mask. -/
 theorem m43_matrix_mask (F : Submodule ℂ W) (I : Finset (Fin n))
@@ -157,7 +163,7 @@ theorem m43_matrix_inequivalent {G0 : Type} [Group G0]
   apply (m43Coord b).injective
   simp only [LinearEquiv.trans_apply,LinearEquiv.apply_symm_apply]
   rw [←m43_matrix_action a (sig g),←m43_matrix_action b (rho g)]
-  exact (hL g (m43Coord a x)).symm
+  simpa only [LinearEquiv.apply_symm_apply] using (hL g (m43Coord a x)).symm
 
 /-- Exact spectral formula in a single orthonormal eigenbasis. -/
 theorem m43_matrix_eigen_diagonal (A : End ℂ W) (v : Fin n → ℝ)
@@ -174,13 +180,12 @@ theorem m43_diagonal_energy (A : End ℂ W) (v : Fin n → ℝ)
   have h := m43_matrix_action b A x
   rw [m43_matrix_eigen_diagonal b A v hA] at h
   have hi (i : Fin n) : m43Coord b (A x) i=(v i:ℂ)*m43Coord b x i := by
-    simpa [Matrix.mulVecLin_apply,Matrix.diagonal_mulVec] using (congrFun h i).symm
+    simpa only [Matrix.mulVecLin_apply, Matrix.mulVec_diagonal] using (congrFun h i).symm
   rw [←m43_coord_inner b (A x) x,Complex.re_sum]
   apply Finset.sum_congr rfl
   intro i hi'
-  rw [hi,star_mul,Complex.star_def,Complex.conj_ofReal]
-  rw [show star (m43Coord b x i)*(v i:ℂ)*m43Coord b x i =
-      (v i:ℂ)*(star (m43Coord b x i)*m43Coord b x i) by ring]
-  simp [Complex.re_ofReal_mul,Complex.mul_conj,Complex.sq_norm]
+  simp only [hi, star_mul, Complex.star_def, Complex.conj_ofReal]
+  rw [mul_comm ((starRingEnd ℂ) (m43Coord b x i)) (v i : ℂ), mul_assoc,
+    Complex.re_ofReal_mul, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

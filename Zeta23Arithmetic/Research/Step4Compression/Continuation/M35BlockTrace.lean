@@ -66,12 +66,16 @@ theorem m35_repeated_count (r D : ℕ) (d m : Fin r → ℕ)
       ∑ b,(d b:ℝ)*(Finset.univ.filter (fun i : Fin (m b)=>theta b i<mu)).card := by
   classical
   let bad (b : Fin r) (i : Fin (m b)) : Prop := theta b i<mu
+  let restrictLabels :
+      {a : (Σ b : Fin r,Fin (d b) × Fin (m b)) // bad a.1 a.2.2} ≃
+        (Σ b : Fin r,Fin (d b) × {i : Fin (m b) // bad b i}) :=
+    { toFun := fun a => ⟨a.1.1, a.1.2.1, ⟨a.1.2.2, a.2⟩⟩
+      invFun := fun a => ⟨⟨a.1, a.2.1, a.2.2.1⟩, a.2.2.2⟩
+      left_inv := by rintro ⟨⟨b, v, i⟩, hi⟩; rfl
+      right_inv := by rintro ⟨b, v, i, hi⟩; rfl }
   let E : {j : Fin D // bad (e.symm j).1 (e.symm j).2.2} ≃
       (Σ b : Fin r,Fin (d b) × {i : Fin (m b) // bad b i}) :=
-    { toFun := fun j=>⟨(e.symm j.1).1,((e.symm j.1).2.1,⟨(e.symm j.1).2.2,j.2⟩)⟩
-      invFun := fun z=>⟨e ⟨z.1,(z.2.1,z.2.2.1)⟩,by simpa using z.2.2.2⟩
-      left_inv := by intro j; apply Subtype.ext; simp
-      right_inv := by rintro ⟨b,v,i,hi⟩; simp }
+    e.symm.subtypeEquivOfSubtype.trans restrictLabels
   have h := Fintype.card_congr E
   simp only [Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin,Fintype.card_subtype] at h
   exact_mod_cast h
@@ -81,7 +85,7 @@ at the threshold out of the bad set. -/
 theorem m35_threshold_equiv (c d dim theta : ℝ) (hd : 0<d) (h : 0<dim) :
     dim*theta<dim*c/(4*d) ↔ theta<c/(4*d) := by
   rw [show dim*c/(4*d)=dim*(c/(4*d)) by ring]
-  exact mul_lt_mul_left h
+  exact mul_lt_mul_iff_right₀ h
 
 /-- The M28 quartic defect pays the registered quadratic defect. -/
 theorem m35_quartic_to_quadratic (b d : ℝ) (hb : 1000≤b) (hd : 0≤d) :

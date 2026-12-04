@@ -1,5 +1,6 @@
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M35InvariantSplit
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-! Interfaces for the M43 eigencopy and equivalence-class constructions. -/
 

@@ -115,7 +115,7 @@ theorem m43_restricted_irreducible (rho : G →* End ℂ W) (F : Submodule ℂ W
     simp [K,Submodule.comap_map_eq_of_injective F.subtype_injective]
   rcases hF.2.2 K hKF hK with h|h
   · left
-    rw [←he,h,Submodule.comap_bot_of_injective F.subtype_injective]
+    rw [←he,h,Submodule.comap_bot, Submodule.ker_subtype]
   · right
     rw [←he,h]
     ext x; simp
