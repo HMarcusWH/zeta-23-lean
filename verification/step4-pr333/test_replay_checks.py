@@ -80,6 +80,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m53-m54-core", 17, 0),
         ("generic", "continuation-m55-finite", 12, 0),
         ("generic", "continuation-st27-retained", 3, 0),
+        ("generic", "continuation-rh2-continuum-center", 1, 0),
         ("native", "continuation-st2-st3-sawtooth", 2, 0),
         ("native", "continuation-st2-st3-floor", 2, 0),
         ("generic", "continuation-m30-metric", 4, 0),

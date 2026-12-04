@@ -56,7 +56,28 @@ M26_EXPECTED_OLD_BLOB = "07b8c1ce9d11d609257afbdd35854d03ed720147"
 M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
+REPLAY_LAKEFILE_SHA256 = {
+    "host": "d25733c0d58c0bf748e4205e1f1353ac690d6d85cecac434d0da4af76f91a001",
+    "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
+}
 RESEARCH_INTAKES = {
+    "continuation-rh2-continuum-center": {
+        "owner": "RH2",
+        "expected_parent": "d9f9d395eb6d2353385aa119096407e3290e10ff",
+        "expected_freeze": "58f40daa8b1fb395443f42eb51772ad63a755564",
+        "expected_file": "RationalCutoffContinuumExpected",
+        "expected_blob": "8f0929999439361143a41c052e489eea9ce24fd0",
+        "expected_provenance": "RH2_SECTION_3_INDEPENDENT_CONTINUUM_CENTER_STATEMENT",
+        "source_blobs": {
+            "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffContinuum.lean":
+                "82460ea9706b832c4877a085c97a2871176849fa",
+        },
+        "roots": {
+            "Zeta23.Step4Compression.Native.DirectSampling.rh2_continuum_center_exchange":
+                ("RationalCutoffContinuumExpected.ContinuumExchange",
+                 "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffContinuum.lean"),
+        },
+    },
     "continuation-m42-frame": {
         "owner": "M42",
         "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
@@ -740,6 +761,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("generic", "continuation-rh2-continuum-center"): 1,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
@@ -1002,6 +1024,24 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
     return roots, fragments, targets
 
 
+def direct_elaboration_profile(epoch, lakefile):
+    """Apply the finite resource settings from the exact Lake configuration."""
+    require(epoch in COMPACT_EPOCHS or epoch in {"generic", "native"}, "unknown compiler epoch")
+    profile = "compact" if epoch in COMPACT_EPOCHS else "host"
+    digest = hashlib.sha256(lakefile).hexdigest()
+    require(digest == REPLAY_LAKEFILE_SHA256[profile], f"unexpected replay Lake configuration for {profile}")
+    stack = ["--tstack=400000"] if profile == "compact" else []
+    package = [*stack, "-DmaxHeartbeats=800000"]
+    arithmetic = [*stack, "-DmaxHeartbeats=4000000"] if profile == "compact" else package
+    return {"lakefile_sha256": digest, "package": package, "arithmetic": arithmetic}
+
+
+def direct_elaboration_args(path, profile):
+    # Standalone expected fixtures receive the package budget.
+    arithmetic = path == "Zeta23Arithmetic.lean" or path.startswith("Zeta23Arithmetic/")
+    return profile["arithmetic"] if arithmetic else profile["package"]
+
+
 def tracked_inventory(stage):
     return {
         p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -1110,10 +1150,12 @@ def main():
         shared_sources[path] = provider["source_blobs"][path]
     retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
+    elaboration = direct_elaboration_profile(epoch, (stage / "lakefile.toml").read_bytes())
     context = {
         "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
         "expected_source_freeze": freeze,
         "expected_type_sources": {name: expected_sources[name] for name in expected_files},
+        "direct_elaboration_resources": elaboration,
     }
     if contract_successor is not None:
         context["contract_successor"] = contract_successor
@@ -1182,7 +1224,8 @@ def main():
                 return False
         obj = stage / ".lake/build/lib/lean" / pathlib.Path(path).with_suffix(".olean")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        finished[path] = logrun(["lake", "env", "lean", "-o", str(obj), path], "module-" + module(path))
+        args = direct_elaboration_args(path, elaboration)
+        finished[path] = logrun(["lake", "env", "lean", *args, "-o", str(obj), path], "module-" + module(path))
         return finished[path]
 
     expected_status = {name: compile_one(expected_stage_path(name)) for name in expected_files}
