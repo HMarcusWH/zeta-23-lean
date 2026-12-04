@@ -70,6 +70,27 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m33-ordered-triangle-attributed", 3, 0),
+        ("compact", "continuation-m34-local-letters-attributed", 7, 0),
+        ("compact", "continuation-m35-metric-core-attributed", 7, 0),
+        ("compact", "continuation-m42-actual-trace-attributed", 3, 0),
+        ("compact", "continuation-m42-m35-petersson-attributed", 1, 0),
+        ("compact", "continuation-m42-m47-actual-frame-attributed", 6, 0),
+        ("compact", "continuation-m42-m47-direct-s3-attributed", 13, 0),
+        ("compact", "continuation-m48-actual-prefix", 1, 0),
+        ("compact", "continuation-m48-m49-tagged-handoff", 14, 0),
+        ("compact", "continuation-m49-fixed-height", 16, 0),
+        ("compact", "continuation-m53-actual-completion", 3, 0),
+        ("compact", "continuation-m53-tagged-handoff", 4, 0),
+        ("compact", "continuation-m54-actual-scales", 4, 0),
+        ("compact", "continuation-m54-sharp-handoff", 5, 0),
+        ("compact", "continuation-m54-sharp-period", 1, 0),
+        ("compact", "continuation-m55-end-period-attributed", 2, 0),
+        ("compact", "continuation-m55-full-actual-attributed", 17, 0),
+        ("generic", "continuation-rh2-continuum-center", 1, 0),
+        ("generic", "continuation-rh2-rational-centering", 3, 0),
+        ("generic", "continuation-st28-height-root", 1, 0),
+        ("generic", "continuation-st31-weyl-denominator", 2, 0),
         ("compact", "continuation-m42-spectral-trace", 7, 0),
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
@@ -203,7 +224,226 @@ def test_research_scope_imports(directory):
     require(not permitted_source(retained, "compact", scope, intake), "M42 requires an authenticated retained source")
     require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M42 retained source")
     require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M42 core leaked into original")
-    return len(cases) + 3
+    actual_scope = "continuation-m42-m47-actual-frame-attributed"
+    for name in ("M42FillingTrace", "M47ActualRowRank", "M47RowPosTargets"):
+        require(permitted_source(prefix + name + ".lean", "compact", actual_scope, intake),
+                f"missing actual-frame source {name}")
+        require(not permitted_source(prefix + name + ".lean", "compact", "original", intake),
+                f"actual-frame source leaked into original scope {name}")
+    for name in ("M42FrameCharge", "M42TraceTests", "M42TraceMean", "M47FrameRank"):
+        require(permitted_source(prefix + name + ".lean", "compact", actual_scope, intake),
+                f"missing exact actual-frame provider {name}")
+    require(not permitted_source(retained, "compact", actual_scope, intake),
+            "actual frame requires an authenticated donor")
+    require(permitted_source(retained, "compact", actual_scope, intake, (retained,)),
+            "approved actual-frame donor")
+    require(not permitted_source(prefix + "M47HilbertCoordinates.lean", "compact", actual_scope, intake),
+            "unrelated coordinate scope leaked into actual-frame scope")
+    data_scope = "continuation-m42-actual-trace-attributed"
+    direct_scope = "continuation-m42-m47-direct-s3-attributed"
+    trace = prefix + "M42ActualTrace.lean"
+    require(permitted_source(trace, "compact", data_scope, intake), "actual trace replay source")
+    require(permitted_source(trace, "compact", direct_scope, intake), "one-way trace dependency")
+    require(not permitted_source(trace, "compact", actual_scope, intake), "trace leaked to frame scope")
+    for name in ("M42SpectralHalf", "M47DirectSpectral", "M47DirectEnough"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", direct_scope, intake), f"missing direct receiver {name}")
+        require(not permitted_source(path, "compact", data_scope, intake), f"downstream receiver leaked {name}")
+    for scope in (data_scope, direct_scope):
+        for name in ("M24DyadGeometry", "M24SourceRankTransport"):
+            path = prefix + name + ".lean"
+            require(not permitted_source(path, "compact", scope, intake), f"unauthenticated donor {name}")
+            require(permitted_source(path, "compact", scope, intake, (path,)), f"authenticated donor {name}")
+    m55_scope = "continuation-m55-end-period-attributed"
+    m55_candidate = prefix + "M55EndPeriodSet.lean"
+    m55_shared = prefix + "M55FiniteEvaluationCore.lean"
+    require(permitted_source(m55_candidate, "compact", m55_scope, intake), "M55 actual source rejected")
+    require(permitted_source(m55_shared, "compact", m55_scope, intake), "M55 generic prerequisite rejected")
+    require(not permitted_source(m55_candidate, "generic", "continuation-m55-finite", intake),
+            "M55 attributed source leaked into the generic scope")
+    require(not permitted_source(retained, "compact", m55_scope, intake, (retained,)),
+            "Unrelated retained source leaked into the M55 scope")
+    m55_full_scope = "continuation-m55-full-actual-attributed"
+    require(permitted_source(m55_candidate, "compact", m55_full_scope, intake),
+            "M55 full trace rejected the retained end-period result")
+    require(permitted_source(m55_shared, "compact", m55_full_scope, intake),
+            "M55 full trace rejected the generic evaluation result")
+    require(permitted_source(prefix + "M54DualPriceCore.lean", "compact", m55_full_scope, intake),
+            "M55 full trace rejected the generic dual price result")
+    m55_trace = prefix + "M55UniversalEndTrace.lean"
+    require(permitted_source(m55_trace, "compact", m55_full_scope, intake), "M55 full trace source rejected")
+    require(not permitted_source(m55_trace, "compact", m55_scope, intake),
+            "M55 full trace leaked into the end-period diagnostic")
+    require(not permitted_source(m55_trace, "compact", "original", intake),
+            "M55 full trace leaked into the original scope")
+    retained = prefix + "M25ScalePrice.lean"
+    scope = "continuation-m49-fixed-height"
+    require(not permitted_source(retained, "compact", scope, intake), "M49 requires an authenticated retained source")
+    require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M49 retained source")
+    require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M49 core leaked into original")
+    m53_scope = "continuation-m53-actual-completion"
+    for name in ("M49FixedCompletion", "M49FixedCompletionData", "M49HeightReceipts", "M53PeriodCore"):
+        shared = prefix + name + ".lean"
+        require(permitted_source(shared, "compact", m53_scope, intake), f"M53 shared module {name}")
+    for name in ("M53PriceCore", "M42FrameCharge"):
+        require(not permitted_source(prefix + name + ".lean", "compact", m53_scope, intake),
+                f"unrelated candidate leaked into M53: {name}")
+    require(not permitted_source(prefix + "M53ActualPeriodComplement.lean", "compact", "original", intake),
+            "M53 actual source must stay in its attributed scope")
+    require(not permitted_source(retained, "compact", m53_scope, intake),
+            "M53 requires an authenticated scale-price source")
+    require(permitted_source(retained, "compact", m53_scope, intake, (retained,)),
+            "approved M53 retained scale-price source")
+    tagged_scope = "continuation-m48-m49-tagged-handoff"
+    for name in ("M48TaggedBasis", "M48TaggedBasisData", "M49Budget",
+                 "M49FixedCompletion", "M49FixedCompletionData", "M49HeightReceipts"):
+        require(permitted_source(prefix + name + ".lean", "compact", tagged_scope, intake),
+                f"tagged handoff shared source {name}")
+    for name in ("M47TraceRank", "M42FrameCharge", "M24AttributedShortNormalization"):
+        require(not permitted_source(prefix + name + ".lean", "compact", tagged_scope, intake),
+                f"unrelated source leaked into tagged handoff: {name}")
+    for other_scope in ("original", "continuation-m49-fixed-height", "continuation-m48-tagged"):
+        require(not permitted_source(prefix + "M49TaggedCore.lean", "compact", other_scope, intake),
+                f"tagged handoff source leaked into {other_scope}")
+    require(not permitted_source(retained, "compact", tagged_scope, intake),
+            "tagged handoff requires the authenticated scale-price source")
+    require(permitted_source(retained, "compact", tagged_scope, intake, (retained,)),
+            "approved tagged handoff scale-price source")
+    handoff_scope = "continuation-m53-tagged-handoff"
+    shared_handoff = (
+        "M48ShortWitnessData",
+        "M48StrongPrefixData",
+        "M48TaggedBasisData",
+        "M49Budget",
+        "M49FixedCompletion",
+        "M49FixedCompletionData",
+        "M49HeightReceipts",
+        "M49HeightScale",
+        "M49TaggedCore",
+        "M49TaggedReceiptData",
+        "M53ActualPeriodComplement",
+        "M53EmptyCompletion",
+        "M53PeriodCore",
+        "M53PriceCore",
+    )
+    for name in shared_handoff:
+        require(permitted_source(prefix + name + ".lean", "compact", handoff_scope, intake),
+                f"M53 handoff shared source {name}")
+    for name in ("M48ShortWitness", "M48StrongPrefix", "M47TraceRank", "M24AttributedShortNormalization"):
+        require(not permitted_source(prefix + name + ".lean", "compact", handoff_scope, intake),
+                f"unrelated source leaked into M53 handoff: {name}")
+    for other_scope in ("original", "continuation-m53-actual-completion", "continuation-m48-m49-tagged-handoff"):
+        require(not permitted_source(prefix + "M53Handoff.lean", "compact", other_scope, intake),
+                f"M53 handoff source leaked into {other_scope}")
+    require(not permitted_source(retained, "compact", handoff_scope, intake),
+            "M53 handoff requires the authenticated scale-price source")
+    require(permitted_source(retained, "compact", handoff_scope, intake, (retained,)),
+            "approved M53 handoff scale-price source")
+    m54_scope = "continuation-m54-actual-scales"
+    for name in ("M49FixedCompletion", "M49FixedCompletionData", "M53PriceCore", "M54DualPriceCore"):
+        require(permitted_source(prefix + name + ".lean", "compact", m54_scope, intake),
+                f"M54 shared module {name}")
+    require(not permitted_source(prefix + "M54ActualScales.lean", "compact", "original", intake),
+            "M54 actual source must stay in its attributed scope")
+    for name in ("M49HeightReceipts", "M53PeriodCore", "M42FrameCharge"):
+        require(not permitted_source(prefix + name + ".lean", "compact", m54_scope, intake),
+                f"unrelated candidate leaked into M54: {name}")
+    require(not permitted_source(retained, "compact", m54_scope, intake, (retained,)),
+            "M54 first-scale scope must not claim a retained scale-price exception")
+    m54_sharp_scope = "continuation-m54-sharp-period"
+    for name in ('M49FixedCompletion', 'M49FixedCompletionData', 'M53PeriodCore', 'M53PriceCore', 'M54DualPriceCore', 'M54ActualScales'):
+        require(permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
+                f"M54 sharp shared module {name}")
+    require(not permitted_source(prefix + "M54ActualPeriodSelfTest.lean", "compact", "original", intake),
+            "M54 sharp source requires its attributed diagnostic scope")
+    for name in ("M49HeightReceipts", "M42FrameCharge"):
+        require(not permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
+                f"M54 period scope excludes unrelated completion proof {name}")
+    m54_sharp_scope = "continuation-m54-sharp-handoff"
+    for name in ('M49FixedCompletion', 'M49FixedCompletionData', 'M53PeriodCore', 'M53PriceCore', 'M54DualPriceCore', 'M54ActualScales', 'M49HeightReceipts', 'M53EmptyCompletion', 'M54ActualPeriodSelfTest'):
+        require(permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
+                f"M54 sharp shared module {name}")
+    require(not permitted_source(prefix + "M54SharpHandoff.lean", "compact", "original", intake),
+            "M54 sharp source requires its attributed diagnostic scope")
+    for name in ("M25ScalePrice", "M25SchurPrice"):
+        source = prefix + name + ".lean"
+        require(not permitted_source(source, "compact", m54_sharp_scope, intake),
+                f"M54 requires exact retained source for {name}")
+        require(permitted_source(source, "compact", m54_sharp_scope, intake, (source,)),
+                f"M54 approved retained source {name}")
+    actual_prefix = "continuation-m48-actual-prefix"
+    providers = (
+        "M42ActualTrace",
+        "M42FillingTrace",
+        "M42FrameCharge",
+        "M42TraceMean",
+        "M42TraceTests",
+        "M47ActualRowRank",
+        "M47DirectEnough",
+        "M47FrameRank",
+        "M47TraceRank",
+        "M48ShortWitness",
+        "M48ShortWitnessData",
+        "M48StrongPrefix",
+        "M48StrongPrefixData",
+        "M48TaggedBasis",
+        "M48TaggedBasisData",
+    )
+    for name in providers:
+        require(permitted_source(prefix + name + ".lean", "compact", actual_prefix, intake),
+                f"missing exact M48 actual-prefix provider {name}")
+    for name in ("M47DirectSpectral", "M49TaggedCore", "M24AttributedShortNormalization"):
+        require(not permitted_source(prefix + name + ".lean", "compact", actual_prefix, intake),
+                f"unrelated source leaked into actual-prefix scope: {name}")
+    for other in ("original", "continuation-m48-m49-tagged-handoff", "continuation-m42-m47-direct-s3-attributed"):
+        require(not permitted_source(prefix + "M48ActualPrefix.lean", "compact", other, intake),
+                f"actual-prefix source leaked into {other}")
+    for name in ("M24DyadGeometry", "M24SourceRankTransport"):
+        path = prefix + name + ".lean"
+        require(not permitted_source(path, "compact", actual_prefix, intake),
+                f"actual-prefix source needs its exact donor pin: {name}")
+        require(permitted_source(path, "compact", actual_prefix, intake, (path,)),
+                f"missing authenticated actual-prefix donor {name}")
+    petersson_scope = "continuation-m42-m35-petersson-attributed"
+    for name in ("M35PeterssonReceipt", "M42M35Bridge"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", petersson_scope, intake), f"missing bridge source {name}")
+        require(not permitted_source(path, "compact", direct_scope, intake), f"Petersson bridge leaked {name}")
+    require(permitted_source(prefix + "M42SpectralHalf.lean", "compact", petersson_scope, intake),
+            "missing exact prior half-spectrum receipt")
+    require(not permitted_source(prefix + "M47DirectSpectral.lean", "compact", petersson_scope, intake),
+            "unrelated M47 receiver leaked into Petersson scope")
+    path = prefix + "M24SourceRankTransport.lean"
+    require(not permitted_source(path, "compact", petersson_scope, intake), "unauthenticated ramification donor")
+    require(permitted_source(path, "compact", petersson_scope, intake, (path,)), "authenticated ramification donor")
+    triangle_scope = "continuation-m33-ordered-triangle-attributed"
+    for name in ("M33TriangleOrderedDefs", "M33TriangleOrdered"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", triangle_scope, intake), f"missing M33 triangle source {name}")
+        require(not permitted_source(path, "compact", "original", intake), f"M33 triangle leaked {name}")
+    require(not permitted_source(prefix + "M35InvariantSplit.lean", "compact", triangle_scope, intake),
+            "unrelated isotypic geometry in first-arrow triangle scope")
+    metric_scope = "continuation-m35-metric-core-attributed"
+    for name in ("M35MetricCoreDefs", "M35MetricCore"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", metric_scope, intake), f"missing M35 conditional metric {name}")
+        require(not permitted_source(path, "compact", "original", intake), f"M35 metric leaked {name}")
+    require(permitted_source(prefix + "M33TriangleOrderedDefs.lean", "compact", metric_scope, intake),
+            "missing exact M33 ordered Gram definition")
+    require(not permitted_source(prefix + "M33TriangleOrdered.lean", "compact", metric_scope, intake),
+            "M33 ordered triangle proofs leaked into M35 metric scope")
+    local_letters_scope = "continuation-m34-local-letters-attributed"
+    for name in ("M34LocalLettersDefs", "M34LocalLetters"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", local_letters_scope, intake),
+                f"missing M34 local alphabet source {name}")
+        require(not permitted_source(path, "compact", "original", intake), f"M34 local alphabet leaked {name}")
+    for name in ("M33M34WalkWordsDefs", "M33WalkMajorant", "M34WordCode"):
+        require(permitted_source(prefix + name + ".lean", "compact", local_letters_scope, intake),
+                f"missing exact prior word normalization provider {name}")
+    require(not permitted_source(prefix + "M35MetricCore.lean", "compact", local_letters_scope, intake),
+            "unrelated M35 metric proofs leaked into M34 local alphabet")
+    return len(cases) + 176
 
 
 def test_stock_lean(lean):
