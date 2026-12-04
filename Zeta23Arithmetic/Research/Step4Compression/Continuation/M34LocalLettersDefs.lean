@@ -13,6 +13,9 @@ variable {E n : Type} [Field E] [NumberField E] [Fintype n] (w : FinPlace E)
 
 abbrev M34LocalLetter := Bool × (n → ResField w)
 
+-- Retained adelic finiteness supplies the concrete cardinality enumeration.
+def m34ResidueFintype : Fintype (ResField w) := Fintype.ofFinite _
+
 /-- True: index-q descent. False: index-q ascent. Zero vector is a dummy
 letter, included in the counting bound; no nonzero generator is omitted. -/
 def m34LocalStep (a : M34LocalLetter (n:=n) w) : GL n (LocField w) :=

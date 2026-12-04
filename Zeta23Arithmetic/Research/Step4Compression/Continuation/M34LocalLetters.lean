@@ -9,14 +9,18 @@ noncomputable section
 attribute [local instance] Classical.propDecidable
 open Matrix NumberField Module GeneralLinearGroup Valued
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
+attribute [local instance] m34ResidueFintype
 variable {E n : Type} [Field E] [NumberField E] [Fintype n] (w : FinPlace E)
 
 lemma m34_local_letter_card : Fintype.card (M34LocalLetter (n:=n) w) =
-    2 * (Fintype.card (ResField w))^(Fintype.card n) := by simp [M34LocalLetter]
+    2 * (Fintype.card (ResField w))^(Fintype.card n) := by
+  simp only [M34LocalLetter, Fintype.card_prod, Fintype.card_bool, Fintype.card_fun]
 
 lemma m34_transpose_mem_Kw (g : GL n (LocField w)) :
     transposeGL g ∈ Kw n w ↔ g ∈ Kw n w := by
-  simp [mem_intGL,transposeGL,forall_comm]
+  have h := invTransposeGL_mem_intGL (O := (LocInt w).1) (g⁻¹)
+  change transposeGL ((g⁻¹)⁻¹) ∈ Kw n w ↔ g⁻¹ ∈ Kw n w at h
+  simpa only [inv_inv, inv_mem_iff] using h
 
 lemma m34_transpose_mul_inv (g h : GL n (LocField w)) :
     transposeGL (g*h⁻¹) = (transposeGL h)⁻¹*transposeGL g := by
@@ -53,7 +57,7 @@ theorem m34_signed_step_rep (b : Bool) (g : GL n (LocField w))
     have he : residueKer (g⁻¹.1) = residueKer a.1 := (basicCosetRep_spec U).2.symm
     have hk := (mul_inv_mem_Kw_iff hd ha).mpr he
     refine ⟨(false,v),rfl,?_⟩
-    simpa [m34LocalStep,hv,hvU,a,mul_inv_rev] using (inv_mem hk)
+    simpa [m34LocalStep,hv,hvU,a,_root_.mul_inv_rev] using (inv_mem hk)
   | true =>
     have hd : g ∈ basicDoubleCoset n w 1 := by simpa [m34SignedStep] using hg
     have ht := transposeGL_mem_basicDoubleCoset.mpr hd
@@ -80,7 +84,7 @@ lemma m34_signed_step_left (b : Bool) (k g : GL n (LocField w))
     simpa [m34SignedStep] using mul_mul_mem_basicDoubleCoset hd hk (one_mem (Kw n w))
   | false =>
     have hd : g⁻¹ ∈ basicDoubleCoset n w 1 := by simpa [m34SignedStep] using hg
-    simpa [m34SignedStep,mul_inv_rev] using
+    simpa [m34SignedStep,_root_.mul_inv_rev] using
       mul_mul_mem_basicDoubleCoset hd (one_mem (Kw n w)) (inv_mem hk)
 
 /-- Local elementary steps normalized into the fixed finite alphabet,
