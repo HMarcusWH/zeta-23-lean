@@ -71,6 +71,7 @@ def test_scope_denominators(directory):
     registry = read("CONTRACTS")
     expected = (
         ("compact", "continuation-m42-spectral-trace", 7, 0),
+        ("compact", "continuation-m51-polar-attributed", 3, 0),
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
         ("compact", "continuation-m42-normalized-trace-attributed", 1, 0),
