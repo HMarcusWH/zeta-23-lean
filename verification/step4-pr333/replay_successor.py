@@ -356,9 +356,12 @@ RESEARCH_INTAKES = {
      'expected_freeze': 'a001443ff0ef9b5d6dc95844b4027717a4aa7a18',
      'expected_parent': '1bad3e9c742763453923736639960ae9b6355b24',
      'expected_blob': 'c370e894939fa3266453573ca33f21b56c989346',
+     'expected_notation_scope_repair': {'parent': 'a10824fcc869687a78470aaa0ce857a64f3dbd18',
+                                        'freeze': '1ca670520c7782f6d76e8bf5401ede2d5b7f7283',
+                                        'blob': 'ea1f8e34ac020b20249fb556cb937908f50977f5'},
      'expected_provenance': 'M28_ARCHIVED_SEPARATE_EXPECTED_STATEMENTS',
-     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28CoverageDefinitions.lean': '08744b1001a489488edf229abc27a7caca9208e6',
-                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '2fffb878afcd671971b6c0c6bb39692e9a027456',
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28CoverageDefinitions.lean': 'ec1cc7147dc0c3e84735f6b286077ea6ba1babb4',
+                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '2753fc738cf092820156b39f4b7ea61d044f2fa8',
                       'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean': '30658ed4381ba53438d152805b121a7c3fcd2f83'},
      'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_direct_of_half': ('Step4PR333Expected.ContinuationM28.DirectOfHalf',
                                                                                               'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean'),
@@ -3274,6 +3277,10 @@ def authenticate_research_intake(head, record):
             ),
             ("M35-ACTUAL-ORBIT-AVERAGE", "M35ActualOrbitAverageExpected"): (
                 b"open scoped InnerProductSpace BigOperators\n",
+                b"open scoped Fint\n",
+            ),
+            ("M28-SOURCE", "M28Expected"): (
+                b"open scoped Matrix ComplexOrder BigOperators\n",
                 b"open scoped Fint\n",
             ),
         }.get((owner, record["expected_file"]))
