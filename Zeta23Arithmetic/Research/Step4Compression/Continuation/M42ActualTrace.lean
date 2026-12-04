@@ -84,7 +84,7 @@ lemma m42_actual_range_loss (s : D.G) :
   have hdim := B.finrank_range_add_finrank_ker
   have hdim' : (finrank ℂ B.range:ℝ)+finrank ℂ B.ker=finrank ℂ D.Column := by exact_mod_cast hdim
   change (finrank ℂ D.Column:ℝ)-finrank ℂ ((⊥ : Submodule ℂ D.rows).comap B)-_≤_ at hr
-  simp only [←LinearMap.ker,bot_sup_eq,Submodule.finrank_bot,Nat.cast_zero,sub_zero] at hr
+  simp only [←LinearMap.ker,bot_sup_eq,finrank_bot,Nat.cast_zero,sub_zero] at hr
   have hb : 1000≤D.b := D.le_of_hasLogBound
   have hf : (D.f:ℝ)≤D.b/1000 := D.le_of_hasLogBound
   have hN : D.b^9≤(D.N:ℝ)-1 := le_sub_iff_add_le.mpr D.le_of_hasLogBound

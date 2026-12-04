@@ -75,6 +75,20 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
+     'attributed': True,
+     'expected_file': 'M51PolarExpected',
+     'expected_freeze': 'bcd136f128503ff26f818232fa2d4d323c538334',
+     'expected_parent': 'd9f9d395eb6d2353385aa119096407e3290e10ff',
+     'expected_blob': '2e72051fe875785f7ee8f8c5769fa71b432ccffc',
+     'expected_provenance': 'M51_SECTIONS_2_4_AND_ORIGINAL_GWIN06_EXPECTED_STATEMENT',
+     'source_blobs': {'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean': 'd1e2dbec6a94f9a41631a21de43517b826def0ce'},
+     'roots': {'Zeta23.Step4Compression.Analytic.GWIN.m51_fixed_polar_moments': ('Step4PR333Expected.M51Polar.CommonRadius',
+                                                                                 'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean'),
+               'Zeta23.Step4Compression.Analytic.GWIN.m51_linear_window_of_polar': ('Step4PR333Expected.M51Polar.LinearWindow',
+                                                                                    'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean'),
+               'Zeta23.Step4Compression.Analytic.GWIN.m51_original_signed_window': ('Step4PR333Expected.M51Polar.GWIN06',
+                                                                                    'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean')}},
     "continuation-m35-block-trace": {
         "owner": "M35-BLOCK-TRACE",
         "expected_file": "M35BlockTraceExpected",
@@ -241,7 +255,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M43_ARCHIVED_EIGENCOPY_STATEMENTS_SEPARATELY_FROZEN",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenGroupingDefs.lean":
-                "0a7cbc4172ea8569863cf6f4160f8904a466ef64",
+                "7efe50e5d29441e87bdd5216e74105bc87d3070e",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenCopies.lean":
                 "468eb0721ec8fa56b0bc1af024b35fabdaaa0d9a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43Intertwiners.lean":
@@ -599,7 +613,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
-                "3d9fac29a0915c98c9ab017bbf07b233f290e293",
+                "0749e3f4128ff62a7dbb0a714cd9bce0a570e21c",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -1909,6 +1923,11 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m51-polar-attributed": (
+        "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
+        "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
+        "Zeta23/Step4Compression/Analytic/GWIN/M51LinearWindow.lean",
+    ),
     "continuation-m43-basis-evaluation": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenGroupingDefs.lean",
@@ -2105,6 +2124,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", GWIN02_SCOPE): 1,
     ("generic", SLACK_SCOPE): 1,
     ("compact", "continuation-m35-block-trace"): 9,

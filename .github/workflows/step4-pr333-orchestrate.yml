@@ -292,6 +292,9 @@ jobs:
           - epoch: compact
             scope: continuation-m50-wide-rebase-attributed
             purpose: stock
+          - epoch: compact
+            scope: continuation-m51-polar-attributed
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
@@ -324,6 +327,63 @@ jobs:
           test "$(git rev-parse "HEAD:$path")" = "$after"
           test "$(git hash-object "$RUNNER_TEMP/step4-stage/$path")" = "$after"
           printf '%s %s %s %s\n' "$repair" "$before" "$after" "$path" > "$RUNNER_TEMP/step4-receipt/m50-covolume-repair.txt"
+      - name: Authenticate the retained polar inputs and exact GWIN.06 proposition
+        if: matrix.scope == 'continuation-m51-polar-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          stage, receipt = map(Path, sys.argv[1:])
+          files = """
+          af2f813ce164db98a00572627a1dd1e38012b641 Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean
+          ae717c0423f3f471a41a84dd03fb963c1e9e3ca8 Zeta23Arithmetic/Lib/General/Analysis/ZpowSum.lean
+          81c8a3a94ee331e06d678752334e455240b86efc Zeta23Arithmetic/Lib/Adelic/Adeles/CoprimeValuation.lean
+          02560517d4e7fd71f97802909af637cccdb07bfc Zeta23Arithmetic/Lib/General/NumberTheory/Embeddings.lean
+          31786a062fcb43efb553baab5597e1851f4ebd81 Zeta23Arithmetic/Lib/General/NumberTheory/QuadField.lean
+          85994e8cb491dbfbf5a0ac42a685d9dd3e4047f4 Zeta23Arithmetic/Lib/General/NumberTheory/QuadFieldSplitting.lean
+          3a3dd67c9096903bed403af4587c895a56faeb2b Zeta23Arithmetic/Lib/Analytic/Landau/PolarLandau.lean
+          5e8bde763d99ce9f4f53bd7c68ef0f616e5782f8 Zeta23Arithmetic/New/Endgame/PrimeError.lean
+          70eea8c4316fa6b1ad3237e43a149432b91f2195 Zeta23Arithmetic/Lib/General/Analysis/OstrowskiTaussky.lean
+          375e3e864555662dcaee8366004ddb55cebb182b Zeta23Arithmetic/Lib/General/NumberTheory/ProcyclicImage.lean
+          04e787c902b64ae788a13d409938b540f56da754 Zeta23Arithmetic/Lib/General/NumberTheory/ClassNumberBound.lean
+          56d1add85acb2fa3d551b2cdd3eafae98c4d6f64 Zeta23Arithmetic/Lib/General/Algebra/SumOverUnits.lean
+          f875e81ba816ca83ce2f45b9e1e667452c903c23 Zeta23Arithmetic/Lib/General/NumberTheory/ZeroSymmetry.lean
+          ba3e88a238a051089c2c6fe7910016962774206f Zeta23Arithmetic/Lib/Analytic/PolyaVinogradov/PolyaVinogradov.lean
+          777d6db415d596cde4a836b115c15a6eadbe04e3 Zeta23Arithmetic/Lib/Analytic/DirichletTheta/MellinTheta.lean
+          518127d04837aab9cc80e077b18f5258cc8d1a0b Zeta23Arithmetic/Lib/Analytic/Primes/AuxiliaryPrimes.lean
+          14d9a7e7c8afed0a7c728b82141494c9d7ae5238 Zeta23Arithmetic/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean
+          8d21c0a7c867065272d7d13d33027b426ddeaacc Zeta23Arithmetic/New/Endgame/OneSidedCriterion.lean
+          """
+          inputs = {}
+          for row in files.strip().splitlines():
+              wanted, name = row.split()
+              got = subprocess.check_output(
+                  ["git", "hash-object", str(stage / name)], text=True).strip()
+              if got != wanted:
+                  raise ValueError(f"Retained polar source changed: {name}")
+              inputs[name] = got
+          old_file = "verification/step4-pr333/expected/GammaSuccessorExpected.lean"
+          old_commit = "6b2e219f8984022e64e4c7126b36cc64a80ae158"
+          old_blob = "79d73cab66d5a5f34c3f4d8d7c5da3a50a8bb12c"
+          old_lookup = f"{old_commit}:{old_file}"
+          if subprocess.check_output(["git", "rev-parse", old_lookup], text=True).strip() != old_blob:
+              raise ValueError("Unexpected inherited GWIN.06 fixture")
+          old = subprocess.check_output(["git", "show", old_lookup])
+          new = (stage / "Step4PR333Expected/M51PolarExpected.lean").read_bytes()
+          old_body = old.split(b"def GWIN06 : Prop :=", 1)[1].split(b"\nend ", 1)[0]
+          new_body = new.split(b"def GWIN06 : Prop :=", 1)[1].split(b"\nend ", 1)[0]
+          if old_body != new_body:
+              raise ValueError("M51 candidate must preserve the exact GWIN.06 proposition")
+          (receipt / "m51-retained-inputs.json").write_text(json.dumps({
+              "retained_input_blobs": inputs, "original_gwin06_fixture_commit": old_commit,
+              "original_gwin06_fixture_blob": old_blob, "proof_authority": False,
+          }, sort_keys=True, indent=2) + "\n")
+          PY
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ runner.temp }}/step4-stage
