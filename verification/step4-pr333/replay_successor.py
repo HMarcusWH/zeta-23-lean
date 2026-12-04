@@ -70,13 +70,13 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_divisor_center_exchange":
-                ("RationalCutoffCenteringExpected.DivisorExchange",
+                ("Step4PR333Expected.RationalCutoffCentering.DivisorExchange",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_moebius_center_discretization":
-                ("RationalCutoffCenteringExpected.FloorPayment",
+                ("Step4PR333Expected.RationalCutoffCentering.FloorPayment",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_log_center_error":
-                ("RationalCutoffCenteringExpected.LogPayment",
+                ("Step4PR333Expected.RationalCutoffCentering.LogPayment",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
         },
     },
