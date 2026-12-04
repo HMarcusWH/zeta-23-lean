@@ -57,6 +57,100 @@ M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-m42-actual-trace-attributed": {
+        "owner": "M42-ACTUAL-DATA-TRACE",
+        "attributed": True,
+        "expected_file": "M42ActualTraceExpected",
+        "expected_parent": "ea78b9eccc1493debd44faa0a3ba1fe09107b978",
+        "expected_freeze": "cedfefc44d39b375f9ee96e56734bd420ac0dfea",
+        "expected_blob": "360a5bef5edc9092eb22067d6aeb81719aa3cb3c",
+        "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
+                "3d9fac29a0915c98c9ab017bbf07b233f290e293",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
+                "d47d87c2fa9939da9add0058929d169e86240fa1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
+                "08638b66b043b61613d650a6a425a64777de7217",
+        },
+        "roots": {
+            "Data.m42_unramified_trace_candidate":
+                ("Step4PR333Expected.M42ActualTrace.UnramifiedTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean"),
+            "Data.m42_actual_range_loss":
+                ("Step4PR333Expected.M42ActualTrace.RamifiedRangeLoss",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean"),
+            "Data.m42_actual_trace_candidate":
+                ("Step4PR333Expected.M42ActualTrace.RamifiedTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean"),
+        },
+    },
+    "continuation-m42-m47-direct-s3-attributed": {
+        "owner": "M47-DIRECT-S3",
+        "attributed": True,
+        "expected_file": "M47DirectS3Expected",
+        "expected_parent": "cedfefc44d39b375f9ee96e56734bd420ac0dfea",
+        "expected_freeze": "028402371cbe5fba39e040f7a0aa2fe96707cb22",
+        "expected_blob": "ddddc1f5a1abe5e654485d8cd910e7575e410685",
+        "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
+                "41c25c557bd26e8636f82a317831203b60489cbd",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
+                "4492a569c67e18761db4c8ce47a404c7edc43067",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
+                "9f458d1457b4ea61dd5b3d516f14e7d2c9fa0494",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
+                "d47d87c2fa9939da9add0058929d169e86240fa1",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
+                "08638b66b043b61613d650a6a425a64777de7217",
+        },
+        "roots": {
+            "Data.m42_actual_half80_candidate":
+                ("Step4PR333Expected.M47DirectS3.HalfSpectrum",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_rectangular_range":
+                ("Step4PR333Expected.M47DirectS3.RectangularRange",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_psd_of_energy":
+                ("Step4PR333Expected.M47DirectS3.MatrixPSD",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_average":
+                ("Step4PR333Expected.M47DirectS3.MatrixAverage",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_coverage":
+                ("Step4PR333Expected.M47DirectS3.MatrixCoverage",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean"),
+            "Data.m47_direct_spectral_candidate":
+                ("Step4PR333Expected.M47DirectS3.DataSpectralCoverage",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_direct_spectral_supplier_candidate":
+                ("Step4PR333Expected.M47DirectS3.DirectSpectral",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean"),
+            "Data.m47_actual_distinct_gain_candidate":
+                ("Step4PR333Expected.M47DirectS3.DistinctGain102",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean"),
+            "Data.m47_actual_distinct_gain103_candidate":
+                ("Step4PR333Expected.M47DirectS3.DistinctGain103",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean"),
+            "Data.m47_row_ratio_six_candidate":
+                ("Step4PR333Expected.M47DirectS3.RowRatioSix",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean"),
+            "Data.m47_strong_selection_candidate":
+                ("Step4PR333Expected.M47DirectS3.StrongSelection",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean"),
+            "Data.m47_exact_enough_candidate":
+                ("Step4PR333Expected.M47DirectS3.DataExactEnough",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_direct_enough_supplier_candidate":
+                ("Step4PR333Expected.M47DirectS3.DirectEnough",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean"),
+        },
+    },
     "continuation-m42-m47-actual-frame-attributed": {
         "owner": "M42-M47-ACTUAL-FRAME",
         "attributed": True,
@@ -769,6 +863,25 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m42-actual-trace-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean",
+    ),
+    "continuation-m42-m47-direct-s3-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42LowCount.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralTrace.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47HilbertCoordinates.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean",
+    ),
     "continuation-m42-m47-actual-frame-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -787,6 +900,8 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m42-actual-trace-attributed"): 3,
+    ("compact", "continuation-m42-m47-direct-s3-attributed"): 13,
     ("compact", "continuation-m42-m47-actual-frame-attributed"): 6,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,

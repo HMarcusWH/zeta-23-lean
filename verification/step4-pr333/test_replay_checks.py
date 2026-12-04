@@ -70,6 +70,8 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m42-actual-trace-attributed", 3, 0),
+        ("compact", "continuation-m42-m47-direct-s3-attributed", 13, 0),
         ("compact", "continuation-m42-m47-actual-frame-attributed", 6, 0),
         ("compact", "continuation-m42-spectral-trace", 7, 0),
         ("generic", "continuation-m42-m47-trace", 6, 0),
@@ -219,7 +221,22 @@ def test_research_scope_imports(directory):
             "approved actual-frame donor")
     require(not permitted_source(prefix + "M47HilbertCoordinates.lean", "compact", actual_scope, intake),
             "unrelated coordinate scope leaked into actual-frame scope")
-    return len(cases) + 16
+    data_scope = "continuation-m42-actual-trace-attributed"
+    direct_scope = "continuation-m42-m47-direct-s3-attributed"
+    trace = prefix + "M42ActualTrace.lean"
+    require(permitted_source(trace, "compact", data_scope, intake), "actual trace replay source")
+    require(permitted_source(trace, "compact", direct_scope, intake), "one-way trace dependency")
+    require(not permitted_source(trace, "compact", actual_scope, intake), "trace leaked to frame scope")
+    for name in ("M42SpectralHalf", "M47DirectSpectral", "M47DirectEnough"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", direct_scope, intake), f"missing direct receiver {name}")
+        require(not permitted_source(path, "compact", data_scope, intake), f"downstream receiver leaked {name}")
+    for scope in (data_scope, direct_scope):
+        for name in ("M24DyadGeometry", "M24SourceRankTransport"):
+            path = prefix + name + ".lean"
+            require(not permitted_source(path, "compact", scope, intake), f"unauthenticated donor {name}")
+            require(permitted_source(path, "compact", scope, intake, (path,)), f"authenticated donor {name}")
+    return len(cases) + 33
 
 
 def test_stock_lean(lean):
