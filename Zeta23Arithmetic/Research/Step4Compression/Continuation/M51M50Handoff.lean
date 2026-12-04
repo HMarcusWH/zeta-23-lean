@@ -1,5 +1,5 @@
 import Zeta23.Step4Compression.Analytic.GWIN.M51PolarWindow
-import Zeta23Arithmetic.Research.Step4Compression.Continuation.M50RestrictedSelector
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M50RestrictedSelectorAdapters
 
 /-! The analytic candidate supplies the restricted selector interface without
 assuming M50TaggedSupply. Downstream arithmetic qualification stays separate. -/
