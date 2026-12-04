@@ -76,6 +76,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m34-word-assembly", 7, 0),
         ("generic", "continuation-m35-finite-orbit-average", 5, 0),
         ("compact", "continuation-m34-saturation-core", 4, 0),
+        ("compact", "continuation-m34-actual-archive-attributed", 10, 0),
         ("compact", "continuation-m48-retained-short-attributed", 3, 0),
         ("compact", "continuation-m48-attributed-short-source", 3, 0),
         ("compact", "continuation-m48-fixed-prefix-bridge", 2, 0),

@@ -87,8 +87,8 @@ theorem m34_letter_scalar (q p : ℝ) (r : ℕ) (hq : 2≤q) (hp : 0<p) (hpq : p
       rw [← hkr,pow_succ]
       field_simp [hq0.ne'] <;> ring
     _ ≤ (q^k)⁻¹ := by
-      simpa using mul_le_mul_of_nonneg_right ((div_le_iff₀ hq0).mpr (by simpa using hq))
-        (show 0≤(q^k)⁻¹ by positivity)
+      have htwo : (2 : ℝ) / q ≤ 1 := (div_le_iff₀ hq0).mpr (by simpa only [one_mul] using hq)
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right htwo (show 0 ≤ (q^k)⁻¹ by positivity)
     _ ≤ ((2:ℝ)^(k-2)*p^2)⁻¹ := by
       apply inv_anti₀ (by positivity)
       calc

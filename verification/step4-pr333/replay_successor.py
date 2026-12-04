@@ -314,7 +314,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'fadcb8b38347c4c368f4c061273e1df62d3caf32',
          'expected_provenance': 'M34_FINITE_INDEPENDENT_STATEMENTS',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordAssemblyDefs.lean': 'd0c6591ab04345136c120cfe08a1e8a43768b253',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordAssembly.lean': 'fc6f7a1d27c6a9ff60fb812e6fc7c45739de03b1'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordAssembly.lean': 'e7f4f075ced66f2e5b40d9ed9ab8057c9e0f1aa0'},
          'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_decode_append': ('Step4PR333Expected.M34WordAssembly.AppendDecode',
                                                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordAssembly.lean'),
                    'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_decode_same': ('Step4PR333Expected.M34WordAssembly.SameIndexDecode',
@@ -365,6 +365,54 @@ RESEARCH_INTAKES = {
                                                                                                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean'),
                    'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_index_product_of_local_prices': ('Step4PR333Expected.M34SaturationCore.FiniteIndexProduct',
                                                                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean')}},
+    "continuation-m34-actual-archive-attributed": {
+        "owner": 'M34-ACTUAL-ARCHIVE',
+        "attributed": True,
+        "expected_parent": '155b08038f7b2a7cec5678496891a9296379448c',
+        "expected_freeze": '34e3bec8e9e62d13529c8498489563abf27a509e',
+        "expected_file": 'M34ActualArchiveExpected',
+        "expected_blob": 'b6dee9d1f4ba2746a6ae149711e3c12b36b3c666',
+        "expected_provenance": 'M34_ARCHIVE_ACTUAL_LITERAL_WORD_AND_VACUUM_INDEPENDENT_STATEMENTS',
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWordDefs.lean": "8ba6fed98f3d245ccf3f394a39f7d9b4ad82047a",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationPrice.lean": "120f5bdbbdc1a27676bc79be1fc96f0f4c554846",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean": "94396ace0720db35631a529fddd2e1cd94e103e7",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean": "cd52be4bf178d77df7c68437c15ba6f531c35e52",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualChain.lean": "be9fbf13a9a4525903475b4b7b57a41956d123e7",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_sat_det":
+                ("Step4PR333Expected.M34ActualArchive.LocalSaturation",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationPrice.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_actual_coset_word":
+                ("Step4PR333Expected.M34ActualArchive.CosetWord",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_actual_word_injective":
+                ("Step4PR333Expected.M34ActualArchive.WordInjective",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_actual_word_nonempty":
+                ("Step4PR333Expected.M34ActualArchive.WordNonempty",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_vacuum_hasSum_of_letter_budget":
+                ("Step4PR333Expected.M34ActualArchive.HasSumOfBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_letter_price":
+                ("Step4PR333Expected.M34ActualArchive.LocalLetterPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_letter_budget":
+                ("Step4PR333Expected.M34ActualArchive.LetterBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_vacuum_hasSum":
+                ("Step4PR333Expected.M34ActualArchive.VacuumHasSum",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean"),
+            "Data.m34_actual_arrow_tail":
+                ("Step4PR333Expected.M34ActualArchive.ArrowTail",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean"),
+            "Data.m34_actual_chain_factors":
+                ("Step4PR333Expected.M34ActualArchive.ChainFactors",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualChain.lean"),
+        },
+    },
     "continuation-st28-actual-height-attributed": {
         "owner": "ST28-ACTUAL-HEIGHT",
         "attributed": True,
@@ -2312,6 +2360,27 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m34-actual-archive-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrowDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualChain.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33PairingTail.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrdered.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrderedDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSource.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33VacuumSourceDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLettersDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCoreDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWordDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordAssembly.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordAssemblyDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean",
+    ),
     'continuation-m49-attributed-handoff-source': ('Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean',
@@ -2658,6 +2727,7 @@ ROOT_COUNTS = {
     ("generic", "continuation-m34-word-assembly"): 7,
     ("generic", "continuation-m35-finite-orbit-average"): 5,
     ("compact", "continuation-m34-saturation-core"): 4,
+    ("compact", "continuation-m34-actual-archive-attributed"): 10,
     ("compact", "continuation-st28-actual-height-attributed"): 2,
     ("compact", "continuation-m33-vacuum-source-attributed"): 7,
     ("compact", "continuation-m33-actual-chain-attributed"): 7,
