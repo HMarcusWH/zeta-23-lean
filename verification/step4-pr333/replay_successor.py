@@ -61,6 +61,44 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m34-local-letters-attributed": {
+        "owner": "M34-LOCAL-LETTERS",
+        "attributed": True,
+        "expected_file": "M34LocalLettersExpected",
+        "expected_parent": "40a6e28132da9ba0c2ddec874d62e709de368895",
+        "expected_freeze": "c78b85b6e4642e192d43c82f312214e6ebcbb771",
+        "expected_blob": "9300b57edc4ac1aeea975e552f2813be8d6d71f3",
+        "expected_provenance": "M34_ARCHIVED_LOCAL_LETTERS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLettersDefs.lean":
+                "8bfb936190004b413c91caafc313559a63ae1b44",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean":
+                "6c9fa1be31e57bf3550546694a4e4245e4d75b64",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_letter_card":
+                ("Step4PR333Expected.M34LocalLetters.LocalLetterCard",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_transpose_mem_Kw":
+                ("Step4PR333Expected.M34LocalLetters.TransposeIntegral",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_transpose_mul_inv":
+                ("Step4PR333Expected.M34LocalLetters.TransposeMulInv",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_line_generator":
+                ("Step4PR333Expected.M34LocalLetters.LineGenerator",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_signed_step_rep":
+                ("Step4PR333Expected.M34LocalLetters.SignedStepRep",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_signed_step_left":
+                ("Step4PR333Expected.M34LocalLetters.SignedStepLeft",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_normalize":
+                ("Step4PR333Expected.M34LocalLetters.LocalNormalize",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean"),
+        },
+    },
     "continuation-m35-metric-core-attributed": {
         "owner": "M35-CONDITIONAL-METRIC",
         "attributed": True,
@@ -957,6 +995,11 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m34-local-letters-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean",
+    ),
     "continuation-m35-metric-core-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrderedDefs.lean",
     ),
@@ -1007,6 +1050,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m34-local-letters-attributed"): 7,
     ("compact", "continuation-m35-metric-core-attributed"): 7,
     ("compact", "continuation-m33-ordered-triangle-attributed"): 3,
     ("compact", "continuation-m42-m35-petersson-attributed"): 1,

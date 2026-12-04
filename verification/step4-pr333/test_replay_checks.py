@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m34-local-letters-attributed", 7, 0),
         ("compact", "continuation-m35-metric-core-attributed", 7, 0),
         ("compact", "continuation-m33-ordered-triangle-attributed", 3, 0),
         ("compact", "continuation-m42-m35-petersson-attributed", 1, 0),
@@ -267,7 +268,18 @@ def test_research_scope_imports(directory):
             "missing exact M33 ordered Gram definition")
     require(not permitted_source(prefix + "M33TriangleOrdered.lean", "compact", metric_scope, intake),
             "M33 ordered triangle proofs leaked into M35 metric scope")
-    return len(cases) + 52
+    local_letters_scope = "continuation-m34-local-letters-attributed"
+    for name in ("M34LocalLettersDefs", "M34LocalLetters"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", local_letters_scope, intake),
+                f"missing M34 local alphabet source {name}")
+        require(not permitted_source(path, "compact", "original", intake), f"M34 local alphabet leaked {name}")
+    for name in ("M33M34WalkWordsDefs", "M33WalkMajorant", "M34WordCode"):
+        require(permitted_source(prefix + name + ".lean", "compact", local_letters_scope, intake),
+                f"missing exact prior word normalization provider {name}")
+    require(not permitted_source(prefix + "M35MetricCore.lean", "compact", local_letters_scope, intake),
+            "unrelated M35 metric proofs leaked into M34 local alphabet")
+    return len(cases) + 60
 
 
 def test_stock_lean(lean):
