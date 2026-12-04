@@ -13,6 +13,8 @@
     "research/RHRC/integration/opica_round2/POST_GREEN_RESEARCH.md": "OPICA2_POST_GREEN_RESEARCH_RECORD"
   },
   "standalone_module_roles": {
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M51M50Handoff": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M50RestrictedSelectorAdapters": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34ActualChain": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34ActualTail": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34GlobalWord": "STEP4_ATTRIBUTED_CANDIDATE",

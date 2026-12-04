@@ -75,6 +75,22 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m51-m50-handoff-attributed': {'owner': 'M51-M50-HANDOFF',
+     'attributed': True,
+     'expected_file': 'M51M50HandoffExpected',
+     'expected_freeze': 'efd38959286d49533323f22d74f082572ef5f2a5',
+     'expected_parent': '49a51d5dcc211033c7651051c66dd1f4e116ef89',
+     'expected_blob': '04a70e0e33165e44b91cc54972f3bc3d1c81700c',
+     'expected_provenance': 'M51_SECTION_5_RETAINED_ARITHMETIC_M50_INTERFACE_CONSUMERS',
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean': 'f076ce61e19f8442c77a36081e8b87ffa9e2c1f1'},
+     'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m51_signed_selector_candidate': ('Step4PR333Expected.M51M50Handoff.Signed',
+                                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m51_restricted_selector_candidate': ('Step4PR333Expected.M51M50Handoff.Restricted',
+                                                                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m51_schedule_candidate': ('Step4PR333Expected.M51M50Handoff.Schedule',
+                                                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean')},
+     'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean': 'de4f0ceb7ea5925b661b35ee8dfcb0d116c335a2',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean': '45f3e4d58249897874cc4c373b4dee928d8efac6'}},
     "continuation-m43-actual-isotypic-attributed": {
         "owner": "M43-ACTUAL-ISOTYPIC",
         "attributed": True,
@@ -887,7 +903,9 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean":
                 "0ec07d7539663fcd8cb77249ae30edf42b6bfa38",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean":
-                "2153d07d724865193fb3ce8de36f7ef76a42e705",
+                "5fa080fb3294226e35ddcc8ff42a690b83e2ccca",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean":
+                "313d3d67d2bb07f80d5f8c978682eb8506b77534",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean":
@@ -931,16 +949,16 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_restricted_of_signed":
                 ("Step4PR333Expected.M50TaggedSelector.RestrictedOfSigned",
-                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_selector_at_of_restricted":
                 ("Step4PR333Expected.M50TaggedSelector.SelectorAtOfRestricted",
-                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_schedule_of_restricted":
                 ("Step4PR333Expected.M50TaggedSelector.ScheduleOfRestricted",
-                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_schedule_of_all_wide":
                 ("Step4PR333Expected.M50TaggedSelector.ScheduleOfAllWide",
-                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_upper_at_epsilon":
                 ("Step4PR333Expected.M50TaggedSelector.UpperAtEpsilon",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean"),
@@ -2464,6 +2482,15 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m51-m50-handoff-attributed": ('Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean',
+     'Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean',
+     'Zeta23/Step4Compression/Analytic/GWIN/M51LinearWindow.lean',
+     'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorData.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50WideRebase.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50WideRebaseData.lean'),
     "continuation-m43-actual-isotypic-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrowDefs.lean",
@@ -2665,6 +2692,7 @@ RESEARCH_SHARED_SOURCES = {
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50PaidResidual.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorData.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean',
      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean',
@@ -2776,6 +2804,7 @@ RESEARCH_SHARED_SOURCES = {
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedReceiptData.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50PaidResidual.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorAdapters.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorData.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean",
@@ -2941,6 +2970,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m51-m50-handoff-attributed"): 3,
     ("compact", "continuation-m43-actual-isotypic-attributed"): 4,
     ("compact", "continuation-m35-actual-orbit-average-attributed"): 4,
     ("compact", "continuation-m35-physical-blocks-receiver-attributed"): 1,
@@ -3300,6 +3330,7 @@ def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
             and scope in {
                 "continuation-m50-population-attributed",
                 "continuation-m50-attributed-handoff-source",
+                "continuation-m51-m50-handoff-attributed",
                 "continuation-m50-tagged-selector-attributed",
                 "continuation-m50-wide-rebase-attributed",
             }

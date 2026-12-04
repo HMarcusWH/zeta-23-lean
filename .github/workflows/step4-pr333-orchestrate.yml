@@ -296,6 +296,9 @@ jobs:
             scope: continuation-m51-polar-attributed
             purpose: stock
           - epoch: compact
+            scope: continuation-m51-m50-handoff-attributed
+            purpose: stock
+          - epoch: compact
             scope: continuation-m33-vacuum-source-attributed
             purpose: stock
           - epoch: compact
@@ -374,6 +377,17 @@ jobs:
           python-version: '3.13'
       - name: Materialize isolated epoch
         run: bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Authenticate the M51 handoff source cut and frozen GWIN.06
+        if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
+        env:
+          STEP4_CONTRACT_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STEP4_CONTRACT_SOURCE"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          test "$(jq -er .head "$receipt/successor-inputs.json")" = "$STEP4_CONTRACT_SOURCE"
+          python3 -B verification/step4-pr333/m51_handoff_cut.py source "$RUNNER_TEMP/step4-stage" "$receipt"
       - name: Authenticate the exact repaired covolume source
         if: matrix.scope == 'continuation-m50-population-attributed' || matrix.scope == 'continuation-m50-tagged-selector-attributed' || matrix.scope == 'continuation-m50-wide-rebase-attributed'
         shell: bash
@@ -1005,6 +1019,17 @@ jobs:
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
         run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Check all three same-head M51 handoff proof values
+        if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
+        env:
+          STEP4_CONTRACT_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STEP4_CONTRACT_SOURCE"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          test "$(jq -er .head "$receipt/successor-inputs.json")" = "$STEP4_CONTRACT_SOURCE"
+          python3 -B verification/step4-pr333/m51_handoff_cut.py proof "$RUNNER_TEMP/step4-stage" "$receipt"
       - name: Replay the scoped host roots through fresh Lean4Lean kernels
         if: (matrix.scope == 'continuation-m49' || matrix.scope == 'source-joins') && matrix.purpose == 'independent-repeat'
         shell: bash
