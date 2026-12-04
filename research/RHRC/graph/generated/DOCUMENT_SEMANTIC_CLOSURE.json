@@ -6893,9 +6893,69 @@
       "heading_count": 3,
       "path": "verification/opica-strict-step4/README.md",
       "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/CONTINUATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/CONTINUATION.md",
+      "heading_count": 21,
+      "path": "verification/step4-pr333/CONTINUATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/README.md",
+      "route_mentions": []
     }
   ],
-  "entry_count": 667,
+  "entry_count": 673,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",

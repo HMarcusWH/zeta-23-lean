@@ -49,17 +49,17 @@
   "inherits_runtime_qualification": false,
   "input_snapshot": {
     "candidate_count": 5548,
-    "candidate_resolution_sha256": "555ec3b80dc7e7c7597c435cf988201109eeb9d880f6417b5b9dfe1d591c9c6d",
-    "candidate_source_surface_sha256": "238e3ac8590d69b8b9bf3fbf14c4bca884b4190402056d73d1b013b0a8950879",
-    "candidate_summary_sha256": "bcb894c8013c613298e565176d3d30579cc2e27f223b5a245500f1aa2941df36",
+    "candidate_resolution_sha256": "25811c163671b7a263373050779b4b8cb6ed1fc83971af00f35effa5caf19c08",
+    "candidate_source_surface_sha256": "3c0159a21dad47e951d3e16e9723128a114d642ed0ef3fb63d95a7fb9d85e9ec",
+    "candidate_summary_sha256": "ad15f03dbe8a731184a8dbcacb8f6e40c6bc49f7a15644b6d1be8466bfbf5110",
     "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
     "registered_compiler_receipt_sha256": "0d40e4a8343f60b5260fe5a5a3c65f88dda51665d14b271d0fb23fd13328bc41",
-    "rhkg_subject_digest_sha256": "7ba4b635bffb93f0f2b0558cf5e00841b26d12bb5de070a5a7390ad2b26fa283",
+    "rhkg_subject_digest_sha256": "748c1b5b6bf47092ebfb005c510c66a4071ce4d898919f4ee7424b4ec7b76f2d",
     "source_only_public_theorem_count": 1744
   },
   "qualification_identity": {
-    "execution_digest": "205bbb507a4f66ce79d77ef0091aa9f664335601dac84b29ca21f13d25809aef",
-    "execution_id": "RHKG_CANDIDATE_SNAPSHOT:7ba4b635bffb93f0",
+    "execution_digest": "e3e0cf0003f362c599f77320cf563006242b6d4d1c5c34bd2173acae3e13bc1a",
+    "execution_id": "RHKG_CANDIDATE_SNAPSHOT:748c1b5b6bf47092",
     "profile_digest": "0ab841ca4f9c683bcf206c0cd2e434f07f35b3861073feb370f10195cac49929",
     "profile_id": "RHRC_FFBBP_V17_RHKG_SNAPSHOT_PROFILE",
     "protocol_digest": "30fd49aa7806e29ea8ce750cb91ad0f9edb3d655b9697f6a6dd82d3666a4ac26",
