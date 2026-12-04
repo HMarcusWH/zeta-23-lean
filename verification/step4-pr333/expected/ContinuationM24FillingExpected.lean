@@ -10,7 +10,7 @@ namespace Step4PR333Expected.ContinuationM24Filling
 universe u v
 
 def CenteredComap : Prop :=
-  ∀ {E : Type u} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
+  ∀ {E : Type} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
     {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [WeilData E] {g c} [Module.Finite ℂ V]
     {ρ : Representation ℂ S.GRes V}
