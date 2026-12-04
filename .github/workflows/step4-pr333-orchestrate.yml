@@ -584,7 +584,7 @@ jobs:
           d1a917f6820f1a785887fb1348dd711bb8ba8a23 d1a917f6820f1a785887fb1348dd711bb8ba8a23 Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
           6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
-          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 e53e23e0f8d4e4449b855d641b3170b7f57b3dd7 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
           2751c2bf9c14848731255d6af2236049b7f4d4c7 2751c2bf9c14848731255d6af2236049b7f4d4c7 Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean
           a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
@@ -643,7 +643,7 @@ jobs:
           d1a917f6820f1a785887fb1348dd711bb8ba8a23 d1a917f6820f1a785887fb1348dd711bb8ba8a23 Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
           6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
-          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 e53e23e0f8d4e4449b855d641b3170b7f57b3dd7 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           09525e0773b9c35b344ce53a062f57d5261012d2 09525e0773b9c35b344ce53a062f57d5261012d2 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23ActualRankReceiver.lean
           2c59aef9dd6fab9168df2686ca2a8de4f5316a18 2c59aef9dd6fab9168df2686ca2a8de4f5316a18 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
@@ -700,7 +700,7 @@ jobs:
           b3c3dbccd528209cf089fbba549ed721d111d125 b3c3dbccd528209cf089fbba549ed721d111d125 Zeta23Arithmetic/New/Seesaw/IndexTypes.lean
           af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 Zeta23Arithmetic/New/Trace/BadShare.lean
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
-          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 e53e23e0f8d4e4449b855d641b3170b7f57b3dd7 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
           5497cc6f03343e6948601482f9d095ee41d5e72b 08638b66b043b61613d650a6a425a64777de7217 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
           PINS

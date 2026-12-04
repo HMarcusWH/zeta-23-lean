@@ -798,9 +798,9 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M48_M49_ARCHIVE_TAGGED_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean":
-                "e490688e8d6bb29a7ebfe72acadeda60ef8bcbce",
+                "9d337b2fc508fadc83e784622220b3b44d1800f4",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean":
-                "6fe406387dcaf588c949cab344014a7691e890df",
+                "154a8eb0ba78647794be977414ed1876a87e7ba9",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean":
                 "a1b1e85cf6615de9d09fe107b3e7c416fd937d57",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean":

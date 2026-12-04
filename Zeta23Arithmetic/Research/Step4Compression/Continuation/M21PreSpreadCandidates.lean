@@ -46,10 +46,16 @@ lemma Fits.m21_normalized_gram [WeilData E] {c} [Module.Finite ℂ V]
   refine ⟨t,ht0,hu,?_⟩
   have B := S.amplitudeSum_split .univ (S.ratMiddle E).besselSᶜ
   refine Eq.trans_le ?_ (S.sum_norm_amplitudeSum_le 0 (.one_sub ⟨.zero,by simp⟩))
-  congr! 2; ext; rw [← basisFun_inner]
-  simp [inner_sub_right, LinearMap.adjoint_inner_right, inner_single_left, hu,
-    amplitudeSum_besselS_one, ite_div, add_div, B, apply_ite, S.unipCovolume_pos.ne',
-    Finsupp.single_apply, MonoidAlgebra.one_def]; grind
+  congr! 2
+  ext
+  rw [← basisFun_inner, EuclideanSpace.basisFun_apply, LinearMap.sub_apply,
+    LinearMap.comp_apply, Module.End.one_apply, inner_sub_right, LinearMap.adjoint_inner_right]
+  have hpair a b := hu 1 1 a b
+  simp only [map_one, Module.End.one_apply, inv_one, one_mul] at hpair
+  rw [hpair]
+  have hν : (S.unipCovolume : ℂ) ≠ 0 := by exact_mod_cast S.unipCovolume_pos.ne'
+  simp [inner_single_left, amplitudeSum_besselS_one, ite_div, add_div, B, apply_ite, hν,
+    Finsupp.single_apply, MonoidAlgebra.one_def] <;> grind
 
 /-- Extract the positive-type energy at the literal normalized frame.
 This states the remaining source join using actual amplitudes, not a
@@ -110,7 +116,8 @@ lemma Fits.m21_bad_mass [WeilData E] {g} [Module.Finite ℂ V]
     unfold mass
     apply Finset.sum_congr rfl
     intro x hx
-    rw [← pr hz (P (.single x 1)), ← norm_sq_eq_re_inner ℂ]
+    rw [← pr hz (P (.single x 1))]
+    exact (norm_sq_eq_re_inner (𝕜 := ℂ) _).symm
   have hsingle (i : Fin 2) :
       mass (piTensorElem (Pi.mulSingle i (1-g i))) ≤
         2*(S.b^4)⁻¹*S.columnDim := by

@@ -37,7 +37,10 @@ lowering a previously proved IndexLe bound; it is proved using index_bound
 on the exact same family with the used translate set. -/
 structure M48ShortWitness (D : Data P) (t : Finset D.G) where
   normalization : M48Normalization D
-  basis : M48TaggedBasis (m48ScaledMap D normalization.q) normalization.S t
+  basis :
+    letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
+    letI : AddCommGroup D.rows := Module.addCommMonoidToAddCommGroup ℂ
+    M48TaggedBasis (m48ScaledMap D normalization.q) normalization.S t
   original_span : span ℂ (Set.range basis.y) = ⨆ s ∈ t, (D.projectedPoincare s).range
   used_span : span ℂ (Set.range basis.y) = ⨆ s ∈ basis.used, (D.projectedPoincare s).range
   original_dim : basis.n = finrank ℂ ↥(⨆ s ∈ t, (D.projectedPoincare s).range)
