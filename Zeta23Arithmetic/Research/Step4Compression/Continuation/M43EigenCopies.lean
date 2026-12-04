@@ -88,12 +88,16 @@ theorem m43_split_eigencopies (rho : G →* End ℂ W)
         · exact ⟨hF,t,ht⟩
         · exact hS L hL
       · intro L hL K hK hne
-        rcases Finset.mem_insert.mp hL with rfl|hL <;> rcases Finset.mem_insert.mp hK with rfl|hK
-        · exact False.elim (hne rfl)
-        · exact (Submodule.le_orthogonal_orthogonal _).trans
-            (Submodule.orthogonal_le ((hle K hK).trans inf_le_right))
-        · exact (hle L hL).trans inf_le_right
-        · exact horth L hL K hK hne
+        rcases Finset.mem_insert.mp hL with hLF | hLS
+        · rcases Finset.mem_insert.mp hK with hKF | hKS
+          · exact (hne (hLF.trans hKF.symm)).elim
+          · subst L
+            exact (Submodule.le_orthogonal_orthogonal _).trans
+              (Submodule.orthogonal_le ((hle K hKS).trans inf_le_right))
+        · rcases Finset.mem_insert.mp hK with hKF | hKS
+          · subst K
+            exact (hle L hLS).trans inf_le_right
+          · exact horth L hLS K hKS hne
       · rw [Finset.iSup_insert,hsup]
         exact m35_orthogonal_residual V F hFV
 
