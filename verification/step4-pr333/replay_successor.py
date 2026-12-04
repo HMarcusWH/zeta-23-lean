@@ -1305,7 +1305,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
-                "5d0e9837b2feb421e8534d5c577e922cf8c2ae4c",
+                "c6b76649c51643edc0bfdb6dbc3212c533954e2a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
                 "e7afb255ec984e1d10b79ddf2b4f08adcd4d2889",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":

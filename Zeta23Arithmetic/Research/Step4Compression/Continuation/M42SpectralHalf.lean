@@ -20,7 +20,7 @@ lemma m42_actual_half80_candidate :
     ∃ H : Submodule ℂ D.rows,
       (1-80/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H ∧
       ∀ x : D.rows, ((finrank ℂ D.Column:ℝ)/(2*D.rowDim))*‖H.starProjection (𝕜 := ℂ) x‖^2≤
-      (∑ s : D.G,‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) x‖^2)/(Fintype.card D.G:ℝ) := by
+      (∑ s : D.G,‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) x) (D.projectedPoincare s).range‖^2)/(Fintype.card D.G:ℝ) := by
   letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
   obtain ⟨hd,hc,hb,htrace⟩ := D.m42_actual_trace_candidate
   have h := m42_half_from_trace (fun s : D.G=>(D.projectedPoincare s).range)
