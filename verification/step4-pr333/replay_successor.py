@@ -159,7 +159,7 @@ RESEARCH_INTAKES = {
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
-                "21148bf755a225abe9098e31a7430d99bad98e7f",
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_complement_integral":

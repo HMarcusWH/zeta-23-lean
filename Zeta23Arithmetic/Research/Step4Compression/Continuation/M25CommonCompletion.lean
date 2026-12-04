@@ -89,7 +89,7 @@ theorem m25_exact_long_of_period_generators
     m25_common_quotient_of_period_generators P D n y V δ hgen hi hI hy
   have hlow := m25_lower_of_common_quotient P D n k y V δ Q g hfull
   have hdim' : (D.rowDim:ℝ)=n+k := by exact_mod_cast hdim
-  have hb : 0<D.b := HasLogBound.pos D
+  have hb : 0<D.b := Data.HasLogBound.pos D
   have hk : (k:ℝ)≤4/D.b^2*D.rowDim := by nlinarith only [hnear,hdim']
   have hpaid := mul_le_mul_of_nonneg_right hk (show 0≤D.b^3/4 by positivity)
   have heq : (4/D.b^2*D.rowDim)*(D.b^3/4)=D.rowDim*D.b := by

@@ -1,7 +1,8 @@
-/-! Costed attributed reconstruction baseline only; no strict S34+ cut
-or independent RH terminal claim. Uncompiled. -/
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M24AttributedShortNormalization
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M24LiteralDataPreimage
+
+/-! Costed attributed reconstruction baseline only; no strict S34+ cut
+or independent RH terminal claim. Uncompiled. -/
 
 noncomputable section
 open Parameters

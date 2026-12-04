@@ -12,10 +12,10 @@ namespace Zeta23.Step4Compression.Native.S5
 private theorem slow_observation_of_norm (j : ℕ) (hj : 1≤j)
     (M : ℝ) (hM : 0<M) (hMJ : ∀ t,|sourceOrderFamily j t|≤M)
     (X t : ℝ) (hX : admissibleX X)
-    (hleft : log(firstScale X)≤t-UniversalSinc.fixedScale)
+    (hleft : log (firstScale X)≤t-UniversalSinc.fixedScale)
     (hright : t+UniversalSinc.fixedScale≤log X) :
     |primeFieldFamily 0 t|≤M*localQuotient j X := by
-  let U := log(firstScale X)
+  let U := log (firstScale X)
   let T := log X
   let s := UniversalSinc.fixedScale
   have hcost := local_quotient_cost_finite j X hj ((exp_pos _).trans_le hX.1)
@@ -43,10 +43,10 @@ private theorem slow_observation_of_norm (j : ℕ) (hj : 1≤j)
 statement about the arithmetic quotient. -/
 private theorem slow_small_bound (j : ℕ) (hj : 1≤j)
     (B : ℝ→ℝ) (C : ℝ) (hB : background j B) (hC : 0≤C)
-    (h : ∀ z≥1,|greenSampling j z-B(log z)|≤C*(1+log z)*z^(1/2-2*(j:ℝ)))
+    (h : ∀ z≥1,|greenSampling j z-B (log z)|≤C*(1+log z)*z^(1/2-2*(j:ℝ)))
     (α X : ℝ) (hα : 0<α) (hα1 : α<1) (hX : admissibleX X) :
     ∃ B' : ℝ→ℝ,background j B' ∧
-      ∀ t∈Icc (log(firstScale X)) (log X),
+      ∀ t∈Icc (log (firstScale X)) (log X),
         |localRamp j X t-longMobius j α X t-B' t|≤
           C*(1+log X)*(cutoff α X:ℝ)^(2*j)*firstScale X^(1/2-2*(j:ℝ)) := by
   let A := firstScale X
@@ -65,7 +65,7 @@ private theorem slow_small_bound (j : ℕ) (hj : 1≤j)
     _ = _ := Real.rpow_one _
   obtain ⟨B₀,hB₀,hEarlier⟩ := small_earlier_background j α X hj
   let w (m : ℕ) : ℝ := (ArithmeticFunction.moebius m:ℝ)/sqrt (m:ℝ)
-  let B₁ (t : ℝ) := ∑ m ∈ Finset.Icc 1 M,w m*B(t-log m)
+  let B₁ (t : ℝ) := ∑ m ∈ Finset.Icc 1 M,w m*B (t-log m)
   have hB₁ : background j B₁ := background_finset_sum j _ _
     (fun m _=>background_shift_scale j B (w m) (log m) hB)
   refine ⟨fun t=>B₁ t-B₀ t,background_sub hB₁ hB₀,?_⟩
@@ -74,19 +74,19 @@ private theorem slow_small_bound (j : ℕ) (hj : 1≤j)
     rw [←Real.exp_log hA0]
     exact exp_le_exp.mpr ht.1
   have heq : localRamp j X t-longMobius j α X t-(B₁ t-B₀ t)=
-      ∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B(t-log m)) := by
+      ∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B (t-log m)) := by
     rw [small_divisor_exact_split j α X t hα hα1 hX ht,
       hEarlier t ht.1 hA0]
     unfold smallFull B₁
-    rw [show (∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B(t-log m)))=
+    rw [show (∑ m ∈ Finset.Icc 1 M,w m*(greenSampling j (exp t/m)-B (t-log m)))=
       (∑ m ∈ Finset.Icc 1 M,w m*greenSampling j (exp t/m))-
-        ∑ m ∈ Finset.Icc 1 M,w m*B(t-log m) by
+        ∑ m ∈ Finset.Icc 1 M,w m*B (t-log m) by
           simp_rw [mul_sub]; rw [Finset.sum_sub_distrib]]
     change _ = _
     ring
   rw [heq]
   have hpoint (m : ℕ) (hm : m∈Finset.Icc 1 M) :
-      |w m*(greenSampling j (exp t/m)-B(t-log m))|≤
+      |w m*(greenSampling j (exp t/m)-B (t-log m))|≤
         C*(1+T)*A^r*(m:ℝ)^(2*j-1) := by
     have hm0 : 0<m := by have := (Finset.mem_Icc.mp hm).1; omega
     have hm' : 0<(m:ℝ) := by exact_mod_cast hm0
@@ -136,7 +136,7 @@ private theorem slow_small_bound (j : ℕ) (hj : 1≤j)
               (mul_le_mul_of_nonneg_right hprice (by positivity)) (by positivity)
           _ = _ := by ring
   calc
-    _ ≤ ∑ m ∈ Finset.Icc 1 M,|w m*(greenSampling j (exp t/m)-B(t-log m))| :=
+    _ ≤ ∑ m ∈ Finset.Icc 1 M,|w m*(greenSampling j (exp t/m)-B (t-log m))| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ m ∈ Finset.Icc 1 M,C*(1+T)*A^r*(m:ℝ)^(2*j-1) :=
       Finset.sum_le_sum hpoint
@@ -159,13 +159,13 @@ private theorem slow_typeI_error (j : ℕ) (α C : ℝ) (hj : 1≤j)
     (hα : 0<α) (hα1 : α<1) (hC : 0≤C)
     (h : ∀ (α X : ℝ),0<α→α<1→admissibleX X→
       ∃ B : ℝ→ℝ,background j B ∧
-        ∀ t∈Icc (log(firstScale X)) (log X),
+        ∀ t∈Icc (log (firstScale X)) (log X),
           |localRamp j X t-longMobius j α X t-B t|≤
             C*(1+log X)*(cutoff α X:ℝ)^(2*j)*firstScale X^(1/2-2*(j:ℝ)))
     (X : ℝ) (hX : admissibleX X) :
     0≤typeIErrorPrice j α C X ∧
       |localQuotient j X-longQuotient j α X|≤typeIErrorPrice j α C X := by
-  let U := log(firstScale X)
+  let U := log (firstScale X)
   let T := log X
   let w := T-U
   let A := firstScale X
@@ -210,7 +210,7 @@ private theorem slow_typeI_error (j : ℕ) (α C : ℝ) (hj : 1≤j)
 
 
 private theorem local_width_identity (T : ℝ) (hT : 0<T) :
-    log(firstScale(exp T))=T-2*log T := by
+    log (firstScale (exp T))=T-2*log T := by
   unfold firstScale
   rw [Real.log_exp,Real.log_div (Real.exp_ne_zero _) (pow_ne_zero _ hT.ne'),
     Real.log_exp,Real.log_pow]
@@ -224,7 +224,7 @@ private theorem slow_price_nonneg (M C : ℕ→ℝ) (j : ℕ) (T : ℝ)
 
 private theorem fixed_slow_price_rate (M C : ℕ→ℝ) (j : ℕ)
     (hC : 0≤C j) :
-    Tendsto (fun T=>log(1+sourceSlowPrice M C j T)/T) atTop (𝓝 0) := by
+    Tendsto (fun T=>log (1+sourceSlowPrice M C j T)/T) atTop (𝓝 0) := by
   let K := (M j)^2*(3/2)+(2:ℝ)^j+4*C j
   have hK : 0≤K := by dsimp [K]; positivity
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
@@ -288,7 +288,7 @@ private theorem slow_order_ge_one (M C : ℕ→ℝ) (T : ℝ) :
     1≤sourceSlowOrder M C T := by unfold sourceSlowOrder; exact le_max_left _ _
 
 private theorem slow_price_rate (M C : ℕ→ℝ) (hC : ∀ j≥1,0≤C j) :
-    Tendsto (fun T=>log(1+sourceSlowPrice M C (sourceSlowOrder M C T) T)/T)
+    Tendsto (fun T=>log (1+sourceSlowPrice M C (sourceSlowOrder M C T) T)/T)
       atTop (𝓝 0) := by
   have hj := slow_order_tends M C hC
   have hcast : Tendsto (fun T=>(sourceSlowOrder M C T:ℝ)) atTop atTop :=
@@ -306,8 +306,8 @@ private theorem slow_price_rate (M C : ℕ→ℝ) (hC : ∀ j≥1,0≤C j) :
 
 private theorem constant_price_rate (P : ℝ→ℝ) (K : ℝ) (hK : 1≤K)
     (hP : ∀ᶠ T in atTop,0≤P T)
-    (h : Tendsto (fun T=>log(1+P T)/T) atTop (𝓝 0)) :
-    Tendsto (fun T=>log(1+K*P T)/T) atTop (𝓝 0) := by
+    (h : Tendsto (fun T=>log (1+P T)/T) atTop (𝓝 0)) :
+    Tendsto (fun T=>log (1+K*P T)/T) atTop (𝓝 0) := by
   have hc : Tendsto (fun T : ℝ=>log K/T) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop tendsto_id
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
@@ -326,10 +326,10 @@ theorem exists_source_only_slow_order :
   ∃ (M C : ℕ→ℝ),
     (∀ j,1≤j→0<M j ∧ (∀ t,|sourceOrderFamily j t|≤M j) ∧
       0≤C j ∧ ∃ B : ℝ→ℝ,background j B ∧
-        ∀ z≥1,|greenSampling j z-B(log z)|≤C j*(1+log z)*z^(1/2-2*(j:ℝ))) ∧
+        ∀ z≥1,|greenSampling j z-B (log z)|≤C j*(1+log z)*z^(1/2-2*(j:ℝ))) ∧
     Tendsto (sourceSlowOrder M C) atTop atTop ∧
     (∀ᶠ T in atTop,sourceOrderPaid M C (sourceSlowOrder M C T) T) ∧
-    Tendsto (fun T=>log(1+longStandard (sourceSlowOrder M C T) (exp T))/T)
+    Tendsto (fun T=>log (1+longStandard (sourceSlowOrder M C T) (exp T))/T)
       atTop (𝓝 Zeta23.OPICATerminal.displacement) := by
   classical
   choose m hm hmJ using source_family_uniform_abs_bound
@@ -345,7 +345,7 @@ theorem exists_source_only_slow_order :
   have hC (j : ℕ) : 0≤C j := hc (j-1)
   have hBg (j : ℕ) (hj : 1≤j) :
       ∃ F : ℝ→ℝ,background j F ∧ ∀ z≥1,
-        |greenSampling j z-F(log z)|≤C j*(1+log z)*z^(1/2-2*(j:ℝ)) := by
+        |greenSampling j z-F (log z)|≤C j*(1+log z)*z^(1/2-2*(j:ℝ)) := by
     refine ⟨B (j-1),?_,?_⟩
     · simpa only [Nat.sub_add_cancel hj] using hB (j-1)
     · simpa only [C,Nat.sub_add_cancel hj] using hEM (j-1)
@@ -364,7 +364,7 @@ theorem exists_source_only_slow_order :
   let A (T : ℝ) := localQuotient (J T) (exp T)
   let E (T : ℝ) := nativeWindowEnergy 0 C' (T-s)
   let L (T : ℝ) := longStandard (J T) (exp T)
-  have hP : Tendsto (fun T=>log(1+P T)/T) atTop (𝓝 0) :=
+  have hP : Tendsto (fun T=>log (1+P T)/T) atTop (𝓝 0) :=
     slow_price_rate M C (fun j _=>hC j)
   have hP0 : ∀ᶠ T in atTop,0≤P T := by
     filter_upwards [eventually_ge_atTop (1:ℝ)] with T ht
@@ -372,7 +372,7 @@ theorem exists_source_only_slow_order :
   have hKP := constant_price_rate P (max 1 K) (le_max_left _ _) hP0 hP
   have hgeom := inner_log_window_support 2 C' (by norm_num [C']) (by norm_num [C'])
   have hgeom' : ∀ᶠ T : ℝ in atTop,0<T-s ∧
-      ∀ t∈Icc (T-s-C'*log(T-s)) (T-s),∀ v∈Icc (-s) s,
+      ∀ t∈Icc (T-s-C'*log (T-s)) (T-s),∀ v∈Icc (-s) s,
         t+v∈Icc (T-2*log T) T := by
     simpa only [s,UniversalSinc.fixedScale] using hgeom.1
   have hratio : Tendsto (fun T : ℝ=>(T-s)/T) atTop (𝓝 1) := by
@@ -382,12 +382,12 @@ theorem exists_source_only_slow_order :
     intro b
     filter_upwards [eventually_ge_atTop (b+s)] with T hT
     linarith
-  have hE0 : Tendsto (fun T : ℝ=>log(1+E T)/(2*(T-s))) atTop (𝓝 a) := by
+  have hE0 : Tendsto (fun T : ℝ=>log (1+E T)/(2*(T-s))) atTop (𝓝 a) := by
     simpa [E,nativeWindowEnergy,a,native_displacement_eq_terminal,Function.comp_def] using
       (native_fixed_source_window_rate 0 C' (by norm_num [C'])).comp hshift
-  have hE : Tendsto (fun T : ℝ=>log(1+E T)/(2*T)) atTop (𝓝 a) := by
+  have hE : Tendsto (fun T : ℝ=>log (1+E T)/(2*T)) atTop (𝓝 a) := by
     have hprod := hE0.mul hratio
-    apply (show Tendsto (fun T=>log(1+E T)/(2*(T-s))*((T-s)/T))
+    apply (show Tendsto (fun T=>log (1+E T)/(2*(T-s))*((T-s)/T))
       atTop (𝓝 a) by simpa using hprod).congr'
     filter_upwards [eventually_ge_atTop (1+s)] with T ht
     field_simp [show T≠0 by linarith,show T-s≠0 by linarith]
@@ -404,7 +404,7 @@ theorem exists_source_only_slow_order :
     have hT1 : 1≤T := by linarith
     have hA0 : 0≤A T := (quotient_l1_nonneg_and_approx j (exp T) _).1
     refine ⟨hA0,nativeWindowEnergy_nonneg _ _ _,hp,mul_nonneg (by positivity) hp,?_,?_⟩
-    · have hJ (t : ℝ) (ht' : t∈Icc (T-s-C'*log(T-s)) (T-s)) :
+    · have hJ (t : ℝ) (ht' : t∈Icc (T-s-C'*log (T-s)) (T-s)) :
           |primeFieldFamily 0 t|≤M j*A T := by
         apply slow_observation_of_norm j hj (M j) (hM j) (hMJ j) (exp T) t hx
         · rw [local_width_identity T hT0]
@@ -412,23 +412,23 @@ theorem exists_source_only_slow_order :
           linarith
         · rw [Real.log_exp]
           exact (hg.2 t ht' s ⟨by linarith,le_rfl⟩).2
-      have hI : T-s-C'*log(T-s)≤T-s :=
+      have hI : T-s-C'*log (T-s)≤T-s :=
         sub_le_self _ (mul_nonneg (by norm_num [C']) (log_nonneg hS1))
-      have hprice : (M j)^2*C'*log(T-s)≤P T := by
-        have hlog : log(T-s)≤T :=
+      have hprice : (M j)^2*C'*log (T-s)≤P T := by
+        have hlog : log (T-s)≤T :=
           (Real.log_le_self (by linarith : 0≤T-s)).trans (by linarith)
         have h := mul_le_mul_of_nonneg_left hlog (by positivity : 0≤(M j)^2*C')
         dsimp [P,sourceSlowPrice,C',j] at *
         nlinarith only [h,show 0≤(2:ℝ)^(J T)*T^(J T+1) by positivity,
           show 0≤4*C (J T)*T^2 by positivity]
-      change (∫ t in Icc (T-s-C'*log(T-s)) (T-s),|primeFieldFamily 0 t|^2)
+      change (∫ t in Icc (T-s-C'*log (T-s)) (T-s),|primeFieldFamily 0 t|^2)
         ≤ P T*(A T)^2
       calc
-        _ ≤ ∫ t in Icc (T-s-C'*log(T-s)) (T-s),(M j*A T)^2 := by
+        _ ≤ ∫ t in Icc (T-s-C'*log (T-s)) (T-s),(M j*A T)^2 := by
           apply integral_mono_on (nativeWindowEnergy_integrable 0 C' (T-s))
             (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)) measurableSet_Icc
           exact fun t ht'=>pow_le_pow_left₀ (abs_nonneg _) (hJ t ht') 2
-        _ = (M j)^2*C'*log(T-s)*(A T)^2 := by
+        _ = (M j)^2*C'*log (T-s)*(A T)^2 := by
           rw [integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hI,
             intervalIntegral.integral_const,smul_eq_mul]
           ring
@@ -436,13 +436,13 @@ theorem exists_source_only_slow_order :
     · have hw0 : 0≤2*log T := by positivity
       have hw : 2*log T≤2*T := by linarith [Real.log_le_self hT0.le]
       have hpw := pow_le_pow_left₀ hw0 hw j
-      have hEw : exp((2*log T)/2)=T := by
+      have hEw : exp ((2*log T)/2)=T := by
         rw [show (2*log T)/2=log T by ring,Real.exp_log hT0]
       obtain ⟨hfirst,hrest⟩ := hupper (exp T) hx
       simp only [Real.log_exp,local_width_identity T hT0] at hfirst hrest
       have hW : T-(T-2*log T)=2*log T := by ring
       rw [hW] at hfirst hrest
-      have hup : A T≤exp(a*T)*(K*((2:ℝ)^j*T^(j+1))) := by
+      have hup : A T≤exp (a*T)*(K*((2:ℝ)^j*T^(j+1))) := by
         change localQuotient j (exp T)≤_
         by_cases hjone : j=1
         · rw [hjone]
@@ -456,9 +456,9 @@ theorem exists_source_only_slow_order :
           rw [hEw] at hh
           have hfac : (1:ℝ)≤((j-1).factorial:ℝ) := by exact_mod_cast Nat.factorial_pos (j-1)
           calc
-            _ ≤ K*exp(a*T)*T*(2*log T)^j/((j-1).factorial:ℝ) := hh
-            _ ≤ K*exp(a*T)*T*(2*log T)^j := div_le_self (by positivity) hfac
-            _ ≤ K*exp(a*T)*T*(2*T)^j := mul_le_mul_of_nonneg_left hpw (by positivity)
+            _ ≤ K*exp (a*T)*T*(2*log T)^j/((j-1).factorial:ℝ) := hh
+            _ ≤ K*exp (a*T)*T*(2*log T)^j := div_le_self (by positivity) hfac
+            _ ≤ K*exp (a*T)*T*(2*T)^j := mul_le_mul_of_nonneg_left hpw (by positivity)
             _ = _ := by rw [mul_pow,pow_succ]; ring
       have hprice : (2:ℝ)^j*T^(j+1)≤P T := by
         change _ ≤ (M j)^2*(3/2)*T + (2:ℝ)^j*T^(j+1)+4*C j*T^2
@@ -497,7 +497,7 @@ theorem exists_source_only_slow_order :
 has zero logarithmic exponent for a qualified diverging order. -/
 theorem slow_order_cofactor_subpower (J : ℝ→ℕ)
     (hJ : Tendsto J atTop atTop) :
-    Tendsto (fun T=>log(1+(exp T)^(standardAlpha (J T))*
+    Tendsto (fun T=>log (1+(exp T)^(standardAlpha (J T))*
       T^(2*(1-standardAlpha (J T))))/T) atTop (𝓝 0) := by
   have hcast : Tendsto (fun T=>(J T:ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hJ
@@ -508,7 +508,7 @@ theorem slow_order_cofactor_subpower (J : ℝ→ℕ)
   have hα : Tendsto (fun T=>standardAlpha (J T)) atTop (𝓝 0) := by
     exact tendsto_const_nhds.div_atTop hden
   have hpoly := log_rate_polynomial_zero 1 2 zero_le_one
-  have hu : Tendsto (fun T=>standardAlpha (J T)+log(1+T^2)/T) atTop (𝓝 0) := by
+  have hu : Tendsto (fun T=>standardAlpha (J T)+log (1+T^2)/T) atTop (𝓝 0) := by
     simpa using hα.add hpoly
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
     (tendsto_const_nhds (x:=(0:ℝ))) hu
@@ -521,16 +521,16 @@ theorem slow_order_cofactor_subpower (J : ℝ→ℕ)
     have hpow : T^(2*(1-α))≤T^2 := by
       rw [←Real.rpow_two]
       exact Real.rpow_le_rpow_of_exponent_le ht (by linarith [hα'.1])
-    have hexp : (exp T)^α=exp(α*T) := by
+    have hexp : (exp T)^α=exp (α*T) := by
       rw [Real.rpow_def_of_pos (exp_pos _),Real.log_exp,mul_comm]
-    have h1 : 1≤exp(α*T) := one_le_exp_iff.mpr (mul_nonneg hα'.1.le hT.le)
-    have hb : 1+(exp T)^α*T^(2*(1-α))≤exp(α*T)*(1+T^2) := by
+    have h1 : 1≤exp (α*T) := one_le_exp_iff.mpr (mul_nonneg hα'.1.le hT.le)
+    have hb : 1+(exp T)^α*T^(2*(1-α))≤exp (α*T)*(1+T^2) := by
       rw [hexp]
       nlinarith only [mul_le_mul_of_nonneg_left hpow (exp_nonneg (α*T)),h1]
     have hl := Real.log_le_log (by positivity : 0<1+(exp T)^α*T^(2*(1-α))) hb
     rw [Real.log_mul (exp_ne_zero _) (by positivity : 1+T^2≠0),Real.log_exp] at hl
     calc
-      _ ≤ (α*T+log(1+T^2))/T := div_le_div_of_nonneg_right hl hT.le
-      _ = _ := by change _ = α+log(1+T^2)/T; field_simp [hT.ne']
+      _ ≤ (α*T+log (1+T^2))/T := div_le_div_of_nonneg_right hl hT.le
+      _ = _ := by change _ = α+log (1+T^2)/T; field_simp [hT.ne']
 
 end Zeta23.Step4Compression.Native.S5

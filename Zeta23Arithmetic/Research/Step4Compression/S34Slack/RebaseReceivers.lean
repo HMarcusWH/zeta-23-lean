@@ -29,7 +29,7 @@ theorem paid_power_of_relaxed_aggregate
     linarith only [hlow]
   have hb := S34Plus.aggregate_covolume_budget_cancel n D.rowDim k D.mainHeight
     (D.logB*D.budget) V δ Q g J (D.m*D.remainder) hk' hs hl
-  exact (mul_le_mul_left hn').mp (hb.trans hbudget)
+  exact le_of_mul_le_mul_left (hb.trans hbudget) hn'
 
 /-- The actual prime-error remainder at the first scale is recovered from
 the same admissible rebased Data. The second-scale error is signed. No
@@ -94,7 +94,7 @@ theorem rebased_remainder_power_rate
         congr 2; ring
   have htail : exp (-(1e6*D.logX))=D.x^(-10^6:ℝ) := by
     rw [Real.rpow_def_of_pos hx]
-    change exp (-(1e6*D.logX))=exp(log (exp D.logX)*(-10^6:ℝ))
+    change exp (-(1e6*D.logX))=exp (log (exp D.logX)*(-10^6:ℝ))
     rw [Real.log_exp]
     congr 1; ring
   have hscaled := div_le_div_of_nonneg_right

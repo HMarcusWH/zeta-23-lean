@@ -1,10 +1,11 @@
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26UniformRebase
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.RebaseReceivers
+
 /-! New stronger source-rate receiver, adapted to the M25 twelve-L supply.
 All arithmetic supply and analytic selection remain explicit premises.
 Source remainder identity, scale and parameter construction retain Alpöge /
 Claude / Anthropic attribution, upstream 72fead102f663d5c7a407964a13dc0cf9d977207,
 Apache-2.0. Uncompiled candidates. -/
-import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26UniformRebase
-import Zeta23Arithmetic.Research.Step4Compression.S34Slack.RebaseReceivers
 
 noncomputable section
 open Real Set Filter Finset Parameters

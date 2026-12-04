@@ -1,7 +1,8 @@
+import Zeta23Arithmetic.Research.Step4Compression.Common.EndgameDefinitions
+
 /-! Explicit scale comparison for M25. Uncompiled candidate proofs.
 Uses the literal admissible log-scale and rank bounds, not a prime-error
 upper or terminal theorem. -/
-import Zeta23Arithmetic.Research.Step4Compression.Common.EndgameDefinitions
 
 noncomputable section
 open Real Parameters Module
@@ -12,7 +13,7 @@ The real m,t bounds are just the source rank bounds after casting. -/
 theorem m25_exp_scale_price (X U ell m t : ℝ)
     (hX : 0≤X) (h1 : 1000000*X≤U) (h2 : 1000000*U≤ell)
     (hm0 : 0≤m) (ht0 : 0≤t)
-    (hm : m≤2*exp(X/2)) (ht : t≤15*exp(5*X)) (hb : 1000≤exp ell) :
+    (hm : m≤2*exp (X/2)) (ht : t≤15*exp (5*X)) (hb : 1000≤exp ell) :
     exp X^99+exp U^2*(exp ell)^2+4*m^2*t*exp X^999≤(exp ell)^3/8 := by
   let x := exp X
   let v := exp U
@@ -32,7 +33,7 @@ theorem m25_exp_scale_price (X U ell m t : ℝ)
   have h99 := hxpow 99 (by norm_num)
   have h1005 := hxpow 1005 (by norm_num)
   have hm2 : m^2≤4*x := calc
-    _ ≤ (2*exp(X/2))^2 := pow_le_pow_left₀ hm0 hm 2
+    _ ≤ (2*exp (X/2))^2 := pow_le_pow_left₀ hm0 hm 2
     _ = _ := by
       rw [mul_pow,← Real.exp_nat_mul]
       have he : (2:ℝ)*(X/2)=X := by ring
@@ -85,7 +86,7 @@ theorem m25_data_generator_price (P : Parameters) (D : Data P) :
     D.x^99+D.x₁^2*D.b^2+((2*D.m*D.m:ℕ):ℝ)*(2*(D.t:ℝ)*D.x^999)≤D.b^3/8 := by
   have hc : 64≤P.c := (Data.c_ge (P:=P)).1
   have hX : 0≤D.logX := by linarith [D.scale.1,D.scale.2.1,hc]
-  have ht : (D.t:ℝ)≤15*exp(5*D.logX) := by
+  have ht : (D.t:ℝ)≤15*exp (5*D.logX) := by
     dsimp [Data.t]
     push_cast
     linarith [D.r_mem.2]

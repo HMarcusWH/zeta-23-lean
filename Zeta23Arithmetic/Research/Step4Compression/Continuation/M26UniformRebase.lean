@@ -53,7 +53,7 @@ theorem m26_first_scale_exists (P : Parameters) (ε : ℝ)
     apply (div_le_iff₀ ht).mpr
     have h := (div_le_iff₀ hell).mp hthick'
     nlinarith only [h]
-  have hEllT : D.logB≤exp(1e6*D.logX) := by
+  have hEllT : D.logB≤exp (1e6*D.logX) := by
     rw [← Real.exp_log hell]
     apply Real.exp_le_exp.mpr
     linarith [D.scale.2.1,hX0]

@@ -35,7 +35,7 @@ theorem pointwise_upper_of_balanced_residual (d : Nat.Primes) (M : ℕ) [NeZero 
     _ ≤ C * x ^ (-1 / 2 + s) + Real.exp (-((10 ^ 6 : ℝ) * Real.log x)) :=
       add_le_add hfirst hsmall
     _ ≤ C * x ^ (-1 / 2 + s) + x ^ (-1 / 2 + s) :=
-      add_le_add_left htail _
+      add_le_add le_rfl htail
     _ = _ := by ring
 
 end

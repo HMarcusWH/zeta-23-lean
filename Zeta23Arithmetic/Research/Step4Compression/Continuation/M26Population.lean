@@ -1,9 +1,10 @@
-/-! Actual allowed-prime population. The standard Dirichlet prime-mass
-result exists in both pinned Mathlib epochs; it is not the historical
-arithmetic upper. No new asymptotic prime-counting theorem is assumed. -/
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Zeta23.Step4Compression.Weighted.S1.MassCounting
 import Zeta23.Step4Compression.Weighted.S1.PopulationCounting
+
+/-! Actual allowed-prime population. The standard Dirichlet prime-mass
+result exists in both pinned Mathlib epochs; it is not the historical
+arithmetic upper. No new asymptotic prime-counting theorem is assumed. -/
 
 noncomputable section
 open Filter Real Set
