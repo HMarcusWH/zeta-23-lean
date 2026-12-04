@@ -52,6 +52,57 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean"),
         },
     },
+    "continuation-m42-m47-trace": {
+        "owner": "M42-M47",
+        "expected_file": "M42M47TraceTestsExpected",
+        "expected_parent": "f43f24449a75bc4f3959c2fd9155047058fe8446",
+        "expected_freeze": "9331829da7d70818c095cd0cc51e229e50e0cc99",
+        "expected_blob": "3004abd00691430b3aad80f28e194e5c197081e6",
+        "expected_provenance": "M42_M47_ARCHIVE_TRACE_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean":
+                "b466098a3976e940af623e932c75800c67ba663f",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean":
+                "ceafb02d1e0d072a0daad541b46d7185739ac7a9",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_projection_test_le_dim":
+                ("M42M47TraceTestsExpected.TestTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_nested_test_charge":
+                ("M42M47TraceTestsExpected.NestedCharge",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_centered_test":
+                ("M42M47TraceTestsExpected.CenteredTest",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_quotient_test_bound":
+                ("M42M47TraceTestsExpected.QuotientTest",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_gain_from_trace":
+                ("M42M47TraceTestsExpected.Gain",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_paid_gain102":
+                ("M42M47TraceTestsExpected.PaidGain",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean"),
+        },
+    },
+    "continuation-m55-finite-class-count": {
+        "owner": "M55",
+        "expected_file": "M55FiniteClassCountExpected",
+        "expected_parent": "9331829da7d70818c095cd0cc51e229e50e0cc99",
+        "expected_freeze": "f76885a27074d0e847a2d56477adce7536b69392",
+        "expected_blob": "7c89497fd32a3a4aef538d7dc8a074da342b6420",
+        "expected_provenance": "M55_ARCHIVE_FINITE_CLASS_CAPS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteClassCount.lean":
+                "12ea86ce08202b3ba7b28fe47b9b46ec1c48caff",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_finite_class_count_bound":
+                ("M55FiniteClassCountExpected.ClassCountBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteClassCount.lean"),
+        },
+    },
     "continuation-m49": {
         "owner": "M49",
         "expected_file": "M49BudgetExpected",
@@ -603,6 +654,8 @@ RESEARCH_SHARED_SOURCES = {
 }
 ROOT_COUNTS = {
     ("generic", "continuation-m42-frame"): 1,
+    ("generic", "continuation-m42-m47-trace"): 6,
+    ("generic", "continuation-m55-finite-class-count"): 1,
     ("generic", "continuation-m49"): 2,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,

@@ -70,6 +70,8 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("generic", "continuation-m42-m47-trace", 6, 0),
+        ("generic", "continuation-m55-finite-class-count", 1, 0),
         ("generic", "continuation-m47-frame", 3, 0),
         ("generic", "continuation-m48-tagged", 2, 0),
         ("generic", "continuation-m50-scalar", 3, 0),

@@ -146,6 +146,12 @@ jobs:
             scope: continuation-intake-attributed
             purpose: independent-repeat
           - epoch: generic
+            scope: continuation-m42-m47-trace
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m55-finite-class-count
+            purpose: stock
+          - epoch: generic
             scope: continuation-m47-frame
             purpose: stock
           - epoch: generic
