@@ -99,6 +99,7 @@ def test_scope_denominators(directory):
         ("compact", "continuation-m49-fixed-height", 16, 0),
         ("compact", "continuation-m53-actual-completion", 3, 0),
         ("compact", "continuation-m54-actual-scales", 4, 0),
+        ("compact", "continuation-m54-sharp-handoff", 5, 0),
         ("compact", "continuation-m54-sharp-period", 1, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
@@ -240,7 +241,19 @@ def test_research_scope_imports(directory):
             "M53 requires an authenticated scale-price source")
     require(permitted_source(retained, "compact", m53_scope, intake, (retained,)),
             "approved M53 retained scale-price source")
-    return len(cases) + 33
+    m54_sharp_scope = "continuation-m54-sharp-handoff"
+    for name in ('M49FixedCompletion', 'M49FixedCompletionData', 'M53PeriodCore', 'M53PriceCore', 'M54DualPriceCore', 'M54ActualScales', 'M49HeightReceipts', 'M53EmptyCompletion', 'M54ActualPeriodSelfTest'):
+        require(permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
+                f"M54 sharp shared module {name}")
+    require(not permitted_source(prefix + "M54SharpHandoff.lean", "compact", "original", intake),
+            "M54 sharp source requires its attributed diagnostic scope")
+    for name in ("M25ScalePrice", "M25SchurPrice"):
+        source = prefix + name + ".lean"
+        require(not permitted_source(source, "compact", m54_sharp_scope, intake),
+                f"M54 requires exact retained source for {name}")
+        require(permitted_source(source, "compact", m54_sharp_scope, intake, (source,)),
+                f"M54 approved retained source {name}")
+    return len(cases) + 47
 
 
 def test_stock_lean(lean):

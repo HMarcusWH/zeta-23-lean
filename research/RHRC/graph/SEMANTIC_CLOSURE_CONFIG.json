@@ -40,6 +40,7 @@
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M53PeriodCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M53PriceCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M54ActualPeriodSelfTest": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M54SharpHandoff": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M54ActualScales": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M54DualPriceCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55FiniteEvaluationCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",

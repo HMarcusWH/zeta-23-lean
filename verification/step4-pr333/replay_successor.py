@@ -346,6 +346,42 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean"),
         },
     },
+    "continuation-m54-sharp-handoff": {
+        "owner": "M54-SHARP-HANDOFF",
+        "attributed": True,
+        "expected_file": "M54SharpHandoffExpected",
+        "expected_parent": "7ba143ac087bd3659d45257cc792e5ae4557284b",
+        "expected_freeze": "a1855b918456f7df009984508b9d68221baeeeb9",
+        "expected_blob": "b6c3dda0203ca74802ee36e362e62c018919f371",
+        "expected_provenance": "M54_ARCHIVE_FIXED_PREFIX_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean":
+                "69869652149a2a8adbdd854da86a1c4831bd9fcb",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean":
+                "42757bcd5045f9200772d9dc4b9e675d480b2bd0",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_fixed_sharp_completion":
+                ("M54SharpHandoffExpected.FixedSharpCompletion",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_complement_norm":
+                ("M54SharpHandoffExpected.ComplementNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_sharp_quotient_receipt":
+                ("M54SharpHandoffExpected.SharpQuotientReceipt",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_sharp_paired_lower":
+                ("M54SharpHandoffExpected.SharpPairedLower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_fixed_nearquadratic":
+                ("M54SharpHandoffExpected.FixedNearquadratic",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean"),
+        },
+    },
     "continuation-m54-actual-scales": {
         "owner": "M54-ACTUAL-SCALES",
         "attributed": True,
@@ -816,6 +852,17 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m54-sharp-handoff": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean",
+    ),
     "continuation-m53-actual-completion": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
@@ -853,6 +900,7 @@ ROOT_COUNTS = {
     ("generic", "continuation-m49"): 2,
     ("compact", "continuation-m49-fixed-height"): 16,
     ("compact", "continuation-m54-actual-scales"): 4,
+    ("compact", "continuation-m54-sharp-handoff"): 5,
     ("compact", "continuation-m54-sharp-period"): 1,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
