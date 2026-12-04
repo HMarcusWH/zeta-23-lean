@@ -2,7 +2,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S34.JointDefinitions
 
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators Fint
 open Zeta23Arithmetic.Research.Step4Compression.S3
 open Zeta23Arithmetic.Research.Step4Compression.S34
 namespace Step4PR333Expected.ContinuationCoverage
