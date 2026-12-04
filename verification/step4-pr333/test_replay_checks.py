@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m35-metric-core-attributed", 7, 0),
         ("compact", "continuation-m33-ordered-triangle-attributed", 3, 0),
         ("compact", "continuation-m42-m35-petersson-attributed", 1, 0),
         ("compact", "continuation-m42-actual-trace-attributed", 3, 0),
@@ -257,7 +258,16 @@ def test_research_scope_imports(directory):
         require(not permitted_source(path, "compact", "original", intake), f"M33 triangle leaked {name}")
     require(not permitted_source(prefix + "M35InvariantSplit.lean", "compact", triangle_scope, intake),
             "unrelated isotypic geometry in first-arrow triangle scope")
-    return len(cases) + 46
+    metric_scope = "continuation-m35-metric-core-attributed"
+    for name in ("M35MetricCoreDefs", "M35MetricCore"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", metric_scope, intake), f"missing M35 conditional metric {name}")
+        require(not permitted_source(path, "compact", "original", intake), f"M35 metric leaked {name}")
+    require(permitted_source(prefix + "M33TriangleOrderedDefs.lean", "compact", metric_scope, intake),
+            "missing exact M33 ordered Gram definition")
+    require(not permitted_source(prefix + "M33TriangleOrdered.lean", "compact", metric_scope, intake),
+            "M33 ordered triangle proofs leaked into M35 metric scope")
+    return len(cases) + 52
 
 
 def test_stock_lean(lean):

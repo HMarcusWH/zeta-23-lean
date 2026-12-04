@@ -61,6 +61,44 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m35-metric-core-attributed": {
+        "owner": "M35-CONDITIONAL-METRIC",
+        "attributed": True,
+        "expected_file": "M35MetricCoreExpected",
+        "expected_parent": "afe70b4a8b1a4240a654270103242cf572646d1f",
+        "expected_freeze": "b7a0759cf3b15ad3b4abd44a873672f3beb4a74d",
+        "expected_blob": "d537701741f241bd8d38976debda921d931b9b8f",
+        "expected_provenance": "M35_ARCHIVED_CONDITIONAL_METRIC_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCoreDefs.lean":
+                "ed43f3e9774899d8963307e9afc55b2ecbc28d93",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean":
+                "b9c7b27ef526a1e637be93694017a1dfa677048b",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_one_sub_pow":
+                ("Step4PR333Expected.M35MetricCore.OneSubPow",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_product_error_price":
+                ("Step4PR333Expected.M35MetricCore.ProductErrorPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_ordered_perturbation":
+                ("Step4PR333Expected.M35MetricCore.OrderedPerturbation",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_pairing_error":
+                ("Step4PR333Expected.M35MetricCore.PairingError",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_norm_price":
+                ("Step4PR333Expected.M35MetricCore.NormPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_positive_metric_of_pairing":
+                ("Step4PR333Expected.M35MetricCore.PositiveMetricOfPairing",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_metric_positive_scale":
+                ("Step4PR333Expected.M35MetricCore.PositiveScale",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean"),
+        },
+    },
     "continuation-m33-ordered-triangle-attributed": {
         "owner": "M33-ORDERED-TRIANGLE",
         "attributed": True,
@@ -919,6 +957,9 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m35-metric-core-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrderedDefs.lean",
+    ),
     "continuation-m42-m35-petersson-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -966,6 +1007,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m35-metric-core-attributed"): 7,
     ("compact", "continuation-m33-ordered-triangle-attributed"): 3,
     ("compact", "continuation-m42-m35-petersson-attributed"): 1,
     ("compact", "continuation-m42-actual-trace-attributed"): 3,
