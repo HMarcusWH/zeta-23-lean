@@ -73,6 +73,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
         ("compact", "continuation-m55-end-period-attributed", 2, 0),
+        ("compact", "continuation-m55-full-actual-attributed", 17, 0),
         ("compact", "continuation-m42-normalized-trace-attributed", 1, 0),
         ("generic", "continuation-m47-frame", 3, 0),
         ("generic", "continuation-m48-tagged", 2, 0),
@@ -208,7 +209,20 @@ def test_research_scope_imports(directory):
             "M55 attributed source leaked into the generic scope")
     require(not permitted_source(retained, "compact", m55_scope, intake, (retained,)),
             "Unrelated retained source leaked into the M55 scope")
-    return len(cases) + 7
+    m55_full_scope = "continuation-m55-full-actual-attributed"
+    require(permitted_source(m55_candidate, "compact", m55_full_scope, intake),
+            "M55 full trace rejected the retained end-period result")
+    require(permitted_source(m55_shared, "compact", m55_full_scope, intake),
+            "M55 full trace rejected the generic evaluation result")
+    require(permitted_source(prefix + "M54DualPriceCore.lean", "compact", m55_full_scope, intake),
+            "M55 full trace rejected the generic dual price result")
+    m55_trace = prefix + "M55UniversalEndTrace.lean"
+    require(permitted_source(m55_trace, "compact", m55_full_scope, intake), "M55 full trace source rejected")
+    require(not permitted_source(m55_trace, "compact", m55_scope, intake),
+            "M55 full trace leaked into the end-period diagnostic")
+    require(not permitted_source(m55_trace, "compact", "original", intake),
+            "M55 full trace leaked into the original scope")
+    return len(cases) + 13
 
 
 def test_stock_lean(lean):

@@ -15,6 +15,12 @@
   "standalone_module_roles": {
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M42TraceTests": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M47TraceRank": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55TraceDefinitions": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55UniversalEndTrace": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ActualInvariants": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55TwoSidedHandoff": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55CountBudget": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ActualArchPrice": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55EndPeriodSet": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55FiniteClassCount": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Native.DirectSampling.StrategicSawtoothContinuum": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",

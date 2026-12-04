@@ -108,6 +108,82 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean"),
         },
     },
+    "continuation-m55-full-actual-attributed": {
+        "owner": "M55",
+        "attributed": True,
+        "expected_file": "M55FullActualExpected",
+        "expected_parent": "cacfc7f2cbc5863c8b14426527bbb0763fc246c4",
+        "expected_freeze": "29462dc30fb9aefad56cfc76e8becda6598e352b",
+        "expected_blob": "56ca3b45540d1aa40ac87451cc32f02ebae88bf8",
+        "expected_provenance": "M55_ACTUAL_TRACE_WITH_SEPARATE_DEFINITION_AND_STATEMENT_FREEZES",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TraceDefinitions.lean":
+                "0ee377a29b3e353670dccecf44fd6ed51a4906f7",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean":
+                "096511f94679f7d09e15ea74083a4d8bd8b20b7d",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean":
+                "c91ec5c8bcbe38f254370fb0c3cc6edb953a7d20",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean":
+                "ae15fa6aa291edb6897269d76d784dd7df9641c4",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55CountBudget.lean":
+                "86f2ba944849dc4e1885712fc761a59d9410852a",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualArchPrice.lean":
+                "eaea77392af82f4a72e271a9e386f8884afd1342",
+        },
+        "roots": {
+            "Data.m55_reach_invariant":
+                ("M55FullActualExpected.ReachInvariant",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_terminal_phase":
+                ("M55FullActualExpected.TerminalPhase",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_actual_labelled_trace":
+                ("M55FullActualExpected.ActualLabelledTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_trace_of_labelled":
+                ("M55FullActualExpected.TraceOfLabelled",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_actual_trace":
+                ("M55FullActualExpected.ActualTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_terminal_test":
+                ("M55FullActualExpected.TerminalTest",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_actual_trace_all_tests":
+                ("M55FullActualExpected.ActualTraceAllTests",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean"),
+            "Data.m55_local_invariant_supply":
+                ("M55FullActualExpected.LocalInvariantSupply",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean"),
+            "Data.m55_branching_price":
+                ("M55FullActualExpected.BranchingPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean"),
+            "Data.m55_arch_invariant_supply":
+                ("M55FullActualExpected.ArchInvariantSupply",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean"),
+            "Data.m55_fixed_trace_local":
+                ("M55FullActualExpected.FixedTraceLocal",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean"),
+            "Data.m55_arch_of_fixed_trace":
+                ("M55FullActualExpected.ArchOfFixedTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean"),
+            "Data.m55_two_sided_trace":
+                ("M55FullActualExpected.TwoSidedTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_actual_count_bound":
+                ("M55FullActualExpected.ActualCountBound",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55CountBudget.lean"),
+            "Data.m55_actual_tuple_cap":
+                ("M55FullActualExpected.ActualTupleCap",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualArchPrice.lean"),
+            "Data.m55_actual_class_cap":
+                ("M55FullActualExpected.ActualClassCap",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualArchPrice.lean"),
+            "Data.m55_arch_full_price_of_trace":
+                ("M55FullActualExpected.ArchFullPriceOfTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualArchPrice.lean"),
+        },
+    },
     "continuation-m55-end-period-attributed": {
         "owner": "M55",
         "attributed": True,
@@ -691,6 +767,11 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m55-full-actual-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55EndPeriodSet.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean",
+    ),
     "continuation-m55-end-period-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55FiniteEvaluationCore.lean",
     ),
@@ -707,6 +788,7 @@ ROOT_COUNTS = {
     ("generic", "continuation-m42-m47-trace"): 6,
     ("generic", "continuation-m55-finite-class-count"): 1,
     ("compact", "continuation-m55-end-period-attributed"): 2,
+    ("compact", "continuation-m55-full-actual-attributed"): 17,
     ("compact", "continuation-m42-normalized-trace-attributed"): 1,
     ("generic", "continuation-m49"): 2,
     ("generic", "continuation-m51-gamma"): 2,
