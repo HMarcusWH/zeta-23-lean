@@ -97,6 +97,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m42-frame", 1, 0),
         ("generic", "continuation-m49", 2, 0),
         ("compact", "continuation-m49-fixed-height", 16, 0),
+        ("compact", "continuation-m53-actual-completion", 3, 0),
         ("compact", "continuation-m54-actual-scales", 4, 0),
         ("compact", "continuation-m54-sharp-period", 1, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
@@ -226,7 +227,20 @@ def test_research_scope_imports(directory):
     for name in ("M49HeightReceipts", "M42FrameCharge"):
         require(not permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
                 f"M54 period scope excludes unrelated completion proof {name}")
-    return len(cases) + 24
+    m53_scope = "continuation-m53-actual-completion"
+    for name in ("M49FixedCompletion", "M49FixedCompletionData", "M49HeightReceipts", "M53PeriodCore"):
+        shared = prefix + name + ".lean"
+        require(permitted_source(shared, "compact", m53_scope, intake), f"M53 shared module {name}")
+    for name in ("M53PriceCore", "M42FrameCharge"):
+        require(not permitted_source(prefix + name + ".lean", "compact", m53_scope, intake),
+                f"unrelated candidate leaked into M53: {name}")
+    require(not permitted_source(prefix + "M53ActualPeriodComplement.lean", "compact", "original", intake),
+            "M53 actual source must stay in its attributed scope")
+    require(not permitted_source(retained, "compact", m53_scope, intake),
+            "M53 requires an authenticated scale-price source")
+    require(permitted_source(retained, "compact", m53_scope, intake, (retained,)),
+            "approved M53 retained scale-price source")
+    return len(cases) + 33
 
 
 def test_stock_lean(lean):

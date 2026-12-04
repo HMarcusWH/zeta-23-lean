@@ -36,6 +36,36 @@ SAMPLING_EXPECTED_REPAIRS = {
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-m53-actual-completion": {
+        "owner": "M53-ACTUAL-COMPLETION",
+        "attributed": True,
+        "expected_file": "M53ActualCompletionExpected",
+        "expected_parent": "f2aa5a562542d92ef3620f09491719f66f93e481",
+        "expected_freeze": "1e9b3bffff8a881542eafcf80914b7f6f6962e7a",
+        "expected_blob": "c334fa55fa12d21b1ed87e60d58da44c3199ee78",
+        "expected_provenance": "M53_ARCHIVE_CONDITIONAL_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean":
+                "660994d157523fa2d1d85ff70c9bf55218e7b8f3",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean":
+                "e11fd2de544c2d462b2035e43157aa1e7fea1220",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_empty_fixed_completion":
+                ("M53ActualCompletionExpected.EmptyFixedCompletion",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_full_rank_lower":
+                ("M53ActualCompletionExpected.FullRankLower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_selected_period_completion":
+                ("M53ActualCompletionExpected.NonemptyPeriodCompletion",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean"),
+        },
+    },
     "continuation-m42-frame": {
         "owner": "M42",
         "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
@@ -786,6 +816,12 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m53-actual-completion": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean",
+    ),
     "continuation-m54-sharp-period": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
@@ -809,6 +845,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m53-actual-completion"): 3,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
     ("generic", "continuation-m55-finite-class-count"): 1,
