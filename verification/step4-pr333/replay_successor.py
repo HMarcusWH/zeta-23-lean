@@ -2996,6 +2996,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "s4q05-root-qualification"): 1,
     ("compact", "continuation-m51-m50-handoff-attributed"): 3,
     ("compact", "continuation-m43-actual-isotypic-attributed"): 4,
     ("compact", "continuation-m35-actual-orbit-average-attributed"): 4,
@@ -3501,6 +3502,20 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
         require({r["unit_id"] for r in roots} == units and all(
             r["root"] == joins[r["unit_id"]]["planned_root"] and r["file"] == joins[r["unit_id"]]["planned_file"]
             for r in roots), "native source-join candidates differ from frozen contracts")
+    if scope == "s4q05-root-qualification":
+        require(not roots, "unexpected preassigned S4.Q05 scope")
+        contracts = [u for u in registry["units"] if u["unit_id"] == "S4.Q05"]
+        expected_root = "Zeta23Arithmetic.Research.Step4Compression.S4Q.heightLe_volume_rows_of_quotient_receipt"
+        require(len(contracts) == 1 and contracts[0]["role"] == "CONDITIONAL_PROOF"
+                and contracts[0]["support_release_required"] and contracts[0]["planned_root"] == expected_root,
+                "S4.Q05 is not the frozen conditional proof")
+        roots = [r for r in candidates["units"] if r["unit_id"] == "S4.Q05"]
+        require(len(roots) == 1 and roots[0]["epoch"] == "compact"
+                and roots[0].get("replay_scope", "original") == "original"
+                and roots[0]["status"] == "CANDIDATE_UNCOMPILED"
+                and (roots[0]["root"], roots[0]["file"], roots[0]["expected"]) ==
+                (expected_root, "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean",
+                 "Step4PR333Expected.QuotientHeight.Height"), "S4.Q05 frozen candidate differs")
     if scope == GWIN02_SCOPE:
         require(not roots, "unexpected preassigned GWIN.02 scope")
         contracts = [u for u in registry["units"] if u["unit_id"] == "GWIN.02"]
@@ -3872,6 +3887,13 @@ def main():
         and all(r["status"] == "FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING" for r in fragment_results),
         "replay incomplete",
     )
+    if scope == "s4q05-root-qualification":
+        fixture_name = expected_name(roots[0])
+        fixture_path = expected_repo_path(fixture_name)
+        require(purpose == "stock" and fixture_name == "QuotientHeightExpected"
+                and expected_sources[fixture_name] == "6b2e219f8984022e64e4c7126b36cc64a80ae158"
+                and revision(f"{head}:{fixture_path}") == "ebffd041f3224f668887595f2e6f385ccde909b2",
+                "S4.Q05 expects its original frozen stock challenge")
     if scope == GWIN02_SCOPE:
         from closure_successor import audit_gwin02
 
