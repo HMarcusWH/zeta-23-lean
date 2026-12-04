@@ -77,7 +77,8 @@ its receipt. When generated products change, the relay also includes a Git
 bundle that carries the exact reviewed candidate and requires the sealed source
 commit as its prerequisite.
 
-Import the bundle into a checkout containing that prerequisite. Confirm that
-the candidate SHA, parent, tree and generated product hashes match the
-independent receipt before publishing it through a repository identity with
-write access to the target ref. The relay itself only needs read permissions.
+If the generated review ref has already been initialized to the sealed source
+commit, the relay fast-forwards it after uploading the receipt and bundle.
+When the review ref is absent, the bundle remains available for an authorized
+publisher. Before publishing, verify that the candidate SHA, parent, tree and
+generated product hashes match the independent receipt.

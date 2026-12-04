@@ -99,7 +99,7 @@ jobs:
   relay:
     needs: [producer, independent]
     permissions:
-      contents: read
+      contents: write
       actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -149,3 +149,30 @@ jobs:
           name: step4-canonical-relay-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/step4-canonical-relay
           if-no-files-found: error
+      - name: Advance the initialized generated review ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          candidate=$(git rev-parse HEAD)
+          if [[ "$candidate" == "$SOURCE_SHA" ]]; then
+            exit 0
+          fi
+          test "$(git show -s --format=%P HEAD)" = "$SOURCE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test -z "$(git diff --name-only "$SOURCE_SHA" "$candidate" -- .github/workflows)"
+          ref="refs/heads/ops/step4-generated-$SOURCE_SHA"
+          header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          remote=$(git -c "http.https://github.com/.extraheader=$header" ls-remote origin "$ref")
+          if [[ -z "$remote" ]]; then
+            echo 'The verified candidate is available in the relay artifact.'
+            exit 0
+          fi
+          if [[ "$remote" == "$(printf '%s\t%s' "$candidate" "$ref")" ]]; then
+            exit 0
+          fi
+          test "$remote" = "$(printf '%s\t%s' "$SOURCE_SHA" "$ref")"
+          git -c "http.https://github.com/.extraheader=$header" \
+            push --force-with-lease="$ref:$SOURCE_SHA" origin "HEAD:$ref"

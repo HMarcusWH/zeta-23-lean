@@ -34,7 +34,8 @@ theorem gamma_weight_normalization (k : ℕ) :
     simp only [Real.rpow_natCast, Real.Gamma_nat_eq_factorial] at h
     have hcast : ((k:ℝ)+1) = ((k+1:ℕ):ℝ) := by simp
     rw [hcast, Real.rpow_natCast, one_div, inv_pow] at h
-    simpa only [neg_mul, div_eq_mul_inv, mul_comm] using h
+    rw [div_eq_mul_inv, mul_comm (k.factorial : ℝ)]
+    simpa only [neg_mul] using h
   refine ⟨hZ, ?_⟩
   rw [integral_div, I, div_self (ne_of_gt hZ)]
 
