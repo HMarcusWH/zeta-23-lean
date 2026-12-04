@@ -75,6 +75,17 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m35-physical-blocks-receiver-attributed': {'owner': 'M35-PHYSICAL-BLOCKS-RECEIVER',
+         'attributed': True,
+         'expected_file': 'M35PhysicalBlocksReceiverExpected',
+         'expected_parent': '224c99f3eb98105c760b9bc30e1cc565f0ca143e',
+         'expected_freeze': 'dc9cd47bf33fa12c3d138bea2848e3ecd7073859',
+         'expected_blob': 'b9e891073d2d1a633fea47f6beb715883674bf0c',
+         'expected_provenance': 'M35_PHYSICAL_BLOCKS_RECEIVER_ARCHIVE_SEPARATELY_STATED',
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': '6271a5cc8ceb6fbf704d65dc5014c6f999e70c1b',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': '4e73d7a2125a43e3748b788a5188d7333b608bf8'},
+         'roots': {'Data.m35_isotypic_of_physical_blocks': ('Step4PR333Expected.M35PhysicalBlocksReceiver.ConditionalIsotypicCertificate',
+                                                            'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean')}},
     'continuation-m35-actual-orbit-average-attributed': {'owner': 'M35-ACTUAL-ORBIT-AVERAGE',
          'attributed': True,
          'expected_file': 'M35ActualOrbitAverageExpected',
@@ -2398,6 +2409,16 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m35-physical-blocks-receiver-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCoreDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualOrbitDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35BlockTrace.lean",
+    ),
     "continuation-m35-actual-orbit-average-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean",
@@ -2792,6 +2813,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m35-physical-blocks-receiver-attributed"): 1,
     ("compact", "continuation-m35-actual-orbit-average-attributed"): 4,
     ('compact', 'continuation-m35-actual-physical-attributed'): 5,
     ("compact", "continuation-m49-attributed-handoff-source"): 6,
