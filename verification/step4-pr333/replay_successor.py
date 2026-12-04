@@ -70,10 +70,10 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.st31_divide_scaled_identity":
-                ("ST31WeylDenominatorExpected.DivideScaledIdentity",
+                ("Step4PR333Expected.ST31WeylDenominator.DivideScaledIdentity",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.st31_weighted_fock_scale":
-                ("ST31WeylDenominatorExpected.WeightedFockScale",
+                ("Step4PR333Expected.ST31WeylDenominator.WeightedFockScale",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean"),
         },
     },
