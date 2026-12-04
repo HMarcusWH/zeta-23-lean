@@ -130,10 +130,13 @@ RESEARCH_INTAKES = {
          'expected_parent': '141788d5297d2f97f3cab4337f4e1562db562e22',
          'expected_freeze': '9f490e77507fbb034f94055b313e7a2b24c867cb',
          'expected_blob': 'e441cd570e6df9ca19b5d2ba3c6484f194ab4ac1',
+         'expected_notation_scope_repair': {'parent': '4dbfee90c4b34c4848b6fd29b3a03fa6249defa4',
+                                            'freeze': '851b5212d74b156e23afd8d01f93bf17fd0fd316',
+                                            'blob': '9fbd25822b9961f9912e3770e26418f18e926601'},
          'expected_provenance': 'M35_ACTUAL_ORBIT_AVERAGE_ARCHIVE_SEPARATELY_STATED',
-         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualOrbitDefs.lean': '99df84150eea0b70baeba054b29d7fd475e7de65',
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualOrbitDefs.lean': '44c356c7622c1900fc5eca92800111191fc6b9f2',
                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualOrbit.lean': '3a0b5de5623356148d03a5c947eabb8f60bb470d',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean': '1063b6f9fec660681f167670b6b8264dec164943'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean': '44ddc990479d9ea19c6a7f62f501814836e939ee'},
          'roots': {'Data.m35_physical_mean_commutes': ('Step4PR333Expected.M35ActualOrbitAverage.MeanCommutes',
                                                        'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean'),
                    'Data.m35_physical_mean_symmetric': ('Step4PR333Expected.M35ActualOrbitAverage.MeanSymmetric',
@@ -149,8 +152,8 @@ RESEARCH_INTAKES = {
          'expected_freeze': 'dc9cd47bf33fa12c3d138bea2848e3ecd7073859',
          'expected_blob': 'b9e891073d2d1a633fea47f6beb715883674bf0c',
          'expected_provenance': 'M35_PHYSICAL_BLOCKS_RECEIVER_ARCHIVE_SEPARATELY_STATED',
-         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': '6271a5cc8ceb6fbf704d65dc5014c6f999e70c1b',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': 'ff3d9c14639ca87a90345b6ac7fa3f8cba778440'},
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': 'caa8fd0852f531d0309bb5bfc4b764fb209dfb5b',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': 'a5ebca80c51a3aaa06a9b7447a4d1948c3286e77'},
          'roots': {'Data.m35_isotypic_of_physical_blocks': ('Step4PR333Expected.M35PhysicalBlocksReceiver.ConditionalIsotypicCertificate',
                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean')}},
     "continuation-m43-orbit-matrix": {
@@ -3264,9 +3267,18 @@ def authenticate_research_intake(head, record):
         }, "unexpected projection scalar repair owner or fixture")
         repair = projection_repair
     if repair is not None:
+        notation_repair = {
+            ("M33-ORDERED-TRIANGLE", "M33OrderedTriangleExpected"): (
+                b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n",
+                b"open scoped InnerProductSpace\n",
+            ),
+            ("M35-ACTUAL-ORBIT-AVERAGE", "M35ActualOrbitAverageExpected"): (
+                b"open scoped InnerProductSpace BigOperators\n",
+                b"open scoped Fint\n",
+            ),
+        }.get((owner, record["expected_file"]))
         if projection_repair is None:
-            require(owner == "M33-ORDERED-TRIANGLE" and record["expected_file"] == "M33OrderedTriangleExpected",
-                    "unexpected notation-scope repair owner or fixture")
+            require(notation_repair is not None, "unexpected notation-scope repair owner or fixture")
         repaired_freeze = repair["freeze"]
         repaired_parent = repair["parent"]
         require(git("rev-list", "--parents", "-n", "1", repaired_freeze).decode().split() ==
@@ -3282,10 +3294,9 @@ def authenticate_research_intake(head, record):
         expected = git("show", f"{freeze}:{path}")
         after = git("show", f"{repaired_freeze}:{path}")
         if projection_repair is None:
-            anchor = b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n"
-            require(expected.count(anchor) == 1
-                    and after == expected.replace(anchor, anchor + b"open scoped InnerProductSpace\n"),
-                    f"{owner} fixture changes more than activating the explicit inner product notation")
+            anchor, activation = notation_repair
+            require(expected.count(anchor) == 1 and after == expected.replace(anchor, anchor + activation, 1),
+                    f"{owner} fixture changes more than activating the exact notation scope")
         elif owner == "M42-ACTUAL-DATA-TRACE":
             anchor = b".range.starProjection (z j)"
             annotated = ".range.starProjection (𝕜 := ℂ) (z j)".encode("utf-8")

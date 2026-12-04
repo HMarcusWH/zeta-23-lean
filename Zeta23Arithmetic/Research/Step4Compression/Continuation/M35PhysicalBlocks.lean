@@ -6,6 +6,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicDefinitions
 noncomputable section
 open Module Matrix Finset Fintype Submodule LinearMap
 open scoped InnerProductSpace Matrix BigOperators
+open scoped Fint
 open Zeta23Arithmetic.Research.Step4Compression.S3
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
