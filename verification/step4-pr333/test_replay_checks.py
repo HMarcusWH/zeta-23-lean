@@ -97,6 +97,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m42-frame", 1, 0),
         ("generic", "continuation-m49", 2, 0),
         ("compact", "continuation-m49-fixed-height", 16, 0),
+        ("compact", "continuation-m48-m49-tagged-handoff", 14, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
         ("compact", "continuation-attributed", 2, 0),
@@ -204,7 +205,22 @@ def test_research_scope_imports(directory):
     require(not permitted_source(retained, "compact", scope, intake), "M49 requires an authenticated retained source")
     require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M49 retained source")
     require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M49 core leaked into original")
-    return len(cases) + 6
+    tagged_scope = "continuation-m48-m49-tagged-handoff"
+    for name in ("M48TaggedBasis", "M48TaggedBasisData", "M49Budget",
+                 "M49FixedCompletion", "M49FixedCompletionData", "M49HeightReceipts"):
+        require(permitted_source(prefix + name + ".lean", "compact", tagged_scope, intake),
+                f"tagged handoff shared source {name}")
+    for name in ("M47TraceRank", "M42FrameCharge", "M24AttributedShortNormalization"):
+        require(not permitted_source(prefix + name + ".lean", "compact", tagged_scope, intake),
+                f"unrelated source leaked into tagged handoff: {name}")
+    for other_scope in ("original", "continuation-m49-fixed-height", "continuation-m48-tagged"):
+        require(not permitted_source(prefix + "M49TaggedCore.lean", "compact", other_scope, intake),
+                f"tagged handoff source leaked into {other_scope}")
+    require(not permitted_source(retained, "compact", tagged_scope, intake),
+            "tagged handoff requires the authenticated scale-price source")
+    require(permitted_source(retained, "compact", tagged_scope, intake, (retained,)),
+            "approved tagged handoff scale-price source")
+    return len(cases) + 20
 
 
 def test_stock_lean(lean):
