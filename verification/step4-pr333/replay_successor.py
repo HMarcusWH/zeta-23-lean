@@ -116,9 +116,13 @@ RESEARCH_INTAKES = {
         "expected_freeze": "3e998ea43769584631594a7c4efa009636f586eb",
         "expected_blob": "ab613fdeecedeb864035d47a8b4ac83239e10c7e",
         "expected_provenance": "M55_ARCHIVE_ACTUAL_END_PERIOD_STATEMENTS_SEPARATELY_STATED",
+        "source_archive": {
+            "commit": "d966ea5bd32e961fd4b52b84568d68e7e29d9bd2",
+            "blob": "65a30aa9c37e708fe348fb92ce98d39795c9d995",
+        },
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55EndPeriodSet.lean":
-                "65a30aa9c37e708fe348fb92ce98d39795c9d995",
+                "2861b9785c7868cc891ad3042a0773b3b04f0610",
         },
         "roots": {
             "Data.m55_endPeriod_mem_labelled":
@@ -841,6 +845,17 @@ def authenticate_research_intake(head, record):
             f"{owner} expected-source blob differs")
     for source, blob in record["source_blobs"].items():
         require(revision(f"{head}:{source}") == blob, f"{owner} candidate source differs: {source}")
+    if record["expected_file"] == "M55EndPeriodSetExpected":
+        (source,) = record["source_blobs"]
+        archive = record["source_archive"]
+        archive_source = f"{archive['commit']}:{source}"
+        require(revision(archive_source) == archive["blob"], "Archived M55 end-period source differs")
+        before = git("show", archive_source)
+        marker = b"/-- Source-matched finite evaluation with the tidy support fixed first.\n"
+        added = b"set_option maxHeartbeats 4000000 in\n"
+        require(before.count(marker) == 1, "M55 end-period declaration marker differs")
+        require(git("show", f"{head}:{source}") == before.replace(marker, added + marker, 1),
+                "M55 end-period repair extends beyond the scoped heartbeat option")
     return freeze
 
 
