@@ -22,7 +22,7 @@ def HalfSpectrum : Prop :=
     ∃ H : Submodule ℂ D.rows,
       (1 - 80 / D.b ^ 4) * (D.rowDim : ℝ) ≤ finrank ℂ H ∧
       ∀ x : D.rows, ((finrank ℂ D.Column : ℝ) / (2 * D.rowDim)) * ‖H.starProjection (𝕜 := ℂ) x‖ ^ 2 ≤
-        (∑ s : D.G, ‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) x‖ ^ 2) /
+        (∑ s : D.G, ‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) x) (D.projectedPoincare s).range‖ ^ 2) /
           (Fintype.card D.G : ℝ)
 
 def RectangularRange : Prop :=
