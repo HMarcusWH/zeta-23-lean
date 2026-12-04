@@ -54,6 +54,13 @@ M26_EXPECTED_PARENT = "3042d0e1dfd0efeed829fcd95664b7598d24bdc2"
 M26_EXPECTED_FREEZE = "933ec0377ee060fe211c0df9cdb34bd37fefdbc7"
 M26_EXPECTED_OLD_BLOB = "07b8c1ce9d11d609257afbdd35854d03ed720147"
 M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
+GWIN02_SCOPE = "gwin02-root-qualification"
+GWIN02_ROOT = "Zeta23.Step4Compression.Analytic.GWIN.gamma_weight_normalization"
+GWIN02_SOURCE = "Zeta23/Step4Compression/Analytic/GWIN/GammaMoments.lean"
+GWIN02_SOURCE_BLOB = "79d76af3b79aae4f65046b4aa0c4af99aac76265"
+GWIN02_EXPECTED = "Step4PR333Expected.AdditionalWeighted.GWIN02"
+GWIN02_EXPECTED_ORIGIN = "3a868b8e27a159247391a1b691eb5886a42310fa"
+GWIN02_EXPECTED_BLOB = "8f975804b0d865efaa3098cc6db5d9ed3e7538b6"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
@@ -740,6 +747,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", GWIN02_SCOPE): 1,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
@@ -972,6 +980,19 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
         require({r["unit_id"] for r in roots} == units and all(
             r["root"] == joins[r["unit_id"]]["planned_root"] and r["file"] == joins[r["unit_id"]]["planned_file"]
             for r in roots), "native source-join candidates differ from frozen contracts")
+    if scope == GWIN02_SCOPE:
+        require(not roots, "unexpected preassigned GWIN.02 scope")
+        contracts = [u for u in registry["units"] if u["unit_id"] == "GWIN.02"]
+        require(len(contracts) == 1 and contracts[0]["role"] == "SUPPORT_PROOF"
+                and contracts[0]["support_release_required"]
+                and (contracts[0]["planned_root"], contracts[0]["planned_file"]) ==
+                (GWIN02_ROOT, GWIN02_SOURCE), "GWIN.02 is not the mandatory frozen support proof")
+        roots = [r for r in candidates["units"] if r["unit_id"] == "GWIN.02"]
+        require(len(roots) == 1 and roots[0]["epoch"] == "compact"
+                and roots[0].get("replay_scope", "original") == "original"
+                and roots[0]["status"] == "CANDIDATE_UNCOMPILED"
+                and (roots[0]["root"], roots[0]["file"], roots[0]["expected"]) ==
+                (GWIN02_ROOT, GWIN02_SOURCE, GWIN02_EXPECTED), "GWIN.02 frozen candidate differs")
     if scope in RESEARCH_INTAKES:
         require(not roots, "Frozen registry unexpectedly contains supplemental research roots")
         record = RESEARCH_INTAKES[scope]
@@ -1090,6 +1111,15 @@ def main():
     all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")} | set(RESEARCH_SOURCE_SCOPES)
     roots, fragments, targets = select_scope(candidates, extension, intake, registry, epoch, scope)
     expected_sources = authenticate_expected_sources(candidates["expected_type_sources"], head, freeze)
+    if scope == GWIN02_SCOPE:
+        require(purpose == "independent-repeat", "GWIN.02 requires a fresh independent repeat")
+        fixture = expected_repo_path(expected_name(roots[0]))
+        require(revision(f"{head}:{GWIN02_SOURCE}") == GWIN02_SOURCE_BLOB,
+                "GWIN.02 candidate source pin differs")
+        require(expected_sources[expected_name(roots[0])] == GWIN02_EXPECTED_ORIGIN
+                and revision(f"{GWIN02_EXPECTED_ORIGIN}:{fixture}") ==
+                revision(f"{head}:{fixture}") == GWIN02_EXPECTED_BLOB,
+                "GWIN.02 expected source pin differs")
     contract_successor = None
     if (epoch, scope) == ("native", "original"):
         contract_successor = frozen_json(head, "S504D_REAL_CONTRACT.json")
@@ -1273,6 +1303,17 @@ def main():
         and all(r["status"] == "FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING" for r in fragment_results),
         "replay incomplete",
     )
+    if scope == GWIN02_SCOPE:
+        from closure_successor import audit_gwin02
+
+        receipt = audit_gwin02(stage, out, roots, logrun)
+        require(receipt["project_declarations"] == [GWIN02_ROOT],
+                "GWIN.02 depends on unexpected project declarations")
+        write_json(out / "gwin02-dependency-closure.json", {
+            **context, **receipt, "schema": "STEP4_GWIN02_DEPENDENCY_CLOSURE_RECEIPT_V1",
+            "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "job": os.environ.get("GITHUB_JOB"), "proof_authority": False,
+        })
     if scope == "continuation-m49" and purpose == "independent-repeat":
         from closure_successor import audit_m49
 

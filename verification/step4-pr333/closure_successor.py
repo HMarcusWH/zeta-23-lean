@@ -1,4 +1,4 @@
-"""Export and verify the closure of the Mathlib-only M49 roots and native source joins."""
+"""Export and verify the complete closures of registered Step 4 proof roots."""
 
 import hashlib
 import json
@@ -16,6 +16,9 @@ STANDARD = {"Init", "Lean", "Std", "Mathlib", "Aesop", "Batteries", "Qq", "Plaus
 PREFIX = "Zeta23Arithmetic.Research.Step4Compression.Continuation."
 M49_MODULE = PREFIX + "M49Budget"
 M49_ROOTS = [(PREFIX + name, M49_MODULE) for name in ("m49_budget_eleven_half", "m49_scalar_cancel")]
+GWIN02_PREFIX = "Zeta23.Step4Compression.Analytic.GWIN."
+GWIN02_MODULE = GWIN02_PREFIX + "GammaMoments"
+GWIN02_ROOTS = [(GWIN02_PREFIX + "gamma_weight_normalization", GWIN02_MODULE)]
 NATIVE_PREFIX = "Zeta23.Step4Compression.Native.S5."
 NATIVE_SOURCE_MODULE = NATIVE_PREFIX + "SourceIdentity"
 NATIVE_SOURCE_ROOTS = [(NATIVE_PREFIX + name, NATIVE_SOURCE_MODULE)
@@ -33,6 +36,7 @@ def module(path):
 
 def outputs(graph, roots=M49_ROOTS, native_source_joins=False):
     """Reject wrong origins, extra or missing records, and any open edge."""
+    project_modules = {origin for _, origin in roots}
     nodes = {}
     edges = dict.fromkeys(CHANNELS, 0)
     with graph.open(encoding="utf-8") as f:
@@ -47,7 +51,7 @@ def outputs(graph, roots=M49_ROOTS, native_source_joins=False):
             require(name and name not in nodes, f"missing or duplicate closure declaration {name}")
             require(row["kind"] in KINDS, f"unknown declaration kind {name}")
             require(row["kind"] != "AXIOM" or name in AXIOMS, f"unapproved closure axiom {name}")
-            allowed_project = origin.startswith("Zeta23.") if native_source_joins else origin == M49_MODULE
+            allowed_project = origin.startswith("Zeta23.") if native_source_joins else origin in project_modules
             require(allowed_project or origin.split(".", 1)[0] in STANDARD,
                     f"unapproved closure origin {origin}: {name}")
             for channel in CHANNELS:
@@ -85,6 +89,10 @@ def outputs(graph, roots=M49_ROOTS, native_source_joins=False):
 
 def audit_m49(stage, out, roots, logrun):
     return audit_scope(stage, out, roots, logrun, M49_MODULE, M49_ROOTS)
+
+
+def audit_gwin02(stage, out, roots, logrun):
+    return audit_scope(stage, out, roots, logrun, GWIN02_MODULE, GWIN02_ROOTS)
 
 
 def audit_native_source_joins(stage, out, roots, logrun):

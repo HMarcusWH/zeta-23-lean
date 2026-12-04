@@ -93,6 +93,7 @@ def test_scope_denominators(directory):
         ("native", "original", 70, 5),
         ("native", "source-joins", 2, 0),
         ("compact", "original", 56, 22),
+        ("compact", "gwin02-root-qualification", 1, 0),
         ("calibration", "original", 1, 0),
         ("generic", "continuation", 11, 0),
         ("generic", "continuation-m42-frame", 1, 0),
@@ -130,7 +131,22 @@ def test_scope_denominators(directory):
         u for u in registry["units"] if u["implementation_status"] != "TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED"
     ]}
     rejected(candidates, intake, bad_registry, "compact", "original", "definition denominator")
-    return len(expected) + 4
+    scope = "gwin02-root-qualification"
+    roots, _, _ = select_scope(candidates, extension, intake, registry, "compact", scope)
+    require(roots == [r for r in candidates["units"] if r["unit_id"] == "GWIN.02"],
+            "GWIN.02 diagnostic must reuse the exact registered root")
+    wrong_fixture = {**candidates, "units": [
+        ({**r, "expected": "Step4PR333Expected.GammaOriginal.GWIN01"}
+         if r["unit_id"] == "GWIN.02" else r) for r in candidates["units"]
+    ]}
+    rejected(wrong_fixture, intake, registry, "compact", scope, "GWIN.02 frozen candidate differs")
+    optional_contract = {**registry, "units": [
+        ({**u, "support_release_required": False}
+         if u["unit_id"] == "GWIN.02" else u) for u in registry["units"]
+    ]}
+    rejected(candidates, intake, optional_contract, "compact", scope, "mandatory frozen support proof")
+    rejected(candidates, intake, registry, "calibration", scope, "unsupported")
+    return len(expected) + 8
 
 
 def run_lean(lean, source):
