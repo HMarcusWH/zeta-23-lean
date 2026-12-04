@@ -1,8 +1,9 @@
-/-! Proposed independent statement-source challenges. These use only the
-source predicates and M26 definitions. Not frozen/elaborated type digests. -/
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26RebaseDefinitions
 import Zeta23.Step4Compression.Weighted.S1.CountingDefinitions
 import Zeta23.Step4Compression.Weighted.S2.Targets
+
+/-! Proposed independent statement-source challenges. These use only the
+source predicates and M26 definitions. Not frozen/elaborated type digests. -/
 
 noncomputable section
 open Real Set Filter Finset Parameters
