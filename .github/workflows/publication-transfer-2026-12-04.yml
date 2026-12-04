@@ -1,0 +1,31 @@
+name: Assemble publication PDF (one-time)
+on:
+  push:
+    branches:
+      - transfer/2026-12-04-companion
+    paths:
+      - 'publication-transfer/companion/**'
+      - '.github/workflows/publication-transfer-2026-12-04.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: publication-transfer/companion
+          fetch-depth: 1
+      - name: Assemble and verify exact PDF bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat publication-transfer/companion/part-*.bin > publication-transfer/companion/Canonical_Weil_Companion.pdf
+          echo "d8ac7ed65568b0a90a03ee46a1b51e9c362f43e25b317305aaf0cd2ff23d39b1  publication-transfer/companion/Canonical_Weil_Companion.pdf" | sha256sum -c
+          test "$(git hash-object publication-transfer/companion/Canonical_Weil_Companion.pdf)" = 57bdf3dddfcb8fa70283686195ee45f216b32c86
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publication-transfer/companion/Canonical_Weil_Companion.pdf
+          git commit -m "Assemble exact companion PDF from verified transport chunks"
+          git push origin HEAD:refs/heads/transfer/2026-12-04-companion
