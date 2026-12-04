@@ -56,10 +56,16 @@ theorem m48_short_witness (D : Data P) (N : M48Normalization D) (t : Finset D.G)
     rw [A.row_span_original]; simp_rw [hR]
   have hu : span ℂ (Set.range A.y) = ⨆ s ∈ A.used, (D.projectedPoincare s).range := by
     rw [A.row_span_used]; simp_rw [hR]
-  have hdo : A.n = finrank ℂ ↥(⨆ s ∈ t, (D.projectedPoincare s).range) := by
-    rw [A.row_dim_original]; simp_rw [hR]
-  have hdu : A.n = finrank ℂ ↥(⨆ s ∈ A.used, (D.projectedPoincare s).range) := by
-    rw [A.row_dim_used]; simp_rw [hR]
+  -- Transport the already proved span equalities before applying finrank.
+  -- Rewriting under the dependent subtype directly did not find the ranges.
+  have hdo : A.n = finrank ℂ ↥(⨆ s ∈ t, (D.projectedPoincare s).range) :=
+    A.row_dim_original.trans
+      (congrArg (fun K : Submodule ℂ D.rows => finrank ℂ ↥K)
+        (A.row_span_original.symm.trans ho))
+  have hdu : A.n = finrank ℂ ↥(⨆ s ∈ A.used, (D.projectedPoincare s).range) :=
+    A.row_dim_used.trans
+      (congrArg (fun K : Submodule ℂ D.rows => finrank ℂ ↥K)
+        (A.row_span_used.symm.trans hu))
   have hm : ∀ i, A.y i ∈ Set.image2 (fun s φ => m48ScaledMap D N.q s φ)
       (A.used : Set D.G) D.integralRamified := by
     intro i

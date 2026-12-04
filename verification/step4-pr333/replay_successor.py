@@ -1403,7 +1403,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M48_M49_ARCHIVE_TAGGED_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean":
-                "d169c1e3c9e7e835e504bbd37e2cbce100ba33a8",
+                "bd261776a59f45ca22e8b73fa3a2cb0aa244ab4e",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean":
                 "99a55bf1ca8144b2239ae94120752a6fa6db3a6c",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean":
@@ -3553,7 +3553,7 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "d7afdd75b72cacf0af892739e4a8bf4d0378c34c"
+    active_blob = "955291beb7b9c6db6be70fd67ca1966469cb01a0"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")

@@ -30,6 +30,48 @@ private theorem volume_ratio_of_gram
   exact one_determinant (θ := θ) (o := o) (x := x) (α := α) (δ := δ) (g := g)
     (γ := γ) (e := e) u hu hi hdim hGram hγ0 hγ he Λ k w l
 
+/-- Reorder the scalar price while the Hilbert carriers are still abstract,
+without repeating the concrete determinant instance elaboration. -/
+private theorem volume_ratio_of_gram_price
+    {T W S : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Module.Finite ℂ W]
+    {H : T → Type} [∀ t, NormedAddCommGroup (H t)] [∀ t, InnerProductSpace ℂ (H t)]
+    [Fintype S] (u : ∀ t, W →ₗ[ℂ] H t) (volume : T → ℂ)
+    (hvol : ∀ t, volume t = ((u t).normDet : ℂ) ^ 2)
+    (o : T) (θ : PrimePadicIso → T) (x : S → W) (V Q δ g : ℝ) (k : ℕ)
+    (γ : PrimePadicIso → ℂ) (e : ℕ → ℝ)
+    (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) → Set (H (θ ι)))
+    (hu : Function.Injective (u o)) (hi : LinearIndependent ℂ x)
+    (hdim : finrank ℂ W = Fintype.card S)
+    (hGram : ∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (u o ∘ x)).det‖ ≤ exp (V + Q))
+    (hγ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g (fun ι => (‖γ ι‖ ^ 2 :)⁻¹))
+    (he : ∀ U : Finset ℕ, ∑ l ∈ U, e l ≤ δ)
+    (w : ∀ ι j, ∀ a ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ b ∈ Λ ι j, ‖j ⟪a,b⟫_ℂ‖ ≤ 1)
+    (l : ∀ ι j, ∃ m : Matrix S S ℂ, exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j m.det‖ ∧
+      ∀ i, ∑ p, m i p • u (θ ι) (x p) ∈ Λ ι j) :
+    HeightLe (V + 2 * δ + Q + k * g) (fun ι => volume (θ ι) / volume o) := by
+  have h : HeightLe (V + Q + 2 * δ + k * g) (fun ι => volume (θ ι) / volume o) :=
+    volume_ratio_of_gram u volume hvol o θ x (V + Q) δ g k γ e Λ
+      hu hi hdim hGram hγ0 hγ he w l
+  exact h.mono (by linarith) (fun _ => le_rfl)
+
+/-- Covolume is specific to the source level forms, not an arbitrary Hilbert
+space. Check this Gram conversion once with a variable finite family. -/
+private theorem actual_row_gram_bound (D : Data P) {S : Type} [Fintype S]
+    (x : S → D.rows) (α : ℝ)
+    (hV : ∀ σ, covolumeSq (D.Θ 1 ∘ x) σ ≤ exp α) :
+    ∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (D.Θ 1 ∘ x)).det‖ ≤ exp α := by
+  intro σ
+  exact norm_map_det_gram_le (y := D.Θ 1 ∘ x) (V := α) (σ := σ) hV
+
+/-- Check the exact defining volume identity at a variable twist, separately
+from the concrete determinant application. No nonvanishing hypothesis is added. -/
+private theorem actual_row_volume_eq (D : Data P) (t : D.MFoldTwist) :
+    D.𝔷 t = ((D.Θ t).normDet : ℂ) ^ 2 := rfl
+
+-- The two prior public specializations exhausted the 4M heartbeat budget.
+-- Keep the generic proof and all other declarations at the registered budget;
+-- allow a bounded, declaration-local retry for the remaining concrete transport.
+set_option maxHeartbeats 8000000 in
 /-- The original one-determinant input is fully exposed on the actual
 source maps. One basis, one family and both local pairing recombinations
 are retained; the quotient price changes only the uniform Gram bound. -/
@@ -52,15 +94,10 @@ theorem heightLe_volume_rows_of_quotient_receipt
     HeightLe (V+2*δ+Q+k*g) (fun ι=>D.𝔷 (θ ι)/D.𝔷 1) := by
   have hdim : finrank ℂ D.rows = Fintype.card (Fin n ⊕ Fin k) := by
     simpa only [Fintype.card_sum, Fintype.card_fin] using hk
-  have hGram : ∀ σ : ℂ ≃+* ℂ,
-      ‖σ (Matrix.gram ℂ (D.Θ 1 ∘ (y ⊕ᵥ z))).det‖ ≤ exp (V + Q) := by
-    intro σ
-    exact norm_map_det_gram_le (y := D.Θ 1 ∘ (y ⊕ᵥ z)) (V := V + Q) (σ := σ) hV
-  have h : HeightLe (V + Q + 2 * δ + k * g) (fun ι => D.𝔷 (θ ι) / D.𝔷 1) :=
-    volume_ratio_of_gram (T := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
-      (H := fun t => LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
-      D.Θ D.𝔷 (fun _ => rfl) 1 θ (y ⊕ᵥ z) (V + Q) δ g k γ e Λ hu hi hdim
-      hGram hγ0 hγ he w l
-  exact h.mono (by linarith) (fun _ => le_rfl)
+  exact volume_ratio_of_gram_price
+    (T := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
+    (H := fun t => LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
+    D.Θ D.𝔷 (actual_row_volume_eq D) 1 θ (y ⊕ᵥ z) V Q δ g k γ e Λ
+    hu hi hdim (actual_row_gram_bound D (y ⊕ᵥ z) (V + Q) hV) hγ0 hγ he w l
 
 end Zeta23Arithmetic.Research.Step4Compression.S4Q
