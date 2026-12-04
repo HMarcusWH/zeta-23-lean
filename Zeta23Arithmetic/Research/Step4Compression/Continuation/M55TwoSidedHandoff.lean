@@ -41,14 +41,15 @@ theorem m55_arch_of_fixed_trace {Λ : GridDatum (1:D.MFoldTwist)} {y}
       ‖σ (endPeriod Λ y)‖ ≤ (D.M55TermCount 1 q:ℝ)*R := by
   let R := (exp (D.x^99*D.b^2))^(2*D.m+1)*√(B false)*√(B true)
   obtain ⟨S,hS,hA⟩ := D.m55_arch_invariant_supply σ B hk
+  have hσ (z : ℂ) : σ.toRingHom z = σ z := rfl
   have hj : ∀ i, ‖σ (a i)‖ ≤ R := by
     intro i
-    simpa only [one_mul] using D.m55_terminal_test 1 y S hS σ.toRingHom 1 R
-      (by simpa only [one_mul] using hA) (a i) (ha i)
+    simpa only [one_mul, hσ] using D.m55_terminal_test 1 y S hS σ.toRingHom 1 R
+      (fun hv' hv => by simpa only [one_mul, hσ] using hA hv' hv) (a i) (ha i)
   refine ⟨hj,?_⟩
   rw [heq]
-  simpa only [one_mul,Fintype.card_fin] using m55_finite_arch_bound σ.toRingHom 1 a R
-    (fun i => by simpa only [one_mul] using hj i)
+  simpa only [one_mul, hσ, Fintype.card_fin] using m55_finite_arch_bound σ.toRingHom 1 a R
+    (fun i => by simpa only [one_mul, hσ] using hj i)
 
 /-- Actual two-sided receipt at the trivial twist. The local and all
 Archimedean projections use the same summands a, q and input pair y. -/
