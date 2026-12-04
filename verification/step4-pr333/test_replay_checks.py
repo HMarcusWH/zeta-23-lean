@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m33-ordered-triangle-attributed", 3, 0),
         ("compact", "continuation-m42-m35-petersson-attributed", 1, 0),
         ("compact", "continuation-m42-actual-trace-attributed", 3, 0),
         ("compact", "continuation-m42-m47-direct-s3-attributed", 13, 0),
@@ -249,7 +250,14 @@ def test_research_scope_imports(directory):
     path = prefix + "M24SourceRankTransport.lean"
     require(not permitted_source(path, "compact", petersson_scope, intake), "unauthenticated ramification donor")
     require(permitted_source(path, "compact", petersson_scope, intake, (path,)), "authenticated ramification donor")
-    return len(cases) + 41
+    triangle_scope = "continuation-m33-ordered-triangle-attributed"
+    for name in ("M33TriangleOrderedDefs", "M33TriangleOrdered"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", triangle_scope, intake), f"missing M33 triangle source {name}")
+        require(not permitted_source(path, "compact", "original", intake), f"M33 triangle leaked {name}")
+    require(not permitted_source(prefix + "M35InvariantSplit.lean", "compact", triangle_scope, intake),
+            "unrelated isotypic geometry in first-arrow triangle scope")
+    return len(cases) + 46
 
 
 def test_stock_lean(lean):
