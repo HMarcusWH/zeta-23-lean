@@ -298,6 +298,24 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean"),
         },
     },
+    "continuation-m54-sharp-period": {
+        "owner": "M54-SHARP-PERIOD",
+        "attributed": True,
+        "expected_file": "M54SharpPeriodExpected",
+        "expected_parent": "2174b5cca6e5b0b430881828536065b58bc4c64f",
+        "expected_freeze": "4e05818edbf8db989408918d21e3d44db9f33336",
+        "expected_blob": "6e4fd78d752dc11f9445c565a587cf07ef352a30",
+        "expected_provenance": "M54_ARCHIVE_FIXED_PREFIX_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean":
+                "6ed2894e54fdc9f5cccff41b63ac9654895c01a0",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_selected_period_completion_sharp":
+                ("M54SharpPeriodExpected.SelectedPeriod",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean"),
+        },
+    },
     "continuation-m54-actual-scales": {
         "owner": "M54-ACTUAL-SCALES",
         "attributed": True,
@@ -768,6 +786,14 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m54-sharp-period": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean",
+    ),
     "continuation-m54-actual-scales": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
@@ -790,6 +816,7 @@ ROOT_COUNTS = {
     ("generic", "continuation-m49"): 2,
     ("compact", "continuation-m49-fixed-height"): 16,
     ("compact", "continuation-m54-actual-scales"): 4,
+    ("compact", "continuation-m54-sharp-period"): 1,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
     ("generic", "continuation-m48-tagged"): 2,

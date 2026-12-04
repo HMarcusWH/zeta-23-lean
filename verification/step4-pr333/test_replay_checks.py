@@ -98,6 +98,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m49", 2, 0),
         ("compact", "continuation-m49-fixed-height", 16, 0),
         ("compact", "continuation-m54-actual-scales", 4, 0),
+        ("compact", "continuation-m54-sharp-period", 1, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
         ("compact", "continuation-attributed", 2, 0),
@@ -216,7 +217,16 @@ def test_research_scope_imports(directory):
                 f"unrelated candidate leaked into M54: {name}")
     require(not permitted_source(retained, "compact", m54_scope, intake, (retained,)),
             "M54 first-scale scope must not claim a retained scale-price exception")
-    return len(cases) + 15
+    m54_sharp_scope = "continuation-m54-sharp-period"
+    for name in ('M49FixedCompletion', 'M49FixedCompletionData', 'M53PeriodCore', 'M53PriceCore', 'M54DualPriceCore', 'M54ActualScales'):
+        require(permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
+                f"M54 sharp shared module {name}")
+    require(not permitted_source(prefix + "M54ActualPeriodSelfTest.lean", "compact", "original", intake),
+            "M54 sharp source requires its attributed diagnostic scope")
+    for name in ("M49HeightReceipts", "M42FrameCharge"):
+        require(not permitted_source(prefix + name + ".lean", "compact", m54_sharp_scope, intake),
+                f"M54 period scope excludes unrelated completion proof {name}")
+    return len(cases) + 24
 
 
 def test_stock_lean(lean):
