@@ -371,6 +371,37 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean"),
         },
     },
+    "continuation-m53-tagged-handoff": {
+        "owner": "M53-TAGGED-HANDOFF",
+        "attributed": True,
+        "expected_file": "M53HandoffExpected",
+        "expected_parent": "acb9a6a3ae6d8b7ebf1bac40d7a83cdb6b3e7f23",
+        "expected_freeze": "aa7bc58b271dc85b2e5a4b1a1ee3b76936bab4c8",
+        "expected_blob": "d9a32aafa9e57c59f52a2cdeaa6bf7fb4c9c4e3e",
+        "expected_provenance": "M53_ARCHIVE_HANDOFF_CONDITIONAL_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53Handoff.lean":
+                "6447aab5656db259f554ebda2fc967cab9bdf84d",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_fixed_completion":
+                ("Step4PR333Expected.M53Handoff.FixedCompletion",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53Handoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_tagged_completion_of_prefix":
+                ("Step4PR333Expected.M53Handoff.TaggedCompletion",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53Handoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_remainder_of_tagged_prefix":
+                ("Step4PR333Expected.M53Handoff.TaggedRemainder",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53Handoff.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_lower_of_sharp_generators":
+                ("Step4PR333Expected.M53Handoff.LowerOfSharpGenerators",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53Handoff.lean"),
+        },
+    },
     "continuation-m53-actual-completion": {
         "owner": "M53-ACTUAL-COMPLETION",
         "attributed": True,
@@ -844,6 +875,22 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m53-tagged-handoff": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightScale.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedReceiptData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PeriodCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean",
+    ),
     "continuation-m48-m49-tagged-handoff": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
@@ -875,6 +922,7 @@ ROOT_COUNTS = {
     ("compact", "continuation-m49-fixed-height"): 16,
     ("compact", "continuation-m48-m49-tagged-handoff"): 14,
     ("compact", "continuation-m53-actual-completion"): 3,
+    ("compact", "continuation-m53-tagged-handoff"): 4,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
     ("generic", "continuation-m48-tagged"): 2,

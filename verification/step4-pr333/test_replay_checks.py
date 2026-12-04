@@ -99,6 +99,7 @@ def test_scope_denominators(directory):
         ("compact", "continuation-m49-fixed-height", 16, 0),
         ("compact", "continuation-m48-m49-tagged-handoff", 14, 0),
         ("compact", "continuation-m53-actual-completion", 3, 0),
+        ("compact", "continuation-m53-tagged-handoff", 4, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
         ("compact", "continuation-attributed", 2, 0),
@@ -234,7 +235,37 @@ def test_research_scope_imports(directory):
             "tagged handoff requires the authenticated scale-price source")
     require(permitted_source(retained, "compact", tagged_scope, intake, (retained,)),
             "approved tagged handoff scale-price source")
-    return len(cases) + 29
+    handoff_scope = "continuation-m53-tagged-handoff"
+    shared_handoff = (
+        "M48ShortWitnessData",
+        "M48StrongPrefixData",
+        "M48TaggedBasisData",
+        "M49Budget",
+        "M49FixedCompletion",
+        "M49FixedCompletionData",
+        "M49HeightReceipts",
+        "M49HeightScale",
+        "M49TaggedCore",
+        "M49TaggedReceiptData",
+        "M53ActualPeriodComplement",
+        "M53EmptyCompletion",
+        "M53PeriodCore",
+        "M53PriceCore",
+    )
+    for name in shared_handoff:
+        require(permitted_source(prefix + name + ".lean", "compact", handoff_scope, intake),
+                f"M53 handoff shared source {name}")
+    for name in ("M48ShortWitness", "M48StrongPrefix", "M47TraceRank", "M24AttributedShortNormalization"):
+        require(not permitted_source(prefix + name + ".lean", "compact", handoff_scope, intake),
+                f"unrelated source leaked into M53 handoff: {name}")
+    for other_scope in ("original", "continuation-m53-actual-completion", "continuation-m48-m49-tagged-handoff"):
+        require(not permitted_source(prefix + "M53Handoff.lean", "compact", other_scope, intake),
+                f"M53 handoff source leaked into {other_scope}")
+    require(not permitted_source(retained, "compact", handoff_scope, intake),
+            "M53 handoff requires the authenticated scale-price source")
+    require(permitted_source(retained, "compact", handoff_scope, intake, (retained,)),
+            "approved M53 handoff scale-price source")
+    return len(cases) + 52
 
 
 def test_stock_lean(lean):
