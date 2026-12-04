@@ -122,7 +122,7 @@ private theorem slow_small_bound (j : ℕ) (hj : 1≤j)
       _ ≤ (1/sqrt (m:ℝ))*(C*(1+log z)*z^r) := by
         apply mul_le_mul (div_le_div_of_nonneg_right hμ (sqrt_nonneg _))
           _ (abs_nonneg _) (by positivity)
-        simpa [hzlog] using hE
+        simpa [hzlog, z, r] using hE
       _ ≤ (1/sqrt (m:ℝ))*(C*(1+T)*z^r) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
@@ -202,9 +202,10 @@ private theorem slow_typeI_error (j : ℕ) (α C : ℝ) (hj : 1≤j)
     _ ≤ ∫ t in I,|e t| := hi
     _ ≤ ∫ t in I,D :=
       setIntegral_mono_on (he.abs.integrableOn_compact isCompact_Icc)
-        (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)) measurableSet_Icc hpoint
+        (integrableOn_const isCompact_Icc.measure_lt_top.ne) measurableSet_Icc hpoint
     _ = w*D := by
-      rw [I,integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hUT,
+      change (∫ t in Icc U T, D) = w * D
+      rw [integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hUT,
         intervalIntegral.integral_const,smul_eq_mul]
     _ = _ := by dsimp [D,typeIErrorPrice,w,U,T,A]; ring
 
@@ -282,7 +283,7 @@ private theorem slow_order_eventually_paid (M C : ℕ→ℝ) (hC : 0≤C 1) :
   have hn : 1≤n := Nat.le_findGreatest hf hp
   have he : sourceSlowOrder M C T=n := by unfold sourceSlowOrder; exact max_eq_right hn
   rw [he]
-  exact Nat.findGreatest_spec hf hp
+  exact Nat.findGreatest_spec (P := fun k => sourceOrderPaid M C k T) hf hp
 
 private theorem slow_order_ge_one (M C : ℕ→ℝ) (T : ℝ) :
     1 ≤ sourceSlowOrder M C T := by unfold sourceSlowOrder; exact le_max_left _ _
@@ -420,20 +421,20 @@ theorem exists_source_only_slow_order :
         have h := mul_le_mul_of_nonneg_left hlog (by positivity : 0≤(M j)^2*C')
         dsimp [P,sourceSlowPrice,C',j] at *
         nlinarith only [h,show 0≤(2:ℝ)^(J T)*T^(J T+1) by positivity,
-          show 0≤4*C (J T)*T^2 by positivity]
+          show 0≤4*C (J T)*T^2 from mul_nonneg (mul_nonneg (by norm_num) (hC _)) (sq_nonneg T)]
       change (∫ t in Icc (T-s-C'*log (T-s)) (T-s),|primeFieldFamily 0 t|^2)
         ≤ P T*(A T)^2
       calc
         _ ≤ ∫ t in Icc (T-s-C'*log (T-s)) (T-s),(M j*A T)^2 := by
-          apply integral_mono_on (nativeWindowEnergy_integrable 0 C' (T-s))
-            (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top)) measurableSet_Icc
+          apply setIntegral_mono_on (nativeWindowEnergy_integrable 0 C' (T-s))
+            (integrableOn_const isCompact_Icc.measure_lt_top.ne) measurableSet_Icc
           exact fun t ht'=>pow_le_pow_left₀ (abs_nonneg _) (hJ t ht') 2
         _ = (M j)^2*C'*log (T-s)*(A T)^2 := by
           rw [integral_Icc_eq_integral_Ioc,←intervalIntegral.integral_of_le hI,
             intervalIntegral.integral_const,smul_eq_mul]
           ring
         _ ≤ _ := mul_le_mul_of_nonneg_right hprice (sq_nonneg _)
-    · have hw0 : 0≤2*log T := by positivity
+    · have hw0 : 0≤2*log T := mul_nonneg (by norm_num) (Real.log_nonneg hT1)
       have hw : 2*log T≤2*T := by linarith [Real.log_le_self hT0.le]
       have hpw := pow_le_pow_left₀ hw0 hw j
       have hEw : exp ((2*log T)/2)=T := by
@@ -447,10 +448,13 @@ theorem exists_source_only_slow_order :
         by_cases hjone : j=1
         · rw [hjone]
           have hsq : T≤T^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hT1) hT0.le]
-          have hb := mul_le_mul_of_nonneg_left (hw.trans (by linarith only [hsq])) hK
-          have hm := mul_le_mul_of_nonneg_right hb (exp_nonneg (a*T))
-          norm_num
-          nlinarith only [hm,hfirst]
+          have hwidth : 2 * log T ≤ 2 * T ^ 2 :=
+            hw.trans (mul_le_mul_of_nonneg_left hsq (by norm_num))
+          calc
+            _ ≤ K*(2*log T)*exp (a*T) := hfirst
+            _ ≤ K*(2*T^2)*exp (a*T) :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hwidth hK) (exp_nonneg _)
+            _ = _ := by norm_num <;> ring
         · have hj2 : 2≤j := by omega
           have hh := hrest j hj2
           rw [hEw] at hh
@@ -463,7 +467,7 @@ theorem exists_source_only_slow_order :
       have hprice : (2:ℝ)^j*T^(j+1)≤P T := by
         change _ ≤ (M j)^2*(3/2)*T + (2:ℝ)^j*T^(j+1)+4*C j*T^2
         linarith only [show 0≤(M j)^2*(3/2)*T by positivity,
-          show 0≤4*C j*T^2 by positivity]
+          show 0≤4*C j*T^2 from mul_nonneg (mul_nonneg (by norm_num) (hC j)) (sq_nonneg T)]
       exact hup.trans (mul_le_mul_of_nonneg_left
         (mul_le_mul (le_max_right 1 K) hprice (by positivity) (by positivity))
         (exp_nonneg _))
@@ -480,16 +484,17 @@ theorem exists_source_only_slow_order :
     rw [standard_typeI_exponent_zero j hj,Real.rpow_zero,mul_one,
       Real.log_exp,local_width_identity T (by linarith)]
     have hw : 2*log T≤2*T := by linarith [Real.log_le_self (by linarith : 0≤T)]
-    have hw0 : 0≤2*log T := by positivity
+    have hw0 : 0≤2*log T := mul_nonneg (by norm_num) (Real.log_nonneg (by linarith))
     have hbd : C j*(1+T)*(2*log T)≤4*C j*T^2 := by
       have hh := mul_le_mul (mul_le_mul_of_nonneg_left
-        (show 1+T≤2*T by linarith) (hC j)) hw hw0 (by positivity)
+        (show 1+T≤2*T by linarith) (hC j)) hw hw0 (mul_nonneg (hC j) (by linarith))
       nlinarith only [hh]
     have hprice : 4*C j*T^2≤P T := by
       change _ ≤ (M j)^2*(3/2)*T + (2:ℝ)^j*T^(j+1)+4*C j*T^2
       linarith only [show 0≤(M j)^2*(3/2)*T by positivity,
         show 0≤(2:ℝ)^j*T^(j+1) by positivity]
-    convert hbd.trans hprice using 1 <;> ring
+    rw [show T-(T-2*log T)=2*log T by ring]
+    exact hbd.trans hprice
   exact ⟨(quotient_l1_nonneg_and_approx j (exp T) _).1,
     (quotient_l1_nonneg_and_approx j (exp T) _).1,hp,he.2.trans he'⟩
 
@@ -501,10 +506,11 @@ theorem slow_order_cofactor_subpower (J : ℝ→ℕ)
       T^(2*(1-standardAlpha (J T))))/T) atTop (𝓝 0) := by
   have hcast : Tendsto (fun T=>(J T:ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hJ
-  have hden : Tendsto (fun T=>4*(J T:ℝ)) atTop atTop :=
-    tendsto_atTop_mono' _ hcast (by
-      filter_upwards [hJ.eventually (eventually_ge_atTop (1:ℕ))] with T ht
-      positivity)
+  have hden : Tendsto (fun T=>4*(J T:ℝ)) atTop atTop := by
+    refine tendsto_atTop_mono' _ ?_ hcast
+    filter_upwards [] with T
+    have hj : 0 ≤ (J T : ℝ) := Nat.cast_nonneg _
+    linarith
   have hα : Tendsto (fun T=>standardAlpha (J T)) atTop (𝓝 0) := by
     exact tendsto_const_nhds.div_atTop hden
   have hpoly := log_rate_polynomial_zero 1 2 zero_le_one
@@ -513,7 +519,10 @@ theorem slow_order_cofactor_subpower (J : ℝ→ℕ)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
     (tendsto_const_nhds (x:=(0:ℝ))) hu
   · filter_upwards [eventually_ge_atTop (1:ℝ)] with T ht
-    exact div_nonneg (log_nonneg (by positivity)) (by linarith)
+    have hT : 0 ≤ T := by linarith
+    have hp := mul_nonneg (Real.rpow_nonneg (exp_nonneg T) (standardAlpha (J T)))
+      (Real.rpow_nonneg hT (2*(1-standardAlpha (J T))))
+    exact div_nonneg (log_nonneg (le_add_of_nonneg_right hp)) hT
   · filter_upwards [eventually_ge_atTop (1:ℝ),hJ.eventually (eventually_ge_atTop (1:ℕ))] with T ht hj
     let α := standardAlpha (J T)
     have hα' := standard_alpha_bounds (J T) hj
