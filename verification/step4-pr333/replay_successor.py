@@ -38,6 +38,12 @@ WEIGHTED_EXPECTED_PARENT = "748bccd98c44d38f6afa3c22d978c975e46348c0"
 WEIGHTED_EXPECTED_FREEZE = "46e3063f8931354e04540e227074ed683371cc70"
 WEIGHTED_EXPECTED_OLD_BLOB = "7bf40584cd4db67853a922b79cac23ab2a1a1e5e"
 WEIGHTED_EXPECTED_BLOB = "e734402c1d91a78a59154b7e8b0c5ef22ad2b414"
+M21_PRESPREAD_EXPECTED = "ContinuationPreSpreadExpected"
+M21_PRESPREAD_EXPECTED_HISTORICAL = "3ac3f6fa4284ded0726fe8712907e7561c2e2ded"
+M21_PRESPREAD_EXPECTED_PARENT = "5a2155aae6aefda684b6e183fc149a2332012cd5"
+M21_PRESPREAD_EXPECTED_FREEZE = "0f6a35830da2936bba45ea55bcd28d10caa9d587"
+M21_PRESPREAD_EXPECTED_OLD_BLOB = "aa73590d6ee3e0eca7fc93f3d19dd5add8063799"
+M21_PRESPREAD_EXPECTED_BLOB = "2d842fe3a7d81e5ff0eeec0a71d0f0d1a47f7c35"
 M24_M25_EXPECTED_HISTORICAL = "07a44e20b5acfc817c2a7f6341105999fb6aee15"
 M24_M25_EXPECTED_PARENT = "9bbf52776e75a0f3239545ddf5accd51450b90e4"
 M24_M25_EXPECTED_FREEZE = "3042d0e1dfd0efeed829fcd95664b7598d24bdc2"
@@ -3201,6 +3207,28 @@ def authenticate_expected_sources(initial, head, successor_freeze):
     require(prefix is not None and prefix[2] + b"\n" + prefix[1] + b"\n" + before[prefix.end():] == after,
             "M26 fixture must only move its module documentation below the existing imports")
     sources[M26_EXPECTED] = freeze
+
+    parent, freeze = M21_PRESPREAD_EXPECTED_PARENT, M21_PRESPREAD_EXPECTED_FREEZE
+    path = expected_repo_path(M21_PRESPREAD_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent],
+            "M21 pre-spread expected-source freeze parent differs")
+    require(git("merge-base", M21_PRESPREAD_EXPECTED_HISTORICAL, parent).decode().strip() ==
+            M21_PRESPREAD_EXPECTED_HISTORICAL
+            and git("merge-base", freeze, head).decode().strip() == freeze,
+            "M21 pre-spread expected-source freeze differs in ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "M21 pre-spread expected-source freeze must change only its fixture")
+    require(sources[M21_PRESPREAD_EXPECTED] == M21_PRESPREAD_EXPECTED_HISTORICAL
+            and revision(f"{sources[M21_PRESPREAD_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            M21_PRESPREAD_EXPECTED_OLD_BLOB, "historical M21 pre-spread expected source differs")
+    require(revision(f"{freeze}:{path}") == M21_PRESPREAD_EXPECTED_BLOB,
+            "M21 pre-spread expected-source freeze blob differs")
+    before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+    # Filling has a universe-zero field parameter. The ambient inner-product space remains polymorphic.
+    require(before.count(b"{E : Type u}") == 4
+            and before.replace(b"{E : Type u}", b"{E : Type}") == after,
+            "M21 pre-spread expected-source freeze must only correct four retained Filling binders")
+    sources[M21_PRESPREAD_EXPECTED] = freeze
 
     for name, freeze in sources.items():
         path = expected_repo_path(name)

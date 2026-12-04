@@ -42,6 +42,7 @@ FRAMEWORK_EDITS = {
 CANDIDATE_PREFIXES = ("Zeta23/Step4Compression/", "Zeta23Arithmetic/Research/Step4Compression/")
 VERIFICATION_PREFIX = "verification/step4-pr333/"
 REVIEWED_EXPECTED_REPAIRS = {
+    VERIFICATION_PREFIX + "expected/ContinuationPreSpreadExpected.lean": "2d842fe3a7d81e5ff0eeec0a71d0f0d1a47f7c35",
     VERIFICATION_PREFIX + "expected/ContinuationM26Expected.lean": "80b6a93c9ddf34052cf829f65ed713690bafab26",
     VERIFICATION_PREFIX + "expected/WeightedExpected.lean": "e734402c1d91a78a59154b7e8b0c5ef22ad2b414",
     VERIFICATION_PREFIX + "expected/ContinuationM24FillingExpected.lean": "091a905449536e4f42d6eb860e5b01884ba59dd1",
