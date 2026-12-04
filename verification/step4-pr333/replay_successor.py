@@ -334,6 +334,150 @@ RESEARCH_INTAKES = {
                 ("M49Expected.Cancel", "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean"),
         },
     },
+    "continuation-m48-m49-tagged-handoff": {
+        "owner": "M48-M49-TAGGED-HANDOFF",
+        "attributed": True,
+        "expected_file": "M48M49TaggedHandoffExpected",
+        "expected_parent": "bb29bbc553caf811bd4f4702c8a128b7a3d0bd3b",
+        "expected_freeze": "63fecdbd4f2901f8a9ba7d96536a43bc9be21465",
+        "expected_blob": "65fea248070367fe4ef2d0a92debe84ac6464ffc",
+        "expected_provenance": "M48_M49_ARCHIVE_TAGGED_CONDITIONAL_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean":
+                "e490688e8d6bb29a7ebfe72acadeda60ef8bcbce",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean":
+                "6fe406387dcaf588c949cab344014a7691e890df",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean":
+                "a1b1e85cf6615de9d09fe107b3e7c416fd937d57",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean":
+                "f52bf87e21a24b5220fd5a7c83a6f64f6d5fc35b",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightScale.lean":
+                "ce9b1ee430570979bb1613b634e5b3ab20cd562b",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean":
+                "21093f59bfc23150787c8129706bd3d9e1c4ebfe",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedReceiptData.lean":
+                "6ab455b66526c0cb1e0d3be0611a65cc3400a9dc",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_normalization_of_literal":
+                ("Step4PR333Expected.M48M49TaggedHandoff.LiteralNormalization",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_scaled_range":
+                ("Step4PR333Expected.M48M49TaggedHandoff.ScaledRange",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_short_witness":
+                ("Step4PR333Expected.M48M49TaggedHandoff.ShortWitness",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_pruned_budget":
+                ("Step4PR333Expected.M48M49TaggedHandoff.PrunedBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_exact_short_of_witness":
+                ("Step4PR333Expected.M48M49TaggedHandoff.ExactShortOfWitness",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_exact_short_of_enough_normalization":
+                ("Step4PR333Expected.M48M49TaggedHandoff.ExactShortOfEnough",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_old_cost_of_strong":
+                ("Step4PR333Expected.M48M49TaggedHandoff.OldCostOfStrong",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_old_rank_of_strong":
+                ("Step4PR333Expected.M48M49TaggedHandoff.OldRankOfStrong",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_exact_short_of_prefix":
+                ("Step4PR333Expected.M48M49TaggedHandoff.ExactShortOfPrefix",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_raw_main_height_abs":
+                ("Step4PR333Expected.M48M49TaggedHandoff.MainHeightScale",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightScale.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_completion_of_prefix":
+                ("Step4PR333Expected.M48M49TaggedHandoff.CompletionOfPrefix",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_tagged_receipt":
+                ("Step4PR333Expected.M48M49TaggedHandoff.TaggedReceipt",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_tagged_budget":
+                ("Step4PR333Expected.M48M49TaggedHandoff.TaggedBudget",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_remainder_eleven_half":
+                ("Step4PR333Expected.M48M49TaggedHandoff.TaggedRemainder",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean"),
+        },
+    },
+    "continuation-m49-fixed-height": {
+        "owner": "M49-FIXED-HEIGHT",
+        "attributed": True,
+        "expected_file": "M49FixedHeightExpected",
+        "expected_parent": "a95bf69f902c4332124b3e85b23f03e546d870a2",
+        "expected_freeze": "4ad77b84935b7a943fe05d9c48a9c7aa7bc4ae07",
+        "expected_blob": "aa06216bbf7c475111e449a42aa4928937dfdeac",
+        "expected_provenance": "M49_ARCHIVE_HEIGHT_CONDITIONAL_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean":
+                "6713f61d99ab47642b58bf5c770d6bd0b7326816",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean":
+                "7107a8de2aae095721322a32944ac7c5ed6a340d",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean":
+                "7aa78abecfcb15209a420aa51543377c8ac3a76b",
+        },
+        "retained_core_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
+                "e63a9588937e726ca6b1839ded81d8dca5efd89f",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_complement_integral":
+                ("M49FixedHeightExpected.ComplementIntegral",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_complement_norm":
+                ("M49FixedHeightExpected.ComplementNorm",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_defect_receipt":
+                ("M49FixedHeightExpected.DefectReceipt",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_fixed_completion_exists":
+                ("M49FixedHeightExpected.FixedCompletion",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_forward_height":
+                ("M49FixedHeightExpected.ForwardHeight",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_full_covolume":
+                ("M49FixedHeightExpected.FullCovolume",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_gamma_height":
+                ("M49FixedHeightExpected.GammaHeight",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_gamma_nonzero":
+                ("M49FixedHeightExpected.GammaNonzero",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_paired_lower":
+                ("M49FixedHeightExpected.PairedLower",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_pairing_integral":
+                ("M49FixedHeightExpected.PairingIntegral",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_price_eighth":
+                ("M49FixedHeightExpected.PriceEighth",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_price_quarter":
+                ("M49FixedHeightExpected.PriceQuarter",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_recombine":
+                ("M49FixedHeightExpected.Recombine",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_recombine_pair":
+                ("M49FixedHeightExpected.RecombinePair",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_theta_injective":
+                ("M49FixedHeightExpected.ThetaInjective",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_vol_nonzero":
+                ("M49FixedHeightExpected.VolumeNonzero",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean"),
+        },
+    },
     "continuation-m51-gamma": {
         "owner": "M51",
         "expected_file": "M51Expected",
@@ -863,6 +1007,14 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m48-m49-tagged-handoff": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean",
+    ),
     "continuation-m42-actual-trace-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -909,6 +1061,8 @@ ROOT_COUNTS = {
     ("generic", "continuation-m55-finite-class-count"): 1,
     ("compact", "continuation-m42-normalized-trace-attributed"): 1,
     ("generic", "continuation-m49"): 2,
+    ("compact", "continuation-m48-m49-tagged-handoff"): 14,
+    ("compact", "continuation-m49-fixed-height"): 16,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
     ("generic", "continuation-m48-tagged"): 2,

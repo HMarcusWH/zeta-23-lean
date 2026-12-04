@@ -1,0 +1,136 @@
+name: Step 4 M48/M49 tagged handoff diagnostic
+on:
+  push:
+    branches: [research/step4-m48-m49-tagged-qualification-20261204]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-m48-m49-tagged-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_EPOCH: compact
+  STEP4_REPLAY_SCOPE: continuation-m48-m49-tagged-handoff
+  STEP4_REPLAY_PURPOSE: stock
+
+jobs:
+  compact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Check the exact candidate and the replay policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/step4-receipt"
+          mkdir -p "$out"
+          python3 -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy.json"
+          python3 -O -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy-optimized.json"
+          cmp "$out/replay-policy.json" "$out/replay-policy-optimized.json"
+          df -h . "$RUNNER_TEMP" > "$out/runner-disk-before.txt"
+      - name: Materialize isolated epoch
+        run: bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Verify exact archived and repaired donor sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old active path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$active"
+            printf "%s %s %s\n" "$old" "$active" "$path"
+          done >"$out/m48-m49-retained-donor-pins.txt" <<'PINS'
+          aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 Zeta23Arithmetic/Lib/Adelic/CuspForms/LevelForms.lean
+          6a50a8625395accdb37ea57a49296ee8c326fb1b 6a50a8625395accdb37ea57a49296ee8c326fb1b Zeta23Arithmetic/New/Columns/LocalStatement.lean
+          a496a09556c5c51eb339c80cae73a6d849b2d8db a496a09556c5c51eb339c80cae73a6d849b2d8db Zeta23Arithmetic/New/Data/AdmissibleData.lean
+          9a8c3b05eb87494a8a9d653730955e853207216d 9a8c3b05eb87494a8a9d653730955e853207216d Zeta23Arithmetic/New/Data/Magnitudes.lean
+          1fe24a3d367415cc8704518285e1b1b6ab95e3be 1fe24a3d367415cc8704518285e1b1b6ab95e3be Zeta23Arithmetic/New/Endgame/LongForms.lean
+          0602da58bc2b0949aa79da5727f2bf55824c3cdf 0602da58bc2b0949aa79da5727f2bf55824c3cdf Zeta23Arithmetic/New/Endgame/ShortAndEnough.lean
+          9138ae3d87526029c252da02c377f4909f4e9b0c 9138ae3d87526029c252da02c377f4909f4e9b0c Zeta23Arithmetic/New/Exchange/CrudeRows.lean
+          52ae844223f2e70baab5bddce5b5466cd504975b 52ae844223f2e70baab5bddce5b5466cd504975b Zeta23Arithmetic/New/Heights/Heights.lean
+          1e7f66924221e48aea3cfc453000999507c474dc 1e7f66924221e48aea3cfc453000999507c474dc Zeta23Arithmetic/New/Heights/OneDeterminant.lean
+          6c9dd86e6cad9dd1330d370b9f3492794bb97b0f 6c9dd86e6cad9dd1330d370b9f3492794bb97b0f Zeta23Arithmetic/New/Rows/MonomialCoefficientVector.lean
+          7e62fae3b6f877e6abfd3ee43452803e4274d42c 7e62fae3b6f877e6abfd3ee43452803e4274d42c Zeta23Arithmetic/New/Rows/RowVolume.lean
+          6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
+          9c927f9c06669fbf129206334c616d82bf94c163 402b156c8c542dc59066181ca9497f28049863b9 Zeta23Arithmetic/Research/Step4Compression/Common/EndgameReceivers.lean
+          65758448c18fcfd2c5f42dc6c2a521851590c43c 65758448c18fcfd2c5f42dc6c2a521851590c43c Zeta23Arithmetic/Research/Step4Compression/Continuation/M17SourceJoinCandidates.lean
+          23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean
+          66f290bfe0f67f1f78f3ad31aab75f4730ae9d99 9a83e98d9e21c1a3b6753fd1e867564d1e7e9b95 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22DefectCompletionCandidate.lean
+          bbfca56e140cfe521e2e45c759c4e0a34db48f1b 25a76d6fe151db09fef7208440d9e560db250cda Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean
+          bd34fe89fead685b338b12d246a582cc120baed2 003022220e7aa737b804e41c3ab075db1a2b44a0 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean
+          cee476a90d7c3b5c9b874e64ac1f6e19876817d6 cee476a90d7c3b5c9b874e64ac1f6e19876817d6 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AttributedComposition.lean
+          af468d160ba4903548a59286a5ee9a056fbe62d1 beade4cd856d705ec158e43d8d31a5b55bc84a98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean
+          d6e05f828f656af0ea70252506d78ba7fd46695c d6e05f828f656af0ea70252506d78ba7fd46695c Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean
+          21148bf755a225abe9098e31a7430d99bad98e7f e63a9588937e726ca6b1839ded81d8dca5efd89f Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean
+          bdb1e434214378551e92e81654637edffbc90778 42757bcd5045f9200772d9dc4b9e675d480b2bd0 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean
+          a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
+          fea4d799b1d4f5fbca945b667803f7fd898baeb2 fea4d799b1d4f5fbca945b667803f7fd898baeb2 Zeta23Arithmetic/Research/Step4Compression/S34/DefectCompletion.lean
+          09dea541cefc1ca83d96fcc5fb29c38120df660a 09dea541cefc1ca83d96fcc5fb29c38120df660a Zeta23Arithmetic/Research/Step4Compression/S34/DefectDefinitions.lean
+          e737e6e4b33426ce65230bd6ffd2a80ccf174008 e737e6e4b33426ce65230bd6ffd2a80ccf174008 Zeta23Arithmetic/Research/Step4Compression/S34/JointCompletion.lean
+          d7b679def98121e7851d55e34403e6fbd6ce2739 d7b679def98121e7851d55e34403e6fbd6ce2739 Zeta23Arithmetic/Research/Step4Compression/S34/JointDefinitions.lean
+          d0687add006948aac5fbd1ac69924394d6e61c9b d0687add006948aac5fbd1ac69924394d6e61c9b Zeta23Arithmetic/Research/Step4Compression/S34Plus/AggregateCovolume.lean
+          febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
+          328308be9aa2ba6b0c0f37e0374926a153447956 328308be9aa2ba6b0c0f37e0374926a153447956 Zeta23Arithmetic/Research/Step4Compression/S4/HeightCancellation.lean
+          a533826814f5f8717c52b574ad2115058cea9eeb 12a435f636b59836f4902efef63a2482d1d40033 Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
+          7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
+          35e3a76164f898cb8fac8183827d52e953d46e92 35e3a76164f898cb8fac8183827d52e953d46e92 verification/step4-pr333/CONTRACTS.json
+          PINS
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Challenge the checker in the actual compiler epoch
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay frozen expected statements and stock axioms
+        run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Collect tagged handoff diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-m48-m49-tagged-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn
