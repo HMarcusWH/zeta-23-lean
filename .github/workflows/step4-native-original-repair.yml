@@ -1,0 +1,118 @@
+name: Step 4 native original repair diagnostic
+on:
+  push:
+    branches: [research/step4-native-original-repair-20261204]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  NATIVE_SOURCE: 0bf79aa15a1d954b73bd1fa078324efc17e072e3
+  NATIVE_TREE: c2d335562adfd7a399f5a01c0b9a8e4c439df807
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_EPOCH: native
+  STEP4_REPLAY_SCOPE: original
+
+jobs:
+  replay:
+    name: Native original / ${{ matrix.purpose }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        purpose: [stock, independent-repeat]
+    env:
+      STEP4_REPLAY_PURPOSE: ${{ matrix.purpose }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Verify the diagnostic parent and check out the recovered native source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = "$NATIVE_SOURCE"
+          workflow=.github/workflows/step4-native-original-repair.yml
+          test "$(git diff --name-status --no-renames HEAD^ HEAD)" = "A"$'\t'"$workflow"
+          git checkout --detach "$NATIVE_SOURCE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$NATIVE_TREE"
+          test "$(git show -s --format=%P HEAD)" = c4fbc8b37b62a75330a7942c5a3bd81d27aabf7c
+          receipt="$RUNNER_TEMP/step4-receipt"
+          mkdir -p "$receipt"
+          printf '%s\n' "$GITHUB_SHA" "$NATIVE_SOURCE" "$NATIVE_TREE" > "$receipt/diagnostic-source.txt"
+      - name: Prepare the frozen native original scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          bash verification/step4-pr333/prepare_successor.sh native "$stage" "$receipt"
+          test "$(git -C "$stage" rev-parse HEAD)" = "$NATIVE_SOURCE"
+          jq -e --arg head "$NATIVE_SOURCE" --arg tree "$NATIVE_TREE" --arg purpose "$STEP4_REPLAY_PURPOSE" '
+            .head == $head and .tree == $tree and .epoch == "native" and .scope == "original"
+            and .purpose == $purpose and (.expected_type_sources | length) == 20
+            and .expected_type_sources.SamplingJetExpected == "07cc58257f74e0f20003d0e896f6b65a4823f500"
+          ' "$receipt/successor-inputs.json"
+          test "$(git hash-object "$stage/Step4PR333Expected/SamplingJetExpected.lean")" = 7c5f990ee68987a788b8266213d4314cd01de9af
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Challenge the checker in the pinned native compiler
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay the 70 native roots and five target definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/step4-receipt"
+          python3 verification/step4-pr333/replay_successor.py native "$RUNNER_TEMP/step4-stage" "$receipt" replay
+          jq -e --arg head "$NATIVE_SOURCE" --arg tree "$NATIVE_TREE" --arg purpose "$STEP4_REPLAY_PURPOSE" '
+            .head == $head and .tree == $tree and .purpose == $purpose
+            and .scope_denominator == 70 and .definition_denominator == 5
+          ' "$receipt/replay.json"
+      - name: Preserve the native compiler logs and per-root receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-native-original-repair-${{ matrix.purpose }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn
