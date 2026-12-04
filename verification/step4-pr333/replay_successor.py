@@ -227,7 +227,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M43_ARCHIVED_EIGENCOPY_STATEMENTS_SEPARATELY_FROZEN",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenGroupingDefs.lean":
-                "0a7cbc4172ea8569863cf6f4160f8904a466ef64",
+                "7efe50e5d29441e87bdd5216e74105bc87d3070e",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenCopies.lean":
                 "468eb0721ec8fa56b0bc1af024b35fabdaaa0d9a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43Intertwiners.lean":
