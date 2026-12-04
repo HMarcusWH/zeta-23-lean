@@ -43,6 +43,7 @@
     "Zeta23.Step4Compression.Analytic.GWIN.M51GammaCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.M51LinearBudgets": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.M51LinearWindow": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Analytic.GWIN.M51PolarWindow": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.GammaTails": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.GammaWindow": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.OriginalGammaTails": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",

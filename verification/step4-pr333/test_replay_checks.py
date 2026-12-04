@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m51-polar-attributed", 3, 0),
         ("compact", "continuation-m50-population-attributed", 5, 0),
         ("compact", "continuation-m50-tagged-selector-attributed", 15, 0),
         ("compact", "continuation-m50-wide-rebase-attributed", 5, 0),

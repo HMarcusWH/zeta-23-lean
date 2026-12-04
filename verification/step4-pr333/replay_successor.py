@@ -40,6 +40,20 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
+     'attributed': True,
+     'expected_file': 'M51PolarExpected',
+     'expected_freeze': '3f41ed3462fd635cd9bb7e1a93598c4d51269d9e',
+     'expected_parent': 'a54d7a332a635546f1c7dc3102cc031fc14ce5a3',
+     'expected_blob': '2e72051fe875785f7ee8f8c5769fa71b432ccffc',
+     'expected_provenance': 'M51_SECTIONS_2_4_AND_ORIGINAL_GWIN06_EXPECTED_STATEMENT',
+     'source_blobs': {'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean': 'd1e2dbec6a94f9a41631a21de43517b826def0ce'},
+     'roots': {'Zeta23.Step4Compression.Analytic.GWIN.m51_fixed_polar_moments': ('Step4PR333Expected.M51Polar.CommonRadius',
+                                                                                 'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean'),
+               'Zeta23.Step4Compression.Analytic.GWIN.m51_linear_window_of_polar': ('Step4PR333Expected.M51Polar.LinearWindow',
+                                                                                    'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean'),
+               'Zeta23.Step4Compression.Analytic.GWIN.m51_original_signed_window': ('Step4PR333Expected.M51Polar.GWIN06',
+                                                                                    'Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean')}},
     "continuation-m50-population-attributed": {
         "owner": "M50-POPULATION",
         "attributed": True,
@@ -986,6 +1000,11 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m51-polar-attributed": (
+        "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
+        "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
+        "Zeta23/Step4Compression/Analytic/GWIN/M51LinearWindow.lean",
+    ),
     "continuation-m50-population-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
@@ -1040,6 +1059,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", "continuation-m50-population-attributed"): 5,
     ("compact", "continuation-m50-tagged-selector-attributed"): 15,
     ("compact", "continuation-m50-wide-rebase-attributed"): 5,
