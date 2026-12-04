@@ -3319,6 +3319,22 @@ def m49_m50_retained_attributed_source(path, scope, staged_intake):
 
 
 
+def authenticate_actual_height_adapter(head):
+    path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
+    archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
+    active_blob = "40b547517adbaaefb6143c6c0d2d1880977d1d21"
+    require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
+    require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
+    archive = git("show", f"{M39_HEAD}:{path}")
+    active = git("show", f"{head}:{path}")
+    start = b"  have hdim : "
+    end = b"\nend Zeta23Arithmetic.Research.Step4Compression.S4Q\n"
+    require(archive.count(start) == active.count(start) == 1
+            and archive.split(start, 1)[0] == active.split(start, 1)[0]
+            and archive.endswith(end) and active.endswith(end),
+            "S4Q height update must preserve the frozen statement")
+
+
 def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
     pins = RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
     require(not pins or epoch == "compact", "Retained core sources require the compact epoch")
@@ -3535,6 +3551,7 @@ def main():
     lock = frozen_json(M39_HEAD, "SOURCE_LOCK.json")
     extension = frozen_json(M39_HEAD, "RESEARCH_EXTENSION_CONTRACTS.json")
     require(registry["claim"] == lock["claim"] == extension["claim"] == "RH_OPEN", "claim firewall")
+    authenticate_actual_height_adapter(head)
     intake = frozen_json(M39_HEAD, "M15_M22_INTAKE.json")
     staged_intake = frozen_json(M39_HEAD, "M24_M26_INTAKE.json")
     added = frozen_json(M39_HEAD, "ADDED_PATHS.json")
