@@ -75,6 +75,24 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m35-actual-orbit-average-attributed': {'owner': 'M35-ACTUAL-ORBIT-AVERAGE',
+         'attributed': True,
+         'expected_file': 'M35ActualOrbitAverageExpected',
+         'expected_parent': '141788d5297d2f97f3cab4337f4e1562db562e22',
+         'expected_freeze': '9f490e77507fbb034f94055b313e7a2b24c867cb',
+         'expected_blob': 'e441cd570e6df9ca19b5d2ba3c6484f194ab4ac1',
+         'expected_provenance': 'M35_ACTUAL_ORBIT_AVERAGE_ARCHIVE_SEPARATELY_STATED',
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualOrbitDefs.lean': '99df84150eea0b70baeba054b29d7fd475e7de65',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualOrbit.lean': '3a0b5de5623356148d03a5c947eabb8f60bb470d',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean': '1063b6f9fec660681f167670b6b8264dec164943'},
+         'roots': {'Data.m35_physical_mean_commutes': ('Step4PR333Expected.M35ActualOrbitAverage.MeanCommutes',
+                                                       'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean'),
+                   'Data.m35_physical_mean_symmetric': ('Step4PR333Expected.M35ActualOrbitAverage.MeanSymmetric',
+                                                        'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean'),
+                   'Data.m35_physical_mean_energy': ('Step4PR333Expected.M35ActualOrbitAverage.LiteralMeanEnergy',
+                                                     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean'),
+                   'Data.m35_physical_eigenspace_split': ('Step4PR333Expected.M35ActualOrbitAverage.ActualEigenspaceSplits',
+                                                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverage.lean')}},
     'continuation-m35-actual-physical-attributed': {'owner': 'M35-ACTUAL-PHYSICAL',
                                                  'attributed': True,
                                                  'expected_file': 'M35ActualPhysicalExpected',
@@ -2380,6 +2398,15 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m35-actual-orbit-average-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCoreDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean",
+    ),
     'continuation-m35-actual-physical-attributed': ('Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrow.lean',
                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualArrowDefs.lean',
                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M33ActualChain.lean',
@@ -2765,6 +2792,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m35-actual-orbit-average-attributed"): 4,
     ('compact', 'continuation-m35-actual-physical-attributed'): 5,
     ("compact", "continuation-m49-attributed-handoff-source"): 6,
     ("compact", "continuation-m50-attributed-handoff-source"): 2,

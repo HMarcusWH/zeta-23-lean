@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m35-actual-orbit-average-attributed", 4, 0),
         ("compact", "continuation-m33-vacuum-source-attributed", 7, 0),
         ("compact", "continuation-m33-actual-chain-attributed", 7, 0),
         ("compact", "continuation-st28-actual-height-attributed", 2, 0),
