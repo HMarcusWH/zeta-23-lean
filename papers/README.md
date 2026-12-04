@@ -2,6 +2,8 @@
 
 ## Dated manuscript releases
 
+- [4 December 2026](2026-12-04/README.md): 40-paper editorial revision, with correction sheets, exact source/release hashes and original pagination preserved.
+
 - [29 November 2026](2026-11-29/README.md): revised Papers XXX–XXXIII and
   new Papers XXXIV–XXXV (six PDFs, [manifest](2026-11-29/MANIFEST.json)).
   Landed in #331; the exact archived bytes are preserved.
