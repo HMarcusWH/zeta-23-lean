@@ -15,7 +15,7 @@ def UnramifiedTrace : Prop :=
       ((finrank ℂ D.Column : ℝ) / D.rowDim) * ((n : ℝ) -
         Real.sqrt (19 * (D.b ^ 4)⁻¹ * D.rowDim * n) - (D.b ^ 4)⁻¹ * D.rowDim) ≤
       (∑ s : D.G, ∑ j,
-        ‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (z j)‖ ^ 2) /
+        ‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖ ^ 2) /
         (Fintype.card D.G : ℝ)
 
 def RamifiedRangeLoss : Prop :=
@@ -32,7 +32,7 @@ def RamifiedTrace : Prop :=
       ((finrank ℂ D.Column : ℝ) / D.rowDim) * ((n : ℝ) -
         Real.sqrt (19 * (D.b ^ 4)⁻¹ * D.rowDim * n) -
         (1001 / 1000 : ℝ) * (D.b ^ 4)⁻¹ * D.rowDim) ≤
-      (∑ s : D.G, ∑ j, ‖(D.projectedPoincare s).range.starProjection (z j)‖ ^ 2) /
+      (∑ s : D.G, ∑ j, ‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) (z j)‖ ^ 2) /
         (Fintype.card D.G : ℝ)
 
 end Step4PR333Expected.M42ActualTrace

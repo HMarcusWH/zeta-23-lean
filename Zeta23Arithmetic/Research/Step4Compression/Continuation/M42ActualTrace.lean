@@ -20,7 +20,7 @@ lemma m42_unramified_trace_candidate :
     ∀ (n : ℕ) (z : Fin n → D.rows), Orthonormal ℂ z →
       ((finrank ℂ D.Column:ℝ)/D.rowDim)*((n:ℝ)-
         Real.sqrt (19*(D.b^4)⁻¹*D.rowDim*n)-(D.b^4)⁻¹*D.rowDim)≤
-      (∑ s : D.G,∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (z j)‖^2)/
+      (∑ s : D.G,∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖^2)/
         (Fintype.card D.G:ℝ) := by
   classical
   have := D.columnCoords.nontrivial
@@ -52,16 +52,16 @@ lemma m42_unramified_trace_candidate :
       intro x
       rfl
     have hr (s : D.filling.GRes) : (D.goodProjTranslate (Sigma.uncurry s) ∘ₗ D.poincare).range=(B s).range := by
-      rw [hb,range_smul _ hκ,LinearMap.range_comp]
+      rw [hb,LinearMap.range_smul _ _ hκ,LinearMap.range_comp]
       have he : D.columnCoords.toLinearMap.range=⊤ :=
         LinearMap.range_eq_top.mpr D.columnCoords.surjective
       rw [he,Submodule.map_top]
     have hv := htrace n z hz
-    change _ ≤ (∑ s : D.filling.GRes,∑ j,‖(B s).range.starProjection (z j)‖^2)/_ at hv
+    change _ ≤ (∑ s : D.filling.GRes,∑ j,‖(B s).range.starProjection (𝕜 := ℂ) (z j)‖^2)/_ at hv
     simp_rw [←hr] at hv
-    have hsum : (∑ s : D.filling.GRes,∑ j,‖(D.goodProjTranslate (Sigma.uncurry s) ∘ₗ D.poincare).range.starProjection (z j)‖^2)=
-        ∑ s : D.G,∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (z j)‖^2 := by
-      exact equiv.symm.sum_comp (fun s : D.G=>∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (z j)‖^2)
+    have hsum : (∑ s : D.filling.GRes,∑ j,‖(D.goodProjTranslate (Sigma.uncurry s) ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖^2)=
+        ∑ s : D.G,∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖^2 := by
+      exact equiv.symm.sum_comp (fun s : D.G=>∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖^2)
     have hcard : Fintype.card D.filling.GRes=Fintype.card D.G := Fintype.card_congr equiv.symm
     rw [hsum,hcard] at hv
     simpa only [←hcol,filling] using hv
@@ -101,15 +101,15 @@ lemma m42_actual_trace_candidate :
     ∀ (n : ℕ) (z : Fin n → D.rows), Orthonormal ℂ z →
       ((finrank ℂ D.Column:ℝ)/D.rowDim)*((n:ℝ)-
         Real.sqrt (19*(D.b^4)⁻¹*D.rowDim*n)-(1001/1000:ℝ)*(D.b^4)⁻¹*D.rowDim)≤
-      (∑ s : D.G,∑ j,‖(D.projectedPoincare s).range.starProjection (z j)‖^2)/
+      (∑ s : D.G,∑ j,‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) (z j)‖^2)/
         (Fintype.card D.G:ℝ) := by
   obtain ⟨hd,hc,htrace⟩ := D.m42_unramified_trace_candidate
   have hb : 1000≤D.b := D.le_of_hasLogBound
   refine ⟨hd,hc,hb,?_⟩
   intro n z hz
   have hcard : 0<(Fintype.card D.G:ℝ) := by exact_mod_cast Fintype.card_pos
-  have hs (s : D.G) : (∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (z j)‖^2)≤
-      (∑ j,‖(D.projectedPoincare s).range.starProjection (z j)‖^2)+
+  have hs (s : D.G) : (∑ j,‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖^2)≤
+      (∑ j,‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) (z j)‖^2)+
         (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := by
     obtain ⟨hle,hloss⟩ := D.m42_actual_range_loss s
     exact (m42_nested_test_charge _ _ hle z hz).trans (add_le_add_left hloss _)

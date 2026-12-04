@@ -340,6 +340,24 @@ jobs:
           - epoch: compact
             scope: continuation-m50-attributed-handoff-source
             purpose: stock
+          - epoch: compact
+            scope: continuation-m34-actual-archive-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-actual-physical-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-orbit-matrix
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-actual-orbit-average-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-physical-blocks-receiver-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-actual-isotypic-attributed
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}

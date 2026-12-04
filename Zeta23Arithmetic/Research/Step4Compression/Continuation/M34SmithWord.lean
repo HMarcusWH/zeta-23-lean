@@ -35,8 +35,40 @@ lemma m34_uniformizer_valuation (a : ℤ) :
     v (((uniformizer w)^a : (LocField w)ˣ).1) = WithZero.exp (-a) := by
   have hne : v (((uniformizer w)^a : (LocField w)ˣ).1) ≠ 0 := by simp
   have hlog : (v (((uniformizer w)^a : (LocField w)ˣ).1)).log = -a := by
-    simp [map_zpow₀, WithZero.log_zpow,v_uniformizer]
+    simp [map_zpow₀, v_uniformizer]
   rw [← hlog,WithZero.exp_log hne]
+
+private lemma m34_normalized_unit_valuation (d : (LocField w)ˣ) :
+    v (((uniformizer w) ^ (v d.1).log * d : (LocField w)ˣ).1) = 1 := by
+  change v ((((uniformizer w) ^ (v d.1).log : (LocField w)ˣ).1) * d.1) = 1
+  rw [map_mul, m34_uniformizer_valuation]
+  have hv : v d.1 ≠ 0 := by simp
+  rw [WithZero.exp_neg, WithZero.exp_log hv, inv_mul_cancel₀ hv]
+
+private lemma m34_diagGL_mem_intGL {K : Type} [Field K] (O : Subring K)
+    (e : n → Kˣ) (he : ∀ i, (e i).1 ∈ O ∧ ((e i)⁻¹).1 ∈ O) :
+    diagGL e ∈ intGL n O := by
+  classical
+  have entries (d : n → Kˣ) (hd : ∀ i, (d i).1 ∈ O) (i j : n) :
+      diagGL d i j ∈ O := by
+    change Matrix.diagonal (fun k => (d k).1) i j ∈ O
+    by_cases hij : i = j
+    · subst j
+      simpa only [Matrix.diagonal_apply_eq] using hd i
+    · rw [Matrix.diagonal_apply_ne _ hij]
+      exact O.zero_mem
+  refine mem_intGL.2 ⟨entries e (fun i => (he i).1), ?_⟩
+  rw [← (diagGL : (n → Kˣ) →* GL n K).map_inv e]
+  exact entries e⁻¹ (fun i => (he i).2)
+
+private lemma m34_diagGL_separate_powers {K : Type} [Field K] (u : Kˣ)
+    (d : n → Kˣ) (a : n → ℤ) :
+    diagGL d = diagGL (fun i => u ^ (a i)) * diagGL (fun i => u ^ (-a i) * d i) := by
+  rw [← map_mul]
+  congr 1
+  funext i
+  change d i = u ^ (a i) * (u ^ (-a i) * d i)
+  rw [← mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, one_mul]
 
 /-- Absorb the valuation-zero unit of each diagonal entry into the right
 integral matrix, leaving literal uniformizer powers. -/
@@ -47,36 +79,20 @@ theorem m34_local_smith_powers (g : GL n (LocField w)) :
   let a (i : n) : ℤ := -(v (d i).1).log
   let e (i : n) : (LocField w)ˣ := (uniformizer w)^(-a i)*d i
   have he (i : n) : v (e i).1 = 1 := by
-    dsimp [e]
-    rw [map_mul, m34_uniformizer_valuation]
-    have hv : v (d i).1 ≠ 0 := by simp
-    dsimp [a]
-    rw [neg_neg,WithZero.exp_neg,WithZero.exp_log hv,inv_mul_cancel₀ hv]
+    simpa only [e, a, neg_neg] using m34_normalized_unit_valuation w (d i)
   have heInt (i : n) : (e i).1 ∈ LocInt w ∧ ((e i)⁻¹).1 ∈ LocInt w :=
     (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one
       (R := 𝓞 E) (K := E) (v := w)).2 (he i)
-  have heK : diagGL e ∈ Kw n w := by
-    rw [mem_intGL]
-    constructor <;> intro i j
-    · by_cases hij : i = j
-      · subst i
-        simpa using (heInt j).1
-      · simp [Matrix.diagonal_apply, hij]
-    · rw [← map_inv]
-      by_cases hij : i = j
-      · subst i
-        simpa using (heInt j).2
-      · simp [Matrix.diagonal_apply, hij]
+  have heK : diagGL e ∈ Kw n w := m34_diagGL_mem_intGL (LocInt w).1 e heInt
+  have hdiag : diagGL d = diagGL (fun i => (uniformizer w)^(a i))*diagGL e :=
+    m34_diagGL_separate_powers (uniformizer w) d a
   refine ⟨k,hk,diagGL e*l,mul_mem heK hl,a,?_⟩
-  have hdiag : diagGL d = diagGL (fun i => (uniformizer w)^(a i))*diagGL e := by
-    rw [← map_mul]
-    congr 1
-    funext i
-    change d i = (uniformizer w) ^ (a i) * ((uniformizer w) ^ (-a i) * d i)
-    rw [← mul_assoc, ← zpow_add]
-    simp
-  rw [hd,hdiag]
-  simp only [mul_assoc]
+  calc
+    g = k * diagGL d * l := hd
+    _ = k * (diagGL (fun i => (uniformizer w)^(a i)) * diagGL e) * l :=
+      congrArg (fun x : GL n (LocField w) => k * x * l) hdiag
+    _ = k * diagGL (fun i => (uniformizer w)^(a i)) * (diagGL e * l) := by
+      simp only [mul_assoc]
 
 lemma m34_diag_atom_mem (j : n) : m34DiagAtom w j ∈ basicDoubleCoset n w 1 := by
   classical
@@ -100,7 +116,7 @@ theorem m34_diagonal_steps (a : n → ℤ) (U : Finset n) :
   induction U using Finset.induction_on with
   | empty =>
     refine ⟨[], by simp, by simp, ?_⟩
-    simp only [List.map_nil, List.prod_nil, Finset.notMem_empty, if_false]
+    simp only [List.map_nil, List.prod_nil, Finset.notMem_empty, ite_false]
     exact (map_one (diagGL : (n → (LocField w)ˣ) →* GL n (LocField w))).symm
   | @insert j U hj ih =>
     obtain ⟨l,hlen,hstep,hprod⟩ := ih
