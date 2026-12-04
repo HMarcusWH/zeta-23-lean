@@ -1,0 +1,107 @@
+name: Step 4 repaired slow-order schedule
+on:
+  push:
+    branches: [research/step4-slow-order-full-proof-20261204]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  NATIVE_SOURCE: 1260a2d650eac689f216aed7a8fb823ae9b88bb9
+  NATIVE_TREE: 82d7ee0f070c79a77a1d7a0236bed4d438c2c589
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_PURPOSE: stock
+  STEP4_REPLAY_EPOCH: native
+  STEP4_REPLAY_SCOPE: original
+
+jobs:
+  replay:
+    name: Stock Lean / S5.06e and S5.06f
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Verify the diagnostic parent and check out the recovered native source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = "$NATIVE_SOURCE"
+          workflow=.github/workflows/step4-slow-order-full-proof.yml
+          checker=verification/step4-pr333-diagnostics/slow-order/check.py
+          diff -u <(printf '%s\n' "$workflow" "$checker") <(git diff --name-only --no-renames HEAD^ HEAD)
+          cp "$checker" "$RUNNER_TEMP/slow-order-check.py"
+          git checkout --detach "$NATIVE_SOURCE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$NATIVE_TREE"
+          test "$(git hash-object Zeta23/Step4Compression/Native/S5/SlowOrderSchedule.lean)" = 46d06538eb0d7d7a8d3462bddd8128c10bbad377
+          receipt="$RUNNER_TEMP/step4-receipt"
+          mkdir -p "$receipt"
+          printf '%s\n' "$GITHUB_SHA" "$NATIVE_SOURCE" "$NATIVE_TREE" > "$receipt/diagnostic-source.txt"
+      - name: Prepare the frozen native original scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          bash verification/step4-pr333/prepare_successor.sh native "$stage" "$receipt"
+          test "$(git -C "$stage" rev-parse HEAD)" = "$NATIVE_SOURCE"
+          jq -e --arg head "$NATIVE_SOURCE" --arg tree "$NATIVE_TREE" --arg purpose "$STEP4_REPLAY_PURPOSE" '
+            .head == $head and .tree == $tree and .epoch == "native" and .scope == "original"
+            and .purpose == $purpose and (.expected_type_sources | length) == 20
+            and .expected_type_sources.SamplingJetExpected == "07cc58257f74e0f20003d0e896f6b65a4823f500"
+          ' "$receipt/successor-inputs.json"
+          test "$(git hash-object "$stage/Step4PR333Expected/SamplingJetExpected.lean")" = 7c5f990ee68987a788b8266213d4314cd01de9af
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Challenge the checker in the pinned native compiler
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Compile both repaired roots and check their rigid frozen types and stock axioms
+        run: python3 -B "$RUNNER_TEMP/slow-order-check.py" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Preserve the native compiler logs and per-root receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-slow-order-full-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: error
