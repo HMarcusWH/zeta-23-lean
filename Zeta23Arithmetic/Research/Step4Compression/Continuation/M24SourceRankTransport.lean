@@ -110,6 +110,14 @@ theorem m24_paid_gain (c d t e x : ℝ) (hc : 0<c) (hd : 0<d)
     _ = (c/d)*((19/20:ℝ)*(t-103*e*d)) := by ring
     _ ≤ _ := hm.trans hx
 
+/-- Scalar charge cancellation with the common square-root value abstracted.
+Keeping the radical opaque to field_simp avoids normalization of dependent row data. -/
+theorem m24_scalar_charge_identity (c d b τ r q : ℝ)
+    (hd : d ≠ 0) (hb : b ≠ 0) :
+    (c/d)*(τ-r-(q+1/1000)*(b^4)⁻¹*d) =
+      (c/d)*(τ-r-q*(b^4)⁻¹*d)-c/(1000*b^4) := by
+  field_simp [hd,hb] <;> ring
+
 /-- Actual distinct-index gain, retaining the strong M23 scalar target. -/
 theorem m24_distinct_paid_gain_of_preimage (P : Parameters) (D : Data P)
     (hc : 0<finrank ℂ D.Column) (hd : 0<D.rowDim) (hb : 1000≤D.b)
@@ -145,11 +153,13 @@ theorem m24_distinct_paid_gain_of_preimage (P : Parameters) (D : Data P)
       (finrank ℂ ↥(F⊔(D.projectedPoincare s).range):ℝ)-finrank ℂ F := by
     have hidentity : a*(τ-Real.sqrt (19*e*D.rowDim*τ)-(2+1/1000)*e*D.rowDim)=
         a*(τ-Real.sqrt (19*e*D.rowDim*τ)-2*e*D.rowDim)-
-          (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := by
-      dsimp [a,e]; field_simp [hd0.ne',hb0.ne']; <;> ring
-    rw [hidentity]
+          (finrank ℂ D.Column:ℝ)/(1000*D.b^4) :=
+      m24_scalar_charge_identity (finrank ℂ D.Column) D.rowDim D.b τ
+        (Real.sqrt (19*e*D.rowDim*τ)) 2 hd0.ne' hb0.ne'
     change a*(τ-Real.sqrt (19*e*D.rowDim*τ)-2*e*D.rowDim)≤_ at hs
-    linarith only [hs,hr,hram]
+    calc
+      _ = _ := hidentity
+      _ ≤ _ := (sub_le_sub hs hram).trans hr
   have hg := m24_paid_gain (finrank ℂ D.Column) D.rowDim τ e _ hc0 hd0 hτ he hpaid
   have heq : τ-103*e*D.rowDim=(1-103/D.b^4)*D.rowDim-finrank ℂ F := by
     dsimp [τ,e]; ring
@@ -161,7 +171,22 @@ theorem m24_distinct_paid_gain_of_preimage (P : Parameters) (D : Data P)
     have hsub : (D.projectedPoincare s).range≤F := le_iSup_of_le s (le_iSup_of_le hm le_rfl)
     rw [sup_eq_left.mpr hsub,sub_self] at hg
     exact (not_le_of_gt hpos) hg
-  · simpa only [F,Finset.iSup_insert,sup_comm] using hg
+  · have hinsert : (⨆ i ∈ insert s t, (D.projectedPoincare i).range) =
+        F ⊔ (D.projectedPoincare s).range := by
+      apply le_antisymm
+      · refine iSup_le fun i => iSup_le fun hi => ?_
+        rcases Finset.mem_insert.mp hi with rfl | hi
+        · exact le_sup_right
+        · exact le_trans (le_iSup_of_le i (le_iSup_of_le hi le_rfl)) le_sup_left
+      · refine sup_le ?_ ?_
+        · change (⨆ i ∈ t, (D.projectedPoincare i).range) ≤ _
+          exact iSup_le fun i => iSup_le fun hi =>
+            le_iSup_of_le i (le_iSup_of_le (Finset.mem_insert.mpr (Or.inr hi)) le_rfl)
+        · exact le_iSup_of_le s (le_iSup_of_le (Finset.mem_insert.mpr (Or.inl rfl)) le_rfl)
+    change (19/20:ℝ)*a*((1-103/D.b^4)*D.rowDim-finrank ℂ F)≤
+      (finrank ℂ ↥(⨆ i ∈ insert s t,(D.projectedPoincare i).range):ℝ)-finrank ℂ F
+    rw [hinsert]
+    exact hg
 
 
 /-- Exact historical enough-forms contract, without an extra spectral premise. -/

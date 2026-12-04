@@ -125,7 +125,7 @@ RESEARCH_INTAKES = {
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "08638b66b043b61613d650a6a425a64777de7217",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "86ca0068e030a14cd3b71634d6ac3de905644b76",
         },
         "roots": {
             "Data.m43_actual_blocks_candidate": ("Step4PR333Expected.M43ActualIsotypic.PhysicalBlocks",
@@ -272,7 +272,7 @@ RESEARCH_INTAKES = {
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': '25a76d6fe151db09fef7208440d9e560db250cda',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '08638b66b043b61613d650a6a425a64777de7217',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '86ca0068e030a14cd3b71634d6ac3de905644b76',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': 'beade4cd856d705ec158e43d8d31a5b55bc84a98',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
@@ -301,7 +301,7 @@ RESEARCH_INTAKES = {
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': '25a76d6fe151db09fef7208440d9e560db250cda',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '08638b66b043b61613d650a6a425a64777de7217',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '86ca0068e030a14cd3b71634d6ac3de905644b76',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': 'beade4cd856d705ec158e43d8d31a5b55bc84a98',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
@@ -426,7 +426,7 @@ RESEARCH_INTAKES = {
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "08638b66b043b61613d650a6a425a64777de7217",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "86ca0068e030a14cd3b71634d6ac3de905644b76",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_retained_normalization_candidate":
@@ -453,7 +453,7 @@ RESEARCH_INTAKES = {
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "08638b66b043b61613d650a6a425a64777de7217",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "86ca0068e030a14cd3b71634d6ac3de905644b76",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean": "25a76d6fe151db09fef7208440d9e560db250cda",
         },
         "roots": {
@@ -1195,16 +1195,21 @@ RESEARCH_INTAKES = {
             "freeze": "ba6b300a228ed5e414dc4a1b651981a4898660e0",
             "blob": "4670cf084e9dc073bdab966df991eac222f581b2",
         },
+        "expected_actual_trace_carrier_repair": {
+            "parent": "a57a2a3b257025e154ee77ca219aff782bb6de00",
+            "freeze": "494d37f8d5aafe6e5fc993d31e0de8a84a1d245d",
+            "blob": "7fd4f3b47307bda581e71fb655b90d781faee5eb",
+        },
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
-                "361a5a1200223a76808835035383e9d295de30af",
+                "34ed3308eb55e57bb7c4f044f588f85b7a63963f",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
                 "d47d87c2fa9939da9add0058929d169e86240fa1",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
-                "08638b66b043b61613d650a6a425a64777de7217",
+                "86ca0068e030a14cd3b71634d6ac3de905644b76",
         },
         "roots": {
             "Data.m42_unramified_trace_candidate":
@@ -1236,7 +1241,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
                 "d47d87c2fa9939da9add0058929d169e86240fa1",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
-                "08638b66b043b61613d650a6a425a64777de7217",
+                "86ca0068e030a14cd3b71634d6ac3de905644b76",
         },
         "roots": {
             "Data.m42_actual_petersson_half_candidate":
@@ -1320,7 +1325,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
                 "d47d87c2fa9939da9add0058929d169e86240fa1",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
-                "08638b66b043b61613d650a6a425a64777de7217",
+                "86ca0068e030a14cd3b71634d6ac3de905644b76",
         },
         "roots": {
             "Data.m42_actual_half80_candidate":
@@ -1380,7 +1385,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
                 "d47d87c2fa9939da9add0058929d169e86240fa1",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean":
-                "08638b66b043b61613d650a6a425a64777de7217",
+                "86ca0068e030a14cd3b71634d6ac3de905644b76",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_strong_prefix_of_normalization":
@@ -3331,6 +3336,11 @@ def authenticate_research_intake(head, record):
             (projection_repair is not None and (owner, record["expected_file"]) ==
              ("M47-DIRECT-S3", "M47DirectS3Expected")),
             "unexpected projection-instance repair owner or fixture")
+    actual_trace_repair = record.get("expected_actual_trace_carrier_repair")
+    require(actual_trace_repair is None or
+            (projection_repair is not None and projection_instance_repair is None and
+             (owner, record["expected_file"]) == ("M42-ACTUAL-DATA-TRACE", "M42ActualTraceExpected")),
+            "unexpected actual-trace carrier repair")
     range_repair = record.get("expected_projection_range_repair")
     require(range_repair is None or projection_instance_repair is not None,
             f"{owner} general projection repair requires its frozen carrier repair")
@@ -3366,7 +3376,7 @@ def authenticate_research_intake(head, record):
                 f"{owner} repaired fixture is outside original freeze ancestry")
         require(git("diff", "--name-status", "--no-renames", repaired_parent, repaired_freeze)
                 .decode().splitlines() == [f"M\t{path}"], f"{owner} repair changed more than its fixture")
-        active_repair = range_repair or projection_instance_repair or repair
+        active_repair = actual_trace_repair or range_repair or projection_instance_repair or repair
         require(revision(f"{repaired_parent}:{path}") == record["expected_blob"]
                 and revision(f"{repaired_freeze}:{path}") == repair["blob"]
                 and revision(f"{head}:{path}") == active_repair["blob"],
@@ -3435,6 +3445,34 @@ def authenticate_research_intake(head, record):
             require(previous.count(direct) == 1
                     and git("show", f"{next_freeze}:{path}") == previous.replace(direct, generic),
                     f"{owner} range projection freeze must only specialize the generic submodule projection")
+            repaired_freeze = next_freeze
+        if actual_trace_repair is not None:
+            parent, next_freeze = actual_trace_repair["parent"], actual_trace_repair["freeze"]
+            require(range_repair is None
+                    and git("rev-list", "--parents", "-n", "1", next_freeze).decode().split() ==
+                    [next_freeze, parent]
+                    and revision(f"{parent}:{path}") == repair["blob"]
+                    and revision(f"{next_freeze}:{path}") == actual_trace_repair["blob"],
+                    f"{owner} trace carrier freeze identity differs")
+            for ancestor, descendant in ((repaired_freeze, parent), (next_freeze, head)):
+                require(git("merge-base", ancestor, descendant).decode().strip() == ancestor,
+                        f"{owner} trace carrier freeze ancestry differs")
+            require(git("diff", "--name-status", "--no-renames", parent, next_freeze)
+                    .decode().splitlines() == [f"M\t{path}"], f"{owner} trace carrier freeze changed more than its fixture")
+            previous = git("show", f"{repaired_freeze}:{path}")
+            binder = "def RamifiedTrace : Prop :=\n  ∀ {P} (D : Data P),\n".encode()
+            instance = ("    letI : AddCommGroup D.ramifiedColumns := "
+                        "Module.addCommMonoidToAddCommGroup ℂ\n").encode()
+            expected = previous
+            require(expected.count(binder) == 1, f"{owner} trace carrier binder differs")
+            expected = expected.replace(binder, binder + instance)
+            for carrier in ("(D.goodProjTranslate s ∘ₗ D.poincare).range", "(D.projectedPoincare s).range"):
+                direct = (carrier + ".starProjection (𝕜 := ℂ) (z j)").encode()
+                generic = ("(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) " + carrier).encode()
+                require(expected.count(direct) == 1, f"{owner} trace projection differs")
+                expected = expected.replace(direct, generic)
+            require(git("show", f"{next_freeze}:{path}") == expected,
+                    f"{owner} trace carrier repair changed a frozen proposition beyond instance selection")
             repaired_freeze = next_freeze
         freeze = repaired_freeze
     else:
