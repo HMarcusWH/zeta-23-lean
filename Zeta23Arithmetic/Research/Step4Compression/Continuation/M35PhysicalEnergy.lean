@@ -9,7 +9,7 @@ mathematical basis; exact source instantiation is still outstanding.
 Uncompiled candidate. -/
 noncomputable section
 open Module Fintype Submodule LinearMap
-open scoped InnerProductSpace BigOperators
+open scoped InnerProductSpace BigOperators Fint
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
 variable {P} (D : Data P)

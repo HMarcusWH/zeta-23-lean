@@ -5,7 +5,7 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M35PeterssonRecei
 The carrier and linear map agree with the retained M47 covariance interface. -/
 noncomputable section
 open Module Fintype Submodule LinearMap
-open scoped InnerProductSpace BigOperators
+open scoped InnerProductSpace BigOperators Fint
 namespace Data
 variable {P} (D : Data P)
 
@@ -25,6 +25,6 @@ def M35LiftedEnergyReceipt : Prop :=
     (1-81/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H ∧
     ∀ z : D.m35LiftedRows,
       ((99:ℝ)/200)*((finrank ℂ D.Column:ℝ)/D.rowDim)*‖H.starProjection z‖^2≤
-        (∑ s : D.G,‖(((D.projectedPoincare s).range).map D.m35LiftMap).starProjection z‖^2)/(card D.G:ℝ)
+        (∑ s : D.G,‖(((D.projectedPoincare s).range).map D.m35LiftMap).starProjection (𝕜 := ℂ) z‖^2)/(card D.G:ℝ)
 
 end Data

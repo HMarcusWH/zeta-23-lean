@@ -82,9 +82,9 @@ RESEARCH_INTAKES = {
                                                  'expected_freeze': 'ecd8da6eae587fc2e131742095a9e27f3742efed',
                                                  'expected_blob': '0c2aa4456c5940b615c0ba6377fd189c751e4504',
                                                  'expected_provenance': 'M35_ARCHIVE_ACTUAL_THETA_METRIC_AND_PHYSICAL_ENERGY_SEPARATELY_STATED',
-                                                 'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean': 'a32b7d16c6b0f01f6f45af34d813457385353aa5',
+                                                 'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean': '5e63d31c404f3e5ba45babd2ac788057c62020e3',
                                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean': '3c99eb1d20819f76324a48cb1a84e1c9477b613b',
-                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergy.lean': '70bfdf8c1dd06e88b3993bb40353c7f826d2b204'},
+                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergy.lean': '6048d8a7a3b906ad1b88245a656f454b6c8c340b'},
                                                  'roots': {'Data.m35_theta_injective': ('M35ActualPhysicalExpected.ThetaInjective',
                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean'),
                                                            'Data.m35_actual_rows_metric_candidate': ('M35ActualPhysicalExpected.ActualRowsMetric',
@@ -1100,7 +1100,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M35_EXACT_ARCHIVED_PETERSSON_RECEIPT",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PeterssonReceipt.lean":
-                "947cc0f12b42f7da26390729cc260984e711a7b1",
+                "02f25ac9188e46f0ac96889b4596fa4995789a37",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42M35Bridge.lean":
                 "617e76a8fdac617994586bbf08d958127b8cc37e",
         },
