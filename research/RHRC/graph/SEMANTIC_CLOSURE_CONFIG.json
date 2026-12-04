@@ -13,6 +13,8 @@
     "research/RHRC/integration/opica_round2/POST_GREEN_RESEARCH.md": "OPICA2_POST_GREEN_RESEARCH_RECORD"
   },
   "standalone_module_roles": {
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M43ActualBlocks": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M43IsotypicJoin": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35IsotypicReceiver": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35PhysicalBlocks": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35ActualMetric": "STEP4_ATTRIBUTED_CANDIDATE",

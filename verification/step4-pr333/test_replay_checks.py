@@ -96,6 +96,7 @@ def test_scope_denominators(directory):
         ("compact", "continuation-m43-common-basis", 4, 0),
         ("compact", "continuation-m43-eigencopy-grouping", 7, 0),
         ("compact", "continuation-m43-finite-coordinates", 17, 0),
+        ("compact", "continuation-m43-actual-isotypic-attributed", 4, 0),
         ("compact", "continuation-m43-orbit-matrix", 3, 0),
         ("compact", "continuation-m50-population-attributed", 5, 0),
         ("compact", "continuation-m50-tagged-selector-attributed", 15, 0),
