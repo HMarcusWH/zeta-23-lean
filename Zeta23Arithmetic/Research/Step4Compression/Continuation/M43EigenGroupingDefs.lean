@@ -18,8 +18,18 @@ variable {G W : Type*} [Group G] [NormedAddCommGroup W] [InnerProductSpace ℂ W
 def m43Restrict (rho : G →* End ℂ W) (F : Submodule ℂ W)
     (hF : M35Invariant rho F) : G →* End ℂ F where
   toFun g := (rho g).restrict (hF g)
-  map_one' := by ext x; apply Subtype.ext; simp
-  map_mul' g h := by ext x; apply Subtype.ext; simp [Module.End.mul_apply]
+  map_one' := by
+    apply LinearMap.ext
+    intro x
+    apply Subtype.ext
+    change rho 1 (x : W) = (x : W)
+    rw [map_one, Module.End.one_apply]
+  map_mul' g h := by
+    apply LinearMap.ext
+    intro x
+    apply Subtype.ext
+    change rho (g * h) (x : W) = rho g (rho h (x : W))
+    rw [map_mul, Module.End.mul_apply]
 
 end Restriction
 
