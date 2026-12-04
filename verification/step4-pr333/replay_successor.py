@@ -75,6 +75,46 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m28-scalar': {'owner': 'M28-SCALAR',
+     'expected_file': 'M28ScalarExpected',
+     'expected_freeze': '1bad3e9c742763453923736639960ae9b6355b24',
+     'expected_parent': '087629a6e864ba2cbc4e094ee2a41d905c6781a0',
+     'expected_blob': '0921dc5b10c712c4968556039cfa0b927c2588ad',
+     'expected_provenance': 'M28_ARCHIVED_SEPARATE_EXPECTED_STATEMENTS',
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralScalar.lean': 'e46cd5f2c1e6c1fb75cc99ae25dbe3e761a4caba'},
+     'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_column_charge': ('Step4PR333Expected.ContinuationM28.ColumnCharge',
+                                                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralScalar.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_half_tail_scalar': ('Step4PR333Expected.ContinuationM28.HalfTail',
+                                                                                                'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralScalar.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_joint_tolerance_budget': ('Step4PR333Expected.ContinuationM28.JointTolerance',
+                                                                                                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralScalar.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_same_family_limits': ('Step4PR333Expected.ContinuationM28.SameFamilyLimits',
+                                                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralScalar.lean')}},
+    'continuation-m28-paid-source-attributed': {'owner': 'M28-SOURCE',
+     'expected_file': 'M28Expected',
+     'expected_freeze': 'a001443ff0ef9b5d6dc95844b4027717a4aa7a18',
+     'expected_parent': '1bad3e9c742763453923736639960ae9b6355b24',
+     'expected_blob': 'c370e894939fa3266453573ca33f21b56c989346',
+     'expected_provenance': 'M28_ARCHIVED_SEPARATE_EXPECTED_STATEMENTS',
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28CoverageDefinitions.lean': '08744b1001a489488edf229abc27a7caca9208e6',
+                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '2fffb878afcd671971b6c0c6bb39692e9a027456',
+                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean': '30658ed4381ba53438d152805b121a7c3fcd2f83'},
+     'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_direct_of_half': ('Step4PR333Expected.ContinuationM28.DirectOfHalf',
+                                                                                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_half_of_diagonal_trace': ('Step4PR333Expected.ContinuationM28.HalfOfDiagonalTrace',
+                                                                                                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_joint_coverage_of_half': ('Step4PR333Expected.ContinuationM28.JointCoverageOfHalf',
+                                                                                                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_joint_receipts_of_half_paid': ('Step4PR333Expected.ContinuationM28.JointReceipts',
+                                                                                                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_joint_suppliers_of_half_paid': ('Step4PR333Expected.ContinuationM28.JointSuppliers',
+                                                                                                            'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean')},
+     'attributed': True,
+     'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': 'beade4cd856d705ec158e43d8d31a5b55bc84a98',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean': 'e63a9588937e726ca6b1839ded81d8dca5efd89f',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean': '42757bcd5045f9200772d9dc4b9e675d480b2bd0'}},
     'continuation-m51-polar-attributed': {'owner': 'M51-POLAR',
      'attributed': True,
      'expected_file': 'M51PolarExpected',
@@ -1923,6 +1963,9 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m28-paid-source-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralScalar.lean",
+    ),
     "continuation-m51-polar-attributed": (
         "Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
         "Zeta23/Step4Compression/Analytic/GWIN/M51LinearBudgets.lean",
@@ -2124,6 +2167,8 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("generic", "continuation-m28-scalar"): 4,
+    ("compact", "continuation-m28-paid-source-attributed"): 5,
     ("compact", "continuation-m51-polar-attributed"): 3,
     ("compact", GWIN02_SCOPE): 1,
     ("generic", SLACK_SCOPE): 1,
@@ -2430,7 +2475,13 @@ def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
                 "continuation-m50-wide-rebase-attributed",
             }
         )
-        require((path in staged_intake["candidate_modules"] or retained_rebase_definition)
+        retained_completion_definition = (
+            path == "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean"
+            and path in staged_intake["definition_modules"]
+            and scope == "continuation-m28-paid-source-attributed"
+        )
+        require((path in staged_intake["candidate_modules"] or retained_rebase_definition
+                 or retained_completion_definition)
                 and path not in staged_intake["attributed_modules"]
                 and path not in RESEARCH_SOURCE_SCOPES, f"Not a retained non-attributed core source: {path}")
         archived_blob = staged_intake["file_blobs"][path]
