@@ -1297,6 +1297,11 @@ RESEARCH_INTAKES = {
             "freeze": "531faae994a6bea0d16e78673c311ff8249c953d",
             "blob": "adb0302c115fa90eb5a11ee51f56f13c9c453a11",
         },
+        "expected_projection_range_repair": {
+            "parent": "1260a2d650eac689f216aed7a8fb823ae9b88bb9",
+            "freeze": "3ffb871e4e74268008d901d27a03b27a8cf54f80",
+            "blob": "fcb6a94b6f0e03e52522d9d5a6ece531b8df7c96",
+        },
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
@@ -3304,6 +3309,9 @@ def authenticate_research_intake(head, record):
             (projection_repair is not None and (owner, record["expected_file"]) ==
              ("M47-DIRECT-S3", "M47DirectS3Expected")),
             "unexpected projection-instance repair owner or fixture")
+    range_repair = record.get("expected_projection_range_repair")
+    require(range_repair is None or projection_instance_repair is not None,
+            f"{owner} general projection repair requires its frozen carrier repair")
     if projection_repair is not None:
         require((owner, record["expected_file"]) in {
             ("M42-ACTUAL-DATA-TRACE", "M42ActualTraceExpected"),
@@ -3336,7 +3344,7 @@ def authenticate_research_intake(head, record):
                 f"{owner} repaired fixture is outside original freeze ancestry")
         require(git("diff", "--name-status", "--no-renames", repaired_parent, repaired_freeze)
                 .decode().splitlines() == [f"M\t{path}"], f"{owner} repair changed more than its fixture")
-        active_repair = projection_instance_repair or repair
+        active_repair = range_repair or projection_instance_repair or repair
         require(revision(f"{repaired_parent}:{path}") == record["expected_blob"]
                 and revision(f"{repaired_freeze}:{path}") == repair["blob"]
                 and revision(f"{head}:{path}") == active_repair["blob"],
@@ -3386,6 +3394,26 @@ def authenticate_research_intake(head, record):
                     after.replace(binder, binder + instance).replace(projection, explicit_projection),
                     f"{owner} carrier repair extends beyond the two canonical instance selections")
             repaired_freeze = second_freeze
+        if range_repair is not None:
+            parent, next_freeze = range_repair["parent"], range_repair["freeze"]
+            require(git("rev-list", "--parents", "-n", "1", next_freeze).decode().split()
+                    == [next_freeze, parent]
+                    and revision(f"{parent}:{path}") == projection_instance_repair["blob"]
+                    and revision(f"{next_freeze}:{path}") == range_repair["blob"],
+                    f"{owner} range projection freeze identity differs")
+            for ancestor, descendant in ((repaired_freeze, parent), (next_freeze, head)):
+                require(git("merge-base", ancestor, descendant).decode().strip() == ancestor,
+                        f"{owner} range projection freeze ancestry differs")
+            require(git("diff", "--name-status", "--no-renames", parent, next_freeze).decode().splitlines()
+                    == [f"M\t{path}"], f"{owner} range projection freeze changed more than its fixture")
+            previous = git("show", f"{repaired_freeze}:{path}")
+            direct = "(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) x".encode()
+            generic = ("(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) x) "
+                       "(D.projectedPoincare s).range").encode()
+            require(previous.count(direct) == 1
+                    and git("show", f"{next_freeze}:{path}") == previous.replace(direct, generic),
+                    f"{owner} range projection freeze must only specialize the generic submodule projection")
+            repaired_freeze = next_freeze
         freeze = repaired_freeze
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
