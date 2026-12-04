@@ -19,6 +19,7 @@ open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
 variable {P : Parameters} (D : Data P)
 
+seal HCParam.dsKernel in
 /-- Retain a single denominator before selecting any twist, input or local
 embedding. Export the stage certificate rather than a completed integral. -/
 lemma m55_local_invariant_supply : ∃ N : ℕ, N ≠ 0 ∧

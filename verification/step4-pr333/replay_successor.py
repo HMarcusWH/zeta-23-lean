@@ -1703,7 +1703,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55UniversalEndTrace.lean":
                 "096511f94679f7d09e15ea74083a4d8bd8b20b7d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean":
-                "c91ec5c8bcbe38f254370fb0c3cc6edb953a7d20",
+                "77e56a5cb65a7404d11e27a36243bcadf98f904f",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean":
                 "ae15fa6aa291edb6897269d76d784dd7df9641c4",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55CountBudget.lean":
