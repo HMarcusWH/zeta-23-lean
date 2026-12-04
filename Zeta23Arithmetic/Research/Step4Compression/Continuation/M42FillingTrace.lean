@@ -17,6 +17,11 @@ namespace Filling
 variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [ok : S.IsAdmissible]
   {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
+/-- Resolve finite-dimensional projections before expanding the dependent ranges. -/
+local instance m42NestedOrthogonalProjection [FiniteDimensional ℂ V] (W : Submodule ℂ V)
+    (K : Submodule ℂ W) : K.HasOrthogonalProjection :=
+  Submodule.HasOrthogonalProjection.ofCompleteSpace K
+
 /-- The actual unramified good range has the averaged trace estimate,
 not just the existence of a translate with a rank gain. Every test uses
 the Petersson norm on that same range. -/
@@ -68,7 +73,7 @@ lemma Fits.m42_unramified_trace [WeilData E] {g c} [Module.Finite ℂ V]
     exact Subtype.ext (hproj x)
   have hcomm (s : S.GRes) (x : V) : R (ρ s x)=ρ s (R x) := by
     have h := (G.2.commute (MonoidAlgebra.of ℂ _ s)).map ρ.asAlgebraHom
-    have h' : (ρ s)*R=R*(ρ s) := by simpa [R,asAlgebraHom_of] using h.eq
+    have h' : (ρ s)*R=R*(ρ s) := by simpa [R,Representation.asAlgebraHom_of] using h.eq
     exact (congrArg (fun A : Module.End ℂ V=>A x) h').symm
   have hnorm (s : S.GRes) (x : V) : ‖ρ s x‖=‖x‖ := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
@@ -82,27 +87,38 @@ lemma Fits.m42_unramified_trace [WeilData E] {g c} [Module.Finite ℂ V]
       intro y
       simpa only [P',LinearMap.comp_apply,LinearMap.adjoint_inner_right] using hρ s (P y) (P x)
     rw [h]
-    simpa [e,Filling.columnDim,Fintype.card_prod] using hgram
+    simpa only [e,Filling.columnDim,Fintype.card_prod] using hgram
   have hbad' (s : S.GRes) : ∑ i, ‖Wᗮ.orthogonalProjectionOnto (P' s (.single i 1))‖^2≤
       4*e*Fintype.card (S.Classes × S.BesselCoord) := by
     have h (x : V) : Wᗮ.starProjection (ρ s x)=ρ s (ρ.asAlgebraHom (1-piTensorElem g) x) := by
       rw [W.starProjection_orthogonal_val,hproj,hcomm,← map_sub]
       simp [R]
-    simpa [P',← Submodule.coe_orthogonalProjectionOnto_apply,h,hnorm,e,Filling.columnDim,
-      Fintype.card_prod] using hbad
+    have hterm (i : S.Classes × S.BesselCoord) :
+        ‖Wᗮ.orthogonalProjectionOnto (P' s (.single i 1))‖ =
+          ‖(ρ.asAlgebraHom (1-piTensorElem g)) (P (.single i 1))‖ := by
+      change ‖Wᗮ.starProjection (ρ s (P (.single i 1)))‖ = _
+      rw [h, hnorm]
+    simp_rw [hterm]
+    simpa only [e,Filling.columnDim,Fintype.card_prod] using hbad
   let u (s : S.GRes) := dyadSum (stdOrthonormalBasis ℂ V) (fun i=>P' s (.single i 1))
+  have huP (a b : S.GRes) (x y : S.Classes × S.BesselCoord) :
+      ⟪ρ b (P (.single y 1)),ρ a (P (.single x 1))⟫_ℂ =
+        S.amplitudeSum .univ x.1 (a⁻¹*b) y.1 (x.2,y.2)/S.unipCovolume := hu a b x y
   have htype a b : ⟪u a,u b⟫_ℂ=energy (S.amplitudeSum .univ) {a⁻¹*b} := by
-    simp [u,P',inner_dyadSum,hu,energy,sum_filter,norm_sq_eq,sum_prod_type,
-      sum_div,div_pow,@sum_comm S.Classes _ S.BesselCoord,@sum_comm S.GRes]
+    simp [u,P',inner_dyadSum,huP,energy,sum_filter,norm_sq_eq,sum_prod_type,
+      sum_div,div_pow,abs_of_pos S.unipCovolume_pos,@sum_comm S.Classes _ S.BesselCoord,
+      @sum_comm S.GRes]
   have hsum : ‖∑ s,u s‖^2=(Fintype.card S.GRes:ℝ)*∑ s,energy (S.amplitudeSum .univ) {s} := by
-    rw [@norm_sq_eq_re_inner ℂ,inner_sum_sum_eq_card_mul _ htype]
+    rw [@norm_sq_eq_re_inner ℂ,inner_sum_sum_eq_card_mul
+      (fun s : S.GRes => (energy (S.amplitudeSum .univ) {s} : ℂ)) htype]
     simp [← Complex.ofReal_sum]
   have hcard : 0<(Fintype.card S.GRes:ℝ) := by exact_mod_cast Fintype.card_pos
   have hmean : ‖((Fintype.card S.GRes:ℝ)⁻¹) • ∑ s,u s‖^2=
       (∑ s : S.GRes,energy (S.amplitudeSum .univ) {s})/(Fintype.card S.GRes:ℝ) := by
-    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity),mul_pow,hsum]
+    rw [RCLike.real_smul_eq_coe_smul (K := ℂ),norm_smul,RCLike.norm_ofReal,
+      abs_of_nonneg (inv_nonneg.mpr hcard.le),mul_pow,hsum]
     field_simp [hcard.ne'] <;> ring
-  have hmass : 0 < mass E 𝔰.r := mass_pos
+  have hmass : 0 < mass E 𝔰.r := mass_pos E 𝔰.r
   have hdeg := S.besselDegree_pos
   have hd' : d≤(Fintype.card S.GRes:ℝ)*S.besselDegree*mass E 𝔰.r := by
     simpa [d,W,R,Nat.card_eq_fintype_card] using hD
@@ -111,15 +127,15 @@ lemma Fits.m42_unramified_trace [WeilData E] {g c} [Module.Finite ℂ V]
     rw [hmean]
     have hE := div_le_div_of_nonneg_right henergy hcard.le
     simp only [mainEnergy,Filling.columnDim,Fintype.card_prod,Nat.cast_mul] at hE ⊢
-    have heq' : ((1+9/S.b^4)*((Fintype.card S.Classes:ℝ)*Fintype.card S.BesselCoord)^2/
-      (S.besselDegree*mass E 𝔰.r))/(Fintype.card S.GRes:ℝ)=
+    have heq' : ((1+9/S.b^4)*(((Fintype.card S.Classes:ℝ)*Fintype.card S.BesselCoord)^2/
+      (S.besselDegree*mass E 𝔰.r)))/(Fintype.card S.GRes:ℝ)=
       (1+9*e)*((Fintype.card S.Classes:ℝ)*Fintype.card S.BesselCoord)^2/
         ((Fintype.card S.GRes:ℝ)*S.besselDegree*mass E 𝔰.r) := by
       dsimp [e]; field_simp [hcard.ne',hmass.ne',hdeg.ne'] <;> ring
     calc
       _ ≤ _ := hE
       _ = _ := heq'
-      _ ≤ _ := div_le_div_of_nonneg_left (by positivity) hd0 hd'
+      _ ≤ _ := div_le_div_of_nonneg_left (by dsimp [e]; positivity) hd0 hd'
   have hc' : 0<Fintype.card (S.Classes × S.BesselCoord) := by
     exact_mod_cast (show 0<(Fintype.card (S.Classes × S.BesselCoord):ℝ) by
       simpa [Filling.columnDim,Fintype.card_prod] using hcols)
@@ -135,7 +151,8 @@ lemma Fits.m42_unramified_trace [WeilData E] {g c} [Module.Finite ℂ V]
       rw [heq]
       apply LinearMap.ext
       intro x
-      simp [P',P,map_smul_of_tower,Complex.ofReal_smul]
+      change R.rangeRestrict (ρ s (t • Q x)) = (t : ℂ) • R.rangeRestrict (ρ s (Q x))
+      rw [RCLike.real_smul_eq_coe_smul (K := ℂ) t (Q x), map_smul, map_smul] <;> rfl
     rw [hmap, LinearMap.range_smul _ _ ht0]
   have h := htrace n z hz
   simp_rw [hrange] at h
