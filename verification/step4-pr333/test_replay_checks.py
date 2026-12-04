@@ -70,6 +70,14 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m35-block-trace", 9, 0),
+        ("compact", "continuation-m43-basis-evaluation", 1, 0),
+        ("compact", "continuation-m43-common-basis", 4, 0),
+        ("compact", "continuation-m43-eigencopy-grouping", 7, 0),
+        ("compact", "continuation-m43-finite-coordinates", 17, 0),
+        ("compact", "continuation-m50-population-attributed", 5, 0),
+        ("compact", "continuation-m50-tagged-selector-attributed", 15, 0),
+        ("compact", "continuation-m50-wide-rebase-attributed", 5, 0),
         ("compact", "continuation-m34-smith-word-attributed", 8, 0),
         ("compact", "continuation-m33-ordered-triangle-attributed", 3, 0),
         ("compact", "continuation-m34-local-letters-attributed", 7, 0),
@@ -463,7 +471,71 @@ def test_research_scope_imports(directory):
     require(compact_fixture == original_fixture.replace(
         opening, opening + "\nattribute [local instance] m34ResidueFintype\n"),
         "M34 compact fixture changed the frozen seven propositions")
-    return len(cases) + 188
+    m43_scope = "continuation-m43-eigencopy-grouping"
+    for name in ("M43EigenGroupingDefs.lean", "M43EigenCopies.lean", "M43Intertwiners.lean", "M43Grouping.lean"):
+        require(permitted_source(prefix + name, "compact", m43_scope, intake), f"missing M43 source {name}")
+        require(not permitted_source(prefix + name, "compact", "original", intake), f"M43 source leaked {name}")
+    require(permitted_source(prefix + "M35InvariantSplit.lean", "compact", m43_scope, intake),
+            "missing M43 invariant splitting provider")
+    require(not permitted_source(prefix + "M42LowCount.lean", "compact", m43_scope, intake),
+            "unrelated M42 proof leaked into M43 groupings")
+    coordinate_scope = "continuation-m43-finite-coordinates"
+    for name in ("M43CoordinateDefs.lean", "M43Coordinates.lean"):
+        require(permitted_source(prefix + name, "compact", coordinate_scope, intake),
+                f"missing M43 coordinates {name}")
+        require(not permitted_source(prefix + name, "compact", m43_scope, intake),
+                f"M43 coordinates leaked into splitting {name}")
+    for name in ("M35InvariantSplit.lean", "M43EigenGroupingDefs.lean"):
+        require(permitted_source(prefix + name, "compact", coordinate_scope, intake),
+                f"missing coordinate definition provider {name}")
+    for name in ("M43EigenCopies.lean", "M43Intertwiners.lean", "M43Grouping.lean"):
+        require(not permitted_source(prefix + name, "compact", coordinate_scope, intake),
+                f"unrelated grouping proof leaked into coordinates {name}")
+    basis_scope = "continuation-m43-common-basis"
+    for name in ("M43CommonBasisDefs.lean", "M43CommonBasisCore.lean", ):
+        require(permitted_source(prefix + name, "compact", basis_scope, intake),
+                f"missing M43 basis {name}")
+        require(not permitted_source(prefix + name, "compact", coordinate_scope, intake),
+                f"M43 basis leaked into coordinates {name}")
+    for name in ("M35InvariantSplit.lean", "M43EigenGroupingDefs.lean", ):
+        require(permitted_source(prefix + name, "compact", basis_scope, intake),
+                f"missing basis provider {name}")
+    require(not permitted_source(prefix + "M43Grouping.lean", "compact", basis_scope, intake),
+            "M43 grouping proof leaked into the basis assembly")
+    basis_scope = "continuation-m43-basis-evaluation"
+    for name in ("M43CommonBasis.lean", ):
+        require(permitted_source(prefix + name, "compact", basis_scope, intake),
+                f"missing M43 basis {name}")
+        require(not permitted_source(prefix + name, "compact", coordinate_scope, intake),
+                f"M43 basis leaked into coordinates {name}")
+    for name in ("M35InvariantSplit.lean", "M43EigenGroupingDefs.lean", "M43CommonBasisDefs.lean", "M43CommonBasisCore.lean", ):
+        require(permitted_source(prefix + name, "compact", basis_scope, intake),
+                f"missing basis provider {name}")
+    require(not permitted_source(prefix + "M43Grouping.lean", "compact", basis_scope, intake),
+            "M43 grouping proof leaked into the basis assembly")
+    trace_scope = "continuation-m35-block-trace"
+    for name in ("M35IsotypicReceiverDefs.lean", "M35BlockTrace.lean", "M35IsotypicReceiverCore.lean", ):
+        require(permitted_source(prefix + name, "compact", trace_scope, intake),
+                f"missing M35 finite trace {name}")
+        require(not permitted_source(prefix + name, "compact", coordinate_scope, intake),
+                f"M35 finite trace leaked into coordinates {name}")
+    require(permitted_source("Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean", "compact", trace_scope, intake),
+            "missing exact projection definition provider")
+    require(not permitted_source(prefix + "M43CommonBasis.lean", "compact", trace_scope, intake),
+            "unrelated common basis proof leaked into M35 finite trace")
+    retained_definition = prefix + "M26RebaseDefinitions.lean"
+    for layer in ("wide-rebase", "tagged-selector", "population"):
+        scope = f"continuation-m50-{layer}-attributed"
+        require(not permitted_source(retained_definition, "compact", scope, intake),
+                "M50 rebase definitions require their exact retained pin")
+        require(permitted_source(retained_definition, "compact", scope, intake, (retained_definition,)),
+                "M50 permitted definition-only module is missing")
+        unrelated = prefix + "M26AttributedComposition.lean"
+        require(not permitted_source(unrelated, "compact", scope, intake, (unrelated,)),
+                "M26 attributed composition leaked into an M50 core slice")
+    require(not permitted_source(retained_definition, "compact", "original", intake, (retained_definition,)),
+            "M50 definition-only module leaked into original")
+    return len(cases) + 239
 
 
 def test_stock_lean(lean):
