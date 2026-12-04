@@ -788,6 +788,36 @@ def tracked_inventory(stage):
     }
 
 
+def select_real_exponent_successor(roots, registry, record):
+    unit = "S5.04d::fixed-j-subpower"
+    require(record["schema"] == "STEP4_CONTRACT_SUCCESSOR_V1"
+            and record["claim"] == "RH_OPEN" and record["unit_id"] == unit
+            and record["contract_version"] == unit + "@v2-real", "unexpected S5.04d successor")
+    legacy = record["legacy"]
+    require(legacy["status"] == "BLOCKED_NATURAL_EXPONENT", "unexpected S5.04d historical disposition")
+    archived = [row for row in registry["units"] if row["unit_id"] == unit]
+    require(len(archived) == 1 and archived[0]["role"] == "CONDITIONAL_PROOF"
+            and archived[0]["support_release_required"] is True
+            and archived[0]["planned_root"] == legacy["root"]
+            and archived[0]["planned_file"] == legacy["planned_file"], "S5.04d historical contract differs")
+    selected = [root for root in roots if root.get("unit_id") == unit]
+    require(len(selected) == 1, "S5.04d historical candidate cardinality differs")
+    original = selected[0]
+    require(original["epoch"] == "native" and original["owner"] == record["owner"]
+            and original["root"] == legacy["root"] and original["expected"] == legacy["expected"]
+            and expected_name(original) == legacy["expected_file"]
+            and set(record["source_blobs"]) == {original["file"]}, "S5.04d historical candidate differs")
+    require(record["root"] not in {root["root"] for root in roots}
+            and record["expected"] != legacy["expected"]
+            and record["expected_file"] != legacy["expected_file"], "S5.04d successor must have separate identities")
+    replacement = {
+        **original, "root": record["root"], "expected": record["expected"],
+        "expected_file": record["expected_file"], "expected_provenance": record["contract_version"],
+        "status": "VERSIONED_CONTRACT_CANDIDATE_UNCOMPILED", "contract_version": record["contract_version"],
+    }
+    return [replacement if root is original else root for root in roots]
+
+
 def materialize(source, destination):
     require(not destination.exists(), f"overwrites staged source: {destination}")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -828,6 +858,16 @@ def main():
     all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")} | set(RESEARCH_SOURCE_SCOPES)
     roots, fragments, targets = select_scope(candidates, extension, intake, registry, epoch, scope)
     expected_sources = authenticate_expected_sources(candidates["expected_type_sources"], head, freeze)
+    contract_successor = None
+    if (epoch, scope) == ("native", "original"):
+        contract_successor = frozen_json(head, "S504D_REAL_CONTRACT.json")
+        roots = select_real_exponent_successor(roots, registry, contract_successor)
+        legacy = contract_successor["legacy"]
+        historical_freeze = expected_sources[legacy["expected_file"]]
+        require(historical_freeze == legacy["expected_source"]
+                and revision(f"{historical_freeze}:{expected_repo_path(legacy['expected_file'])}") ==
+                legacy["expected_blob"], "S5.04d historical expected source differs")
+        expected_sources[contract_successor["expected_file"]] = authenticate_research_intake(head, contract_successor)
     if scope in RESEARCH_INTAKES:
         record = RESEARCH_INTAKES[scope]
         expected_sources[record["expected_file"]] = authenticate_research_intake(head, record)
@@ -837,6 +877,8 @@ def main():
         "expected_source_freeze": freeze,
         "expected_type_sources": {name: expected_sources[name] for name in expected_files},
     }
+    if contract_successor is not None:
+        context["contract_successor"] = contract_successor
     out.mkdir(parents=True, exist_ok=True)
 
     def permitted(path):
@@ -932,6 +974,7 @@ def main():
             "unit": r.get("unit_id"), "extension_id": r.get("extension_id"),
             "scope": r.get("scope"), "label": r.get("label"), "root": root, "owner": r["owner"],
             "contract_match": r["status"] == "CANDIDATE_UNCOMPILED", "status": status,
+            **({"contract_version": r["contract_version"]} if "contract_version" in r else {}),
             "proof_authority": False, "expected_name": r["expected"],
             "expected_provenance": r.get("expected_provenance"),
             "expected_source_commit": expected_sources[name], "expected_build": expected_status[name],

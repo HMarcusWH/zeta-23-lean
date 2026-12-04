@@ -7,7 +7,7 @@ import subprocess
 
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
-from replay_successor import select_scope
+from replay_successor import select_real_exponent_successor, select_scope
 
 
 ROOT = "ReplayFixture.root"
@@ -141,6 +141,42 @@ def run_lean(lean, source):
     )
 
 
+def test_versioned_contract_selection(directory):
+    def read(name):
+        return json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+
+    registry = read("CONTRACTS")
+    record = read("S504D_REAL_CONTRACT")
+    roots, fragments, definitions = select_scope(
+        read("CANDIDATES"), read("RESEARCH_EXTENSION_CONTRACTS"), read("M15_M22_INTAKE"),
+        registry, "native", "original",
+    )
+    active = select_real_exponent_successor(roots, registry, record)
+    changed = [(before, after) for before, after in zip(roots, active, strict=True) if before != after]
+    require(len(active) == 70 and not fragments and len(definitions) == 5, "versioned native denominators")
+    require(len(changed) == 1, "S5.04d successor must replace exactly one root")
+    original, replacement = changed[0]
+    require(original["root"] == record["legacy"]["root"] and original["expected"] == record["legacy"]["expected"],
+            "legacy S5.04d identity")
+    require(replacement["root"] == record["root"] and replacement["expected"] == record["expected"]
+            and replacement["contract_version"] == record["contract_version"]
+            and replacement["proof_authority"] is False, "active S5.04d identity")
+    require(next(r for r in active if r.get("unit_id") == "S5.04d::j1-log") ==
+            next(r for r in roots if r.get("unit_id") == "S5.04d::j1-log"), "independent first-order contract")
+    bad_records = (
+        {**record, "expected": record["legacy"]["expected"]},
+        {**record, "root": roots[0]["root"]},
+        {**record, "legacy": {**record["legacy"], "planned_file": next(iter(record["source_blobs"]))}},
+    )
+    for bad in bad_records:
+        try:
+            select_real_exponent_successor(roots, registry, bad)
+        except ValueError:
+            continue
+        raise ValueError("invalid S5.04d versioned contract accepted")
+    return 5 + len(bad_records)
+
+
 def test_stock_lean(lean):
     accepted = (
         (ROOT, "ReplayFixture.expected", []),
@@ -183,6 +219,7 @@ if __name__ == "__main__":
         "status": "PASS",
         "parser_and_generator_checks": test_reports(),
         "scope_checks": test_scope_denominators(args.registry_dir),
+        "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),
         "stock_lean_checks": test_stock_lean(args.lean) if args.lean else 0,
         "proof_authority": False,
     }, sort_keys=True))

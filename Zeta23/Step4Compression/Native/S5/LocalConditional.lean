@@ -11,8 +11,8 @@ namespace Zeta23.Step4Compression.Native.S5
 /-- Cofinal power smallness, at the same actual admissible horizons, implies
 cofinal logarithmic upper exponent zero. -/
 theorem cofinal_power_smallness_log_upper (D : ℝ→ℝ) (hD : ∀ X,0≤D X)
-    (h : ∀ ε>0,∀ B : ℝ,∃ X≥B,admissibleX X ∧ D X≤X^ε) :
-    ∀ ε>0,∀ B : ℝ,∃ X≥B,log(1+D X)/log X≤ε := by
+    (h : ∀ (ε : ℝ), 0 < ε → ∀ B : ℝ, ∃ X ≥ B, admissibleX X ∧ D X ≤ X ^ ε) :
+    ∀ (ε : ℝ), 0 < ε → ∀ B : ℝ, ∃ X ≥ B, log (1 + D X) / log X ≤ ε := by
   intro ε hε B
   let δ := ε/2
   obtain ⟨X,hXB,hXa,hDX⟩ := h δ (by dsimp [δ]; linarith)
@@ -46,11 +46,11 @@ private theorem cofinal_log_upper_forces_zero (f : ℝ→ℝ) (a : ℝ)
     exact ⟨B,fun X hX=>(hB X hX).le⟩
   · simpa only [zero_add] using h
 
-/-- S5.04d, fixed-order cofinal subpower equivalence. The lower rate is
-the exact native local quotient theorem, not an arithmetic supplier. -/
-theorem rh_iff_local_quotient_cofinal_subpower (j : ℕ) (hj : 1≤j) :
+/-- S5.04d-real: the fixed-order cofinal criterion with every positive real
+exponent. The equivalence uses the exact native local quotient rate. -/
+theorem rh_iff_local_quotient_cofinal_subpower_real (j : ℕ) (hj : 1≤j) :
     RiemannHypothesis ↔
-      ∀ ε>0,∀ B : ℝ,∃ X≥B,admissibleX X ∧ localQuotient j X≤X^ε := by
+      ∀ (ε : ℝ), 0 < ε → ∀ B : ℝ, ∃ X ≥ B, admissibleX X ∧ localQuotient j X ≤ X ^ ε := by
   have hRate := local_quotient_exact_rate j hj
   have hD (X : ℝ) : 0≤localQuotient j X :=
     (quotient_l1_nonneg_and_approx j X _).1
@@ -86,7 +86,7 @@ theorem rh_iff_local_quotient_cofinal_subpower_j1_log :
   · intro hr B
     have hz := displacement_zero_iff_stock_rh.mpr hr
     obtain ⟨K,hK,h⟩ := local_quotient_upper
-    have hlim : Tendsto (fun X : ℝ=>2*K*(log(log X)/log X)) atTop (𝓝 0) := by
+    have hlim : Tendsto (fun X : ℝ=>2*K*(log (log X)/log X)) atTop (𝓝 0) := by
       simpa only [mul_zero,Function.comp_def] using
         (tendsto_const_nhds (x:=2*K)).mul
           (log_div_self_atTop_zero.comp Real.tendsto_log_atTop)
@@ -98,15 +98,15 @@ theorem rh_iff_local_quotient_cofinal_subpower_j1_log :
     have hT : 4≤log X := by
       simpa only [Real.log_exp] using Real.log_le_log (exp_pos (4:ℝ)) hx.2.1
     have hT0 : 0<log X := by linarith
-    have hwidth : log X-log(firstScale X)=2*log(log X) := by
+    have hwidth : log X-log (firstScale X)=2*log (log X) := by
       unfold firstScale
       rw [Real.log_div hX0.ne' (pow_ne_zero _ hT0.ne'),Real.log_pow]
       ring
     have hbound := (h X hx.2).1
-    change localQuotient 1 X≤K*(log X-log(firstScale X))*
-      exp(Zeta23.OPICATerminal.displacement*log X) at hbound
+    change localQuotient 1 X≤K*(log X-log (firstScale X))*
+      exp (Zeta23.OPICATerminal.displacement*log X) at hbound
     rw [hz,zero_mul,exp_zero,mul_one,hwidth] at hbound
-    have hsmall := (div_lt_iff₀ hT0).mp (show (2*K*log(log X))/log X<1 by
+    have hsmall := (div_lt_iff₀ hT0).mp (show (2*K*log (log X))/log X<1 by
       simpa only [mul_div_assoc] using hx.1)
     exact ⟨X,le_max_left _ _,hx.2,by nlinarith only [hbound,hsmall]⟩
   · intro h
@@ -115,13 +115,14 @@ theorem rh_iff_local_quotient_cofinal_subpower_j1_log :
       (local_quotient_exact_rate 1 le_rfl)
     intro ε hε B
     have hlim := (log_rate_polynomial_zero 1 1 (by norm_num)).comp Real.tendsto_log_atTop
-    have hlim' : Tendsto (fun X : ℝ=>log(1+log X)/log X) atTop (𝓝 0) := by
+    have hlim' : Tendsto (fun X : ℝ=>log (1+log X)/log X) atTop (𝓝 0) := by
       simpa [Function.comp_def] using hlim
     obtain ⟨B',hB'⟩ := eventually_atTop.mp (hlim'.eventually (Iio_mem_nhds hε))
     obtain ⟨X,hXB,hX,hDX⟩ := h (max B B')
     have hT : 4≤log X := by
       simpa only [Real.log_exp] using Real.log_le_log (exp_pos (4:ℝ)) hX.1
-    have hD := (quotient_l1_nonneg_and_approx 1 X _).1
+    have hD : 0 ≤ localQuotient 1 X :=
+      (quotient_l1_nonneg_and_approx 1 X (localRamp 1 X)).1
     have hl := Real.log_le_log (by linarith : 0<1+localQuotient 1 X)
       (by linarith : 1+localQuotient 1 X≤1+log X)
     exact ⟨X,(le_max_left _ _).trans hXB,
