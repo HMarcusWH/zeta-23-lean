@@ -61,6 +61,47 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m34-smith-word-attributed": {
+        "owner": "M34-SMITH-WORD",
+        "attributed": True,
+        "expected_file": "M34SmithWordExpected",
+        "expected_parent": "974e38560840080cec8d7992ce6ecea2c592df99",
+        "expected_freeze": "3600c17a1370d5dcbf62aec1bdd65ba4df650a25",
+        "expected_blob": "6776606cf44b31c22aeaffa55a1b85e81bc5cab0",
+        "expected_provenance": "M34_ARCHIVED_SMITH_WORD_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWordDefs.lean":
+                "3ec7d00ceeafceffb52ec27eca1002ec344bf0ba",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean":
+                "cc8184af7b447ccb907ba930be770e624083b512",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_smith_units":
+                ("Step4PR333Expected.M34SmithWord.SmithUnits",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_uniformizer_valuation":
+                ("Step4PR333Expected.M34SmithWord.UniformizerValuation",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_smith_powers":
+                ("Step4PR333Expected.M34SmithWord.SmithPowers",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_diag_atom_mem":
+                ("Step4PR333Expected.M34SmithWord.AtomMembership",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_atom_word_spec":
+                ("Step4PR333Expected.M34SmithWord.AtomWordSpec",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_diagonal_steps":
+                ("Step4PR333Expected.M34SmithWord.DiagonalSteps",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_smith_word":
+                ("Step4PR333Expected.M34SmithWord.SmithWord",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_word":
+                ("Step4PR333Expected.M34SmithWord.LocalWord",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+        },
+    },
     "continuation-m34-local-letters-attributed": {
         "owner": "M34-LOCAL-LETTERS",
         "attributed": True,
@@ -995,6 +1036,13 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m34-smith-word-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLettersDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean",
+    ),
     "continuation-m34-local-letters-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean",
@@ -1050,6 +1098,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m34-smith-word-attributed"): 8,
     ("compact", "continuation-m34-local-letters-attributed"): 7,
     ("compact", "continuation-m35-metric-core-attributed"): 7,
     ("compact", "continuation-m33-ordered-triangle-attributed"): 3,
