@@ -1,0 +1,126 @@
+name: Step 4 M54 actual-scale diagnostic
+on:
+  push:
+    branches: [research/step4-m54-actual-scale-qualification-20261204]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-m54-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_EPOCH: compact
+  STEP4_REPLAY_SCOPE: continuation-m54-actual-scales
+  STEP4_REPLAY_PURPOSE: stock
+
+jobs:
+  compact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Check the exact candidate and the replay policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/step4-receipt"
+          mkdir -p "$out"
+          python3 -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy.json"
+          python3 -O -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy-optimized.json"
+          cmp "$out/replay-policy.json" "$out/replay-policy-optimized.json"
+          df -h . "$RUNNER_TEMP" > "$out/runner-disk-before.txt"
+      - name: Materialize isolated epoch
+        run: bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Verify the retained M54 donor and Mathlib API pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r blob path; do
+            test "$(git rev-parse "$archived:$path")" = "$blob"
+            test "$(git rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$stage/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/m54-retained-donor-pins.txt" <<'PINS'
+          85fa8366b63ac2933798e0f2b3368e2697d65f7d Zeta23Arithmetic/Lib/Adelic/CuspForms/AlgebraicForms.lean
+          fb4b77a1fbde8c0b86aca2b00e58b1a45a903663 Zeta23Arithmetic/Lib/Adelic/CuspForms/DeltaForms.lean
+          6a7e3371f55d3794656565940b0804288cd9d6bd Zeta23Arithmetic/Lib/Adelic/Hecke/ClassMean.lean
+          dfada6ce32d2bdf8c93c689c0a843812c5804df1 Zeta23Arithmetic/Lib/GLn/Dual/ClassSum.lean
+          870f0b7203fd3393d4a40f1727ccb046ec3e177b Zeta23Arithmetic/Lib/GLn/Dual/DualWeights.lean
+          9f0803ea0636a2fede1c0827b1d56aeaf815c84b Zeta23Arithmetic/Lib/GLn/SchurModule/Hook.lean
+          a496a09556c5c51eb339c80cae73a6d849b2d8db Zeta23Arithmetic/New/Data/AdmissibleData.lean
+          9a8c3b05eb87494a8a9d653730955e853207216d Zeta23Arithmetic/New/Data/Magnitudes.lean
+          9138ae3d87526029c252da02c377f4909f4e9b0c Zeta23Arithmetic/New/Exchange/CrudeRows.lean
+          04e101a78c37c66977352473eb3609628d1caafe Zeta23Arithmetic/New/Exchange/GridMove.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r blob path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$mathlib/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/m54-mathlib-api-pins.txt" <<'PINS'
+          9a898d89a28728272efb973f9636ed1470f251c6 Mathlib/Analysis/SpecialFunctions/Exp.lean
+          67716c52d3de8a9c4cbbc8560fcfd369f3c80cf4 Mathlib/Analysis/SpecialFunctions/Log/Basic.lean
+          2d32031c862123b2f5dc70d2a30fd0952650c2bc Mathlib/Data/Matrix/Mul.lean
+          PINS
+      - name: Challenge the checker in the actual compiler epoch
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay frozen expected statements and stock axioms
+        run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Collect M54 diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-m54-actual-scale-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn

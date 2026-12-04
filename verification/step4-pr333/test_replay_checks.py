@@ -97,6 +97,7 @@ def test_scope_denominators(directory):
         ("generic", "continuation-m42-frame", 1, 0),
         ("generic", "continuation-m49", 2, 0),
         ("compact", "continuation-m49-fixed-height", 16, 0),
+        ("compact", "continuation-m54-actual-scales", 4, 0),
         ("generic", "continuation-m51-gamma", 2, 0),
         ("compact", "continuation", 12, 0),
         ("compact", "continuation-attributed", 2, 0),
@@ -204,7 +205,18 @@ def test_research_scope_imports(directory):
     require(not permitted_source(retained, "compact", scope, intake), "M49 requires an authenticated retained source")
     require(permitted_source(retained, "compact", scope, intake, (retained,)), "approved M49 retained source")
     require(not permitted_source(retained, "compact", "original", intake, (retained,)), "M49 core leaked into original")
-    return len(cases) + 6
+    m54_scope = "continuation-m54-actual-scales"
+    for name in ("M49FixedCompletion", "M49FixedCompletionData", "M53PriceCore", "M54DualPriceCore"):
+        require(permitted_source(prefix + name + ".lean", "compact", m54_scope, intake),
+                f"M54 shared module {name}")
+    require(not permitted_source(prefix + "M54ActualScales.lean", "compact", "original", intake),
+            "M54 actual source must stay in its attributed scope")
+    for name in ("M49HeightReceipts", "M53PeriodCore", "M42FrameCharge"):
+        require(not permitted_source(prefix + name + ".lean", "compact", m54_scope, intake),
+                f"unrelated candidate leaked into M54: {name}")
+    require(not permitted_source(retained, "compact", m54_scope, intake, (retained,)),
+            "M54 first-scale scope must not claim a retained scale-price exception")
+    return len(cases) + 15
 
 
 def test_stock_lean(lean):

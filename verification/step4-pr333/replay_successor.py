@@ -298,6 +298,33 @@ RESEARCH_INTAKES = {
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50ScalarCore.lean"),
         },
     },
+    "continuation-m54-actual-scales": {
+        "owner": "M54-ACTUAL-SCALES",
+        "attributed": True,
+        "expected_file": "M54ActualScalesExpected",
+        "expected_parent": "f2aa5a562542d92ef3620f09491719f66f93e481",
+        "expected_freeze": "a38dd575a34af7e67146d9f488d86ab25bb24b4d",
+        "expected_blob": "60322413ffabda10bbfaf66e3163b82e5ff896f2",
+        "expected_provenance": "M54_ARCHIVE_ACTUAL_SCALE_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean":
+                "baa2c09a5e55c38f368b18efc920ee26bf74b426",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_data_clock":
+                ("M54ActualScalesExpected.DataClock",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_actual_hook":
+                ("M54ActualScalesExpected.ActualHook",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_square_cost_le":
+                ("M54ActualScalesExpected.SquareCost",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_actual_price":
+                ("M54ActualScalesExpected.ActualPrice",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualScales.lean"),
+        },
+    },
     "continuation-m53-m54-core": {
         "owner": "M53-M54",
         "expected_freeze": "0b5c2d7d8c2a3e131041e6d1854e6237f7dc2ffd",
@@ -741,6 +768,12 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m54-actual-scales": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53PriceCore.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54DualPriceCore.lean",
+    ),
     "continuation-m42-normalized-trace-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -756,6 +789,7 @@ ROOT_COUNTS = {
     ("compact", "continuation-m42-normalized-trace-attributed"): 1,
     ("generic", "continuation-m49"): 2,
     ("compact", "continuation-m49-fixed-height"): 16,
+    ("compact", "continuation-m54-actual-scales"): 4,
     ("generic", "continuation-m51-gamma"): 2,
     ("generic", "continuation-m47-frame"): 3,
     ("generic", "continuation-m48-tagged"): 2,
