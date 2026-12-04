@@ -461,48 +461,6 @@ jobs:
               "original_gwin06_fixture_blob": old_blob, "proof_authority": False,
           }, sort_keys=True, indent=2) + "\n")
           PY
-      - name: Verify the retained M33 source formulas and Mathlib epoch
-        if: matrix.scope == 'continuation-m33-vacuum-source-attributed' || matrix.scope == 'continuation-m33-actual-chain-attributed'
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="$RUNNER_TEMP/step4-receipt"
-          stage="$RUNNER_TEMP/step4-stage"
-          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
-          while read -r old current path; do
-            test "$(git rev-parse "$archived:$path")" = "$old"
-            test "$(git rev-parse "HEAD:$path")" = "$current"
-            test "$(git hash-object "$stage/$path")" = "$current"
-            printf '%s %s %s\n' "$old" "$current" "$path"
-          done >"$out/st28-actual-height-retained-pins.txt" <<'PINS'
-          111794a6c0995e4a5e8214be3f209d81ea77cb6b 111794a6c0995e4a5e8214be3f209d81ea77cb6b Zeta23Arithmetic/New/Exchange/ChainNorms.lean
-          75432d0038ef20405911b42e3a9fd4a6bd1dc6d7 75432d0038ef20405911b42e3a9fd4a6bd1dc6d7 Zeta23Arithmetic/Lib/Adelic/Unitary/CongruenceLevel.lean
-          1e69e9ff8f0386c287e3b1ee1ad50eefa436b8fe 1e69e9ff8f0386c287e3b1ee1ad50eefa436b8fe Zeta23Arithmetic/Lib/SiegelWeil/RallisInner/SharpData.lean
-          092165ce6cd4ec980354af854618e75fc2df16f0 092165ce6cd4ec980354af854618e75fc2df16f0 Zeta23Arithmetic/Lib/Weil/Construction/FiniteMultiplier.lean
-          e694679aa6da91209074b80d2aab3a2b4c1e9242 e694679aa6da91209074b80d2aab3a2b4c1e9242 Zeta23Arithmetic/New/Exchange/TriangleNorms.lean
-          PINS
-          mathlib="$stage/.lake/packages/mathlib"
-          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
-      - name: Verify the retained height sources and Mathlib epoch
-        if: matrix.scope == 'continuation-st28-actual-height-attributed'
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="$RUNNER_TEMP/step4-receipt"
-          stage="$RUNNER_TEMP/step4-stage"
-          archived="699ae49d3838f555eeb4f687d1e083fa3cd5208c"
-          while read -r old current path; do
-            test "$(git rev-parse "$archived:$path")" = "$old"
-            test "$(git rev-parse "HEAD:$path")" = "$current"
-            test "$(git hash-object "$stage/$path")" = "$current"
-            printf '%s %s %s\n' "$old" "$current" "$path"
-          done >"$out/st28-actual-height-retained-pins.txt" <<'PINS'
-          52ae844223f2e70baab5bddce5b5466cd504975b 52ae844223f2e70baab5bddce5b5466cd504975b Zeta23Arithmetic/New/Heights/Heights.lean
-          c4a5ade947438ec2b18fb0de800f08af1ab280a1 c4a5ade947438ec2b18fb0de800f08af1ab280a1 Zeta23Arithmetic/Lib/CM/Genus/QuadraticZeta.lean
-          31786a062fcb43efb553baab5597e1851f4ebd81 31786a062fcb43efb553baab5597e1851f4ebd81 Zeta23Arithmetic/Lib/General/NumberTheory/QuadField.lean
-          PINS
-          mathlib="$stage/.lake/packages/mathlib"
-          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
       - name: Authenticate exact retained M25 source
         if: matrix.scope == 'continuation-m28-paid-source-attributed'
         env:
@@ -573,6 +531,48 @@ jobs:
           echo 'Building missing dependencies from the pinned sources.'
           lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
           lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Verify the retained M33 source formulas and Mathlib epoch
+        if: matrix.scope == 'continuation-m33-vacuum-source-attributed' || matrix.scope == 'continuation-m33-actual-chain-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/st28-actual-height-retained-pins.txt" <<'PINS'
+          111794a6c0995e4a5e8214be3f209d81ea77cb6b 111794a6c0995e4a5e8214be3f209d81ea77cb6b Zeta23Arithmetic/New/Exchange/ChainNorms.lean
+          75432d0038ef20405911b42e3a9fd4a6bd1dc6d7 75432d0038ef20405911b42e3a9fd4a6bd1dc6d7 Zeta23Arithmetic/Lib/Adelic/Unitary/CongruenceLevel.lean
+          1e69e9ff8f0386c287e3b1ee1ad50eefa436b8fe 1e69e9ff8f0386c287e3b1ee1ad50eefa436b8fe Zeta23Arithmetic/Lib/SiegelWeil/RallisInner/SharpData.lean
+          092165ce6cd4ec980354af854618e75fc2df16f0 092165ce6cd4ec980354af854618e75fc2df16f0 Zeta23Arithmetic/Lib/Weil/Construction/FiniteMultiplier.lean
+          e694679aa6da91209074b80d2aab3a2b4c1e9242 e694679aa6da91209074b80d2aab3a2b4c1e9242 Zeta23Arithmetic/New/Exchange/TriangleNorms.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify the retained height sources and Mathlib epoch
+        if: matrix.scope == 'continuation-st28-actual-height-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="699ae49d3838f555eeb4f687d1e083fa3cd5208c"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/st28-actual-height-retained-pins.txt" <<'PINS'
+          52ae844223f2e70baab5bddce5b5466cd504975b 52ae844223f2e70baab5bddce5b5466cd504975b Zeta23Arithmetic/New/Heights/Heights.lean
+          c4a5ade947438ec2b18fb0de800f08af1ab280a1 c4a5ade947438ec2b18fb0de800f08af1ab280a1 Zeta23Arithmetic/Lib/CM/Genus/QuadraticZeta.lean
+          31786a062fcb43efb553baab5597e1851f4ebd81 31786a062fcb43efb553baab5597e1851f4ebd81 Zeta23Arithmetic/Lib/General/NumberTheory/QuadField.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
       - name: Verify exact archived and repaired donor sources
         if: matrix.scope == 'continuation-m48-m49-tagged-handoff'
         shell: bash
