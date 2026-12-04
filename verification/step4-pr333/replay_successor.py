@@ -38,6 +38,15 @@ WEIGHTED_EXPECTED_PARENT = "748bccd98c44d38f6afa3c22d978c975e46348c0"
 WEIGHTED_EXPECTED_FREEZE = "46e3063f8931354e04540e227074ed683371cc70"
 WEIGHTED_EXPECTED_OLD_BLOB = "7bf40584cd4db67853a922b79cac23ab2a1a1e5e"
 WEIGHTED_EXPECTED_BLOB = "e734402c1d91a78a59154b7e8b0c5ef22ad2b414"
+M15_COVERAGE_EXPECTED = "ContinuationCoverageExpected"
+M15_COVERAGE_EXPECTED_HISTORICAL = "b28fc826af9061360ac935b696128871b59fb9a8"
+M15_COVERAGE_EXPECTED_PARENT = "a10824fcc869687a78470aaa0ce857a64f3dbd18"
+M15_COVERAGE_EXPECTED_FREEZE = "16b71e03c13ac2c5f291295cdc909c8cad576eb3"
+M15_COVERAGE_EXPECTED_OLD_BLOB = "5058d2fed484ae9ef32c3b187e9f19e1f85fd1ef"
+M15_COVERAGE_EXPECTED_BLOB = "9c0b4bcea422cc71638c4a4cfd77f0f3714b9b01"
+M15_COVERAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M15SourceJoinCandidate.lean"
+M15_COVERAGE_SOURCE_OLD_BLOB = "a330f2fcec0506479b9b367bcf05f6fd6ea53812"
+M15_COVERAGE_SOURCE_BLOB = "05403b94006d7f3fb7072eec86e488abfa6bfcc7"
 M21_PRESPREAD_EXPECTED = "ContinuationPreSpreadExpected"
 M21_PRESPREAD_EXPECTED_HISTORICAL = "3ac3f6fa4284ded0726fe8712907e7561c2e2ded"
 M21_PRESPREAD_EXPECTED_PARENT = "5a2155aae6aefda684b6e183fc149a2332012cd5"
@@ -3238,6 +3247,28 @@ def authenticate_expected_sources(initial, head, successor_freeze):
             "M21 pre-spread expected-source freeze must only correct four retained Filling binders")
     sources[M21_PRESPREAD_EXPECTED] = freeze
 
+    parent, freeze = M15_COVERAGE_EXPECTED_PARENT, M15_COVERAGE_EXPECTED_FREEZE
+    path = expected_repo_path(M15_COVERAGE_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent],
+            "M15 coverage expected-source freeze parent differs")
+    require(git("merge-base", M15_COVERAGE_EXPECTED_HISTORICAL, parent).decode().strip() ==
+            M15_COVERAGE_EXPECTED_HISTORICAL
+            and git("merge-base", freeze, head).decode().strip() == freeze,
+            "M15 coverage expected-source freeze differs in ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "M15 coverage expected-source freeze must change only its fixture")
+    require(sources[M15_COVERAGE_EXPECTED] == M15_COVERAGE_EXPECTED_HISTORICAL
+            and revision(f"{sources[M15_COVERAGE_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            M15_COVERAGE_EXPECTED_OLD_BLOB, "historical M15 coverage expected source differs")
+    require(revision(f"{freeze}:{path}") == M15_COVERAGE_EXPECTED_BLOB,
+            "M15 coverage expected-source freeze blob differs")
+    before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+    scope_line = b"open scoped Matrix ComplexOrder BigOperators\n"
+    require(before.count(scope_line) == 1
+            and before.replace(scope_line, b"open scoped Matrix ComplexOrder BigOperators Fint\n") == after,
+            "M15 coverage expected-source freeze must only activate Fint")
+    sources[M15_COVERAGE_EXPECTED] = freeze
+
     for name, freeze in sources.items():
         path = expected_repo_path(name)
         require(revision(f"{head}:{path}") == revision(f"{freeze}:{path}"), f"unexpected expected-source blob for {name}")
@@ -3371,6 +3402,19 @@ def m49_m50_retained_attributed_source(path, scope, staged_intake):
     }
     return path in pinned.get(scope, ()) and path in staged_intake["attributed_modules"]
 
+
+
+def authenticate_m15_coverage_source(head):
+    path = M15_COVERAGE_SOURCE
+    require(revision(f"{M39_HEAD}:{path}") == M15_COVERAGE_SOURCE_OLD_BLOB,
+            "historical M15 coverage candidate differs")
+    require(revision(f"{head}:{path}") == M15_COVERAGE_SOURCE_BLOB,
+            "active M15 coverage candidate differs")
+    before, after = (git("show", f"{node}:{path}") for node in (M39_HEAD, head))
+    scope_line = b"open scoped Matrix ComplexOrder BigOperators\n"
+    require(before.count(scope_line) == 1
+            and before.replace(scope_line, b"open scoped Matrix ComplexOrder BigOperators Fint\n") == after,
+            "M15 coverage candidate correction must only activate Fint")
 
 
 def authenticate_actual_height_adapter(head):
@@ -3611,6 +3655,8 @@ def main():
     added = frozen_json(M39_HEAD, "ADDED_PATHS.json")
     all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")} | set(RESEARCH_SOURCE_SCOPES)
     roots, fragments, targets = select_scope(candidates, extension, intake, registry, epoch, scope)
+    if any(root["file"] == M15_COVERAGE_SOURCE for root in roots):
+        authenticate_m15_coverage_source(head)
     expected_sources = authenticate_expected_sources(candidates["expected_type_sources"], head, freeze)
     if scope == GWIN02_SCOPE:
         require(purpose == "independent-repeat", "GWIN.02 requires a fresh independent repeat")
