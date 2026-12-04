@@ -75,6 +75,35 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    'continuation-m49-attributed-handoff-source': {'owner': 'M49-ATTRIBUTED-PROVENANCE',
+     'attributed': True,
+     'expected_file': 'M49AttributedHandoffExpected',
+     'expected_parent': '78a8fedd7f060f8cd86ffc468d48df7a6d5985cd',
+     'expected_freeze': '4b2f4baf5f33f336bde331542dbf11ddfcb91a17',
+     'expected_blob': 'e91aa37f945896587dbae4d3f0528e660b3f94b9',
+     'expected_provenance': 'M49_ARCHIVED_ATTRIBUTED_RECONSTRUCTION_SEPARATELY_STATED',
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean': '4164410da6e216e12e3c76cfed191913bf1a8845'},
+     'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': '25a76d6fe151db09fef7208440d9e560db250cda',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '08638b66b043b61613d650a6a425a64777de7217',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': 'beade4cd856d705ec158e43d8d31a5b55bc84a98',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean': 'e63a9588937e726ca6b1839ded81d8dca5efd89f',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean': '42757bcd5045f9200772d9dc4b9e675d480b2bd0'},
+     'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_attributed_tagged_candidate': ('Step4PR333Expected.M49AttributedHandoff.Tagged',
+                                                                                                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_attributed_paid_candidate': ('Step4PR333Expected.M49AttributedHandoff.Paid',
+                                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_attributed_selected_lower_candidate': ('Step4PR333Expected.M49AttributedHandoff.SelectedLower',
+                                                                                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_attributed_aggregate_type_candidate': ('Step4PR333Expected.M49AttributedHandoff.AggregateType',
+                                                                                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_attributed_remainder_candidate': ('Step4PR333Expected.M49AttributedHandoff.Remainder',
+                                                                                                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean'),
+               'Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_attributed_exact_long_type_candidate': ('Step4PR333Expected.M49AttributedHandoff.ExactLongType',
+                                                                                                                    'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean')}},
     'continuation-m49-remaining-receivers-attributed': {'owner': 'M49-DIRECT-AND-SAME-RECEIPT',
      'attributed': True,
      'expected_file': 'M49RemainingReceiversExpected',
@@ -2025,6 +2054,33 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    'continuation-m49-attributed-handoff-source': ('Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceMean.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47FrameRank.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47TraceRank.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48AttributedShort.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefix.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasis.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M48TaggedBasisData.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49ExactLong.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightScale.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49QuotientReceipt.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedHandoff.lean',
+     'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedReceiptData.lean'),
     "continuation-m49-remaining-receivers-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48StrongPrefixData.lean",
@@ -2280,6 +2336,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m49-attributed-handoff-source"): 6,
     ("compact", "continuation-m49-remaining-receivers-attributed"): 4,
     ("compact", "continuation-m48-retained-short-attributed"): 3,
     ("compact", "continuation-m48-attributed-short-source"): 3,
@@ -2582,6 +2639,20 @@ def m48_retained_attributed_source(path, scope, staged_intake):
             and path in staged_intake["attributed_modules"])
 
 
+def m49_m50_retained_attributed_source(path, scope, staged_intake):
+    pinned = {
+        "continuation-m49-attributed-handoff-source": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean",
+        },
+        "continuation-m50-attributed-handoff-source": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean",
+        },
+    }
+    return path in pinned.get(scope, ()) and path in staged_intake["attributed_modules"]
+
+
 def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
     pins = RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
     require(not pins or epoch == "compact", "Retained core sources require the compact epoch")
@@ -2600,13 +2671,21 @@ def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
             path == "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean"
             and path in staged_intake["definition_modules"]
             and scope in {"continuation-m48-fixed-prefix-bridge",
-                          "continuation-m49-remaining-receivers-attributed"}
+                          "continuation-m49-remaining-receivers-attributed",
+                          "continuation-m49-attributed-handoff-source",
+                          "continuation-m50-attributed-handoff-source"}
         )
         retained_core = ((path in staged_intake["candidate_modules"] or retained_rebase_definition
                           or retained_completion_definition) and path not in staged_intake["attributed_modules"])
-        require((retained_core or m48_retained_attributed_source(path, scope, staged_intake))
+        require((retained_core or m48_retained_attributed_source(path, scope, staged_intake)
+                 or m49_m50_retained_attributed_source(path, scope, staged_intake))
                 and path not in RESEARCH_SOURCE_SCOPES, f"Source is outside the retained scope: {path}")
-        archived_blob = staged_intake["file_blobs"][path]
+        if path == "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean" and m49_m50_retained_attributed_source(
+                path, scope, staged_intake):
+            archived_blob = frozen_json(M39_HEAD, "M15_M22_INTAKE.json")["file_blobs"][path]
+            require(current_blob == archived_blob, "M22 attributed source must match the original ledger")
+        else:
+            archived_blob = staged_intake["file_blobs"][path]
         require(revision(f"{M39_HEAD}:{path}") == archived_blob, f"Archived core source differs: {path}")
         require(revision(f"{head}:{path}") == current_blob, f"Retained core source differs: {path}")
         retained[path] = {"archived_blob": archived_blob, "source_blob": current_blob}
@@ -2715,7 +2794,8 @@ def permitted_source(path, epoch, scope, staged_intake, retained_core=()):
     retained = (epoch == "compact" and path in retained_core
                 and path in RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
                 and (path not in staged_intake["attributed_modules"]
-                     or m48_retained_attributed_source(path, scope, staged_intake)))
+                     or m48_retained_attributed_source(path, scope, staged_intake)
+                     or m49_m50_retained_attributed_source(path, scope, staged_intake)))
     return ((epoch == "calibration" or path != CALIBRATION_FILE)
             and (RESEARCH_SOURCE_SCOPES.get(path, scope) == scope
                  or path in RESEARCH_SHARED_SOURCES.get(scope, ()))
