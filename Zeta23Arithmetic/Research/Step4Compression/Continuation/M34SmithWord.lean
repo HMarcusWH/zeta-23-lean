@@ -95,10 +95,15 @@ private lemma m34_smith_powers_of_integral_units {K : Type} [Field K] (O : Subri
 private lemma m34_normalized_unit_integral (d : (LocField w)ˣ) :
     let e : (LocField w)ˣ := (uniformizer w) ^ (-(-(v d.1).log)) * d
     e.1 ∈ (LocInt w).1 ∧ (e⁻¹).1 ∈ (LocInt w).1 := by
-  dsimp only
-  simp only [neg_neg]
-  exact (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one
-    (R := 𝓞 E) (K := E) (v := w)).2 (m34_normalized_unit_valuation w d)
+  let e : (LocField w)ˣ := (uniformizer w) ^ (-(-(v d.1).log)) * d
+  have he : v e.1 = 1 := by
+    simpa only [e, neg_neg] using m34_normalized_unit_valuation w d
+  have heInv : v (e⁻¹).1 = 1 := by
+    rw [Units.val_inv_eq_inv_val, map_inv₀, he, inv_one]
+  refine ⟨(ValuationSubring.mem_toSubring (LocInt w) e.1).2 ?_,
+    (ValuationSubring.mem_toSubring (LocInt w) (e⁻¹).1).2 ?_⟩
+  · exact (mem_LocInt (w' := w)).2 he.le
+  · exact (mem_LocInt (w' := w)).2 heInv.le
 
 /-- Absorb the valuation-zero unit of each diagonal entry into the right
 integral matrix, leaving literal uniformizer powers. -/
