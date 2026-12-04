@@ -144,7 +144,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'b9e891073d2d1a633fea47f6beb715883674bf0c',
          'expected_provenance': 'M35_PHYSICAL_BLOCKS_RECEIVER_ARCHIVE_SEPARATELY_STATED',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': '6271a5cc8ceb6fbf704d65dc5014c6f999e70c1b',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': '4e73d7a2125a43e3748b788a5188d7333b608bf8'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': 'ff3d9c14639ca87a90345b6ac7fa3f8cba778440'},
          'roots': {'Data.m35_isotypic_of_physical_blocks': ('Step4PR333Expected.M35PhysicalBlocksReceiver.ConditionalIsotypicCertificate',
                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean')}},
     "continuation-m43-orbit-matrix": {
@@ -652,9 +652,9 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverDefs.lean":
                 "07b058a96e2769664232ffc64f5780eadfdf09f3",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35BlockTrace.lean":
-                "e91bf9062ce9d6c0df1933401fbb85fc3df9f6e6",
+                "c0bf3dba10ab1688b4d409963ed23a324eeace85",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverCore.lean":
-                "b36d28c021bb417d9faf8183c12d7383a6f7cda0",
+                "a595f938dd9f292a551da7c8455088b035d74d32",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_invariant_trace":

@@ -31,9 +31,9 @@ lemma m35_isotypic_of_physical_blocks (h : D.M35LiftedEnergyReceipt)
     exact hh
   have hcount := m35_diagonal_tail D.rowDim B.coord D.m35_lifted_dim
     (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2) f H mu hi hgap B.norm_eq B.energy_diagonal hhigh
-  have hcount' : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2<mu)).card:ℝ)+
+  have hcount' : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2 < mu)).card:ℝ)+
       (finrank ℂ H:ℝ)≤D.rowDim := by exact_mod_cast hcount
-  have hquart : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2<mu)).card:ℝ)≤
+  have hquart : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2 < mu)).card:ℝ)≤
       81*(D.rowDim:ℝ)/D.b^4 := by
     have he : (1-81/D.b^4)*(D.rowDim:ℝ)=(D.rowDim:ℝ)-81*(D.rowDim:ℝ)/D.b^4 := by ring
     rw [he] at hH
@@ -46,7 +46,7 @@ lemma m35_isotypic_of_physical_blocks (h : D.M35LiftedEnergyReceipt)
     have hmu : mu=(finrank ℂ D.Column:ℝ)/(4*D.rowDim) := by dsimp [mu,a]; ring
     have he (b : Fin B.r) : (Finset.univ.filter (fun i : Fin (B.m b)=>
       ls b i < (B.d b:ℝ)*finrank ℂ D.Column/(4*D.rowDim))) =
-        Finset.univ.filter (fun i : Fin (B.m b)=> B.theta b i<mu) := by
+        Finset.univ.filter (fun i : Fin (B.m b)=> B.theta b i < mu) := by
       ext i
       simp only [Finset.mem_filter,Finset.mem_univ,true_and]
       rw [hmu]

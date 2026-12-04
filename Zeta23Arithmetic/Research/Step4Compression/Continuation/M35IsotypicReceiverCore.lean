@@ -15,14 +15,14 @@ as a replacement for the given Hilbert norm. -/
 theorem m35_coordinate_support {W : Type*} [AddCommGroup W] [Module ℂ W]
     (D : ℕ) (coord : W ≃ₗ[ℂ] (Fin D → ℂ)) (v : Fin D → ℝ) (mu : ℝ) :
     ∃ L : Submodule ℂ W,
-      finrank ℂ L=(Finset.univ.filter (fun j=>v j<mu)).card ∧
-      ∀ x∈L,∀ j,¬v j<mu → coord x j=0 := by
+      finrank ℂ L=(Finset.univ.filter (fun j=>v j < mu)).card ∧
+      ∀ x∈L,∀ j,¬v j < mu → coord x j=0 := by
   classical
-  let I := {j : Fin D // v j<mu}
+  let I := {j : Fin D // v j < mu}
   let ext0 : (I → ℂ) →ₗ[ℂ] (Fin D → ℂ) :=
-    { toFun := fun x j=>if h : v j<mu then x ⟨j,h⟩ else 0
-      map_add' := by intro x y; ext j; by_cases h : v j<mu <;> simp [h]
-      map_smul' := by intro c x; ext j; by_cases h : v j<mu <;> simp [h] }
+    { toFun := fun x j=>if h : v j < mu then x ⟨j,h⟩ else 0
+      map_add' := by intro x y; ext j; by_cases h : v j < mu <;> simp [h]
+      map_smul' := by intro c x; ext j; by_cases h : v j < mu <;> simp [h] }
   let T := coord.symm.toLinearMap.comp ext0
   have hT : Function.Injective T := by
     intro x y he
