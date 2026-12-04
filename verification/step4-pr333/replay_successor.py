@@ -61,6 +61,47 @@ REPLAY_LAKEFILE_SHA256 = {
     "compact": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
 }
 RESEARCH_INTAKES = {
+    "continuation-m34-smith-word-attributed": {
+        "owner": "M34-SMITH-WORD",
+        "attributed": True,
+        "expected_file": "M34SmithWordExpected",
+        "expected_parent": "974e38560840080cec8d7992ce6ecea2c592df99",
+        "expected_freeze": "3600c17a1370d5dcbf62aec1bdd65ba4df650a25",
+        "expected_blob": "6776606cf44b31c22aeaffa55a1b85e81bc5cab0",
+        "expected_provenance": "M34_ARCHIVED_SMITH_WORD_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWordDefs.lean":
+                "3ec7d00ceeafceffb52ec27eca1002ec344bf0ba",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean":
+                "cc8184af7b447ccb907ba930be770e624083b512",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_smith_units":
+                ("Step4PR333Expected.M34SmithWord.SmithUnits",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_uniformizer_valuation":
+                ("Step4PR333Expected.M34SmithWord.UniformizerValuation",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_smith_powers":
+                ("Step4PR333Expected.M34SmithWord.SmithPowers",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_diag_atom_mem":
+                ("Step4PR333Expected.M34SmithWord.AtomMembership",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_atom_word_spec":
+                ("Step4PR333Expected.M34SmithWord.AtomWordSpec",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_diagonal_steps":
+                ("Step4PR333Expected.M34SmithWord.DiagonalSteps",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_smith_word":
+                ("Step4PR333Expected.M34SmithWord.SmithWord",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_word":
+                ("Step4PR333Expected.M34SmithWord.LocalWord",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean"),
+        },
+    },
     "continuation-m33-ordered-triangle-attributed": {
         "owner": "M33-ORDERED-TRIANGLE",
         "attributed": True,
@@ -69,11 +110,16 @@ RESEARCH_INTAKES = {
         "expected_freeze": "bf5b0f89628142c0dd63de84c9cee576771b80b2",
         "expected_blob": "ecf07a2203c55a4b00181f9d57d3b6ea65678704",
         "expected_provenance": "M33_ARCHIVED_ORDERED_TRIANGLE_SEPARATELY_STATED",
+        "expected_notation_scope_repair": {
+            "parent": "6a3ceee938dfd1dc1e2486640418c83c9d0f2091",
+            "freeze": "3db5b4c6690600a24a8f5cbb805f51e1983bd9f2",
+            "blob": "9a65b7436c9c18b71b4027ae4fe208d30f723599",
+        },
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrderedDefs.lean":
                 "6d76e44716c635980bf2da8e1007f7b494d983d8",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33TriangleOrdered.lean":
-                "7d55c7cb315c26dfef875b97a1c03a380292aa60",
+                "9a2fdabe4db6a778ef92131e258e211e5c198757",
         },
         "roots": {
             "IsTriangle.m33_first_gram_exists":
@@ -90,16 +136,16 @@ RESEARCH_INTAKES = {
     "continuation-m34-local-letters-attributed": {
         "owner": "M34-LOCAL-LETTERS",
         "attributed": True,
-        "expected_file": "M34LocalLettersExpected",
-        "expected_parent": "40a6e28132da9ba0c2ddec874d62e709de368895",
-        "expected_freeze": "c78b85b6e4642e192d43c82f312214e6ebcbb771",
-        "expected_blob": "9300b57edc4ac1aeea975e552f2813be8d6d71f3",
+        "expected_file": "M34LocalLettersCompactExpected",
+        "expected_parent": "3ccb46ef61fddf65587ca01aa7d1833bd8133ae0",
+        "expected_freeze": "00b27deb323cb2d5d04caa4d7c5ac9f84db1613c",
+        "expected_blob": "4e14aa42851b3380896628d22992f6827693e252",
         "expected_provenance": "M34_ARCHIVED_LOCAL_LETTERS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLettersDefs.lean":
-                "8bfb936190004b413c91caafc313559a63ae1b44",
+                "15b21afd5edaadb484f43d5d30f8a77c1ae18bc6",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean":
-                "6c9fa1be31e57bf3550546694a4e4245e4d75b64",
+                "ea37df772eea5419252e625e308ddce415c95801",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_letter_card":
@@ -137,7 +183,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCoreDefs.lean":
                 "ed43f3e9774899d8963307e9afc55b2ecbc28d93",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35MetricCore.lean":
-                "b9c7b27ef526a1e637be93694017a1dfa677048b",
+                "7a36543eaf98df7326f2affec0c52eec446cfec2",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_one_sub_pow":
@@ -748,7 +794,7 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_continuum_center_exchange":
-                ("RationalCutoffContinuumExpected.ContinuumExchange",
+                ("Step4PR333Expected.RationalCutoffContinuum.ContinuumExchange",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffContinuum.lean"),
         },
     },
@@ -765,13 +811,13 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_divisor_center_exchange":
-                ("RationalCutoffCenteringExpected.DivisorExchange",
+                ("Step4PR333Expected.RationalCutoffCentering.DivisorExchange",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_moebius_center_discretization":
-                ("RationalCutoffCenteringExpected.FloorPayment",
+                ("Step4PR333Expected.RationalCutoffCentering.FloorPayment",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_log_center_error":
-                ("RationalCutoffCenteringExpected.LogPayment",
+                ("Step4PR333Expected.RationalCutoffCentering.LogPayment",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffCentering.lean"),
         },
     },
@@ -788,7 +834,7 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.st28_height_witness_root":
-                ("ST28HeightRootExpected.WitnessRoot",
+                ("Step4PR333Expected.ST28HeightRoot.WitnessRoot",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST28HeightRoot.lean"),
         },
     },
@@ -805,10 +851,10 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.st31_divide_scaled_identity":
-                ("ST31WeylDenominatorExpected.DivideScaledIdentity",
+                ("Step4PR333Expected.ST31WeylDenominator.DivideScaledIdentity",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean"),
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.st31_weighted_fock_scale":
-                ("ST31WeylDenominatorExpected.WeightedFockScale",
+                ("Step4PR333Expected.ST31WeylDenominator.WeightedFockScale",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean"),
         },
     },
@@ -1483,6 +1529,13 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m34-smith-word-attributed": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34WordCode.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLettersDefs.lean",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean",
+    ),
     "continuation-m34-local-letters-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33M34WalkWordsDefs.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M33WalkMajorant.lean",
@@ -1618,6 +1671,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m34-smith-word-attributed"): 8,
     ("compact", "continuation-m33-ordered-triangle-attributed"): 3,
     ("compact", "continuation-m34-local-letters-attributed"): 7,
     ("compact", "continuation-m35-metric-core-attributed"): 7,
@@ -1833,10 +1887,57 @@ def authenticate_research_intake(head, record):
             f"{owner} expected-source freeze is not an ancestor")
     require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
             [f"A\t{path}"], f"{owner} freeze changed more than its expected statements")
-    require(revision(f"{freeze}:{path}") == revision(f"{head}:{path}") == record["expected_blob"],
-            f"{owner} expected-source blob differs")
+    require(revision(f"{freeze}:{path}") == record["expected_blob"],
+            f"{owner} original expected-source blob differs")
+    repair = record.get("expected_notation_scope_repair")
+    if repair is not None:
+        require(owner == "M33-ORDERED-TRIANGLE" and record["expected_file"] == "M33OrderedTriangleExpected",
+                "unexpected notation-scope repair owner or fixture")
+        repaired_freeze = repair["freeze"]
+        repaired_parent = repair["parent"]
+        require(git("rev-list", "--parents", "-n", "1", repaired_freeze).decode().split() ==
+                [repaired_freeze, repaired_parent], f"{owner} repaired fixture parent differs")
+        require(git("merge-base", freeze, repaired_parent).decode().strip() == freeze
+                and git("merge-base", repaired_freeze, head).decode().strip() == repaired_freeze,
+                f"{owner} repaired fixture is outside original freeze ancestry")
+        require(git("diff", "--name-status", "--no-renames", repaired_parent, repaired_freeze)
+                .decode().splitlines() == [f"M\t{path}"], f"{owner} repair changed more than its fixture")
+        require(revision(f"{repaired_parent}:{path}") == record["expected_blob"]
+                and revision(f"{repaired_freeze}:{path}") == revision(f"{head}:{path}") == repair["blob"],
+                f"{owner} repaired fixture source bytes differ")
+        expected = git("show", f"{freeze}:{path}")
+        anchor = b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n"
+        require(expected.count(anchor) == 1
+                and git("show", f"{repaired_freeze}:{path}") ==
+                expected.replace(anchor, anchor + b"open scoped InnerProductSpace\n"),
+                f"{owner} fixture changes more than activating the explicit inner product notation")
+        freeze = repaired_freeze
+    else:
+        require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
     for source, blob in record["source_blobs"].items():
         require(revision(f"{head}:{source}") == blob, f"{owner} candidate source differs: {source}")
+    if owner == "M34-LOCAL-LETTERS":
+        original_file = "verification/step4-pr333/expected/M34LocalLettersExpected.lean"
+        original_freeze = "c78b85b6e4642e192d43c82f312214e6ebcbb771"
+        original_parent = "40a6e28132da9ba0c2ddec874d62e709de368895"
+        original_blob = "9300b57edc4ac1aeea975e552f2813be8d6d71f3"
+        require(path == "verification/step4-pr333/expected/M34LocalLettersCompactExpected.lean" and freeze == "00b27deb323cb2d5d04caa4d7c5ac9f84db1613c"
+                and parent == "3ccb46ef61fddf65587ca01aa7d1833bd8133ae0" and record["expected_blob"] == "4e14aa42851b3380896628d22992f6827693e252",
+                "M34 compact fixture identity differs")
+        require(git("rev-list", "--parents", "-n", "1", original_freeze).decode().split() ==
+                [original_freeze, original_parent] and
+                git("diff", "--name-status", "--no-renames", original_parent, original_freeze).decode().splitlines() ==
+                [f"A\t{original_file}"], "M34 historical fixture freeze differs")
+        require(revision(f"{original_freeze}:{original_file}") ==
+                revision(f"{head}:{original_file}") == original_blob and
+                git("merge-base", original_freeze, parent).decode().strip() == original_freeze,
+                "M34 historical fixture provenance differs")
+        original = git("show", f"{original_freeze}:{original_file}")
+        opening = b'open Zeta23Arithmetic.Research.Step4Compression.Continuation\n'
+        witness = b'\nattribute [local instance] m34ResidueFintype\n'
+        require(original.count(opening) == 1 and
+                git("show", f"{freeze}:{path}") == original.replace(opening, opening + witness, 1),
+                "M34 compact fixture changed the historical seven propositions")
     if record["expected_file"] == "M55EndPeriodSetExpected":
         (source,) = record["source_blobs"]
         archive = record["source_archive"]

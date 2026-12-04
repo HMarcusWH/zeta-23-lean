@@ -11,6 +11,7 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M33TriangleOrdere
 
 noncomputable section
 open ComplexInnerProductSpace Finset Module ComplexConjugate
+open scoped InnerProductSpace
 
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 variable {I V : Type} {F : ℕ → ℕ → Type} [∀ i n, NormedAddCommGroup (F i n)]
@@ -77,12 +78,55 @@ lemma IsTriangle.m33_inner_weightedChain_ordered (hG : G) {U : Type}
     obtain ⟨β,κ,e,l⟩ := h.weightedChain_descent i n (by omega)
     have hstep := (l hG).2
     choose g z q p using h.4 i (by omega)
-    refine ⟨κ * β * κtail,h.2 (l hG).1 k (by omega),?_⟩
-    intro t x y
-    specialize E t (z t x) y
-    simp [m33OrderedGram,*,field] at E ⊢
-    grind [(j _).inner_map_map,h.eq_zero_of_weightedChain (t := t) n i.succ,
-      zero_smul,inner_zero_left]
+    refine ⟨κ * β * κtail, h.2 (l hG).1 k ?_, ?_⟩
+    · simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
+      omega
+    · intro t x y
+      have hdesc := e t (j i x)
+      rw [← q t x] at hdesc
+      by_cases hβ : β t = 0
+      · simp [hβ] at hdesc
+        have hx := p t x (h.eq_zero_of_weightedChain (t := t) n (i + 1) (by omega) _ hdesc)
+        simp [hx]
+      · let v := m33OrderedGram (S t) n (i + 1) y
+        let A := weightedChain w a t i (n + 1) (j i x)
+        let B := weightedChain w a t (i + 1) n (j (i + 1) (s y))
+        have hw0 : (w t 0 : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
+        have hw1 : (w t 1 : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
+        have hwn : (w t n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
+        have hws : (w t (n + 1) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
+        have hfirst : (w t 0 : ℂ) * ⟪z t x, s v⟫_ℂ = ⟪x, s (S t i v)⟫_ℂ := by
+          have hbase : ⟪z t x, s v⟫_ℂ = ⟪a t i 0 (j i x), a t i 0 (j i (s v))⟫_ℂ := calc
+            _ = ⟪j (i + 1) (z t x), j (i + 1) (s v)⟫_ℂ := ((j (i + 1)).inner_map_map _ _).symm
+            _ = ⟪d t i 0 (a t i 0 (j i x)), j (i + 1) (s v)⟫_ℂ := by rw [q t x]
+            _ = _ := (g t (s v) (a t i 0 (j i x))).symm
+          rw [hbase]
+          exact hS i (by omega) t x v
+        have hfactor :
+            (w t (n + 1) / w t 1 / w t 0 / β t : ℂ) * ⟪d t i n A, B⟫_ℂ =
+            ⟪weightedChain w a t (i + 1) n (j (i + 1) (z t x)), B⟫_ℂ := by
+          rw [hdesc, inner_smul_left]
+          simp only [← Complex.star_def, star_div₀, star_natCast, star_star] <;> rfl
+        have hscaled :
+            ⟪d t i n A, B⟫_ℂ =
+            (w t 1 * w t 0 * β t / w t (n + 1) : ℂ) *
+              (κtail t * (w t 0 * (w t 1 : ℂ)^n / w t n) * ⟪z t x, s v⟫_ℂ) := by
+          calc
+            _ = (w t 1 * w t 0 * β t / w t (n + 1) : ℂ) *
+                ((w t (n + 1) / w t 1 / w t 0 / β t : ℂ) * ⟪d t i n A, B⟫_ℂ) := by
+              field_simp [hw0, hw1, hws, hβ] <;> ring
+            _ = _ := by rw [hfactor, E t (z t x) y]
+        have hchain :
+            ⟪A, weightedChain w a t i (n + 1) (j i (s y))⟫_ℂ =
+            (w t n : ℂ) * κ t * ⟪d t i n A, B⟫_ℂ := by
+          rw [show weightedChain w a t i (n + 1) (j i (s y)) =
+            (w t n : ℂ) • a t i n (weightedChain w a t i n (j i (s y))) from rfl,
+            inner_smul_right, hstep t (s y) A, mul_assoc]
+        change ⟪A, weightedChain w a t i (n + 1) (j i (s y))⟫_ℂ =
+          κ t * β t * κtail t * (w t 0 * (w t 1 : ℂ)^(n + 1) / w t (n + 1)) *
+            ⟪x, s (S t i v)⟫_ℂ
+        rw [hchain, hscaled, ← hfirst, pow_succ]
+        field_simp [hwn, hws] <;> ring
 
 /-- Pick first-arrow Gram operators for all offsets and twist indices;
 unused offsets have a zero map, not an asserted Gram identity. -/

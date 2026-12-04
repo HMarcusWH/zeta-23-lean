@@ -265,6 +265,9 @@ jobs:
           - epoch: generic
             scope: continuation-st31-weyl-denominator
             purpose: stock
+          - epoch: compact
+            scope: continuation-m34-smith-word-attributed
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
@@ -356,7 +359,7 @@ jobs:
           d0687add006948aac5fbd1ac69924394d6e61c9b d0687add006948aac5fbd1ac69924394d6e61c9b Zeta23Arithmetic/Research/Step4Compression/S34Plus/AggregateCovolume.lean
           febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
           328308be9aa2ba6b0c0f37e0374926a153447956 328308be9aa2ba6b0c0f37e0374926a153447956 Zeta23Arithmetic/Research/Step4Compression/S4/HeightCancellation.lean
-          a533826814f5f8717c52b574ad2115058cea9eeb 12a435f636b59836f4902efef63a2482d1d40033 Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
+          a533826814f5f8717c52b574ad2115058cea9eeb 39ec3422ad7052bba1fa0732234aeb4ef16b909f Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
           7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
           35e3a76164f898cb8fac8183827d52e953d46e92 35e3a76164f898cb8fac8183827d52e953d46e92 verification/step4-pr333/CONTRACTS.json
           PINS
@@ -481,7 +484,7 @@ jobs:
           d1a917f6820f1a785887fb1348dd711bb8ba8a23 d1a917f6820f1a785887fb1348dd711bb8ba8a23 Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
           6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
-          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 e53e23e0f8d4e4449b855d641b3170b7f57b3dd7 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
           2751c2bf9c14848731255d6af2236049b7f4d4c7 2751c2bf9c14848731255d6af2236049b7f4d4c7 Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean
           a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
@@ -540,7 +543,7 @@ jobs:
           d1a917f6820f1a785887fb1348dd711bb8ba8a23 d1a917f6820f1a785887fb1348dd711bb8ba8a23 Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
           6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
-          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 e53e23e0f8d4e4449b855d641b3170b7f57b3dd7 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           09525e0773b9c35b344ce53a062f57d5261012d2 09525e0773b9c35b344ce53a062f57d5261012d2 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23ActualRankReceiver.lean
           2c59aef9dd6fab9168df2686ca2a8de4f5316a18 2c59aef9dd6fab9168df2686ca2a8de4f5316a18 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
@@ -597,7 +600,7 @@ jobs:
           b3c3dbccd528209cf089fbba549ed721d111d125 b3c3dbccd528209cf089fbba549ed721d111d125 Zeta23Arithmetic/New/Seesaw/IndexTypes.lean
           af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 Zeta23Arithmetic/New/Trace/BadShare.lean
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
-          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 e53e23e0f8d4e4449b855d641b3170b7f57b3dd7 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
           5497cc6f03343e6948601482f9d095ee41d5e72b 08638b66b043b61613d650a6a425a64777de7217 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
           PINS
@@ -668,6 +671,25 @@ jobs:
             test "$(git hash-object "$stage/$path")" = "$current"
             printf '%s %s %s\n' "$old" "$current" "$path"
           done >"$out/local-letters-retained-pins.txt" <<'PINS'
+          eba3d08dc60162d8995ec57b3113d89253d35464 eba3d08dc60162d8995ec57b3113d89253d35464 Zeta23Arithmetic/Lib/General/LinearAlgebra/ColumnLattices.lean
+          282ae581b7323f4b240af0746b4c0fb5c9e42231 282ae581b7323f4b240af0746b4c0fb5c9e42231 Zeta23Arithmetic/Lib/Weil/Unramified/HeckeGL.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify the exact retained local lattice, double cosets and Mathlib epoch
+        if: matrix.scope == 'continuation-m34-smith-word-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="6ff8b966d0d70eafafb96b50bb2279916cace267"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/smith-word-retained-pins.txt" <<'PINS'
           eba3d08dc60162d8995ec57b3113d89253d35464 eba3d08dc60162d8995ec57b3113d89253d35464 Zeta23Arithmetic/Lib/General/LinearAlgebra/ColumnLattices.lean
           282ae581b7323f4b240af0746b4c0fb5c9e42231 282ae581b7323f4b240af0746b4c0fb5c9e42231 Zeta23Arithmetic/Lib/Weil/Unramified/HeckeGL.lean
           PINS

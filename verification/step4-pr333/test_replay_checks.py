@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m34-smith-word-attributed", 8, 0),
         ("compact", "continuation-m33-ordered-triangle-attributed", 3, 0),
         ("compact", "continuation-m34-local-letters-attributed", 7, 0),
         ("compact", "continuation-m35-metric-core-attributed", 7, 0),
@@ -443,7 +444,26 @@ def test_research_scope_imports(directory):
                 f"missing exact prior word normalization provider {name}")
     require(not permitted_source(prefix + "M35MetricCore.lean", "compact", local_letters_scope, intake),
             "unrelated M35 metric proofs leaked into M34 local alphabet")
-    return len(cases) + 176
+    smith_word_scope = "continuation-m34-smith-word-attributed"
+    for name in ("M34SmithWordDefs", "M34SmithWord"):
+        path = prefix + name + ".lean"
+        require(permitted_source(path, "compact", smith_word_scope, intake),
+                f"missing M34 Smith-word source {name}")
+        require(not permitted_source(path, "compact", local_letters_scope, intake),
+                f"Smith-word source leaked into local alphabet {name}")
+    for name in ("M33M34WalkWordsDefs", "M33WalkMajorant", "M34WordCode", "M34LocalLettersDefs", "M34LocalLetters"):
+        require(permitted_source(prefix + name + ".lean", "compact", smith_word_scope, intake),
+                f"missing exact Smith-word provider {name}")
+    require(not permitted_source(prefix + "M35MetricCore.lean", "compact", smith_word_scope, intake),
+            "unrelated M35 metric proofs leaked into M34 Smith word")
+    original_fixture = (directory / "expected/M34LocalLettersExpected.lean").read_text(encoding="utf-8")
+    compact_fixture = (directory / "expected/M34LocalLettersCompactExpected.lean").read_text(encoding="utf-8")
+    opening = "open Zeta23Arithmetic.Research.Step4Compression.Continuation\n"
+    require(original_fixture.count(opening) == 1, "M34 historical fixture scope changed")
+    require(compact_fixture == original_fixture.replace(
+        opening, opening + "\nattribute [local instance] m34ResidueFintype\n"),
+        "M34 compact fixture changed the frozen seven propositions")
+    return len(cases) + 188
 
 
 def test_stock_lean(lean):

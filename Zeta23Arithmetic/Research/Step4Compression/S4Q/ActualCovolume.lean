@@ -6,6 +6,15 @@ open Matrix Real Finset Module LinearMap Submodule Parameters LevelPlaces.LevelF
 open scoped Matrix ComplexOrder BigOperators
 namespace Zeta23Arithmetic.Research.Step4Compression.S4Q
 
+/-- The retained arithmetic definitions and the standalone Schur lemma
+can choose different finite equality instances. Normalize only the
+determinant applications when passing between them. -/
+private theorem det_eq_classical {ι : Type*} [Fintype ι]
+    (dec : DecidableEq ι) (M : Matrix ι ι ℂ) :
+    @Matrix.det ι dec _ ℂ _ M = @Matrix.det ι (Classical.decEq ι) _ ℂ _ M := by
+  rw [Subsingleton.elim dec (Classical.decEq ι)]
+
+
 /-- One fixed actual completion, tested at every conjugate embedding. -/
 theorem covolumeSq_append_le_of_quotient (P : Parameters) (D : Data P)
     (n k : ℕ) (y : Fin n → D.rows) (z : Fin k → D.rows) (V Q : ℝ)
@@ -39,13 +48,19 @@ theorem covolumeSq_append_le_of_quotient (P : Parameters) (D : Data P)
     have hA : ‖A.det‖≤ exp V := by simpa only [ha,covolumeSq] using hy σ
     change ‖F.det‖≤ exp (V+Q)
     by_cases hz : A.det=0
-    · have hzero := psd_gram_singular_prefix_det_zero n k A B C (hblocks.symm ▸ hF) hz
-      rw [← hblocks,hzero,norm_zero]
+    · have hz' : @Matrix.det (Fin n) (instDecidableEqFin n) _ ℂ _ A = 0 := by
+        simpa only [det_eq_classical] using hz
+      have hzero := psd_gram_singular_prefix_det_zero n k A B C (hblocks.symm ▸ hF) hz'
+      have hzero' : (fromBlocks A B Bᴴ C).det = 0 := by
+        simpa only [det_eq_classical] using hzero
+      rw [← hblocks,hzero',norm_zero]
       exact exp_nonneg _
     · have hunit : IsUnit A := (Matrix.isUnit_iff_isUnit_det A).mpr (isUnit_iff_ne_zero.mpr hz)
       letI : Invertible A := Classical.choice hunit.nonempty_invertible
       have hdet : F.det=A.det*(C-Bᴴ*A⁻¹*B).det := by
-        rw [← hblocks,Matrix.det_fromBlocks₁₁,Matrix.invOf_eq_nonsing_inv]
+        rw [← hblocks]
+        simpa only [Matrix.invOf_eq_nonsing_inv, det_eq_classical] using
+          gram_block_schur_quotient_det_algebraic A B Bᴴ C
       have hQ : ‖(C-Bᴴ*A⁻¹*B).det‖≤ exp Q := hq σ hz
       rw [hdet,norm_mul,Real.exp_add]
       exact mul_le_mul hA hQ (norm_nonneg _) (exp_nonneg _)

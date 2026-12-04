@@ -40,7 +40,7 @@ Zero factors and zero-dimensional domains are permitted. No division by a
 factor scalar and no exchange of factor order. -/
 theorem m35_ordered_perturbation (S : ℕ → End ℂ W) (c : ℕ → ℂ) (e : ℝ)
     (he : 0≤e) (n i : ℕ)
-    (h : ∀ j, i≤j → j<i+n → ∀ x : W,
+    (h : ∀ j, i ≤ j → j < i + n → ∀ x : W,
       ‖S j x-c j • x‖≤‖c j‖*e*‖x‖) (x : W) :
     ‖m33OrderedGram S n i x‖≤‖m35OrderedScalar c n i‖*(1+e)^n*‖x‖ ∧
     ‖m33OrderedGram S n i x-m35OrderedScalar c n i • x‖≤
@@ -57,7 +57,7 @@ theorem m35_ordered_perturbation (S : ℕ → End ℂ W) (c : ℕ → ℂ) (e : 
     have hSi : ‖S i y‖≤‖c i‖*(1+e)*‖y‖ := calc
       _ ≤ ‖S i y-c i • y‖+‖c i • y‖ := by
         simpa only [sub_add_cancel] using norm_add_le (S i y-c i • y) (c i • y)
-      _ ≤ ‖c i‖*e*‖y‖+‖c i‖*‖y‖ := by rw [norm_smul]; exact add_le_add_right hi _
+      _ ≤ ‖c i‖*e*‖y‖+‖c i‖*‖y‖ := by rw [norm_smul]; exact add_le_add hi le_rfl
       _ = _ := by ring
     have hcoef : 0≤‖c i‖*(1+e) := by positivity
     have hcoef' : 0≤‖c i‖*e := by positivity
@@ -75,7 +75,7 @@ theorem m35_ordered_perturbation (S : ℕ → End ℂ W) (c : ℕ → ℂ) (e : 
         _ ≤ ‖c i‖*e*‖y‖+‖c i‖*(‖C‖*((1+e)^n-1)*‖x‖) := by
           rw [norm_smul]; exact add_le_add hi (mul_le_mul_of_nonneg_left hd (norm_nonneg _))
         _ ≤ ‖c i‖*e*(‖C‖*(1+e)^n*‖x‖)+‖c i‖*(‖C‖*((1+e)^n-1)*‖x‖) :=
-          add_le_add_right (mul_le_mul_of_nonneg_left hu hcoef') _
+          add_le_add (mul_le_mul_of_nonneg_left hu hcoef') le_rfl
         _ = _ := by rw [norm_mul,pow_succ]; ring
 
 /-- Convert an ordered-product error to a literal complex pairing error.
@@ -99,6 +99,11 @@ theorem m35_norm_price (u v : ℂ) (t : ℝ) (h : ‖u-v‖≤t) :
     simpa only [sub_add_cancel,norm_sub_rev v u] using norm_add_le (v-u) u
   constructor <;> linarith only [h1,h2,h]
 
+private theorem norm_inner_self_eq_sq {U : Type*} [NormedAddCommGroup U]
+    [InnerProductSpace ℂ U] (u : U) : ‖⟪u, u⟫_ℂ‖ = ‖u‖ ^ 2 := by
+  rw [inner_self_eq_norm_sq_to_K, norm_pow,
+    RCLike.norm_of_nonneg (K := ℂ) (norm_nonneg u)]
+
 section Positive
 variable {W V : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
   [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -112,7 +117,7 @@ theorem m35_positive_metric_of_pairing (T : W →ₗ[ℂ] V) (C : ℂ) (e : ℝ)
       ‖T x‖^2≤(1+e)*‖C‖*‖x‖^2 := by
   intro x
   have H := m35_norm_price _ _ _ (h x)
-  simp only [inner_self_eq_norm_sq_to_K,norm_mul,norm_pow,Complex.norm_real,Real.norm_of_nonneg (norm_nonneg _)] at H
+  simp only [norm_mul, norm_inner_self_eq_sq] at H
   constructor <;> nlinarith only [H.1,H.2]
 
 /-- Obtain a strictly positive common normalization even when the source
