@@ -25,12 +25,12 @@ theorem m24_quotient_rank {C W : Type*} [AddCommGroup C] [Module ℂ C]
   let U := F.mkQ ∘ₗ B
   have hr : T.range=U.range := by
     dsimp [T,U,S]
-    rw [LinearMap.range_comp,LinearMap.range_subtype,LinearMap.range_comp,
+    rw [LinearMap.range_comp,Submodule.range_subtype,LinearMap.range_comp,
       Submodule.map_sup,Submodule.mkQ_map_self,bot_sup_eq]
   have hk : T.ker.map S.subtype=F := by
     dsimp [T,S]
     rw [LinearMap.ker_comp,Submodule.ker_mkQ,Submodule.map_comap_eq,
-      Submodule.range_subtype,inf_eq_left.mpr le_sup_left]
+      Submodule.range_subtype,inf_eq_right.mpr le_sup_left]
   have ht : finrank ℂ T.ker=finrank ℂ F := by
     rw [← Submodule.finrank_map_subtype_eq S T.ker,hk]
   have hu : U.ker=F.comap B := by
@@ -61,12 +61,19 @@ theorem m24_actual_gain_of_comap (D : Data P) (F : Submodule ℂ D.rows) (s : D.
     (finrank ℂ D.Column:ℝ)-finrank ℂ (F.comap (D.goodProjTranslate s ∘ₗ D.poincare))-
       D.f*(D.N-1:ℝ)⁻¹*finrank ℂ D.Column ≤
       (finrank ℂ ↥(F⊔(D.projectedPoincare s).range):ℝ)-finrank ℂ F := by
-  let B := D.goodProjTranslate s ∘ₗ D.poincare
+  let B : ↥D.Column →ₗ[ℂ] D.rows := D.goodProjTranslate s ∘ₗ D.poincare
+  let R : ↥D.Column →ₗ[ℂ] ↥D.Column := D.ramifyingOp .univ
   have hc : (finrank ℂ (F.comap (B ∘ₗ D.ramifyingOp .univ)):ℝ)≤
       finrank ℂ (F.comap B)+D.f*(D.N-1:ℝ)⁻¹*finrank ℂ D.Column := by
-    simpa [Submodule.comap_comp,card_piPlaces] using
+    have hcomap : F.comap (B ∘ₗ R) = (F.comap B).comap R := rfl
+    change (finrank ℂ (F.comap (B ∘ₗ R)):ℝ) ≤ _
+    rw [hcomap]
+    dsimp [R]
+    simpa [Data.card_piPlaces] using
       (D.ramifyingOp_finrank_comap_and_short .univ (F.comap B)).1
-  have hr := m24_quotient_rank (B ∘ₗ D.ramifyingOp .univ) F
+  have hr := m24_quotient_rank (C := ↥D.Column) (W := D.rows) (B ∘ₗ R) F
+  change (finrank ℂ ↥(F⊔(B ∘ₗ D.ramifyingOp .univ).range):ℝ)-finrank ℂ F =
+    (finrank ℂ D.Column:ℝ)-finrank ℂ (F.comap (B ∘ₗ D.ramifyingOp .univ)) at hr
   have he : (B ∘ₗ D.ramifyingOp .univ).range=(D.projectedPoincare s).range :=
     (m24_actual_ramified_range D s).symm
   rw [he] at hr
@@ -101,8 +108,8 @@ theorem m24_paid_gain (c d t e x : ℝ) (hc : 0<c) (hd : 0<d)
     (hx : (c/d)*(t-Real.sqrt (19*e*d*t)-(2+1/1000)*e*d)≤x) :
     (19/20:ℝ)*(c/d)*(t-103*e*d)≤x := by
   have hroot : Real.sqrt (19*e*d*t)≤t/20+95*e*d := by
-    apply (Real.sqrt_le_iff (by positivity)).mpr
-    nlinarith [sq_nonneg (t/20-95*e*d)]
+    apply Real.sqrt_le_iff.mpr
+    exact ⟨by positivity, by nlinarith [sq_nonneg (t/20-95*e*d)]⟩
   have hm := mul_le_mul_of_nonneg_left
     (show (19/20:ℝ)*(t-103*e*d)≤t-Real.sqrt (19*e*d*t)-(2+1/1000)*e*d by
       nlinarith [hroot,mul_nonneg he hd.le]) (div_nonneg hc.le hd.le)
@@ -177,7 +184,9 @@ theorem m24_distinct_paid_gain_of_preimage (P : Parameters) (D : Data P)
       · refine iSup_le fun i => iSup_le fun hi => ?_
         rcases Finset.mem_insert.mp hi with rfl | hi
         · exact le_sup_right
-        · exact le_trans (le_iSup_of_le i (le_iSup_of_le hi le_rfl)) le_sup_left
+        · have hmem : (D.projectedPoincare i).range ≤ F :=
+            le_iSup_of_le i (le_iSup_of_le hi le_rfl)
+          exact hmem.trans le_sup_left
       · refine sup_le ?_ ?_
         · change (⨆ i ∈ t, (D.projectedPoincare i).range) ≤ _
           exact iSup_le fun i => iSup_le fun hi =>
