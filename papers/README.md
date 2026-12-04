@@ -2,7 +2,7 @@
 
 ## Dated manuscript releases
 
-- [4 December 2026](2026-12-04/README.md): 40-paper editorial revision, with correction sheets, exact source/release hashes and original pagination preserved.
+- [4 December 2026](2026-12-04/README.md): 40-paper editorial revision, with correction sheets, exact source/release hashes and original pagination preserved; [consolidated referee edition](2026-12-04/master/README.md).
 
 - [29 November 2026](2026-11-29/README.md): revised Papers XXX–XXXIII and
   new Papers XXXIV–XXXV (six PDFs, [manifest](2026-11-29/MANIFEST.json)).
@@ -12,8 +12,7 @@
 - 21 November 2026: the original 43-PDF inventory below.
 
 The later archives contain revisions, not necessarily distinct publications.
-The consolidated Short Account, Full Master and Journal Manuscript are not
-yet part of these archives. Read the [current verification state](../docs/CURRENT_STATE.md)
+The [consolidated journal, companion, formal supplement and short account](2026-12-04/master/README.md) are included in the 4 December 2026 editorial release. Read the [current verification state](../docs/CURRENT_STATE.md)
 and [source crosswalk](../docs/RESULTS_AND_FORMALIZATION.md).
 No archived manuscript filename establishes peer review or proof admission.
 

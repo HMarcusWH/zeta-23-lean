@@ -48,3 +48,7 @@ See the [manifest](MANIFEST.json) for source and release SHA-256, Git blob ident
 | 38 | [Complete Finite-to-Smooth Schur Transport and Quartic Error Rigidity in the Canonical Weil–CCM Hierarchy](38-Complete_Finite_to_Smooth_Schur_Transport_and_Quartic_Error_Rigidity_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | 16 | Corrects 15 internal reference labels in place. |
 | 39 | [Exact Ground Arithmetic and Branch-Complete Source Rigidity in the Canonical Weil–CCM Hierarchy](39-Exact_Ground_Arithmetic_and_Branch_Complete_Source_Rigidity_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | 22 | Corrects 19 internal reference labels in place. |
 | 40 | [Joint Quartic Ground Synchronization, Newborn Spectral Complements, and Source Visibility in the Canonical Weil–CCM Hierarchy](40-Joint_Quartic_Ground_Synchronization_Newborn_Spectral_Complements_and_Source_Visibility_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | 32 | Places quartic negativity and first-birth simplicity at their respective cutoffs in the theorem and its explanation. |
+
+## Consolidated referee edition
+
+The [master publication](master/README.md) contains the journal, full companion with verified reconstruction, formal supplement, short account, editable source archive and statement map. All public paper citations are GitHub links rather than private Drive links.
