@@ -13,6 +13,12 @@
     "research/RHRC/integration/opica_round2/POST_GREEN_RESEARCH.md": "OPICA2_POST_GREEN_RESEARCH_RECORD"
   },
   "standalone_module_roles": {
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34SaturationCore": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34SaturationCoreDefs": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34WordAssembly": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M34WordAssemblyDefs": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35OrbitAverageCore": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35OrbitAverageCoreDefs": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Analytic.GWIN.M51PolarWindow": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23.Step4Compression.Native.DirectSampling.RationalCutoffCentering": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23.Step4Compression.Native.DirectSampling.RationalCutoffContinuum": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
