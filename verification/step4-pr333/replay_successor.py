@@ -1228,7 +1228,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_FRAME_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean":
-                "4b1c8c71be5fdcfcf30638185ba41de6eab1f973",
+                "dd15e2335694c01fb7e6d0bb4bc0c7a7ebb9cd4a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean":
                 "ec05c73e5f8e0ba231cdef576ee05e134013f50a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47RowPosTargets.lean":

@@ -102,7 +102,7 @@ lemma Fits.m42_unramified_trace [WeilData E] {g c} [Module.Finite ℂ V]
       (∑ s : S.GRes,energy (S.amplitudeSum .univ) {s})/(Fintype.card S.GRes:ℝ) := by
     rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity),mul_pow,hsum]
     field_simp [hcard.ne'] <;> ring
-  have hmass : 0<mass E 𝔰.r := mass_pos
+  have hmass : 0 < mass E 𝔰.r := mass_pos
   have hdeg := S.besselDegree_pos
   have hd' : d≤(Fintype.card S.GRes:ℝ)*S.besselDegree*mass E 𝔰.r := by
     simpa [d,W,R,Nat.card_eq_fintype_card] using hD
