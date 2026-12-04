@@ -28,10 +28,17 @@ theorem heightLe_volume_rows_of_quotient_receipt
     HeightLe (V+2*δ+Q+k*g) (fun ι=>D.𝔷 (θ ι)/D.𝔷 1) := by
   have hdim : finrank ℂ D.rows=Fintype.card (Fin n⊕Fin k) := by
     simpa [Data.rowDim] using hk
-  have h := one_determinant (θ:=θ) D.Θ hu hi hdim
-    (fun σ=>norm_map_det_gram_le hV) hγ0 hγ he Λ k w l
-  have hc : V+Q+2*δ+k*g=V+2*δ+Q+k*g := by ring
-  rw [hc] at h
-  simpa [Data.𝔷] using h
+  have hGram : ∀ σ : ℂ ≃+* ℂ,
+      ‖σ (Matrix.gram ℂ (D.Θ 1 ∘ (y ⊕ᵥ z))).det‖ ≤ exp (V + Q) := by
+    intro σ
+    exact norm_map_det_gram_le (y := D.Θ 1 ∘ (y ⊕ᵥ z)) (V := V + Q) (σ := σ) hV
+  have hcost : V + 2 * δ + Q + k * g = V + Q + 2 * δ + k * g := by ring
+  rw [hcost]
+  unfold Data.𝔷
+  exact one_determinant (Θ := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
+    (θ := θ) (H := fun ϑ =>
+      LevelPlaces.LevelForm _ _ (D.lastLevelChar ϑ) D.columnsY (D.lastEntry D.m))
+    (o := (1 : D.MFoldTwist)) (x := y ⊕ᵥ z) (α := V + Q) (δ := δ) (g := g) (γ := γ) (e := e)
+    D.Θ hu hi hdim hGram hγ0 hγ he Λ k w l
 
 end Zeta23Arithmetic.Research.Step4Compression.S4Q

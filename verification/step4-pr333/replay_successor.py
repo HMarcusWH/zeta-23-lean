@@ -38,6 +38,12 @@ WEIGHTED_EXPECTED_PARENT = "748bccd98c44d38f6afa3c22d978c975e46348c0"
 WEIGHTED_EXPECTED_FREEZE = "46e3063f8931354e04540e227074ed683371cc70"
 WEIGHTED_EXPECTED_OLD_BLOB = "7bf40584cd4db67853a922b79cac23ab2a1a1e5e"
 WEIGHTED_EXPECTED_BLOB = "e734402c1d91a78a59154b7e8b0c5ef22ad2b414"
+M21_PRESPREAD_EXPECTED = "ContinuationPreSpreadExpected"
+M21_PRESPREAD_EXPECTED_HISTORICAL = "3ac3f6fa4284ded0726fe8712907e7561c2e2ded"
+M21_PRESPREAD_EXPECTED_PARENT = "5a2155aae6aefda684b6e183fc149a2332012cd5"
+M21_PRESPREAD_EXPECTED_FREEZE = "0f6a35830da2936bba45ea55bcd28d10caa9d587"
+M21_PRESPREAD_EXPECTED_OLD_BLOB = "aa73590d6ee3e0eca7fc93f3d19dd5add8063799"
+M21_PRESPREAD_EXPECTED_BLOB = "2d842fe3a7d81e5ff0eeec0a71d0f0d1a47f7c35"
 M24_M25_EXPECTED_HISTORICAL = "07a44e20b5acfc817c2a7f6341105999fb6aee15"
 M24_M25_EXPECTED_PARENT = "9bbf52776e75a0f3239545ddf5accd51450b90e4"
 M24_M25_EXPECTED_FREEZE = "3042d0e1dfd0efeed829fcd95664b7598d24bdc2"
@@ -144,7 +150,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'b9e891073d2d1a633fea47f6beb715883674bf0c',
          'expected_provenance': 'M35_PHYSICAL_BLOCKS_RECEIVER_ARCHIVE_SEPARATELY_STATED',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': '6271a5cc8ceb6fbf704d65dc5014c6f999e70c1b',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': '4e73d7a2125a43e3748b788a5188d7333b608bf8'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': 'ff3d9c14639ca87a90345b6ac7fa3f8cba778440'},
          'roots': {'Data.m35_isotypic_of_physical_blocks': ('Step4PR333Expected.M35PhysicalBlocksReceiver.ConditionalIsotypicCertificate',
                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean')}},
     "continuation-m43-orbit-matrix": {
@@ -652,9 +658,9 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverDefs.lean":
                 "07b058a96e2769664232ffc64f5780eadfdf09f3",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35BlockTrace.lean":
-                "e91bf9062ce9d6c0df1933401fbb85fc3df9f6e6",
+                "c0bf3dba10ab1688b4d409963ed23a324eeace85",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverCore.lean":
-                "b36d28c021bb417d9faf8183c12d7383a6f7cda0",
+                "a595f938dd9f292a551da7c8455088b035d74d32",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_invariant_trace":
@@ -1021,7 +1027,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWordDefs.lean":
                 "3ec7d00ceeafceffb52ec27eca1002ec344bf0ba",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SmithWord.lean":
-                "7e52500cfa023cfb1da3f846074f68fc6d61c20f",
+                "475abd58b09f236aa936a1fcf0b000b8e5623a4e",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_smith_units":
@@ -1228,7 +1234,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_FRAME_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean":
-                "4b1c8c71be5fdcfcf30638185ba41de6eab1f973",
+                "dd15e2335694c01fb7e6d0bb4bc0c7a7ebb9cd4a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualRowRank.lean":
                 "ec05c73e5f8e0ba231cdef576ee05e134013f50a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47RowPosTargets.lean":
@@ -3202,6 +3208,28 @@ def authenticate_expected_sources(initial, head, successor_freeze):
             "M26 fixture must only move its module documentation below the existing imports")
     sources[M26_EXPECTED] = freeze
 
+    parent, freeze = M21_PRESPREAD_EXPECTED_PARENT, M21_PRESPREAD_EXPECTED_FREEZE
+    path = expected_repo_path(M21_PRESPREAD_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent],
+            "M21 pre-spread expected-source freeze parent differs")
+    require(git("merge-base", M21_PRESPREAD_EXPECTED_HISTORICAL, parent).decode().strip() ==
+            M21_PRESPREAD_EXPECTED_HISTORICAL
+            and git("merge-base", freeze, head).decode().strip() == freeze,
+            "M21 pre-spread expected-source freeze differs in ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "M21 pre-spread expected-source freeze must change only its fixture")
+    require(sources[M21_PRESPREAD_EXPECTED] == M21_PRESPREAD_EXPECTED_HISTORICAL
+            and revision(f"{sources[M21_PRESPREAD_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            M21_PRESPREAD_EXPECTED_OLD_BLOB, "historical M21 pre-spread expected source differs")
+    require(revision(f"{freeze}:{path}") == M21_PRESPREAD_EXPECTED_BLOB,
+            "M21 pre-spread expected-source freeze blob differs")
+    before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+    # Filling has a universe-zero field parameter. The ambient inner-product space remains polymorphic.
+    require(before.count(b"{E : Type u}") == 4
+            and before.replace(b"{E : Type u}", b"{E : Type}") == after,
+            "M21 pre-spread expected-source freeze must only correct four retained Filling binders")
+    sources[M21_PRESPREAD_EXPECTED] = freeze
+
     for name, freeze in sources.items():
         path = expected_repo_path(name)
         require(revision(f"{head}:{path}") == revision(f"{freeze}:{path}"), f"unexpected expected-source blob for {name}")
@@ -3317,6 +3345,22 @@ def m49_m50_retained_attributed_source(path, scope, staged_intake):
     }
     return path in pinned.get(scope, ()) and path in staged_intake["attributed_modules"]
 
+
+
+def authenticate_actual_height_adapter(head):
+    path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
+    archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
+    active_blob = "40b547517adbaaefb6143c6c0d2d1880977d1d21"
+    require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
+    require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
+    archive = git("show", f"{M39_HEAD}:{path}")
+    active = git("show", f"{head}:{path}")
+    start = b"  have hdim : "
+    end = b"\nend Zeta23Arithmetic.Research.Step4Compression.S4Q\n"
+    require(archive.count(start) == active.count(start) == 1
+            and archive.split(start, 1)[0] == active.split(start, 1)[0]
+            and archive.endswith(end) and active.endswith(end),
+            "S4Q height update must preserve the frozen statement")
 
 
 def authenticate_retained_core_sources(head, epoch, scope, staged_intake):
@@ -3535,6 +3579,7 @@ def main():
     lock = frozen_json(M39_HEAD, "SOURCE_LOCK.json")
     extension = frozen_json(M39_HEAD, "RESEARCH_EXTENSION_CONTRACTS.json")
     require(registry["claim"] == lock["claim"] == extension["claim"] == "RH_OPEN", "claim firewall")
+    authenticate_actual_height_adapter(head)
     intake = frozen_json(M39_HEAD, "M15_M22_INTAKE.json")
     staged_intake = frozen_json(M39_HEAD, "M24_M26_INTAKE.json")
     added = frozen_json(M39_HEAD, "ADDED_PATHS.json")

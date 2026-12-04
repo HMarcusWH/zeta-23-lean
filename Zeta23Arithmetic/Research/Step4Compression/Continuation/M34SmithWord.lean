@@ -68,31 +68,46 @@ private lemma m34_diagGL_separate_powers {K : Type} [Field K] (u : Kˣ)
   congr 1
   funext i
   change d i = u ^ (a i) * (u ^ (-a i) * d i)
-  rw [← mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, one_mul]
+  rw [← mul_assoc, ← _root_.zpow_add, add_neg_cancel, zpow_zero, one_mul]
+
+private lemma m34_smith_powers_of_integral_units {K : Type} [Field K] (O : Subring K)
+    (u : Kˣ) (exponent : Kˣ → ℤ)
+    (hIntegral : ∀ d : Kˣ,
+      (u ^ (-exponent d) * d).1 ∈ O ∧ ((u ^ (-exponent d) * d)⁻¹).1 ∈ O)
+    (g : GL n K) (smith : ∃ k ∈ intGL n O, ∃ l ∈ intGL n O,
+      ∃ d : n → Kˣ, g = k * diagGL d * l) :
+    ∃ k ∈ intGL n O, ∃ l ∈ intGL n O, ∃ a : n → ℤ,
+      g = k * diagGL (fun i => u ^ (a i)) * l := by
+  obtain ⟨k, hk, l, hl, d, hd⟩ := smith
+  let a (i : n) : ℤ := exponent (d i)
+  let e (i : n) : Kˣ := u ^ (-a i) * d i
+  have he (i : n) : (e i).1 ∈ O ∧ ((e i)⁻¹).1 ∈ O := hIntegral (d i)
+  have heK : diagGL e ∈ intGL n O := m34_diagGL_mem_intGL O e he
+  have hdiag : diagGL d = diagGL (fun i => u ^ (a i)) * diagGL e :=
+    m34_diagGL_separate_powers u d a
+  refine ⟨k, hk, diagGL e * l, mul_mem heK hl, a, ?_⟩
+  calc
+    g = k * diagGL d * l := hd
+    _ = k * (diagGL (fun i => u ^ (a i)) * diagGL e) * l :=
+      congrArg (fun x : GL n K => k * x * l) hdiag
+    _ = k * diagGL (fun i => u ^ (a i)) * (diagGL e * l) := by simp only [mul_assoc]
+
+private lemma m34_normalized_unit_integral (d : (LocField w)ˣ) :
+    let e : (LocField w)ˣ := (uniformizer w) ^ (-(-(v d.1).log)) * d
+    e.1 ∈ (LocInt w).1 ∧ (e⁻¹).1 ∈ (LocInt w).1 := by
+  dsimp only
+  simp only [neg_neg]
+  exact (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one
+    (R := 𝓞 E) (K := E) (v := w)).2 (m34_normalized_unit_valuation w d)
 
 /-- Absorb the valuation-zero unit of each diagonal entry into the right
 integral matrix, leaving literal uniformizer powers. -/
 theorem m34_local_smith_powers (g : GL n (LocField w)) :
     ∃ k ∈ Kw n w, ∃ l ∈ Kw n w, ∃ a : n → ℤ,
       g = k*diagGL (fun i => (uniformizer w)^(a i))*l := by
-  obtain ⟨k,hk,l,hl,d,hd⟩ := m34_local_smith_units w g
-  let a (i : n) : ℤ := -(v (d i).1).log
-  let e (i : n) : (LocField w)ˣ := (uniformizer w)^(-a i)*d i
-  have he (i : n) : v (e i).1 = 1 := by
-    simpa only [e, a, neg_neg] using m34_normalized_unit_valuation w (d i)
-  have heInt (i : n) : (e i).1 ∈ LocInt w ∧ ((e i)⁻¹).1 ∈ LocInt w :=
-    (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one
-      (R := 𝓞 E) (K := E) (v := w)).2 (he i)
-  have heK : diagGL e ∈ Kw n w := m34_diagGL_mem_intGL (LocInt w).1 e heInt
-  have hdiag : diagGL d = diagGL (fun i => (uniformizer w)^(a i))*diagGL e :=
-    m34_diagGL_separate_powers (uniformizer w) d a
-  refine ⟨k,hk,diagGL e*l,mul_mem heK hl,a,?_⟩
-  calc
-    g = k * diagGL d * l := hd
-    _ = k * (diagGL (fun i => (uniformizer w)^(a i)) * diagGL e) * l :=
-      congrArg (fun x : GL n (LocField w) => k * x * l) hdiag
-    _ = k * diagGL (fun i => (uniformizer w)^(a i)) * (diagGL e * l) := by
-      simp only [mul_assoc]
+  exact m34_smith_powers_of_integral_units (n := n) (K := LocField w)
+    (LocInt w).1 (uniformizer w) (fun d : (LocField w)ˣ => -(v d.1).log)
+    (m34_normalized_unit_integral w) g (m34_local_smith_units w g)
 
 lemma m34_diag_atom_mem (j : n) : m34DiagAtom w j ∈ basicDoubleCoset n w 1 := by
   classical

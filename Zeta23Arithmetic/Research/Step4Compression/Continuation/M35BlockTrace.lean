@@ -62,10 +62,10 @@ spectral values. The finite equivalence uses the full repeated block labels. -/
 theorem m35_repeated_count (r D : ℕ) (d m : Fin r → ℕ)
     (e : (Σ b : Fin r,Fin (d b) × Fin (m b)) ≃ Fin D)
     (theta : ∀ b,Fin (m b)→ℝ) (mu : ℝ) :
-    ((Finset.univ.filter (fun j : Fin D => theta (e.symm j).1 (e.symm j).2.2<mu)).card:ℝ)=
-      ∑ b,(d b:ℝ)*(Finset.univ.filter (fun i : Fin (m b)=>theta b i<mu)).card := by
+    ((Finset.univ.filter (fun j : Fin D => theta (e.symm j).1 (e.symm j).2.2 < mu)).card:ℝ)=
+      ∑ b,(d b:ℝ)*(Finset.univ.filter (fun i : Fin (m b)=>theta b i < mu)).card := by
   classical
-  let bad (b : Fin r) (i : Fin (m b)) : Prop := theta b i<mu
+  let bad (b : Fin r) (i : Fin (m b)) : Prop := theta b i < mu
   let restrictLabels :
       {a : (Σ b : Fin r,Fin (d b) × Fin (m b)) // bad a.1 a.2.2} ≃
         (Σ b : Fin r,Fin (d b) × {i : Fin (m b) // bad b i}) :=

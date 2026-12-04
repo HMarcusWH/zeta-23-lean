@@ -10,7 +10,7 @@ namespace Step4PR333Expected.ContinuationPreSpread
 universe u v
 
 def NormalizedGram : Prop :=
-  ∀ {E : Type u} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
+  ∀ {E : Type} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
     {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [WeilData E] {c : ℝ} [Module.Finite ℂ V]
     {ρ : Representation ℂ S.GRes V},
@@ -25,7 +25,7 @@ def NormalizedGram : Prop :=
       (∑ x, ‖(P.adjoint ∘ₗ P-1) (.single x 1)‖ ≤ (S.b^4)⁻¹*S.columnDim)
 
 def NormalizedEnergy : Prop :=
-  ∀ {E : Type u} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
+  ∀ {E : Type} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
     {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [WeilData E] [Module.Finite ℂ V] {ρ : Representation ℂ S.GRes V}
     (P : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V),
@@ -34,7 +34,7 @@ def NormalizedEnergy : Prop :=
     ∑ s : S.GRes, energy (S.amplitudeSum .univ) {s} ≤ (1+9/S.b^4)*S.mainEnergy
 
 def BadMass : Prop :=
-  ∀ {E : Type u} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
+  ∀ {E : Type} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
     {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [WeilData E] {g} [Module.Finite ℂ V] {ρ : Representation ℂ S.GRes V},
     (∀ s x y, ⟪ρ s x,ρ s y⟫_ℂ=⟪x,y⟫_ℂ) →
@@ -47,7 +47,7 @@ def BadMass : Prop :=
       ‖ρ.asAlgebraHom (1-piTensorElem g) (P (.single x 1))‖^2≤4*(S.b^4)⁻¹*S.columnDim
 
 def PositiveRange : Prop :=
-  ∀ {E : Type u} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
+  ∀ {E : Type} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible]
     {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [WeilData E] {g} {c : ℝ} [Module.Finite ℂ V] {ρ : Representation ℂ S.GRes V},
     (∀ s x y, ⟪ρ s x,ρ s y⟫_ℂ=⟪x,y⟫_ℂ) →
