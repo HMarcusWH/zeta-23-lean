@@ -57,6 +57,26 @@ M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
+    "continuation-st31-weyl-denominator": {
+        "owner": "ST31",
+        "expected_parent": "d9f9d395eb6d2353385aa119096407e3290e10ff",
+        "expected_freeze": "3699716456053756a5298acf24c4ef8f38fe2457",
+        "expected_file": "ST31WeylDenominatorExpected",
+        "expected_blob": "e5a04356eb2d87527a5d3ef799759120cb42564d",
+        "expected_provenance": "ST31_SECTION_2_2_INDEPENDENT_FINITE_STATEMENTS",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean":
+                "30f0c90e09c6956854540a5228793e30ca771264",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.st31_divide_scaled_identity":
+                ("ST31WeylDenominatorExpected.DivideScaledIdentity",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.st31_weighted_fock_scale":
+                ("ST31WeylDenominatorExpected.WeightedFockScale",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/ST31WeylDenominator.lean"),
+        },
+    },
     "continuation-m42-frame": {
         "owner": "M42",
         "expected_freeze": "f79f865e2b8a7e143df25d5d54502c15a4a32b16",
@@ -740,6 +760,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("generic", "continuation-st31-weyl-denominator"): 2,
     ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
