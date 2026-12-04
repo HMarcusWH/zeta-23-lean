@@ -15,7 +15,7 @@ def UnramifiedTrace : Prop :=
       ((finrank ℂ D.Column : ℝ) / D.rowDim) * ((n : ℝ) -
         Real.sqrt (19 * (D.b ^ 4)⁻¹ * D.rowDim * n) - (D.b ^ 4)⁻¹ * D.rowDim) ≤
       (∑ s : D.G, ∑ j,
-        ‖(D.goodProjTranslate s ∘ₗ D.poincare).range.starProjection (𝕜 := ℂ) (z j)‖ ^ 2) /
+        ‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) (D.goodProjTranslate s ∘ₗ D.poincare).range‖ ^ 2) /
         (Fintype.card D.G : ℝ)
 
 def RamifiedRangeLoss : Prop :=
@@ -27,12 +27,13 @@ def RamifiedRangeLoss : Prop :=
 
 def RamifiedTrace : Prop :=
   ∀ {P} (D : Data P),
+    letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
     0 < D.rowDim ∧ 0 < finrank ℂ D.Column ∧ 1000 ≤ D.b ∧
     ∀ (n : ℕ) (z : Fin n → D.rows), Orthonormal ℂ z →
       ((finrank ℂ D.Column : ℝ) / D.rowDim) * ((n : ℝ) -
         Real.sqrt (19 * (D.b ^ 4)⁻¹ * D.rowDim * n) -
         (1001 / 1000 : ℝ) * (D.b ^ 4)⁻¹ * D.rowDim) ≤
-      (∑ s : D.G, ∑ j, ‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) (z j)‖ ^ 2) /
+      (∑ s : D.G, ∑ j, ‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) (D.projectedPoincare s).range‖ ^ 2) /
         (Fintype.card D.G : ℝ)
 
 end Step4PR333Expected.M42ActualTrace
