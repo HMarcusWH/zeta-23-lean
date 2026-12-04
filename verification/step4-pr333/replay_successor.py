@@ -1282,7 +1282,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
                 "4c711f8013dc2f72d652103a8e9b1db505916aab",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
-                "4492a569c67e18761db4c8ce47a404c7edc43067",
+                "e7afb255ec984e1d10b79ddf2b4f08adcd4d2889",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
                 "9f458d1457b4ea61dd5b3d516f14e7d2c9fa0494",
         },
