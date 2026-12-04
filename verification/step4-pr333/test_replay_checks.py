@@ -70,6 +70,7 @@ def test_scope_denominators(directory):
     intake = read("M15_M22_INTAKE")
     registry = read("CONTRACTS")
     expected = (
+        ("compact", "continuation-m42-spectral-trace", 7, 0),
         ("generic", "continuation-m42-m47-trace", 6, 0),
         ("generic", "continuation-m55-finite-class-count", 1, 0),
         ("compact", "continuation-m42-normalized-trace-attributed", 1, 0),
@@ -185,6 +186,10 @@ def test_research_scope_imports(directory):
     prefix = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
     cases = (
         ("M42FrameCharge.lean", "continuation-m42-frame", True),
+        ("M42FrameCharge.lean", "continuation-m42-spectral-trace", True),
+        ("M42LowCount.lean", "continuation-m42-spectral-trace", True),
+        ("M42LowCount.lean", "continuation-m42-frame", False),
+        ("M47TraceRank.lean", "continuation-m42-spectral-trace", False),
         ("M42FrameCharge.lean", "continuation-m47-frame", True),
         ("M42FrameCharge.lean", "continuation-m48-tagged", False),
         ("M47FrameRank.lean", "continuation-m42-frame", False),

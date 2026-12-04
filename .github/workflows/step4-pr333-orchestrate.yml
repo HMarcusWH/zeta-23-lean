@@ -145,6 +145,9 @@ jobs:
           - epoch: compact
             scope: continuation-intake-attributed
             purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-m42-spectral-trace
+            purpose: stock
           - epoch: generic
             scope: continuation-m42-m47-trace
             purpose: stock

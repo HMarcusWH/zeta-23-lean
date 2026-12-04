@@ -54,7 +54,7 @@ theorem m22_full_defect_of_period_generators
   have hβ : ∀ σ a,(D.Θ 1 (z a)).normSqAt σ ≤ exp β := by
     intro σ a
     exact ez a ▸ normSqAt_goodProjTranslate_le ((hψ a).2 σ)
-  have hfull : ∀ σ,covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤exp(V+Q) := by
+  have hfull : ∀ σ,covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤exp (V+Q) := by
     intro σ
     rw [show D.Θ 1 ∘ (y ⊕ᵥ z)=(D.Θ 1 ∘ y) ⊕ᵥ (D.Θ 1 ∘ z) from
       (Sum.comp_elim ..)]

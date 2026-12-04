@@ -1,3 +1,5 @@
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M23ActualRankReceiver
+
 /-!
 M24: source quotient rank, exact ramification transport, and direct selection.
 Source identity and retained arithmetic estimates credited to Alpöge / Claude /
@@ -5,7 +7,6 @@ Anthropic, lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207,
 Apache-2.0. No old spread or enough-forms theorem value is invoked here.
 The normalized preimage bound remains an explicit premise of the last receiver.
 -/
-import Zeta23Arithmetic.Research.Step4Compression.Continuation.M23ActualRankReceiver
 
 noncomputable section
 open Module Classical Complex Finset Fintype LinearMap Submodule Parameters Real

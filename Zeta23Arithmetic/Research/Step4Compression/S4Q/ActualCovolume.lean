@@ -18,7 +18,6 @@ theorem covolumeSq_append_le_of_quotient (P : Parameters) (D : Data P)
       A.det≠0 → ‖(C-Bᴴ*A⁻¹*B).det‖≤ exp Q) :
     (∀ σ,covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤ exp (V+Q)) ∧
     (∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (D.Θ 1 ∘ (y ⊕ᵥ z))).det‖≤ exp (V+Q)) := by
-  classical
   have hfull (σ : ℂ ≃+* ℂ) : covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤ exp (V+Q) := by
     let F := pairingMatrix (D.Θ 1 ∘ (y ⊕ᵥ z)) (fun _=>σ)
     let A := F.toBlocks₁₁
@@ -43,7 +42,7 @@ theorem covolumeSq_append_le_of_quotient (P : Parameters) (D : Data P)
     · have hzero := psd_gram_singular_prefix_det_zero n k A B C (hblocks.symm ▸ hF) hz
       rw [← hblocks,hzero,norm_zero]
       exact exp_nonneg _
-    · have hunit : IsUnit A := Matrix.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hz)
+    · have hunit : IsUnit A := (Matrix.isUnit_iff_isUnit_det A).mpr (isUnit_iff_ne_zero.mpr hz)
       letI : Invertible A := Classical.choice hunit.nonempty_invertible
       have hdet : F.det=A.det*(C-Bᴴ*A⁻¹*B).det := by
         rw [← hblocks,Matrix.det_fromBlocks₁₁,Matrix.invOf_eq_nonsing_inv]

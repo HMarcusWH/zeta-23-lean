@@ -33,6 +33,27 @@ SAMPLING_EXPECTED_REPAIRS = {
         "fb1e0fd83c39270a914d8430dc303a3e947df414", "cb160a7af1e716d3c8db1fd09c3813d66746ee86",
     ),
 }
+WEIGHTED_EXPECTED = "WeightedExpected"
+WEIGHTED_EXPECTED_PARENT = "748bccd98c44d38f6afa3c22d978c975e46348c0"
+WEIGHTED_EXPECTED_FREEZE = "46e3063f8931354e04540e227074ed683371cc70"
+WEIGHTED_EXPECTED_OLD_BLOB = "7bf40584cd4db67853a922b79cac23ab2a1a1e5e"
+WEIGHTED_EXPECTED_BLOB = "e734402c1d91a78a59154b7e8b0c5ef22ad2b414"
+M24_M25_EXPECTED_HISTORICAL = "07a44e20b5acfc817c2a7f6341105999fb6aee15"
+M24_M25_EXPECTED_PARENT = "9bbf52776e75a0f3239545ddf5accd51450b90e4"
+M24_M25_EXPECTED_FREEZE = "3042d0e1dfd0efeed829fcd95664b7598d24bdc2"
+M24_M25_EXPECTED_REPAIRS = {
+    "ContinuationM24FillingExpected": (
+        "8a1166c653e5ecec3965712c065437cd76a71d1e", "091a905449536e4f42d6eb860e5b01884ba59dd1",
+    ),
+    "ContinuationM25Expected": (
+        "61056cd2122df7068a1ed50820fc4bb014dca6be", "9da1448895d9089cb6deee9f24c4a415fa0950ec",
+    ),
+}
+M26_EXPECTED = "ContinuationM26Expected"
+M26_EXPECTED_PARENT = "3042d0e1dfd0efeed829fcd95664b7598d24bdc2"
+M26_EXPECTED_FREEZE = "933ec0377ee060fe211c0df9cdb34bd37fefdbc7"
+M26_EXPECTED_OLD_BLOB = "07b8c1ce9d11d609257afbdd35854d03ed720147"
+M26_EXPECTED_BLOB = "80b6a93c9ddf34052cf829f65ed713690bafab26"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 RESEARCH_INTAKES = {
@@ -49,6 +70,43 @@ RESEARCH_INTAKES = {
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_projector_excess":
                 ("M42FrameChargeExpected.ProjectorExcess",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean"),
+        },
+    },
+    "continuation-m42-spectral-trace": {
+        "owner": "M42",
+        "expected_file": "M42SpectralTraceExpected",
+        "expected_parent": "46e3063f8931354e04540e227074ed683371cc70",
+        "expected_freeze": "9bbf52776e75a0f3239545ddf5accd51450b90e4",
+        "expected_blob": "db0de237655740ae448d9c99368858f63969de53",
+        "expected_provenance": "M42_ARCHIVE_SPECTRAL_STATEMENTS_SEPARATELY_STATED",
+        "source_blobs": {
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42LowCount.lean":
+                "007f87307c6dd0cc9658f0d8aeb655862bc5ed02",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralTrace.lean":
+                "de006fd7af0ff0eb9957ee809d05503abb12cc6b",
+        },
+        "roots": {
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_low_count80":
+                ("Step4PR333Expected.M42SpectralTrace.LowCount",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42LowCount.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_average_symmetric":
+                ("Step4PR333Expected.M42SpectralTrace.AverageSymmetric",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralTrace.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_average_energy":
+                ("Step4PR333Expected.M42SpectralTrace.AverageEnergy",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralTrace.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_half_from_trace":
+                ("Step4PR333Expected.M42SpectralTrace.HalfFromTrace",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralTrace.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_trace_basis":
+                ("Step4PR333Expected.M42SpectralTrace.TraceBasis",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_orthonormal_diag_charge":
+                ("Step4PR333Expected.M42SpectralTrace.DiagonalCharge",
+                 "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean"),
+            "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_spectral_energy":
+                ("Step4PR333Expected.M42SpectralTrace.SpectralEnergy",
                  "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean"),
         },
     },
@@ -670,6 +728,9 @@ RESEARCH_SOURCE_SCOPES = {
     source: scope for scope, intake in RESEARCH_INTAKES.items() for source in intake["source_blobs"]
 }
 RESEARCH_SHARED_SOURCES = {
+    "continuation-m42-spectral-trace": (
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
+    ),
     "continuation-m42-normalized-trace-attributed": (
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FrameCharge.lean",
         "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42TraceTests.lean",
@@ -679,6 +740,7 @@ RESEARCH_SHARED_SOURCES = {
     ),
 }
 ROOT_COUNTS = {
+    ("compact", "continuation-m42-spectral-trace"): 7,
     ("generic", "continuation-m42-frame"): 1,
     ("generic", "continuation-m42-m47-trace"): 6,
     ("generic", "continuation-m55-finite-class-count"): 1,
@@ -794,6 +856,66 @@ def authenticate_expected_sources(initial, head, successor_freeze):
         check_lexical(before, after)
         require(re.sub(r"\bexp\(", "exp (", before) == after, f"{name} parser correction differs")
         sources[name] = freeze
+
+    parent, freeze = WEIGHTED_EXPECTED_PARENT, WEIGHTED_EXPECTED_FREEZE
+    path = expected_repo_path(WEIGHTED_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() ==
+            [freeze, parent], "weighted expected-source freeze parent differs")
+    require(git("merge-base", freeze, head).decode().strip() == freeze,
+            "weighted expected-source freeze is not in successor ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "weighted expected-source freeze must change only its fixture")
+    require(revision(f"{sources[WEIGHTED_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            WEIGHTED_EXPECTED_OLD_BLOB, "historical weighted expected-source blob differs")
+    require(revision(f"{freeze}:{path}") == WEIGHTED_EXPECTED_BLOB, "weighted expected-source freeze blob differs")
+    before = git("show", f"{parent}:{path}").decode("utf-8")
+    after = git("show", f"{freeze}:{path}").decode("utf-8")
+    require(before.count("ρ ∈ zetaZeroConfig.carrier") == 1
+            and before.replace("ρ ∈ zetaZeroConfig.carrier", "ρ ∈ Zeta23.zetaZeroConfig.carrier") == after,
+            "weighted expected-source freeze must qualify only the zero carrier")
+    sources[WEIGHTED_EXPECTED] = freeze
+
+    parent, freeze = M24_M25_EXPECTED_PARENT, M24_M25_EXPECTED_FREEZE
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent],
+            "M24/M25 expected-source freeze parent differs")
+    require(git("merge-base", freeze, head).decode().strip() == freeze,
+            "M24/M25 expected-source freeze must be in successor ancestry")
+    changes = [f"M\t{expected_repo_path(name)}" for name in sorted(M24_M25_EXPECTED_REPAIRS)]
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() == changes,
+            "unexpected changes in M24/M25 expected-source freeze")
+    for name, (old_blob, new_blob) in M24_M25_EXPECTED_REPAIRS.items():
+        path = expected_repo_path(name)
+        require(sources[name] == M24_M25_EXPECTED_HISTORICAL, f"historical {name} registration differs")
+        require(revision(f"{sources[name]}:{path}") == revision(f"{parent}:{path}") == old_blob,
+                f"historical {name} blob differs")
+        require(revision(f"{freeze}:{path}") == new_blob, f"{name} freeze blob differs")
+        before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+        if name == "ContinuationM24FillingExpected":
+            require(before.count(b"{E : Type u}") == 1 and before.replace(b"{E : Type u}", b"{E : Type}") == after,
+                    "M24 Filling fixture must match the retained universe-0 interface")
+        else:
+            check_lexical(before.decode("utf-8"), after.decode("utf-8"))
+            require(before.count(b"exp(") == 2 and before.replace(b"exp(", b"exp (") == after,
+                    "M25 fixture must only add the two required application spaces")
+        sources[name] = freeze
+
+    parent, freeze = M26_EXPECTED_PARENT, M26_EXPECTED_FREEZE
+    path = expected_repo_path(M26_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent],
+            "M26 expected-source freeze parent differs")
+    require(git("merge-base", freeze, head).decode().strip() == freeze,
+            "M26 expected-source freeze is not in successor ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "M26 expected-source freeze must change only its fixture")
+    require(sources[M26_EXPECTED] == M24_M25_EXPECTED_HISTORICAL and
+            revision(f"{sources[M26_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            M26_EXPECTED_OLD_BLOB, "historical M26 expected-source blob differs")
+    require(revision(f"{freeze}:{path}") == M26_EXPECTED_BLOB, "M26 expected-source freeze blob differs")
+    before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+    prefix = re.match(rb"(/-!.*?-/\n)((?:import [^\n]+\n)+)\n", before, re.S)
+    require(prefix is not None and prefix[2] + b"\n" + prefix[1] + b"\n" + before[prefix.end():] == after,
+            "M26 fixture must only move its module documentation below the existing imports")
+    sources[M26_EXPECTED] = freeze
 
     for name, freeze in sources.items():
         path = expected_repo_path(name)

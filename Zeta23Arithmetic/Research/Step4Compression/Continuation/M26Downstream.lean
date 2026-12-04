@@ -1,10 +1,11 @@
-/-! Conditional downstream supply. The same prime is fixed before the
-asymptotic threshold or complete-window choice. No historical upper used. -/
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26StrongResidual
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26Population
 import Zeta23.Step4Compression.Weighted.S2.Targets
 import Zeta23.Step4Compression.Weighted.S1.BadDensity
 import Zeta23.Step4Compression.Weighted.S1.ConditionalClosure
+
+/-! Conditional downstream supply. The same prime is fixed before the
+asymptotic threshold or complete-window choice. No historical upper used. -/
 
 noncomputable section
 open Real Set Filter Finset Parameters

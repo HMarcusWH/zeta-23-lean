@@ -1,3 +1,6 @@
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26Downstream
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M25AttributedComposition
+
 /-!
 ATTRIBUTED RECONSTRUCTION BASELINE ONLY: depends on M25, M24 and M22's
 attributed period/short normalization reconstruction. All candidates are
@@ -5,8 +8,6 @@ uncompiled. Preserve Alpöge / Claude / Anthropic, original upstream
 lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207, Apache-2.0.
 Do not treat this composition as an independent supplier or terminal.
 -/
-import Zeta23Arithmetic.Research.Step4Compression.Continuation.M26Downstream
-import Zeta23Arithmetic.Research.Step4Compression.Continuation.M25AttributedComposition
 
 noncomputable section
 open Zeta23Arithmetic.Research.Step4Compression.Common

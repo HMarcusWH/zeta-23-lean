@@ -13,6 +13,8 @@
     "research/RHRC/integration/opica_round2/POST_GREEN_RESEARCH.md": "OPICA2_POST_GREEN_RESEARCH_RECORD"
   },
   "standalone_module_roles": {
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M42LowCount": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M42SpectralTrace": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M42TraceTests": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M47TraceRank": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55FiniteClassCount": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",

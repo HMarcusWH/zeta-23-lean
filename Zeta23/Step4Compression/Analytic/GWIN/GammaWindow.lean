@@ -11,12 +11,12 @@ open scoped Topology
 namespace Zeta23.Step4Compression.Analytic.GWIN
 
 private theorem raw_gamma_integral (k : ℕ) (r : ℝ) (hr : 0<r) :
-    (∫ v : ℝ in Ioi 0,v^k*exp(-r*v))=(k.factorial:ℝ)/r^(k+1) := by
+    (∫ v : ℝ in Ioi 0,v^k*exp (-r*v))=(k.factorial:ℝ)/r^(k+1) := by
   have hh : (-(r:ℂ)).re<0 := by simpa using neg_neg_of_pos hr
   exact_mod_cast (laplace_pow hh k)
 
 private theorem raw_gamma_integrable (k : ℕ) (r : ℝ) (hr : 0<r) :
-    IntegrableOn (fun v : ℝ=>v^k*exp(-r*v)) (Ioi 0) := by
+    IntegrableOn (fun v : ℝ=>v^k*exp (-r*v)) (Ioi 0) := by
   apply Integrable.of_integral_ne_zero
   rw [raw_gamma_integral k r hr]
   positivity
@@ -24,15 +24,15 @@ private theorem raw_gamma_integrable (k : ℕ) (r : ℝ) (hr : 0<r) :
 theorem gamma_signed_mean_uniform (E E' : ℝ→ℝ) (R t X : ℝ) (k : ℕ)
     (hR : 0<R) (hX : 0≤X)
     (hE : momentBound E R t) (hE' : momentBound E' R t) :
-    |∫ v in Ioi 0,v^k*exp(-3*v)*(E v-X*E' v)| /
+    |∫ v in Ioi 0,v^k*exp (-3*v)*(E v-X*E' v)| /
       ((k.factorial:ℝ)/3^(k+1))≤3*t*(1+X)*(3/R)^k := by
   obtain ⟨iE,bE⟩ := hE.2 k
   obtain ⟨iE',bE'⟩ := hE'.2 k
-  have heq : (∫ v in Ioi 0,v^k*exp(-3*v)*(E v-X*E' v)) =
-      (∫ v in Ioi 0,v^k*exp(-3*v)*E v)-
-        X*(∫ v in Ioi 0,v^k*exp(-3*v)*E' v) := by
-    have hh : (fun v : ℝ=>v^k*exp(-3*v)*(E v-X*E' v)) =
-        fun v=>v^k*exp(-3*v)*E v-X*(v^k*exp(-3*v)*E' v) := by
+  have heq : (∫ v in Ioi 0,v^k*exp (-3*v)*(E v-X*E' v)) =
+      (∫ v in Ioi 0,v^k*exp (-3*v)*E v)-
+        X*(∫ v in Ioi 0,v^k*exp (-3*v)*E' v) := by
+    have hh : (fun v : ℝ=>v^k*exp (-3*v)*(E v-X*E' v)) =
+        fun v=>v^k*exp (-3*v)*E v-X*(v^k*exp (-3*v)*E' v) := by
       funext v; ring
     rw [hh,integral_sub iE (iE'.const_mul X),integral_const_mul]
   have hraw := gamma_signed_mean_uniform_scalar _ _ X
@@ -51,9 +51,9 @@ nor a moving exponential tilt is required. -/
 theorem gamma_tilt_budgets (R : ℝ) (hR : 3<R) :
     ∀ᶠ t : ℝ in atTop, let k := Nat.ceil (t^2/9)
     9≤t ∧ Real.log 3≤t ∧
-    6*exp(2*t)*(3/R)^k≤exp(-t)/4 ∧
-    exp(7*t)*(1/2:ℝ)^(k+1)≤exp(-t)/8 ∧
-    exp(3*t-t^2)*3^(k+1)≤exp(-t)/8 := by
+    6*exp (2*t)*(3/R)^k≤exp (-t)/4 ∧
+    exp (7*t)*(1/2:ℝ)^(k+1)≤exp (-t)/8 ∧
+    exp (3*t-t^2)*3^(k+1)≤exp (-t)/8 := by
   let c : ℝ := log R-log 3
   have hc : 0<c := sub_pos.mpr (Real.log_lt_log (by norm_num) hR)
   have hc2 : 0<log (2:ℝ) := Real.log_pos (by norm_num)
@@ -83,7 +83,7 @@ theorem gamma_tilt_budgets (R : ℝ) (hR : 3<R) :
   have htquad : 5*t+4≤(7/9:ℝ)*t^2 := by
     have h := mul_nonneg (show 0≤t-9 by linarith) (show 0≤t by linarith)
     nlinarith only [h,ht]
-  have hmean : 6*exp(2*t)*(3/R)^k≤exp(-t)/4 := by
+  have hmean : 6*exp (2*t)*(3/R)^k≤exp (-t)/4 := by
     have hpow : (3/R)^k=exp (-(k:ℝ)*c) := by
       rw [← Real.exp_log (show 0<3/R by positivity),← Real.exp_nat_mul,
         Real.log_div (by norm_num) (by linarith : R≠0)]
@@ -92,7 +92,7 @@ theorem gamma_tilt_budgets (R : ℝ) (hR : 3<R) :
       ← Real.exp_log (show (0:ℝ)<4 by norm_num),← Real.exp_sub]
     apply Real.exp_le_exp.mpr
     linarith only [hck,ht64,ht]
-  have hleft : exp(7*t)*(1/2:ℝ)^(k+1)≤exp(-t)/8 := by
+  have hleft : exp (7*t)*(1/2:ℝ)^(k+1)≤exp (-t)/8 := by
     have hpow : (1/2:ℝ)^(k+1)=exp (-((k:ℝ)+1)*log 2) := by
       rw [← Real.exp_log (show (0:ℝ)<1/2 by norm_num),← Real.exp_nat_mul,
         Real.log_div (by norm_num) (by norm_num),Real.log_one,Nat.cast_succ]
@@ -100,9 +100,9 @@ theorem gamma_tilt_budgets (R : ℝ) (hR : 3<R) :
     rw [hpow,← Real.exp_add,← Real.exp_log (show (0:ℝ)<8 by norm_num),← Real.exp_sub]
     apply Real.exp_le_exp.mpr
     linarith only [h2k,ht8,ht]
-  have hright : exp(3*t-t^2)*3^(k+1)≤exp(-t)/8 := by
+  have hright : exp (3*t-t^2)*3^(k+1)≤exp (-t)/8 := by
     have hpow : (3:ℝ)^(k+1)=exp (((k:ℝ)+1)*log 3) := by
-      rw [← Real.exp_log (show (0:ℝ)<3 by norm_num),← Real.exp_nat_mul,Nat.cast_succ]
+      rw [← Real.exp_log (show (0:ℝ)<3 by norm_num),← Real.exp_nat_mul,Nat.cast_succ,Real.log_exp]
     rw [hpow,← Real.exp_add,← Real.exp_log (show (0:ℝ)<8 by norm_num),← Real.exp_sub]
     apply Real.exp_le_exp.mpr
     linarith only [h3k,htquad,ht8]
@@ -110,18 +110,18 @@ theorem gamma_tilt_budgets (R : ℝ) (hR : 3<R) :
 
 private theorem gamma_growth_budget (t X : ℝ) (ht : 0≤t) (ht3 : log 3≤t)
     (hX : 0≤X) (hX' : X≤exp t) :
-    t*(1+X)+1≤exp(3*t) := by
+    t*(1+X)+1≤exp (3*t) := by
   have he : 1≤exp t := Real.one_le_exp_iff.mpr ht
   have ht' : t≤exp t := by linarith [Real.add_one_le_exp t]
   have h3 : 3≤exp t := by
     have h := Real.exp_le_exp.mpr ht3
-    simpa using h
+    simpa only [Real.exp_log (show (0:ℝ)<3 by norm_num)] using h
   have h1 : t*(1+X)≤exp t*(1+exp t) :=
     mul_le_mul ht' (by linarith) (by linarith) (Real.exp_pos _).le
   have h2 : exp t*(1+exp t)+1≤3*(exp t)^2 := by
     nlinarith only [he,mul_nonneg (sub_nonneg.mpr he) (Real.exp_pos t).le]
   have h3' := mul_le_mul_of_nonneg_right h3 (sq_nonneg (exp t))
-  have hcube : exp t*(exp t)^2=exp(3*t) := by
+  have hcube : exp t*(exp t)^2=exp (3*t) := by
     rw [pow_two,← mul_assoc,← Real.exp_add,← Real.exp_add]
     congr 1; ring
   linarith only [h1,h2,h3',hcube]
@@ -141,26 +141,26 @@ theorem exists_window_sub_mul_le_gamma (E E' : ℝ→ℝ) (r r' : ℂ→ℂ)
   have hZ : 0<Z := by dsimp [Z]; positivity
   let q := exp (-t)
   let H : ℝ→ℝ := fun v=>E v-X*E' v
-  let W : ℝ→ℝ := fun v=>v^k*exp(-3*v)
+  let W : ℝ→ℝ := fun v=>v^k*exp (-3*v)
   let M := ∫ v in Ioi 0,W v*H v
   have hraw := gamma_signed_mean_uniform E E' R t X k (by linarith) hX.1 hm.1 hm.2
   change |M|/Z≤3*t*(1+X)*(3/R)^k at hraw
   have htx : t≤exp t := by linarith [Real.add_one_le_exp t]
   have h1x : 1+X≤2*exp t := by linarith [hX.2,Real.one_le_exp_iff.mpr ht0]
-  have hmean' : 3*t*(1+X)*(3/R)^k≤6*exp(2*t)*(3/R)^k := by
+  have hmean' : 3*t*(1+X)*(3/R)^k≤6*exp (2*t)*(3/R)^k := by
     have hh := mul_le_mul htx h1x (by linarith [hX.1]) (Real.exp_pos _).le
     have hpow : 0≤(3/R)^k := by positivity
-    have he : exp t*exp t=exp(2*t) := by rw [← Real.exp_add]; congr 1; ring
+    have he : exp t*exp t=exp (2*t) := by rw [← Real.exp_add]; congr 1; ring
     apply mul_le_mul_of_nonneg_right _ hpow
     rw [← he]
     nlinarith only [hh]
   have hMabs : |M|≤q*Z/4 := by
     have hh := (div_le_iff₀ hZ).1 (hraw.trans (hmean'.trans hmean))
     dsimp [q]; linarith
-  let LL : ℝ→ℝ := fun v=>exp(7*t)*(v^k*exp(-6*v))
-  let UU : ℝ→ℝ := fun v=>exp(3*t-t^2)*(v^k*exp(-v))
+  let LL : ℝ→ℝ := fun v=>exp (7*t)*(v^k*exp (-6*v))
+  let UU : ℝ→ℝ := fun v=>exp (3*t-t^2)*(v^k*exp (-v))
   have hL : (∫ v in Ioi 0,LL v)≤q*Z/8 := by
-    have hh : (∫ v in Ioi 0,LL v)=Z*(exp(7*t)*(1/2:ℝ)^(k+1)) := by
+    have hh : (∫ v in Ioi 0,LL v)=Z*(exp (7*t)*(1/2:ℝ)^(k+1)) := by
       dsimp [LL,Z]
       rw [integral_const_mul,raw_gamma_integral k 6 (by norm_num),div_pow,one_pow]
       have hpow : (6:ℝ)^(k+1)=3^(k+1)*2^(k+1) := by rw [← mul_pow]; norm_num
@@ -169,10 +169,10 @@ theorem exists_window_sub_mul_le_gamma (E E' : ℝ→ℝ) (r r' : ℂ→ℂ)
     have := mul_le_mul_of_nonneg_left hleft hZ.le
     dsimp [q]; linarith
   have hU : (∫ v in Ioi 0,UU v)≤q*Z/8 := by
-    have hh : (∫ v in Ioi 0,UU v)=Z*(exp(3*t-t^2)*3^(k+1)) := by
+    have hh : (∫ v in Ioi 0,UU v)=Z*(exp (3*t-t^2)*3^(k+1)) := by
       dsimp [UU,Z]
       rw [integral_const_mul]
-      have hi : (∫ v : ℝ in Ioi 0,v^k*exp(-v))=(k.factorial:ℝ) := by
+      have hi : (∫ v : ℝ in Ioi 0,v^k*exp (-v))=(k.factorial:ℝ) := by
         simpa using raw_gamma_integral k 1 (by norm_num)
       rw [hi]; field_simp <;> ring
     rw [hh]
@@ -188,8 +188,13 @@ theorem exists_window_sub_mul_le_gamma (E E' : ℝ→ℝ) (r r' : ℂ→ℂ)
   have hLL : IntegrableOn LL (Ioi 0) :=
     (raw_gamma_integrable k 6 (by norm_num)).const_mul _
   have hUU : IntegrableOn UU (Ioi 0) := by
-    simpa [UU] using (raw_gamma_integrable k 1 (by norm_num)).const_mul (exp(3*t-t^2))
-  have hneg : ∀ v≥0, -(H v-q)≤exp(3*t+v) := by
+    have hi := raw_gamma_integrable k 1 (by norm_num)
+    have he : (fun v : ℝ => v^k*exp (-(1:ℝ)*v)) = fun v => v^k*exp (-v) := by
+      funext v
+      rw [neg_mul,one_mul]
+    rw [he] at hi
+    exact hi.const_mul _
+  have hneg : ∀ v≥0, -(H v-q)≤exp (3*t+v) := by
     intro v hv
     have hE := (abs_le.mp (hm.1.1 v hv)).1
     have hE' := (abs_le.mp (hm.2.1 v hv)).2
@@ -213,9 +218,9 @@ theorem exists_window_sub_mul_le_gamma (E E' : ℝ→ℝ) (r r' : ℂ→ℂ)
     have hU0 : 0≤UU v := by dsimp [UU]; positivity
     by_cases hlt : v<t
     · have hneg' := mul_le_mul_of_nonneg_left (hneg v hv0) hW0
-      have hbound : W v*exp(3*t+v)≤LL v := by
+      have hbound : W v*exp (3*t+v)≤LL v := by
         dsimp [W,LL]
-        have he : exp(-3*v)*exp(3*t+v)≤exp(7*t)*exp(-6*v) := by
+        have he : exp (-3*v)*exp (3*t+v)≤exp (7*t)*exp (-6*v) := by
           rw [← Real.exp_add,← Real.exp_add]
           apply Real.exp_le_exp.mpr
           linarith
@@ -224,9 +229,9 @@ theorem exists_window_sub_mul_le_gamma (E E' : ℝ→ℝ) (r r' : ℂ→ℂ)
       nlinarith only [hneg',hbound,hU0]
     · by_cases hgt : t^2<v
       · have hneg' := mul_le_mul_of_nonneg_left (hneg v hv0) hW0
-        have hbound : W v*exp(3*t+v)≤UU v := by
+        have hbound : W v*exp (3*t+v)≤UU v := by
           dsimp [W,UU]
-          have he : exp(-3*v)*exp(3*t+v)≤exp(3*t-t^2)*exp(-v) := by
+          have he : exp (-3*v)*exp (3*t+v)≤exp (3*t-t^2)*exp (-v) := by
             rw [← Real.exp_add,← Real.exp_add]
             apply Real.exp_le_exp.mpr
             linarith
@@ -235,10 +240,19 @@ theorem exists_window_sub_mul_le_gamma (E E' : ℝ→ℝ) (r r' : ℂ→ℂ)
         nlinarith only [hneg',hbound,hL0]
       · have hh := mul_le_mul_of_nonneg_right (hno v ⟨le_of_not_gt hlt,le_of_not_gt hgt⟩) hW0
         nlinarith only [hh,hL0,hU0]
-  have hI := setIntegral_nonneg measurableSet_Ioi hpoint
-  rw [integral_add (hLL.add hUU) (hH.sub (hW.const_mul q)),
-    integral_add hLL hUU,integral_sub hH (hW.const_mul q),integral_const_mul,hWi] at hI
-  change 0≤(∫ v in Ioi 0,LL v)+(∫ v in Ioi 0,UU v)+(M-q*Z) at hI
+  have hI : 0≤∫ v in Ioi 0,LL v+UU v+(W v*H v-q*W v) :=
+    setIntegral_nonneg measurableSet_Ioi hpoint
+  have hI_eq : (∫ v in Ioi 0,LL v+UU v+(W v*H v-q*W v)) =
+      (∫ v in Ioi 0,LL v)+(∫ v in Ioi 0,UU v)+(M-q*Z) := by
+    dsimp only [M]
+    calc
+      _ = (∫ v in Ioi 0,LL v+UU v)+(∫ v in Ioi 0,W v*H v-q*W v) := by
+        simpa only [Pi.add_apply,Pi.sub_apply] using
+          integral_add (hLL.add hUU) (hH.sub (hW.const_mul q))
+      _ = _ := by
+        rw [integral_add hLL hUU,integral_sub hH (hW.const_mul q),
+          integral_const_mul q W,hWi]
+  rw [hI_eq] at hI
   have hpos : 0<q*Z := mul_pos (Real.exp_pos _) hZ
   linarith only [hL,hU,(abs_le.mp hMabs).2,hI,hpos]
 

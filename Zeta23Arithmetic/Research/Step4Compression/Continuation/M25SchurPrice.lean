@@ -24,7 +24,6 @@ theorem m25_schur_price_of_complement_norms (P : Parameters) (D : Data P)
       let B := F.toBlocks₁₂
       let C := F.toBlocks₂₂
       A.det ≠ 0 → ‖(C-Bᴴ*A⁻¹*B).det‖ ≤ exp ((k:ℝ)*β) := by
-  classical
   intro σ
   dsimp only
   let F := pairingMatrix (D.Θ 1 ∘ (y ⊕ᵥ z)) (fun _=>σ)
@@ -48,17 +47,16 @@ theorem m25_schur_price_of_complement_norms (P : Parameters) (D : Data P)
     rfl
   have hpos : 0<‖A.det‖ := norm_pos_iff.mpr ha
   have hy : covolumeSq (D.Θ 1 ∘ y) σ≤exp (log ‖A.det‖) := by
-    rw [Real.exp_log hpos, hprefix]
-    rfl
+    rw [Real.exp_log hpos, hprefix] <;> exact le_rfl
   have hf : ‖F.det‖≤exp (log ‖A.det‖ + (k:ℝ)*β) := by
     change covolumeSq (D.Θ 1 ∘ (y ⊕ᵥ z)) σ≤_
     rw [show D.Θ 1 ∘ (y ⊕ᵥ z)=(D.Θ 1 ∘ y) ⊕ᵥ (D.Θ 1 ∘ z) from (Sum.comp_elim ..)]
     exact covolumeSq_elim_le (hz σ) hy
-  have hunit : IsUnit A := Matrix.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr ha)
+  have hunit : IsUnit A := (Matrix.isUnit_iff_isUnit_det A).mpr (isUnit_iff_ne_zero.mpr ha)
   letI : Invertible A := Classical.choice hunit.nonempty_invertible
   have hdet : F.det=A.det*(C-Bᴴ*A⁻¹*B).det := by
     rw [← hblocks,Matrix.det_fromBlocks₁₁,Matrix.invOf_eq_nonsing_inv]
   rw [hdet,norm_mul,Real.exp_add,Real.exp_log hpos] at hf
-  exact (mul_le_mul_left hpos).mp hf
+  exact le_of_mul_le_mul_left hf hpos
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

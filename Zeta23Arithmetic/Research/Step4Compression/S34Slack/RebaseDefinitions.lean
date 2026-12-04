@@ -28,7 +28,7 @@ def RelaxedAtScale (P : Parameters) (ε σ x : ℝ) : Prop :=
   ∃ D : Data P, D.x=x ∧ D.logB=x^ε ∧
     (towerDeg D.s:ℝ)/D.logB≤#D.thick ∧
     0<(#D.thick:ℝ) ∧
-    (towerDeg D.s:ℝ)/#D.thick≤exp(1e6*D.logX) ∧
+    (towerDeg D.s:ℝ)/#D.thick≤exp (1e6*D.logX) ∧
     ∀ u∈Icc (1e6*D.logX) ((1e6*D.logX)^2),
       ∃ h : ValidRebase D u, RelaxedAggregateReceipt (rebase D u h) σ
 

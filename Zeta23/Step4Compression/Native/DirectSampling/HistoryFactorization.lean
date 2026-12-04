@@ -38,10 +38,10 @@ supply N07, N08 or an independent contraction. -/
 theorem rh_of_fixed_cutoff_prefix_contraction_of_lower_rate (α θ : ℝ)
     (_hα0 : 0<α) (_hα1 : α<1) (_hθ0 : 0≤θ) (hθ : θ<1)
     (hl : ∀ ε>0, ∃ B : ℝ, ∀ X≥B,
-      Zeta23.OPICATerminal.displacement-ε≤log(1+prefixMaxAll α X)/log X)
+      Zeta23.OPICATerminal.displacement-ε≤log (1+prefixMaxAll α X)/log X)
     (hu : maxContraction α θ) : RiemannHypothesis := by
   have h := cofinal_upper_le_eventual_lower_limit
-    (fun X=>log(1+prefixMaxAll α X)/log X)
+    (fun X=>log (1+prefixMaxAll α X)/log X)
     Zeta23.OPICATerminal.displacement (θ*Zeta23.OPICATerminal.displacement) hl
     (fun ε hε B=>by
       obtain ⟨X,hXB,_,hX⟩ := hu ε hε B

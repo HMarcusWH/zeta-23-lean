@@ -12,7 +12,7 @@ namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 def UniformFirstScale (P : Parameters) (ε x : ℝ) : Prop :=
   ∃ D : Data P, D.x=x ∧ D.logB=x^ε ∧
     (towerDeg D.s:ℝ)/D.logB≤#D.thick ∧ 0<(#D.thick:ℝ) ∧
-    (towerDeg D.s:ℝ)/#D.thick≤exp(1e6*D.logX) ∧
+    (towerDeg D.s:ℝ)/#D.thick≤exp (1e6*D.logX) ∧
     ∀ u∈Icc (1e6*D.logX) ((1e6*D.logX)^2), ValidRebase D u
 
 /-- The stronger remainder supply is explicitly a premise, not a proof. -/

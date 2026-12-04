@@ -15,6 +15,8 @@ noncomputable section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 open LinearMap
 
+set_option maxHeartbeats 800000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Exact normalization receipt, including the actual index bound for every
 finite family, every relevant prime and every twist. No old short_forms
 proof value is invoked. The source's x^99 projection surcharge is retained
@@ -86,6 +88,6 @@ theorem m24_exact_short_attributed_of_enough (P : Parameters) (D : Data P)
   obtain ⟨_,_,t,ht,hrank⟩ := henough
   obtain ⟨n,y,hi,hn,_,hindex,hV⟩ := m24_selected_short_attributed D t
   rw [← hn] at hrank
-  exact ⟨n,y,hi,hrank,⟨_,mul_le_mul_of_nonneg_right ht (HasLogBound.pos D).le,hindex⟩,hV⟩
+  exact ⟨n,y,hi,hrank,⟨_,mul_le_mul_of_nonneg_right ht (Data.HasLogBound.pos D).le,hindex⟩,hV⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

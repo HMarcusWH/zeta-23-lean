@@ -104,7 +104,7 @@ theorem m25_star_twelve_of_common (P : Parameters) (D : Data P)
     linarith only [hV]
   have hupper := S34Plus.aggregate_covolume_budget_cancel (n:ℝ) D.rowDim k D.mainHeight
     (D.logB*D.budget) V δ Q g (2*δ) (D.m*D.remainder) hdim hs hl
-  apply (mul_le_mul_left hn').mp
+  apply (mul_le_mul_iff_right₀ hn').mp
   nlinarith only [hupper,hprice,h12]
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation
