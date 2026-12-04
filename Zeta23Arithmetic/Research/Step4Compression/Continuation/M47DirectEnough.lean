@@ -8,7 +8,7 @@ ranges. No new proof of the retained source estimates, no old spread or
 old enough-forms theorem value. All candidate bodies remain uncompiled. -/
 noncomputable section
 open Module Finset Submodule LinearMap Real Parameters
-open scoped InnerProductSpace BigOperators
+open scoped InnerProductSpace BigOperators Fint
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.Common
 open Zeta23Arithmetic.Research.Step4Compression.S3

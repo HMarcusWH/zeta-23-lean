@@ -6,6 +6,7 @@ No physical theta metric or isotypic decomposition is asserted. -/
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters
 open scoped Matrix ComplexOrder BigOperators
+open scoped Fint
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.S3
 

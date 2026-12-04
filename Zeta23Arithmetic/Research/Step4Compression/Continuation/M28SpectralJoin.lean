@@ -9,6 +9,7 @@ be supplied.  These receivers do not constitute a formal S3.10 proof. -/
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters
 open scoped Matrix ComplexOrder BigOperators
+open scoped Fint
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.S3
 open Zeta23Arithmetic.Research.Step4Compression.S34

@@ -38,6 +38,15 @@ WEIGHTED_EXPECTED_PARENT = "748bccd98c44d38f6afa3c22d978c975e46348c0"
 WEIGHTED_EXPECTED_FREEZE = "46e3063f8931354e04540e227074ed683371cc70"
 WEIGHTED_EXPECTED_OLD_BLOB = "7bf40584cd4db67853a922b79cac23ab2a1a1e5e"
 WEIGHTED_EXPECTED_BLOB = "e734402c1d91a78a59154b7e8b0c5ef22ad2b414"
+M15_COVERAGE_EXPECTED = "ContinuationCoverageExpected"
+M15_COVERAGE_EXPECTED_HISTORICAL = "b28fc826af9061360ac935b696128871b59fb9a8"
+M15_COVERAGE_EXPECTED_PARENT = "a10824fcc869687a78470aaa0ce857a64f3dbd18"
+M15_COVERAGE_EXPECTED_FREEZE = "16b71e03c13ac2c5f291295cdc909c8cad576eb3"
+M15_COVERAGE_EXPECTED_OLD_BLOB = "5058d2fed484ae9ef32c3b187e9f19e1f85fd1ef"
+M15_COVERAGE_EXPECTED_BLOB = "9c0b4bcea422cc71638c4a4cfd77f0f3714b9b01"
+M15_COVERAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M15SourceJoinCandidate.lean"
+M15_COVERAGE_SOURCE_OLD_BLOB = "a330f2fcec0506479b9b367bcf05f6fd6ea53812"
+M15_COVERAGE_SOURCE_BLOB = "05403b94006d7f3fb7072eec86e488abfa6bfcc7"
 M21_PRESPREAD_EXPECTED = "ContinuationPreSpreadExpected"
 M21_PRESPREAD_EXPECTED_HISTORICAL = "3ac3f6fa4284ded0726fe8712907e7561c2e2ded"
 M21_PRESPREAD_EXPECTED_PARENT = "5a2155aae6aefda684b6e183fc149a2332012cd5"
@@ -356,9 +365,12 @@ RESEARCH_INTAKES = {
      'expected_freeze': 'a001443ff0ef9b5d6dc95844b4027717a4aa7a18',
      'expected_parent': '1bad3e9c742763453923736639960ae9b6355b24',
      'expected_blob': 'c370e894939fa3266453573ca33f21b56c989346',
+     'expected_notation_scope_repair': {'parent': 'a10824fcc869687a78470aaa0ce857a64f3dbd18',
+                                        'freeze': '1ca670520c7782f6d76e8bf5401ede2d5b7f7283',
+                                        'blob': 'ea1f8e34ac020b20249fb556cb937908f50977f5'},
      'expected_provenance': 'M28_ARCHIVED_SEPARATE_EXPECTED_STATEMENTS',
-     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28CoverageDefinitions.lean': '08744b1001a489488edf229abc27a7caca9208e6',
-                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '2fffb878afcd671971b6c0c6bb39692e9a027456',
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28CoverageDefinitions.lean': 'ec1cc7147dc0c3e84735f6b286077ea6ba1babb4',
+                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '2753fc738cf092820156b39f4b7ea61d044f2fa8',
                       'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean': '30658ed4381ba53438d152805b121a7c3fcd2f83'},
      'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_direct_of_half': ('Step4PR333Expected.ContinuationM28.DirectOfHalf',
                                                                                               'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean'),
@@ -1287,7 +1299,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
                 "e7afb255ec984e1d10b79ddf2b4f08adcd4d2889",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
-                "9f458d1457b4ea61dd5b3d516f14e7d2c9fa0494",
+                "c46d2ecebaf3c5888fba25ad16a89bf2f808e912",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -3238,6 +3250,28 @@ def authenticate_expected_sources(initial, head, successor_freeze):
             "M21 pre-spread expected-source freeze must only correct four retained Filling binders")
     sources[M21_PRESPREAD_EXPECTED] = freeze
 
+    parent, freeze = M15_COVERAGE_EXPECTED_PARENT, M15_COVERAGE_EXPECTED_FREEZE
+    path = expected_repo_path(M15_COVERAGE_EXPECTED)
+    require(git("rev-list", "--parents", "-n", "1", freeze).decode().split() == [freeze, parent],
+            "M15 coverage expected-source freeze parent differs")
+    require(git("merge-base", M15_COVERAGE_EXPECTED_HISTORICAL, parent).decode().strip() ==
+            M15_COVERAGE_EXPECTED_HISTORICAL
+            and git("merge-base", freeze, head).decode().strip() == freeze,
+            "M15 coverage expected-source freeze differs in ancestry")
+    require(git("diff", "--name-status", "--no-renames", parent, freeze).decode().splitlines() ==
+            [f"M\t{path}"], "M15 coverage expected-source freeze must change only its fixture")
+    require(sources[M15_COVERAGE_EXPECTED] == M15_COVERAGE_EXPECTED_HISTORICAL
+            and revision(f"{sources[M15_COVERAGE_EXPECTED]}:{path}") == revision(f"{parent}:{path}") ==
+            M15_COVERAGE_EXPECTED_OLD_BLOB, "historical M15 coverage expected source differs")
+    require(revision(f"{freeze}:{path}") == M15_COVERAGE_EXPECTED_BLOB,
+            "M15 coverage expected-source freeze blob differs")
+    before, after = (git("show", f"{node}:{path}") for node in (parent, freeze))
+    scope_line = b"open scoped Matrix ComplexOrder BigOperators\n"
+    require(before.count(scope_line) == 1
+            and before.replace(scope_line, b"open scoped Matrix ComplexOrder BigOperators Fint\n") == after,
+            "M15 coverage expected-source freeze must only activate Fint")
+    sources[M15_COVERAGE_EXPECTED] = freeze
+
     for name, freeze in sources.items():
         path = expected_repo_path(name)
         require(revision(f"{head}:{path}") == revision(f"{freeze}:{path}"), f"unexpected expected-source blob for {name}")
@@ -3274,6 +3308,10 @@ def authenticate_research_intake(head, record):
             ),
             ("M35-ACTUAL-ORBIT-AVERAGE", "M35ActualOrbitAverageExpected"): (
                 b"open scoped InnerProductSpace BigOperators\n",
+                b"open scoped Fint\n",
+            ),
+            ("M28-SOURCE", "M28Expected"): (
+                b"open scoped Matrix ComplexOrder BigOperators\n",
                 b"open scoped Fint\n",
             ),
         }.get((owner, record["expected_file"]))
@@ -3371,6 +3409,19 @@ def m49_m50_retained_attributed_source(path, scope, staged_intake):
     }
     return path in pinned.get(scope, ()) and path in staged_intake["attributed_modules"]
 
+
+
+def authenticate_m15_coverage_source(head):
+    path = M15_COVERAGE_SOURCE
+    require(revision(f"{M39_HEAD}:{path}") == M15_COVERAGE_SOURCE_OLD_BLOB,
+            "historical M15 coverage candidate differs")
+    require(revision(f"{head}:{path}") == M15_COVERAGE_SOURCE_BLOB,
+            "active M15 coverage candidate differs")
+    before, after = (git("show", f"{node}:{path}") for node in (M39_HEAD, head))
+    scope_line = b"open scoped Matrix ComplexOrder BigOperators\n"
+    require(before.count(scope_line) == 1
+            and before.replace(scope_line, b"open scoped Matrix ComplexOrder BigOperators Fint\n") == after,
+            "M15 coverage candidate correction must only activate Fint")
 
 
 def authenticate_actual_height_adapter(head):
@@ -3611,6 +3662,8 @@ def main():
     added = frozen_json(M39_HEAD, "ADDED_PATHS.json")
     all_new = {p for p in added if p.endswith(".lean") and not p.startswith("verification/")} | set(RESEARCH_SOURCE_SCOPES)
     roots, fragments, targets = select_scope(candidates, extension, intake, registry, epoch, scope)
+    if any(root["file"] == M15_COVERAGE_SOURCE for root in roots):
+        authenticate_m15_coverage_source(head)
     expected_sources = authenticate_expected_sources(candidates["expected_type_sources"], head, freeze)
     if scope == GWIN02_SCOPE:
         require(purpose == "independent-repeat", "GWIN.02 requires a fresh independent repeat")
