@@ -115,7 +115,7 @@ lemma m42_actual_trace_candidate :
       (∑ j,‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) (D.projectedPoincare s).range‖^2)+
         (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := by
     obtain ⟨hle,hloss⟩ := D.m42_actual_range_loss s
-    exact (m42_nested_test_charge _ _ hle z hz).trans (add_le_add_left hloss _)
+    exact (m42_nested_test_charge _ _ hle z hz).trans (add_le_add le_rfl hloss)
   have hsum := Finset.sum_le_sum (fun s (_ : s∈univ)=>hs s)
   rw [Finset.sum_add_distrib] at hsum
   have hmean := div_le_div_of_nonneg_right hsum hcard.le
