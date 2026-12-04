@@ -19,6 +19,7 @@ open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
 variable {P} {D : Data P} {ϑ : D.MFoldTwist}
 
+set_option maxHeartbeats 4000000 in
 /-- Source-matched finite evaluation with the tidy support fixed first.
 The terminal predicate need not be a norm inequality. Its input is the
 actual coefficient of the selected tuple, not a free phase. -/
