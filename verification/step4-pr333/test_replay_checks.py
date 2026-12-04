@@ -279,7 +279,14 @@ def test_research_scope_imports(directory):
                 f"missing exact prior word normalization provider {name}")
     require(not permitted_source(prefix + "M35MetricCore.lean", "compact", local_letters_scope, intake),
             "unrelated M35 metric proofs leaked into M34 local alphabet")
-    return len(cases) + 60
+    original_fixture = (directory / "expected/M34LocalLettersExpected.lean").read_text(encoding="utf-8")
+    compact_fixture = (directory / "expected/M34LocalLettersCompactExpected.lean").read_text(encoding="utf-8")
+    opening = "open Zeta23Arithmetic.Research.Step4Compression.Continuation\n"
+    require(original_fixture.count(opening) == 1, "M34 historical fixture scope changed")
+    require(compact_fixture == original_fixture.replace(
+        opening, opening + "\nattribute [local instance] m34ResidueFintype\n"),
+        "M34 compact fixture changed the frozen seven propositions")
+    return len(cases) + 62
 
 
 def test_stock_lean(lean):

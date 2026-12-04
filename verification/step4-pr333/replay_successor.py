@@ -64,16 +64,16 @@ RESEARCH_INTAKES = {
     "continuation-m34-local-letters-attributed": {
         "owner": "M34-LOCAL-LETTERS",
         "attributed": True,
-        "expected_file": "M34LocalLettersExpected",
-        "expected_parent": "40a6e28132da9ba0c2ddec874d62e709de368895",
-        "expected_freeze": "c78b85b6e4642e192d43c82f312214e6ebcbb771",
-        "expected_blob": "9300b57edc4ac1aeea975e552f2813be8d6d71f3",
+        "expected_file": "M34LocalLettersCompactExpected",
+        "expected_parent": "3ccb46ef61fddf65587ca01aa7d1833bd8133ae0",
+        "expected_freeze": "00b27deb323cb2d5d04caa4d7c5ac9f84db1613c",
+        "expected_blob": "4e14aa42851b3380896628d22992f6827693e252",
         "expected_provenance": "M34_ARCHIVED_LOCAL_LETTERS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLettersDefs.lean":
-                "8bfb936190004b413c91caafc313559a63ae1b44",
+                "15b21afd5edaadb484f43d5d30f8a77c1ae18bc6",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34LocalLetters.lean":
-                "6c9fa1be31e57bf3550546694a4e4245e4d75b64",
+                "ea37df772eea5419252e625e308ddce415c95801",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_local_letter_card":
