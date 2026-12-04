@@ -150,7 +150,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'b9e891073d2d1a633fea47f6beb715883674bf0c',
          'expected_provenance': 'M35_PHYSICAL_BLOCKS_RECEIVER_ARCHIVE_SEPARATELY_STATED',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': '6271a5cc8ceb6fbf704d65dc5014c6f999e70c1b',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': 'ff3d9c14639ca87a90345b6ac7fa3f8cba778440'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': '0a1a55dc77a5f2737656159ba6ff4746ea3a7994'},
          'roots': {'Data.m35_isotypic_of_physical_blocks': ('Step4PR333Expected.M35PhysicalBlocksReceiver.ConditionalIsotypicCertificate',
                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean')}},
     "continuation-m43-orbit-matrix": {
