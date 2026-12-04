@@ -74,7 +74,7 @@ RESEARCH_INTAKES = {
         },
         "roots": {
             "Zeta23.Step4Compression.Native.DirectSampling.rh2_continuum_center_exchange":
-                ("RationalCutoffContinuumExpected.ContinuumExchange",
+                ("Step4PR333Expected.RationalCutoffContinuum.ContinuumExchange",
                  "Zeta23/Step4Compression/Native/DirectSampling/RationalCutoffContinuum.lean"),
         },
     },
