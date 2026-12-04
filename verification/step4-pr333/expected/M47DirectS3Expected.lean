@@ -6,7 +6,7 @@ import Zeta23Arithmetic.Research.Step4Compression.S3.Targets
 The imported average and coordinate definitions are prior source identities. -/
 noncomputable section
 open Module Matrix Finset Fintype Submodule LinearMap OrthonormalBasis Real
-open scoped InnerProductSpace Matrix BigOperators ComplexOrder
+open scoped InnerProductSpace Matrix BigOperators ComplexOrder Fint
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.Common
 open Zeta23Arithmetic.Research.Step4Compression.S3
@@ -21,7 +21,7 @@ def HalfSpectrum : Prop :=
     ∃ H : Submodule ℂ D.rows,
       (1 - 80 / D.b ^ 4) * (D.rowDim : ℝ) ≤ finrank ℂ H ∧
       ∀ x : D.rows, ((finrank ℂ D.Column : ℝ) / (2 * D.rowDim)) * ‖H.starProjection x‖ ^ 2 ≤
-        (∑ s : D.G, ‖(D.projectedPoincare s).range.starProjection x‖ ^ 2) /
+        (∑ s : D.G, ‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) x‖ ^ 2) /
           (Fintype.card D.G : ℝ)
 
 def RectangularRange : Prop :=

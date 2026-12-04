@@ -7,7 +7,7 @@ same generic average and half-spectrum estimate. -/
 
 noncomputable section
 open Module Finset Fintype LinearMap Submodule OrthonormalBasis Complex Real EuclideanSpace
-open scoped InnerProductSpace BigOperators
+open scoped InnerProductSpace BigOperators Fint
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
 variable {P} (D : Data P)
@@ -19,7 +19,7 @@ lemma m42_actual_half80_candidate :
     ∃ H : Submodule ℂ D.rows,
       (1-80/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H ∧
       ∀ x : D.rows, ((finrank ℂ D.Column:ℝ)/(2*D.rowDim))*‖H.starProjection x‖^2≤
-      (∑ s : D.G,‖(D.projectedPoincare s).range.starProjection x‖^2)/(Fintype.card D.G:ℝ) := by
+      (∑ s : D.G,‖(D.projectedPoincare s).range.starProjection (𝕜 := ℂ) x‖^2)/(Fintype.card D.G:ℝ) := by
   obtain ⟨hd,hc,hb,htrace⟩ := D.m42_actual_trace_candidate
   have h := m42_half_from_trace (fun s : D.G=>(D.projectedPoincare s).range)
     (finrank ℂ D.Column:ℝ) (D.b^4)⁻¹ (by exact_mod_cast hc) hd (by positivity) htrace
