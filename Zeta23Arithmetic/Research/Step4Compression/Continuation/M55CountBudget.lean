@@ -20,7 +20,7 @@ theorem m55_actual_count_bound {P : Parameters} (D : Data P) (ϑ : D.MFoldTwist)
       (Nat.card (StdClasses (D.endLevel ϑ z j)):ℝ)) ≤ G^(D.m+(!z).toNat) := by
     calc
       _ ≤ ∏ _j ∈ range (D.m+(!z).toNat), G := by
-        apply Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _)
+        apply Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _)
         intro j hj
         apply hclass
         have hj' := Finset.mem_range.mp hj

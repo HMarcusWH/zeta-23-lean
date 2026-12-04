@@ -1712,7 +1712,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55TwoSidedHandoff.lean":
                 "b89e4c0d76091ce0356217c1f764d8864cb73abd",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55CountBudget.lean":
-                "86f2ba944849dc4e1885712fc761a59d9410852a",
+                "e7d746bd1cd97ff12067dccda2c9f990766bec4a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualArchPrice.lean":
                 "eaea77392af82f4a72e271a9e386f8884afd1342",
         },
