@@ -72,7 +72,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverDefs.lean":
                 "07b058a96e2769664232ffc64f5780eadfdf09f3",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35BlockTrace.lean":
-                "9b0a616e4b7ce52ec8131a42b0971892ebc7089c",
+                "e91bf9062ce9d6c0df1933401fbb85fc3df9f6e6",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiverCore.lean":
                 "b36d28c021bb417d9faf8183c12d7383a6f7cda0",
         },
@@ -134,7 +134,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43CommonBasisDefs.lean":
                 "ae16fe458d3fc8a09be3cae47b1ce530ce54e842",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43CommonBasisCore.lean":
-                "75f30056b8a932be4505ca6c657a9c087b4e3d21",
+                "ad8dbbb72dad8d3f788d2336877410f7bb9a9124",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m43_vectors_orthonormal":
@@ -162,7 +162,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43CoordinateDefs.lean":
                 "22ef4aa42371a43bab4a29f74e3236d4294bd992",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43Coordinates.lean":
-                "50f2c813b7e5f0f6513828cab79737942b7a6c15",
+                "1bbab4ee3bcc4caefe54a1d38ca60d366d8376a1",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m43_coord_apply":
@@ -227,11 +227,11 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M43_ARCHIVED_EIGENCOPY_STATEMENTS_SEPARATELY_FROZEN",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenGroupingDefs.lean":
-                "7efe50e5d29441e87bdd5216e74105bc87d3070e",
+                "7564810bbb6ff625e2ed365113f4331140599b32",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenCopies.lean":
-                "468eb0721ec8fa56b0bc1af024b35fabdaaa0d9a",
+                "c2db097224b50ae4695931a7c710e2c1897202b0",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43Intertwiners.lean":
-                "6ea5bdd181819d34de1b91a07e88e03d37788472",
+                "8f5775435011fc0de9a266ebdeb152b47756f083",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43Grouping.lean":
                 "03b87f2f891a785ea68096917799039499ca927a",
         },

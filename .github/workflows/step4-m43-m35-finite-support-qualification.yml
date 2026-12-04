@@ -122,7 +122,7 @@ jobs:
             case "$STEP4_REPLAY_SCOPE" in
               continuation-m43-eigencopy-grouping)
                 test "$(git rev-parse "f81ccf92b96c30ed2e0e21a7772a6aadd20c77f8:$eigencopy")" = "d3dc603ec80bdc260372add441a044b100e5499b"
-                check_source "$eigencopy" 468eb0721ec8fa56b0bc1af024b35fabdaaa0d9a
+                check_source "$eigencopy" c2db097224b50ae4695931a7c710e2c1897202b0
                 check_source "$invariant" 9d61a068fd1b366bab16c5019a24e6251df434bf
                 ;;
               continuation-m43-finite-coordinates)
