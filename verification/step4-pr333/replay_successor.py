@@ -337,7 +337,7 @@ RESEARCH_INTAKES = {
          'expected_blob': '5139781c7780ad3812f90e14724044b7911167e6',
          'expected_provenance': 'M35_FINITE_INDEPENDENT_STATEMENTS',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCoreDefs.lean': '5af94ce94cb2da71a91bc986910c838bed8cbdab',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCore.lean': 'decdf3ec120822ab707b1f44776511065d2ae3a9'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCore.lean': 'e9469fa3c619834129db65058b383af0160e285f'},
          'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_projection_unitary_transport': ('Step4PR333Expected.M35OrbitAverageCore.ProjectionTransport',
                                                                                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35OrbitAverageCore.lean'),
                    'Zeta23Arithmetic.Research.Step4Compression.Continuation.m35_orbit_proj_transport': ('Step4PR333Expected.M35OrbitAverageCore.OrbitTransport',
