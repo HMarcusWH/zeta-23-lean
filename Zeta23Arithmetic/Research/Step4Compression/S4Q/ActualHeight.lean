@@ -25,7 +25,7 @@ private theorem actual_rows_volume_of_gram
       exp (-e ι.1) * ‖j (γ ι)‖ ^ k ≤ ‖j m.det‖ ∧
       ∀ i, ∑ p, m i p • D.Θ (θ ι) (x p) ∈ Λ ι j) :
     HeightLe (α + 2 * δ + k * g)
-      (fun ι => ((D.Θ (θ ι)).normDet : ℂ) ^ 2 / ((D.Θ 1).normDet : ℂ) ^ 2) :=
+      (fun ι => D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist)) :=
   one_determinant (Θ := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
     (θ := θ) (H := fun ϑ =>
       LevelPlaces.LevelForm _ _ (D.lastLevelChar ϑ) D.columnsY (D.lastEntry D.m))
