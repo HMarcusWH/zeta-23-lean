@@ -13,7 +13,7 @@ noncomputable section
 
 def S201 : Prop :=
   ∀ (d : Nat.Primes) (β : ℝ) (ρ : ℂ), AllowedPrime d →
-    1 / 2 < β → β < 1 → ρ ∈ zetaZeroConfig.carrier → β < ρ.re →
+    1 / 2 < β → β < 1 → ρ ∈ Zeta23.zetaZeroConfig.carrier → β < ρ.re →
     TwistsAvoid d β |ρ.im| →
     (∀ᶠ x : ℝ in atTop, primeError (d : ℕ) 18480 x ≤ x ^ (β - 1)) → False
 
