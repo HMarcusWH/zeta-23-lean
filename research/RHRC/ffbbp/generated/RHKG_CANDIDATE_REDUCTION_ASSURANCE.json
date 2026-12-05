@@ -49,17 +49,17 @@
   "inherits_runtime_qualification": false,
   "input_snapshot": {
     "candidate_count": 5548,
-    "candidate_resolution_sha256": "555ec3b80dc7e7c7597c435cf988201109eeb9d880f6417b5b9dfe1d591c9c6d",
+    "candidate_resolution_sha256": "a3e6a4f1fff03ee7543104b7a5f11a2c074f49daf7b292ad3f7ee967ded9cd09",
     "candidate_source_surface_sha256": "238e3ac8590d69b8b9bf3fbf14c4bca884b4190402056d73d1b013b0a8950879",
-    "candidate_summary_sha256": "bcb894c8013c613298e565176d3d30579cc2e27f223b5a245500f1aa2941df36",
+    "candidate_summary_sha256": "20803e95f62e68faebf19845aac92fed574566a128e19613c27f9beabf03a601",
     "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
     "registered_compiler_receipt_sha256": "0d40e4a8343f60b5260fe5a5a3c65f88dda51665d14b271d0fb23fd13328bc41",
-    "rhkg_subject_digest_sha256": "7ba4b635bffb93f0f2b0558cf5e00841b26d12bb5de070a5a7390ad2b26fa283",
+    "rhkg_subject_digest_sha256": "f5a7b4ea6e9cc984f581646c52c3d9e83a54cdb7a6f285696cbfcc760f6acf7d",
     "source_only_public_theorem_count": 1744
   },
   "qualification_identity": {
-    "execution_digest": "205bbb507a4f66ce79d77ef0091aa9f664335601dac84b29ca21f13d25809aef",
-    "execution_id": "RHKG_CANDIDATE_SNAPSHOT:7ba4b635bffb93f0",
+    "execution_digest": "8d25282352262638860e62e8838e9bc3c85af33f65a7cd201da8d41d24aa8d27",
+    "execution_id": "RHKG_CANDIDATE_SNAPSHOT:f5a7b4ea6e9cc984",
     "profile_digest": "0ab841ca4f9c683bcf206c0cd2e434f07f35b3861073feb370f10195cac49929",
     "profile_id": "RHRC_FFBBP_V17_RHKG_SNAPSHOT_PROFILE",
     "protocol_digest": "30fd49aa7806e29ea8ce750cb91ad0f9edb3d655b9697f6a6dd82d3666a4ac26",
