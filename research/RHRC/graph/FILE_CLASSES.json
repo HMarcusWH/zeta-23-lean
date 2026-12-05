@@ -36,6 +36,54 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "december_2026_papers",
+      "pattern": "\\Apapers/2026-12-04/(?:[0-9]{2}-[^/]+|master/Canonical_Weil_(?:Formal_Supplement|Journal|Short_Version))\\.pdf\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_editable_sources",
+      "pattern": "\\Apapers/2026-12-04/(?:editorial-sources/[0-9]{2}\\.tex|master/Canonical_Weil_(?:Editable_Source\\.zip|Short_Version\\.tex))\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_companion_segments",
+      "pattern": "\\Apapers/2026-12-04/master/companion-download/part-0[0-6]\\.bin\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_correspondence",
+      "pattern": "\\Apapers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04\\.csv\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_manifests",
+      "pattern": "\\Apapers/2026-12-04/(?:master/)?MANIFEST\\.json\\Z",
+      "file_class": "EXTERNAL_SOURCE_MANIFEST",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_assembly",
+      "pattern": "\\Apapers/2026-12-04/master/companion-download/assemble_companion\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_policy",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/DECEMBER_PUBLICATION_SCOPE\\.json\\Z",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "december_2026_checks",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/(?:check_publication|december_publication_scope|test_december_publication_scope)\\.py\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "id": "round7_msm_v8_exact_0",
       "pattern": "\\Aresearch/RHRC/integration/opica_round7_minimum_sufficient/historical_end_to_end_v8\\.py\\Z",
       "file_class": "RESEARCH_EXECUTABLE",

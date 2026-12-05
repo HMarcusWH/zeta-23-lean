@@ -1,11 +1,11 @@
 # Frameworks and governed deduction
 
-**Consolidated source baseline — 30 November 2026.** [PR #330](https://github.com/HMarcusWH/zeta-23-lean/pull/330) integrated the proof stacks; [PR #331](https://github.com/HMarcusWH/zeta-23-lean/pull/331) archived revised Papers XXX–XXXV. Read [current source and verification state](CURRENT_STATE.md) for the exact receipt boundary. The November 21 account below is retained as historical orientation, not a current proof-status assessment.
+The framework descriptions below use the **21 November 2026** research snapshot. For the later proof integrations, the 1 December native endpoint receipts and the 4 December referee edition, see [current state](CURRENT_STATE.md).
 
 FFBBP, OoL-MVS and Permansson help this project organize research, preserve
 evidence and check how results are used. OPICA connects their bounded interfaces
-to exact Lean theorem attempts. **RH, Step 4 and the independent closing
-inequalities remain OPEN.**
+to exact Lean theorem attempts. At that snapshot, the independent closing
+inequalities and the project’s RH claim were open.
 
 This guide describes the research implementation at the
 [21 November 2026 archive snapshot](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9).

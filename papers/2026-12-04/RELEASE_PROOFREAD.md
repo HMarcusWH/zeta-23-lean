@@ -60,4 +60,4 @@ The spectral-triples reference uses the primary classification listed by arXiv. 
 
 The double source zero in the contour shift follows from the exponent $d+2$ in the source-family factorization. [Pinned factorization, lines 114–119](https://github.com/HMarcusWH/zeta-23-lean/blob/ff7b7c70f072606afeaf9ea7d9ccacd2442b483c/Zeta23/OPICAFollowup/ForwardLocalization.lean#L114-L119)
 
-[Historical paper archive](../README.md) · [Dated edition](README.md)
+[21 November originals](../README.md#all-pdfs-in-this-snapshot) · [4 December revised papers](README.md) · [Referee edition](master/README.md)

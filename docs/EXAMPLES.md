@@ -5,10 +5,7 @@ research tool's evidence. The first four use tiny finite objects. The fifth
 connects exact arithmetic to the actual native filtered certificate. The last
 two explain the Step 1–3 packet and run a bounded infrastructure query.
 
-The research baseline is [commit 7597acd](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9).
-**RH, Step 4 and the independent closing inequalities remain OPEN.** See the
-[result crosswalk](RESULTS_AND_FORMALIZATION.md) for theorem and manuscript status,
-and [reproduction guide](REPRODUCIBILITY.md) for compiler and receipt scopes.
+The examples use the [21 November research snapshot](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9), when the independent closing estimates were open. For the later terminal checks and manual admission status, see [current state](CURRENT_STATE.md). The [result crosswalk](RESULTS_AND_FORMALIZATION.md) links the current paper editions and the formal statements behind the examples.
 
 ## Run the small examples
 
