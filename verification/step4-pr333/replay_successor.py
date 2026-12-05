@@ -1203,7 +1203,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
-                "e35565f3bdc1a56758cc3a347c089e0f87a16a15",
+                "e66fe8e0eb47b83723e8c665da9e3b93e57fcb09",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":

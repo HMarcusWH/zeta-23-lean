@@ -23,8 +23,7 @@ lemma m42_unramified_trace_candidate :
       (∑ s : D.G,∑ j,‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) (D.goodProjTranslate s ∘ₗ D.poincare).range‖^2)/
         (Fintype.card D.G:ℝ) := by
   classical
-  have := D.columnCoords.nontrivial
-  have hc : 0<finrank ℂ D.Column := finrank_pos
+  have hc : 0<finrank ℂ D.Column := finrank_pos_iff.2 D.columnCoords.nontrivial
   have hcol : finrank ℂ D.Column=D.filling.columnDim := by
     rw [D.columnCoords.finrank_eq]
     simp [Filling.columnDim]
@@ -76,13 +75,14 @@ lemma m42_actual_range_loss (s : D.G) :
     ((finrank ℂ (D.goodProjTranslate s ∘ₗ D.poincare).range:ℝ)-
       finrank ℂ (D.projectedPoincare s).range)≤
       (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := by
-  let B := D.goodProjTranslate s ∘ₗ D.poincare
+  let B : ↥D.Column →ₗ[ℂ] ↥D.rows := D.goodProjTranslate s ∘ₗ D.poincare
   have hle : (D.projectedPoincare s).range≤B.range := by
     rw [m24_actual_ramified_range D s]
     rintro y ⟨x,rfl⟩
     exact ⟨D.ramifyingOp .univ x,rfl⟩
   have hr := m24_actual_gain_of_comap D (⊥ : Submodule ℂ D.rows) s
-  have hdim := B.finrank_range_add_finrank_ker
+  have hdim := LinearMap.finrank_range_add_finrank_ker
+    (K := ℂ) (V := ↥D.Column) (V₂ := ↥D.rows) B
   have hdim' : (finrank ℂ B.range:ℝ)+finrank ℂ B.ker=finrank ℂ D.Column := by exact_mod_cast hdim
   change (finrank ℂ D.Column:ℝ)-finrank ℂ ((⊥ : Submodule ℂ D.rows).comap B)-_≤_ at hr
   simp only [←LinearMap.ker,bot_sup_eq,finrank_bot,Nat.cast_zero,sub_zero] at hr
@@ -115,7 +115,9 @@ lemma m42_actual_trace_candidate :
       (∑ j,‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) (D.projectedPoincare s).range‖^2)+
         (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := by
     obtain ⟨hle,hloss⟩ := D.m42_actual_range_loss s
-    exact (m42_nested_test_charge _ _ hle z hz).trans (add_le_add le_rfl hloss)
+    have hcharge := m42_nested_test_charge (V := ↥D.rows) (κ := Fin n)
+      (D.goodProjTranslate s ∘ₗ D.poincare).range (D.projectedPoincare s).range hle z hz
+    exact hcharge.trans (add_le_add le_rfl hloss)
   have hsum := Finset.sum_le_sum (fun s (_ : s∈univ)=>hs s)
   rw [Finset.sum_add_distrib] at hsum
   have hmean := div_le_div_of_nonneg_right hsum hcard.le
