@@ -13,12 +13,13 @@ variable {P} (D : Data P)
 
 /-- Strengthened M28 receipt: the half-threshold holds in the actual
 Petersson metric, with no arbitrary coordinate equivalence. -/
+set_option synthInstance.maxHeartbeats 200000 in
 def M35PeterssonHalfReceipt : Prop :=
   letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
   0<D.rowDim ∧ 0<finrank ℂ D.Column ∧ 1000≤D.b ∧
   ∃ H : Submodule ℂ D.rows,
     (1-81/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H ∧
     ∀ z : D.rows, ((finrank ℂ D.Column:ℝ)/(2*D.rowDim))*‖H.starProjection (𝕜 := ℂ) z‖^2≤
-      (∑ s : D.G,‖((D.projectedPoincare s).range).starProjection (𝕜 := ℂ) z‖^2)/(card D.G:ℝ)
+      (∑ s : D.G,‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) z) (D.projectedPoincare s).range‖^2)/(card D.G:ℝ)
 
 end Data

@@ -52,7 +52,7 @@ theorem m25_exp_scale_price (X U ell m t : ℝ)
     congr 1
     push_cast
     ring
-  have hs16 : 16≤s := by
+  have hs16 : (16 : ℝ) ≤ s := by
     by_contra! h
     have h' := pow_le_pow_left₀ hs0.le h.le 2
     change 1000≤b at hb
@@ -91,8 +91,13 @@ theorem m25_data_generator_price (P : Parameters) (D : Data P) :
     push_cast
     linarith [D.r_mem.2]
   have hb : 1000≤D.b := D.le_of_hasLogBound
+  have hMillion : (1e6 : ℝ) = (1000000 : ℝ) := by norm_num
+  have h1 : (1000000 : ℝ) * D.logX ≤ D.logX₁ := by
+    simpa only [hMillion] using D.scale.2.2.1
+  have h2 : (1000000 : ℝ) * D.logX₁ ≤ D.logB := by
+    simpa only [hMillion] using D.scale.2.2.2.1
   have h := m25_exp_scale_price D.logX D.logX₁ D.logB D.m D.t hX
-    D.scale.2.2.1 D.scale.2.2.2.1 (by positivity) (by positivity) D.m_mem.2 ht hb
+    h1 h2 (by positivity) (by positivity) D.m_mem.2 ht hb
   push_cast
   convert h using 1 <;> ring
 

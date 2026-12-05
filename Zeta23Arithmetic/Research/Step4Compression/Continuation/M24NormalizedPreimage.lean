@@ -81,11 +81,19 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
   have hgood (s : I) : (1-5*e)*c≤(⟪u s,v W⟫_ℂ).re := by
     linarith only [hsplit s,(htotal s).1,hbad s]
   have hcard : 0<(Fintype.card I:ℝ) := by exact_mod_cast Fintype.card_pos
-  have havg (A : Submodule ℂ V) : (⟪U,v A⟫_ℂ).re=
-      (∑ s,(⟪u s,v A⟫_ℂ).re)/(Fintype.card I:ℝ) := by
-    simp [U,inner_smul_left_eq_smul,sum_inner,Complex.real_smul_re,Complex.re_sum,div_eq_mul_inv,mul_comm]
+  -- The same real-scalar inner mean calculation as M42TraceMean.
+  -- State it once for an arbitrary dyad test, not only subspace dyads.
+  have havg (Y : _) : (⟪U,Y⟫_ℂ).re=
+      (∑ s,(⟪u s,Y⟫_ℂ).re)/(Fintype.card I:ℝ) := by
+    change (⟪((Fintype.card I : ℝ)⁻¹) • (∑ s, u s), Y⟫_ℂ).re = _
+    calc
+      _ = (((Fintype.card I : ℝ)⁻¹) • ⟪∑ s, u s, Y⟫_ℂ).re := by
+        exact congrArg Complex.re (inner_smul_left_eq_smul (𝕜 := ℂ) (∑ s, u s) Y ((Fintype.card I : ℝ)⁻¹))
+      _ = _ := by
+        rw [sum_inner]
+        simp [Complex.smul_re, Complex.re_sum, div_eq_mul_inv, mul_comm]
   have hUW : (1-5*e)*c≤(⟪U,v W⟫_ℂ).re := by
-    rw [havg]
+    rw [havg (v W)]
     apply (le_div_iff₀ hcard).mpr
     simpa [mul_comm] using Finset.sum_le_sum (fun s (_ : s∈univ) => hgood s)
   intro F
@@ -103,8 +111,7 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
   have hcen := m24_centered_missing_mass U (v W) (v A) c d (finrank ℂ A) e hc0 hd0 he hfd
     hW hF hWF henergy hUW
   have havg' : (⟪U,v W-v A⟫_ℂ).re=
-      (∑ s,(⟪u s,v W-v A⟫_ℂ).re)/(Fintype.card I:ℝ) := by
-    simp [U,inner_smul_left_eq_smul,sum_inner,Complex.real_smul_re,Complex.re_sum,div_eq_mul_inv,mul_comm]
+      (∑ s,(⟪u s,v W-v A⟫_ℂ).re)/(Fintype.card I:ℝ) := havg (v W-v A)
   obtain ⟨s,hs⟩ : ∃ s : I,(⟪U,v W-v A⟫_ℂ).re≤(⟪u s,v W-v A⟫_ℂ).re := by
     by_contra! H
     have h := Finset.sum_lt_sum_of_nonempty univ_nonempty (fun s (_ : s∈univ) => H s)

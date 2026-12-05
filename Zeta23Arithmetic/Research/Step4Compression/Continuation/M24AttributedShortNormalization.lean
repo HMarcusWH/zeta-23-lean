@@ -15,7 +15,55 @@ noncomputable section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 open LinearMap
 
--- Use the existing compact replay ceiling; the attributed proof and its statement are unchanged.
+-- Separate the two arithmetic obligations at the existing compact budget.
+-- Both use the same rational normalization witness from the retained donor.
+set_option maxHeartbeats 4000000 in
+set_option synthInstance.maxHeartbeats 200000 in
+private lemma m24_attributed_short_norm {P} (D : Data P) (q : ℚ) (q0 : 0 < q)
+    (e : log q = ∑ l ∈ D.nonsplitPrimes ∪ {D.N},
+      (⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋ : ℝ) * log l) :
+    ∃ S ⊆ D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ,
+      (D.Θ 1 (((q : ℂ) • D.projectedPoincare s) φ)).normSqAt σ ≤
+        exp (D.mainHeight - D.m * D.remainder + D.logB * D.budget) := by
+  choose Ψ G S using D.seesaw.choose_spec
+  refine ⟨_, ?_, D.span_short_ramifiedColumns, ?_⟩
+  · intro φ k l _ _
+    exact ⟨φ.1.2, k.1 l⟩
+  · intro φ k s σ
+    exact (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
+      (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
+      (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
+        grw [e, heightPerRow_le, Int.floor_le]
+        simp [sub_mul, -mem_filter, -union_singleton]
+        grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)
+
+set_option maxHeartbeats 4000000 in
+set_option synthInstance.maxHeartbeats 200000 in
+private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
+    (v : ∀ l [Fact l.Prime], ‖(q : ℂ_[l])‖ =
+      ‖(l : ℂ_[l])‖ ^ ⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋)
+    (t : Finset D.G) (n : ℕ) (y : Fin n → D.rows)
+    (h : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified) :
+    D.IndexLe y (#t * finrank ℂ D.Column * D.budget) := by
+  choose Ψ G S using D.seesaw.choose_spec
+  refine ⟨fun l ↦ #t * finrank ℂ D.Column * (D.allowedLoss l * log l), ?_, ?_⟩
+  · intro U
+    grw [← mul_sum, sum_allowedLoss_mul_log_le]
+  · intro l _ ι ϑ c
+    refine (exists_indexDvd_Bmu_divisible (Int.ceil_lt_add_one _)).elim fun n a ↦ a.2.elim fun _ b ↦
+      (IndexDvd.sup (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)) (f :=
+      ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
+      (D.ramifiedColumns.subtype.restrictScalars _) le_rfl fun φ _ h ↦ congr($((D.Θ ϑ).map_smul ..) ∈
+      integralForms ι).mpr (goodProjTranslate_mem_integralForms ι (fun g ↦ by
+      erw [weylGauge_smul, congr($(S ..).1 g)]
+      simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
+      fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
+      fun u ⟨k, h⟩ ↦ ⟨?_, h⟩
+    apply (Valuation.valuationSubring.integers _).le_of_dvd at k
+    simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at k
+    grw [← k, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
+    linarith [mul_le_mul_of_nonneg_right a.1 (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 /-- Exact normalization receipt, including the actual index bound for every
@@ -30,29 +78,10 @@ lemma Data.m24_short_normalization_attributed {P} (D : Data P) :
   obtain ⟨q, q0, e, v⟩ := exists_rat_log_eq_and_padic_norm_eq (D.nonsplitPrimes ∪ {D.N})
     (fun l ↦ ⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes)
     (D.gain l) 0⌋) (by grind [N_prime]) (by grind [allowedLoss, Int.floor_zero])
-  choose Ψ G S using D.seesaw.choose_spec
-  refine ⟨q, q0, _, rfl, ⟨_, fun φ k l _ _ ↦ ⟨φ.1.2, k.1 l⟩, D.span_short_ramifiedColumns,
-    fun φ k s σ ↦ (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
-    (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
-    (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
-    grw [e, heightPerRow_le, Int.floor_le]
-    simp [sub_mul, -mem_filter, -union_singleton]
-    grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)⟩, fun t n y h ↦
-    ⟨fun l ↦ #t * finrank ℂ D.Column * (_ * log l),
-    fun U ↦ by grw [← mul_sum, sum_allowedLoss_mul_log_le], fun l _ ι ϑ c ↦
-    (exists_indexDvd_Bmu_divisible (Int.ceil_lt_add_one _)).elim fun n a ↦ a.2.elim fun _ b ↦
-    (IndexDvd.sup (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)) (f :=
-    ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
-    (D.ramifiedColumns.subtype.restrictScalars _) le_rfl fun φ _ h ↦ congr($((D.Θ ϑ).map_smul ..) ∈
-    integralForms ι).mpr (goodProjTranslate_mem_integralForms ι (fun g ↦ by
-    erw [weylGauge_smul, congr($(S ..).1 g)]
-    simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
-    fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
-    fun u ⟨k, h⟩ ↦ ⟨?_, h⟩⟩⟩
-  · apply (Valuation.valuationSubring.integers _).le_of_dvd at k
-    simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at k
-    grw [← k, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
-    linarith [mul_le_mul_of_nonneg_right a.1 (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+  refine ⟨q, q0, (q : ℂ) • D.projectedPoincare, rfl, ?_, ?_⟩
+  · exact m24_attributed_short_norm D q q0 e
+  · intro t n y h
+    exact m24_attributed_short_index D q v t n y h
 
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.Common

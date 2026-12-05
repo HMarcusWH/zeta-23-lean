@@ -96,10 +96,32 @@ theorem heightLe_volume_rows_of_quotient_receipt
     HeightLe (V+2*δ+Q+k*g) (fun ι=>D.𝔷 (θ ι)/D.𝔷 1) := by
   have hdim : finrank ℂ D.rows = Fintype.card (Fin n ⊕ Fin k) := by
     simpa only [Fintype.card_sum, Fintype.card_fin] using hk
-  exact volume_ratio_of_gram_price
-    (T := D.MFoldTwist) (W := D.rows) (S := Fin n ⊕ Fin k)
-    (H := fun t => LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
-    D.Θ D.𝔷 (actual_row_volume_eq D) 1 θ (y ⊕ᵥ z) V Q δ g k γ e Λ
-    hu hi hdim (actual_row_gram_bound D (y ⊕ᵥ z) (V + Q) hV) hγ0 hγ he w l
+  -- Elaborate the concrete target family and the row map separately.
+  -- In particular, do not synthesize the determinant instances while
+  -- simultaneously unifying every local pairing and Gram premise.
+  let H (t : D.MFoldTwist) : Type :=
+    LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m)
+  letI hNorm : ∀ t : D.MFoldTwist, NormedAddCommGroup (H t) := fun t => by
+    dsimp only [H]
+    infer_instance
+  letI hInner : ∀ t : D.MFoldTwist, InnerProductSpace ℂ (H t) := fun t => by
+    dsimp only [H]
+    infer_instance
+  let u : ∀ t : D.MFoldTwist, ↥D.rows →ₗ[ℂ] H t := fun t => D.Θ t
+  let volume : D.MFoldTwist → ℂ := D.𝔷
+  let x : Fin n ⊕ Fin k → D.rows := y ⊕ᵥ z
+  have hvol : ∀ t, volume t = ((u t).normDet : ℂ)^2 := by
+    intro t
+    exact actual_row_volume_eq D t
+  have hGram : ∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (u 1 ∘ x)).det‖ ≤ exp (V + Q) := by
+    exact actual_row_gram_bound D (y ⊕ᵥ z) (V + Q) hV
+  change HeightLe (V + 2 * δ + Q + k * g) (fun ι => volume (θ ι) / volume 1)
+  refine volume_ratio_of_gram_price
+    (T := D.MFoldTwist) (W := ↥D.rows) (S := Fin n ⊕ Fin k) (H := H)
+    u volume hvol 1 θ x V Q δ g k γ e Λ ?_ ?_ hdim hGram hγ0 hγ he ?_ ?_
+  · exact hu
+  · exact hi
+  · exact w
+  · exact l
 
 end Zeta23Arithmetic.Research.Step4Compression.S4Q

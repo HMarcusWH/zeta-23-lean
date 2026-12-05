@@ -13,6 +13,17 @@ open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
 variable {P} (D : Data P)
 
+/-- Keep the ambient Hilbert carrier abstract until the actual row subspace
+is supplied; all nested range instances are inherited from that subspace. -/
+private theorem m42_nested_row_charge {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] (W : Submodule ℂ V)
+    {κ : Type*} [Fintype κ] (R L : Submodule ℂ W) (hLR : L ≤ R)
+    (z : κ → W) (hz : Orthonormal ℂ z) :
+    (∑ j, ‖R.starProjection (z j)‖^2) ≤
+      (∑ j, ‖L.starProjection (z j)‖^2) +
+        ((finrank ℂ R : ℝ) - finrank ℂ L) := by
+  exact m42_nested_test_charge R L hLR z hz
+
 /-- Literal pre-ramification ranges: changing the column coordinates and
 multiplying by the nonzero group order does not change the row range. -/
 lemma m42_unramified_trace_candidate :
@@ -40,7 +51,8 @@ lemma m42_unramified_trace_candidate :
   · obtain ⟨hd,htrace⟩ := h D.finrank_rows_le_mass hcols
     refine ⟨hd,hc,?_⟩
     intro n z hz
-    let equiv : D.G ≃ D.filling.GRes := Equiv.piCurry _
+    let equiv : D.G ≃ D.filling.GRes :=
+      Equiv.piCurry (fun i (w : D.ChosenPlace i) => GL D.RowIndex (ResField (D.chosen ⟨i,w⟩)))
     let B (s : D.filling.GRes) := ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
       D.principalRep _ (Sigma.uncurry s) ∘ₗ D.filling_fits.poincareMap.1
     let κ : ℂ := Nat.card D.G
@@ -84,8 +96,12 @@ lemma m42_actual_range_loss (s : D.G) :
   have hdim := LinearMap.finrank_range_add_finrank_ker
     (K := ℂ) (V := ↥D.Column) (V₂ := ↥D.rows) B
   have hdim' : (finrank ℂ B.range:ℝ)+finrank ℂ B.ker=finrank ℂ D.Column := by exact_mod_cast hdim
+  have hker : ((⊥ : Submodule ℂ D.rows).comap B) = B.ker := rfl
   change (finrank ℂ D.Column:ℝ)-finrank ℂ ((⊥ : Submodule ℂ D.rows).comap B)-_≤_ at hr
-  simp only [←LinearMap.ker,bot_sup_eq,finrank_bot,Nat.cast_zero,sub_zero] at hr
+  rw [hker] at hr
+  have hr' : (finrank ℂ D.Column:ℝ)-finrank ℂ B.ker-
+      D.f*(D.N-1:ℝ)⁻¹*finrank ℂ D.Column ≤ finrank ℂ (D.projectedPoincare s).range := by
+    simpa only [bot_sup_eq,finrank_bot,Nat.cast_zero,sub_zero] using hr
   have hb : 1000≤D.b := D.le_of_hasLogBound
   have hf : (D.f:ℝ)≤D.b/1000 := D.le_of_hasLogBound
   have hN : D.b^9≤(D.N:ℝ)-1 := le_sub_iff_add_le.mpr D.le_of_hasLogBound
@@ -93,7 +109,7 @@ lemma m42_actual_range_loss (s : D.G) :
     (by linarith) (by positivity) (by positivity) hN hf
   refine ⟨hle,?_⟩
   change (finrank ℂ B.range:ℝ)-finrank ℂ (D.projectedPoincare s).range≤_
-  linarith only [hr,hdim',hram]
+  linarith only [hr',hdim',hram]
 
 /-- Actual Petersson averaged test inequality with the full single-charge
 constant 1001/1000. This is the literal missing M28 -> M35 join. -/
@@ -115,9 +131,13 @@ lemma m42_actual_trace_candidate :
       (∑ j,‖(fun K : Submodule ℂ D.rows => K.starProjection (𝕜 := ℂ) (z j)) (D.projectedPoincare s).range‖^2)+
         (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := by
     obtain ⟨hle,hloss⟩ := D.m42_actual_range_loss s
-    have hcharge := m42_nested_test_charge (V := ↥D.rows) (κ := Fin n)
-      (D.goodProjTranslate s ∘ₗ D.poincare).range (D.projectedPoincare s).range hle z hz
-    exact hcharge.trans (add_le_add le_rfl hloss)
+    let R : Submodule ℂ D.rows := (D.goodProjTranslate s ∘ₗ D.poincare).range
+    let L : Submodule ℂ D.rows := (D.projectedPoincare s).range
+    have hLR : L ≤ R := hle
+    have hcharge := m42_nested_row_charge D.rows R L hLR z hz
+    have hcost : ((finrank ℂ R : ℝ) - finrank ℂ L) ≤
+        (finrank ℂ D.Column:ℝ)/(1000*D.b^4) := hloss
+    exact hcharge.trans (add_le_add le_rfl hcost)
   have hsum := Finset.sum_le_sum (fun s (_ : s∈univ)=>hs s)
   rw [Finset.sum_add_distrib] at hsum
   have hmean := div_le_div_of_nonneg_right hsum hcard.le
