@@ -601,7 +601,7 @@ jobs:
           65758448c18fcfd2c5f42dc6c2a521851590c43c 65758448c18fcfd2c5f42dc6c2a521851590c43c Zeta23Arithmetic/Research/Step4Compression/Continuation/M17SourceJoinCandidates.lean
           23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean
           66f290bfe0f67f1f78f3ad31aab75f4730ae9d99 9a83e98d9e21c1a3b6753fd1e867564d1e7e9b95 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22DefectCompletionCandidate.lean
-          bbfca56e140cfe521e2e45c759c4e0a34db48f1b d4e92f7195fe5b0b3bb9d8c9a61a28b6c55a099f Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean
+          bbfca56e140cfe521e2e45c759c4e0a34db48f1b adfbfe6612bac5e8e06d725127a5c3d8eec80a8a Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean
           bd34fe89fead685b338b12d246a582cc120baed2 003022220e7aa737b804e41c3ab075db1a2b44a0 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean
           cee476a90d7c3b5c9b874e64ac1f6e19876817d6 cee476a90d7c3b5c9b874e64ac1f6e19876817d6 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AttributedComposition.lean
           af468d160ba4903548a59286a5ee9a056fbe62d1 beade4cd856d705ec158e43d8d31a5b55bc84a98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean

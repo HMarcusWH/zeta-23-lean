@@ -100,7 +100,7 @@ lemma m42_actual_range_loss (s : D.G) :
   change (finrank ℂ D.Column:ℝ)-finrank ℂ ((⊥ : Submodule ℂ D.rows).comap B)-_≤_ at hr
   rw [hker] at hr
   have hR : (⊥ : Submodule ℂ D.rows) ⊔ (D.projectedPoincare s).range =
-      (D.projectedPoincare s).range := bot_sup_eq
+      (D.projectedPoincare s).range := bot_sup_eq (D.projectedPoincare s).range
   have hdimR := congrArg (fun K : Submodule ℂ D.rows => finrank ℂ ↥K) hR
   rw [hdimR] at hr
   have hr' : (finrank ℂ D.Column:ℝ)-finrank ℂ B.ker-

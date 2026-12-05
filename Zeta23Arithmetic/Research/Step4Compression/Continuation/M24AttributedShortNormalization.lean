@@ -15,6 +15,10 @@ noncomputable section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 open LinearMap
 
+-- The donor Data.short_forms resolves its local arithmetic lemmas in Data.
+-- Keep the factored private proofs in that same namespace.
+namespace Data
+
 -- Separate the two arithmetic obligations at the existing compact budget.
 -- Both use the same rational normalization witness from the retained donor.
 set_option maxHeartbeats 4000000 in
@@ -63,6 +67,8 @@ private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
     simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at k
     grw [← k, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
     linarith [mul_le_mul_of_nonneg_right a.1 (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+
+end Data
 
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in

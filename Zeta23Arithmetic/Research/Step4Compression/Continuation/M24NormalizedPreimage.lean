@@ -35,6 +35,11 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
   let dι : DecidableEq ι := inferInstance
   classical
   have hdec : Classical.decEq ι = dι := Subsingleton.elim _ _
+  -- Transport the actual basis vectors, not their hidden instance arguments.
+  have hsingle (i : ι) :
+      @EuclideanSpace.single ι ℂ Complex.instRCLike (Classical.decEq ι) i 1 =
+      @EuclideanSpace.single ι ℂ Complex.instRCLike dι i 1 :=
+    congrArg (fun dec : DecidableEq ι => @EuclideanSpace.single ι ℂ Complex.instRCLike dec i 1) hdec
   let c : ℝ := Fintype.card ι
   let d : ℝ := finrank ℂ W
   let B (s : I) := W.orthogonalProjectionOnto.toLinearMap ∘ₗ P s
@@ -54,12 +59,13 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
         (⟪u s,v (F.map W.subtype)⟫_ℂ).re := by
     have H := finrank_sub_le_re_inner_dyadSum b (P s) R
       (F.comap (B s)) (F.map W.subtype) (ε := e*c)
-      (by simpa only [hdec, dι, c] using hgram s) (fun x hx => by
+      (by simpa only [hsingle, c] using hgram s) (fun x hx => by
         have hx' : B s x∈F := hx
         change P s x-Wᗮ.starProjection (P s x)∈F.map W.subtype
         rw [W.starProjection_orthogonal_val,sub_sub_cancel]
         exact ⟨B s x,hx',rfl⟩)
-    simpa [R,u,v,c,hdec,dι] using H
+    simp only [hsingle] at H
+    simpa [R,u,v,c,hsingle] using H
   let s0 : I := Classical.choice inferInstance
   have h0 := hpre s0 (⊥ : Submodule ℂ W)
   have hb0 := hbad s0
