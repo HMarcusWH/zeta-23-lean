@@ -1,0 +1,134 @@
+name: Step 4 repaired M48 tagged handoff stock replay
+on:
+  push:
+    branches: [research/step4-m48-height-sealed-bdf744b1]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_EPOCH: compact
+  STEP4_REPLAY_PURPOSE: stock
+
+jobs:
+  replay:
+    name: ${{ matrix.title }} frozen stock replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - title: M48
+            scope: continuation-m48-m49-tagged-handoff
+            roots: 14
+            mappings: 25371eb48258d4536fc2a6c6bf0d580339c2764271cc0fe6f0047d47caa7d461
+            fixture: M48M49TaggedHandoffExpected
+            freeze: 63fecdbd4f2901f8a9ba7d96536a43bc9be21465
+            fixture_blob: 65fea248070367fe4ef2d0a92debe84ac6464ffc
+    env:
+      STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
+      EXPECTED_ROOTS: ${{ matrix.roots }}
+      EXPECTED_MAPPINGS: ${{ matrix.mappings }}
+      FIXTURE: ${{ matrix.fixture }}
+      FIXTURE_BLOB: ${{ matrix.fixture_blob }}
+      FREEZE: ${{ matrix.freeze }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate the sealed source beneath the diagnostic workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/step4-receipt"
+          mkdir -p "$receipt"
+          workflow=.github/workflows/step4-pr333-combined-focused.yml
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD | wc -w)" -eq 2
+          test "$(git diff --name-only HEAD^ HEAD)" = "$workflow"
+          git checkout --detach HEAD^
+          test "$(git rev-parse HEAD)" = "bdf744b16a6abf071f7f8ec1329ca60602a243e1"
+          test "$(git rev-parse 'HEAD^{tree}')" = "91e46a7ba2bf8ffc795c275d4b9828d364bb9001"
+          git merge-base --is-ancestor 44c46750b966b45f00895cab61e7c2067bea3ea6 HEAD
+          git rev-parse HEAD > "$receipt/sealed-source-commit"
+          git rev-parse 'HEAD^{tree}' > "$receipt/sealed-source-tree"
+          printf '%s\n' "$GITHUB_SHA" > "$receipt/workflow-commit"
+          python3 -B -c 'import json; from pathlib import Path; from research.RHRC.integration.documentation_combined.merge_all_scope import check_classification; print(json.dumps(check_classification(Path.cwd()), sort_keys=True))' > "$receipt/source-classification.json"
+      - name: Materialize the sealed compact source and authenticate the frozen statements
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          bash verification/step4-pr333/prepare_successor.sh compact "$stage" "$receipt"
+          git merge-base --is-ancestor "$FREEZE" HEAD
+          fixture="verification/step4-pr333/expected/$FIXTURE.lean"
+          test "$(git rev-parse "$FREEZE:$fixture")" = "$FIXTURE_BLOB"
+          test "$(git hash-object "$stage/Step4PR333Expected/$FIXTURE.lean")" = "$FIXTURE_BLOB"
+          height=Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
+          short=Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitness.lean
+          test "$(git hash-object "$stage/$height")" = cba491fbc66bd6e5364bfd21087c8866a0e06d5b
+          test "$(git hash-object "$stage/$short")" = bd261776a59f45ca22e8b73fa3a2cb0aa244ab4e
+          printf '%s\n' 'direct replay: 4000000; public ActualHeight declaration-local cap: 8000000' > "$receipt/height-budget.txt"
+          jq -e --arg head "$(git rev-parse HEAD)" --arg tree "$(git rev-parse 'HEAD^{tree}')" \
+            --arg scope "$STEP4_REPLAY_SCOPE" --arg fixture "$FIXTURE" --arg freeze "$FREEZE" \
+            '.head == $head and .tree == $tree and .epoch == "compact" and .scope == $scope and .purpose == "stock" and .expected_type_sources[$fixture] == $freeze and .direct_elaboration_resources.arithmetic == ["--tstack=400000", "-DmaxHeartbeats=4000000"]' "$receipt/successor-inputs.json"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Challenge the exact stock checker
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay the frozen roots and verify the complete registration
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/step4-receipt"
+          python3 verification/step4-pr333/replay_successor.py compact "$RUNNER_TEMP/step4-stage" "$receipt" replay
+          jq -e --arg head "$(git rev-parse HEAD)" --arg scope "$STEP4_REPLAY_SCOPE" --arg freeze "$FREEZE" --argjson total "$EXPECTED_ROOTS" \
+            '.head == $head and .scope == $scope and .scope_denominator == $total and (.roots | length == $total and all(.status == "STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" and .expected_source_commit == $freeze))' "$receipt/replay.json"
+          jq -r '.roots | sort_by(.root)[] | [.root, .expected_name] | @tsv' "$receipt/replay.json" > "$receipt/registrations.tsv"
+          printf '%s  %s\n' "$EXPECTED_MAPPINGS" "$receipt/registrations.tsv" | sha256sum --check
+      - name: Preserve source, compiler, and axiom receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-pr333-combined-${{ matrix.title }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: error
