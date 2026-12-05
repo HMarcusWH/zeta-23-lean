@@ -4,7 +4,7 @@ This dated snapshot contains the corrected 40-paper collection (854 PDF pages in
 
 **Scientific status:** author manuscript corrections, not independent referee certification or new Lean proof qualification. The original source pins and historical verification scope remain in force; project admission remains pending. Correction sheets are linked inside the corresponding PDFs. Their editable TeX is in `editorial-sources/`.
 
-See the [manifest](MANIFEST.json) for source and release SHA-256, Git blob identifiers and provenance. The source archive is [21 November 2026](../README.md#historical-21-november-archive).
+The [manifest](MANIFEST.json) pairs the 40 releases with their original filenames, SHA-256 digests and Git blobs. Its `previous_archive` and `source_revision` identify the [21 November originals at `4af99494`](https://github.com/HMarcusWH/zeta-23-lean/tree/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/papers/2026-11-21). For other papers, including the later Roman-numbered titles, use the [dated edition index](../README.md#dated-manuscript-releases).
 
 | Release ID | Revised manuscript | Original pages | Correction summary |
 |---:|---|---:|---|

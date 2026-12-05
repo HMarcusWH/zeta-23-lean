@@ -1,7 +1,8 @@
 # Fork history and provenance
 
-The fork's mathematical research is preserved in the
-[21 November 2026 snapshot](docs/CURRENT_STATE.md). Use the
+The [4 December 2026 referee edition](papers/2026-12-04/master/README.md) and
+[revised paper collection](papers/2026-12-04/README.md) follow the
+[21 November research archive](docs/RESEARCH_ARCHIVE_2026-11-21.md). Use the
 [project guide](docs/PROJECT_GUIDE.md) for the argument,
 [result map](docs/RESULTS_AND_FORMALIZATION.md) for individual contributions and
 [reusable components](docs/REUSABLE_COMPONENTS.md) for another application.
@@ -10,8 +11,15 @@ The fork's mathematical research is preserved in the
 | --- | --- |
 | Inherited Zeta23 results and supporting mathematics | [UPSTREAM_README.md](UPSTREAM_README.md), [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md), source-file headers, [LICENSE](LICENSE) and [NOTICE](NOTICE) |
 | Fork's RH-directed constructions and later arithmetic | [Repository map](docs/REPOSITORY_MAP.md), [integration packages](research/RHRC/integration/README.md), original declarations and package contracts |
-| Written manuscripts | [Paper index](papers/README.md), [unchanged-byte manifest](papers/MANIFEST_2026-11-21.json), [archive overview](docs/RESEARCH_ARCHIVE_2026-11-21.md) |
+| Written manuscripts | [Dated paper index](papers/README.md), [4 December manifest](papers/2026-12-04/MANIFEST.json), [original 21 November manifest](papers/MANIFEST_2026-11-21.json) |
 | Formal and research evidence | [AUDIT.md](AUDIT.md), [result/evidence map](docs/RESULTS_AND_FORMALIZATION.md), original receipts and finite input records |
+
+The [arithmetic port notice](Zeta23Arithmetic/PORT_NOTICE.md) identifies the
+compact upstream revision. Its [original guide](Zeta23Arithmetic/GUIDE.md)
+uses upstream paths such as `src/Statements.lean` and describes the upstream
+GRH endpoint. In this fork the arithmetic estimate is supplied by
+[ArithmeticOnly.lean](Zeta23Arithmetic/New/ArithmeticOnly.lean) and specialized
+to the principal character in [NativePrincipal.lean](Zeta23Arithmetic/NativePrincipal.lean).
 
 The fork's independent Step 4 estimates remain open. Archiving the research does
 not attribute the upstream theorem to the fork or treat a manuscript as a
@@ -20,7 +28,7 @@ its attribution.
 
 The dated account below remains historical. Its former active-PR instructions,
 theorem anchors and pending-work labels must be read at their original
-checkpoints. The [frozen orientation](docs/CURRENT_STATE.md) supplies the current
+checkpoints. The [current verification guide](docs/CURRENT_STATE.md) supplies the current
 human reading route, and [AGENTS.md](AGENTS.md) governs changes to the source.
 
 <details>

@@ -1,7 +1,7 @@
 # Manual map: original OPICA follow-up scope
 
 For the whole current programme, read the [README](../../../README.md),
-[dated Round 4 snapshot](../../../docs/CURRENT_STATE.md),
+[current verification guide](../../../docs/CURRENT_STATE.md),
 [project guide](../../../docs/PROJECT_GUIDE.md) and
 [repository/graph map](../../../docs/REPOSITORY_MAP.md).
 

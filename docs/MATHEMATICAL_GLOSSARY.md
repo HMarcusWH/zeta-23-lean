@@ -1,13 +1,6 @@
 # Mathematical glossary and historical terminology crosswalk
 
-**Current scope note.** [Current state](CURRENT_STATE.md) distinguishes the
-revision-bound strict proof receipt from native candidate source and manual
-RH admission. The following glossary is a historical November 21 crosswalk.
-Later terms include positive-part energy, weighted energy at a fixed allowed
-prime, cofinal literal windows, and maximal zero displacement; consult the
-[generalized source map](master-paper-generalizations.md) for the exact
-quantifiers and definitions. Do not read older “not established” wording as
-an audit of the later compact/Perron receipt.
+The definitions and status descriptions below use the 21 November research snapshot. For the later strict, native spectral and native displacement receipts, see [current state](CURRENT_STATE.md). For positive-part energy, cofinal literal windows and maximal zero displacement in the referee edition, see the [journal and companion](../papers/2026-12-04/master/README.md). Papers XXXIV and XXXV also have a [generalized source map](master-paper-generalizations.md).
 
 Version 2 — 21 November 2026 research snapshot. This navigation crosswalk
 covers the archived source through the arithmetic frontier and Round 5/6. It is
@@ -26,7 +19,7 @@ mapping and [reusable components](REUSABLE_COMPONENTS.md) for applications.
 
 | Term | Meaning in this programme | Scope to retain |
 | --- | --- | --- |
-| RH | Every actual nontrivial zeta zero has real part `1/2`. | The terminal conclusion is not established by this repository. A theorem with an explicit RH-strength premise remains conditional. |
+| RH | Every actual nontrivial zeta zero has real part `1/2`. | The 21 November snapshot had no checked RH endpoint. For the subsequent formal checks and manual admission status, see [current state](CURRENT_STATE.md). A theorem with an explicit RH-strength premise remains conditional. |
 | `rho` | An element of the repository's actual nontrivial-zeta-zero carrier. | A synthetic off-line atom is a control, not such an element. |
 | `lambda = rho - 1/2` | The shifted complex coordinate used by causal Laplace obstructions. | Distinct from a real spectral shift also named `lam` in finite resolvent theorems. |
 | `kappa = rho(1-rho)` | The spectral coordinate used by zero profiles and sampling. | It is not the shifted coordinate `lambda`; off-line applications retain their nonreal-domain conditions. |

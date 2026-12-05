@@ -1,7 +1,7 @@
 # OPICA Round 6 — constraints on the signed Step 4 response
 
 This is the final finite-arithmetic package included in the
-[21 November snapshot](../../../../docs/CURRENT_STATE.md). The
+[21 November snapshot](../../../../docs/RESEARCH_ARCHIVE_2026-11-21.md). The
 [result crosswalk](../../../../docs/RESULTS_AND_FORMALIZATION.md),
 [reuse catalogue](../../../../docs/REUSABLE_COMPONENTS.md) and
 [worked examples](../../../../docs/EXAMPLES.md) provide shorter entry paths.

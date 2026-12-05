@@ -1,84 +1,27 @@
 # Zeta23 / RHRC
 
-## A Riemann Hypothesis proof checked by Lean and Nanoda
+## Referee edition and formal verification
 
-This repository contains a formal proof of Mathlib's exact
-`RiemannHypothesis` statement. The proof combines Zeta23's native spectral
-construction (Steps 1–3) with credited external arithmetic for Step 4.
-Stock Lean accepted the proof, including a fresh replay of its dependency
-chain. The separate Nanoda checker accepted the same submitted solution. The
-checks ran on revision `75c200a9`. The proof source is on `main`. Independent
-human mathematical review and formal project admission remain pending.
+The 4 December 2026 referee edition of *Canonical Weil Forms and Arithmetic Rate Transfer* presents spectral and displacement deductions from a common fixed-modulus arithmetic estimate. The [journal, companion, formal supplement and five-page overview](papers/2026-12-04/master/README.md) are available together. The [40-paper editorial release](papers/2026-12-04/README.md) records the earlier papers and their corrections. Both entered `main` on [5 December](https://github.com/HMarcusWH/zeta-23-lean/pull/338).
 
-- [Terminal Lean proof](Zeta23/RHReference/CompactEnergyAdapter.lean)
-- [Pinned verification and reproduction instructions](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/verification/opica-strict-step4/README.md#reproduction)
-- [Lean, Nanoda, and review packet workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728)
-- [Review packet](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728/artifacts/15236109332)
-
-The repository also contains finite detectors, exact spectral and arithmetic
-identities, causal approximation tools, conditional criteria, counterexamples,
-and a formal research framework. Many of these results can be used independently.
+On 1 December, stock Lean and Nanoda accepted both native endpoint declarations of Mathlib’s `RiemannHypothesis` on the verification stage for commit `4af99494`. The workflow recorded **formal validation PASS** and **project admission PENDING**. Independent mathematical review of the companion’s geometric argument remains open. The correspondence report identifies the use of Lean or conventional reasoning for all 842 numbered entries in the journal and companion. [Verification run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) · [Correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) · [Publication readiness](papers/2026-12-04/master/Publication_Readiness.md)
 
 ## Integrated terminal routes
 
-The November 29 integration preserves the checked compact/Perron proof and adds
-two native literal-window compositions. The exact source terminals are:
-
-| Route | Source | Handoff and receipt boundary |
+| Route | Source | Arithmetic handoff and evidence |
 | --- | --- | --- |
-| I — compact/Perron | [CompactEnergyAdapter](Zeta23/RHReference/CompactEnergyAdapter.lean) | Stock Lean and Nanoda receipts at `75c200a9`; distinct compact repairs and fresh qualification remain revision-bound. |
-| II — native spectral | [NativeDirectWindowAdapter](Zeta23/RHReference/NativeDirectWindowAdapter.lean) | Shared native literal windows, C1 and the actual generated parity pair; full dedicated qualification pending. |
-| III — native displacement | [NativeDirectDisplacementAdapter](Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) | The same native window supplier with a quantitative displacement consumer; full dedicated qualification pending. |
-| D3 — weighted benchmark | [NativeWeightedDisplacementAdapter](Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean) | Separate weighted-energy comparison; not a receipt for II or III. |
+| I — compact/Perron | [CompactEnergyAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/Zeta23/RHReference/CompactEnergyAdapter.lean) | Fixed-strip estimate and Perron transfer to the spectral contradiction. [27 November Lean and Nanoda checks](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) at `75c200a9`. |
+| II — native spectral | [NativeDirectWindowAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectWindowAdapter.lean) | Complete literal windows feed C1 and the generated even/odd pair. [1 December checks](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) at `4af99494`. |
+| III — native displacement | [NativeDirectDisplacementAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) | The same windows bound energy growth from zero displacement. [1 December checks](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) at `4af99494`. |
+| D3 — weighted benchmark | [NativeWeightedDisplacementAdapter](Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean) | Separate weighted-energy comparison. The December terminal receipts cover II and III. |
 
-The two native terminals have distinct consumers but share
-[the supplier](Zeta23/RHReference/NativeDirect/WindowSupply.lean) and credited
-arithmetic inputs. They must not be described as fully independent proofs.
-The older TopG/VWin direct-window and direct-displacement candidates below are
-retained as separate source/verification profiles. Papers XXXIV and XXXV extend
-the method to general moments and windows; see the
-[generalized statement map](docs/master-paper-generalizations.md).
-[The November 29 paper archive](papers/2026-11-29/README.md) contains six revised
-and new manuscripts. The final consolidated manuscripts are not yet included.
-Formal claim admission and independent human review remain OPEN.
-
-## Historical direct arithmetic-window candidate
-
-A new [direct-window route](docs/direct-arithmetic-window.md) extracts complete
-cofinal arithmetic windows from the original Alpöge development before its
-zero-exclusion consumer. It feeds those windows into the native literal energy,
-C1, and the actual generated even/odd trial contradiction. The implementation
-and its [separate verification workflow](verification/direct-arithmetic-window/README.md)
-are under validation; this new terminal has no completed independent-checker
-receipt yet. The checked compact/Perron route and its receipts above retain
-their existing scope.
-
-## Historical direct displacement candidate
-
-The [direct displacement route](docs/direct-displacement.md) adds a second
-consumer of those same arithmetic windows. Their energy upper bound directly
-contradicts the eventual energy growth forced by positive maximal zero
-displacement. Its conditional closure and unconditional adapter have their own
-[verification profile](verification/direct-displacement/README.md); complete
-acceptance requires a fresh receipt for that route. The finite constructions
-and both existing spectral terminal declarations remain available.
-
-| Route | Arithmetic handoff | Terminal consumer | Verification scope |
-| --- | --- | --- | --- |
-| Compact/Perron spectral | Credited fixed-strip estimate, followed by Perron | C1 and the generated pair | Existing receipt at `75c200a9` |
-| Direct-window spectral | Complete cofinal windows for literal `G` | C1 and the generated pair | Separate direct-window candidate |
-| Direct displacement | The same complete cofinal windows | Eventual energy-growth contradiction | New direct-displacement candidate |
-
-The shorter closing deduction does not itself reduce the large original
-arithmetic supplier's import closure or establish an independent arithmetic
-proof. Proof dependencies, build size, and export resources are checked
-separately.
+Routes II and III share [the window supplier](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirect/WindowSupply.lean) and credited arithmetic inputs. The earlier TopG/VWin candidates have separate [direct-window](docs/direct-arithmetic-window.md) and [direct-displacement](docs/direct-displacement.md) verification profiles. Papers XXXIV and XXXV develop general moment and window results. [29 November manuscripts](papers/2026-11-29/README.md) · [Generalized statement map](docs/master-paper-generalizations.md)
 
 ## Choose a reading route
 
 | I want to… | Start here | Continue with |
 | --- | --- | --- |
-| Inspect the checked RH proof | [Terminal theorem](Zeta23/RHReference/CompactEnergyAdapter.lean) | [Native spectral handoff](Zeta23/RHReference/Step123MomentHandoff.lean), [Step 4 composition](Zeta23/RHReference/CompactEnergyClosure.lean) |
+| Inspect the two journal deductions | [Referee edition](papers/2026-12-04/master/README.md) | [842-entry statement map](papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv), [formal sources and receipts](#integrated-terminal-routes) |
 | Understand what the RH attempt built | [Project guide](docs/PROJECT_GUIDE.md) | [Mathematical glossary](docs/MATHEMATICAL_GLOSSARY.md), [paper/result map](docs/RESULTS_AND_FORMALIZATION.md) |
 | Inspect the consolidated source and historical checkpoints | [Current state](docs/CURRENT_STATE.md) | [Final arithmetic routes](research/RHRC/integration/opica_round6/README.md), [earlier closure alternatives](research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json) |
 | Reuse a theorem or technique | [Reusable components](docs/REUSABLE_COMPONENTS.md) | [Worked examples](docs/EXAMPLES.md), [reproduction recipes](docs/REPRODUCIBILITY.md) |
@@ -107,6 +50,7 @@ preserve its statements, provenance and attribution.
 | Rounds 2–4 | Causal Gram/filter certificates, common-aperture parity negativity, newborn witnesses, signed spectral/source budgets and conditional closure consumers | [Package index](research/RHRC/integration/README.md), [Round 4](research/RHRC/integration/opica_round4/README.md) |
 | Arithmetic frontier and Round 5 | Moment-slice bounds, zero-strip rate equivalences, exact finite certificates and a parity-moment exact sequence | [Frontier guide](research/RHRC/integration/opica_round4/arithmetic_frontier/README.md), [parity bridge](Zeta23/OPICARound5/ParityMomentBridge.lean) |
 | Round 6 finite arithmetic | Native signed cells, prime-factor paths, survivor and partner accounting, parity-deficit products and finite stopping trees | [Round 6 guide](research/RHRC/integration/opica_round6/README.md), [finite source](Zeta23/OPICARound6/PrimeFactorPaths) |
+| Round 7 proof-chain research | Compression targets, independent consumers and bounded searches | [Round 7 research profile](research/RHRC/integration/opica_round7_unified_compression/README.md), [minimum sufficient mathematics](research/RHRC/integration/opica_round7_minimum_sufficient/README.md) |
 | Research infrastructure | Source-bound evidence, bounded proof composition, independent consumers, finite-menu selection and dependency/constraint graphs | [Framework guide](docs/FRAMEWORKS.md), [repository map](docs/REPOSITORY_MAP.md) |
 
 Package numbers are development layers. They are not the four mathematical
@@ -122,9 +66,9 @@ with a hypothetical actual zero away from that line and tracks what it forces.
 | **1. Fingerprint** | Produce a sign-sensitive obstruction while retaining source and multiplicity. | Detection does not exclude the zero. |
 | **2. No-hide** | Show that suitable canonical finite detectors must reveal the obstruction. | Existence of a negative witness does not establish positivity of all detectors. |
 | **3. Synchronized tracking** | Carry the same source lineage through finite, spectral, Fourier, arithmetic and causal descriptions. | An exact identity or transport does not supply an independent upper bound. |
-| **4. Contradiction** | Apply a credited fixed-strip zero-free estimate. A Perron transfer turns it into a ramp-energy upper bound. The native comparison gives bounds contradicted by the original even and odd witnesses. | The checked proof uses the supplied arithmetic. |
+| **4. Contradiction** | In the referee edition the shared arithmetic estimate bounds the full prime-power windows. Route II uses the even/odd spectral contradiction. Route III compares the bound with the growth forced by positive zero displacement. | Both deductions use the same arithmetic input. |
 
-The proof uses [`principal_fixed_strip`](Zeta23Arithmetic/NativePrincipal.lean)
+The compact/Perron route (I) uses [`principal_fixed_strip`](Zeta23Arithmetic/NativePrincipal.lean)
 at one threshold. The fully quantified arithmetic theorem is equivalent to RH.
 The [arithmetic port notice](Zeta23Arithmetic/PORT_NOTICE.md) credits the
 upstream work of Levent Alpöge with Claude and Anthropic.
@@ -171,8 +115,8 @@ explains how source, contracts, evidence and narrative relate.
 
 ## Build, reproduce and cite
 
-Reproduce the terminal proof with the
-[pinned strict instructions](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/verification/opica-strict-step4/README.md#reproduction).
+The [native verification workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/.github/workflows/native-three-proof-review.yml) specifies the source staging and checks for II and III. For I, use the
+[pinned compact/Perron instructions](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/verification/opica-strict-step4/README.md#reproduction).
 They reconstruct the checked Lean 4.35.0 and Mathlib source tree.
 
 The default `lake build` follows the inherited [Zeta23 root](Zeta23.lean); it does
@@ -183,22 +127,18 @@ finite replay or full governed acceptance. Compiler/package pins live in
 Historical replay, source-inventory checks and fresh proof checks have distinct
 roles.
 
-The [paper index](papers/README.md) and
-[manifest](papers/MANIFEST_2026-11-21.json) retain the original PDF identities and
-hashes. Cite a particular result with its paper version or source commit, and
-retain upstream attribution when using inherited work. See [CITATION.cff](CITATION.cff)
-and the [archive overview](docs/RESEARCH_ARCHIVE_2026-11-21.md).
+The [paper index](papers/README.md) links each edition. The [referee volume manifest](papers/2026-12-04/master/MANIFEST.json) identifies the four PDFs, and the [40-paper manifest](papers/2026-12-04/MANIFEST.json) pairs the original and editorial hashes. Cite the edition or formal source commit actually used and retain upstream attribution. [Repository citation](CITATION.cff) · [21 November archive overview](docs/RESEARCH_ARCHIVE_2026-11-21.md)
 
 ## Historical records
 
-The [November 21 research snapshot](docs/CURRENT_STATE.md) records how the
+The [November 21 research snapshot](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9) records how the
 programme stood at archive commit `7597acd`. The
-[original manuscripts](papers/README.md) preserve the written research.
+[original manuscripts](papers/README.md#all-pdfs-in-this-snapshot) preserve the written research.
 
 [FORK_NOTES.md](FORK_NOTES.md), [AUDIT.md](AUDIT.md), dated handovers and old
 research deltas preserve how the programme developed. Their former “current”
 labels describe those checkpoints. The preserved block below is a historical
-Control-v2 receipt; the [21 November overview](docs/CURRENT_STATE.md) is the
+Control-v2 receipt; the [21 November overview](docs/RESEARCH_ARCHIVE_2026-11-21.md) is the
 human entry point for this archive.
 
 <details>

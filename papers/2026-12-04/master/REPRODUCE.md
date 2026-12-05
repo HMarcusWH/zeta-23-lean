@@ -1,6 +1,6 @@
 # Reproducing the publication layout
 
-Use a fresh working copy of the extracted source package. Run the helper from the directory containing the publication build script.
+Extract the [editable source ZIP](Canonical_Weil_Editable_Source.zip) into a new directory. Run the helper at the root of that extraction, alongside `build_publication.py` and `source/`.
 
 ```sh
 python3 reproduce_publication.py .

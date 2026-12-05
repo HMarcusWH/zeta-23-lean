@@ -5,17 +5,20 @@ for repository-wide routing. Read the [agent guide](../../docs/AGENT_GUIDE.md)
 before edits and the [repository map](../../docs/REPOSITORY_MAP.md) for graphs.
 This repository's RH attempt, Step 4 and independent closing premises remain OPEN.
 
-The human reader map covers the final arithmetic frontier and Rounds 5–6, as
-well as the [paper/result crosswalk](../../docs/RESULTS_AND_FORMALIZATION.md) and
-[reusable components](../../docs/REUSABLE_COMPONENTS.md). A statement's
+For the published deductions, consult the
+[4 December manuscript-to-Lean correspondence report](../../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
+and its [statement map](../../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv).
+The [result crosswalk](../../docs/RESULTS_AND_FORMALIZATION.md) and
+[reusable components](../../docs/REUSABLE_COMPONENTS.md) also cover earlier work. A statement's
 mathematical role and its verification status are separate: an implication can
 be proved while its antecedent remains open. The exact declaration, assumptions
 and evidence checkpoint take precedence over a page-level label.
 
-Current source inspection enters through the
-[integrated source validator](integration/documentation_combined/merge_all_scope.py)
-and its explicit maintenance successor. It authenticates the #330 proof-stack
-merge, #331 archive, sealed maintenance delta and the allowed generated products.
+The [integrated source validator](integration/documentation_combined/merge_all_scope.py)
+and its successors authenticate specified source trees, starting with the #330
+proof-stack merge. A validator's receipt identifies the exact tree and allowed
+changes. For the referee edition, use the publication revision and checker-stage
+comparison in the correspondence report above.
 The [21 November documentation successor](integration/documentation_2026_11_21/README.md)
 remains historical. Original policies, historical renderer blocks, AGENTS tail,
 matching historical compiler shards and frozen products are preserved.
@@ -41,7 +44,8 @@ not competing routing instructions. Keep renderer bytes and protected sources
 unchanged; update the named navigation documents through the exact successor
 policy and normal review. See [reproducibility](../../docs/REPRODUCIBILITY.md)
 for the distinction between source review, finite replay, compiler checks and
-production acceptance.
+production acceptance. The [October validation protocol](VALIDATION_PROTOCOL.md)
+records the earlier OPICA follow-up at PR #294.
 
 <details>
 <summary>Historical Control-v2 snapshot: frozen PR #287 scope</summary>

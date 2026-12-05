@@ -1,11 +1,12 @@
 # Results, manuscripts and formalization
 
+## Referee edition and corrected research papers
+
+The [4 December referee edition](../papers/2026-12-04/master/README.md) has an entry-by-entry [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) for the journal and companion. Its [correspondence report](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) follows the arithmetic estimate to the two native endpoints checked on 1 December. For the forty revised or reissued research papers, the [release index](../papers/2026-12-04/README.md) explains the corrections. The historical A01–A43 entries below link both editions wherever the [manifest](../papers/2026-12-04/MANIFEST.json) identifies a successor. Their original theorem locators refer to the cited November copies.
+
 ## November 29 terminal and generalized paper crosswalk
 
-Read [current state](CURRENT_STATE.md) before interpreting the older A01–A43
-map. The new [six-PDF archive](../papers/2026-11-29/README.md) is not a peer-review
-certificate. The following links locate representative source contracts;
-they are not a claim that every manuscript line is formalized.
+The [six-paper archive](../papers/2026-11-29/README.md) contains Papers XXX–XXXV. The following source links identify representative formal statements.
 
 | Paper | Source entry points |
 | --- | --- |
@@ -17,10 +18,10 @@ they are not a claim that every manuscript line is formalized.
 | XXXV | [ExponentialAutocorrelation](../Zeta23/OPICATerminal/Analytic/LiteralRampBound/ExponentialAutocorrelation.lean), [GeneralizedLiteralRateTransfer](../Zeta23/RHReference/NativeDirect/GeneralizedLiteralRateTransfer.lean), [GeneralizedWindowSupply](../Zeta23/RHReference/NativeDirect/GeneralizedWindowSupply.lean) |
 
 The [full generalized source map](master-paper-generalizations.md) identifies
-expected types and verification inventory. The two new terminal compositions
-share their literal-window supplier; neither is qualified merely by being
-present in the merged tree. The earlier strict Lean/Nanoda evidence remains
-bound to its checked revision. RH admission remains OPEN.
+expected types and verification inventory. The [1 December workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003)
+qualified the native spectral and displacement endpoints, which share their
+literal-window supplier. The [current-state table](CURRENT_STATE.md) identifies the
+separate strict receipt and manual project-admission status.
 
 ## Historical November 21 crosswalk
 
@@ -75,7 +76,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A43
 
-**[Explicit Gram witnesses](../papers/2026-11-21/Explicit_Gram_Witnesses_Off_Critical_Pair_Blocks_2026-08-25_v1_2_PROOFREAD.pdf).** For a positive signed pair block and two real vectors with nonzero Gram determinant, a denominator-free transverse vector has exactly negative energy.
+**[Explicit Gram witnesses](../papers/2026-11-21/Explicit_Gram_Witnesses_Off_Critical_Pair_Blocks_2026-08-25_v1_2_PROOFREAD.pdf).** For a positive signed pair block and two real vectors with nonzero Gram determinant, a denominator-free transverse vector has exactly negative energy. [4 December edition](../papers/2026-12-04/02-Explicit_Gram_Witnesses_for_Off_Critical_Pair_Blocks_in_Finite_Weil_Quadratic_Forms.pdf)
 
 **Representative source:** [`dotProduct_pairBlock_orthoWitness`](../Zeta23/ExceptionalZero/ProbeGramNegativity.lean) in namespace `Zeta23.ExceptionalZero`.
 
@@ -89,7 +90,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A39
 
-**[Complete two-translate detectors](../papers/2026-11-21/Complete_Two_Translate_Detectors_Theorem_Core_v0_3_PROOFREAD.pdf).** Every hypothetical off-critical zero eventually produces determinant failures along the explicit countable radius bank, with the aperture allowed to depend on its index.
+**[Complete two-translate detectors](../papers/2026-11-21/Complete_Two_Translate_Detectors_Theorem_Core_v0_3_PROOFREAD.pdf).** Every hypothetical off-critical zero eventually produces determinant failures along the explicit countable radius bank, with the aperture allowed to depend on its index. [4 December edition](../papers/2026-12-04/01-Complete_Two_Translate_Detectors_for_Off_Critical_Zeros_in_Weil_s_Quadratic_Form_Theorem_Core.pdf)
 
 **Representative source:** [`eventually_canonicalRadiusSequence_negativeDeterminant_of_offLine_zero`](../Zeta23/ExceptionalZero/TwoTranslateCountableCriterion.lean) in namespace `Zeta23.ExceptionalZero`.
 
@@ -103,7 +104,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A42
 
-**[Scalar-defect reduction](../papers/2026-11-21/Scalar_Defect_Reduction_Finite_Weil_CCM_Dictionaries_2026-08-30_v0_1_PROOFREAD.pdf).** Agreement on the specified smooth core and diagonal rigidity reduce the finite dictionary discrepancy to the scalar tent defect times the all-ones matrix.
+**[Scalar-defect reduction](../papers/2026-11-21/Scalar_Defect_Reduction_Finite_Weil_CCM_Dictionaries_2026-08-30_v0_1_PROOFREAD.pdf).** Agreement on the specified smooth core and diagonal rigidity reduce the finite dictionary discrepancy to the scalar tent defect times the all-ones matrix. [4 December edition](../papers/2026-12-04/04-A_Scalar_Defect_Reduction_for_Finite_Weil_CCM_Dictionaries.pdf)
 
 **Representative source:** [`zeroSideDiscrepancy_eq_tentDefect_smul_ones`](../Zeta23/CCM/DictionaryZeroSideTentDefect.lean) in namespace `Zeta23.CCM`.
 
@@ -117,7 +118,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A41
 
-**[Exact normalization reconciliation](../papers/2026-11-21/Exact_Normalization_Reconciliation_Finite_Weil_CCM_2026-08-31_v0_1_PROOFREAD.pdf).** The direct-source canonical matrix differs from the literal later printed normalization by the specified scalar identity correction.
+**[Exact normalization reconciliation](../papers/2026-11-21/Exact_Normalization_Reconciliation_Finite_Weil_CCM_2026-08-31_v0_1_PROOFREAD.pdf).** The direct-source canonical matrix differs from the literal later printed normalization by the specified scalar identity correction. [4 December edition](../papers/2026-12-04/03-Exact_Normalization_Reconciliation_in_the_Finite_Weil_CCM_Matrix.pdf)
 
 **Representative source:** [`canonicalSourceMatrix_eq_legacyPrintedMatrix_add_correction`](../Zeta23/CCM/SourceNormalizationRepair.lean) in namespace `Zeta23.CCM`.
 
@@ -131,7 +132,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A40
 
-**[Persistent finite detection](../papers/2026-11-21/Persistent_Finite_Detection_Off_Critical_Zeros_Weil_CCM_2026-09-03_v0_2.pdf).** A hypothetical off-critical zero forces a nonzero boundary-flat finite vector with negative canonical energy; centered extension preserves its value.
+**[Persistent finite detection](../papers/2026-11-21/Persistent_Finite_Detection_Off_Critical_Zeros_Weil_CCM_2026-09-03_v0_2.pdf).** A hypothetical off-critical zero forces a nonzero boundary-flat finite vector with negative canonical energy; centered extension preserves its value. [4 December edition](../papers/2026-12-04/07-Persistent_Finite_Detection_of_Off_Critical_Zeros_in_the_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`exists_boundaryFlat_negativeCanonicalSourceQuadraticForm_of_offLine_zero`](../Zeta23/ExceptionalZero/FiniteNegativeObstruction.lean) in namespace `Zeta23.ExceptionalZero`.
 
@@ -147,7 +148,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A38
 
-**[First-bad cubic rigidity](../papers/2026-11-21/First_Bad_Cubic_Rigidity_Weil_CCM_2026-09-08_v0_2.pdf).** At the actual globally first bad cutoff, a one-dimensional intrinsic shell carries the obstruction and an exact cubic secular equation characterizes its negative eigenvalue.
+**[First-bad cubic rigidity](../papers/2026-11-21/First_Bad_Cubic_Rigidity_Weil_CCM_2026-09-08_v0_2.pdf).** At the actual globally first bad cutoff, a one-dimensional intrinsic shell carries the obstruction and an exact cubic secular equation characterizes its negative eigenvalue. [4 December edition](../papers/2026-12-04/05-First_Bad_Cubic_Rigidity_and_Source_Explicit_Cross_Parity_Secular_Transfer_in_the_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`cubicSecularScalar_eq_zero_iff_exists_eigenmode`](../Zeta23/CCM/CubicSecularEquation.lean) in namespace `Zeta23.CCM`.
 
@@ -161,7 +162,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A37
 
-**[Zero-shift source rigidity](../papers/2026-11-21/Zero_Shift_Source_Rigidity_Weil_CCM_2026-09-10_v0_3.pdf).** With the stated zero-shift preimages, the cross-parity coefficient times the production source vanishes on every even predecessor-kernel vector.
+**[Zero-shift source rigidity](../papers/2026-11-21/Zero_Shift_Source_Rigidity_Weil_CCM_2026-09-10_v0_3.pdf).** With the stated zero-shift preimages, the cross-parity coefficient times the production source vanishes on every even predecessor-kernel vector. [4 December edition](../papers/2026-12-04/08-Zero_Shift_Source_Rigidity_and_Kernel_Annihilation_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`crossParityZeroShiftGamma_mul_explicitSource_eq_zero_on_evenKernel`](../Zeta23/CCM/ZeroShiftCrossParityTransfer.lean) in namespace `Zeta23.CCM`.
 
@@ -175,7 +176,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A36
 
-**[Log-cover determinant rigidity](../papers/2026-11-21/Log_Cover_Determinant_Rigidity_Weil_CCM_2026-09-12_v0_6.pdf).** Within a fixed prime-cutoff cell, dense predecessor regularity and retained first-bad ancestry produce a regular negative-energy certificate.
+**[Log-cover determinant rigidity](../papers/2026-11-21/Log_Cover_Determinant_Rigidity_Weil_CCM_2026-09-12_v0_6.pdf).** Within a fixed prime-cutoff cell, dense predecessor regularity and retained first-bad ancestry produce a regular negative-energy certificate. [4 December edition](../papers/2026-12-04/06-Log_Cover_Determinant_Rigidity_and_Regular_First_Bad_Negative_Energy_in_the_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`exists_regular_cellMinimal_negativeCanonicalEnergyCertificate`](../Zeta23/CCM/RegularFirstBadCanonicalEnergy.lean) in namespace `Zeta23.CCM`.
 
@@ -189,7 +190,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A35
 
-**[Moment-jet rigidity](../papers/2026-11-21/Moment_Jet_Rigidity_Weil_CCM_2026-09-19_v0_2.pdf).** Vanishing lower centered moments determines the first surviving odd endpoint jet of the exact source energy.
+**[Moment-jet rigidity](../papers/2026-11-21/Moment_Jet_Rigidity_Weil_CCM_2026-09-19_v0_2.pdf).** Vanishing lower centered moments determines the first surviving odd endpoint jet of the exact source energy. [4 December edition](../papers/2026-12-04/10-Moment_Jet_Rigidity_and_Exact_Riesz_Boundary_Recurrences_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`iteratedDeriv_odd_sourceAtomRealEnergy_eq_moment_normSq_of_prefix`](../Zeta23/CCM/CanonicalSourceMomentJets.lean) in namespace `Zeta23.CCM`.
 
@@ -203,7 +204,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A34
 
-**[Cross-parity source-secular rigidity](../papers/2026-11-21/Cross_Parity_Source_Secular_Rigidity_Weil_CCM_2026-09-19_v0_2.pdf).** At a retained even negative root with the specified odd-good hypotheses, the completed odd secular response retains the full source and shifted resolvent cost.
+**[Cross-parity source-secular rigidity](../papers/2026-11-21/Cross_Parity_Source_Secular_Rigidity_Weil_CCM_2026-09-19_v0_2.pdf).** At a retained even negative root with the specified odd-good hypotheses, the completed odd secular response retains the full source and shifted resolvent cost. [4 December edition](../papers/2026-12-04/09-Cross_Parity_Source_Secular_Rigidity_at_a_First_Bad_Finite_Weil_State.pdf)
 
 **Representative source:** [`star_cubicSecularScalar_odd_mul_shellInner_eq_source_completion_of_even_root`](../Zeta23/CCM/CrossParitySecularCompletion.lean) in namespace `Zeta23.CCM`.
 
@@ -217,7 +218,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A33
 
-**[One-coefficient cross-parity rigidity](../papers/2026-11-21/One_Coefficient_Cross_Parity_Rigidity_Weil_CCM_2026-09-23_FINAL.pdf).** The two cubic correction directions are collinear, forcing the exact affine relation between the transfer coefficients.
+**[One-coefficient cross-parity rigidity](../papers/2026-11-21/One_Coefficient_Cross_Parity_Rigidity_Weil_CCM_2026-09-23_FINAL.pdf).** The two cubic correction directions are collinear, forcing the exact affine relation between the transfer coefficients. [4 December edition](../papers/2026-12-04/11-One_Coefficient_Cross_Parity_Rigidity_and_Resolvent_Source_Coupling_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`six_mul_crossParitySecularGamma_add_index_mul_alpha`](../Zeta23/CCM/CrossParitySecularCorrectionCollapse.lean) in namespace `Zeta23.CCM`.
 
@@ -231,7 +232,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A29
 
-**[Retained real Gamma escape](../papers/2026-11-21/Retained_Real_Cross_Parity_Gamma_Escape_Weil_CCM_2026-09-24_v0_2_PROOFREAD.pdf).** On the selected-even/odd-good branch, a negative real transfer coefficient forces escape beyond the canonical shell-radius barrier.
+**[Retained real Gamma escape](../papers/2026-11-21/Retained_Real_Cross_Parity_Gamma_Escape_Weil_CCM_2026-09-24_v0_2_PROOFREAD.pdf).** On the selected-even/odd-good branch, a negative real transfer coefficient forces escape beyond the canonical shell-radius barrier. [4 December edition](../papers/2026-12-04/12-Retained_Real_Cross_Parity_Geometry_and_Gamma_Escape_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`RegularCellMinimalNegativeEnergyCertificate.retainedGamma_neg_implies_shellCenter_sq_lt_sharpRadius`](../Zeta23/CCM/RegularFirstBadGammaObstruction.lean) in namespace `Zeta23.CCM`.
 
@@ -245,7 +246,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A32
 
-**[True-ground source arithmetic](../papers/2026-11-21/True_Ground_Source_Arithmetic_Rigidity_Weil_CCM_2026-09-26_v0_2_PROOFREAD.pdf).** The prime-remainder energy is the exact weighted integral for the same true-ground residual state, rather than a separately chosen vector.
+**[True-ground source arithmetic](../papers/2026-11-21/True_Ground_Source_Arithmetic_Rigidity_Weil_CCM_2026-09-26_v0_2_PROOFREAD.pdf).** The prime-remainder energy is the exact weighted integral for the same true-ground residual state, rather than a separately chosen vector. [4 December edition](../papers/2026-12-04/13-True_Ground_Source_Arithmetic_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`GlobalBottomResidualState.primeRemainderEnergy_eq_weight_integral`](../Zeta23/CCM/GlobalParityBottomPrimeWeight.lean) in namespace `Zeta23.CCM`.
 
@@ -259,7 +260,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A30
 
-**[Fixed-dimension ground contact](../papers/2026-11-21/Fixed_Dimension_Ground_Contact_Weil_CCM_2026-09-30_v0_2_PROOFREAD.pdf).** A hypothetical off-critical zero forces one finite dimension with a positive small-aperture ground and a negative later ground.
+**[Fixed-dimension ground contact](../papers/2026-11-21/Fixed_Dimension_Ground_Contact_Weil_CCM_2026-09-30_v0_2_PROOFREAD.pdf).** A hypothetical off-critical zero forces one finite dimension with a positive small-aperture ground and a negative later ground. [4 December edition](../papers/2026-12-04/15-Fixed_Dimension_Ground_Contact_Forced_by_an_Off_Critical_Zero_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`exists_fixedN_ground_sign_opposition_of_offLine_zero`](../Zeta23/ExceptionalZero/GlobalParityBottomSignOpposition.lean) in namespace `Zeta23.ExceptionalZero`.
 
@@ -273,7 +274,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A31
 
-**[Canonical first-crossing shell rigidity](../papers/2026-11-21/Canonical_First_Crossing_Shell_Rigidity_Weil_CCM_2026-10-01_v0_2_PROOFREAD.pdf).** The selected first-crossing shell has regular negative zero-shift endpoints arbitrarily close on the outgoing side.
+**[Canonical first-crossing shell rigidity](../papers/2026-11-21/Canonical_First_Crossing_Shell_Rigidity_Weil_CCM_2026-10-01_v0_2_PROOFREAD.pdf).** The selected first-crossing shell has regular negative zero-shift endpoints arbitrarily close on the outgoing side. [4 December edition](../papers/2026-12-04/14-Canonical_First_Crossing_Shell_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`CanonicalParityFirstCrossingShell.exists_arbitrarilyClose_regularZeroShiftEndpoint_neg`](../Zeta23/CCM/FirstCrossingSourceDynamics.lean) in namespace `Zeta23.CCM`.
 
@@ -287,7 +288,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A28
 
-**[Second-order prime-seam regularity](../papers/2026-11-21/Second_Order_Prime_Seam_Regularity_Weil_CCM_2026-10-09_v0_2_PROOFREAD.pdf).** The actual compressed parity family and its first derivative possess the stated real-aperture derivatives across positive logarithmic seams.
+**[Second-order prime-seam regularity](../papers/2026-11-21/Second_Order_Prime_Seam_Regularity_Weil_CCM_2026-10-09_v0_2_PROOFREAD.pdf).** The actual compressed parity family and its first derivative possess the stated real-aperture derivatives across positive logarithmic seams. [4 December edition](../papers/2026-12-04/16-Second_Order_Prime_Seam_Regularity_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`hasDerivAt_productionParityFirstJetCLM_pos`](../Zeta23/CCM/CanonicalFrozenApertureC2.lean) in namespace `Zeta23.CCM`.
 
@@ -301,7 +302,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A27
 
-**[Inherited stationarity and Schur curvature](../papers/2026-11-21/Inherited_Stationarity_Optimized_Schur_Curvature_Weil_CCM_2026-10-10_v0_3_MERGE_VERIFIED.pdf).** The inherited contact kernel has zero compressed first variation; the stationary strict-even Schur contact has vanishing optimized curvature under its hypotheses.
+**[Inherited stationarity and Schur curvature](../papers/2026-11-21/Inherited_Stationarity_Optimized_Schur_Curvature_Weil_CCM_2026-10-10_v0_3_MERGE_VERIFIED.pdf).** The inherited contact kernel has zero compressed first variation; the stationary strict-even Schur contact has vanishing optimized curvature under its hypotheses. [4 December edition](../papers/2026-12-04/17-Inherited_Stationarity_and_Optimized_Schur_Curvature_at_Canonical_Weil_CCM_First_Crossings.pdf)
 
 **Representative source:** [`GeneratedGlobalFirstCrossing.inheritedContactFirstJetRestriction_eq_zero`](../Zeta23/CCM/FirstCrossingInheritedStationarity.lean) in namespace `Zeta23.CCM`.
 
@@ -315,7 +316,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A26
 
-**[Global arithmetic derivative transport](../papers/2026-11-21/Global_Arithmetic_Derivative_Transport_Canonical_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** For every positive aperture in the specified canonical even boundary-flat family, actual moving-aperture derivatives match the full physical arithmetic evaluations, including seams.
+**[Global arithmetic derivative transport](../papers/2026-11-21/Global_Arithmetic_Derivative_Transport_Canonical_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** For every positive aperture in the specified canonical even boundary-flat family, actual moving-aperture derivatives match the full physical arithmetic evaluations, including seams. [4 December edition](../papers/2026-12-04/18-Global_Arithmetic_Derivative_Transport_and_Contact_Saturation_in_the_Canonical_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`productionContactF04DerivativeAuthority_of_pos`](../Zeta23/CCM/CanonicalGlobalF04.lean) in namespace `Zeta23.CCM`.
 
@@ -329,7 +330,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A25
 
-**[Exact parity inertia and moment filtration](../papers/2026-11-21/Exact_Parity_Inertia_Moment_Filtration_Finite_Sign_Rigidity_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** The elementary source matrix has exact even/odd inertia on the legal carriers for source coordinate 0<ω≤1/2.
+**[Exact parity inertia and moment filtration](../papers/2026-11-21/Exact_Parity_Inertia_Moment_Filtration_Finite_Sign_Rigidity_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** The elementary source matrix has exact even/odd inertia on the legal carriers for source coordinate 0<ω≤1/2. [4 December edition](../papers/2026-12-04/20-Exact_Parity_Inertia_Moment_Filtration_and_Finite_Sign_Rigidity_for_Weil_CCM_Source_Forms.pdf)
 
 **Representative source:** [`evenBoundaryFlat_source_exactInertia`](../Zeta23/CCM/CanonicalAndreiefInertia.lean) in namespace `Zeta23.CCM`.
 
@@ -345,7 +346,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A24
 
-**[Signed Fourier gaps and weighted mixing](../papers/2026-11-21/Signed_Fourier_Gap_Rigidity_Weighted_Arithmetic_Mixing_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** A real signed, locally finite Fourier-self-dual measure with the exact gap, linear variation growth and off-lattice sign conditions must vanish.
+**[Signed Fourier gaps and weighted mixing](../papers/2026-11-21/Signed_Fourier_Gap_Rigidity_Weighted_Arithmetic_Mixing_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** A real signed, locally finite Fourier-self-dual measure with the exact gap, linear variation growth and off-lattice sign conditions must vanish. [4 December edition](../papers/2026-12-04/19-Signed_Fourier_Gap_Rigidity_Negative_Mass_Budgets_and_Noncompact_Weighted_Arithmetic_Mixing.pdf)
 
 **Representative source:** [`signed_sharp_gap_separator`](../Zeta23/OPICA/SignedHeatSeparator.lean) in namespace `Zeta23.OPICA`.
 
@@ -359,7 +360,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A22
 
-**[Actual-zero co-Poisson measures](../papers/2026-11-21/Actual_Zero_CoPoisson_Measures_Self_Dual_Profiles_2026-10-24_v0_2_PROOFREAD.pdf).** A source-normalized measure at an actual nontrivial zero has the precise gap, Fourier, variation and lattice properties, including its signed off-lattice behavior.
+**[Actual-zero co-Poisson measures](../papers/2026-11-21/Actual_Zero_CoPoisson_Measures_Self_Dual_Profiles_2026-10-24_v0_2_PROOFREAD.pdf).** A source-normalized measure at an actual nontrivial zero has the precise gap, Fourier, variation and lattice properties, including its signed off-lattice behavior. [4 December edition](../papers/2026-12-04/21-Actual_Zero_Co_Poisson_Measures_Self_Dual_Profiles_and_First_Cell_Sign_Obstructions.pdf)
 
 **Representative source:** [`zero_measure_exact_properties`](../Zeta23/OPICAFollowup/RenormalizedCoPoisson.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -373,7 +374,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A23
 
-**[Near-sharp gaps and distributional escape](../papers/2026-11-21/Controlled_Near_Sharp_Fourier_Gaps_Distributional_Escape_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** Near-unit-gapped measures converge to zero on Schwartz tests under a common variation bound; a rescaled example escapes the order-zero measure class.
+**[Near-sharp gaps and distributional escape](../papers/2026-11-21/Controlled_Near_Sharp_Fourier_Gaps_Distributional_Escape_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf).** Near-unit-gapped measures converge to zero on Schwartz tests under a common variation bound; a rescaled example escapes the order-zero measure class. [4 December edition](../papers/2026-12-04/22-Controlled_Near_Sharp_Fourier_Gaps_Self_Dual_Dilation_Defects_and_Escape_from_Order_Zero_Measures.pdf)
 
 **Representative source:** [`near_gap_controlled_limit_zero`](../Zeta23/OPICAFollowup/NearGapLimits.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -387,7 +388,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A20
 
-**[Paper VII: arithmetic sawtooth and sampling](../papers/2026-11-21/Paper_VII_Arithmetic_Sawtooth_Stieltjes_Spectral_Sampling_2026-10-24_v0_2.pdf).** The actual arithmetic spectral measure gives a Stieltjes transform with the specified half-plane sign and exact native sampling identities.
+**[Paper VII: arithmetic sawtooth and sampling](../papers/2026-11-21/Paper_VII_Arithmetic_Sawtooth_Stieltjes_Spectral_Sampling_2026-10-24_v0_2.pdf).** The actual arithmetic spectral measure gives a Stieltjes transform with the specified half-plane sign and exact native sampling identities. [4 December edition](../papers/2026-12-04/24-Arithmetic_Sawtooth_Forcing_Stieltjes_Resolvents_and_Spectral_Sampling_of_Zeta_Zero_Profiles.pdf)
 
 **Representative source:** [`arithmetic_stieltjes_sign_budget`](../Zeta23/OPICAFollowup/WeightedSpectralMeasure.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -401,7 +402,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A19
 
-**[Paper VIII: nonlinear Fourier defects](../papers/2026-11-21/Paper_VIII_Nonlinear_Fourier_Duality_Defects_2026-10-24_v0_2_PROOFREAD.pdf).** For the specified self-dual plateau profile, the squared construction has an exact defect that no allowed lattice-supported order-zero correction can remove.
+**[Paper VIII: nonlinear Fourier defects](../papers/2026-11-21/Paper_VIII_Nonlinear_Fourier_Duality_Defects_2026-10-24_v0_2_PROOFREAD.pdf).** For the specified self-dual plateau profile, the squared construction has an exact defect that no allowed lattice-supported order-zero correction can remove. [4 December edition](../papers/2026-12-04/25-Nonlinear_Fourier_Duality_Defects_and_the_Failure_of_Lattice_Repair.pdf)
 
 **Representative source:** [`square_no_lattice_repair`](../Zeta23/OPICAFollowup/SquareDefect.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -415,7 +416,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A16
 
-**[Paper XI: finite quadratic non-repair](../papers/2026-11-21/Paper_XI_Finite_Quadratic_Rigidity_Lattice_NonRepair_2026-10-27_v0_2_PROOFREAD.pdf).** For an eligible finite realified block of actual profiles, self-duality of a symmetric quadratic combination forces its coefficient matrix to vanish.
+**[Paper XI: finite quadratic non-repair](../papers/2026-11-21/Paper_XI_Finite_Quadratic_Rigidity_Lattice_NonRepair_2026-10-27_v0_2_PROOFREAD.pdf).** For an eligible finite realified block of actual profiles, self-duality of a symmetric quadratic combination forces its coefficient matrix to vanish. [4 December edition](../papers/2026-12-04/28-Finite_Quadratic_Rigidity_and_Lattice_Non_Repair_for_Actual_Zeta_Zero_Profiles.pdf)
 
 **Representative source:** [`finite_quadratic_profile_selfdual_obstruction`](../Zeta23/OPICARound2/ProfileControls.lean) in namespace `Zeta23.OPICARound2`.
 
@@ -429,7 +430,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A15
 
-**[Paper XII: co-Poisson jets and sign rigidity](../papers/2026-11-21/Paper_XII_Multiplicity_Sensitive_CoPoisson_Zero_Jets_Finite_Span_Sign_Rigidity_2026-10-27_v0_2_PROOFREAD.pdf).** A fixed independent finite basis of admissible zero-jet combinations has a coefficient norm controlled by weighted off-lattice negative mass.
+**[Paper XII: co-Poisson jets and sign rigidity](../papers/2026-11-21/Paper_XII_Multiplicity_Sensitive_CoPoisson_Zero_Jets_Finite_Span_Sign_Rigidity_2026-10-27_v0_2_PROOFREAD.pdf).** A fixed independent finite basis of admissible zero-jet combinations has a coefficient norm controlled by weighted off-lattice negative mass. [4 December edition](../papers/2026-12-04/29-Multiplicity_Sensitive_Co_Poisson_Zero_Jets_Confluent_Independence_and_Quantitative_Finite_Span_Sign_Rigidity.pdf)
 
 **Representative source:** [`fixed_basis_negative_mass_budget`](../Zeta23/OPICAFollowup/FiniteSpanSeparation.lean) in namespace `Zeta23.OPICAFollowup.FiniteSpan`.
 
@@ -445,7 +446,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A21
 
-**[Corrected native source transforms](../papers/2026-11-21/Corrected_Native_Source_Transforms_Double_Exponential_Localization_Weil_OPICA_2026-10-24_v0_2_PROOFREAD.pdf).** Finite words of source transformations retain the exact meromorphic transform after the affine history correction is included.
+**[Corrected native source transforms](../papers/2026-11-21/Corrected_Native_Source_Transforms_Double_Exponential_Localization_Weil_OPICA_2026-10-24_v0_2_PROOFREAD.pdf).** Finite words of source transformations retain the exact meromorphic transform after the affine history correction is included. [4 December edition](../papers/2026-12-04/23-Corrected_Native_Source_Transforms_Double_Exponential_Localization_and_Logarithmic_Window_Arithmetic_Observation.pdf)
 
 **Representative source:** [`nativeWord_corrected_transform`](../Zeta23/OPICAFollowup/NativeTransformationWords.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -459,7 +460,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A18
 
-**[Paper IX: multiplicity-sensitive residual memory](../papers/2026-11-21/Paper_IX_Multiplicity_Sensitive_Native_Residual_Terminal_Memory_2026-10-24_v0_2_PROOFREAD.pdf).** An actual right-of-line zero with its multiplicity forces exponential terminal memory for the unchanged native prime field, via a Laguerre residual pairing.
+**[Paper IX: multiplicity-sensitive residual memory](../papers/2026-11-21/Paper_IX_Multiplicity_Sensitive_Native_Residual_Terminal_Memory_2026-10-24_v0_2_PROOFREAD.pdf).** An actual right-of-line zero with its multiplicity forces exponential terminal memory for the unchanged native prime field, via a Laguerre residual pairing. [4 December edition](../papers/2026-12-04/26-Multiplicity_Sensitive_Native_Residual_Bounds_and_Terminal_Memory_Costs.pdf)
 
 **Representative source:** [`native_terminal_memory_lower`](../Zeta23/OPICAFollowup/MultiplicityTail.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -473,7 +474,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A17
 
-**[Paper X: exact logarithmic-window rates](../papers/2026-11-21/Paper_X_Exact_Native_Logarithmic_Window_Rates_2026-10-27_v0_2_PROOFREAD.pdf).** For the fixed source order and logarithmic window with C>1, the positive logarithmic energy rate equals Θ, the supremum of horizontal zero displacements.
+**[Paper X: exact logarithmic-window rates](../papers/2026-11-21/Paper_X_Exact_Native_Logarithmic_Window_Rates_2026-10-27_v0_2_PROOFREAD.pdf).** For the fixed source order and logarithmic window with C>1, the positive logarithmic energy rate equals Θ, the supremum of horizontal zero displacements. [4 December edition](../papers/2026-12-04/27-Exact_Logarithmic_Window_Energy_Growth_of_Native_Arithmetic_Fields.pdf)
 
 **Representative source:** [`native_fixed_source_window_rate`](../Zeta23/OPICAFollowup/NativeWindowRate.lean) in namespace `Zeta23.OPICAFollowup`.
 
@@ -487,7 +488,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A14
 
-**[Paper XIII: native causal probes and finite Grams](../papers/2026-11-21/Paper_XIII_Native_Causal_Probes_Finite_Gram_Certified_Regional_Exclusion_2026-10-27_v0_2_PROOFREAD.pdf).** The exact finite native Gram system gives Schur/determinant formulas for optimal projection error and a conditional regional-exclusion interface.
+**[Paper XIII: native causal probes and finite Grams](../papers/2026-11-21/Paper_XIII_Native_Causal_Probes_Finite_Gram_Certified_Regional_Exclusion_2026-10-27_v0_2_PROOFREAD.pdf).** The exact finite native Gram system gives Schur/determinant formulas for optimal projection error and a conditional regional-exclusion interface. [4 December edition](../papers/2026-12-04/30-Native_Causal_Probes_Finite_Gram_Geometry_and_Certified_Regional_Zeta_Zero_Exclusion.pdf)
 
 **Representative source:** [`probe_schur_error`](../Zeta23/OPICARound2/ProbeGram.lean) in namespace `Zeta23.OPICARound2`.
 
@@ -501,7 +502,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A13
 
-**[Paper XIV: critical-boundary input cost](../papers/2026-11-21/Paper_XIV_Critical_Boundary_Multiplicity_Source_Visibility_Causal_Zeta_2026-10-27_v0_2_PROOFREAD.pdf).** At a critical-line zero with source order k smaller than zero multiplicity m, the exact operator has a quantitative residual-versus-input lower cost.
+**[Paper XIV: critical-boundary input cost](../papers/2026-11-21/Paper_XIV_Critical_Boundary_Multiplicity_Source_Visibility_Causal_Zeta_2026-10-27_v0_2_PROOFREAD.pdf).** At a critical-line zero with source order k smaller than zero multiplicity m, the exact operator has a quantitative residual-versus-input lower cost. [4 December edition](../papers/2026-12-04/31-Critical_Boundary_Multiplicity_and_Source_Visibility_Costs_in_a_Fixed_Causal_Zeta_Approximation_Problem.pdf)
 
 **Representative source:** [`native_probe_boundary_power_cost`](../Zeta23/OPICARound2/TruncationControls.lean) in namespace `Zeta23.OPICARound2`.
 
@@ -515,7 +516,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A12
 
-**[Paper XV: fixed-filter four-column certificate](../papers/2026-11-21/Paper_XV_Fixed_Causal_Filter_Four_Column_Certificate_v0_2_PROOFREAD.pdf).** For the original source and four rational coefficients, a rigorous filtered residual upper bound contradicts the zero-evaluation lower bound on the stated small rectangle.
+**[Paper XV: fixed-filter four-column certificate](../papers/2026-11-21/Paper_XV_Fixed_Causal_Filter_Four_Column_Certificate_v0_2_PROOFREAD.pdf).** For the original source and four rational coefficients, a rigorous filtered residual upper bound contradicts the zero-evaluation lower bound on the stated small rectangle. [4 December edition](../papers/2026-12-04/32-A_Fixed_Causal_Zeta_Filter_and_an_Exact_Four_Column_Certificate.pdf)
 
 **Representative source:** [`filtered_four_column_region_certificate`](../Zeta23/OPICARound2/FiniteFilteredBaseline.lean) in namespace `Zeta23.OPICARound2`.
 
@@ -529,7 +530,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A11
 
-**[Paper XVI: raw/filtered separation](../papers/2026-11-21/Paper_XVI_Finite_Prefix_Rigidity_Raw_Filtered_Separation_v0_2_PROOFREAD.pdf).** The same four coefficients have a large native raw residual from twelve exact pulse defects while the fixed-filter residual is small.
+**[Paper XVI: raw/filtered separation](../papers/2026-11-21/Paper_XVI_Finite_Prefix_Rigidity_Raw_Filtered_Separation_v0_2_PROOFREAD.pdf).** The same four coefficients have a large native raw residual from twelve exact pulse defects while the fixed-filter residual is small. [4 December edition](../papers/2026-12-04/33-Finite_Prefix_Rigidity_and_Raw_Filtered_Separation_in_a_Fixed_Causal_Zeta_Dictionary.pdf)
 
 **Representative source:** [`native_isolated_pulse_lower_bound`](../Zeta23/OPICARound2/TruncationControls.lean) in namespace `Zeta23.OPICARound2`.
 
@@ -543,7 +544,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A10
 
-**[Paper XVII: confluent Laplace jets](../papers/2026-11-21/Paper_XVII_Confluent_Laplace_Jets_Conjugate_Pair_Bounds_v0_2_PROOFREAD.pdf).** Distinct right-half-plane nodes with multiplicity jets have an exact positive-definite confluent Laplace Gram and determinant, supporting simultaneous projection bounds.
+**[Paper XVII: confluent Laplace jets](../papers/2026-11-21/Paper_XVII_Confluent_Laplace_Jets_Conjugate_Pair_Bounds_v0_2_PROOFREAD.pdf).** Distinct right-half-plane nodes with multiplicity jets have an exact positive-definite confluent Laplace Gram and determinant, supporting simultaneous projection bounds. [4 December edition](../papers/2026-12-04/34-Confluent_Laplace_Jet_Geometry_and_Strict_Conjugate_Pair_Bounds_for_a_Fixed_Causal_Zeta_Operator.pdf)
 
 **Representative source:** [`laplace_jet_gram`](../Zeta23/OPICARound2/DualCertificates.lean) in namespace `Zeta23.OPICARound2`.
 
@@ -559,7 +560,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A09
 
-**[Paper XVIII: cofinal two-parity instability](../papers/2026-11-21/Paper_XVIII_Cofinal_Two_Parity_Instability_2026-10-29_v0_2_PROOFREAD.pdf).** A hypothetical off-critical zero forces simultaneous strict negativity in both physical neutral parities at a common aperture and cutoff, arbitrarily far out.
+**[Paper XVIII: cofinal two-parity instability](../papers/2026-11-21/Paper_XVIII_Cofinal_Two_Parity_Instability_2026-10-29_v0_2_PROOFREAD.pdf).** A hypothetical off-critical zero forces simultaneous strict negativity in both physical neutral parities at a common aperture and cutoff, arbitrarily far out. [4 December edition](../papers/2026-12-04/35-Cofinal_Two_Parity_Instability_and_First_Simultaneous_Pole_Neutral_Cutoffs_in_the_Canonical_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`cofinally_both_neutral_negative_of_off_line_zero`](../Zeta23/OPICARound3/CofinalSimultaneousNegative.lean) in namespace `Zeta23.OPICARound3`.
 
@@ -573,7 +574,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A02
 
-**[Paper XIX: grouped residues and visibility](../papers/2026-11-21/Paper_XIX_Grouped_Signed_Spectral_Residues_Source_Visibility_2026-10-29_v0_2_PROOFREAD.pdf).** In the stated Hermitian rank-one interface, a grouped zero residue is equivalent to whole-eigenspace input or transported-output invisibility.
+**[Paper XIX: grouped residues and visibility](../papers/2026-11-21/Paper_XIX_Grouped_Signed_Spectral_Residues_Source_Visibility_2026-10-29_v0_2_PROOFREAD.pdf).** In the stated Hermitian rank-one interface, a grouped zero residue is equivalent to whole-eigenspace input or transported-output invisibility. [4 December edition](../papers/2026-12-04/36-Grouped_Signed_Spectral_Residues_and_Source_Visibility_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`grouped_residue_zero_iff_input_or_output_invisible`](../Zeta23/OPICARound4/VisibilityRigidity.lean) in namespace `Zeta23.OPICARound4`.
 
@@ -587,7 +588,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A03
 
-**[Paper XX: corrected Chebyshev discrepancy](../papers/2026-11-21/Paper_XX_Exact_Chebyshev_Discrepancy_Concentration_Source_Tests_2026-10-30_v0_2_PROOFREAD.pdf).** The actual corrected source-selected mixed test has exact endpoint cancellation and an exact Chebyshev discrepancy representation.
+**[Paper XX: corrected Chebyshev discrepancy](../papers/2026-11-21/Paper_XX_Exact_Chebyshev_Discrepancy_Concentration_Source_Tests_2026-10-30_v0_2_PROOFREAD.pdf).** The actual corrected source-selected mixed test has exact endpoint cancellation and an exact Chebyshev discrepancy representation. [4 December edition](../papers/2026-12-04/37-Exact_Chebyshev_Discrepancy_and_Concentration_Priced_Source_Tests_in_the_Canonical_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`native_prime_discrepancy_integral`](../Zeta23/OPICARound4/PrimeDiscrepancyIntegral.lean) in namespace `Zeta23.OPICARound4`.
 
@@ -601,7 +602,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A08
 
-**[Paper XXI: finite-to-smooth Schur transport](../papers/2026-11-21/Paper_XXI_Complete_Finite_to_Smooth_Schur_Transport_FINAL.pdf).** The complete three-channel comparison error has a source-only envelope vanishing after every fixed exponential rescaling at the prescribed quartic cutoff.
+**[Paper XXI: finite-to-smooth Schur transport](../papers/2026-11-21/Paper_XXI_Complete_Finite_to_Smooth_Schur_Transport_FINAL.pdf).** The complete three-channel comparison error has a source-only envelope vanishing after every fixed exponential rescaling at the prescribed quartic cutoff. [4 December edition](../papers/2026-12-04/38-Complete_Finite_to_Smooth_Schur_Transport_and_Quartic_Error_Rigidity_in_the_Canonical_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`sourceSchurUniformEnvelope_mul_exp_tendsto_zero`](../Zeta23/OPICARound4/QuarticErrorReduction.lean) in namespace `Zeta23.OPICARound4`.
 
@@ -615,7 +616,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A07
 
-**[Paper XXII: branch-complete ground arithmetic](../papers/2026-11-21/Paper_XXII_Exact_Ground_Arithmetic_Branch_Complete_Source_Rigidity_v0_1.pdf).** The same finite physical state with two negative parity grounds satisfies a strict-even, strict-odd or kernel-safe tied arithmetic constraint packet.
+**[Paper XXII: branch-complete ground arithmetic](../papers/2026-11-21/Paper_XXII_Exact_Ground_Arithmetic_Branch_Complete_Source_Rigidity_v0_1.pdf).** The same finite physical state with two negative parity grounds satisfies a strict-even, strict-odd or kernel-safe tied arithmetic constraint packet. [4 December edition](../papers/2026-12-04/39-Exact_Ground_Arithmetic_and_Branch_Complete_Source_Rigidity_in_the_Canonical_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`joint_ground_constraints_of_both_negative`](../Zeta23/OPICARound4/JointGroundConstraints.lean) in namespace `Zeta23.OPICARound4`.
 
@@ -629,7 +630,7 @@ See [reproducibility](REPRODUCIBILITY.md) for actual commands and [citation](REP
 
 ### A06
 
-**[Paper XXIII: joint quartic ground synchronization](../papers/2026-11-21/Paper_XXIII_Joint_Quartic_Ground_Source_Rigidity_FINAL_v1_0.pdf).** A hypothetical off-critical zero forces both physical parity sectors negative at the original prescribed quartic cutoff for every sufficiently large aperture.
+**[Paper XXIII: joint quartic ground synchronization](../papers/2026-11-21/Paper_XXIII_Joint_Quartic_Ground_Source_Rigidity_FINAL_v1_0.pdf).** A hypothetical off-critical zero forces both physical parity sectors negative at the original prescribed quartic cutoff for every sufficiently large aperture. [4 December edition](../papers/2026-12-04/40-Joint_Quartic_Ground_Synchronization_Newborn_Spectral_Complements_and_Source_Visibility_in_the_Canonical_Weil_CCM_Hierarchy.pdf)
 
 **Representative source:** [`eventually_both_negative_at_original_quartic`](../Zeta23/OPICARound4/CommonQuarticGround.lean) in namespace `Zeta23.OPICARound4`.
 
@@ -720,7 +721,7 @@ The rank-one dictionary discrepancy in A42 is `δL • (1 1ᵀ)`. The scalar cor
 
 ## Missing and partially mapped material
 
-- **Paper XXIV:** no separately named PDF was present in the archived source folder. Later A05 cites it. The actual hyperbola and sampling ingredients are available in [MobiusHyperbola.lean](../Zeta23/OPICARound4/MobiusHyperbola.lean), [ActualSourceHyperbola.lean](../Zeta23/OPICARound4/ActualSourceHyperbola.lean) and [HyperbolaDiagonal.lean](../Zeta23/OPICARound4/HyperbolaDiagonal.lean). This identifies available code, not a recovered manuscript.
+- **Paper XXIV.** The 21 November inventory omitted the separately named paper. The [26 November edition](../papers/2026-11-26/Paper_XXIV_Exact_Native_Mobius_Hyperbola_Discrete_Hankel_Criteria_v0_2_PROOFREAD.pdf) supplies the manuscript cited by A05. Its hyperbola and sampling ingredients are available in [MobiusHyperbola.lean](../Zeta23/OPICARound4/MobiusHyperbola.lean), [ActualSourceHyperbola.lean](../Zeta23/OPICARound4/ActualSourceHyperbola.lean) and [HyperbolaDiagonal.lean](../Zeta23/OPICARound4/HyperbolaDiagonal.lean).
 - **Two earlier retained PDFs:** [OPICA Followup Final Audited Paper, 21 October](../research/RHRC/integration/opica_followup/continuation/2026-10-22/inputs/OPICA_Followup_Final_Audited_Paper_2026-10-21.pdf) and [OPICA Beyond PR Paper Round 2, 21 October](../research/RHRC/integration/opica_followup/continuation/2026-10-22/inputs/OPICA_Beyond_PR_Paper_Round2_2026-10-21.pdf) are preserved separately from the 43-file archive. Their full internal theorem crosswalks are not newly remapped here; use their [continuation entry point](../research/RHRC/integration/opica_followup/continuation/2026-10-22/README.md).
 - **Unlisted results inside a mapped paper:** the representative declaration does not validate every assertion in that PDF. Read its formal-source section, complete theorem types and recorded commit before using an additional result. An unmapped portion is an explicit navigation gap, not evidence that it is false or already formalized.
 - **Historical receipts:** manuscript claims of successful compilation apply to the named historical source, toolchain and scope. A consumer file present in the current tree is not a replacement for its actual execution receipt. If that receipt is externally referenced or unavailable, retain that limitation.

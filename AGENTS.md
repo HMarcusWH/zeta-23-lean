@@ -2,12 +2,15 @@
 
 Read [README.md](README.md), [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md),
 [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) and the relevant package contract.
-The active baseline is the [consolidated source and verification state](docs/CURRENT_STATE.md), after #330 and #331. The [21 November 2026 archive](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9) remains a frozen historical reference.
-The checked compact/Perron receipt is revision-bound; native alternative
-terminals require their dedicated qualification. RH, C1 and Step 4 remain
+Use the [4 December referee edition](papers/2026-12-04/master/README.md) for the
+published papers and the [current state](docs/CURRENT_STATE.md) for verification
+history. The [correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
+identifies both native terminals checked in the archived Lean and Nanoda run.
+The [21 November 2026 archive](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9) remains a frozen historical reference.
+Check each receipt against its own staged source and declarations. RH, C1 and Step 4 remain
 OPEN under manual admission. Documentation work does not promote a theorem.
-Use the integrated source validator and sealed maintenance successor; do not
-rewrite historical contracts, theorem bodies or generated receipts by hand.
+Consult the source validator for the checkpoint being reproduced. Keep historical
+contracts, theorem bodies and generated receipts intact.
 
 The public source includes the [arithmetic frontier](research/RHRC/integration/opica_round4/arithmetic_frontier/README.md),
 [Round 5 parity bridge](Zeta23/OPICARound5/ParityMomentBridge.lean) and

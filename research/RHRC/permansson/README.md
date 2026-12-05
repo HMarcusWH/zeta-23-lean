@@ -7,7 +7,7 @@ inputs, source coupling, evidence boundaries and adaptation work. The
 [bounded infrastructure example](../../../docs/EXAMPLES.md#infrastructure-replay)
 separates a finite selector or graph query from kernel verification. A framework
 assessment does not change a theorem's status. For the full attempt, use the
-[frozen snapshot](../../../docs/CURRENT_STATE.md).
+[current verification guide](../../../docs/CURRENT_STATE.md).
 
 Permansson appears in this repository as an auxiliary formalization, a historical
 external reference and a selected policy provider. These have separate sources,

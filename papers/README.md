@@ -1,9 +1,10 @@
-# Research manuscripts — archive of 21 November 2026
+# Research manuscripts and dated editions
+
+The [4 December referee edition](2026-12-04/master/README.md) contains the journal, companion, formal supplement and short account. The [correspondence report](2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) identifies the sources for its numbered statements. Independent mathematical review and project admission remain open.
 
 ## Dated manuscript releases
 
-- [4 December 2026](2026-12-04/README.md): 40-paper editorial revision, with correction sheets, exact source/release hashes and original pagination preserved; [consolidated referee edition](2026-12-04/master/README.md).
-
+- [4 December 2026](2026-12-04/README.md) — 40 earlier papers, including 36 revised copies and four with identical bytes. The [manifest](2026-12-04/MANIFEST.json) matches each release file to its original.
 - [29 November 2026](2026-11-29/README.md): revised Papers XXX–XXXIII and
   new Papers XXXIV–XXXV (six PDFs, [manifest](2026-11-29/MANIFEST.json)).
   Landed in #331; the exact archived bytes are preserved.
@@ -11,10 +12,7 @@
   in complete Markdown, with [manifest](2026-11-26/MANIFEST.json).
 - 21 November 2026: the original 43-PDF inventory below.
 
-The later archives contain revisions, not necessarily distinct publications.
-The [consolidated journal, companion, formal supplement and short account](2026-12-04/master/README.md) are included in the 4 December 2026 editorial release. Read the [current verification state](../docs/CURRENT_STATE.md)
-and [source crosswalk](../docs/RESULTS_AND_FORMALIZATION.md).
-No archived manuscript filename establishes peer review or proof admission.
+The [current verification state](../docs/CURRENT_STATE.md) identifies the proof revisions and receipts. The [source crosswalk](../docs/RESULTS_AND_FORMALIZATION.md) follows the original inventory identifiers across editions.
 
 ## Historical 21 November archive
 
@@ -43,53 +41,53 @@ The arrows give an editorial reading order, not a claim that every result formal
 
 ### Short titles and result-level crosswalk
 
-Every row below leads to a statement-level source entry. Each entry names a representative Lean declaration or identifies a paper composition, lists its important hypotheses and limits, and says what has not been mapped. A single source link does not certify a whole PDF. Read the complete theorem type and the evidence checkpoint before using a claim.
+The manuscript links use the 4 December edition where available. Papers XXV–XXVII retain their 21 November versions. Each A-number also links to a statement-level source entry. Each entry names a representative Lean declaration or identifies a paper composition, lists its important hypotheses and limits, and says what has not been mapped. A single source link does not certify a whole PDF. Read the complete theorem type and the evidence checkpoint before using a claim.
 
 | Inventory ID | Short title | Mathematical family and source map |
 | --- | --- | --- |
 | A01 | [Paper XXVII: prime-phase noncollision](2026-11-21/Paper_XXVII_Prime_Phase_Noncollision_Source_Packet_FINAL_v1_0.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a01) |
-| A02 | [Paper XIX: grouped residues and visibility](2026-11-21/Paper_XIX_Grouped_Signed_Spectral_Residues_Source_Visibility_2026-10-29_v0_2_PROOFREAD.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a02) |
-| A03 | [Paper XX: corrected Chebyshev discrepancy](2026-11-21/Paper_XX_Exact_Chebyshev_Discrepancy_Concentration_Source_Tests_2026-10-30_v0_2_PROOFREAD.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a03) |
+| A02 | [Paper XIX: grouped residues and visibility](2026-12-04/36-Grouped_Signed_Spectral_Residues_and_Source_Visibility_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a02) |
+| A03 | [Paper XX: corrected Chebyshev discrepancy](2026-12-04/37-Exact_Chebyshev_Discrepancy_and_Concentration_Priced_Source_Tests_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a03) |
 | A04 | [Paper XXVI: regular quartic spectral flow](2026-11-21/Paper_XXVI_Regular_Quartic_Spectral_Flow_Schur_Inertia_FINAL_v1_0.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a04) |
 | A05 | [Paper XXV: signed Möbius/Mellin compression](2026-11-21/Paper_XXV_Signed_Mobius_Mellin_Moment_Compression_FINAL_v1_0.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a05) |
-| A06 | [Paper XXIII: joint quartic ground synchronization](2026-11-21/Paper_XXIII_Joint_Quartic_Ground_Source_Rigidity_FINAL_v1_0.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a06) |
-| A07 | [Paper XXII: branch-complete ground arithmetic](2026-11-21/Paper_XXII_Exact_Ground_Arithmetic_Branch_Complete_Source_Rigidity_v0_1.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a07) |
-| A08 | [Paper XXI: finite-to-smooth Schur transport](2026-11-21/Paper_XXI_Complete_Finite_to_Smooth_Schur_Transport_FINAL.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a08) |
-| A09 | [Paper XVIII: cofinal two-parity instability](2026-11-21/Paper_XVIII_Cofinal_Two_Parity_Instability_2026-10-29_v0_2_PROOFREAD.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a09) |
-| A10 | [Paper XVII: confluent Laplace jets](2026-11-21/Paper_XVII_Confluent_Laplace_Jets_Conjugate_Pair_Bounds_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a10) |
-| A11 | [Paper XVI: raw/filtered separation](2026-11-21/Paper_XVI_Finite_Prefix_Rigidity_Raw_Filtered_Separation_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a11) |
-| A12 | [Paper XV: fixed-filter four-column certificate](2026-11-21/Paper_XV_Fixed_Causal_Filter_Four_Column_Certificate_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a12) |
-| A13 | [Paper XIV: critical-boundary input cost](2026-11-21/Paper_XIV_Critical_Boundary_Multiplicity_Source_Visibility_Causal_Zeta_2026-10-27_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a13) |
-| A14 | [Paper XIII: native causal probes and finite Grams](2026-11-21/Paper_XIII_Native_Causal_Probes_Finite_Gram_Certified_Regional_Exclusion_2026-10-27_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a14) |
-| A15 | [Paper XII: co-Poisson jets and sign rigidity](2026-11-21/Paper_XII_Multiplicity_Sensitive_CoPoisson_Zero_Jets_Finite_Span_Sign_Rigidity_2026-10-27_v0_2_PROOFREAD.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a15) |
-| A16 | [Paper XI: finite quadratic non-repair](2026-11-21/Paper_XI_Finite_Quadratic_Rigidity_Lattice_NonRepair_2026-10-27_v0_2_PROOFREAD.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a16) |
-| A17 | [Paper X: exact logarithmic-window rates](2026-11-21/Paper_X_Exact_Native_Logarithmic_Window_Rates_2026-10-27_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a17) |
-| A18 | [Paper IX: multiplicity-sensitive residual memory](2026-11-21/Paper_IX_Multiplicity_Sensitive_Native_Residual_Terminal_Memory_2026-10-24_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a18) |
-| A19 | [Paper VIII: nonlinear Fourier defects](2026-11-21/Paper_VIII_Nonlinear_Fourier_Duality_Defects_2026-10-24_v0_2_PROOFREAD.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a19) |
-| A20 | [Paper VII: arithmetic sawtooth and sampling](2026-11-21/Paper_VII_Arithmetic_Sawtooth_Stieltjes_Spectral_Sampling_2026-10-24_v0_2.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a20) |
-| A21 | [Corrected native source transforms](2026-11-21/Corrected_Native_Source_Transforms_Double_Exponential_Localization_Weil_OPICA_2026-10-24_v0_2_PROOFREAD.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a21) |
-| A22 | [Actual-zero co-Poisson measures](2026-11-21/Actual_Zero_CoPoisson_Measures_Self_Dual_Profiles_2026-10-24_v0_2_PROOFREAD.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a22) |
-| A23 | [Near-sharp gaps and distributional escape](2026-11-21/Controlled_Near_Sharp_Fourier_Gaps_Distributional_Escape_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a23) |
-| A24 | [Signed Fourier gaps and weighted mixing](2026-11-21/Signed_Fourier_Gap_Rigidity_Weighted_Arithmetic_Mixing_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a24) |
-| A25 | [Exact parity inertia and moment filtration](2026-11-21/Exact_Parity_Inertia_Moment_Filtration_Finite_Sign_Rigidity_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a25) |
-| A26 | [Global arithmetic derivative transport](2026-11-21/Global_Arithmetic_Derivative_Transport_Canonical_Weil_CCM_2026-10-24_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a26) |
-| A27 | [Inherited stationarity and Schur curvature](2026-11-21/Inherited_Stationarity_Optimized_Schur_Curvature_Weil_CCM_2026-10-10_v0_3_MERGE_VERIFIED.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a27) |
-| A28 | [Second-order prime-seam regularity](2026-11-21/Second_Order_Prime_Seam_Regularity_Weil_CCM_2026-10-09_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a28) |
-| A29 | [Retained real Gamma escape](2026-11-21/Retained_Real_Cross_Parity_Gamma_Escape_Weil_CCM_2026-09-24_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a29) |
-| A30 | [Fixed-dimension ground contact](2026-11-21/Fixed_Dimension_Ground_Contact_Weil_CCM_2026-09-30_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a30) |
-| A31 | [Canonical first-crossing shell rigidity](2026-11-21/Canonical_First_Crossing_Shell_Rigidity_Weil_CCM_2026-10-01_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a31) |
-| A32 | [True-ground source arithmetic](2026-11-21/True_Ground_Source_Arithmetic_Rigidity_Weil_CCM_2026-09-26_v0_2_PROOFREAD.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a32) |
-| A33 | [One-coefficient cross-parity rigidity](2026-11-21/One_Coefficient_Cross_Parity_Rigidity_Weil_CCM_2026-09-23_FINAL.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a33) |
-| A34 | [Cross-parity source-secular rigidity](2026-11-21/Cross_Parity_Source_Secular_Rigidity_Weil_CCM_2026-09-19_v0_2.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a34) |
-| A35 | [Moment-jet rigidity](2026-11-21/Moment_Jet_Rigidity_Weil_CCM_2026-09-19_v0_2.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a35) |
-| A36 | [Log-cover determinant rigidity](2026-11-21/Log_Cover_Determinant_Rigidity_Weil_CCM_2026-09-12_v0_6.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a36) |
-| A37 | [Zero-shift source rigidity](2026-11-21/Zero_Shift_Source_Rigidity_Weil_CCM_2026-09-10_v0_3.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a37) |
-| A38 | [First-bad cubic rigidity](2026-11-21/First_Bad_Cubic_Rigidity_Weil_CCM_2026-09-08_v0_2.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a38) |
-| A39 | [Complete two-translate detectors](2026-11-21/Complete_Two_Translate_Detectors_Theorem_Core_v0_3_PROOFREAD.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a39) |
-| A40 | [Persistent finite detection](2026-11-21/Persistent_Finite_Detection_Off_Critical_Zeros_Weil_CCM_2026-09-03_v0_2.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a40) |
-| A41 | [Exact normalization reconciliation](2026-11-21/Exact_Normalization_Reconciliation_Finite_Weil_CCM_2026-08-31_v0_1_PROOFREAD.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a41) |
-| A42 | [Scalar-defect reduction](2026-11-21/Scalar_Defect_Reduction_Finite_Weil_CCM_Dictionaries_2026-08-30_v0_1_PROOFREAD.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a42) |
-| A43 | [Explicit Gram witnesses](2026-11-21/Explicit_Gram_Witnesses_Off_Critical_Pair_Blocks_2026-08-25_v1_2_PROOFREAD.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a43) |
+| A06 | [Paper XXIII: joint quartic ground synchronization](2026-12-04/40-Joint_Quartic_Ground_Synchronization_Newborn_Spectral_Complements_and_Source_Visibility_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a06) |
+| A07 | [Paper XXII: branch-complete ground arithmetic](2026-12-04/39-Exact_Ground_Arithmetic_and_Branch_Complete_Source_Rigidity_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a07) |
+| A08 | [Paper XXI: finite-to-smooth Schur transport](2026-12-04/38-Complete_Finite_to_Smooth_Schur_Transport_and_Quartic_Error_Rigidity_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a08) |
+| A09 | [Paper XVIII: cofinal two-parity instability](2026-12-04/35-Cofinal_Two_Parity_Instability_and_First_Simultaneous_Pole_Neutral_Cutoffs_in_the_Canonical_Weil_CCM_Hierarchy.pdf) | [Joint-source and late spectral synthesis](../docs/RESULTS_AND_FORMALIZATION.md#a09) |
+| A10 | [Paper XVII: confluent Laplace jets](2026-12-04/34-Confluent_Laplace_Jet_Geometry_and_Strict_Conjugate_Pair_Bounds_for_a_Fixed_Causal_Zeta_Operator.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a10) |
+| A11 | [Paper XVI: raw/filtered separation](2026-12-04/33-Finite_Prefix_Rigidity_and_Raw_Filtered_Separation_in_a_Fixed_Causal_Zeta_Dictionary.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a11) |
+| A12 | [Paper XV: fixed-filter four-column certificate](2026-12-04/32-A_Fixed_Causal_Zeta_Filter_and_an_Exact_Four_Column_Certificate.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a12) |
+| A13 | [Paper XIV: critical-boundary input cost](2026-12-04/31-Critical_Boundary_Multiplicity_and_Source_Visibility_Costs_in_a_Fixed_Causal_Zeta_Approximation_Problem.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a13) |
+| A14 | [Paper XIII: native causal probes and finite Grams](2026-12-04/30-Native_Causal_Probes_Finite_Gram_Geometry_and_Certified_Regional_Zeta_Zero_Exclusion.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a14) |
+| A15 | [Paper XII: co-Poisson jets and sign rigidity](2026-12-04/29-Multiplicity_Sensitive_Co_Poisson_Zero_Jets_Confluent_Independence_and_Quantitative_Finite_Span_Sign_Rigidity.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a15) |
+| A16 | [Paper XI: finite quadratic non-repair](2026-12-04/28-Finite_Quadratic_Rigidity_and_Lattice_Non_Repair_for_Actual_Zeta_Zero_Profiles.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a16) |
+| A17 | [Paper X: exact logarithmic-window rates](2026-12-04/27-Exact_Logarithmic_Window_Energy_Growth_of_Native_Arithmetic_Fields.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a17) |
+| A18 | [Paper IX: multiplicity-sensitive residual memory](2026-12-04/26-Multiplicity_Sensitive_Native_Residual_Bounds_and_Terminal_Memory_Costs.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a18) |
+| A19 | [Paper VIII: nonlinear Fourier defects](2026-12-04/25-Nonlinear_Fourier_Duality_Defects_and_the_Failure_of_Lattice_Repair.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a19) |
+| A20 | [Paper VII: arithmetic sawtooth and sampling](2026-12-04/24-Arithmetic_Sawtooth_Forcing_Stieltjes_Resolvents_and_Spectral_Sampling_of_Zeta_Zero_Profiles.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a20) |
+| A21 | [Corrected native source transforms](2026-12-04/23-Corrected_Native_Source_Transforms_Double_Exponential_Localization_and_Logarithmic_Window_Arithmetic_Observation.pdf) | [Native causal arithmetic](../docs/RESULTS_AND_FORMALIZATION.md#a21) |
+| A22 | [Actual-zero co-Poisson measures](2026-12-04/21-Actual_Zero_Co_Poisson_Measures_Self_Dual_Profiles_and_First_Cell_Sign_Obstructions.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a22) |
+| A23 | [Near-sharp gaps and distributional escape](2026-12-04/22-Controlled_Near_Sharp_Fourier_Gaps_Self_Dual_Dilation_Defects_and_Escape_from_Order_Zero_Measures.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a23) |
+| A24 | [Signed Fourier gaps and weighted mixing](2026-12-04/19-Signed_Fourier_Gap_Rigidity_Negative_Mass_Budgets_and_Noncompact_Weighted_Arithmetic_Mixing.pdf) | [Fourier and co-Poisson analysis](../docs/RESULTS_AND_FORMALIZATION.md#a24) |
+| A25 | [Exact parity inertia and moment filtration](2026-12-04/20-Exact_Parity_Inertia_Moment_Filtration_and_Finite_Sign_Rigidity_for_Weil_CCM_Source_Forms.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a25) |
+| A26 | [Global arithmetic derivative transport](2026-12-04/18-Global_Arithmetic_Derivative_Transport_and_Contact_Saturation_in_the_Canonical_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a26) |
+| A27 | [Inherited stationarity and Schur curvature](2026-12-04/17-Inherited_Stationarity_and_Optimized_Schur_Curvature_at_Canonical_Weil_CCM_First_Crossings.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a27) |
+| A28 | [Second-order prime-seam regularity](2026-12-04/16-Second_Order_Prime_Seam_Regularity_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a28) |
+| A29 | [Retained real Gamma escape](2026-12-04/12-Retained_Real_Cross_Parity_Geometry_and_Gamma_Escape_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a29) |
+| A30 | [Fixed-dimension ground contact](2026-12-04/15-Fixed_Dimension_Ground_Contact_Forced_by_an_Off_Critical_Zero_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a30) |
+| A31 | [Canonical first-crossing shell rigidity](2026-12-04/14-Canonical_First_Crossing_Shell_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a31) |
+| A32 | [True-ground source arithmetic](2026-12-04/13-True_Ground_Source_Arithmetic_Rigidity_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a32) |
+| A33 | [One-coefficient cross-parity rigidity](2026-12-04/11-One_Coefficient_Cross_Parity_Rigidity_and_Resolvent_Source_Coupling_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a33) |
+| A34 | [Cross-parity source-secular rigidity](2026-12-04/09-Cross_Parity_Source_Secular_Rigidity_at_a_First_Bad_Finite_Weil_State.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a34) |
+| A35 | [Moment-jet rigidity](2026-12-04/10-Moment_Jet_Rigidity_and_Exact_Riesz_Boundary_Recurrences_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a35) |
+| A36 | [Log-cover determinant rigidity](2026-12-04/06-Log_Cover_Determinant_Rigidity_and_Regular_First_Bad_Negative_Energy_in_the_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a36) |
+| A37 | [Zero-shift source rigidity](2026-12-04/08-Zero_Shift_Source_Rigidity_and_Kernel_Annihilation_in_the_Finite_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a37) |
+| A38 | [First-bad cubic rigidity](2026-12-04/05-First_Bad_Cubic_Rigidity_and_Source_Explicit_Cross_Parity_Secular_Transfer_in_the_Weil_CCM_Hierarchy.pdf) | [Spectral geometry and aperture calculus](../docs/RESULTS_AND_FORMALIZATION.md#a38) |
+| A39 | [Complete two-translate detectors](2026-12-04/01-Complete_Two_Translate_Detectors_for_Off_Critical_Zeros_in_Weil_s_Quadratic_Form_Theorem_Core.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a39) |
+| A40 | [Persistent finite detection](2026-12-04/07-Persistent_Finite_Detection_of_Off_Critical_Zeros_in_the_Weil_CCM_Hierarchy.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a40) |
+| A41 | [Exact normalization reconciliation](2026-12-04/03-Exact_Normalization_Reconciliation_in_the_Finite_Weil_CCM_Matrix.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a41) |
+| A42 | [Scalar-defect reduction](2026-12-04/04-A_Scalar_Defect_Reduction_for_Finite_Weil_CCM_Dictionaries.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a42) |
+| A43 | [Explicit Gram witnesses](2026-12-04/02-Explicit_Gram_Witnesses_for_Off_Critical_Pair_Blocks_in_Finite_Weil_Quadratic_Forms.pdf) | [Finite detectors and dictionaries](../docs/RESULTS_AND_FORMALIZATION.md#a43) |
 
 ### How to cite and reproduce a result
 

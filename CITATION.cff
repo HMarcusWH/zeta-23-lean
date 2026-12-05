@@ -1,26 +1,27 @@
 cff-version: 1.2.0
 message: >-
   Cite the exact commit and the particular module or manuscript you use.
-  This record identifies the research fork's frozen snapshot; it does not
-  replace the authorship and attribution of the upstream formalization,
-  individual source files, or archived manuscripts.
+  This record identifies the 4 December manuscript edition merged to the
+  default branch on 5 December 2026. For
+  formal verification cite the applicable workflow and source revision.
+  Preserve individual manuscript authorship and upstream attribution.
 type: software
 title: "Zeta23 RH research fork: finite detectors, source transport, and arithmetic constraints"
 authors:
   - family-names: Hermansson
     given-names: Marcus
 repository-code: "https://github.com/HMarcusWH/zeta-23-lean"
-url: "https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9"
-commit: "7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9"
-date-released: "2026-11-21"
-version: "research-snapshot-2026-11-21"
+url: "https://github.com/HMarcusWH/zeta-23-lean/tree/1da0bcb38aad454cb84682053bccc2118dcfe065"
+commit: "1da0bcb38aad454cb84682053bccc2118dcfe065"
+date-released: "2026-12-05"
+version: "referee-edition-2026-12-04"
 abstract: >-
-  Research fork maintained by Marcus Hermansson. It records an incomplete
-  Riemann-hypothesis attempt, associated Lean mathematics, finite arithmetic
-  calculations, source-bound research tooling, and 43 archived manuscripts.
-  The inherited Zeta23 formalization is separately attributed in NOTICE,
-  UPSTREAM_README.md, UPSTREAM_AUDIT.md and the source headers. This citation
-  record does not assert a completed RH proof or change any licence terms.
+  Research fork maintained by Marcus Hermansson. This edition includes
+  Canonical Weil Forms and Arithmetic Rate Transfer in four volumes, a
+  40-paper editorial collection, and a manuscript-to-Lean statement map.
+  The two native endpoint receipts apply to source revision 4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af.
+  Independent mathematical review and formal project admission remain pending.
+  NOTICE and the individual source headers record upstream attribution.
 keywords:
   - Lean
   - formal mathematics

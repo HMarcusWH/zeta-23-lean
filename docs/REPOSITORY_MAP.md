@@ -1,14 +1,15 @@
 # Repository map and graph reading guide
 
-## Post-#331 additions
+## Publications and proof sources
 
 | Area | Entry point |
 | --- | --- |
-| Terminal proof candidates and checked strict route | [RHReference](../Zeta23/RHReference), [current receipt boundaries](CURRENT_STATE.md) |
-| Native analytic energy and rate transfer | [OPICATerminal](../Zeta23/OPICATerminal), [native qualification](../verification/native-three-proof/README.md) |
+| Referee edition, 4 December 2026 | [Journal, companion, supplement and overview](../papers/2026-12-04/master/README.md), [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) |
+| Research manuscripts | [Corrected 40-paper collection](../papers/2026-12-04/README.md), [Papers XXX–XXXV](../papers/2026-11-29/README.md), [all dated editions](../papers/README.md) |
+| Checked terminal proofs | [Current state](CURRENT_STATE.md), [compact/Perron receipt](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728), [native spectral and displacement receipts](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
+| Native analytic energy and rate transfer | [OPICATerminal](../Zeta23/OPICATerminal), [generalized statement map](master-paper-generalizations.md) |
 | Credited arithmetic source ports | [Zeta23Arithmetic](../Zeta23Arithmetic), [Zeta23WindowArithmetic](../Zeta23WindowArithmetic) |
-| Revised/new manuscripts | [November 29 archive](../papers/2026-11-29/README.md), [generalized statement map](master-paper-generalizations.md) |
-| Current source validation | [Integrated and maintenance source scope](../research/RHRC/integration/documentation_combined/merge_all_scope.py) |
+| Source validation and research tooling | [Integration and maintenance source checks](../research/RHRC/integration/documentation_combined/merge_all_scope.py), [Round 7](../research/RHRC/integration/opica_round7_unified_compression/README.md) |
 
 The remainder of the map describes the preserved November 21 architecture.
 Source-only auxiliary modules do not gain default-build or proof authority
