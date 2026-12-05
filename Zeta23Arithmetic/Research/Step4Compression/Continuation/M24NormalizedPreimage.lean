@@ -32,7 +32,9 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
         Real.sqrt (19*e*finrank ℂ W*((finrank ℂ W:ℝ)-finrank ℂ F))-
         2*e*finrank ℂ W)≤
       (Fintype.card ι:ℝ)-finrank ℂ (F.comap (W.orthogonalProjectionOnto.toLinearMap ∘ₗ P s)) := by
+  let dι : DecidableEq ι := inferInstance
   classical
+  have hdec : Classical.decEq ι = dι := Subsingleton.elim _ _
   let c : ℝ := Fintype.card ι
   let d : ℝ := finrank ℂ W
   let B (s : I) := W.orthogonalProjectionOnto.toLinearMap ∘ₗ P s
@@ -51,12 +53,13 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
         ∑ i, ‖Wᗮ.orthogonalProjectionOnto (P s (.single i 1))‖^2≤
         (⟪u s,v (F.map W.subtype)⟫_ℂ).re := by
     have H := finrank_sub_le_re_inner_dyadSum b (P s) R
-      (F.comap (B s)) (F.map W.subtype) (hgram s) (fun x hx => by
+      (F.comap (B s)) (F.map W.subtype) (ε := e*c)
+      (by simpa only [hdec, dι, c] using hgram s) (fun x hx => by
         have hx' : B s x∈F := hx
         change P s x-Wᗮ.starProjection (P s x)∈F.map W.subtype
         rw [W.starProjection_orthogonal_val,sub_sub_cancel]
         exact ⟨B s x,hx',rfl⟩)
-    simpa [R,u,v,c] using H
+    simpa [R,u,v,c,hdec,dι] using H
   let s0 : I := Classical.choice inferInstance
   have h0 := hpre s0 (⊥ : Submodule ℂ W)
   have hb0 := hbad s0
@@ -72,7 +75,10 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
   have hle : (finrank ℂ (B s0).range:ℝ)≤d := by dsimp [d]; exact_mod_cast Submodule.finrank_le _
   have hdc : (1-5*e)*c≤d := by linarith only [h0,hb0,hdim',hle]
   have hd0 : 0<d := (mul_pos (sub_pos.mpr he') hc0).trans_le hdc
-  refine ⟨by exact_mod_cast hd0,hdc,?_⟩
+  have hd0Nat : 0 < finrank ℂ W := by
+    have hd0Real : (0 : ℝ) < (finrank ℂ W : ℝ) := hd0
+    exact_mod_cast hd0Real
+  refine ⟨hd0Nat,hdc,?_⟩
   have hsplit (s : I) : (⟪u s,v W⟫_ℂ).re+
       ∑ i, ‖Wᗮ.orthogonalProjectionOnto (P s (.single i 1))‖^2=
         ∑ i, ‖P s (.single i 1)‖^2 := by
@@ -107,7 +113,7 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
   have hF : ‖v A‖^2=(finrank ℂ A:ℝ) := by
     rw [@norm_sq_eq_re_inner ℂ]; exact m24_nested_dyads A A le_rfl
   have hWF : (⟪v W,v A⟫_ℂ).re=(finrank ℂ A:ℝ) := by
-    rw [inner_re_symm]; exact m24_nested_dyads A W hA
+    exact (inner_re_symm (𝕜 := ℂ) (v W) (v A)).trans (m24_nested_dyads A W hA)
   have hcen := m24_centered_missing_mass U (v W) (v A) c d (finrank ℂ A) e hc0 hd0 he hfd
     hW hF hWF henergy hUW
   have havg' : (⟪U,v W-v A⟫_ℂ).re=

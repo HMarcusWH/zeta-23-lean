@@ -110,7 +110,8 @@ theorem heightLe_volume_rows_of_quotient_receipt
   let u : ∀ t : D.MFoldTwist, ↥D.rows →ₗ[ℂ] H t := fun t => D.Θ t
   let volume : D.MFoldTwist → ℂ := D.𝔷
   let x : Fin n ⊕ Fin k → D.rows := y ⊕ᵥ z
-  have hvol : ∀ t, volume t = ((u t).normDet : ℂ)^2 := by
+  have hvol : ∀ t, volume t =
+      ((LinearMap.normDet (𝕜 := ℂ) (U := ↥D.rows) (V := H t) (u t)) : ℂ) ^ 2 := by
     intro t
     exact actual_row_volume_eq D t
   have hGram : ∀ σ : ℂ ≃+* ℂ, ‖σ (Matrix.gram ℂ (u 1 ∘ x)).det‖ ≤ exp (V + Q) := by
