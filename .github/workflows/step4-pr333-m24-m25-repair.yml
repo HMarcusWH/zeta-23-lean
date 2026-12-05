@@ -1,4 +1,4 @@
-name: Step 4 M24-M25 exact continuation intake repair
+name: Step 4 retained M24-M25 and Petersson exact intake repair
 on:
   push:
     branches: [research/step4-pr333-repair-candidate-20261204]
@@ -72,6 +72,9 @@ jobs:
           - epoch: compact
             scope: continuation-intake-attributed
             purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-m42-m35-petersson-attributed
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
@@ -120,6 +123,51 @@ jobs:
           echo 'Building missing dependencies from the pinned sources.'
           lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
           lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Verify retained Petersson donor and Mathlib API pins
+        if: matrix.scope == 'continuation-m42-m35-petersson-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/Petersson-retained-pins.txt" <<'PINS'
+          af2f813ce164db98a00572627a1dd1e38012b641 af2f813ce164db98a00572627a1dd1e38012b641 Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean
+          0602da58bc2b0949aa79da5727f2bf55824c3cdf 0602da58bc2b0949aa79da5727f2bf55824c3cdf Zeta23Arithmetic/New/Endgame/ShortAndEnough.lean
+          5626bb92b5d24091fa6fac84a868af97bc986db7 5626bb92b5d24091fa6fac84a868af97bc986db7 Zeta23Arithmetic/New/Filling/FillingTheorem.lean
+          b2516eb0e8a6ddd499ce2ec9a0f631aea492adad b2516eb0e8a6ddd499ce2ec9a0f631aea492adad Zeta23Arithmetic/New/Filling/Moments.lean
+          3e3af503669a9714200c2e151390ba546f37569d 3e3af503669a9714200c2e151390ba546f37569d Zeta23Arithmetic/New/Filling/RowDimension.lean
+          b99a15058e2d2cabd077f2f285a12cf336cb3247 b99a15058e2d2cabd077f2f285a12cf336cb3247 Zeta23Arithmetic/New/Filling/Setup.lean
+          1e7f66924221e48aea3cfc453000999507c474dc 1e7f66924221e48aea3cfc453000999507c474dc Zeta23Arithmetic/New/Heights/OneDeterminant.lean
+          b3c3dbccd528209cf089fbba549ed721d111d125 b3c3dbccd528209cf089fbba549ed721d111d125 Zeta23Arithmetic/New/Seesaw/IndexTypes.lean
+          af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 Zeta23Arithmetic/New/Trace/BadShare.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
+          5497cc6f03343e6948601482f9d095ee41d5e72b 08638b66b043b61613d650a6a425a64777de7217 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r blob path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$mathlib/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/Petersson-mathlib-api-pins.txt" <<'PINS'
+          2995bf49eda5fd6260b55c717ab3b384f665d0e8 Mathlib/Analysis/InnerProductSpace/Adjoint.lean
+          48279d93f303ec50f88d434946d25f0f905135de Mathlib/Analysis/InnerProductSpace/Orthonormal.lean
+          faca794e57c6dbf186f94af4036b58d449d0d0d9 Mathlib/Analysis/InnerProductSpace/PiL2.lean
+          1f9a1368d958f5ce489b4434bf195531bd516f36 Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean
+          7c3af8f7d146c991417bc871e7a2abb2c4d27f59 Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean
+          3de95dfee9010afd978090e6872edd6789314f0b Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean
+          acf84fb7f90e87b774504d4afd3727255db42fdc Mathlib/Analysis/InnerProductSpace/Spectrum.lean
+          6ee00ba8605ced9c5ea570c8ed5054b88e5808be Mathlib/LinearAlgebra/Dimension/Constructions.lean
+          7d0783793896526cc392c50c756a58895f3c469f Mathlib/LinearAlgebra/Trace.lean
+          PINS
       - name: Challenge the checker in the actual compiler epoch
         run: |
           cd "$RUNNER_TEMP/step4-stage"

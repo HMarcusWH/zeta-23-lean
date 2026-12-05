@@ -11,9 +11,9 @@ open scoped InnerProductSpace BigOperators Fint
 namespace Data
 variable {P} (D : Data P)
 
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Strengthened M28 receipt: the half-threshold holds in the actual
 Petersson metric, with no arbitrary coordinate equivalence. -/
-set_option synthInstance.maxHeartbeats 200000 in
 def M35PeterssonHalfReceipt : Prop :=
   letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
   0<D.rowDim ∧ 0<finrank ℂ D.Column ∧ 1000≤D.b ∧
