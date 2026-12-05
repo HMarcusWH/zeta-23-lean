@@ -1,0 +1,173 @@
+name: December editorial canonical product review
+
+on:
+  push:
+    branches: [repair/december-editorial-scope-20261205]
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer staging push supersedes the earlier preview. PR receipts remain SHA-bound.
+  group: december-editorial-canonical-${{ github.event_name == 'push' && github.ref || github.event.pull_request.head.sha }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+env:
+  SOURCE_SHA: ${{ github.sha }}
+  PYTHONPATH: ${{ github.workspace }}
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  producer:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/repair/december-editorial-scope-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the sealed December editorial source
+        run: |
+          python3 -B -c 'from pathlib import Path; import os; from research.RHRC.integration.documentation_combined.december_editorial_canonical import identity; identity(Path.cwd(), os.environ["SOURCE_SHA"])'
+          python3 -B -c 'from pathlib import Path; from research.RHRC.integration.documentation_combined.merge_all_scope import check_classification; print(check_classification(Path.cwd()))'
+          python3 -B -m unittest research.RHRC.integration.documentation_combined.test_december_editorial_scope
+          python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_december_editorial_scope
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Regenerate and authenticate canonical products
+        run: |
+          lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution
+          python3 -B research/RHRC/integration/documentation_combined/december_editorial_canonical.py produce \
+            "$SOURCE_SHA" "$RUNNER_TEMP/december-editorial-canonical-producer"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: december-editorial-canonical-producer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/december-editorial-canonical-producer
+          if-no-files-found: error
+
+  independent:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: december-editorial-canonical-producer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/december-editorial-canonical-producer
+      - name: Check committed freshness in a clean checkout of the candidate
+        run: |
+          lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution
+          python3 -B research/RHRC/integration/documentation_combined/december_editorial_canonical.py independent \
+            "$SOURCE_SHA" "$RUNNER_TEMP/december-editorial-canonical-producer" \
+            --checker "$RUNNER_TEMP/december-editorial-canonical-independent.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: december-editorial-canonical-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/december-editorial-canonical-independent.json
+          if-no-files-found: error
+
+  relay:
+    needs: [producer, independent]
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: december-editorial-canonical-producer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/december-editorial-canonical-producer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: december-editorial-canonical-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/december-editorial-canonical-independent
+      - name: Verify and package the independently checked Git commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          handoff="$RUNNER_TEMP/december-editorial-canonical-relay"
+          mkdir "$handoff"
+          python3 -B research/RHRC/integration/documentation_combined/december_editorial_canonical.py publish-check \
+            "$SOURCE_SHA" "$RUNNER_TEMP/december-editorial-canonical-producer" \
+            --checker "$RUNNER_TEMP/december-editorial-canonical-independent/december-editorial-canonical-independent.json" \
+            > "$handoff/december-editorial-canonical-relay.json"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          candidate=$(git rev-parse HEAD)
+          if [[ "$candidate" == "$SOURCE_SHA" ]]; then
+            echo 'The requested source already has current generated products.'
+            exit 0
+          fi
+          test "$(git show -s --format=%P HEAD)" = "$SOURCE_SHA"
+          # Publish the exact reviewed object through the artifact handoff.
+          # The bundle requires the sealed source commit already present locally.
+          bundle="$handoff/december-editorial-canonical-candidate.bundle"
+          git bundle create "$bundle" HEAD "^$SOURCE_SHA"
+          git bundle verify "$bundle"
+          test "$(git bundle list-heads "$bundle")" = "$candidate HEAD"
+          printf 'Reviewed candidate %s for source %s is ready in the relay artifact.\n' "$candidate" "$SOURCE_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: december-editorial-canonical-relay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/december-editorial-canonical-relay
+          if-no-files-found: error
+      - name: Advance the initialized generated review ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          candidate=$(git rev-parse HEAD)
+          if [[ "$candidate" == "$SOURCE_SHA" ]]; then
+            exit 0
+          fi
+          test "$(git show -s --format=%P HEAD)" = "$SOURCE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test -z "$(git diff --name-only "$SOURCE_SHA" "$candidate" -- .github/workflows)"
+          ref="refs/heads/ops/editorial-generated-$SOURCE_SHA"
+          header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          remote=$(git -c "http.https://github.com/.extraheader=$header" ls-remote origin "$ref")
+          if [[ -z "$remote" ]]; then
+            echo 'The verified candidate is available in the relay artifact.'
+            exit 0
+          fi
+          if [[ "$remote" == "$(printf '%s\t%s' "$candidate" "$ref")" ]]; then
+            exit 0
+          fi
+          test "$remote" = "$(printf '%s\t%s' "$SOURCE_SHA" "$ref")"
+          git -c "http.https://github.com/.extraheader=$header" \
+            push --force-with-lease="$ref:$SOURCE_SHA" origin "HEAD:$ref"

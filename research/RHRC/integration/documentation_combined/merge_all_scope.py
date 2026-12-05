@@ -223,6 +223,16 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # The December editorial merge requires its own exact source policy.
+    editorial_anchor = "1da0bcb38aad454cb84682053bccc2118dcfe065"
+    present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",editorial_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if present.returncode == 0:
+        editorial = subprocess.run(["git","--no-replace-objects","-C",str(repo),"merge-base","--is-ancestor",editorial_anchor,head])
+        require(editorial.returncode in (0,1),"Cannot authenticate December editorial ancestry")
+        if editorial.returncode == 0:
+            from . import december_editorial_scope
+            return december_editorial_scope.inspect(repo,head)
+    require(combined.PREFIX+"DECEMBER_EDITORIAL_SCOPE.json" not in tree(repo,head),"Unreviewed editorial scope marker")
     # V8 is sealed by immutable first-authored ancestry.
     msm_v8_anchor = "f8bd19f0f70b990b2745b56523b2483112ed8c46"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v8_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
