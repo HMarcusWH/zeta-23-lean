@@ -66,7 +66,9 @@ private theorem actual_row_gram_bound (D : Data P) {S : Type} [Fintype S]
 /-- Check the exact defining volume identity at a variable twist, separately
 from the concrete determinant application. No nonvanishing hypothesis is added. -/
 private theorem actual_row_volume_eq (D : Data P) (t : D.MFoldTwist) :
-    D.𝔷 t = ((D.Θ t).normDet : ℂ) ^ 2 := rfl
+    D.𝔷 t = ((LinearMap.normDet (𝕜 := ℂ) (U := ↥D.rows)
+      (V := LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
+      (D.Θ t)) : ℂ) ^ 2 := rfl
 
 -- The two prior public specializations exhausted the 4M heartbeat budget.
 -- Keep the generic proof and all other declarations at the registered budget;

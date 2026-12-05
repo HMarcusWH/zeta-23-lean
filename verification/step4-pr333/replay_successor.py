@@ -3553,7 +3553,7 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "955291beb7b9c6db6be70fd67ca1966469cb01a0"
+    active_blob = "9255105bb09fc5ec95af5db0e12e303e7697b884"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")
