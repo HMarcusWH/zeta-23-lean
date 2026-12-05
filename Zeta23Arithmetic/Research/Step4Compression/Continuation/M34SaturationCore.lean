@@ -48,13 +48,18 @@ lemma m34_sat_diagonal (d : n → Kˣ)
     simp only [M,Matrix.diagonal_apply]
     split_ifs <;> simp
   · change (u⁻¹).1 = L+M*(diagGL d).1
-    rw [← map_inv]
+    -- First transport the inverse in the group of units, not in the matrix ring.
+    have huinv : u⁻¹ = diagGL (fun i => (m34SatUnit O (d i))⁻¹) := by
+      change (diagGL (fun i => m34SatUnit O (d i)))⁻¹ =
+        diagGL ((fun i => m34SatUnit O (d i))⁻¹)
+      exact (map_inv diagGL _).symm
+    simp only [huinv, coe_diagGL]
     ext i j
     by_cases hij : i=j
     · subst j
       by_cases h : (d i).1 ∈ O <;>
-        simp [u,L,M,m34SatUnit,h,Matrix.diagonal_mul_diagonal,Matrix.diagonal_apply]
-    · simp [u,L,M,Matrix.diagonal_mul_diagonal,Matrix.diagonal_apply,hij]
+        simp [L,M,m34SatUnit,h,Matrix.diagonal_mul_diagonal,Matrix.diagonal_apply]
+    · simp [L,M,Matrix.diagonal_mul_diagonal,Matrix.diagonal_apply,hij]
 
 /-- Exact saturation under the two integral Smith factors. The left
 factor is not mistakenly included in the new saturating matrix. -/
@@ -94,11 +99,11 @@ lemma m34_multiplier_sq_product (g : Gf E n) :
     ‖finMultiplier g‖ ^ 2 = (∏ᶠ w : FinPlace E,
       ‖((saturatingElem g.1).1.1.det) w‖)⁻¹ := by
   classical
-  let x := (saturatingElem g.1).1.det
+  let x : (𝔸f E)ˣ := Matrix.GeneralLinearGroup.det (saturatingElem g.1).1
   have hx : 0 < ideleAbs (finIdeleIncl x) := ideleAbs_pos
   have h : ‖finMultiplier g‖ = (Real.sqrt (ideleAbs (finIdeleIncl x)))⁻¹ := by
     change ‖chiFin x‖ = _
-    simp [chiFin,chiAdelic,norm_inv,norm_mul,abs_of_nonneg (Real.sqrt_nonneg _)]
+    simp [chiFin,chiAdelic,Circle.norm_coe,norm_inv,norm_mul,abs_of_nonneg (Real.sqrt_nonneg _)]
   have habs : ideleAbs (finIdeleIncl x) =
       ∏ᶠ w : FinPlace E, ‖x.1 w‖ := by
     simp [ideleAbs, finIdeleIncl]
@@ -120,11 +125,10 @@ theorem m34_index_product_of_local_prices (g : Gf E n) (T : Finset (FinPlace E))
     ‖finMultiplier g‖ ^ 2 = ∏ w ∈ T,(w.q:ℝ)^(neg w) := by
   have hnorm (w : FinPlace E) : ‖((saturatingElem g.1).1.1.det) w‖ =
       ((w.q:ℝ)^neg w)⁻¹ := by
+    let x : (𝔸f E)ˣ := Matrix.GeneralLinearGroup.det (saturatingElem g.1).1
     have hne : ((saturatingElem g.1).1.1.det) w ≠ 0 := by
-      intro hz
-      have hv := hval w
-      rw [hz, map_zero] at hv
-      simpa using hv
+      change (evalAt w) x.1 ≠ 0
+      exact (Units.map (evalAt w) x).ne_zero
     rw [norm_locField_eq_q_zpow hne,hval w]
     simp [_root_.zpow_neg]
   rw [m34_multiplier_sq_product]

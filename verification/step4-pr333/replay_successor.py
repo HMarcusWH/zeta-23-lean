@@ -545,7 +545,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'ab946f7617b8cbc86ee550b8640370684164008b',
          'expected_provenance': 'M34_FINITE_INDEPENDENT_STATEMENTS',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCoreDefs.lean': 'a81e399d9de3cf6146625157434b761eddf6bc5d',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean': 'a5a9e4e22ceafb269380c223c9e72cadd225435e'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean': '802164e71a918670dbbb16e3ccc7af5ec7652168'},
          'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_sat_diagonal': ('Step4PR333Expected.M34SaturationCore.DiagonalSaturates',
                                                                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean'),
                    'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_sat_integral_transport': ('Step4PR333Expected.M34SaturationCore.TransportSaturation',
@@ -3578,7 +3578,7 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "cba491fbc66bd6e5364bfd21087c8866a0e06d5b"
+    active_blob = "eb720b39521893cda81c9062362daf50b27e38ae"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")
