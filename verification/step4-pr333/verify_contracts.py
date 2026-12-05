@@ -1,0 +1,136 @@
+"""Fail-closed, additive source/registry check. Not a proof verifier."""
+import json, pathlib, re, subprocess
+
+HERE=pathlib.Path(__file__).resolve().parent
+REPO=HERE.parent.parent
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+def git(*args):
+    return subprocess.check_output(["git","-C",str(REPO),*args]).decode().strip()
+def load(name):
+    return json.loads((HERE/name).read_text())
+def main():
+    lock=load("SOURCE_LOCK.json")
+    reg=load("CONTRACTS.json")
+    candidates=load("CANDIDATES.json")
+    base=lock["base_commit"]
+    parent=lock["frozen_parent_head"]
+    require(git("rev-parse",base+"^{tree}")==lock["base_tree"],"base tree")
+    require(git("rev-parse",parent+"^{tree}")==lock["frozen_parent_tree"]==lock["base_tree"],"parent tree")
+    subprocess.run(["git","-C",str(REPO),"merge-base","--is-ancestor",base,"HEAD"],check=True)
+    require(git("rev-list","--parents","-n","1",base).split()[1:]==lock["merge_parents"],"merge parents")
+    require(len(lock["reference_blobs"])==61,"anchor count")
+    for path,blob in lock["reference_blobs"].items():
+        require(git("rev-parse",base+":"+path)==git("rev-parse","HEAD:"+path)==blob,"anchor: "+path)
+    diff=[row.split("\t") for row in git("diff","--name-status","--no-renames",base,"HEAD").splitlines()]
+    require(all(len(row)==2 and row[0]=="A" for row in diff),"not additive")
+    paths={row[1] for row in diff}
+    require(paths==set(load("ADDED_PATHS.json")),"file inventory")
+    for path in paths:
+        require(git("ls-tree","HEAD","--",path).startswith("100644 blob "),"mode: "+path)
+    rows=reg["units"]
+    units={u["unit_id"]:u for u in rows}
+    require(len(rows)==len(units)==186 and len({u["contract_id"] for u in rows})==155,"registry coverage")
+    require(len({u["owner"] for u in rows})==13,"owner count")
+    require(reg["claim"]==lock["claim"]=="RH_OPEN","claim firewall")
+    require(not lock["private_corpus_published"],"private corpus")
+    require(all(u["proof_status"] in {"NOT_COMPILED","OPEN","BLOCKED","NOT_CHECKED"} and u["proof_digest"] is None for u in rows),"uncompiled proof status")
+    require(all(u["expected_type_digest"] is None for u in rows),"no preclaimed type qualification")
+    require(all(x in units for u in rows for k in ("requires_proofs","requires_target_definitions") for x in u[k]),"dependencies")
+    expected=candidates["expected_type_sources"]
+    require({p.stem for p in (HERE/"expected").glob("*.lean")}==set(expected),"expected file inventory")
+    for name,frozen in expected.items():
+        subprocess.run(["git","-C",str(REPO),"merge-base","--is-ancestor",frozen,"HEAD"],check=True)
+        path="verification/step4-pr333/expected/"+name+".lean"
+        require(git("rev-parse","HEAD:"+path)==git("rev-parse",frozen+":"+path),"expected source changed: "+path)
+    for correction in candidates["expected_source_corrections"]:
+        path="verification/step4-pr333/expected/"+correction["file"]
+        original=git("show",correction["original_commit"]+":"+path)
+        amended=git("show",correction["corrected_commit"]+":"+path)
+        require(re.sub(r"\bprefix\b","«prefix»",original)==amended,"challenge correction not purely lexical")
+    roots=candidates["units"]
+    partial=candidates["partial_receivers"]
+    helpers=candidates["helper_checks"]
+    extension=load("RESEARCH_EXTENSION_CONTRACTS.json")
+    require(extension["claim"]=="RH_OPEN" and extension["c1"]=="C1_OPEN" and extension["independent_supplier"]=="OPEN","extension claim firewall")
+    parents=extension["parents"]
+    parent_ids={p["id"] for p in parents}
+    require(len(parents)==len(parent_ids)==49,"extension parent inventory")
+    require(extension["original_contract_count"]==186,"extension original unit count")
+    require(all(not p["proof_authority"] and p["status"] in {"OPEN","BLOCKED","PARTIAL_SOURCE_UNCOMPILED","CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"} for p in parents),"extension parent authority")
+    require(next(p for p in parents if p["id"]=="S5.N18")["status"]=="OPEN","independent native supplier still open")
+    require(next(p for p in parents if p["id"]=="S5.N19")["status"]=="BLOCKED","native terminal still blocked")
+    eroots=extension["roots"]
+    require(all(any(r["extension_id"]==p or r["extension_id"].startswith(p+".") for p in parent_ids) or r["extension_id"]=="S5.P04.harmonic" for r in eroots),"extension root belongs to parent or scoped original helper")
+    require(all(any(r["extension_id"]==p["id"] or r["extension_id"].startswith(p["id"]+".") for r in eroots) for p in parents if p["status"] in {"PARTIAL_SOURCE_UNCOMPILED","CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"}),"extension candidate mapping")
+    require(len({r["extension_id"] for r in eroots})==len(eroots),"unique research extension roots")
+    require(all(r["status"]=="EXTENSION_CANDIDATE_UNCOMPILED" and not r["proof_authority"] for r in eroots),"extension candidate status")
+    all_roots=roots+partial+helpers+eroots
+    require(len(all_roots)==len({r["root"] for r in all_roots}),"unique proof roots")
+    ids={r["unit_id"] for r in roots}
+    require(ids=={u["unit_id"] for u in rows if u["implementation_status"]=="CANDIDATE_SOURCE_WRITTEN_UNCOMPILED"},"candidate mapping")
+    partial_ids={r["unit_id"] for r in partial}
+    require(partial_ids=={u["unit_id"] for u in rows if u["implementation_status"]=="PARTIAL_SOURCE_RECEIVER_UNCOMPILED"},"partial mapping")
+    alternative_ids={u for r in helpers for u in r["covers"]}
+    require(alternative_ids=={u["unit_id"] for u in rows if u["implementation_status"]=="ALTERNATIVE_HELPER_UNCOMPILED"},"alternative mapping")
+    require(not (ids & partial_ids or ids & alternative_ids or partial_ids & alternative_ids),"disjoint status sets")
+    for r in all_roots:
+        require(not r["proof_authority"],"proof authority")
+        require(r["file"] in paths and (REPO/r["file"]).is_file(),"candidate source")
+        require(r["epoch"] in {"generic","native","compact","calibration"},"epoch")
+        require(r["expected"].split(".")[1]+"Expected" in expected,"expected source missing")
+        if "unit_id" in r:
+            u=units[r["unit_id"]]
+            require(r["owner"]==u["owner"],"owner mismatch")
+            require((r["epoch"]=="calibration") == (u["role"]=="CALIBRATION_PROOF"),"calibration scope")
+            require(u["role"] in {"SUPPORT_PROOF","CONDITIONAL_PROOF","REQUIRED_SOURCE_JOIN_PROOF","CALIBRATION_PROOF"},"nonproof candidate role")
+    require(all(r["status"]=="CANDIDATE_UNCOMPILED" for r in roots),"candidate status")
+    require(all(r["status"]=="PARTIAL_SOURCE_RECEIVER" for r in partial),"partial status")
+    require(all(r["status"]=="HELPER_CANDIDATE_UNCOMPILED" for r in helpers),"helper status")
+    intake=load("M15_M22_INTAKE.json")
+    require(intake["schema"]=="STEP4_PR333_M15_M22_INTAKE_V1" and not intake["proof_authority"]
+            and intake["supplier_promotions"]==0 and intake["original_contract_units"]==186,
+            "continuation authority")
+    scope_roots=[r for r in helpers if r.get("replay_scope") in {"continuation","continuation-attributed"}]
+    require(len(scope_roots)==16 and {r["root"] for r in scope_roots}==set(intake["expected_type_roots"]),
+            "continuation root inventory")
+    fragments=intake["compile_only_fragments"]
+    require(len(fragments)==4 and len({r["root"] for r in fragments})==4 and
+            not ({r["root"] for r in fragments} & {r["root"] for r in all_roots}) and
+            all(r["file"] in paths and not r["proof_authority"] and
+                r["status"]=="COMPILE_WITH_PARENT_EXACT_TYPE_PENDING" for r in fragments),
+            "continuation fragment inventory")
+    require(intake["candidate_bodies"]==len(scope_roots)+len(fragments)==20,
+            "continuation candidate count")
+    for p,blob in intake["file_blobs"].items():
+        require(p in paths and git("rev-parse","HEAD:"+p)==blob,"continuation blob mismatch: "+p)
+    for r in scope_roots:
+        require(not r["covers"] and expected[r["expected"].split(".")[1]+"Expected"]==
+                intake["expected_source_commit"],"continuation type or registry scope")
+        require((r.get("replay_scope")=="continuation-attributed")== (r.get("source_class")=="attributed"),
+                "attributed refactor scope")
+    attributed_file="Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean"
+    attributed_module=attributed_file.removesuffix(".lean").replace("/",".")
+    calibration_file="Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
+    calibration_module=calibration_file.removesuffix(".lean").replace("/",".")
+    for p in paths:
+        if p.endswith(".lean"):
+            if p!=calibration_file:
+                require(not re.search(r"^import\s+"+re.escape(calibration_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"historical calibration import: "+p)
+            if p!=attributed_file:
+                require(not re.search(r"^import\s+"+re.escape(attributed_module)+r"\s*$",(REPO/p).read_text(),flags=re.M),"attributed refactor import: "+p)
+            # A lexical guard only; compiler axiom audit is separate.
+            src=(REPO/p).read_text()
+            src=re.sub(r"/-.*?-/","",src,flags=re.S)
+            src=re.sub(r"--[^\n]*","",src)
+            require(not re.search(r"\b(?:sorry|admit|axiom|native_decide)\b",src),"untrusted source marker: "+p)
+    print(json.dumps({"status":"SOURCE_SCOPE_AND_INVENTORY_PASS","head":git("rev-parse","HEAD"),
+                      "tree":git("rev-parse","HEAD^{tree}"),"added_paths":len(paths),
+                      "units":186,"candidate_units":len(ids),"proof_roots":len(roots),
+                      "partial_units":len(partial_ids),"alternative_units":len(alternative_ids),"helper_roots":len(helpers),"research_extension_roots":len(eroots),
+                      "continuation_expected_roots":len(scope_roots),"continuation_compile_only_fragments":len(fragments),
+                      "target_definition_units":sum(u["implementation_status"]=="TARGET_DEFINITION_SOURCE_WRITTEN_UNELABORATED" for u in rows),
+                      "proof_authority":False},sort_keys=True))
+if __name__=="__main__":
+    main()

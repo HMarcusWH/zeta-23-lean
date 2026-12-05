@@ -1,0 +1,107 @@
+{
+  "candidate_bodies": 20,
+  "compile_only_fragments": [
+    {
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "proof_authority": false,
+      "root": "Filling.Fits.m21_normalized_gram",
+      "status": "COMPILE_WITH_PARENT_EXACT_TYPE_PENDING"
+    },
+    {
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "proof_authority": false,
+      "root": "Filling.Fits.m21_normalized_energy",
+      "status": "COMPILE_WITH_PARENT_EXACT_TYPE_PENDING"
+    },
+    {
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "proof_authority": false,
+      "root": "Filling.Fits.m21_bad_mass",
+      "status": "COMPILE_WITH_PARENT_EXACT_TYPE_PENDING"
+    },
+    {
+      "file": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+      "proof_authority": false,
+      "root": "Filling.Fits.m21_positive_range",
+      "status": "COMPILE_WITH_PARENT_EXACT_TYPE_PENDING"
+    }
+  ],
+  "expected_type_roots": [
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.three_quarter_translate_budget",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.three_quarter_aggregate_budget",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.old_long_of_paid_completion",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.exists_period_unit_normalizer",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.paid_hook_cancel",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m20_large_test_margin",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m20_one_sided_tail",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.source_spectral_of_three_quarter",
+    "Data.m21_rowdim_pos_candidate",
+    "Data.m21_ramifying_kernel_loss",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.defect_completion_of_common_quotient",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.quotient_completion_of_integral_complement",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_full_defect_of_period_generators",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_exact_long_of_period_generators",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_period_generators_attributed_refactor",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_exact_long_attributed_candidate"
+  ],
+  "head": "94e116ce8c0976054a875e5806157b505629664b",
+  "notes": [
+    "Four dependent M21 fragments compile with the actual endpoint module; their separate exact type challenges remain open.",
+    "The attributed generator body is quarantined as a reconstruction baseline, not an independent arithmetic proof.",
+    "Expected sources are authored and frozen before branch integration, not external referee certification."
+  ],
+  "proof_authority": false,
+  "schema": "STEP4_PR333_M15_M22_INTAKE_V1",
+  "static_repairs": [
+    {
+      "file": "M15SourceJoinCandidate.lean",
+      "original_sha256": "682dd29033a5e2628187aca075dad1ffc9c8f187fd5da764ddcd0a083e92d302",
+      "staged_sha256": "48ef6d79acae16355da0b4cb6435537307c2958b9c376deac66b6bcb9abf1f4b"
+    },
+    {
+      "file": "M17SourceJoinCandidates.lean",
+      "original_sha256": "ef4bf9548206cc4d267aa433234eaae138053837edd39c4add1ed39b41ee1f58",
+      "staged_sha256": "1a774f7dd9c1b02216903e2b3aa39c6acacc3a0db5f78bf4cd2b7508700a5a80"
+    },
+    {
+      "file": "M21PreSpreadCandidates.lean",
+      "original_sha256": "9052bfc968aa789afcde20489ee7ef190a7e400888473145575ddb2cfb5c4acb",
+      "staged_sha256": "4fac00f2ea181fb225c6b8bf3660682ecd4792a05657ef7919f280f07dc3a07e"
+    },
+    {
+      "file": "M22AttributedGeneratorRefactor.lean",
+      "original_sha256": "f4287f5a54745fcb6b8f49db17346020c90dfda9141fc15e52b3c4ee28102872",
+      "staged_sha256": "52d37bed6543b3f7d9fbc7774da8f99250e9b6145466b9800da9a7430f80041d"
+    },
+    {
+      "file": "M22DefectCompletionCandidate.lean",
+      "original_sha256": "823a98252988781be2a50b75f1116fe09a79936e8ab165bd655ee2b66f3ce99c",
+      "staged_sha256": "1b2bed6a98850fc09ce4d8fe6e45d6f66761e49e1228a8fdedc8c7be04121888"
+    }
+  ],
+  "status": "UNCOMPILED_CANDIDATE_INTAKE",
+  "supplier_promotions": 0,
+  "expected_source_commit": "b28fc826af9061360ac935b696128871b59fb9a8",
+  "file_blobs": {
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M15M17ScalarCandidates.lean": "09b119701de629211e90cbb946e7c46c4944357d",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M15SourceJoinCandidate.lean": "a330f2fcec0506479b9b367bcf05f6fd6ea53812",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M17SourceJoinCandidates.lean": "65758448c18fcfd2c5f42dc6c2a521851590c43c",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M20MetricScalar.lean": "0c7b159107d746c19d3bbbbb8b50a971deaca01c",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean": "b572b45438ce2c3140e8edc4991597198c351658",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean": "23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22DefectCompletionCandidate.lean": "66f290bfe0f67f1f78f3ad31aab75f4730ae9d99",
+    "verification/step4-pr333/m15_m18_controls.py": "0ba042129b2b38f11b1ae280d82be021ccaf7892",
+    "verification/step4-pr333/m15_m18_receipt.json": "9a886a340d0c7c3b57e7cdb2943cd6b84ef8bbed",
+    "verification/step4-pr333/m20_m22_controls.py": "5cb3c80ccfa8bb4c6205f103b462bc1f6f5e6817",
+    "verification/step4-pr333/m20_m22_receipt.json": "e93be8e6a1bb1109a5fa3ce0da90870b63248d4c",
+    "verification/step4-pr333/expected/ContinuationScalarExpected.lean": "68db5ec787f72c1e909a7ecd0c7fb308865e9614",
+    "verification/step4-pr333/expected/ContinuationCoverageExpected.lean": "5058d2fed484ae9ef32c3b187e9f19e1f85fd1ef",
+    "verification/step4-pr333/expected/ContinuationFillingExpected.lean": "82cb8a13fe520418687923caca701382514e8038",
+    "verification/step4-pr333/expected/ContinuationCompletionExpected.lean": "33b4478c72e772f1821aaee7ce7b72f3de7360bc"
+  },
+  "original_contract_units": 186,
+  "original_candidate_units": 117,
+  "original_helpers": 33,
+  "replay_scope": "continuation",
+  "attributed_scope": "continuation-attributed"
+}

@@ -1,0 +1,29 @@
+{
+  "checks": 8133,
+  "classification": "synthetic_exact_rational_controls_not_proof",
+  "counts": {
+    "averaged_eta_triangle_squared": 112,
+    "averaged_one_sided_budget": 112,
+    "averaged_triangle_squared": 112,
+    "cross_block_sufficient_budget": 7,
+    "full_defect_no_inverse_needed": 109,
+    "large_rank_radical_margin": 7,
+    "large_rank_total_margin": 7,
+    "large_subspace_loss_contradiction": 560,
+    "one_sided_decomposition": 2048,
+    "one_sided_local_loss": 2048,
+    "overlap_loss_nonnegative": 56,
+    "projection_equal_rank": 56,
+    "projector_contraction": 2048,
+    "quadratic_vs_quartic": 7,
+    "schur_determinant_identity": 109,
+    "schur_hadamard_budget": 109,
+    "singular_prefix_full_det_zero": 3,
+    "square_root_free_trace_bound": 56,
+    "strict_squared_angle_margin": 7,
+    "unlifted_trace_bound_margin": 560
+  },
+  "python": "3.13.5",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}
