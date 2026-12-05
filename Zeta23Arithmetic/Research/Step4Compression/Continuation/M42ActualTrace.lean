@@ -99,9 +99,13 @@ lemma m42_actual_range_loss (s : D.G) :
   have hker : ((⊥ : Submodule ℂ D.rows).comap B) = B.ker := rfl
   change (finrank ℂ D.Column:ℝ)-finrank ℂ ((⊥ : Submodule ℂ D.rows).comap B)-_≤_ at hr
   rw [hker] at hr
+  have hR : (⊥ : Submodule ℂ D.rows) ⊔ (D.projectedPoincare s).range =
+      (D.projectedPoincare s).range := bot_sup_eq
+  have hdimR := congrArg (fun K : Submodule ℂ D.rows => finrank ℂ ↥K) hR
+  rw [hdimR] at hr
   have hr' : (finrank ℂ D.Column:ℝ)-finrank ℂ B.ker-
       D.f*(D.N-1:ℝ)⁻¹*finrank ℂ D.Column ≤ finrank ℂ (D.projectedPoincare s).range := by
-    simpa only [bot_sup_eq,finrank_bot,Nat.cast_zero,sub_zero] using hr
+    simpa only [finrank_bot,Nat.cast_zero,sub_zero] using hr
   have hb : 1000≤D.b := D.le_of_hasLogBound
   have hf : (D.f:ℝ)≤D.b/1000 := D.le_of_hasLogBound
   have hN : D.b^9≤(D.N:ℝ)-1 := le_sub_iff_add_le.mpr D.le_of_hasLogBound

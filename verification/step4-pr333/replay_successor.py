@@ -545,7 +545,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'ab946f7617b8cbc86ee550b8640370684164008b',
          'expected_provenance': 'M34_FINITE_INDEPENDENT_STATEMENTS',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCoreDefs.lean': 'a81e399d9de3cf6146625157434b761eddf6bc5d',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean': '12a6cc62d2ff47cc56588a0fbb6389618076c9fb'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean': 'a5a9e4e22ceafb269380c223c9e72cadd225435e'},
          'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_sat_diagonal': ('Step4PR333Expected.M34SaturationCore.DiagonalSaturates',
                                                                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean'),
                    'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_sat_integral_transport': ('Step4PR333Expected.M34SaturationCore.TransportSaturation',
@@ -1203,7 +1203,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean":
-                "15f9c3f0c6814c6ac48842d7d60182878bb9e4f5",
+                "3d9ffb8c816403d2e4c586e80a5b64ea39e3d20f",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":

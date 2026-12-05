@@ -68,17 +68,20 @@ lemma m34_sat_integral_transport (d u k l : GL n K)
   have hk' : k.1 ∈ O.matrix := hk.isIntMatrix
   refine ⟨?_,?_,L*l.1,O.matrix.mul_mem hL hl',M*(k⁻¹).1,O.matrix.mul_mem hM hki,?_⟩
   · exact O.matrix.mul_mem hli hu
-  · have H : ((k*d*l)*(l⁻¹*u)).1 = k.1*(d*u).1 := by
-      congr 1; group
+  · have H : (k*d*l)*(l⁻¹*u) = k*(d*u) := by group
     change ((k*d*l)*(l⁻¹*u)).1 ∈ O.matrix
-    rw [H]
+    rw [H, Units.val_mul]
     exact O.matrix.mul_mem hk' hdu
   · change ((l⁻¹*u)⁻¹).1 = L*l.1+(M*(k⁻¹).1)*(k*d*l).1
-    simp only [mul_inv_rev,inv_inv,Units.val_mul]
-    rw [hEq,add_mul]
-    have he : (k⁻¹).1*k.1=1 := by simp
+    have H : (l⁻¹*u)⁻¹ = u⁻¹*l := by group
+    rw [H, Units.val_mul, hEq, add_mul]
+    simp only [Units.val_mul]
+    have he : (k⁻¹).1*k.1=1 := by
+      simpa only [Units.val_mul, Units.val_one] using
+        congrArg (fun x : GL n K => x.1) (inv_mul_cancel k)
     calc
-      L*l.1+M*d.1*l.1 = L*l.1+M*(k⁻¹).1*k.1*d.1*l.1 := by rw [Matrix.mul_assoc M (k⁻¹).1 k.1,he,Matrix.mul_one]
+      L*l.1+M*d.1*l.1 = L*l.1+M*(k⁻¹).1*k.1*d.1*l.1 := by
+        rw [Matrix.mul_assoc M (k⁻¹).1 k.1,he,Matrix.mul_one]
       _ = _ := by noncomm_ring
 
 end Sat
@@ -90,12 +93,21 @@ inverse determinant prices are combined. -/
 lemma m34_multiplier_sq_product (g : Gf E n) :
     ‖finMultiplier g‖ ^ 2 = (∏ᶠ w : FinPlace E,
       ‖((saturatingElem g.1).1.1.det) w‖)⁻¹ := by
+  classical
   let x := (saturatingElem g.1).1.det
   have hx : 0 < ideleAbs (finIdeleIncl x) := ideleAbs_pos
   have h : ‖finMultiplier g‖ = (Real.sqrt (ideleAbs (finIdeleIncl x)))⁻¹ := by
-    simp [finMultiplier,glMultiplier,chiFin,chiAdelic,x,norm_inv,norm_mul,abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [h,inv_pow,Real.sq_sqrt hx.le]
-  simp [ideleAbs,finIdeleIncl,x]
+    change ‖chiFin x‖ = _
+    simp [chiFin,chiAdelic,norm_inv,norm_mul,abs_of_nonneg (Real.sqrt_nonneg _)]
+  have habs : ideleAbs (finIdeleIncl x) =
+      ∏ᶠ w : FinPlace E, ‖x.1 w‖ := by
+    simp [ideleAbs, finIdeleIncl]
+  calc
+    ‖finMultiplier g‖ ^ 2 = (Real.sqrt (ideleAbs (finIdeleIncl x)))⁻¹ ^ 2 :=
+      congrArg (fun r : ℝ => r ^ 2) h
+    _ = (ideleAbs (finIdeleIncl x))⁻¹ := by rw [inv_pow, Real.sq_sqrt hx.le]
+    _ = (∏ᶠ w : FinPlace E, ‖x.1 w‖)⁻¹ := congrArg (fun r : ℝ => r⁻¹) habs
+    _ = _ := rfl
 
 /-- Transport the local determinant values for a finite set of exceptional
 places to one exact global index product. Outside T no negative exponent
@@ -108,8 +120,13 @@ theorem m34_index_product_of_local_prices (g : Gf E n) (T : Finset (FinPlace E))
     ‖finMultiplier g‖ ^ 2 = ∏ w ∈ T,(w.q:ℝ)^(neg w) := by
   have hnorm (w : FinPlace E) : ‖((saturatingElem g.1).1.1.det) w‖ =
       ((w.q:ℝ)^neg w)⁻¹ := by
-    rw [norm_locField_eq_q_zpow (by simp),hval]
-    simp [zpow_neg]
+    have hne : ((saturatingElem g.1).1.1.det) w ≠ 0 := by
+      intro hz
+      have hv := hval w
+      rw [hz, map_zero] at hv
+      simpa using hv
+    rw [norm_locField_eq_q_zpow hne,hval w]
+    simp [_root_.zpow_neg]
   rw [m34_multiplier_sq_product]
   simp_rw [hnorm]
   rw [finprod_eq_prod_of_mulSupport_subset _ (s:=T) (by
