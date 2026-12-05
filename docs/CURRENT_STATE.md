@@ -1,5 +1,7 @@
 # Current source and verification state — 30 November 2026
 
+**4 December editorial update:** the [dated paper archive and consolidated referee edition](../papers/2026-12-04/README.md) are available. This is a manuscript and citation release, not a new Lean kernel replay or a project-admission decision. The historical source/verification boundary below remains at its stated checkpoint.
+
 This is the navigation baseline after the proof-stack and paper merges, not a new
 proof receipt. The exact checkout used to start repository consolidation is
 [`24895bed922d8a24ed8937c1cac56547260d4ddf`](https://github.com/HMarcusWH/zeta-23-lean/tree/24895bed922d8a24ed8937c1cac56547260d4ddf),
@@ -69,8 +71,7 @@ Start from the [repository map](REPOSITORY_MAP.md), [reproduction guide](REPRODU
 [paper index](../papers/README.md). Current source validation must authenticate
 the integrated stack, the November 29 archive and a versioned maintenance
 delta. Canonical generation and fresh proof qualification are separate gates.
-The final Short Account, Full Master and Journal Manuscript are still under
-preparation; this consolidation does not upload or claim to finalize them.
+At the 30 November consolidation checkpoint the Short Account, Full Master and Journal Manuscript were still under preparation. The 4 December editorial archive above supersedes that publication-status note only.
 
 The dated November 21 orientation below is retained as historical material.
 Its use of “current,” its incomplete-route assessment and its counts apply to
