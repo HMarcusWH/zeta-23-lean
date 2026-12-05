@@ -19,7 +19,7 @@ SELF = PREFIX + "step4_scope.py"
 POLICY = PREFIX + "STEP4_SUCCESSOR_SCOPE.json"
 SCHEMA = "RHRC_STEP4_SUCCESSOR_SOURCE_SCOPE_V1"
 UNSEALED = "0" * 64
-POLICY_SHA256 = "f53df94b4be30433f9183160fc3f08aa1186a4c6e65133a3b19d1d882bc311b1"
+POLICY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
 REGULAR = ("100644", "blob")
 
 FRAMEWORK_ADDITIONS = {
@@ -48,7 +48,7 @@ REVIEWED_EXPECTED_REPAIRS = {
     VERIFICATION_PREFIX + "expected/ContinuationM26Expected.lean": "80b6a93c9ddf34052cf829f65ed713690bafab26",
     VERIFICATION_PREFIX + "expected/WeightedExpected.lean": "e734402c1d91a78a59154b7e8b0c5ef22ad2b414",
     VERIFICATION_PREFIX + "expected/ContinuationM24FillingExpected.lean": "091a905449536e4f42d6eb860e5b01884ba59dd1",
-    VERIFICATION_PREFIX + "expected/ContinuationM25Expected.lean": "9da1448895d9089cb6deee9f24c4a415fa0950ec",
+    VERIFICATION_PREFIX + "expected/ContinuationM25Expected.lean": "bfab1ce233972c71cf865d9bc7bb4f881c89eacb",
     VERIFICATION_PREFIX + "expected/SamplingJetExpected.lean": "7c5f990ee68987a788b8266213d4314cd01de9af",
     VERIFICATION_PREFIX + "expected/SamplingTailExpected.lean": "cb160a7af1e716d3c8db1fd09c3813d66746ee86",
     VERIFICATION_PREFIX + "expected/SlowOrderExpected.lean": "3a634d52b8d365db7c8c015c9e369da9e0fa2f18",

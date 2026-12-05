@@ -12,8 +12,8 @@ namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 The real m,t bounds are just the source rank bounds after casting. -/
 theorem m25_exp_scale_price (X U ell m t : ℝ)
     (hX : 0≤X) (h1 : 1000000*X≤U) (h2 : 1000000*U≤ell)
-    (hm0 : 0≤m) (ht0 : 0≤t)
-    (hm : m≤2*exp (X/2)) (ht : t≤15*exp (5*X)) (hb : 1000≤exp ell) :
+    (hm0 : 0 ≤ m) (ht0 : 0 ≤ t)
+    (hm : m ≤ 2*exp (X/2)) (ht : t ≤ 15*exp (5*X)) (hb : 1000 ≤ exp ell) :
     exp X^99+exp U^2*(exp ell)^2+4*m^2*t*exp X^999≤(exp ell)^3/8 := by
   let x := exp X
   let v := exp U

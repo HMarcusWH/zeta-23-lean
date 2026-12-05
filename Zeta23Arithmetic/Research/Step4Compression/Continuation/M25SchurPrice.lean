@@ -12,6 +12,12 @@ open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelF
 open scoped Matrix ComplexOrder BigOperators
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 
+/-- As in S4Q.ActualCovolume, align only the finite equality instance of the determinant. -/
+private theorem m25_det_eq_classical {ι : Type*} [Fintype ι]
+    (dec : DecidableEq ι) (M : Matrix ι ι ℂ) :
+    @Matrix.det ι dec _ ℂ _ M = @Matrix.det ι (Classical.decEq ι) _ ℂ _ M := by
+  rw [Subsingleton.elim dec (Classical.decEq ι)]
+
 /-- The nonzero prefix permits Fischer cancellation. Use the actual prefix
 covolume at this embedding as the local logarithmic bound. No uniform
 lower bound on that determinant or new orthogonal basis is required. -/
@@ -55,7 +61,9 @@ theorem m25_schur_price_of_complement_norms (P : Parameters) (D : Data P)
   have hunit : IsUnit A := (Matrix.isUnit_iff_isUnit_det A).mpr (isUnit_iff_ne_zero.mpr ha)
   letI : Invertible A := Classical.choice hunit.nonempty_invertible
   have hdet : F.det=A.det*(C-Bᴴ*A⁻¹*B).det := by
-    rw [← hblocks,Matrix.det_fromBlocks₁₁,Matrix.invOf_eq_nonsing_inv]
+    rw [← hblocks]
+    simpa only [Matrix.invOf_eq_nonsing_inv, m25_det_eq_classical] using
+      S4Q.gram_block_schur_quotient_det_algebraic A B Bᴴ C
   rw [hdet,norm_mul,Real.exp_add,Real.exp_log hpos] at hf
   exact le_of_mul_le_mul_left hf hpos
 

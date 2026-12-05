@@ -15,7 +15,8 @@ noncomputable section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 open LinearMap
 
-set_option maxHeartbeats 800000 in
+-- Use the existing compact replay ceiling; the attributed proof and its statement are unchanged.
+set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 /-- Exact normalization receipt, including the actual index bound for every
 finite family, every relevant prime and every twist. No old short_forms

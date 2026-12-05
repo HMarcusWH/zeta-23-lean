@@ -118,15 +118,24 @@ theorem m24_normalized_preimage {ι I V : Type*} [Fintype ι] [DecidableEq ι]
   have hp := hpre s F
   have hm := hsplit s
   have htot := (htotal s).2
-  rw [inner_sub_right,Complex.sub_re] at hs
+  simp only [inner_sub_right, Complex.sub_re] at hcen hs
   rw [hf] at hcen
+  change (finrank ℂ (F.comap (B s)):ℝ)-e*c-
+      ∑ i, ‖Wᗮ.orthogonalProjectionOnto (P s (.single i 1))‖^2≤
+      (⟪u s,v A⟫_ℂ).re at hp
+  change ∑ i, ‖P s (.single i 1)‖^2 ≤ c+e*c at htot
+  have hmassBound := hcen.trans hs
   have hpay : (c/d)*(d-finrank ℂ F-Real.sqrt (19*e*d*(d-finrank ℂ F)))-2*e*c≤
-      c-finrank ℂ (F.comap (B s)) := by linarith only [hcen,hs,hp,hm,htot]
-  have heq : (c/d)*(d-finrank ℂ F-Real.sqrt (19*e*d*(d-finrank ℂ F))-2*e*d)=
-      (c/d)*(d-finrank ℂ F-Real.sqrt (19*e*d*(d-finrank ℂ F)))-2*e*c := by
-    field_simp [hd0.ne']; <;> ring
+      c-finrank ℂ (F.comap (B s)) := by
+    linarith only [hmassBound,hp,hm,htot]
+  have hcharge : (c/d)*(2*e*d)=2*e*c := by
+    calc
+      (c/d)*(2*e*d) = c*(2*e)*(d/d) := by ring
+      _ = 2*e*c := by rw [div_self hd0.ne']; ring
   refine ⟨s,?_⟩
-  rw [← heq] at hpay
-  simpa only [c,d,B] using hpay
+  change (c/d)*(d-finrank ℂ F-Real.sqrt (19*e*d*(d-finrank ℂ F))-2*e*d)≤
+      c-finrank ℂ (F.comap (B s))
+  rw [mul_sub,hcharge]
+  exact hpay
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

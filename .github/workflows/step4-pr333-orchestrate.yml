@@ -484,8 +484,8 @@ jobs:
               "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean": "003022220e7aa737b804e41c3ab075db1a2b44a0",
               "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean": "beade4cd856d705ec158e43d8d31a5b55bc84a98",
               "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean": "d6e05f828f656af0ea70252506d78ba7fd46695c",
-              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean": "e63a9588937e726ca6b1839ded81d8dca5efd89f",
-              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean": "42757bcd5045f9200772d9dc4b9e675d480b2bd0",
+              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean": "8971acb735b630318f2b2ad366b288b97ba562f3",
+              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean": "346e08780b5a7e386b53969be7ed290bc814fea4",
           }
           pins = inputs["retained_core_source_blobs"]
           if set(paths) != set(pins):
@@ -601,13 +601,13 @@ jobs:
           65758448c18fcfd2c5f42dc6c2a521851590c43c 65758448c18fcfd2c5f42dc6c2a521851590c43c Zeta23Arithmetic/Research/Step4Compression/Continuation/M17SourceJoinCandidates.lean
           23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean
           66f290bfe0f67f1f78f3ad31aab75f4730ae9d99 9a83e98d9e21c1a3b6753fd1e867564d1e7e9b95 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22DefectCompletionCandidate.lean
-          bbfca56e140cfe521e2e45c759c4e0a34db48f1b 25a76d6fe151db09fef7208440d9e560db250cda Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean
+          bbfca56e140cfe521e2e45c759c4e0a34db48f1b 9cec8555b147430fba6d8c5ead6dd1610fb7b33a Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean
           bd34fe89fead685b338b12d246a582cc120baed2 003022220e7aa737b804e41c3ab075db1a2b44a0 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean
           cee476a90d7c3b5c9b874e64ac1f6e19876817d6 cee476a90d7c3b5c9b874e64ac1f6e19876817d6 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AttributedComposition.lean
           af468d160ba4903548a59286a5ee9a056fbe62d1 beade4cd856d705ec158e43d8d31a5b55bc84a98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean
           d6e05f828f656af0ea70252506d78ba7fd46695c d6e05f828f656af0ea70252506d78ba7fd46695c Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean
-          21148bf755a225abe9098e31a7430d99bad98e7f e63a9588937e726ca6b1839ded81d8dca5efd89f Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean
-          bdb1e434214378551e92e81654637edffbc90778 42757bcd5045f9200772d9dc4b9e675d480b2bd0 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean
+          21148bf755a225abe9098e31a7430d99bad98e7f 8971acb735b630318f2b2ad366b288b97ba562f3 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean
+          bdb1e434214378551e92e81654637edffbc90778 346e08780b5a7e386b53969be7ed290bc814fea4 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean
           a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
           fea4d799b1d4f5fbca945b667803f7fd898baeb2 fea4d799b1d4f5fbca945b667803f7fd898baeb2 Zeta23Arithmetic/Research/Step4Compression/S34/DefectCompletion.lean
           09dea541cefc1ca83d96fcc5fb29c38120df660a 09dea541cefc1ca83d96fcc5fb29c38120df660a Zeta23Arithmetic/Research/Step4Compression/S34/DefectDefinitions.lean
