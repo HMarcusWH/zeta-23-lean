@@ -4,7 +4,8 @@ This directory preserves the RH-directed research built on Zeta23: finite
 Weil/CCM and exceptional-zero routes, source-faithful OPICA constructions,
 arithmetic experiments, countermodels and research-control infrastructure.
 The [consolidated source and receipt state](../../docs/CURRENT_STATE.md) records
-the checked strict proof, native candidate terminals and manuscript archives.
+the strict compact proof and the archived checks of the two native terminals in
+the [4 December referee edition](../../papers/2026-12-04/master/README.md).
 Earlier independent Step 4 estimates remain open in their historical scopes;
 RH, C1 and Step 4 remain OPEN under manual project admission.
 
@@ -14,19 +15,22 @@ RH, C1 and Step 4 remain OPEN under manual project admission.
 | --- | --- |
 | Understand the mathematical attempt | [Project guide](../../docs/PROJECT_GUIDE.md), [glossary](../../docs/MATHEMATICAL_GLOSSARY.md) |
 | Locate a reusable result | [Component catalogue](../../docs/REUSABLE_COMPONENTS.md), [examples](../../docs/EXAMPLES.md) |
-| Connect written results to formal source | [Result map](../../docs/RESULTS_AND_FORMALIZATION.md), [paper archive](../../papers/README.md) |
+| Connect written results to formal source | [Result map](../../docs/RESULTS_AND_FORMALIZATION.md), [referee correspondence report](../../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) |
 | Reproduce a theorem, finite calculation or graph query | [Reproduction recipes](../../docs/REPRODUCIBILITY.md), [repository map](../../docs/REPOSITORY_MAP.md) |
 | Inspect proof and research governance | [Framework guide](../../docs/FRAMEWORKS.md), [authority policy](DOCUMENTATION_AUTHORITY.md) |
 | Find an earlier failed inference | [Failure lessons](../../docs/PROJECT_GUIDE.md#what-failed-and-what-would-justify-reopening-it), [countermodels](countermodels/README.md), [dead-route ledger](DEAD_ROUTES.md) |
 
-## Final source entry points
+## Research package entry points
 
 The [integration index](integration/README.md) follows OPICA through the native
 follow-up and Rounds 2–6. The [arithmetic-frontier guide](integration/opica_round4/arithmetic_frontier/README.md)
 locates the November moment-slice and rate work, and the
 [Round 5 source](../../Zeta23/OPICARound5/ParityMomentBridge.lean) supplies the
 parity-moment bridge. The [Round 6 guide](integration/opica_round6/README.md)
-connects finite native-cell/stopping algebra with the final paper reductions.
+connects finite native-cell/stopping algebra with the Round 6 paper reductions.
+The [Round 7 compression programme](integration/opica_round7_unified_compression/README.md)
+and [Minimum Sufficient Mathematics](integration/opica_round7_minimum_sufficient/README.md)
+describe the later research and audit packages.
 
 The [Round 4 closure register](integration/opica_round4/CLOSURE_OBLIGATIONS.json)
 and [Round 6 constraint register](integration/opica_round6/CONSTRAINTS.json)
@@ -37,10 +41,16 @@ meanings.
 
 ## Preserved research history
 
+The [obstruction ledger](OBSTRUCTION_LEDGER.md), [research leads](RESEARCH_LEADS.md)
+and [Control-v2 record](control_v2/README.md) preserve statuses at the PRs they
+name. The October OPICA package guides record their own releases. Use the
+[December referee edition](../../papers/2026-12-04/master/README.md) for the
+published argument.
+
 The account below retains route, theorem and control checkpoints. Its old
 “current”, “next” and active-PR wording describes the stated historical source.
 It does not direct new work on this documentation branch. Use the
-[frozen orientation](../../docs/CURRENT_STATE.md) and the exact source/evidence
+[current verification guide](../../docs/CURRENT_STATE.md) and the exact source/evidence
 links before using a historical result.
 
 <details>

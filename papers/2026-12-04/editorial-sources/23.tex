@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,geometry,fancyhdr}
+\geometry{paperwidth=595.276bp,paperheight=841.890bp,left=27mm,right=27mm,top=26mm,bottom=25mm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\definecolor{ink}{HTML}{20495A}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily Editorial corrections}\fancyfoot[R]{\small\sffamily C\thepage}
+\begin{document}
+{\small\sffamily\color{ink}4 DECEMBER 2026}\par\vspace{3pt}
+{\huge\bfseries Corrections}\par\vspace{2pt}
+{\large\itshape Corrected Native Source Transforms, Double-Exponential Localization, and Logarithmic-Window Arithmetic Observation}\par
+\vspace{4pt}\hrule\vspace{4pt}
+\subsection*{Page 9. The common domain in Corollary 5.3}
+Assume that $g$ and $f_w-C_w$ satisfy the meromorphy and punctured-disk holomorphy conditions of Definition 5.1 for the same center $\lambda$ and radius $r$. On the boundary circle, (30) controls the difference $g-(f_w-C_w)$ by the sum of the three error bounds. Cauchy's formula on that circle compares their Laurent coefficients at $\lambda$.
+\subsection*{Pages 10--11. The two source zeros in the contour shift}
+Write $Q_0(z)$ for the box product in the Laplace variable. The original source already contains two applications of $P$ to the box density. Consequently the exact factorization is
+\[
+ J_d(z)=(z^2-\tfrac14)^{d+2}Q_0(z).
+\]
+This is the source-family box formula in the pinned \texttt{ForwardLocalization.lean} (lines 114--119). At $z=1/2$ the product $\zeta(z+1/2)^\ell\zeta'(z+1/2)$ has a pole of order $\ell+2$. The source zero has order at least $d+2$ and $d\geq\ell$, so the singularity in (35) is removable. The remaining factors are holomorphic there. This supplies the cancellation used to move the contour in Proposition 6.3.
+\subsection*{Page 19. The lower limit in Theorem 10.5}
+Fix $0<b<c<\theta$. For sufficiently large $n$, the full energy is at least $e^{2cT_n}-1$, and $2|\ell_n|=o(e^{2cT_n})$. Thus $4M_n\geq \tfrac12 e^{2cT_n}$ eventually. The additive constant $\log 8$ divided by $2T_n$ tends to zero, so $\log(1+M_n)/(2T_n)\geq b$ eventually. Let $b\uparrow\theta$ to obtain (73).
+\subsection*{Pages 3, 17, 19 and 29. Later window-rate results}
+The open status of the window-rate evaluation refers to this paper's source revision. Theorems 1.1--1.3 of Paper X (October 27) address the fixed-source rate, the slowly varying source-order rate under $d_n\log(d_n+2)=o(T_n)$, and the registered fixed two-factor observations. The estimates here compare rates for the schedules specified in this paper.
+
+\end{document}
