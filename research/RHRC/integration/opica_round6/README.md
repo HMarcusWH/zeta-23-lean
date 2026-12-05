@@ -8,7 +8,7 @@ This is the final finite-arithmetic package included in the
 The [workflow index](../../../../docs/REPRODUCIBILITY.md#workflow-index) separates
 its finite, graph and compiler checks from full production qualification.
 
-Step 4 and RH remain **OPEN**. The finite theorems, arithmetic experiments and paper reductions below concern the same proof search. They have different evidentiary force.
+At this Round 6 checkpoint, Step 4 and RH remained open. The finite theorems, arithmetic experiments and paper reductions below describe the work at that date. The [verification index](../../../../verification/README.md) gives the source and receipt for each later terminal check.
 
 ## Follow the arithmetic
 

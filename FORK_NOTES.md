@@ -9,9 +9,9 @@ The [4 December 2026 referee edition](papers/2026-12-04/master/README.md) and
 
 | Provenance | Where to inspect it |
 | --- | --- |
-| Inherited Zeta23 results and supporting mathematics | [UPSTREAM_README.md](UPSTREAM_README.md), [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md), source-file headers, [LICENSE](LICENSE) and [NOTICE](NOTICE) |
+| Inherited Zeta23 results and supporting mathematics | [UPSTREAM_README.md](UPSTREAM_README.md), [inherited formalization metadata](formalization.yaml), [UPSTREAM_AUDIT.md](UPSTREAM_AUDIT.md), source-file headers, [LICENSE](LICENSE) and [NOTICE](NOTICE) |
 | Fork's RH-directed constructions and later arithmetic | [Repository map](docs/REPOSITORY_MAP.md), [integration packages](research/RHRC/integration/README.md), original declarations and package contracts |
-| Written manuscripts | [Dated paper index](papers/README.md), [4 December manifest](papers/2026-12-04/MANIFEST.json), [original 21 November manifest](papers/MANIFEST_2026-11-21.json) |
+| Written manuscripts | [Latest editions and dated archives](papers/README.md#latest-editions), [4 December manifest](papers/2026-12-04/MANIFEST.json), [original 21 November manifest](papers/MANIFEST_2026-11-21.json) |
 | Formal and research evidence | [AUDIT.md](AUDIT.md), [result/evidence map](docs/RESULTS_AND_FORMALIZATION.md), original receipts and finite input records |
 
 The [arithmetic port notice](Zeta23Arithmetic/PORT_NOTICE.md) identifies the
@@ -21,10 +21,10 @@ GRH endpoint. In this fork the arithmetic estimate is supplied by
 [ArithmeticOnly.lean](Zeta23Arithmetic/New/ArithmeticOnly.lean) and specialized
 to the principal character in [NativePrincipal.lean](Zeta23Arithmetic/NativePrincipal.lean).
 
-The fork's independent Step 4 estimates remain open. Archiving the research does
-not attribute the upstream theorem to the fork or treat a manuscript as a
-whole-paper formal verification receipt. Cite the particular source and retain
-its attribution.
+The 21 November archive left independent Step 4 estimates open. The 1 December
+workflow checked the two native endpoints using the credited arithmetic input.
+Both receipts record formal validation PASS and project admission PENDING.
+Cite the source and checked revision for the result you use. [Route evidence](verification/README.md)
 
 The dated account below remains historical. Its former active-PR instructions,
 theorem anchors and pending-work labels must be read at their original

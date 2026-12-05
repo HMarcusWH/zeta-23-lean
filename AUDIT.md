@@ -17,7 +17,7 @@ certification, historical replay, source inventory and complete package
 acceptance each have their own scope. The [authority guide](research/RHRC/DOCUMENTATION_AUTHORITY.md)
 defines the precedence rules.
 
-The [upstream README](UPSTREAM_README.md), [upstream audit](UPSTREAM_AUDIT.md),
+The [upstream README](UPSTREAM_README.md), [formalization metadata](formalization.yaml), [upstream audit](UPSTREAM_AUDIT.md),
 [comparator guide](comparator/README.md), [LICENSE](LICENSE) and [NOTICE](NOTICE)
 retain the inherited project's separate statements and attribution.
 Independent mathematical certification of the referee edition and project admission

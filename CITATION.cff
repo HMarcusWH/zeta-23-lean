@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: >-
   Cite the exact commit and the particular module or manuscript you use.
-  This record identifies the 4 December manuscript edition merged to the
-  default branch on 5 December 2026. For
-  formal verification cite the applicable workflow and source revision.
+  This software record identifies the publication merge on 5 December 2026.
+  For a manuscript, cite its author, title, edition date and archived file.
+  For formal verification, cite the workflow and staged source revision.
   Preserve individual manuscript authorship and upstream attribution.
 type: software
 title: "Zeta23 RH research fork: finite detectors, source transport, and arithmetic constraints"
@@ -18,9 +18,11 @@ version: "referee-edition-2026-12-04"
 abstract: >-
   Research fork maintained by Marcus Hermansson. This edition includes
   Canonical Weil Forms and Arithmetic Rate Transfer in four volumes, a
-  40-paper editorial collection, and a manuscript-to-Lean statement map.
-  The two native endpoint receipts apply to source revision 4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af.
-  Independent mathematical review and formal project admission remain pending.
+  40-paper editorial collection dated 4 December 2026, and a manuscript-to-Lean
+  statement map. The four dated archives contain 52 distinct research manuscripts.
+  On 1 December the two native endpoint receipts recorded formal validation PASS
+  and project admission PENDING on the stage for 4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af.
+  Independent review of the conventional geometric argument remains open.
   NOTICE and the individual source headers record upstream attribution.
 keywords:
   - Lean

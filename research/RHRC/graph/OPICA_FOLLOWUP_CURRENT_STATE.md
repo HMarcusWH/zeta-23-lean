@@ -10,8 +10,7 @@ follow-up package. Use its [continuation guide](../integration/opica_followup/co
 [Stage 22 handover](../integration/opica_followup/continuation/2026-10-22/STAGE22_HANDOVER.md)
 and [root ledger](../integration/opica_followup/continuation/2026-10-22/ROOT_LEDGER_100.json)
 for that scoped checkpoint. Historical/narrow receipts are not full-release acceptance.
-The old PR #294 routing below belongs to its date. Its arrows organize work;
-they are not compiler dependencies or mathematical implications. RH and Step 4 remain OPEN.
+The old PR #294 routing below belongs to its date. Its arrows organize the research undertaken at that checkpoint, when RH and Step 4 were open.
 
 <details>
 <summary>Preserved historical account and checkpoint wording</summary>

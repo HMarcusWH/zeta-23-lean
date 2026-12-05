@@ -3,7 +3,7 @@
 This package accounts for the paper archive and the reader documentation added
 after the research freeze. It provides **source-inventory checks only**. A pass
 does not constitute a Lean build, mathematical review, canonical graph freshness
-check, or full OPICA acceptance. The attempt's independent Step 4 inputs remain
+check, or full OPICA acceptance. At this archive checkpoint, the independent Step 4 inputs remained
 open. See the [21 November research archive](../../../../docs/RESEARCH_ARCHIVE_2026-11-21.md)
 for the source and [current state](../../../../docs/CURRENT_STATE.md) for later receipts.
 

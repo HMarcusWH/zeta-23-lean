@@ -1,6 +1,6 @@
 # Contributor and AI-agent guide
 
-Use the [current source and verification state](CURRENT_STATE.md) to identify a dated manuscript, a proof source and the workflow that checked it. For the 4 December papers, consult the [editorial manifest](../papers/2026-12-04/MANIFEST.json). For the two native endpoints, consult the [1 December verification run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and the [manuscript-to-Lean correspondence](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [source validator](../research/RHRC/integration/documentation_combined/merge_all_scope.py) checks the exact path and hash policy of the selected maintenance epoch.
+Use the [current source and verification state](CURRENT_STATE.md) to identify a dated manuscript, a proof source and the workflow that checked it. Find individual manuscripts in the [latest-edition index](../papers/README.md#latest-editions). The [4 December editorial manifest](../papers/2026-12-04/MANIFEST.json) identifies the 40 reissued files. For the two native endpoints, consult the [1 December verification run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and the [manuscript-to-Lean correspondence](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [source validator](../research/RHRC/integration/documentation_combined/merge_all_scope.py) checks the exact path and hash policy of the selected maintenance epoch.
 
 Read [AGENTS.md](../AGENTS.md) first. This guide explains the repository workflow;
 it does not override the parent project instructions or source-preservation rules.
@@ -43,13 +43,13 @@ it cannot replace the actual zeta construction in a positive theorem claim.
 Use **PROVED**, **DERIVED**, **EXPERIMENTAL SIGNAL**, **LEAD / HYPOTHESIS** and
 **OPEN** as defined in the [README](../README.md). A conditional implication is
 proved with its hypotheses; an OPEN hypothesis is not established by compiling
-its definition. RH and Step 4 remain OPEN unless their exact complete statements
-pass the full mathematical and claim-validation gates.
+its definition. The December native endpoint receipts record formal validation PASS.
+Manual project admission of RH, C1 and Step 4 remains pending.
 
 ## Build and test the relevant scope
 
-The [Lean pin](../lean-toolchain) and [Mathlib manifest](../lake-manifest.json)
-are authoritative. Do not run `lake update`, reset shared caches or change pins
+For root-project builds, use the [Lean pin](../lean-toolchain) and [Mathlib manifest](../lake-manifest.json).
+The native endpoints have their own [pinned verification stage](../verification/README.md). Do not run `lake update`, reset shared caches or change pins
 to make a proof pass. Windows and Linux compiled Lean objects are incompatible.
 Assign a single owner to broad cache-writing builds; independent narrow checks
 need controlled outputs and genuine dependencies.

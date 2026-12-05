@@ -15,7 +15,7 @@ The revised text makes explicit the submodule hypothesis for double annihilation
 
 ## Independent mathematical review
 
-The companion derives the signed estimate for the discrepancy from specified lower geometric theorems. For each prime $d\equiv9239\pmod{18480}$ and each $0<\eta<1/100$, it obtains $R_d(x)\le x^{-1/2+8\eta}$ for every sufficiently large real $x$. The independent review sets out the remaining questions about integral period normalization, the tested Selmer projection, and the local exchange identities and measures. The compact source proves its formal propositions on its selected rows. Acceptance of the full conventional argument, including the differently organized use of Li's results, is a matter for independent mathematical review. [Independent mathematical review](Canonical_Weil_Independent_Review_2026-12-04.md)
+The companion derives the signed estimate for the discrepancy from specified lower geometric theorems. For each prime $d\equiv9239\pmod{18480}$ and each $0<\eta<1/100$, it obtains $R_d(x)\le x^{-1/2+8\eta}$ for every sufficiently large real $x$. The independent review of the preceding 711-page edition sets out the remaining questions about integral period normalization, the tested Selmer projection, and the local exchange identities and measures. The compact source proves its formal propositions on its selected rows. Acceptance of the full conventional argument, including the differently organized use of Li's results, is a matter for independent mathematical review. [Independent mathematical review](Canonical_Weil_Independent_Review_2026-12-04.md)
 
 ## Formal and publication checks
 

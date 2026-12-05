@@ -2,9 +2,9 @@
 
 Read [README.md](README.md), [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md),
 [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) and the relevant package contract.
-Use the [4 December referee edition](papers/2026-12-04/master/README.md) for the
-published papers and the [current state](docs/CURRENT_STATE.md) for verification
-history. The [correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
+Use the [latest-edition index](papers/README.md#latest-editions) for individual papers, the
+[4 December referee edition](papers/2026-12-04/master/README.md) for the four master volumes,
+and the [current state](docs/CURRENT_STATE.md) for verified revisions. The [correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
 identifies both native terminals checked in the archived Lean and Nanoda run.
 The [21 November 2026 archive](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9) remains a frozen historical reference.
 Check each receipt against its own staged source and declarations. RH, C1 and Step 4 remain

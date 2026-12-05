@@ -2,7 +2,7 @@
 
 ## Referee edition and formal verification
 
-The 4 December 2026 referee edition of *Canonical Weil Forms and Arithmetic Rate Transfer* presents spectral and displacement deductions from a common fixed-modulus arithmetic estimate. The [journal, companion, formal supplement and five-page overview](papers/2026-12-04/master/README.md) are available together. The [40-paper editorial release](papers/2026-12-04/README.md) records the earlier papers and their corrections. Both entered `main` on [5 December](https://github.com/HMarcusWH/zeta-23-lean/pull/338).
+The 4 December 2026 referee edition of *Canonical Weil Forms and Arithmetic Rate Transfer* presents spectral and displacement deductions from a common fixed-modulus arithmetic estimate. The [journal, companion, formal supplement and five-page overview](papers/2026-12-04/master/README.md) are available together. The [40-paper editorial release](papers/2026-12-04/README.md) records the earlier papers and their corrections. The master volumes and the 40-paper release entered `main` on [5 December](https://github.com/HMarcusWH/zeta-23-lean/pull/338). The [latest-edition index](papers/README.md#latest-editions) covers all 52 research manuscripts, comprising 17 foundational tools and Papers I–XXXV.
 
 On 1 December, stock Lean and Nanoda accepted both native endpoint declarations of Mathlib’s `RiemannHypothesis` on the verification stage for commit `4af99494`. The workflow recorded **formal validation PASS** and **project admission PENDING**. Independent mathematical review of the companion’s geometric argument remains open. The correspondence report identifies the use of Lean or conventional reasoning for all 842 numbered entries in the journal and companion. [Verification run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) · [Correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) · [Publication readiness](papers/2026-12-04/master/Publication_Readiness.md)
 
@@ -23,7 +23,7 @@ Routes II and III share [the window supplier](https://github.com/HMarcusWH/zeta-
 | --- | --- | --- |
 | Inspect the two journal deductions | [Referee edition](papers/2026-12-04/master/README.md) | [842-entry statement map](papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv), [formal sources and receipts](#integrated-terminal-routes) |
 | Understand what the RH attempt built | [Project guide](docs/PROJECT_GUIDE.md) | [Mathematical glossary](docs/MATHEMATICAL_GLOSSARY.md), [paper/result map](docs/RESULTS_AND_FORMALIZATION.md) |
-| Inspect the consolidated source and historical checkpoints | [Current state](docs/CURRENT_STATE.md) | [Final arithmetic routes](research/RHRC/integration/opica_round6/README.md), [earlier closure alternatives](research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json) |
+| Inspect the consolidated source and historical checkpoints | [Current state](docs/CURRENT_STATE.md) | [Round 6 finite arithmetic](research/RHRC/integration/opica_round6/README.md), [earlier closure alternatives](research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json) |
 | Reuse a theorem or technique | [Reusable components](docs/REUSABLE_COMPONENTS.md) | [Worked examples](docs/EXAMPLES.md), [reproduction recipes](docs/REPRODUCIBILITY.md) |
 | Inspect the Lean source and checks | [Repository map](docs/REPOSITORY_MAP.md) | [Results and formalization](docs/RESULTS_AND_FORMALIZATION.md), [reproducibility](docs/REPRODUCIBILITY.md) |
 | Understand or adapt the research tooling | [Framework guide](docs/FRAMEWORKS.md) | [Governed runner](research/RHRC/integration/opica_composition/README.md), [graph guide](research/RHRC/graph/README.md) |
@@ -38,7 +38,7 @@ The project builds on [Anthropic's Zeta23](https://github.com/anthropics/zeta-23
 which formalizes *More than two thirds of the zeros of the Riemann zeta function
 are simple and on the critical line*. That upstream theorem has a different
 scope from the fork's RH programme. The [upstream README](UPSTREAM_README.md),
-[upstream audit](UPSTREAM_AUDIT.md), [LICENSE](LICENSE) and [NOTICE](NOTICE)
+[formalization metadata](formalization.yaml), [upstream audit](UPSTREAM_AUDIT.md), [LICENSE](LICENSE) and [NOTICE](NOTICE)
 preserve its statements, provenance and attribution.
 
 | Part | What was built | Entry point |
@@ -127,7 +127,7 @@ finite replay or full governed acceptance. Compiler/package pins live in
 Historical replay, source-inventory checks and fresh proof checks have distinct
 roles.
 
-The [paper index](papers/README.md) links each edition. The [referee volume manifest](papers/2026-12-04/master/MANIFEST.json) identifies the four PDFs, and the [40-paper manifest](papers/2026-12-04/MANIFEST.json) pairs the original and editorial hashes. Cite the edition or formal source commit actually used and retain upstream attribution. [Repository citation](CITATION.cff) · [21 November archive overview](docs/RESEARCH_ARCHIVE_2026-11-21.md)
+For an individual manuscript, find its title and latest dated file in the [paper index](papers/README.md#latest-editions). The [referee volume manifest](papers/2026-12-04/master/MANIFEST.json) identifies the four PDFs, and the [40-paper manifest](papers/2026-12-04/MANIFEST.json) pairs the original and editorial hashes. For an individual paper, cite the author, title, printed version and dated file. For a master volume, include the volume and statement or page. For a formal result, give its declaration, checked source revision and run. [Citation examples](docs/REPRODUCIBILITY.md#citation). [Repository citation](CITATION.cff) · [21 November archive overview](docs/RESEARCH_ARCHIVE_2026-11-21.md)
 
 ## Historical records
 

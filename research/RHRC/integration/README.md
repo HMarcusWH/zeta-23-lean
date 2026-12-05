@@ -12,7 +12,8 @@ and the later Round 7 research packages. Begin with the
 [project guide](../../../docs/PROJECT_GUIDE.md) for the argument,
 [reusable components](../../../docs/REUSABLE_COMPONENTS.md) for another
 application, or [reproduction recipes](../../../docs/REPRODUCIBILITY.md) for
-checks. This repository's independent Step 4 estimates remain open.
+checks. The November snapshot recorded open independent Step 4 estimates. For the
+later strict and native endpoints, use the [route receipts](../../../verification/README.md).
 
 | Package | Mathematical or operational role | Read first |
 | --- | --- | --- |

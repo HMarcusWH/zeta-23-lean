@@ -2,7 +2,7 @@
 
 The **4 December 2026 referee edition** of *Canonical Weil Forms and Arithmetic Rate Transfer* includes the journal, companion, formal supplement and short account. [PR #338](https://github.com/HMarcusWH/zeta-23-lean/pull/338) merged the edition and the [40-paper editorial release](../papers/2026-12-04/README.md) on 5 December at [`1da0bcb3`](https://github.com/HMarcusWH/zeta-23-lean/tree/1da0bcb38aad454cb84682053bccc2118dcfe065). The [referee edition](../papers/2026-12-04/master/README.md) and its [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) are the starting points for citations.
 
-The [release documentation audit](DOCUMENTATION_AUDIT_2026-12-05.md) lists the corrected reader guides and the remaining changes to the generated repository index.
+The [release documentation audit](DOCUMENTATION_AUDIT_2026-12-05.md) lists the reader-guide changes, gaps found at the publication merge and checks for the documentation update.
 
 ## Exact mathematical and evidence boundary
 
@@ -28,7 +28,7 @@ Lean and Nanoda accepted both native endpoints at the pinned revision. The workf
 
 ## Integration and maintenance evidence
 
-The 5 December editorial merge extended the repository beyond the reviewed Round 7 V8 source inventory. The [documentation workflow on the publication PR](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/47438778099) failed. Checking the published merge with the V8 validator reports `MSM V8 current inventory differs`. A separately reviewed source policy covering the publication delta is needed to validate that inventory.
+The 5 December editorial merge extended the repository beyond the reviewed Round 7 V8 source inventory. The [documentation workflow on the publication PR](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/47438778099) failed. Checking the published merge with the V8 validator reports `MSM V8 current inventory differs`. The [reproduction guide](REPRODUCIBILITY.md#december-publication-and-source-checks) gives the source-scope and graph checks for the December documentation revision. Their receipts apply to the revision checked.
 
 The following diagnostics belong to the November integration.
 
@@ -56,7 +56,7 @@ dispositions. Do not promote a green replay to theorem authority.
 
 ## Reproduction and publication
 
-For the released PDFs, edition-specific checksums and source instructions, use the [paper index](../papers/README.md) and [referee edition](../papers/2026-12-04/master/README.md). For the checked endpoints, use the [workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and [record of its staged sources](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [reproduction guide](REPRODUCIBILITY.md) and [authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) identify the controls for the relevant source checkpoint.
+For the released PDFs, edition-specific checksums and source instructions, use the [latest-edition index](../papers/README.md#latest-editions) and [referee edition](../papers/2026-12-04/master/README.md). For the checked endpoints, use the [workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and [record of its staged sources](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [reproduction guide](REPRODUCIBILITY.md) and [authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) identify the controls for the relevant source checkpoint.
 
 The dated November 21 orientation below is retained as historical material.
 Its use of “current,” its incomplete-route assessment and its counts apply to
@@ -85,7 +85,7 @@ or [reproduction recipes](REPRODUCIBILITY.md).
 | --- | --- |
 | Research and manuscript archive | Commit `7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9`, tree `9248b76d7aff60aab3bb775c4be9750dc6006003` |
 | Named archive branch | `archive/2026-11-21-research-freeze`; use the commit above for an immutable citation |
-| Written manuscript inventory | [43 original PDFs](../papers/README.md) and their [byte/blob manifest](../papers/MANIFEST_2026-11-21.json); two older PDFs remain elsewhere in the source |
+| Written manuscript inventory | [43 original PDFs](../papers/README.md#all-pdfs-in-this-snapshot) and their [byte/blob manifest](../papers/MANIFEST_2026-11-21.json); two older PDFs remain elsewhere in the source |
 | Current documentation | Read at the current checkout/PR commit; it is an explanation of the archive, not a new mathematical theorem checkpoint |
 | Formal evidence | Declaration- and package-specific compiler, axiom and independent-consumer records; consult the [result map](RESULTS_AND_FORMALIZATION.md) and original receipts |
 | Numerical and paper evidence | Individual finite ranges, methods, source pins and derivation status remain attached to each record |

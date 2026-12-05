@@ -10,7 +10,7 @@ The [five-page overview](Canonical_Weil_Short_Version.pdf) is available with its
 
 The companion gives a conventional derivation of the fixed-modulus estimate from lower geometric results. For each prime d ≡ 9239 (mod 18480) and each 0 < η < 1/100, it obtains R_d(x) ≤ x^(−1/2+8η) for every sufficiently large real x, with leading constant one. The threshold may depend on d and η. Companion pp. 553–556 give the determinant calculation and two ways to pass to real cutoffs. The second uses every sufficiently large integer and the monotonicity of the uncentered prime sum. This proof supplies the arithmetic input to both analytic deductions. The journal retains the direct application of the cited fixed-modulus theorem for comparison.
 
-The independent review records the exact sources checked, the proof repairs, and the remaining geometric verification. Strict independent mathematical certification remains open. See [the review](Canonical_Weil_Independent_Review_2026-12-04.md) and [publication readiness](Publication_Readiness.md).
+The [independent review](Canonical_Weil_Independent_Review_2026-12-04.md) records the proof repairs and remaining geometric questions for the preceding 711-page edition. The [publication readiness report](Publication_Readiness.md) covers the 712-page public edition. Independent mathematical certification remains open.
 
 ## Building the four PDFs
 
@@ -22,6 +22,6 @@ The release proofread clarified the journal’s energy bound and regularity assu
 
 [Corrected 40-paper archive](https://github.com/HMarcusWH/zeta-23-lean/tree/fcd12ecdaef817b70d16bb48e705e84ed5751894/papers/2026-12-04) · [Publication readiness](Publication_Readiness.md) · [Historical CI run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003)
 
-The full author evidence archive is retained privately; the public package contains the manuscripts, editable publication sources and correspondence records, not the mirrored analytic modules.
+The public package includes editable publication sources, the statement map and the correspondence report. The author-held evidence archive contains detailed source-locator and staged proof records, including mirrored analytic modules. [Public and author-held evidence](Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
 
 For offline reconstruction, [the seven verified segments and assembly script](companion-download/README.md) reproduce the published companion PDF. The [GitHub assembly job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/47437026697) verified its SHA-256 digest and Git blob identity on 4 December.

@@ -4,8 +4,8 @@ At the 21 November checkpoint the programme’s independent Step 4 estimates rem
 
 This guide follows the mathematical source preserved in the
 [21 November 2026 historical snapshot](CURRENT_STATE.md#frozen-research-orientation--21-november-2026), including the later arithmetic
-frontier and Round 5/6 work. For individual claims, use the
-[results and formalization map](RESULTS_AND_FORMALIZATION.md). For another
+frontier and Round 5/6 work. For an individual paper, find its [latest edition](../papers/README.md#latest-editions) and use the
+[results and formalization map](RESULTS_AND_FORMALIZATION.md) for its claims. For another
 application, use the [component catalogue](REUSABLE_COMPONENTS.md),
 [worked examples](EXAMPLES.md) and [reproduction recipes](REPRODUCIBILITY.md).
 

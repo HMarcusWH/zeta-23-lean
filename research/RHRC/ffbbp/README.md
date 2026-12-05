@@ -11,7 +11,7 @@ assessment does not change a theorem's status. For the full attempt, use the
 
 FFBBP supplies typed assurance for research decisions and evidence in this
 repository. Its recorded reference title is **FFBBP: A Reference Framework for
-Latent-Field Inference and Typed Assurance**. **RH and Step 4 remain OPEN.**
+Latent-Field Inference and Typed Assurance**. Manual project admission of RH and Step 4 remains pending.
 
 Start with the [framework and engine map](../../../docs/FRAMEWORKS.md).
 The [integration boundary](../integration/INTEGRATION_BOUNDARY.json) defines

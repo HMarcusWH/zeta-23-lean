@@ -5,8 +5,8 @@ proof and paper revisions. At the [merge of the 4 December edition](https://gith
 the committed [file inventory](generated/repository_files.jsonl) covered 7,297
 of 7,393 tracked paths. All 96 omitted files belong to the December edition.
 Its records for `docs/CURRENT_STATE.md` and `papers/README.md` also point to
-earlier blobs. Consult the [publication index](../../../papers/2026-12-04/README.md)
-for that edition.
+earlier blobs. See the [release audit](../../../docs/DOCUMENTATION_AUDIT_2026-12-05.md)
+for the update and the [latest-edition index](../../../papers/README.md#latest-editions) for manuscripts.
 
 To reproduce the generated research graph at a supported source revision, use
 `research/RHRC/tools/materialize_derived_state.py --write` followed by
@@ -36,7 +36,7 @@ Use the [repository map](../../../docs/REPOSITORY_MAP.md) for a question-by-ques
 index of graph products and the [dated snapshot](../../../docs/CURRENT_STATE.md)
 for active source scope. The [project guide](../../../docs/PROJECT_GUIDE.md)
 explains the mathematics; the [framework guide](../../../docs/FRAMEWORKS.md)
-explains assurance and composition. RH and Step 4 remain OPEN.
+explains assurance and composition. The project records manual admission of RH and Step 4 as pending.
 
 Read [CONSTITUTION.md](CONSTITUTION.md) and [GRAPH_CONTRACT.md](GRAPH_CONTRACT.md)
 before interpreting edges. File coverage, import reachability, compiler uses,

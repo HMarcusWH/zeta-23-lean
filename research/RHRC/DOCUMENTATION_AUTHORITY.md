@@ -3,7 +3,9 @@
 Use the [README](../../README.md) and [consolidated current state](../../docs/CURRENT_STATE.md)
 for repository-wide routing. Read the [agent guide](../../docs/AGENT_GUIDE.md)
 before edits and the [repository map](../../docs/REPOSITORY_MAP.md) for graphs.
-This repository's RH attempt, Step 4 and independent closing premises remain OPEN.
+The 21 November research archive left independent Step 4 premises open. For the
+two native endpoints, the 1 December receipts record formal validation PASS and
+project admission PENDING. Independent review of the companion’s geometric argument remains open.
 
 For the published deductions, consult the
 [4 December manuscript-to-Lean correspondence report](../../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
