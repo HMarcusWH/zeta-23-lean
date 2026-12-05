@@ -1,4 +1,6 @@
 import Mathlib.Algebra.Ring.Subring.Defs
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Group.Units.Defs
 
 /-! The definition-only integral diagonal pivot chosen in the M34 archive. -/
 noncomputable section

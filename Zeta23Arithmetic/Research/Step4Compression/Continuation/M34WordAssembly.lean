@@ -46,7 +46,7 @@ theorem m34_assemble_words (T : Finset P) (l : ∀ p,List (A p)) (weight : Sigma
       rw [m34_decode_append,hrest]
       by_cases hp : p=q
       · subst p; simp [m34_decode_same,hq]
-      · rw [m34_decode_other p q hp.symm]
+      · rw [m34_decode_other p q (fun hqp => hp hqp.symm)]
         simp [hp]
     · rw [m34WordPrice,List.map_append,List.prod_append,List.map_map]
       change m34WordPrice (weight ∘ Sigma.mk q) (l q)*m34WordPrice weight rest = _
@@ -56,7 +56,9 @@ lemma m34_constant_word_price {L : Type*} (q : ℝ) (l : List L) :
     m34WordPrice (fun _ : L => q) l = q^l.length := by
   induction l with
   | nil => simp [m34WordPrice]
-  | cons a l ih => simp [m34WordPrice,← m34WordPrice,ih,pow_succ,mul_comm]
+  | cons a l ih =>
+    change q * m34WordPrice (fun _ : L => q) l = q ^ (l.length + 1)
+    rw [ih, pow_succ, mul_comm]
 
 end Assemble
 

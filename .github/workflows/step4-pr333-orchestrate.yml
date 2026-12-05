@@ -617,7 +617,7 @@ jobs:
           febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
           328308be9aa2ba6b0c0f37e0374926a153447956 328308be9aa2ba6b0c0f37e0374926a153447956 Zeta23Arithmetic/Research/Step4Compression/S4/HeightCancellation.lean
           a533826814f5f8717c52b574ad2115058cea9eeb 39ec3422ad7052bba1fa0732234aeb4ef16b909f Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
-          7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 d7afdd75b72cacf0af892739e4a8bf4d0378c34c Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
+          7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 9e6ab4b194cd82a3da389540edec2b381dc1168e Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
           35e3a76164f898cb8fac8183827d52e953d46e92 35e3a76164f898cb8fac8183827d52e953d46e92 verification/step4-pr333/CONTRACTS.json
           PINS
       - name: Verify retained M53 donor pins and exact stage sources
@@ -804,7 +804,7 @@ jobs:
           09525e0773b9c35b344ce53a062f57d5261012d2 09525e0773b9c35b344ce53a062f57d5261012d2 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23ActualRankReceiver.lean
           2c59aef9dd6fab9168df2686ca2a8de4f5316a18 2c59aef9dd6fab9168df2686ca2a8de4f5316a18 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
-          5497cc6f03343e6948601482f9d095ee41d5e72b 08638b66b043b61613d650a6a425a64777de7217 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
+          5497cc6f03343e6948601482f9d095ee41d5e72b 36fa26f6271aea064edee01e3794a302eea87137 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
           2751c2bf9c14848731255d6af2236049b7f4d4c7 2751c2bf9c14848731255d6af2236049b7f4d4c7 Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean
           a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
           d7b679def98121e7851d55e34403e6fbd6ce2739 d7b679def98121e7851d55e34403e6fbd6ce2739 Zeta23Arithmetic/Research/Step4Compression/S34/JointDefinitions.lean
@@ -859,7 +859,7 @@ jobs:
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
           05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
-          5497cc6f03343e6948601482f9d095ee41d5e72b 08638b66b043b61613d650a6a425a64777de7217 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
+          5497cc6f03343e6948601482f9d095ee41d5e72b 36fa26f6271aea064edee01e3794a302eea87137 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
           PINS
           mathlib="$stage/.lake/packages/mathlib"
           test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"

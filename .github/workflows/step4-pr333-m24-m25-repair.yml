@@ -1,7 +1,7 @@
-name: Step 4 retained M24-M25 and Petersson exact intake repair
+name: Step 4 retained M34, M24-M25 and Petersson exact intake repair
 on:
   push:
-    branches: [research/step4-pr333-repair-candidate-20261204]
+    branches: [research/step4-pr333-repair-candidate-20261204, research/step4-pr333-repair-candidate-20261205-m34]
     paths:
       - '.github/workflows/step4-pr333-m24-m25-repair.yml'
       - 'verification/step4-pr333/**'
@@ -60,6 +60,12 @@ jobs:
       max-parallel: 2
       matrix:
         include:
+          - epoch: generic
+            scope: continuation-m34-word-assembly
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m34-saturation-core
+            purpose: stock
           - epoch: compact
             scope: continuation-intake-core
             purpose: stock
@@ -149,7 +155,7 @@ jobs:
           96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
           05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
           16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
-          5497cc6f03343e6948601482f9d095ee41d5e72b 08638b66b043b61613d650a6a425a64777de7217 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
+          5497cc6f03343e6948601482f9d095ee41d5e72b 36fa26f6271aea064edee01e3794a302eea87137 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
           PINS
           mathlib="$stage/.lake/packages/mathlib"
           test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
