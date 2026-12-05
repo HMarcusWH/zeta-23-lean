@@ -19,7 +19,7 @@ DOCS_TREE = "9343c41857d8be2781f633f80719e72fdaf1ee38"
 SCHEMA = "RHRC_DECEMBER_EDITORIAL_SOURCE_V1"
 SELF = "research/RHRC/integration/documentation_combined/december_editorial_scope.py"
 POLICY = "research/RHRC/integration/documentation_combined/DECEMBER_EDITORIAL_SCOPE.json"
-POLICY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
+POLICY_SHA256 = "21a53d4ae5c494717ce6dca65d821c0f0f8109a7ec5776b9e3a4ef73b62c2ffd"
 REGULAR = ("100644", "blob")
 ARCHIVE_ADDED = {
     "papers/2026-12-04/01-Complete_Two_Translate_Detectors_for_Off_Critical_Zeros_in_Weil_s_Quadratic_Form_Theorem_Core.pdf",
