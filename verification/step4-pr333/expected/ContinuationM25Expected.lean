@@ -22,7 +22,7 @@ def GeneratorSpan (D : Data P) : Prop :=
 
 def ExplicitScalePrice : Prop :=
   ∀ (X U ell m t : ℝ), 0≤X → 1000000*X≤U → 1000000*U≤ell →
-    0≤m → 0≤t → m≤2*exp (X/2) → t≤15*exp (5*X) → 1000≤exp ell →
+    0 ≤ m → 0 ≤ t → m ≤ 2*exp (X/2) → t ≤ 15*exp (5*X) → 1000 ≤ exp ell →
     exp X^99+exp U^2*(exp ell)^2+4*m^2*t*exp X^999≤(exp ell)^3/8
 
 def DataScalePrice : Prop := ∀ (P : Parameters) (D : Data P),
