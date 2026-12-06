@@ -20,7 +20,7 @@ theorem m49_paid_of_tagged (D : Data P) (r : M49TaggedReceipt D) : PaidStrongCom
       (80/19:ℝ)*D.rowDim*D.logB+finrank ℂ D.Column := by
     simpa [Data.b] using p.strong_cost
   have hnL : 0≤(p.w.basis.n:ℝ)*(D.logB*D.budget) := by
-    have hL : 0 < D.logB*D.budget := HasLogBound.pos D
+    have hL : 0 < D.logB*D.budget := Data.HasLogBound.pos D
     positivity
   have hell : 64≤D.logB := D.le_of_hasLogBound
   have h12 := (m49_tagged_budget D r).trans

@@ -21,7 +21,7 @@ theorem m49_long_five_halves (D : Data P) (hgen : PeriodGeneratorSpan D)
   have hl := m49_paired_lower w
   have hp := m49_price_eighth w
   have hdim : (D.rowDim:ℝ)=n+w.k := by exact_mod_cast w.dim_eq
-  have hb : 0<D.b := HasLogBound.pos D
+  have hb : 0<D.b := Data.HasLogBound.pos D
   have hk : (w.k:ℝ)≤4/D.b^2*D.rowDim := by nlinarith only [hnear,hdim]
   have hpaid := mul_le_mul_of_nonneg_right hk (show 0≤D.b^3/8 by positivity)
   have heq : (4/D.b^2*(D.rowDim:ℝ))*(D.b^3/8)=(D.rowDim:ℝ)*D.b/2 := by
@@ -34,7 +34,7 @@ theorem m49_long_five_halves (D : Data P) (hgen : PeriodGeneratorSpan D)
 theorem m49_exact_long_direct (D : Data P) (hgen : PeriodGeneratorSpan D) : ExactLong D := by
   intro n y δ V hi hnear hI hy
   have h := m49_long_five_halves D hgen n y δ V hi hnear hI hy
-  have hL : 0<D.logB*D.budget := HasLogBound.pos D
+  have hL : 0<D.logB*D.budget := Data.HasLogBound.pos D
   have hdL : 0≤(D.rowDim:ℝ)*(D.logB*D.budget) := by positivity
   nlinarith only [h,hdL]
 

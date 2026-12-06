@@ -19,8 +19,8 @@ abbrev m49PrefixDelta (D : Data P) (p : M48StrongPrefix D) : ℝ :=
   (p.w.basis.used.card:ℝ)*finrank ℂ D.Column*D.budget
 
 structure M49TaggedReceipt (D : Data P) where
-  prefix : M48StrongPrefix D
-  completion : M49FixedCompletion D prefix.w.basis.n prefix.w.basis.y
-    (m49PrefixV D prefix) (m49PrefixDelta D prefix)
+  «prefix» : M48StrongPrefix D
+  completion : M49FixedCompletion D «prefix».w.basis.n «prefix».w.basis.y
+    (m49PrefixV D «prefix») (m49PrefixDelta D «prefix»)
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

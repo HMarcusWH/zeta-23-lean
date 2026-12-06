@@ -41,7 +41,7 @@ theorem m34_actual_coset_word (r : ℕ) (b : AutChar E) (A : Set (FinPlace E))
     by_cases hw : w∈T
     · obtain ⟨k,hk,l,hl,a,ha,word,hlen,hword⟩ := m34_local_word w (g.atPlace w)
       exact ⟨k,hk,l,hl,a,ha,fun h => False.elim (h hw),word,hlen,hword⟩
-    · exact ⟨g.atPlace w,hgood w hw,1,one_mem _,0,by simp,fun _ => rfl,[],by simp,by simpa using hgood w hw⟩
+    · exact ⟨g.atPlace w,hgood w hw,1,one_mem _,0,by simp [← Pi.one_def],fun _ => rfl,[],by simp,by simpa using hgood w hw⟩
   choose k hk l hl a hsmith ha word hlen hword using H
   let neg (w : FinPlace E) := ∑ i : n,(-a w i).toNat
   let pos (w : FinPlace E) := ∑ i : n,(a w i).toNat
@@ -51,13 +51,18 @@ theorem m34_actual_coset_word (r : ℕ) (b : AutChar E) (A : Set (FinPlace E))
     m34_local_sat_det g.1 w (k w) (l w) (a w) (hk w) (hl w) (hsmith w))
   have hInv (w : FinPlace E) : (g⁻¹).atPlace w=(l w)⁻¹*
       diagGL (fun i => (uniformizer w)^(-a w i))*(k w)⁻¹ := by
-    rw [map_inv,hsmith,mul_inv_rev,mul_inv_rev,← map_inv]
-    simp [zpow_neg,mul_assoc]
+    have hdiag : (diagGL (fun i => (uniformizer w)^(a w i)))⁻¹ =
+        diagGL (fun i => (uniformizer w)^(-a w i)) := by
+      rw [← map_inv]
+      exact congrArg diagGL (funext fun i => (zpow_neg _ _).symm)
+    rw [map_inv,hsmith,mul_inv_rev,mul_inv_rev,hdiag,mul_assoc]
   have hp := m34_index_product_of_local_prices g⁻¹ T pos hpzero (fun w => by
     simpa [pos] using m34_local_sat_det (g⁻¹).1 w (l w)⁻¹ (k w)⁻¹ (fun i => -a w i)
       (inv_mem (hl w)) (inv_mem (hk w)) (hInv w))
   have hlen' (w : FinPlace E) : (word w).length=neg w+pos w := by
-    rw [hlen,neg,pos,← Finset.sum_add_distrib]
+    rw [hlen]
+    dsimp only [neg,pos]
+    rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i hi
     cases a w i <;> simp
@@ -73,28 +78,27 @@ theorem m34_actual_coset_word (r : ℕ) (b : AutChar E) (A : Set (FinPlace E))
     have hN : 1 ≤ N := by
       dsimp [N]
       rw [hn]
-      exact Finset.one_le_prod' (fun w _ => one_le_pow₀ (by exact_mod_cast w.one_lt_q.le))
+      exact Finset.one_le_prod₀ (fun w _ => one_le_pow₀ (by exact_mod_cast w.one_lt_q.le))
     have hp' : N=∏ w ∈ T,(w.q:ℝ)^pos w := by
       simpa [N,finMultiplier_inv] using hp
     have hQ : Q=N^2 := by
       dsimp [Q]
       simp_rw [hlen',pow_add,Finset.prod_mul_distrib]
       rw [← hn,← hp']
-      rfl
+      exact (pow_two N).symm
     have hwprice : m34WordPrice (m34GlobalWeight r) all=(Q^(r+r/2))⁻¹ := by
       rw [hallprice]
       simp_rw [Function.comp_def,m34GlobalWeight,m34_constant_word_price,inv_pow,← pow_mul]
       dsimp [Q]
-      rw [Finset.prod_inv_distrib,Finset.prod_pow]
+      rw [Finset.prod_inv_distrib,← Finset.prod_pow]
       apply congrArg Inv.inv
       apply Finset.prod_congr rfl
-      intro w hw
-      congr 1; omega
+      intro w _
+      rw [← pow_mul,Nat.mul_comm]
     have hvac : ‖vacuumCoeff (6*r) b g‖=(N^(3*r))⁻¹ := by
       simp only [vacuumCoeff,norm_inv,norm_mul,norm_pow,Circle.norm_coe,one_mul]
       dsimp [N]
-      rw [← pow_mul]
-      congr 1; omega
+      rw [← pow_mul,show 6*r=2*(3*r) by omega]
     rw [hwprice,hvac]
     exact m34_integer_vacuum_price r N Q hN hQ
 

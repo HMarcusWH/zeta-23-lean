@@ -31,7 +31,7 @@ theorem m49_price_eighth (w : M49FixedCompletion D n y V δ) :
 
 theorem m49_price_quarter (w : M49FixedCompletion D n y V δ) :
     m49Q D w.k + (w.k:ℝ)*m49G D ≤ (w.k:ℝ)*(D.b^3/4) := by
-  have hb : 0 < D.b := HasLogBound.pos D
+  have hb : 0 < D.b := Data.HasLogBound.pos D
   exact (m49_price_eighth w).trans (mul_le_mul_of_nonneg_left
     (by linarith [show 0≤D.b^3 by positivity] : D.b^3/8≤D.b^3/4) (by positivity))
 

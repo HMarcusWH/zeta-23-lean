@@ -223,8 +223,8 @@ RESEARCH_INTAKES = {
         "expected_provenance": 'M34_ARCHIVE_ACTUAL_LITERAL_WORD_AND_VACUUM_INDEPENDENT_STATEMENTS',
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWordDefs.lean": "550d899393c5406903e97235c14ce198455e3775",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationPrice.lean": "120f5bdbbdc1a27676bc79be1fc96f0f4c554846",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean": "94396ace0720db35631a529fddd2e1cd94e103e7",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationPrice.lean": "81170b5db7bfbba553d2cd5f8f8e60ee64ae7004",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean": "b3d237d619af099d31cb01446fb0aa342ccbb1c5",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean": "cd52be4bf178d77df7c68437c15ba6f531c35e52",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualChain.lean": "be9fbf13a9a4525903475b4b7b57a41956d123e7",
         },
@@ -400,8 +400,8 @@ RESEARCH_INTAKES = {
      'expected_freeze': 'adec6fc4cd3cf0dd81015c8966d876bc2ad943d5',
      'expected_blob': '2a5d54de98819c59ce24b27e7759a46f02e1cf66',
      'expected_provenance': 'M49_ARCHIVE_DIRECT_LONG_AND_SAME_RECEIPT_SEPARATELY_STATED',
-     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49ExactLong.lean': '04702e068ec3d5f06c9e42b21a3b953630e40893',
-                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedHandoff.lean': 'fee40ad2c64b781e7c49bb6589509e64580bbb6c'},
+     'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49ExactLong.lean': '286680c8b37d9eb60b24915e67272fdf13bfc61e',
+                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedHandoff.lean': '59d297d6310c99bc6851a1607091d0910f75c27f'},
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean': '466114461408e166953083b13767ae9bef76114e',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean': '346e08780b5a7e386b53969be7ed290bc814fea4'},
@@ -1415,7 +1415,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedCore.lean":
                 "21093f59bfc23150787c8129706bd3d9e1c4ebfe",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49TaggedReceiptData.lean":
-                "6ab455b66526c0cb1e0d3be0611a65cc3400a9dc",
+                "abb91048fb319d8dc573ac740164aeac787d4c36",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
@@ -1480,7 +1480,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean":
                 "7107a8de2aae095721322a32944ac7c5ed6a340d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean":
-                "7aa78abecfcb15209a420aa51543377c8ac3a76b",
+                "7cd6d84dc2285572586bced462369dc630a6f84e",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":

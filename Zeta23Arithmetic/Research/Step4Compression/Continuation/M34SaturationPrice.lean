@@ -39,10 +39,12 @@ theorem m34_local_sat_det (b : GL n (𝔸f E)) (w : FinPlace E)
     by_cases h : 0 ≤ a i
     · simp [u,m34SatUnit,H,h,Int.toNat_of_nonpos (show -a i ≤ 0 by omega)]
     · have h' : 0 ≤ -a i := by omega
-      simp [u,m34SatUnit,H,h,d,← zpow_neg,m34_uniformizer_valuation,Int.toNat_of_nonneg h']
+      have hu : u i = (d i)⁻¹ := if_neg (mt H.mp h)
+      rw [hu]
+      change v (((uniformizer w ^ a i)⁻¹ : (LocField w)ˣ).1) = _
+      rw [← _root_.zpow_neg, m34_uniformizer_valuation, Int.toNat_of_nonneg h']
   have hdet : v (l⁻¹).1.det=1 := (mem_intGL_iff_det.mp (inv_mem hl)).2
   simp only [Units.val_mul,Matrix.det_mul,map_mul,hdet,one_mul,coe_diagGL,Matrix.det_diagonal,map_prod,hval]
-  rw [Nat.cast_sum]
   symm
   induction (Finset.univ : Finset n) using Finset.induction_on with
   | empty => simp
