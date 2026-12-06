@@ -7,7 +7,7 @@ import subprocess
 
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
-from replay_successor import matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
+from replay_successor import matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
 
 
 ROOT = "ReplayFixture.root"
@@ -79,6 +79,23 @@ def test_reviewed_fixture_notation():
     ]
     for case in rejected:
         require(not matches_reviewed_fixture_notation(*case), "unexpected fixture edit accepted")
+    return len(rejected) + 1
+
+
+def test_m34_namespace_qualification():
+    prefix = b"open ComplexInnerProductSpace Fintype Gf "
+    before = prefix + b"GeneralLinearGroup Matrix Module NumberField\n  Parameters Space Valued WeilData WithZero\n"
+    after = prefix + b"Matrix.GeneralLinearGroup Matrix Module NumberField\n  Parameters Space Valued WeilData WithZero\n"
+    binder = "def VacuumHasSum : Prop := ∀ (m : ℕ) (hm : 1 ≤ m), True\n".encode()
+    require(matches_m34_namespace_qualification(before + binder, after + binder), "M34 qualified matrix namespace")
+    rejected = [
+        (before, before), (before, after.replace(b"Matrix.", b"LinearMap.")),
+        (before + binder, after + binder.replace(b"1", b"0")),
+        (before + binder, after + binder.replace("1 ≤ m".encode(), "1≤m".encode())),
+        (before, after.replace(b"Valued ", b"")), (before + before, after + before),
+    ]
+    for original, candidate in rejected:
+        require(not matches_m34_namespace_qualification(original, candidate), "undocumented M34 fixture change")
     return len(rejected) + 1
 
 
@@ -667,6 +684,7 @@ if __name__ == "__main__":
         "status": "PASS",
         "parser_and_generator_checks": test_reports(),
         "fixture_notation_checks": test_reviewed_fixture_notation(),
+        "m34_namespace_checks": test_m34_namespace_qualification(),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),

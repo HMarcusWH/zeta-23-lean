@@ -201,7 +201,7 @@ RESEARCH_INTAKES = {
                                                  'expected_blob': '0c2aa4456c5940b615c0ba6377fd189c751e4504',
                                                  'expected_provenance': 'M35_ARCHIVE_ACTUAL_THETA_METRIC_AND_PHYSICAL_ENERGY_SEPARATELY_STATED',
                                                  'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean': '5e63d31c404f3e5ba45babd2ac788057c62020e3',
-                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean': '97938f81a13ef8b4998b70720564926818c72df8',
+                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean': '71556c59aaacac12a97ab98faf34003b060c58ac',
                                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergy.lean': '6048d8a7a3b906ad1b88245a656f454b6c8c340b'},
                                                  'roots': {'Data.m35_theta_injective': ('M35ActualPhysicalExpected.ThetaInjective',
                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean'),
@@ -224,6 +224,11 @@ RESEARCH_INTAKES = {
             "parent": "6de7459325c5e560f359bd05a43b04bada128be1",
             "freeze": "e5ec9792d6f21d469288b79cb61f73388d14f429",
             "blob": "02365cb40ff4c5ba8826d9589cc8bb004fcfb3d3",
+        },
+        "expected_namespace_repair": {
+            "parent": "8494036ff009bddeada20ee92c90aee2a14c90cb",
+            "freeze": "c2683b1023c99dd04cb69bb6816f6d2febed99b7",
+            "blob": "c5c7f1e01d48f781c4b5e8443247eef155ad7c43",
         },
         "expected_provenance": 'M34_ARCHIVE_ACTUAL_LITERAL_WORD_AND_VACUUM_INDEPENDENT_STATEMENTS',
         "source_blobs": {
@@ -3370,6 +3375,12 @@ def matches_reviewed_fixture_notation(owner, fixture, original, repaired):
     return original.count(before) == 1 and repaired == original.replace(before, after, 1)
 
 
+def matches_m34_namespace_qualification(original, repaired):
+    before = b"open ComplexInnerProductSpace Fintype Gf GeneralLinearGroup Matrix Module NumberField\n"
+    after = b"open ComplexInnerProductSpace Fintype Gf Matrix.GeneralLinearGroup Matrix Module NumberField\n"
+    return original.count(before) == 1 and repaired == original.replace(before, after, 1)
+
+
 def authenticate_research_intake(head, record):
     freeze = record["expected_freeze"]
     parent = record["expected_parent"]
@@ -3384,6 +3395,10 @@ def authenticate_research_intake(head, record):
     require(revision(f"{freeze}:{path}") == record["expected_blob"],
             f"{owner} original expected-source blob differs")
     repair = record.get("expected_notation_scope_repair")
+    namespace_repair = record.get("expected_namespace_repair")
+    require(namespace_repair is None or (repair is not None and
+            (owner, record["expected_file"]) == ("M34-ACTUAL-ARCHIVE", "M34ActualArchiveExpected")),
+            "unexpected namespace repair owner, fixture or predecessor")
     projection_repair = record.get("expected_projection_scalar_repair")
     require(repair is None or projection_repair is None, f"{owner} has incompatible fixture repairs")
     projection_instance_repair = record.get("expected_projection_instance_repair")
@@ -3415,7 +3430,7 @@ def authenticate_research_intake(head, record):
                 f"{owner} repaired fixture is outside original freeze ancestry")
         require(git("diff", "--name-status", "--no-renames", repaired_parent, repaired_freeze)
                 .decode().splitlines() == [f"M\t{path}"], f"{owner} repair changed more than its fixture")
-        active_repair = actual_trace_repair or range_repair or projection_instance_repair or repair
+        active_repair = namespace_repair or actual_trace_repair or range_repair or projection_instance_repair or repair
         require(revision(f"{repaired_parent}:{path}") == record["expected_blob"]
                 and revision(f"{repaired_freeze}:{path}") == repair["blob"]
                 and revision(f"{head}:{path}") == active_repair["blob"],
@@ -3512,6 +3527,22 @@ def authenticate_research_intake(head, record):
             require(git("show", f"{next_freeze}:{path}") == expected,
                     f"{owner} trace carrier repair changed a frozen proposition beyond instance selection")
             repaired_freeze = next_freeze
+        if namespace_repair is not None:
+            namespace_parent = namespace_repair["parent"]
+            namespace_freeze = namespace_repair["freeze"]
+            require(git("rev-list", "--parents", "-n", "1", namespace_freeze).decode().split() ==
+                    [namespace_freeze, namespace_parent], "M34 namespace freeze parent differs")
+            require(git("merge-base", repaired_freeze, namespace_parent).decode().strip() == repaired_freeze
+                    and git("merge-base", namespace_freeze, head).decode().strip() == namespace_freeze,
+                    "M34 namespace freeze is outside the spacing repair ancestry")
+            require(git("diff", "--name-status", "--no-renames", namespace_parent, namespace_freeze)
+                    .decode().splitlines() == [f"M\t{path}"], "M34 namespace freeze changed more than its fixture")
+            require(revision(f"{namespace_parent}:{path}") == repair["blob"]
+                    and revision(f"{namespace_freeze}:{path}") == namespace_repair["blob"],
+                    "M34 namespace freeze fixture bytes differ")
+            require(matches_m34_namespace_qualification(after, git("show", f"{namespace_freeze}:{path}")),
+                    "M34 namespace freeze changed more than the Matrix.GeneralLinearGroup qualification")
+            repaired_freeze = namespace_freeze
         freeze = repaired_freeze
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")

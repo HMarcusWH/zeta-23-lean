@@ -58,6 +58,44 @@ private theorem m35_scale_of_chain {W U V : Type*}
     show (1:ℝ)+1/199 = 200/199 by norm_num] using
     m35_positive_metric_of_pairing T (q*c) (1/199) hinner x
 
+/-- Compose the ordered Gram estimate and the two pairing identities on abstract spaces. -/
+private theorem m35_scale_from_factors {W U V : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    (T : W →ₗ[ℂ] V) (B : W →ₗᵢ[ℂ] U) (pair : U → U → ℂ)
+    (L : ℂ) (m : ℕ) (hm : 0 < m) (hinj : Function.Injective T)
+    (htransfer : ∀ x : W, ⟪T x,T x⟫_ℂ = L * pair (B x) (B x))
+    (hfactors : ∃ (S : ℕ → End ℂ U) (c : ℕ → ℂ) (K : ℂ),
+      (∀ i < m, ∀ y : U, ‖S i y-c i • y‖ ≤ ‖c i‖*(1/(200*(m:ℝ)))*‖y‖) ∧
+      ∀ x y : U, pair x y = K * ⟪x, m33OrderedGram S m 0 y⟫_ℂ) :
+    ∃ t : ℝ, 0 < t ∧ ∀ x : W, (198/199:ℝ)*t*‖x‖^2 ≤ ‖T x‖^2 ∧
+      ‖T x‖^2 ≤ (200/199:ℝ)*t*‖x‖^2 := by
+  obtain ⟨S,c,K,hf,hchain⟩ := hfactors
+  let e : ℝ := 1 / (200 * (m : ℝ))
+  have hm' : (1:ℝ) ≤ m := by exact_mod_cast hm
+  have he : 0 ≤ e := by dsimp [e]; positivity
+  have he1 : e ≤ 1 := by
+    dsimp [e]; apply (div_le_iff₀ (by positivity)).mpr; linarith
+  have hbudget : (m:ℝ)*e ≤ 1/200 := by
+    dsimp [e]; have hn : (m:ℝ) ≠ 0 := by exact_mod_cast hm.ne'
+    exact le_of_eq (by field_simp [hn])
+  let A := m33OrderedGram S m 0
+  let C := m35OrderedScalar c m 0
+  apply m35_scale_of_chain T hinj B A (L*K) C
+  · intro x
+    rw [htransfer x,hchain (B x) (B x),mul_assoc L K]
+  · intro y
+    have h := (m35_ordered_perturbation S c e he m 0
+      (fun j _ hj => hf j (by simpa only [Nat.zero_add] using hj)) y).2
+    exact h.trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (m35_product_error_price m e he he1 hbudget) (norm_nonneg _))
+      (norm_nonneg _))
+
+/-- The scalar comparison uses the same underlying form in both level presentations. -/
+private theorem m35_row_base_val (x : D.rows) :
+    (D.m35RowBaseInclusion x).1 = x.1.1 := rfl
+
 /-- Full physical Gram price on the actual rows, with unknown phase
 absorbed only through the norm of the common scalar. All local-word
 and ordered triangle candidates are charged. -/
@@ -65,29 +103,24 @@ lemma m35_actual_rows_metric_candidate :
     ∃ t : ℝ, 0<t ∧ ∀ x : D.rows,
       (198/199:ℝ)*t*‖x‖^2≤‖D.Θ 1 x‖^2 ∧
       ‖D.Θ 1 x‖^2≤(200/199:ℝ)*t*‖x‖^2 := by
-  obtain ⟨S,c,K,hf,hchain⟩ := D.m34_actual_chain_factors
-  let e : ℝ := 1/(200*(D.m:ℝ))
-  have hm : 0<D.m := (by decide : 0<10000).trans_le D.le_m
-  have he : 0≤e := by dsimp [e]; positivity
-  have hm' : (1:ℝ)≤D.m := by exact_mod_cast (show 1≤D.m by omega)
-  have he1 : e≤1 := by
-    dsimp [e]; apply (div_le_iff₀ (by positivity)).mpr; linarith
-  have hbudget : (D.m:ℝ)*e≤1/200 := by
-    dsimp [e]; have hn : (D.m:ℝ)≠0 := by exact_mod_cast hm.ne'
-    exact le_of_eq (by field_simp [hn])
-  let A := m33OrderedGram S D.m 0
-  let C := m35OrderedScalar c D.m 0
-  have hprod (y : D.triBase false) : ‖A y-C • y‖≤‖C‖*(1/199:ℝ)*‖y‖ := by
-    have H := (m35_ordered_perturbation S c e he D.m 0 (fun j _ hj=>hf j (by simpa using hj)) y).2
-    exact H.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-      (m35_product_error_price D.m e he he1 hbudget) (norm_nonneg C)) (norm_nonneg y))
+  letI : NormedAddCommGroup (↥(D.principalForms (D.spaceY 0))) :=
+    (D.principalForms (D.spaceY 0)).normedAddCommGroup
+  letI : InnerProductSpace ℂ (↥(D.principalForms (D.spaceY 0))) :=
+    Submodule.innerProductSpace (D.principalForms (D.spaceY 0))
   let L : ℂ := (stdLevelIndex (levelOf _ (D.lastResLevel (1:D.MFoldTwist))) : ℂ)*
     (card (WeylIndex (D.Y D.m) D.columnsY):ℂ)
-  let B := D.m35RowBaseInclusion
-  have H (x y : D.rows) : ⟪D.Θ 1 x,D.Θ 1 y⟫_ℂ = L*K*⟪B x,A (B y)⟫_ℂ := by
-    rw [mul_assoc L K]
-    exact (D.inner_iotaAtLevel (1 : D.MFoldTwist) x.1 y.1).trans
-      (congrArg (L * ·) (hchain (B x) (B y)))
-  exact m35_scale_of_chain (D.Θ (1 : D.MFoldTwist)) D.m35_theta_injective
-    B A (L*K) C (fun x => H x x) hprod
+  let pair (x y : D.triBase false) : ℂ :=
+    ⟪weightedChain (D.triangleOrder false) (D.triLift false) 1 0 D.m x.1,
+      weightedChain (D.triangleOrder false) (D.triLift false) 1 0 D.m y.1⟫_ℂ
+  apply @m35_scale_from_factors (↥D.rows) (↥(D.triBase false))
+    (LevelPlaces.LevelForm _ _ (D.lastLevelChar (1 : D.MFoldTwist)) D.columnsY (D.lastEntry D.m))
+    D.rows.normedAddCommGroup (Submodule.innerProductSpace D.rows)
+    (D.triBase false).normedAddCommGroup (Submodule.innerProductSpace (D.triBase false))
+    inferInstance inferInstance
+    (D.Θ (1 : D.MFoldTwist)) D.m35RowBaseInclusion pair L D.m
+    ((by decide : 0 < 10000).trans_le D.le_m) D.m35_theta_injective _ D.m34_actual_chain_factors
+  intro x
+  dsimp only [pair]
+  rw [m35_row_base_val]
+  exact D.inner_iotaAtLevel (1 : D.MFoldTwist) x.1 x.1
 end Data
