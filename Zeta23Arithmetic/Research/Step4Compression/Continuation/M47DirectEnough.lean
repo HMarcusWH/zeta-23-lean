@@ -15,6 +15,54 @@ open Zeta23Arithmetic.Research.Step4Compression.S3
 namespace Data
 variable {P} (D : Data P)
 
+/-- Convert the literal trace estimate into a distinct-index gain on an
+abstract row subspace. Specialize to the arithmetic ranges only after
+the rank arithmetic and the finite-supremum identities are checked. -/
+private theorem m47_row_distinct_gain {V I : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [Fintype I] [Nonempty I] [DecidableEq I]
+    (W : Submodule ℂ V) (R : I → Submodule ℂ W) (c : ℕ) (b : ℝ)
+    (trace : 0 < finrank ℂ W ∧ 0 < c ∧ 1000 ≤ b ∧
+      ∀ (n : ℕ) (z : Fin n → W), Orthonormal ℂ z →
+        ((c : ℝ) / finrank ℂ W) * ((n : ℝ) -
+          Real.sqrt (19 * (b^4)⁻¹ * finrank ℂ W * n) -
+          (1001/1000 : ℝ) * (b^4)⁻¹ * finrank ℂ W) ≤
+        (∑ s : I, ∑ j, ‖(R s).starProjection (z j)‖^2) / (Fintype.card I : ℝ)) :
+    ∀ t : Finset I,
+      (finrank ℂ ↥(⨆ s ∈ t, R s) : ℝ) < (1 - 102 / b^4) * finrank ℂ W →
+      ∃ i ∉ t, (19/20 : ℝ) * ((c : ℝ) / finrank ℂ W) *
+        ((1 - 102 / b^4) * finrank ℂ W - finrank ℂ ↥(⨆ s ∈ t, R s)) ≤
+        (finrank ℂ ↥(⨆ s ∈ insert i t, R s) : ℝ) - finrank ℂ ↥(⨆ s ∈ t, R s) := by
+  obtain ⟨hd, hc, _, htrace⟩ := trace
+  have hd0 : 0 < (finrank ℂ W : ℝ) := by exact_mod_cast hd
+  have hc0 : 0 < (c : ℝ) := by exact_mod_cast hc
+  intro t ht
+  let F : Submodule ℂ W := ⨆ s ∈ t, R s
+  let e : ℝ := (b^4)⁻¹
+  let τ : ℝ := (finrank ℂ W : ℝ) - finrank ℂ F
+  have hτ : 0 ≤ τ := sub_nonneg.mpr (by exact_mod_cast Submodule.finrank_le F)
+  obtain ⟨s, hs⟩ := m47_gain_from_trace R c e htrace F
+  have he : 0 ≤ e := by dsimp only [e]; positivity
+  have hg := m47_paid_gain102 c (finrank ℂ W) τ e _ hc0 hd0 hτ he hs
+  have hident : τ - 102 * e * finrank ℂ W =
+      (1 - 102 / b^4) * finrank ℂ W - finrank ℂ F := by
+    dsimp only [τ, e]
+    rw [div_eq_mul_inv]
+    ring
+  rw [hident] at hg
+  have hpos : 0 < (19/20 : ℝ) * ((c : ℝ) / finrank ℂ W) *
+      ((1 - 102 / b^4) * finrank ℂ W - finrank ℂ F) :=
+    mul_pos (mul_pos (by norm_num) (div_pos hc0 hd0)) (sub_pos.mpr ht)
+  refine ⟨s, ?_, ?_⟩
+  · intro hm
+    have hsub : R s ≤ F := le_iSup_of_le s (le_iSup_of_le hm le_rfl)
+    rw [sup_eq_left.mpr hsub, sub_self] at hg
+    exact (not_le_of_gt hpos) hg
+  · have hspan : (⨆ j ∈ insert s t, R j) = F ⊔ R s :=
+      (Finset.iSup_insert s t R).trans (sup_comm _ _)
+    have hrank := congrArg (fun K : Submodule ℂ W => finrank ℂ ↥K) hspan
+    rw [hrank]
+    exact hg
+
 /-- Actual gain with the improved 102 threshold. Retains the exact finite
 set of translates, and the same span before and after each insertion. -/
 lemma m47_actual_distinct_gain_candidate :
@@ -24,30 +72,8 @@ lemma m47_actual_distinct_gain_candidate :
         ((1-102/D.b^4)*D.rowDim-finrank ℂ ↥(⨆ s ∈ t,(D.projectedPoincare s).range))≤
         (finrank ℂ ↥(⨆ s ∈ insert i t,(D.projectedPoincare s).range):ℝ)-
           finrank ℂ ↥(⨆ s ∈ t,(D.projectedPoincare s).range) := by
-  classical
-  obtain ⟨hd,hc,hb,htrace⟩ := D.m42_actual_trace_candidate
-  have hd0 : 0<(D.rowDim:ℝ) := by exact_mod_cast hd
-  have hc0 : 0<(finrank ℂ D.Column:ℝ) := by exact_mod_cast hc
-  intro t ht
-  let F : Submodule ℂ D.rows := ⨆ s ∈ t, (D.projectedPoincare s).range
-  let e : ℝ := (D.b^4)⁻¹
-  let τ : ℝ := (D.rowDim:ℝ)-finrank ℂ F
-  have hτ : 0≤τ := sub_nonneg.mpr (by exact_mod_cast Submodule.finrank_le F)
-  obtain ⟨s,hs⟩ := m47_gain_from_trace (fun s : D.G=>(D.projectedPoincare s).range)
-    (finrank ℂ D.Column:ℝ) e htrace F
-  have hg := m47_paid_gain102 (finrank ℂ D.Column) D.rowDim τ e _ hc0 hd0 hτ (by positivity) hs
-  have hident : τ-102*e*D.rowDim=(1-102/D.b^4)*D.rowDim-finrank ℂ F := by
-    dsimp [τ,e]; ring
-  rw [hident] at hg
-  have hpos : 0<(19/20:ℝ)*((finrank ℂ D.Column:ℝ)/D.rowDim)*
-      ((1-102/D.b^4)*D.rowDim-finrank ℂ F) := by
-    exact mul_pos (mul_pos (by norm_num) (div_pos hc0 hd0)) (sub_pos.mpr ht)
-  refine ⟨s,?_,?_⟩
-  · intro hm
-    have hsub : (D.projectedPoincare s).range≤F := le_iSup_of_le s (le_iSup_of_le hm le_rfl)
-    rw [sup_eq_left.mpr hsub,sub_self] at hg
-    exact (not_le_of_gt hpos) hg
-  · simpa only [F,Finset.iSup_insert,sup_comm] using hg
+  exact m47_row_distinct_gain D.rows (fun s : D.G => (D.projectedPoincare s).range)
+    (finrank ℂ D.Column) D.b D.m42_actual_trace_candidate
 
 /-- Preserve the existing M23 103/104 budget interface exactly. -/
 lemma m47_actual_distinct_gain103_candidate :

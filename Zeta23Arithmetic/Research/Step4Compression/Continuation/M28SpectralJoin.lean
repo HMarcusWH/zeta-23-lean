@@ -63,7 +63,10 @@ theorem m28_half_of_diagonal_trace (P : Parameters) (D : Data P)
       exact div_le_div_of_nonneg_right (by gcongr <;> norm_num) (by positivity)
     exact htail.trans hh
   obtain ⟨H,S,hS,hcov,hH⟩ := coverage_of_diagonal_tail_count D.rowDim
-    (averageProjection Q) «λ» (a/2) (D.b^2/7) (by positivity) «hλ» hA hbound
+    (averageProjection Q) «λ» (a/2) (D.b^2/7) (by positivity) «hλ» (hA.trans (by
+      apply Matrix.ext
+      intro i j
+      by_cases hij : i = j <;> simp [Matrix.diagonal_apply, hij])) hbound
   have hdim : (1-103/D.b^4)*(D.rowDim:ℝ)≤finrank ℂ H := by
     have hratio : 2/(D.b^2/7)^2=98/D.b^4 := by field_simp [hb0.ne'] <;> ring
     rw [hratio] at hH
@@ -102,6 +105,7 @@ theorem m28_joint_coverage_of_half (P : Parameters) (D : Data P)
       (103*(D.rowDim:ℝ)/D.b^4) (1/D.b^4) ∧
     (finrank ℂ D.Column:ℝ)≤2*D.rowDim := by
   classical
+  letI : DecidableEq (Fin D.rowDim) := instDecidableEqFin D.rowDim
   obtain ⟨e,T,Q,H,S,hd,hc,hb,hR,hQ,hS,hcov,hH⟩ := h
   let μ : ℝ := (finrank ℂ D.Column:ℝ)/(2*D.rowDim)
   have hd0 : 0<(D.rowDim:ℝ) := by exact_mod_cast hd
@@ -116,18 +120,20 @@ theorem m28_joint_coverage_of_half (P : Parameters) (D : Data P)
   have hdim : 0<(finrank ℂ H:ℝ) := (mul_pos (sub_pos.mpr hfrac) hd0).trans_le hH
   have hcomp := (average_range_projection_psd_le_one D.rowDim (finrank ℂ D.Column)
     D.G T Q hQ).2.2.1
-  have hpos : (1-μ • S).PosSemidef := by
-    convert hcomp.add hcov using 1
-    dsimp [μ]; abel
+  change (averageProjection Q-μ • S).PosSemidef at hcov
+  have hpos := hcomp.add hcov
+  rw [sub_add_sub_cancel] at hpos
   have hcompress := hpos.conjTranspose_mul_mul_same S
   have heq : Sᴴ*(1-μ • S)*S=(1-μ) • S := by
-    rw [hS.1,Matrix.mul_sub,Matrix.mul_one,Matrix.mul_smul,Matrix.sub_mul,
-      Matrix.smul_mul_assoc,hS.2.1,hS.2.1,sub_smul,one_smul]
+    simp only [hS.1,Matrix.mul_sub,Matrix.mul_one,Matrix.mul_smul,Matrix.sub_mul,
+      Matrix.smul_mul,hS.2.1,sub_smul,one_smul]
   rw [heq] at hcompress
-  have htrace := trace_projector S hS.2.1
-  simp only [Matrix.rank,hS.2.2] at htrace
+  have htrace : S.trace.re = (finrank ℂ H : ℝ) := by
+    rw [trace_projector S hS.2.1]
+    change (finrank ℂ (LinearMap.range S.mulVecLin) : ℝ) = _
+    rw [hS.2.2]
   have ht := (Complex.nonneg_iff.mp hcompress.trace_nonneg).1
-  rw [Matrix.trace_smul,Complex.real_smul_re,htrace] at ht
+  rw [Matrix.trace_smul,Complex.smul_re,smul_eq_mul,htrace] at ht
   have hμ1 : μ≤1 := by
     by_contra! hbad
     exact (not_lt_of_ge ht) (mul_neg_of_neg_of_pos (sub_neg.mpr hbad) hdim)

@@ -18,11 +18,7 @@ variable {P} (D : Data P)
 only the trivial character's presentation differs. -/
 def m35BaseInclusion : D.principalForms (D.spaceY 0) →ₗᵢ[ℂ] D.triBase false where
   toLinearMap := {
-    toFun := fun x => ⟨x.1,by
-      change x.1 ∈ levelSpace _ D.chosenLevel
-      apply mem_levelSpace.mpr
-      intro k
-      simpa using (mem_levelSpace.mp x.2) k⟩
+    toFun := fun x => ⟨x.1, fun k => x.property k⟩
     map_add' := by intro x y; apply Subtype.ext; rfl
     map_smul' := by intro c x; apply Subtype.ext; rfl }
   norm_map' := by intro x; rfl
@@ -35,6 +31,32 @@ def m35RowBaseInclusion : D.rows →ₗᵢ[ℂ] D.triBase false :=
 spread theorem. -/
 lemma m35_theta_injective : Function.Injective (D.Θ 1) :=
   D.m47_theta_injective
+
+/-- Transfer the common scale along an isometric inclusion before specializing
+the source and target to the two Petersson spaces. -/
+private theorem m35_scale_of_chain {W U V : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    (T : W →ₗ[ℂ] V) (hinj : Function.Injective T) (B : W →ₗᵢ[ℂ] U)
+    (A : End ℂ U) (q c : ℂ)
+    (hchain : ∀ x : W, ⟪T x,T x⟫_ℂ = q * ⟪B x,A (B x)⟫_ℂ)
+    (hprod : ∀ y : U, ‖A y-c • y‖ ≤ ‖c‖*(1/199:ℝ)*‖y‖) :
+    ∃ t : ℝ, 0 < t ∧ ∀ x : W, (198/199:ℝ)*t*‖x‖^2 ≤ ‖T x‖^2 ∧
+      ‖T x‖^2 ≤ (200/199:ℝ)*t*‖x‖^2 := by
+  have hinner (x : W) :
+      ‖⟪T x,T x⟫_ℂ-(q*c)*⟪x,x⟫_ℂ‖ ≤ ‖q*c‖*(1/199:ℝ)*‖x‖^2 := by
+    rw [hchain, ← B.inner_map_map x x]
+    rw [show q*⟪B x,A (B x)⟫_ℂ-q*c*⟪B x,B x⟫_ℂ =
+      q*(⟪B x,A (B x)⟫_ℂ-c*⟪B x,B x⟫_ℂ) by ring, norm_mul]
+    have h := mul_le_mul_of_nonneg_left
+      (m35_pairing_error A c (1/199) hprod (B x) (B x)) (norm_nonneg q)
+    simpa only [B.norm_map, norm_mul, pow_two, mul_assoc] using h
+  apply m35_metric_positive_scale T hinj (q*c)
+  intro x
+  simpa only [show (1:ℝ)-1/199 = 198/199 by norm_num,
+    show (1:ℝ)+1/199 = 200/199 by norm_num] using
+    m35_positive_metric_of_pairing T (q*c) (1/199) hinner x
 
 /-- Full physical Gram price on the actual rows, with unknown phase
 absorbed only through the norm of the common scalar. All local-word
@@ -52,7 +74,7 @@ lemma m35_actual_rows_metric_candidate :
     dsimp [e]; apply (div_le_iff₀ (by positivity)).mpr; linarith
   have hbudget : (D.m:ℝ)*e≤1/200 := by
     dsimp [e]; have hn : (D.m:ℝ)≠0 := by exact_mod_cast hm.ne'
-    field_simp [hn] <;> ring_nf
+    exact le_of_eq (by field_simp [hn])
   let A := m33OrderedGram S D.m 0
   let C := m35OrderedScalar c D.m 0
   have hprod (y : D.triBase false) : ‖A y-C • y‖≤‖C‖*(1/199:ℝ)*‖y‖ := by
@@ -63,26 +85,9 @@ lemma m35_actual_rows_metric_candidate :
     (card (WeylIndex (D.Y D.m) D.columnsY):ℂ)
   let B := D.m35RowBaseInclusion
   have H (x y : D.rows) : ⟪D.Θ 1 x,D.Θ 1 y⟫_ℂ = L*K*⟪B x,A (B y)⟫_ℂ := by
-    change ⟪D.iotaAtLevel 1 x.1,D.iotaAtLevel 1 y.1⟫_ℂ = _
-    rw [D.inner_iotaAtLevel 1]
-    have hh := hchain (B x) (B y)
-    change ⟪weightedChain (D.triangleOrder false) (D.triLift false) 1 0 D.m x.1.1,
-      weightedChain (D.triangleOrder false) (D.triLift false) 1 0 D.m y.1.1⟫_ℂ = _ at hh
-    rw [hh]
-    simp only [L,mul_assoc,A]
-  have hinner (x : D.rows) : ‖⟪D.Θ 1 x,D.Θ 1 x⟫_ℂ-(L*K*C)*⟪x,x⟫_ℂ‖≤
-      ‖L*K*C‖*(1/199:ℝ)*‖x‖^2 := by
-    rw [H]
-    have hB := B.inner_map_map x x
-    rw [←hB]
-    rw [show L*K*⟪B x,A (B x)⟫_ℂ-L*K*C*⟪B x,B x⟫_ℂ =
-      (L*K)*(⟪B x,A (B x)⟫_ℂ-C*⟪B x,B x⟫_ℂ) by ring,norm_mul]
-    have hh := mul_le_mul_of_nonneg_left (m35_pairing_error A C (1/199) hprod (B x) (B x)) (norm_nonneg (L*K))
-    simpa only [B.norm_map,norm_mul,pow_two,mul_assoc] using hh
-  apply m35_metric_positive_scale (D.Θ 1) D.m35_theta_injective (L*K*C)
-  intro x
-  obtain ⟨hlo,hup⟩ := m35_positive_metric_of_pairing (D.Θ 1) (L*K*C) (1/199) hinner x
-  constructor
-  · convert hlo using 1 <;> ring
-  · convert hup using 1 <;> ring
+    rw [mul_assoc L K]
+    exact (D.inner_iotaAtLevel (1 : D.MFoldTwist) x.1 y.1).trans
+      (congrArg (L * ·) (hchain (B x) (B y)))
+  exact m35_scale_of_chain (D.Θ (1 : D.MFoldTwist)) D.m35_theta_injective
+    B A (L*K) C (fun x => H x x) hprod
 end Data

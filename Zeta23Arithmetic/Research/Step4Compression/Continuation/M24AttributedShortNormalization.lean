@@ -41,6 +41,14 @@ private lemma m24_attributed_short_norm {P} (D : Data P) (q : ℚ) (q0 : 0 < q)
         simp [sub_mul, -mem_filter, -union_singleton]
         grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)
 
+/-- Move the scalar through the linear map before testing membership.
+The target set need not be closed under complex scalar multiplication. -/
+private lemma m24_scaled_image_mem {V W : Type*} [AddCommMonoid V] [Module ℂ V]
+    [AddCommMonoid W] [Module ℂ W] (f : V →ₗ[ℂ] W) (a : ℂ) (x : V) (S : Set W)
+    (h : a • f x ∈ S) : f (a • x) ∈ S := by
+  rw [f.map_smul]
+  exact h
+
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
@@ -54,13 +62,18 @@ private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
   · intro U
     grw [← mul_sum, sum_allowedLoss_mul_log_le]
   · intro l _ ι ϑ c
-    refine (exists_indexDvd_Bmu_divisible (Int.ceil_lt_add_one _)).elim fun n a ↦ a.2.elim fun _ b ↦
+    refine (exists_indexDvd_Bmu_divisible (D := D) (p := l) (Int.ceil_lt_add_one _)).elim
+      fun n a ↦ a.2.elim fun _ b ↦
       (IndexDvd.sup (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)) (f :=
-      ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
-      (D.ramifiedColumns.subtype.restrictScalars _) le_rfl fun φ _ h ↦ congr($((D.Θ ϑ).map_smul ..) ∈
-      integralForms ι).mpr (goodProjTranslate_mem_integralForms ι (fun g ↦ by
-      erw [weylGauge_smul, congr($(S ..).1 g)]
-      simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
+        ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
+        (D.ramifiedColumns.subtype.restrictScalars embValRing) le_rfl (fun φ _ h ↦ by
+          apply m24_scaled_image_mem (D.Θ ϑ) (q : ℂ) (D.projectedPoincare s φ)
+            (integralForms ι : Set _)
+          refine goodProjTranslate_mem_integralForms (D := D) (ϑ := ϑ)
+            (a := (q : ℂ)) (z := D.poincare (D.scaledInclusion φ)) ι ?_ s
+          intro g
+          erw [weylGauge_smul, congr($(S ..).1 g)]
+          simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g)) t _ y
       fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
       fun u ⟨k, h⟩ ↦ ⟨?_, h⟩
     apply (Valuation.valuationSubring.integers _).le_of_dvd at k

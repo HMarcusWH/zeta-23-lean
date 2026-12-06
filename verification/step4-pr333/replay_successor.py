@@ -201,7 +201,7 @@ RESEARCH_INTAKES = {
                                                  'expected_blob': '0c2aa4456c5940b615c0ba6377fd189c751e4504',
                                                  'expected_provenance': 'M35_ARCHIVE_ACTUAL_THETA_METRIC_AND_PHYSICAL_ENERGY_SEPARATELY_STATED',
                                                  'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean': '5e63d31c404f3e5ba45babd2ac788057c62020e3',
-                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean': '3c99eb1d20819f76324a48cb1a84e1c9477b613b',
+                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean': '97938f81a13ef8b4998b70720564926818c72df8',
                                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergy.lean': '6048d8a7a3b906ad1b88245a656f454b6c8c340b'},
                                                  'roots': {'Data.m35_theta_injective': ('M35ActualPhysicalExpected.ThetaInjective',
                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean'),
@@ -275,7 +275,7 @@ RESEARCH_INTAKES = {
      'expected_provenance': 'M49_ARCHIVED_ATTRIBUTED_RECONSTRUCTION_SEPARATELY_STATED',
      'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean': '4164410da6e216e12e3c76cfed191913bf1a8845'},
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': 'adfbfe6612bac5e8e06d725127a5c3d8eec80a8a',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': 'a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '36fa26f6271aea064edee01e3794a302eea87137',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
@@ -304,7 +304,7 @@ RESEARCH_INTAKES = {
      'expected_provenance': 'M50_ARCHIVED_ATTRIBUTED_RECONSTRUCTION_SEPARATELY_STATED',
      'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50AttributedHandoff.lean': '78d157ef509b9af42a63523c83f82f041939abb4'},
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': 'adfbfe6612bac5e8e06d725127a5c3d8eec80a8a',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': 'a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '36fa26f6271aea064edee01e3794a302eea87137',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
@@ -380,7 +380,7 @@ RESEARCH_INTAKES = {
                                         'blob': 'ea1f8e34ac020b20249fb556cb937908f50977f5'},
      'expected_provenance': 'M28_ARCHIVED_SEPARATE_EXPECTED_STATEMENTS',
      'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28CoverageDefinitions.lean': 'ec1cc7147dc0c3e84735f6b286077ea6ba1babb4',
-                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '2753fc738cf092820156b39f4b7ea61d044f2fa8',
+                      'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean': '856903df3ca400386476b4e8359d5d5f4be957fb',
                       'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean': '30658ed4381ba53438d152805b121a7c3fcd2f83'},
      'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_direct_of_half': ('Step4PR333Expected.ContinuationM28.DirectOfHalf',
                                                                                               'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28SpectralJoin.lean'),
@@ -459,7 +459,7 @@ RESEARCH_INTAKES = {
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "36fa26f6271aea064edee01e3794a302eea87137",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean": "adfbfe6612bac5e8e06d725127a5c3d8eec80a8a",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean": "a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_attributed_normalization_candidate":
@@ -1320,11 +1320,11 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M42_M47_ARCHIVE_ACTUAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
-                "c6b76649c51643edc0bfdb6dbc3212c533954e2a",
+                "2c601bd291789f403dfdefdea0228b7fd3e00502",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
                 "e7afb255ec984e1d10b79ddf2b4f08adcd4d2889",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
-                "c46d2ecebaf3c5888fba25ad16a89bf2f808e912",
+                "2c55c0ac47ae55b9326411536199fc97cc956a98",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -3591,7 +3591,7 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "3c4a8eba93bb752118c7416dc59d475d32cf50f4"
+    active_blob = "4138f89d90c54da6ff9bebd46cf36b4815912b34"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")
