@@ -96,14 +96,24 @@ private def checkNativeTheorem (env : Environment) (name origin : Name) (info : 
         Meta.isDefEq info.type (mkConst `RiemannHypothesis)
       if isRH then throwError "Unconditional stock RH dependency {name}"
 
+private def checkArithmeticRH (env : Environment) (name origin : Name) (info : ConstantInfo) :
+    CommandElabM Unit := do
+  if origin.toString.startsWith "Zeta23Arithmetic." then
+    match info with
+    | .thmInfo _ | .defnInfo _ | .opaqueInfo _ | .axiomInfo _ =>
+      let isRH ← liftTermElabM <| Lean.withEnv env <| Meta.withNewMCtxDepth <|
+        Meta.isDefEq info.type (mkConst `RiemannHypothesis)
+      if isRH then throwError "Unconditional arithmetic stock RH dependency {name}"
+    | _ => pure ()
+
 /-- Each declaration appears once in the union of the complete root closures. -/
-def exportClosure (roots : Array (Name × Name)) (output : String) (nativeSourceJoins : Bool := false) :
+def exportClosure (roots : Array (Name × Name)) (output : String) (nativeSourceJoins : Bool := false) (excludeArithmeticRH : Bool := false) :
     CommandElabM Unit := do
   let env := (← getEnv).setExporting false
   let mut pending : Array Name := #[]
   let mut scheduled : NameHashSet := {}
   if roots.isEmpty then throwError "empty Step 4 closure roots"
-  if nativeSourceJoins && !env.contains `RiemannHypothesis then
+  if (nativeSourceJoins || excludeArithmeticRH) && !env.contains `RiemannHypothesis then
     throwError "native source-join audit is missing the stock RH statement"
   for (root, expectedModule) in roots do
     if scheduled.contains root then throwError "duplicated Step 4 root {root}"
@@ -121,6 +131,8 @@ def exportClosure (roots : Array (Name × Name)) (output : String) (nativeSource
     let origin ← moduleOf env name
     if nativeSourceJoins then
       checkNativeTheorem env name origin info
+    if excludeArithmeticRH then
+      checkArithmeticRH env name origin info
     let value := info.value? (allowOpaque := true)
     let tag := kind info
     if value.isNone && (tag == "THEOREM" || tag == "DEFINITION" || tag == "OPAQUE") then
