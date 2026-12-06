@@ -202,7 +202,7 @@ RESEARCH_INTAKES = {
                                                  'expected_provenance': 'M35_ARCHIVE_ACTUAL_THETA_METRIC_AND_PHYSICAL_ENERGY_SEPARATELY_STATED',
                                                  'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergyDefs.lean': '5e63d31c404f3e5ba45babd2ac788057c62020e3',
                                                                   'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean': '71556c59aaacac12a97ab98faf34003b060c58ac',
-                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergy.lean': '6048d8a7a3b906ad1b88245a656f454b6c8c340b'},
+                                                                  'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalEnergy.lean': 'a43d54aaf5e31c6ef8dd7cdcaf733560b492aaa5'},
                                                  'roots': {'Data.m35_theta_injective': ('M35ActualPhysicalExpected.ThetaInjective',
                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35ActualMetric.lean'),
                                                            'Data.m35_actual_rows_metric_candidate': ('M35ActualPhysicalExpected.ActualRowsMetric',
@@ -3988,13 +3988,16 @@ def main():
     # preflight. This is diagnostic only; the complete frozen-root replay
     # and every original acceptance condition below remain mandatory.
     repaired_first = {
-        "continuation-m48-m49-tagged-handoff": "M22DefectCompletionCandidate.lean",
-        "continuation-m42-m47-direct-s3-attributed": "M47DirectSpectral.lean",
-        "continuation-m47-physical-covariance-attributed": "M47CovarianceReceipt.lean",
+        "continuation-m48-m49-tagged-handoff": "Continuation/M22DefectCompletionCandidate.lean",
+        "continuation-m28-paid-source-attributed": "Continuation/M22DefectCompletionCandidate.lean",
+        "continuation-m42-m47-direct-s3-attributed": "Continuation/M47DirectSpectral.lean",
+        "continuation-m47-physical-covariance-attributed": "Continuation/M47CovarianceReceipt.lean",
+        "continuation-m35-actual-physical-attributed": "Continuation/M35PhysicalEnergy.lean",
+        "compact-support-gamma-slack": "S34Slack/RebaseReceivers.lean",
     }.get(scope)
     preflight_ok = True
     if repaired_first is not None:
-        repair_path = "Zeta23Arithmetic/Research/Step4Compression/Continuation/" + repaired_first
+        repair_path = "Zeta23Arithmetic/Research/Step4Compression/" + repaired_first
         print("REPAIR PREFLIGHT START", repair_path, flush=True)
         preflight_ok = compile_one(repair_path)
         write_json(out / "repair-preflight.json", {

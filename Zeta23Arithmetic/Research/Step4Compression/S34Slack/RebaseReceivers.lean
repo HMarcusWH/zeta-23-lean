@@ -148,7 +148,10 @@ theorem rh_of_relaxed_power_supplier_of_selector
     simpa [Nat.ModEq] using hm
   let P : Parameters := ⟨18480,d,dvd_refl _,d.2,by constructor <;> omega⟩
   have hP : AllowedPrime (⟨P.d,P.d_prime⟩:Nat.Primes) := by
-    simpa [P] using hd
+    have he : (⟨P.d,P.d_prime⟩ : Nat.Primes) = d := by
+      apply Subtype.ext
+      rfl
+    exact Eq.mpr (congrArg AllowedPrime he) hd
   obtain ⟨ε,σ,hε,hε1,hσ,hgap,hx⟩ := hs P rfl hP η hη
   have hu := relaxed_upper_of_selector selector P ε σ hε hσ hx
   exact eventual_upper_of_strict_exponent_slack
