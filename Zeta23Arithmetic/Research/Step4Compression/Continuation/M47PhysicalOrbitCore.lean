@@ -80,8 +80,9 @@ lemma m47_row_metric_invariant (s : D.G) (x y : D.rows) :
 
 lemma m47_physical_rep_apply (s : D.G) (x : D.rows) :
     D.m47PhysicalRep s (D.m47LiftMap x)=D.m47LiftMap (D.m47RowRep s x) := by
-  change D.m47LiftEquiv (D.m47RowRep s (D.m47LiftEquiv.symm (D.m47LiftEquiv x))) = _
-  simp
+  change D.m47LiftEquiv (D.m47RowRep s (D.m47LiftEquiv.symm (D.m47LiftEquiv x))) =
+    D.m47LiftEquiv (D.m47RowRep s x)
+  rw [LinearEquiv.symm_apply_apply]
 
 lemma m47_physical_unitary (s : D.G) (x y : D.m47LiftedRows) :
     ⟪D.m47PhysicalRep s x,D.m47PhysicalRep s y⟫_ℂ=⟪x,y⟫_ℂ := by
@@ -96,14 +97,17 @@ the one identity range. No approximation or change of range. -/
 lemma m47_physical_range_covariance (s : D.G) :
     ((D.projectedPoincare s).range).map D.m47LiftMap =
       (((D.projectedPoincare 1).range).map D.m47LiftMap).map (D.m47PhysicalRep s) := by
+  have horbit (x : D.ramifiedColumns) :
+      D.projectedPoincare s x = D.m47RowRep s (D.projectedPoincare 1 x) :=
+    LinearMap.congr_fun (D.m47_actual_orbit_maps s) x
   ext z
   constructor
   · rintro ⟨_,⟨x,rfl⟩,rfl⟩
     refine ⟨D.m47LiftMap (D.projectedPoincare 1 x),⟨_,⟨x,rfl⟩,rfl⟩,?_⟩
-    rw [D.m47_physical_rep_apply,D.m47_actual_orbit_maps]
-    rfl
+    exact (D.m47_physical_rep_apply s (D.projectedPoincare 1 x)).trans
+      (congrArg D.m47LiftMap (horbit x)).symm
   · rintro ⟨_,⟨_,⟨x,rfl⟩,rfl⟩,rfl⟩
     refine ⟨D.projectedPoincare s x,⟨x,rfl⟩,?_⟩
-    rw [D.m47_physical_rep_apply,D.m47_actual_orbit_maps]
-    rfl
+    exact (congrArg D.m47LiftMap (horbit x)).trans
+      (D.m47_physical_rep_apply s (D.projectedPoincare 1 x)).symm
 end Data

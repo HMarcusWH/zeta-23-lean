@@ -617,7 +617,7 @@ jobs:
           febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
           328308be9aa2ba6b0c0f37e0374926a153447956 328308be9aa2ba6b0c0f37e0374926a153447956 Zeta23Arithmetic/Research/Step4Compression/S4/HeightCancellation.lean
           a533826814f5f8717c52b574ad2115058cea9eeb 39ec3422ad7052bba1fa0732234aeb4ef16b909f Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
-          7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 eb720b39521893cda81c9062362daf50b27e38ae Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
+          7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 3c4a8eba93bb752118c7416dc59d475d32cf50f4 Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
           35e3a76164f898cb8fac8183827d52e953d46e92 35e3a76164f898cb8fac8183827d52e953d46e92 verification/step4-pr333/CONTRACTS.json
           PINS
       - name: Verify retained M53 donor pins and exact stage sources

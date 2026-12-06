@@ -1,7 +1,7 @@
 name: Step 4 retained M34, M24-M25 and Petersson exact intake repair
 on:
   push:
-    branches: [research/step4-pr333-repair-candidate-20261204, research/step4-pr333-repair-candidate-20261205-m34, research/step4-pr333-repair-candidate-20261205-core-r3, research/step4-pr333-repair-candidate-20261205-m34-m42-r4, research/step4-pr333-repair-candidate-20261205-m34-height-r5, research/step4-pr333-repair-candidate-20261205-m24-m42-r6]
+    branches: [research/step4-pr333-repair-candidate-20261204, research/step4-pr333-repair-candidate-20261205-m34, research/step4-pr333-repair-candidate-20261205-core-r3, research/step4-pr333-repair-candidate-20261205-m34-m42-r4, research/step4-pr333-repair-candidate-20261205-m34-height-r5, research/step4-pr333-repair-candidate-20261205-m24-m42-r6, research/step4-pr333-repair-candidate-20261206-m34-q05-m47-r7]
     paths:
       - '.github/workflows/step4-pr333-m24-m25-repair.yml'
       - 'verification/step4-pr333/**'
@@ -65,6 +65,12 @@ jobs:
             purpose: stock
           - epoch: compact
             scope: continuation-m34-saturation-core
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m34-actual-archive-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m47-physical-covariance-attributed
             purpose: stock
           - epoch: compact
             scope: continuation-intake-core

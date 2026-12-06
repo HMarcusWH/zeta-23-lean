@@ -222,7 +222,7 @@ RESEARCH_INTAKES = {
         "expected_blob": 'b6dee9d1f4ba2746a6ae149711e3c12b36b3c666',
         "expected_provenance": 'M34_ARCHIVE_ACTUAL_LITERAL_WORD_AND_VACUUM_INDEPENDENT_STATEMENTS',
         "source_blobs": {
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWordDefs.lean": "8ba6fed98f3d245ccf3f394a39f7d9b4ad82047a",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWordDefs.lean": "550d899393c5406903e97235c14ce198455e3775",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationPrice.lean": "120f5bdbbdc1a27676bc79be1fc96f0f4c554846",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean": "94396ace0720db35631a529fddd2e1cd94e103e7",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean": "cd52be4bf178d77df7c68437c15ba6f531c35e52",
@@ -323,8 +323,8 @@ RESEARCH_INTAKES = {
          'expected_freeze': '5bbf8f678a8f56d103828c851a22e520966d0852',
          'expected_blob': '40d5deb2d6c44cc4ab119bb76c1bfa2453c4f114',
          'expected_provenance': 'M47_ARCHIVE_PHYSICAL_COVARIANCE_SEPARATELY_STATED',
-         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean': 'fa228db04f3e115c061639a51a041e54ca1d8c00',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '491e29e824358862422db52c0f60f1caaa9b0181',
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean': '92835b9ea3032367c96a7678957a07aa099c7c84',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '28e6658ec763b7921d1bdbb147f15f291305de35',
                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'acb7325826d97cfa5f895558de472226a012d575'},
          'roots': {'Data.m47_theta_injective': ('Step4PR333Expected.M47PhysicalCovariance.ThetaInjective',
                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
@@ -545,7 +545,7 @@ RESEARCH_INTAKES = {
          'expected_blob': 'ab946f7617b8cbc86ee550b8640370684164008b',
          'expected_provenance': 'M34_FINITE_INDEPENDENT_STATEMENTS',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCoreDefs.lean': 'a81e399d9de3cf6146625157434b761eddf6bc5d',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean': '802164e71a918670dbbb16e3ccc7af5ec7652168'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean': '2bb4ec169ccd4697af09a408904bfbd3ecd9f28f'},
          'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_sat_diagonal': ('Step4PR333Expected.M34SaturationCore.DiagonalSaturates',
                                                                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationCore.lean'),
                    'Zeta23Arithmetic.Research.Step4Compression.Continuation.m34_sat_integral_transport': ('Step4PR333Expected.M34SaturationCore.TransportSaturation',
@@ -3578,7 +3578,7 @@ def authenticate_m15_coverage_source(head):
 def authenticate_actual_height_adapter(head):
     path = "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean"
     archive_blob = "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6"
-    active_blob = "eb720b39521893cda81c9062362daf50b27e38ae"
+    active_blob = "3c4a8eba93bb752118c7416dc59d475d32cf50f4"
     require(revision(f"{M39_HEAD}:{path}") == archive_blob, "archived S4Q height source differs")
     require(revision(f"{head}:{path}") == active_blob, "active S4Q height adapter differs")
     archive = git("show", f"{M39_HEAD}:{path}")

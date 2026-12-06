@@ -128,7 +128,7 @@ theorem m34_index_product_of_local_prices (g : Gf E n) (T : Finset (FinPlace E))
     let x : (𝔸f E)ˣ := Matrix.GeneralLinearGroup.det (saturatingElem g.1).1
     have hne : ((saturatingElem g.1).1.1.det) w ≠ 0 := by
       change (evalAt w) x.1 ≠ 0
-      exact (Units.map (evalAt w) x).ne_zero
+      exact (Units.map (evalAt w).toMonoidHom x).ne_zero
     rw [norm_locField_eq_q_zpow hne,hval w]
     simp [_root_.zpow_neg]
   rw [m34_multiplier_sq_product]

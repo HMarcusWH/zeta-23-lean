@@ -11,6 +11,12 @@ open scoped InnerProductSpace BigOperators
 namespace Data
 variable {P} (D : Data P)
 
+/-- The identity used by the physical metric is the empty-support trivial
+tame character, the underlying tame character of the trivial twist. -/
+instance m47TameCharOne : One D.TameChar := ⟨TameChar.one⟩
+
+example : (1 : D.TameChar) = (1 : D.MFoldTwist).toTwist.toTameChar := rfl
+
 /-- The actual target is the range of the theta lift, with its inherited
 inner product, not an arbitrary norm on the coordinate vector space. -/
 abbrev m47LiftedRows := (D.Θ 1).range

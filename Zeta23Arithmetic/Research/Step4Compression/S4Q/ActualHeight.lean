@@ -70,9 +70,21 @@ private theorem actual_row_volume_eq (D : Data P) (t : D.MFoldTwist) :
       (V := LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
       (D.Θ t)) : ℂ) ^ 2 := rfl
 
--- The two prior public specializations exhausted the 4M heartbeat budget.
--- Keep the generic proof and all other declarations at the registered budget;
--- allow a bounded, declaration-local retry for the remaining concrete transport.
+/-- Fix the actual row and level-form instances before supplying a basis,
+local pairing, or matrices. The inferred type retains the determinant
+theorem's own dictionaries at a variable twist and a variable index type. -/
+private def actual_row_height_estimate (D : Data P) (S : Type) [Fintype S] :=
+  volume_ratio_of_gram_price (T := D.MFoldTwist) (W := ↥D.rows) (S := S)
+    (H := fun t => LevelPlaces.LevelForm _ _ (D.lastLevelChar t) D.columnsY (D.lastEntry D.m))
+    (fun t => D.Θ t) D.𝔷 (actual_row_volume_eq D)
+
+/-- A generic finite index and the concrete sum of two finite index sets
+can elaborate the determinant with different equality deciders. -/
+private theorem det_eq_classical_index {S : Type} [Fintype S]
+    (dec : DecidableEq S) (m : Matrix S S ℂ) :
+    @Matrix.det S dec _ ℂ _ m = @Matrix.det S (Classical.decEq S) _ ℂ _ m := by
+  rw [Subsingleton.elim dec (Classical.decEq S)]
+
 set_option maxHeartbeats 8000000 in
 /-- The original one-determinant input is fully exposed on the actual
 source maps. One basis, one family and both local pairing recombinations
@@ -96,13 +108,11 @@ theorem heightLe_volume_rows_of_quotient_receipt
     HeightLe (V+2*δ+Q+k*g) (fun ι=>D.𝔷 (θ ι)/D.𝔷 1) := by
   have hdim : finrank ℂ D.rows = Fintype.card (Fin n ⊕ Fin k) := by
     simpa only [Fintype.card_sum, Fintype.card_fin] using hk
-  -- Specialize the retained donor directly on its native dependent carrier.
-  -- In particular, do not install duplicate local normed-group or inner-product
-  -- dictionaries on a definitionally equal alias of LevelForm.
-  have hGram := actual_row_gram_bound D (y ⊕ᵥ z) (V + Q) hV
-  have h := one_determinant (θ := θ) (o := (1 : D.MFoldTwist))
-    (x := y ⊕ᵥ z) (α := V + Q) (δ := δ) (g := g)
-    (γ := γ) (e := e) D.Θ hu hi hdim hGram hγ0 hγ he Λ k w l
-  exact h.mono (by linarith) (fun _ => le_rfl)
+  refine actual_row_height_estimate D (Fin n ⊕ Fin k) 1 θ (y ⊕ᵥ z) V Q δ g k γ e Λ
+    hu hi hdim (actual_row_gram_bound D _ _ hV) hγ0 hγ he w ?_
+  intro ι j
+  obtain ⟨m, hm, hrows⟩ := l ι j
+  refine ⟨m, ?_, hrows⟩
+  simpa only [det_eq_classical_index] using hm
 
 end Zeta23Arithmetic.Research.Step4Compression.S4Q

@@ -5,11 +5,11 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M34WordAssemblyDe
 The local alphabet retains the credited Alpöge, Claude and Anthropic construction. -/
 noncomputable section
 attribute [local instance] Classical.propDecidable
-open Matrix NumberField Module GeneralLinearGroup Valued WithZero WeilData Gf
+open Matrix NumberField Module GeneralLinearGroup Valued WithZero
 
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 
-variable {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+variable {E n : Type} [Field E] [CMType E] [Fintype n]
 
 abbrev M34GlobalLetter := Σ w : FinPlace E, M34LocalLetter (n:=n) w
 
