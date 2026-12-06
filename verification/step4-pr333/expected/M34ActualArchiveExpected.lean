@@ -63,7 +63,7 @@ def LetterBudget : Prop :=
 
 def VacuumHasSum : Prop :=
   ∀ {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] (r m : ℕ) (hr : Fintype.card n=r) (hr0 : 10000≤r)
-    (hm : 1≤m) (hmr : m≤r) (hdeg : finrank ℚ E≤r^3)
+    (hm : 1 ≤ m) (hmr : m≤r) (hdeg : finrank ℚ E≤r^3)
     (b : AutChar E) (A : Set (FinPlace E)),
     ∃ δ : ℝ, 0≤δ ∧ δ≤1/(200*(m:ℝ)) ∧ HasSum (fun γ : Gf E n ⧸ localLevel n A =>
       if γ=((1:Gf E n):Gf E n ⧸ localLevel n A) then 0 else ‖vacuumCoeff (6*r) b (cosetRep γ).1‖) δ
