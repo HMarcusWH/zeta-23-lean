@@ -82,6 +82,31 @@ def test_reviewed_fixture_notation():
     return len(rejected) + 1
 
 
+def test_m49_inner_product_scope():
+    owner = "M49-FIXED-HEIGHT"
+    fixture = "M49FixedHeightExpected"
+    before = b"open scoped Matrix ComplexOrder BigOperators\n"
+    after = b"open scoped Matrix ComplexOrder BigOperators InnerProductSpace\n"
+    statement = "def PairingIntegral : Prop := ∀ j x v, ‖j ⟪x, v⟫_ℂ‖ ≤ 1\n".encode()
+    original = before + statement
+    repaired = after + statement
+    require(matches_reviewed_fixture_notation(owner, fixture, original, repaired),
+            "M49 exact notation scope")
+    rejected = [
+        (owner, fixture, original, original),
+        (owner, fixture, original, repaired.replace(b"1", b"2")),
+        (owner, fixture, original, repaired.replace("≤".encode(), "<".encode())),
+        (owner, fixture, original, repaired.replace(b"InnerProductSpace", b"Fint")),
+        (owner, fixture, original, repaired + b"\n"),
+        (owner, fixture, original + before, repaired + before),
+        ("M34-ACTUAL-ARCHIVE", fixture, original, repaired),
+        (owner, "M49OtherExpected", original, repaired),
+    ]
+    for case in rejected:
+        require(not matches_reviewed_fixture_notation(*case), "unreviewed M49 fixture edit")
+    return len(rejected) + 1
+
+
 def test_m34_namespace_qualification():
     prefix = b"open ComplexInnerProductSpace Fintype Gf "
     before = prefix + b"GeneralLinearGroup Matrix Module NumberField\n  Parameters Space Valued WeilData WithZero\n"
@@ -685,6 +710,7 @@ if __name__ == "__main__":
         "parser_and_generator_checks": test_reports(),
         "fixture_notation_checks": test_reviewed_fixture_notation(),
         "m34_namespace_checks": test_m34_namespace_qualification(),
+        "m49_inner_product_scope_checks": test_m49_inner_product_scope(),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),

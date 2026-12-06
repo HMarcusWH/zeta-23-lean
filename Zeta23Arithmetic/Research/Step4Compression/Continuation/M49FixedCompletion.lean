@@ -11,7 +11,7 @@ No claim of independent proof of retained period or height arithmetic.
 
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters Data Space LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 
 variable {P : Parameters} {D : Data P} {n : ℕ} {y : Fin n → D.rows} {V δ : ℝ}

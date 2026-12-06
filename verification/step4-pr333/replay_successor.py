@@ -1483,10 +1483,15 @@ RESEARCH_INTAKES = {
         "expected_parent": "a95bf69f902c4332124b3e85b23f03e546d870a2",
         "expected_freeze": "4ad77b84935b7a943fe05d9c48a9c7aa7bc4ae07",
         "expected_blob": "aa06216bbf7c475111e449a42aa4928937dfdeac",
+        "expected_notation_scope_repair": {
+            "parent": "b4368b6559596be497b4c90c9bfc0528adac96a0",
+            "freeze": "985644eaa40452f62d7bfdb056057c1baa328309",
+            "blob": "7b3e8413383be1972218c881845a1cdb2cd62750",
+        },
         "expected_provenance": "M49_ARCHIVE_HEIGHT_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean":
-                "e627b43be60dd7a6fa20598703421cec066a5a70",
+                "57d3835467fe8aa9e91b54193abead8cc6b5fb17",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean":
                 "7107a8de2aae095721322a32944ac7c5ed6a340d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean":
@@ -3364,6 +3369,10 @@ def matches_reviewed_fixture_notation(owner, fixture, original, repaired):
             b"open scoped InnerProductSpace BigOperators\n",
             b"open scoped InnerProductSpace BigOperators\nopen scoped Fint\n",
         ),
+        ("M49-FIXED-HEIGHT", "M49FixedHeightExpected"): (
+            b"open scoped Matrix ComplexOrder BigOperators\n",
+            b"open scoped Matrix ComplexOrder BigOperators InnerProductSpace\n",
+        ),
         ("M28-SOURCE", "M28Expected"): (
             b"open scoped Matrix ComplexOrder BigOperators\n",
             b"open scoped Matrix ComplexOrder BigOperators\nopen scoped Fint\n",
@@ -3988,7 +3997,8 @@ def main():
     # preflight. This is diagnostic only; the complete frozen-root replay
     # and every original acceptance condition below remain mandatory.
     repaired_first = {
-        "continuation-m48-m49-tagged-handoff": "Continuation/M22DefectCompletionCandidate.lean",
+        "continuation-m48-m49-tagged-handoff": "Continuation/M49FixedCompletion.lean",
+        "continuation-m49-fixed-height": "Continuation/M49FixedCompletion.lean",
         "continuation-m28-paid-source-attributed": "Continuation/M22DefectCompletionCandidate.lean",
         "continuation-m42-m47-direct-s3-attributed": "Continuation/M47DirectSpectral.lean",
         "continuation-m47-physical-covariance-attributed": "Continuation/M47CovarianceReceipt.lean",
