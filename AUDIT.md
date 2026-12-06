@@ -1,10 +1,14 @@
 # Formal audit history and evidence
 
-This file preserves the programme's audit history. For the mathematical source
-archived on 21 November 2026, start with the [frozen orientation](docs/CURRENT_STATE.md),
-[results and formalization map](docs/RESULTS_AND_FORMALIZATION.md) and
-[reproduction recipes](docs/REPRODUCIBILITY.md). The archive commit and earlier
-theorem-evidence checkpoints are separate objects.
+The [4 December correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
+traces the journal's spectral and displacement deductions to their Lean declarations.
+[Run 46622703003](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003)
+records Lean and Nanoda acceptance of both on its staged source. The editorial
+release audited the manuscript correspondence. The last full kernel replays of
+both terminals are the historical ones recorded in that run.
+
+For earlier checkpoints, see the [21 November archive](docs/RESEARCH_ARCHIVE_2026-11-21.md),
+[result map](docs/RESULTS_AND_FORMALIZATION.md) and [reproduction recipes](docs/REPRODUCIBILITY.md).
 
 A formal result is its exact declaration with all hypotheses, imported
 dependencies and the corresponding compiler/consumer/axiom evidence. A fully
@@ -13,10 +17,11 @@ certification, historical replay, source inventory and complete package
 acceptance each have their own scope. The [authority guide](research/RHRC/DOCUMENTATION_AUTHORITY.md)
 defines the precedence rules.
 
-The [upstream README](UPSTREAM_README.md), [upstream audit](UPSTREAM_AUDIT.md),
+The [upstream README](UPSTREAM_README.md), [formalization metadata](formalization.yaml), [upstream audit](UPSTREAM_AUDIT.md),
 [comparator guide](comparator/README.md), [LICENSE](LICENSE) and [NOTICE](NOTICE)
 retain the inherited project's separate statements and attribution.
-This repository's RH attempt and independent Step 4 estimates remain incomplete.
+Independent mathematical certification of the referee edition and project admission
+remain pending. Earlier independent Step 4 estimates retain their recorded scope.
 
 The dated records below are preserved. Their theorem anchors, counts, old
 “current” labels and pending work describe the exact sources to which the
