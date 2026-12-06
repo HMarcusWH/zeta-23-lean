@@ -1,28 +1,28 @@
 # Reproducing a result or a research check
 
-**Current integration:** [exact post-#331 baseline](CURRENT_STATE.md).
-Use the checked-out Lean and Mathlib pins; the strict proof receipt and
-native candidate qualification environments are deliberately separate.
-For the consolidated source, from a clean full-history checkout:
+## December publication and source checks
+
+To reproduce the **4 December 2026 referee edition**, extract the [editable source ZIP](../papers/2026-12-04/master/Canonical_Weil_Editable_Source.zip) and follow the [layout recipe](../papers/2026-12-04/master/REPRODUCE.md) from its publication directory. The [master manifest](../papers/2026-12-04/master/MANIFEST.json) records the four PDF digests. For the corrected research papers, the [40-paper manifest](../papers/2026-12-04/MANIFEST.json) records the original and release digests together.
+
+Find the current file for any individual manuscript in the [latest-edition index](../papers/README.md#latest-editions). The [4 December correction record](../papers/2026-12-04/RELEASE_PROOFREAD.md) identifies the changed statements. Thirty PDFs link an appended correction sheet from the affected pages. The original print pagination is preserved.
+
+For the native spectral and displacement routes, [run 46622703003](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) records attempt 1 at [`4af99494`](https://github.com/HMarcusWH/zeta-23-lean/tree/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af). The [pinned qualification workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/.github/workflows/native-three-proof-review.yml) shows the source staging, common build, independent build, alternate checker and aggregate for each route. It reconstructed Lean 4.35.0 with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The [correspondence report](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) accounts for 22 differences between the checked analytic stage and the source tree. The [current-state table](CURRENT_STATE.md) gives the separate compact/Perron receipt.
+
+For a December documentation revision, start in a clean, full-history checkout and record its commit and tree. The first command below authenticates the selected source against the policy for that revision. The generated-state check also requires the host Lean and Mathlib pins and the repository’s compiler exporters.
 
 ```sh
-python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo .
-python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
-python3 -B -m unittest research.RHRC.integration.documentation_combined.test_merge_all_scope
-python3 -B -m unittest research.RHRC.integration.documentation_combined.test_maintenance_scope
+git rev-parse HEAD 'HEAD^{tree}'
+evidence_dir=$(mktemp -d)
+python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$evidence_dir/source-scope.json"
 lake build Zeta23.RHRC.DeclarationDependencyExport Zeta23.RHRC.SourceCandidateResolution
 python3 -B research/RHRC/tools/materialize_derived_state.py --check
 ```
 
-If stale, run the same canonical producer with `--write`, then `--check`.
-Review the generated-only diff; preserve the 16 matching historical registered
-dependency shards and four frozen products. Run all checks again on the committed
-result. The first command is source-only; it is not theorem admission. Do not
-edit generated products to make the checker pass.
+If the last command reports stale outputs, run the same producer with `--write` in a maintenance checkout. Review the generated diff and repeat `--check` on the resulting commit. The [release audit](DOCUMENTATION_AUDIT_2026-12-05.md) records the original inventory failure and the checks run for the update. For the 30 November consolidation, use its [versioned source and classification procedures](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/docs/REPRODUCIBILITY.md).
 
-Use [strict qualification](../verification/opica-strict-step4/README.md),
+The [verification index](../verification/README.md) records outcomes by revision. For the individual procedures, use [strict qualification](../verification/opica-strict-step4/README.md),
 [compact window qualification](../verification/compact-window/README.md),
-[native II/III qualification](../verification/native-three-proof/README.md)
+[native II/III diagnostics](../verification/native-three-proof/README.md)
 and [generalized statement map](master-paper-generalizations.md). The
 historical TopG/VWin [direct](../verification/direct-arithmetic-window/README.md)
 and [displacement](../verification/direct-displacement/README.md) routes are
@@ -35,12 +35,12 @@ exact finite calculation, compiling a module and qualifying a complete release
 produce different evidence. This guide gives a short path to each and names
 what its result can establish.
 
-The research and manuscript baseline is
+The baseline for the historical research examples below is
 [`7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9`](https://github.com/HMarcusWH/zeta-23-lean/tree/7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9)
 (21 November 2026 archive), tree
 `9248b76d7aff60aab3bb775c4be9750dc6006003`. The documentation successor is a
-separate reviewed change on top of that baseline. Record the actual checkout
-for a new run. **RH, Step 4 and the independent closing inequalities remain OPEN.**
+separate reviewed change on top of that baseline. At the 21 November archive,
+RH, Step 4 and the independent closing inequalities remained open.
 
 ## What each check establishes
 
@@ -98,12 +98,12 @@ the namespace, then follow its imported definitions. A file name is not
 necessarily a namespace: most Round 2 declarations live directly in
 `Zeta23.OPICARound2`.
 
-For the paper archive, use [papers/README.md](../papers/README.md) and its
-Git-blob/byte manifest. For later arithmetic work, start at the
+For a paper, use the [latest-edition index](../papers/README.md#latest-editions) and the
+manifest for the edition you read. Each dated archive identifies its own files. For later arithmetic work, start at the
 [12 November frontier handover](../research/RHRC/integration/opica_round4/arithmetic_frontier/HANDOVER_2026-11-12.md),
 [Round 5 bridge](../Zeta23/OPICARound5/ParityMomentBridge.lean) and
 [Round 6 guide](../research/RHRC/integration/opica_round6/README.md).
-The forty-three PDFs do not exhaust those later developments.
+The 43 PDFs in the 21 November snapshot are listed in its [original inventory](../papers/README.md#all-pdfs-in-this-snapshot).
 
 This is sufficient to inspect statements, locate missing hypotheses and compare
 routes. It is not a substitute for elaboration or a transitive axiom check.
@@ -140,7 +140,8 @@ belongs to an explicitly reviewed update, not ordinary reproduction.
 
 ## 3. Prepare the pinned Lean environment
 
-The host pins are:
+The root project and its compiler exporters use the following host pins. For the
+native endpoints, follow the Lean 4.35.0 stage described [above](#december-publication-and-source-checks).
 
 | Component | Exact pin or source of truth |
 |---|---|
@@ -273,8 +274,7 @@ still does not prove the growing-horizon arithmetic upper.
 
 ## 7. Check source policy and generated-state freshness
 
-The documentation successor accounts explicitly for the archive and this reviewed
-documentation delta. Run:
+For a December documentation commit, use the [source and freshness commands above](#december-publication-and-source-checks). The instructions in the remainder of this section reproduce the **21 November documentation successor** at [`96602220`](https://github.com/HMarcusWH/zeta-23-lean/tree/96602220053de3e7bff14baee0ffe2f7cf4653de). In a checkout of that revision, run:
 
 ```sh
 python -B -m research.RHRC.integration.documentation_2026_11_21.source_scope --check
@@ -508,8 +508,9 @@ the inherited authorship and notices in [UPSTREAM_README.md](../UPSTREAM_README.
 and [LICENSE](../LICENSE). A repository-wide citation does not replace credit
 to Mathlib, the inherited Anthropic work or a cited external source.
 
-For a theorem, give the repository, exact commit, source path, fully qualified
-declaration and the hypotheses relevant to your application. For example:
+For a checked theorem, give the repository, checked commit, source path, fully qualified
+declaration and the run or receipt that checked it. Include the hypotheses relevant
+to the application. For a source-only citation, give the declaration and its revision. For example:
 
 > Marcus Hermansson, *zeta-23-lean*, source snapshot
 > `7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9`,
@@ -518,13 +519,9 @@ declaration and the hypotheses relevant to your application. For example:
 > Applied with exact real entries, a positive shift and the strict squared
 > Frobenius-residual bound.
 
-For a paper, copy its exact title, paper number, revision and date from
-[the archive catalogue](../papers/README.md), and give the archived filename or
-Git blob SHA-1 from [the manifest](../papers/MANIFEST_2026-11-21.json). Add the source
-snapshot and theorem names when you rely on formalized ingredients. State
-separately whether you performed a fresh compiler check, replayed a finite
-calculation or only read the cited source. Do not invent a DOI or describe
-manuscript consequences as independently compiled declarations.
+For a master volume, cite Marcus Hermansson, *Canonical Weil Forms and Arithmetic Rate Transfer*, the volume title, 4 December 2026, and the statement number or printed page. The [master volume index](../papers/2026-12-04/master/README.md) identifies its PDF.
+
+For an individual paper, give its title, author, printed version, edition date and exact archived file from the [latest-edition index](../papers/README.md#latest-editions) or the historical edition you used. Use the [4 December research manifest](../papers/2026-12-04/MANIFEST.json) for the corrected 40-paper corpus and the [master manifest](../papers/2026-12-04/master/MANIFEST.json) for the referee edition. The [29 November manifest](../papers/2026-11-29/MANIFEST.json) covers Papers XXX–XXXV. The [26 November manifest](../papers/2026-11-26/MANIFEST.json) and the [original 43-paper manifest](../papers/MANIFEST_2026-11-21.json) identify the earlier editions. Include the checked source revision and declaration when citing formal evidence. The [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) identifies direct statements, specializations and conventional derivations.
 
 ## Unified discovery successor (Round 7)
 
