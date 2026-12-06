@@ -3,8 +3,9 @@
 This package accounts for the paper archive and the reader documentation added
 after the research freeze. It provides **source-inventory checks only**. A pass
 does not constitute a Lean build, mathematical review, canonical graph freshness
-check, or full OPICA acceptance. The attempt's independent Step 4 inputs remain
-open. Start with the [current snapshot](../../../../docs/CURRENT_STATE.md).
+check, or full OPICA acceptance. At this archive checkpoint, the independent Step 4 inputs remained
+open. See the [21 November research archive](../../../../docs/RESEARCH_ARCHIVE_2026-11-21.md)
+for the source and [current state](../../../../docs/CURRENT_STATE.md) for later receipts.
 
 ## What is authenticated
 
@@ -17,8 +18,8 @@ The chain has three explicit boundaries:
 | Documentation successor | Admit only the exact added/edited paths and blob IDs in [SOURCE_SCOPE.json](SOURCE_SCOPE.json), with the policy digest bound in [source_scope.py](source_scope.py). |
 
 The original Round 4, post299 and Round 6 validators and their policies are
-unchanged. The current coordinator, service and end-to-end source consumer
-dispatch through this successor. Its classification command checks the existing
+unchanged. At this checkpoint the coordinator, service and end-to-end source consumer
+dispatched through this successor. Its classification command checks the existing
 Round 5/6 research roles and exactly four new audit-only file rules for the
 archive, examples, scope tools and citation metadata. The entire inherited
 classification order and assertions remain checked. Historical validators

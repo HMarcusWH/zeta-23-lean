@@ -1,8 +1,8 @@
-# RHRC Control-v2 — current descriptive state
+# RHRC Control-v2 research state
 
-> **RH remains OPEN.**
-
-Control-v2 is routing/governance infrastructure, not theorem authority.
+The block below records the research control state at PR #287. For the later
+formal qualifications and manual admission decisions, use the [repository verification index](../../../verification/README.md).
+Control-v2 governs research routing and evidence.
 
 ## Current anchors and semantic split
 
