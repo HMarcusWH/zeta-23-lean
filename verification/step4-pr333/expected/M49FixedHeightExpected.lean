@@ -6,7 +6,7 @@ The archived period-generator span remains an explicit premise. The imports
 provide the fixed witness interface without either new theorem module. -/
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters Data Space LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.S34
 open Zeta23Arithmetic.Research.Step4Compression.Common
