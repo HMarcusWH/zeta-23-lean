@@ -1,3 +1,7 @@
+# OPICA validation protocol
+
+The October procedure below records the follow-up work at PR #294. For the subsequent checks, see the [verification index](../../verification/README.md), including the staged 1 December native endpoints.
+
 <!-- OPICA_AGENT_NAVIGATION_2026_10_22 -->
 ## Current OPICA validation entry point — 22 October 2026
 
