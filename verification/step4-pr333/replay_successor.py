@@ -330,7 +330,7 @@ RESEARCH_INTAKES = {
          'expected_provenance': 'M47_ARCHIVE_PHYSICAL_COVARIANCE_SEPARATELY_STATED',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean': '92835b9ea3032367c96a7678957a07aa099c7c84',
                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '34ffc85b029ac8fbab9825e72a30b496b6860eba',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'd191cdf92ee116f839f91c559a6b55d90948e60a'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'b0866fa4e7cab94e351183e3b5d96e5d20f82810'},
          'roots': {'Data.m47_theta_injective': ('Step4PR333Expected.M47PhysicalCovariance.ThetaInjective',
                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
                    'Data.m47_lift_map_injective': ('Step4PR333Expected.M47PhysicalCovariance.LiftMapInjective',

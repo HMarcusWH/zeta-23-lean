@@ -1,7 +1,7 @@
 name: Step 4 retained M34, M24-M25 and Petersson exact intake repair
 on:
   push:
-    branches: [research/step4-pr333-repair-candidate-20261204, research/step4-pr333-repair-candidate-20261205-m34, research/step4-pr333-repair-candidate-20261205-core-r3, research/step4-pr333-repair-candidate-20261205-m34-m42-r4, research/step4-pr333-repair-candidate-20261205-m34-height-r5, research/step4-pr333-repair-candidate-20261205-m24-m42-r6, research/step4-pr333-repair-candidate-20261206-m34-q05-m47-r7, research/step4-pr333-repair-candidate-20261206-m47-receipt-r8, research/step4-pr333-repair-candidate-20261206-m34-m49-r9, research/step4-pr333-repair-candidate-20261206-concrete-replay-r10]
+    branches: [research/step4-pr333-repair-candidate-20261204, research/step4-pr333-repair-candidate-20261205-m34, research/step4-pr333-repair-candidate-20261205-core-r3, research/step4-pr333-repair-candidate-20261205-m34-m42-r4, research/step4-pr333-repair-candidate-20261205-m34-height-r5, research/step4-pr333-repair-candidate-20261205-m24-m42-r6, research/step4-pr333-repair-candidate-20261206-m34-q05-m47-r7, research/step4-pr333-repair-candidate-20261206-m47-receipt-r8, research/step4-pr333-repair-candidate-20261206-m34-m49-r9, research/step4-pr333-repair-candidate-20261206-concrete-replay-r10, research/step4-pr333-repair-candidate-20261206-filling-covariance-r11]
     paths:
       - '.github/workflows/step4-pr333-m24-m25-repair.yml'
       - 'verification/step4-pr333/**'
@@ -141,6 +141,19 @@ jobs:
           echo 'Building missing dependencies from the pinned sources.'
           lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
           lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Verify the M24 filling repair in the staged source
+        if: matrix.scope == 'continuation-intake-core' || matrix.scope == 'continuation-intake-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          path='Zeta23Arithmetic/Research/Step4Compression/Continuation/M24FillingPreimage.lean'
+          archived=$(git rev-parse '1070e21c3ae64beb6802df1ec6eef2a1f28eadf8:'"$path")
+          current=$(git rev-parse "HEAD:$path")
+          staged=$(git hash-object "$RUNNER_TEMP/step4-stage/$path")
+          test "$archived" = '8564d227fce973a65ecfc5c2cb49dd02ba088add'
+          test "$current" = 'edf9555e4ada187cd672a0a64fb99706a168f031'
+          test "$staged" = "$current"
+          printf '%s %s %s\n' "$archived" "$current" "$path" >"$RUNNER_TEMP/step4-receipt/M24-filling-source.txt"
       - name: Verify retained Petersson donor and Mathlib API pins
         if: matrix.scope == 'continuation-m42-m35-petersson-attributed'
         shell: bash

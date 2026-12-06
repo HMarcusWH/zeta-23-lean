@@ -54,10 +54,12 @@ lemma m47_actual_covariance_candidate : D.M47CovarianceReceipt := by
   · intro s
     have htransport (x : D.m47LiftedRows) :
         (R s).starProjection (rho s x)=rho s ((R 1).starProjection x) := by
-      rw [show R s=(R 1).map (rho s) from D.m47_physical_range_covariance s]
+      have hR : R s = (R 1).map (rho s) := D.m47_physical_range_covariance s
       apply Submodule.eq_starProjection_of_mem_of_inner_eq_zero
-      · exact ⟨(R 1).starProjection x,(R 1).starProjection_apply_mem x,rfl⟩
+      · rw [hR]
+        exact ⟨(R 1).starProjection x,(R 1).starProjection_apply_mem x,rfl⟩
       · intro w hw
+        rw [hR] at hw
         obtain ⟨z,hz,rfl⟩ := hw
         rw [←map_sub,D.m47_physical_unitary]
         exact (R 1).starProjection_inner_eq_zero x z hz
