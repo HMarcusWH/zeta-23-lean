@@ -20,10 +20,14 @@ theorem m47_rectangular_range (b : OrthonormalBasis (Fin d) ℂ W)
     (p : Basis (Fin c) ℂ C) (A : C →ₗ[ℂ] W) :
     LinearMap.range (A.toMatrix p b.toBasis).mulVecLin =
       A.range.map (m47Coord b).toLinearMap := by
+  have hp (x : C) : p.equivFun x = ⇑(p.repr x) :=
+    Module.Basis.equivFun_apply p x
+  have hb (y : W) : m47Coord b y = ⇑(b.toBasis.repr y) :=
+    Module.Basis.equivFun_apply b.toBasis y
   have h (x : C) : (A.toMatrix p b.toBasis).mulVecLin (p.equivFun x) =
       m47Coord b (A x) := by
-    simpa [m47Coord,Module.Basis.equivFun_apply,Matrix.mulVecLin_apply] using
-      LinearMap.toMatrix_mulVec_repr p b.toBasis A x
+    rw [Matrix.mulVecLin_apply, hp x, hb (A x)]
+    exact LinearMap.toMatrix_mulVec_repr p b.toBasis A x
   ext y
   constructor
   · rintro ⟨v,rfl⟩
@@ -48,9 +52,20 @@ theorem m47_matrix_psd_of_energy (b : OrthonormalBasis (Fin d) ℂ W)
     rw [m47_matrix_action,m47_coord_inner]
     apply Complex.nonneg_iff.mpr
     refine ⟨hpos x,?_⟩
+    change RCLike.im ⟪x,A x⟫_ℂ = 0
     have h := inner_im_symm (𝕜 := ℂ) x (A x)
     rw [hA x x] at h
     linarith only [h]
+
+/-- Transport the real scalar through the complex-linear matrix equivalence
+before specializing either the mean or the high-space projector. -/
+private theorem m47_matrix_real_smul (b : OrthonormalBasis (Fin d) ℂ W)
+    (r : ℝ) (A : End ℂ W) :
+    m47Matrix b ((r:ℂ) • A) = r • m47Matrix b A := by
+  calc
+    _ = (r:ℂ) • m47Matrix b A :=
+      map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (r:ℂ) A
+    _ = _ := (RCLike.real_smul_eq_coe_smul (K := ℂ) r (m47Matrix b A)).symm
 
 /-- The uniform coordinate average retains the actual group cardinal.
 No unitary action is needed to form it. -/
@@ -58,7 +73,56 @@ theorem m47_matrix_average (b : OrthonormalBasis (Fin d) ℂ W)
     (R : I → Submodule ℂ W) :
     averageProjection (fun s=>m47Matrix b (R s).starProjection.toLinearMap)=
       m47Matrix b (m42Average R) := by
-  simp [averageProjection,m42Average,m47Matrix,map_sum,map_smul,Complex.real_smul]
+  let F (s : I) : End ℂ W := (R s).starProjection.toLinearMap
+  let a : ℝ := (Fintype.card I : ℝ)⁻¹
+  have ha : ((Fintype.card I : ℂ)⁻¹) = (a : ℂ) := by
+    dsimp only [a]
+    rw [Complex.ofReal_inv, Complex.ofReal_natCast]
+  have hsum : m47Matrix b (∑ s : I, F s) = ∑ s : I, m47Matrix b (F s) :=
+    map_sum (LinearMap.toMatrix b.toBasis b.toBasis) F Finset.univ
+  change a • (∑ s : I, m47Matrix b (F s)) =
+    m47Matrix b (((Fintype.card I : ℂ)⁻¹) • (∑ s : I, F s))
+  rw [ha, m47_matrix_real_smul, hsum]
+
+/-- Symmetry of the actual mean minus a real multiple of a projector.
+Use typed pairings, not rewriting across competing projection coercions. -/
+private theorem m47_mean_sub_proj_symmetric (R : I → Submodule ℂ W)
+    (H : Submodule ℂ W) (μ : ℝ) :
+    (m42Average R - (μ:ℂ) • H.starProjection.toLinearMap).IsSymmetric := by
+  intro x y
+  let P : End ℂ W := H.starProjection.toLinearMap
+  have hscalar : (starRingEnd ℂ) (μ:ℂ) = (μ:ℂ) :=
+    RCLike.conj_ofReal (K := ℂ) μ
+  have hm : ⟪m42Average R x,y⟫_ℂ = ⟪x,m42Average R y⟫_ℂ :=
+    m42_average_symmetric R x y
+  have hp : ⟪P x,y⟫_ℂ = ⟪x,P y⟫_ℂ :=
+    H.inner_starProjection_left_eq_right x y
+  change ⟪(m42Average R - (μ:ℂ) • P) x,y⟫_ℂ =
+    ⟪x,(m42Average R - (μ:ℂ) • P) y⟫_ℂ
+  calc
+    _ = ⟪m42Average R x,y⟫_ℂ - (μ:ℂ)*⟪P x,y⟫_ℂ := by
+      rw [LinearMap.sub_apply,inner_sub_left,LinearMap.smul_apply,inner_smul_left,hscalar]
+    _ = ⟪x,m42Average R y⟫_ℂ - (μ:ℂ)*⟪x,P y⟫_ℂ :=
+      congrArg₂ (fun a z : ℂ => a - (μ:ℂ)*z) hm hp
+    _ = _ := by
+      rw [LinearMap.sub_apply,inner_sub_right,LinearMap.smul_apply,inner_smul_right]
+
+/-- The real energy of the same operator is the literal mean energy
+minus the high-space projection charge. -/
+private theorem m47_mean_sub_proj_energy (R : I → Submodule ℂ W)
+    (H : Submodule ℂ W) (μ : ℝ) (x : W) :
+    (⟪x,(m42Average R - (μ:ℂ) • H.starProjection.toLinearMap) x⟫_ℂ).re =
+      (∑ s : I,‖(R s).starProjection x‖^2)/(Fintype.card I:ℝ) -
+        μ*‖H.starProjection x‖^2 := by
+  let P : End ℂ W := H.starProjection.toLinearMap
+  have hp : (⟪x,P x⟫_ℂ).re = ‖H.starProjection x‖^2 := by
+    change RCLike.re ⟪x,H.starProjection x⟫_ℂ = _
+    rw [inner_re_symm]
+    exact H.re_inner_starProjection_eq_normSq x
+  change (⟪x,(m42Average R - (μ:ℂ) • P) x⟫_ℂ).re = _
+  rw [LinearMap.sub_apply,inner_sub_right,LinearMap.smul_apply,
+      inner_smul_right,Complex.sub_re,Complex.re_ofReal_mul]
+  exact congrArg₂ (fun a z : ℝ => a - μ*z) (m42_average_energy R x) hp
 
 /-- Preserve the actual half-coverage inequality as the frozen quarter
 PSD inequality. -/
@@ -68,36 +132,21 @@ theorem m47_matrix_coverage (b : OrthonormalBasis (Fin d) ℂ W)
       (∑ s : I,‖(R s).starProjection x‖^2)/(Fintype.card I:ℝ)) :
     (averageProjection (fun s=>m47Matrix b (R s).starProjection.toLinearMap)-
       μ • m47Matrix b H.starProjection.toLinearMap).PosSemidef := by
-  let A := m42Average R-(μ:ℂ) • H.starProjection.toLinearMap
-  have hA : A.IsSymmetric := by
-    intro x y
-    simp only [A,LinearMap.sub_apply,LinearMap.smul_apply,inner_sub_left,inner_sub_right,
-      inner_smul_left,inner_smul_right,map_ofReal]
-    rw [m42_average_symmetric R x y,H.inner_starProjection_left_eq_right]
-  have hpos (x : W) : 0≤(⟪x,A x⟫_ℂ).re := by
-    have hp : (⟪x,H.starProjection x⟫_ℂ).re=‖H.starProjection x‖^2 := by
-      change RCLike.re ⟪x,H.starProjection x⟫_ℂ = _
-      rw [inner_re_symm]
-      exact H.re_inner_starProjection_eq_normSq x
-    change 0≤(⟪x,m42Average R x-(μ:ℂ) • H.starProjection x⟫_ℂ).re
-    rw [inner_sub_right,inner_smul_right,Complex.sub_re,Complex.re_ofReal_mul,
-      hp,m42_average_energy R]
-    linarith only [hE x]
-  rw [m47_matrix_average]
+  let P : End ℂ W := H.starProjection.toLinearMap
+  let A : End ℂ W := m42Average R - (μ:ℂ) • P
+  have hA : A.IsSymmetric := m47_mean_sub_proj_symmetric R H μ
+  have hpos (x : W) : 0≤(⟪x,A x⟫_ℂ).re :=
+    (m47_mean_sub_proj_energy R H μ x).symm ▸ sub_nonneg.mpr (hE x)
   have h := m47_matrix_psd_of_energy b A hA hpos
-  have hs : m47Matrix b ((μ:ℂ) • H.starProjection.toLinearMap) =
-      μ • m47Matrix b H.starProjection.toLinearMap := calc
-    _ = (μ:ℂ) • m47Matrix b H.starProjection.toLinearMap :=
-      map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (μ:ℂ) _
-    _ = _ := (RCLike.real_smul_eq_coe_smul (K := ℂ) μ _).symm
   have heq : m47Matrix b A =
-      m47Matrix b (m42Average R) - μ • m47Matrix b H.starProjection.toLinearMap := calc
+      m47Matrix b (m42Average R) - μ • m47Matrix b P := calc
     _ = m47Matrix b (m42Average R) -
-        m47Matrix b ((μ:ℂ) • H.starProjection.toLinearMap) :=
+        m47Matrix b ((μ:ℂ) • P) :=
       map_sub (LinearMap.toMatrix b.toBasis b.toBasis) _ _
-    _ = _ := by rw [hs]
-  rw [heq] at h
-  exact h
+    _ = _ := congrArg (fun M => m47Matrix b (m42Average R) - M)
+      (m47_matrix_real_smul b μ P)
+  rw [m47_matrix_average]
+  exact heq ▸ h
 
 /-- Construct the rectangular and orthonormal coordinates on abstract
 submodules, before instantiating the arithmetic row and column carriers.
