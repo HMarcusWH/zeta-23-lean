@@ -1,0 +1,162 @@
+name: Step 4 M24 rank transport and M42/M47 exact stock replay
+on:
+  push:
+    branches: [research/step4-m42-trace-sealed-0527b341]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SOURCE_SHA: 0527b341a4554bdfb899eaa270c762556f68eb35
+  STEP4_REPLAY_EPOCH: compact
+  STEP4_REPLAY_PURPOSE: stock
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+
+jobs:
+  replay:
+    name: '${{ matrix.label }} / ${{ matrix.count }} frozen roots'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: direct-s3
+            scope: continuation-m42-m47-direct-s3-attributed
+            count: 13
+            fixture: M47DirectS3Expected
+            roots: Data.m42_actual_half80_candidate Data.m47_actual_distinct_gain103_candidate Data.m47_actual_distinct_gain_candidate Data.m47_direct_spectral_candidate Data.m47_exact_enough_candidate Data.m47_row_ratio_six_candidate Data.m47_strong_selection_candidate Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_direct_enough_supplier_candidate Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_direct_spectral_supplier_candidate Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_average Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_coverage Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_matrix_psd_of_energy Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_rectangular_range
+          - label: actual-trace
+            scope: continuation-m42-actual-trace-attributed
+            count: 3
+            fixture: M42ActualTraceExpected
+            roots: Data.m42_actual_range_loss Data.m42_actual_trace_candidate Data.m42_unramified_trace_candidate
+          - label: actual-frame
+            scope: continuation-m42-m47-actual-frame-attributed
+            count: 6
+            fixture: M42M47ActualFrameExpected
+            roots: Data.m47_actual_positive_row_candidate Data.m47_actual_row_rank_candidate Filling.Fits.m42_unramified_trace Filling.Fits.m47_good_rank Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_rowdim_exact_covolume_supplier_candidate Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_rowdim_supplier_candidate
+    env:
+      STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
+      ROOT_COUNT: ${{ matrix.count }}
+      FIXTURE: ${{ matrix.fixture }}
+      FROZEN_ROOTS: ${{ matrix.roots }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate the one-file wrapper and sealed production source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git log -1 --format=%P HEAD)" = "$STEP4_SOURCE_SHA"
+          test "$(git diff --name-status --no-renames HEAD^ HEAD)" = "A"$'\t'".github/workflows/step4-consolidated-direct-s3.yml"
+          git checkout --detach "$STEP4_SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$STEP4_SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = adc491297c1b0776c4a63677c152d8bf4b5565d4
+          receipt="$RUNNER_TEMP/step4-receipt"
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B verification/step4-pr333/qualify_alternate_source.py prepare "$receipt"
+          jq -n --arg source "$STEP4_SOURCE_SHA" --arg tree "$(git rev-parse HEAD^{tree})" --arg wrapper "$GITHUB_SHA" --arg scope "$STEP4_REPLAY_SCOPE" --argjson count "$ROOT_COUNT" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '{source:$source,tree:$tree,wrapper:$wrapper,scope:$scope,count:$count,run:$run,attempt:$attempt}' > "$receipt/diagnostic-identity.json"
+          python3 -B verification/step4-pr333/test_replay_checks.py > "$receipt/replay-policy.json"
+          python3 -O -B verification/step4-pr333/test_replay_checks.py > "$receipt/replay-policy-optimized.json"
+          cmp "$receipt/replay-policy.json" "$receipt/replay-policy-optimized.json"
+      - name: Materialize and bind the official stock inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          bash verification/step4-pr333/prepare_successor.sh compact "$stage" "$receipt"
+          jq -e --arg source "$STEP4_SOURCE_SHA" --arg tree "$(git rev-parse HEAD^{tree})" --arg scope "$STEP4_REPLAY_SCOPE" --arg fixture "$FIXTURE" '.head == $source and .tree == $tree and .epoch == "compact" and .scope == $scope and .purpose == "stock" and (.expected_type_sources[$fixture] | test("^[a-f0-9]{40}$")) and .direct_elaboration_resources.arithmetic == ["--tstack=400000", "-DmaxHeartbeats=4000000"]' "$receipt/successor-inputs.json" > /dev/null
+          m24='Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean'
+          test "$(git rev-parse "HEAD:$m24")" = "36fa26f6271aea064edee01e3794a302eea87137"
+          case "$STEP4_REPLAY_SCOPE" in
+            continuation-m42-m47-direct-s3-attributed|continuation-m42-actual-trace-attributed)
+              test "$(git hash-object "$stage/$m24")" = "36fa26f6271aea064edee01e3794a302eea87137"
+              m24_staged="$(git hash-object "$stage/$m24")"
+              ;;
+            continuation-m42-m47-actual-frame-attributed)
+              test ! -e "$stage/$m24"
+              m24_staged="SCOPE_EXCLUDED"
+              ;;
+            *) echo "Unexpected replay scope: $STEP4_REPLAY_SCOPE" >&2; exit 1 ;;
+          esac
+          trace='Zeta23Arithmetic/Research/Step4Compression/Continuation/M42ActualTrace.lean'
+          test "$(git rev-parse "HEAD:$trace")" = "f14b32fc558491161d7adbc8c36cd935cce964dd"
+          if test "$STEP4_REPLAY_SCOPE" != continuation-m42-m47-actual-frame-attributed; then
+            test "$(git hash-object "$stage/$trace")" = "f14b32fc558491161d7adbc8c36cd935cce964dd"
+          else
+            test ! -e "$stage/$trace"
+          fi
+          filling='Zeta23Arithmetic/Research/Step4Compression/Continuation/M42FillingTrace.lean'
+          test "$(git hash-object "$stage/$filling")" = "$(git rev-parse "HEAD:$filling")"
+          fixture_path="verification/step4-pr333/expected/$FIXTURE.lean"
+          fixture_blob="$(git hash-object "$stage/Step4PR333Expected/$FIXTURE.lean")"
+          fixture_freeze="$(jq -r --arg fixture "$FIXTURE" '.expected_type_sources[$fixture]' "$receipt/successor-inputs.json")"
+          test "$fixture_blob" = "$(git rev-parse "$fixture_freeze:$fixture_path")"
+          test "$fixture_blob" = "$(git rev-parse "HEAD:$fixture_path")"
+          printf '%s %s\n' "$(git hash-object "$stage/$filling")" "$filling" "$fixture_blob" "$fixture_path" "$m24_staged" "$m24" > "$receipt/staged-source-blobs.txt"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Challenge the checker in the actual compiler epoch
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay all registered exact statements and verify the full stock receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/step4-receipt"
+          python3 -B verification/step4-pr333/replay_successor.py compact "$RUNNER_TEMP/step4-stage" "$receipt" replay
+          jq -e --arg source "$STEP4_SOURCE_SHA" --arg tree "$(git rev-parse HEAD^{tree})" --arg scope "$STEP4_REPLAY_SCOPE" --arg fixture "$FIXTURE" --arg names "$FROZEN_ROOTS" --argjson count "$ROOT_COUNT" '
+            .head == $source and .tree == $tree and .epoch == "compact" and .scope == $scope and .purpose == "stock" and
+            .proof_authority == false and .scope_denominator == $count and .expected[$fixture] == true and
+            (.roots | length == $count) and (([.roots[].root] | sort) == ($names | split(" ") | sort)) and
+            all(.roots[]; .scope == $scope and .candidate_build == true and .expected_build == true and
+                .contract_match == false and .proof_authority == false and .exact_type_check == "PASS_PROVISIONAL" and
+                .status == "STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL")' "$receipt/replay.json" > /dev/null
+          PYTHONPATH="$GITHUB_WORKSPACE" python3 -B verification/step4-pr333/qualify_alternate_source.py alternate "$receipt"
+      - name: Preserve the exact stock evidence and compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-consolidated-${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: error
