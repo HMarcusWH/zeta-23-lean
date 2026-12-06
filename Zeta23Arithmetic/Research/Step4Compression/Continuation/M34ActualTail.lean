@@ -88,14 +88,14 @@ theorem m34_letter_budget (r : ℕ) (hr : Fintype.card n=r) (hr0 : 10000≤r)
 /-- Uniform absolute Rallis tail on the actual finite adelic quotient,
 using only actual rank, degree and chain size. New candidate, not an axiom. -/
 theorem m34_vacuum_hasSum (r m : ℕ) (hr : Fintype.card n=r) (hr0 : 10000≤r)
-    (hm : 1≤m) (hmr : m≤r) (hdeg : finrank ℚ E≤r^3)
+    (hm : 1 ≤ m) (hmr : m≤r) (hdeg : finrank ℚ E≤r^3)
     (b : AutChar E) (A : Set (FinPlace E)) :
     ∃ δ : ℝ, 0≤δ ∧ δ≤1/(200*(m:ℝ)) ∧ HasSum (fun γ : Gf E n ⧸ localLevel n A =>
       if γ=((1:Gf E n):Gf E n ⧸ localLevel n A) then 0 else ‖vacuumCoeff (6*r) b (cosetRep γ).1‖) δ := by
   let s : ℝ := 1/(400*(r:ℝ))
-  have hs : 0≤s := by dsimp [s]; positivity
+  have hs : 0 ≤ s := by dsimp [s]; positivity
   have hr1 : (1:ℝ)≤r := by exact_mod_cast (show 1≤r by omega)
-  have hm1 : (1:ℝ)≤m := by exact_mod_cast hm
+  have hm1 : (1:ℝ) ≤ m := by exact_mod_cast hm
   have hmr' : (m:ℝ)≤r := by exact_mod_cast hmr
   obtain ⟨hlt,hprice⟩ := m33_geometric_price (r:ℝ) (m:ℝ) s hr1 hm1 hmr' hs (by rfl)
   obtain ⟨δ,hδ,hδs,hδsum⟩ := m34_vacuum_hasSum_of_letter_budget r b A s hs hlt

@@ -7,7 +7,7 @@ import subprocess
 
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
-from replay_successor import permitted_source, select_real_exponent_successor, select_scope
+from replay_successor import matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
 
 
 ROOT = "ReplayFixture.root"
@@ -59,6 +59,27 @@ def test_reports():
         require(parse_axiom_report(ROOT, report) == expected, repr(report))
     require(challenge(ROOT, "ReplayFixture.expected").count(MARKER) == 1, "unique marker")
     return len(cases) + 1
+
+
+def test_reviewed_fixture_notation():
+    owner = "M34-ACTUAL-ARCHIVE"
+    fixture = "M34ActualArchiveExpected"
+    original = "  (hm : 1≤m) (hmr : m≤r)\n".encode()
+    repaired = "  (hm : 1 ≤ m) (hmr : m≤r)\n".encode()
+    require(matches_reviewed_fixture_notation(owner, fixture, original, repaired), "M34 binder spacing")
+    rejected = [
+        (owner, fixture, original, repaired.replace(b"1", b"0")),
+        (owner, fixture, original, repaired.replace("1 ≤ m".encode(), b"1 < m")),
+        (owner, fixture, original, repaired.replace("m≤r".encode(), "r≤m".encode())),
+        (owner, fixture, original, repaired + b" "),
+        (owner, fixture, original + original, repaired + original),
+        (owner, fixture, original, original),
+        ("M28-SOURCE", fixture, original, repaired),
+        (owner, "M28Expected", original, repaired),
+    ]
+    for case in rejected:
+        require(not matches_reviewed_fixture_notation(*case), "unexpected fixture edit accepted")
+    return len(rejected) + 1
 
 
 def test_scope_denominators(directory):
@@ -645,6 +666,7 @@ if __name__ == "__main__":
     print(json.dumps({
         "status": "PASS",
         "parser_and_generator_checks": test_reports(),
+        "fixture_notation_checks": test_reviewed_fixture_notation(),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),

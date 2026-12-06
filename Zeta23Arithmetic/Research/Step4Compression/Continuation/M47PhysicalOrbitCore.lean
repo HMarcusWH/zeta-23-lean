@@ -70,7 +70,7 @@ lemma m47_principal_metric_invariant (s : D.G) (x y : D.principalForms (D.spaceY
     (ofAlgForm _ _ (D.ι 1 (D.principalRep _ s x)))
     (ofAlgForm _ _ (D.ι 1 (D.principalRep _ s y))) =
     _ * _ * (D.spaceY D.m).petersson (ofAlgForm _ _ (D.ι 1 x)) (ofAlgForm _ _ (D.ι 1 y))
-  simp only [Data.ι,LinearMap.comp_apply,Space.ofAlgForm_toAlgForm,H]
+  simp only [Data.ι,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,Space.ofAlgForm_toAlgForm,H]
   rw [← Space.inner_eq_petersson,Space.inner_formRep,Space.inner_eq_petersson]
 
 lemma m47_row_metric_invariant (s : D.G) (x y : D.rows) :

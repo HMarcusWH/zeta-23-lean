@@ -220,12 +220,17 @@ RESEARCH_INTAKES = {
         "expected_freeze": '34e3bec8e9e62d13529c8498489563abf27a509e',
         "expected_file": 'M34ActualArchiveExpected',
         "expected_blob": 'b6dee9d1f4ba2746a6ae149711e3c12b36b3c666',
+        "expected_notation_scope_repair": {
+            "parent": "6de7459325c5e560f359bd05a43b04bada128be1",
+            "freeze": "e5ec9792d6f21d469288b79cb61f73388d14f429",
+            "blob": "02365cb40ff4c5ba8826d9589cc8bb004fcfb3d3",
+        },
         "expected_provenance": 'M34_ARCHIVE_ACTUAL_LITERAL_WORD_AND_VACUUM_INDEPENDENT_STATEMENTS',
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWordDefs.lean": "550d899393c5406903e97235c14ce198455e3775",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34SaturationPrice.lean": "81170b5db7bfbba553d2cd5f8f8e60ee64ae7004",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean": "b3d237d619af099d31cb01446fb0aa342ccbb1c5",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean": "cd52be4bf178d77df7c68437c15ba6f531c35e52",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34GlobalWord.lean": "d003fee2541433be55eaf6391c9b7c97ffd93c51",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualTail.lean": "4639b45d103edb7c95b33cccf536831e05a83132",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M34ActualChain.lean": "be9fbf13a9a4525903475b4b7b57a41956d123e7",
         },
         "roots": {
@@ -324,7 +329,7 @@ RESEARCH_INTAKES = {
          'expected_blob': '40d5deb2d6c44cc4ab119bb76c1bfa2453c4f114',
          'expected_provenance': 'M47_ARCHIVE_PHYSICAL_COVARIANCE_SEPARATELY_STATED',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean': '92835b9ea3032367c96a7678957a07aa099c7c84',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '28e6658ec763b7921d1bdbb147f15f291305de35',
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '34ffc85b029ac8fbab9825e72a30b496b6860eba',
                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'd191cdf92ee116f839f91c559a6b55d90948e60a'},
          'roots': {'Data.m47_theta_injective': ('Step4PR333Expected.M47PhysicalCovariance.ThetaInjective',
                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
@@ -3340,6 +3345,31 @@ def authenticate_expected_sources(initial, head, successor_freeze):
     return sources
 
 
+def matches_reviewed_fixture_notation(owner, fixture, original, repaired):
+    """Match the exact notation edit reviewed for this owner and fixture."""
+    edit = {
+        ("M34-ACTUAL-ARCHIVE", "M34ActualArchiveExpected"): (
+            "(hm : 1≤m)".encode(), "(hm : 1 ≤ m)".encode(),
+        ),
+        ("M33-ORDERED-TRIANGLE", "M33OrderedTriangleExpected"): (
+            b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n",
+            b"open ComplexInnerProductSpace Finset Module ComplexConjugate\nopen scoped InnerProductSpace\n",
+        ),
+        ("M35-ACTUAL-ORBIT-AVERAGE", "M35ActualOrbitAverageExpected"): (
+            b"open scoped InnerProductSpace BigOperators\n",
+            b"open scoped InnerProductSpace BigOperators\nopen scoped Fint\n",
+        ),
+        ("M28-SOURCE", "M28Expected"): (
+            b"open scoped Matrix ComplexOrder BigOperators\n",
+            b"open scoped Matrix ComplexOrder BigOperators\nopen scoped Fint\n",
+        ),
+    }.get((owner, fixture))
+    if edit is None:
+        return False
+    before, after = edit
+    return original.count(before) == 1 and repaired == original.replace(before, after, 1)
+
+
 def authenticate_research_intake(head, record):
     freeze = record["expected_freeze"]
     parent = record["expected_parent"]
@@ -3376,22 +3406,6 @@ def authenticate_research_intake(head, record):
         }, "unexpected projection scalar repair owner or fixture")
         repair = projection_repair
     if repair is not None:
-        notation_repair = {
-            ("M33-ORDERED-TRIANGLE", "M33OrderedTriangleExpected"): (
-                b"open ComplexInnerProductSpace Finset Module ComplexConjugate\n",
-                b"open scoped InnerProductSpace\n",
-            ),
-            ("M35-ACTUAL-ORBIT-AVERAGE", "M35ActualOrbitAverageExpected"): (
-                b"open scoped InnerProductSpace BigOperators\n",
-                b"open scoped Fint\n",
-            ),
-            ("M28-SOURCE", "M28Expected"): (
-                b"open scoped Matrix ComplexOrder BigOperators\n",
-                b"open scoped Fint\n",
-            ),
-        }.get((owner, record["expected_file"]))
-        if projection_repair is None:
-            require(notation_repair is not None, "unexpected notation-scope repair owner or fixture")
         repaired_freeze = repair["freeze"]
         repaired_parent = repair["parent"]
         require(git("rev-list", "--parents", "-n", "1", repaired_freeze).decode().split() ==
@@ -3409,9 +3423,8 @@ def authenticate_research_intake(head, record):
         expected = git("show", f"{freeze}:{path}")
         after = git("show", f"{repaired_freeze}:{path}")
         if projection_repair is None:
-            anchor, activation = notation_repair
-            require(expected.count(anchor) == 1 and after == expected.replace(anchor, anchor + activation, 1),
-                    f"{owner} fixture changes more than activating the exact notation scope")
+            require(matches_reviewed_fixture_notation(owner, record["expected_file"], expected, after),
+                    f"{owner} fixture differs from the reviewed notation edit")
         elif owner == "M42-ACTUAL-DATA-TRACE":
             anchor = b".range.starProjection (z j)"
             annotated = ".range.starProjection (𝕜 := ℂ) (z j)".encode("utf-8")
