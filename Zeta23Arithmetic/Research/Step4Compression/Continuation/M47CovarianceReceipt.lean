@@ -41,8 +41,10 @@ lemma m47_actual_covariance_candidate : D.M47CovarianceReceipt := by
   · intro x y
     exact m47_coord_inner b (D.m47LiftMap x) (D.m47LiftMap y)
   · intro s
-    have h := m47_matrix_projection b (R s)
-    simpa only [Q,R,Submodule.map_map,e] using h
+    change IsRangeProjection (m47Matrix b (R s).starProjection.toLinearMap)
+      ((D.projectedPoincare s).range.map ((m47Coord b).toLinearMap.comp D.m47LiftMap))
+    rw [Submodule.map_comp]
+    exact m47_matrix_projection b (R s)
   · simp [U,rho,m47_matrix_one]
   · intro s t
     change m47Matrix b (rho (s*t))=m47Matrix b (rho s)*m47Matrix b (rho t)
@@ -64,6 +66,10 @@ lemma m47_actual_covariance_candidate : D.M47CovarianceReceipt := by
     rw [m47_matrix_adjoint,m47_rep_adjoint rho D.m47_physical_unitary,
       ←m47_matrix_mul,←m47_matrix_mul]
     congr 1
-    ext x
-    simpa only [m47_rep_inverse rho,Module.End.mul_apply] using htransport (rho s⁻¹ x)
+    apply LinearMap.ext
+    intro x
+    change (R s).starProjection x = rho s ((R 1).starProjection (rho s⁻¹ x))
+    have hx := htransport (rho s⁻¹ x)
+    rw [m47_rep_inverse rho s x] at hx
+    exact hx
 end Data
