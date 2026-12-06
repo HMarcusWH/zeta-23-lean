@@ -223,6 +223,29 @@ def inspect_committed_tree(repo=combined.REPO):
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # Both immutable ancestries require a separately sealed composition.
+    # Neither a removable marker nor either single-parent policy can admit it.
+    def composition_ancestor(anchor):
+        found = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "-e", anchor + "^{commit}"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        if found.returncode != 0:
+            return False
+        ancestor = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor", anchor, head],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
+        return ancestor.returncode == 0
+
+    composed_policy = combined.PREFIX + "STEP4_PUBLICATION_SCOPE.json"
+    if (composition_ancestor("c96129d922b43a20e2a7bc4d795bb03dc84347e3")
+            and composition_ancestor("1da0bcb38aad454cb84682053bccc2118dcfe065")):
+        require(composed_policy in tree(repo, head), "Missing Step 4/publication composition seal")
+        from . import step4_publication_scope
+        return step4_publication_scope.inspect(repo, head)
+    require(composed_policy not in tree(repo, head), "Unreviewed composition marker")
     step4_anchor = "c96129d922b43a20e2a7bc4d795bb03dc84347e3"
     step4_policy = combined.PREFIX + "STEP4_SUCCESSOR_SCOPE.json"
     present = subprocess.run(
@@ -239,6 +262,19 @@ def inspect_committed_tree(repo=combined.REPO):
             from . import step4_scope
             return step4_scope.inspect(repo, head)
     require(step4_policy not in tree(repo, head), "Unreviewed Step 4 successor marker")
+    from . import december_publication_scope as december
+    publication_available = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "-e", december.PUBLICATION + "^{commit}"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    if publication_available.returncode == 0:
+        publication_ancestry = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor", december.PUBLICATION, head],
+        )
+        require(publication_ancestry.returncode in (0, 1), "Cannot authenticate December publication ancestry")
+        if publication_ancestry.returncode == 0:
+            return december.inspect(repo, head)
+    require(december.POLICY not in tree(repo, head), "Unreviewed December documentation policy")
     # V8 is sealed by immutable first-authored ancestry.
     msm_v8_anchor = "f8bd19f0f70b990b2745b56523b2483112ed8c46"
     present = subprocess.run(["git","--no-replace-objects","-C",str(repo),"cat-file","-e",msm_v8_anchor+"^{commit}"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
