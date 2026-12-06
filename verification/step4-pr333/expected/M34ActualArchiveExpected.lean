@@ -7,7 +7,7 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M33TriangleOrdere
 adelic word, literal vacuum series and ordered triangle factors. -/
 noncomputable section
 attribute [local instance] Classical.propDecidable
-open ComplexInnerProductSpace Fintype Gf GeneralLinearGroup Matrix Module NumberField
+open ComplexInnerProductSpace Fintype Gf Matrix.GeneralLinearGroup Matrix Module NumberField
   Parameters Space Valued WeilData WithZero
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 open scoped BigOperators InnerProductSpace
