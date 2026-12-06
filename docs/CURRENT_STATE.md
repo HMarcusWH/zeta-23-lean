@@ -1,44 +1,36 @@
-# Current source and verification state — 30 November 2026
+# Current source and verification state
 
-This is the navigation baseline after the proof-stack and paper merges, not a new
-proof receipt. The exact checkout used to start repository consolidation is
-[`24895bed922d8a24ed8937c1cac56547260d4ddf`](https://github.com/HMarcusWH/zeta-23-lean/tree/24895bed922d8a24ed8937c1cac56547260d4ddf),
-tree `8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2`.
+The **4 December 2026 referee edition** of *Canonical Weil Forms and Arithmetic Rate Transfer* includes the journal, companion, formal supplement and short account. [PR #338](https://github.com/HMarcusWH/zeta-23-lean/pull/338) merged the edition and the [40-paper editorial release](../papers/2026-12-04/README.md) on 5 December at [`1da0bcb3`](https://github.com/HMarcusWH/zeta-23-lean/tree/1da0bcb38aad454cb84682053bccc2118dcfe065). The [referee edition](../papers/2026-12-04/master/README.md) and its [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) are the starting points for citations.
 
-| Checkpoint | Meaning |
-| --- | --- |
-| [#323](https://github.com/HMarcusWH/zeta-23-lean/pull/323) | Strict compact/Perron proof source landed; its Lean/Nanoda evidence belongs to `75c200a9c90f96c5b67e468afd1d8a3afeda4188`. |
-| [#324](https://github.com/HMarcusWH/zeta-23-lean/pull/324), [#327](https://github.com/HMarcusWH/zeta-23-lean/pull/327) | Infrastructure and compact-window repairs landed. |
-| [#330](https://github.com/HMarcusWH/zeta-23-lean/pull/330) | Merged `a99ea70eecd9529dcede86d63689df701c938886`, tree `5d5e3ecec13569b5dd8c57375d5eabc1433fec4e`, preserving all four component heads #325/#326/#328/#329. |
-| [#331](https://github.com/HMarcusWH/zeta-23-lean/pull/331) | Six November 29 PDFs, manifest and guide added without changing Lean. Archive commit `f06909c160f3b3ce823cbae57b4219ca0d0b5510`. |
+The [release documentation audit](DOCUMENTATION_AUDIT_2026-12-05.md) lists the reader-guide changes, gaps found at the publication merge and checks for the documentation update.
 
 ## Exact mathematical and evidence boundary
 
-- I: [compact/Perron terminal](../Zeta23/RHReference/CompactEnergyAdapter.lean).
-  The [strict proof workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728)
-  checked the exact stock statement and separate Nanoda replay at its pinned
-  revision. Independent human mathematical review and project admission remain
-  pending; this is not a fresh receipt for the consolidated tree.
-- II: [native spectral terminal](../Zeta23/RHReference/NativeDirectWindowAdapter.lean)
-  consumes the native complete-window supplier via C1 and the generated pair.
-- III: [native displacement terminal](../Zeta23/RHReference/NativeDirectDisplacementAdapter.lean)
-  consumes the same supplier via an energy-growth contradiction. D3 is a
-  [weighted benchmark](../Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean).
-  Read [native qualification](../verification/native-three-proof/README.md).
-  Full dedicated qualification of II/III and the benchmark is not established
-  by ordinary repository CI.
-- [Generalized paper statements](master-paper-generalizations.md) include
-  real-moment localization, fixed-prime growth, quantitative/regional confinement,
-  and scale-resolved weighted-to-literal transfer. Source implementation and
-  historical compiler evidence have distinct scopes; all expected-type and
-  dependency receipts must be checked at their actual head.
+| Route | Proof checked | Verification |
+| --- | --- | --- |
+| I · compact/Perron | [CompactEnergyAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/Zeta23/RHReference/CompactEnergyAdapter.lean) | [27 November strict run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) at `75c200a9`. |
+| II · native spectral | [NativeDirectWindowAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectWindowAdapter.lean) consumes literal windows through C1 and the generated pair. | [1 December run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) at `4af99494`. |
+| III · native displacement | [NativeDirectDisplacementAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) consumes the same windows through an energy-growth contradiction. | The [same run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) checked this declaration separately. |
 
-**RH_OPEN / C1 OPEN / Step 4 OPEN under the manual project admission rules.**
-This does not erase the historical successful strict proof receipt; it also
-does not promote alternative candidates or their open premises. The independent
-closing estimates of earlier research routes remain open at their own scope.
+Lean and Nanoda accepted both native endpoints at the pinned revision. The workflow recorded **formal validation PASS, project admission PENDING**. The 4 December review traced the staged proof dependencies and compared all 68 numbered journal entries and 774 companion entries with their sources. The last full kernel replays of II and III were the 1 December jobs. D3, the [weighted benchmark](../Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean), and the [generalized paper statements](master-paper-generalizations.md) have their own verification scopes. [Manuscript-to-Lean correspondence](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) · [All route receipts](../verification/README.md)
+
+**RH, C1 and Step 4 remain OPEN under manual project admission.** Independent assessment of the companion’s geometric derivation remains open, including the period and lattice normalizations, the projected Selmer data and the local exchange measures. [Independent mathematical review](../papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md)
+
+### Integration checkpoints
+
+| Checkpoint | Record |
+| --- | --- |
+| 21 November | [Frozen research archive](RESEARCH_ARCHIVE_2026-11-21.md). |
+| [#323](https://github.com/HMarcusWH/zeta-23-lean/pull/323), [#324](https://github.com/HMarcusWH/zeta-23-lean/pull/324), [#327](https://github.com/HMarcusWH/zeta-23-lean/pull/327) | Strict compact/Perron proof integration, infrastructure and compact-window repair. |
+| [#330](https://github.com/HMarcusWH/zeta-23-lean/pull/330), 29 November UTC | Integrated four proof stacks at `a99ea70eecd9529dcede86d63689df701c938886`, tree `5d5e3ecec13569b5dd8c57375d5eabc1433fec4e`. |
+| [#331](https://github.com/HMarcusWH/zeta-23-lean/pull/331), 29 November UTC | [Papers XXX–XXXV](../papers/2026-11-29/README.md) at archive commit `f06909c160f3b3ce823cbae57b4219ca0d0b5510`. The 30 November consolidation started from merge `24895bed922d8a24ed8937c1cac56547260d4ddf`, tree `8ede84c302a7e312f4dc4d6f4de965b57c5ed7e2`. |
+| [#332](https://github.com/HMarcusWH/zeta-23-lean/pull/332), 1 December | Merged the maintenance and Round 7 work at `a8f2c5930e79a26657fffeabb6833f68ba0d917b`. The native endpoint evidence names the separate checked revision above. |
 
 ## Integration and maintenance evidence
+
+The 5 December editorial merge extended the repository beyond the reviewed Round 7 V8 source inventory. The [documentation workflow on the publication PR](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/47438778099) failed. Checking the published merge with the V8 validator reports `MSM V8 current inventory differs`. The [reproduction guide](REPRODUCIBILITY.md#december-publication-and-source-checks) gives the source-scope and graph checks for the December documentation revision. Their receipts apply to the revision checked.
+
+The following diagnostics belong to the November integration.
 
 The #330 head `f2574209fa11244577a78c2c712997f84dd99a2d` had identical tree
 to the GitHub test merge and the actual #330 merge. The
@@ -64,13 +56,7 @@ dispositions. Do not promote a green replay to theorem authority.
 
 ## Reproduction and publication
 
-Start from the [repository map](REPOSITORY_MAP.md), [reproduction guide](REPRODUCIBILITY.md),
-[authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) and the exact
-[paper index](../papers/README.md). Current source validation must authenticate
-the integrated stack, the November 29 archive and a versioned maintenance
-delta. Canonical generation and fresh proof qualification are separate gates.
-The final Short Account, Full Master and Journal Manuscript are still under
-preparation; this consolidation does not upload or claim to finalize them.
+For the released PDFs, edition-specific checksums and source instructions, use the [latest-edition index](../papers/README.md#latest-editions) and [referee edition](../papers/2026-12-04/master/README.md). For the checked endpoints, use the [workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and [record of its staged sources](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [reproduction guide](REPRODUCIBILITY.md) and [authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) identify the controls for the relevant source checkpoint.
 
 The dated November 21 orientation below is retained as historical material.
 Its use of “current,” its incomplete-route assessment and its counts apply to
@@ -99,7 +85,7 @@ or [reproduction recipes](REPRODUCIBILITY.md).
 | --- | --- |
 | Research and manuscript archive | Commit `7597acdba0c7d0a81b8c3a5f229598e3f9b74ac9`, tree `9248b76d7aff60aab3bb775c4be9750dc6006003` |
 | Named archive branch | `archive/2026-11-21-research-freeze`; use the commit above for an immutable citation |
-| Written manuscript inventory | [43 original PDFs](../papers/README.md) and their [byte/blob manifest](../papers/MANIFEST_2026-11-21.json); two older PDFs remain elsewhere in the source |
+| Written manuscript inventory | [43 original PDFs](../papers/README.md#all-pdfs-in-this-snapshot) and their [byte/blob manifest](../papers/MANIFEST_2026-11-21.json); two older PDFs remain elsewhere in the source |
 | Current documentation | Read at the current checkout/PR commit; it is an explanation of the archive, not a new mathematical theorem checkpoint |
 | Formal evidence | Declaration- and package-specific compiler, axiom and independent-consumer records; consult the [result map](RESULTS_AND_FORMALIZATION.md) and original receipts |
 | Numerical and paper evidence | Individual finite ranges, methods, source pins and derivation status remain attached to each record |
