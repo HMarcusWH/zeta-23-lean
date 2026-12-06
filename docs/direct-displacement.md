@@ -1,5 +1,7 @@
 # Direct displacement closure from arithmetic windows
 
+This November candidate uses the original TopG/VWin supplier. The two endpoints in the [4 December referee edition](../papers/2026-12-04/master/README.md) use the native literal-window supplier. The [route inventory](../verification/native-three-proof/ROUTES.json) identifies the declarations and the [1 December run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) records their checks.
+
 This route consumes the same complete arithmetic windows as the
 [direct-window spectral route](direct-arithmetic-window.md). It compares their
 positive-part energy upper bound directly with the existing eventual energy
