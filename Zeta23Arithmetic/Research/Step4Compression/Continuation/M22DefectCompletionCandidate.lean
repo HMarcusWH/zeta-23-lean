@@ -99,7 +99,7 @@ theorem m22_exact_long_of_period_generators
   have hk : (k:ℝ)≤4/D.b^2*D.rowDim := by nlinarith only [hnear,hdim']
   have hprice := mul_le_mul_of_nonneg_right hk (show 0≤D.b^3/4 by positivity)
   have hidentity : (4/D.b^2*D.rowDim)*(D.b^3/4)=D.rowDim*D.b := by
-    field_simp [hb.ne']; ring
+    field_simp [hb.ne'] <;> ring
   rw [hidentity] at hprice
   have hbL : D.b≤D.logB*D.budget := D.le_of_hasLogBound
   have hpaid := mul_le_mul_of_nonneg_left hbL (show 0≤(D.rowDim:ℝ) by positivity)

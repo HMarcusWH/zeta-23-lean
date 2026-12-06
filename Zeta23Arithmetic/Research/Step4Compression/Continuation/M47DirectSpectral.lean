@@ -76,15 +76,95 @@ theorem m47_matrix_coverage (b : OrthonormalBasis (Fin d) ℂ W)
     rw [m42_average_symmetric R x y,H.inner_starProjection_left_eq_right]
   have hpos (x : W) : 0≤(⟪x,A x⟫_ℂ).re := by
     have hp : (⟪x,H.starProjection x⟫_ℂ).re=‖H.starProjection x‖^2 := by
+      change RCLike.re ⟪x,H.starProjection x⟫_ℂ = _
       rw [inner_re_symm]
-      simpa only [starProjection_apply,norm_coe] using H.re_inner_starProjection_eq_normSq x
+      exact H.re_inner_starProjection_eq_normSq x
     change 0≤(⟪x,m42Average R x-(μ:ℂ) • H.starProjection x⟫_ℂ).re
     rw [inner_sub_right,inner_smul_right,Complex.sub_re,Complex.re_ofReal_mul,
       hp,m42_average_energy R]
     linarith only [hE x]
   rw [m47_matrix_average]
   have h := m47_matrix_psd_of_energy b A hA hpos
-  simpa [A,m47Matrix,map_sub,map_smul,Complex.real_smul] using h
+  have hs : m47Matrix b ((μ:ℂ) • H.starProjection.toLinearMap) =
+      μ • m47Matrix b H.starProjection.toLinearMap := calc
+    _ = (μ:ℂ) • m47Matrix b H.starProjection.toLinearMap :=
+      map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (μ:ℂ) _
+    _ = _ := (RCLike.real_smul_eq_coe_smul (K := ℂ) μ _).symm
+  have heq : m47Matrix b A =
+      m47Matrix b (m42Average R) - μ • m47Matrix b H.starProjection.toLinearMap := calc
+    _ = m47Matrix b (m42Average R) -
+        m47Matrix b ((μ:ℂ) • H.starProjection.toLinearMap) :=
+      map_sub (LinearMap.toMatrix b.toBasis b.toBasis) _ _
+    _ = _ := by rw [hs]
+  rw [heq] at h
+  exact h
+
+/-- Construct the rectangular and orthonormal coordinates on abstract
+submodules, before instantiating the arithmetic row and column carriers.
+Every range is still the actual ramified range supplied by the caller. -/
+private theorem m47_direct_coordinate_receipt
+    {V X J : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    [FiniteDimensional ℂ V] [AddCommGroup X] [Module ℂ X]
+    [Fintype J] [Nonempty J]
+    (W₀ : Submodule ℂ V) (C₀ : Submodule ℂ X)
+    (R : J → Submodule ℂ W₀) (A : J → (↥C₀ →ₗ[ℂ] ↥W₀))
+    (hrange : ∀ s, (A s).range = R s) (b₀ : ℝ)
+    (half : 0 < finrank ℂ W₀ ∧ 0 < finrank ℂ C₀ ∧ 1000 ≤ b₀ ∧
+      ∃ H : Submodule ℂ W₀, (1 - 80 / b₀^4) * (finrank ℂ W₀ : ℝ) ≤ finrank ℂ H ∧
+        ∀ x : W₀, ((finrank ℂ C₀ : ℝ)/(2*finrank ℂ W₀))*‖H.starProjection x‖^2 ≤
+          (∑ s : J,‖(R s).starProjection x‖^2)/(Fintype.card J:ℝ)) :
+    ∃ (e : W₀ ≃ₗ[ℂ] (Fin (finrank ℂ W₀) → ℂ))
+      (T : J → Matrix (Fin (finrank ℂ W₀)) (Fin (finrank ℂ C₀)) ℂ)
+      (Q : J → Matrix (Fin (finrank ℂ W₀)) (Fin (finrank ℂ W₀)) ℂ)
+      (H : Submodule ℂ (Fin (finrank ℂ W₀) → ℂ))
+      (S : Matrix (Fin (finrank ℂ W₀)) (Fin (finrank ℂ W₀)) ℂ),
+      0 < finrank ℂ W₀ ∧ 0 < finrank ℂ C₀ ∧ 1000 ≤ b₀ ∧
+      (∀ s, LinearMap.range (T s).mulVecLin = (R s).map e.toLinearMap) ∧
+      (∀ s, IsRangeProjection (Q s) (LinearMap.range (T s).mulVecLin)) ∧
+      IsRangeProjection S H ∧
+      (averageProjection Q - ((finrank ℂ C₀:ℝ)/(4*finrank ℂ W₀)) • S).PosSemidef ∧
+      (1-2/b₀^2)*(finrank ℂ W₀:ℝ) ≤ finrank ℂ H := by
+  obtain ⟨hd,hc,hb,H,hH,hE⟩ := half
+  letI : FiniteDimensional ℂ (↥C₀) := FiniteDimensional.of_finrank_pos hc
+  let b := stdOrthonormalBasis ℂ (↥W₀)
+  let p := Module.finBasis ℂ (↥C₀)
+  let T (s : J) := (A s).toMatrix p b.toBasis
+  let Q (s : J) := m47Matrix b (R s).starProjection.toLinearMap
+  let S := m47Matrix b H.starProjection.toLinearMap
+  let μ : ℝ := (finrank ℂ C₀:ℝ)/(4*finrank ℂ W₀)
+  have hR (s : J) : LinearMap.range (T s).mulVecLin=(R s).map (m47Coord b).toLinearMap := calc
+    _ = (A s).range.map (m47Coord b).toLinearMap :=
+      m47_rectangular_range b p (A s)
+    _ = _ := congrArg (fun K : Submodule ℂ W₀ => K.map (m47Coord b).toLinearMap) (hrange s)
+  have hQ (s : J) : IsRangeProjection (Q s) (LinearMap.range (T s).mulVecLin) := by
+    rw [hR s]
+    exact m47_matrix_projection b (R s)
+  have hμ : μ≤(finrank ℂ C₀:ℝ)/(2*finrank ℂ W₀) := by
+    have hd0 : 0<(finrank ℂ W₀:ℝ) := by exact_mod_cast hd
+    dsimp [μ]
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by linarith)
+  have hE' (x : W₀) : μ*‖H.starProjection x‖^2≤
+      (∑ s : J,‖(R s).starProjection x‖^2)/(Fintype.card J:ℝ) :=
+    (mul_le_mul_of_nonneg_right hμ (sq_nonneg _)).trans (hE x)
+  have hcov := m47_matrix_coverage b R H μ hE'
+  have hdim : finrank ℂ (H.map (m47Coord b).toLinearMap)=finrank ℂ H := by
+    let f := (m47Coord b).toLinearMap.comp H.subtype
+    have hi : Function.Injective f := (m47Coord b).injective.comp H.subtype_injective
+    have hr : f.range=H.map (m47Coord b).toLinearMap := by simp [f,LinearMap.range_comp]
+    exact (congrArg (fun K : Submodule ℂ (Fin (finrank ℂ W₀) → ℂ) => finrank ℂ ↥K)
+      hr).symm.trans (LinearEquiv.ofInjective f hi).finrank_eq.symm
+  have hb2 : (40:ℝ)≤b₀^2 := by
+    have h := pow_le_pow_left₀ (show (0:ℝ)≤1000 by norm_num) hb 2
+    norm_num at h
+    linarith
+  have hsmall : (80:ℝ)/b₀^4≤2/b₀^2 := by
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+    have h := mul_le_mul_of_nonneg_right (show (80:ℝ)≤2*b₀^2 by linarith) (sq_nonneg b₀)
+    nlinarith only [h]
+  refine ⟨m47Coord b,T,Q,H.map (m47Coord b).toLinearMap,S,hd,hc,hb,hR,hQ,
+    m47_matrix_projection b H,hcov,?_⟩
+  rw [hdim]
+  exact (mul_le_mul_of_nonneg_right (sub_le_sub_left hsmall 1) (by positivity)).trans hH
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation
 
@@ -97,48 +177,12 @@ variable {P} (D : Data P)
 /-- The exact frozen direct spectral certificate, without the isotypic
 covariance condition or physical theta metric. -/
 lemma m47_direct_spectral_candidate : SourceSpectralCoverage D := by
-  classical
-  obtain ⟨hd,hc,hb,H,hH,hE⟩ := D.m42_actual_half80_candidate
-  let b := stdOrthonormalBasis ℂ D.rows
-  let p := Module.finBasis ℂ D.Column
-  let R (s : D.G) := (D.projectedPoincare s).range
-  let A (s : D.G) := D.goodProjTranslate s ∘ₗ D.poincare ∘ₗ D.ramifyingOp .univ
-  let T (s : D.G) := (A s).toMatrix p b.toBasis
-  let Q (s : D.G) := m47Matrix b (R s).starProjection.toLinearMap
-  let S := m47Matrix b H.starProjection.toLinearMap
-  let μ : ℝ := (finrank ℂ D.Column:ℝ)/(4*D.rowDim)
-  have hR (s : D.G) : LinearMap.range (T s).mulVecLin=(R s).map (m47Coord b).toLinearMap := by
-    rw [show T s=(A s).toMatrix p b.toBasis by rfl,m47_rectangular_range b p]
-    rw [show (A s).range=R s from (m24_actual_ramified_range D s).symm]
-  have hQ (s : D.G) : IsRangeProjection (Q s) (LinearMap.range (T s).mulVecLin) := by
-    rw [hR s]
-    exact m47_matrix_projection b (R s)
-  have hμ : μ≤(finrank ℂ D.Column:ℝ)/(2*D.rowDim) := by
-    have hd0 : 0<(D.rowDim:ℝ) := by exact_mod_cast hd
-    dsimp [μ]
-    exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by linarith)
-  have hE' (x : D.rows) : μ*‖H.starProjection x‖^2≤
-      (∑ s : D.G,‖(R s).starProjection (𝕜 := ℂ) x‖^2)/(Fintype.card D.G:ℝ) :=
-    (mul_le_mul_of_nonneg_right hμ (sq_nonneg _)).trans (hE x)
-  have hcov := m47_matrix_coverage b R H μ hE'
-  have hdim : finrank ℂ (H.map (m47Coord b).toLinearMap)=finrank ℂ H := by
-    let f := (m47Coord b).toLinearMap.comp H.subtype
-    have hi : Function.Injective f := (m47Coord b).injective.comp H.subtype_injective
-    have hr : f.range=H.map (m47Coord b).toLinearMap := by simp [f,LinearMap.range_comp]
-    rw [←hr]
-    exact (LinearEquiv.ofInjective f hi).finrank_eq.symm
-  have hb2 : (40:ℝ)≤D.b^2 := by
-    have h := pow_le_pow_left₀ (show (0:ℝ)≤1000 by norm_num) hb 2
-    norm_num at h
-    linarith
-  have hsmall : (80:ℝ)/D.b^4≤2/D.b^2 := by
-    apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
-    have h := mul_le_mul_of_nonneg_right (show (80:ℝ)≤2*D.b^2 by linarith) (sq_nonneg D.b)
-    nlinarith only [h]
-  refine ⟨m47Coord b,T,Q,H.map (m47Coord b).toLinearMap,S,hd,hc,hb,hR,hQ,
-    m47_matrix_projection b H,hcov,?_⟩
-  rw [hdim]
-  exact (mul_le_mul_of_nonneg_right (sub_le_sub_left hsmall 1) (by positivity)).trans hH
+  letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
+  let A (s : D.G) : ↥D.Column →ₗ[ℂ] ↥D.rows :=
+    D.goodProjTranslate s ∘ₗ D.poincare ∘ₗ D.ramifyingOp .univ
+  exact m47_direct_coordinate_receipt D.rows D.Column
+    (fun s : D.G => (D.projectedPoincare s).range) A
+    (fun s => (m24_actual_ramified_range D s).symm) D.b D.m42_actual_half80_candidate
 end Data
 
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation

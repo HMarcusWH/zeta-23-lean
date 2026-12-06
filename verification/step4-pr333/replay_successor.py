@@ -335,7 +335,7 @@ RESEARCH_INTAKES = {
          'expected_provenance': 'M47_ARCHIVE_PHYSICAL_COVARIANCE_SEPARATELY_STATED',
          'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitDefs.lean': '92835b9ea3032367c96a7678957a07aa099c7c84',
                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean': '34ffc85b029ac8fbab9825e72a30b496b6860eba',
-                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'b0866fa4e7cab94e351183e3b5d96e5d20f82810'},
+                          'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47CovarianceReceipt.lean': 'e16c125b8fcbdcd27bfa26e8e48484f00325284b'},
          'roots': {'Data.m47_theta_injective': ('Step4PR333Expected.M47PhysicalCovariance.ThetaInjective',
                                                 'Zeta23Arithmetic/Research/Step4Compression/Continuation/M47PhysicalOrbitCore.lean'),
                    'Data.m47_lift_map_injective': ('Step4PR333Expected.M47PhysicalCovariance.LiftMapInjective',
@@ -1327,7 +1327,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
                 "2c601bd291789f403dfdefdea0228b7fd3e00502",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
-                "e7afb255ec984e1d10b79ddf2b4f08adcd4d2889",
+                "465fdf64c1eda83de4f17a512899602560d088eb",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
                 "2c55c0ac47ae55b9326411536199fc97cc956a98",
         },
@@ -3942,8 +3942,13 @@ def main():
 
     def logrun(command, name):
         path = out / f"{name}.log"
+        progress = name.startswith(("module-", "dependency-"))
+        if progress:
+            print("BUILD START", name, flush=True)
         with path.open("wb") as stream:
             run = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT, check=False)
+        if progress:
+            print("BUILD END", name, run.returncode, flush=True)
         if run.returncode:
             print("FAILED", name, path.read_text(encoding="utf-8", errors="replace")[-6000:], flush=True)
         return run.returncode == 0
@@ -3978,6 +3983,26 @@ def main():
         args = direct_elaboration_args(path, elaboration)
         finished[path] = logrun(["lake", "env", "lean", *args, "-o", str(obj), path], "module-" + module(path))
         return finished[path]
+
+    # Repaired production modules get a dependency-authenticated compilation
+    # preflight. This is diagnostic only; the complete frozen-root replay
+    # and every original acceptance condition below remain mandatory.
+    repaired_first = {
+        "continuation-m48-m49-tagged-handoff": "M22DefectCompletionCandidate.lean",
+        "continuation-m42-m47-direct-s3-attributed": "M47DirectSpectral.lean",
+        "continuation-m47-physical-covariance-attributed": "M47CovarianceReceipt.lean",
+    }.get(scope)
+    preflight_ok = True
+    if repaired_first is not None:
+        repair_path = "Zeta23Arithmetic/Research/Step4Compression/Continuation/" + repaired_first
+        print("REPAIR PREFLIGHT START", repair_path, flush=True)
+        preflight_ok = compile_one(repair_path)
+        write_json(out / "repair-preflight.json", {
+            **context, "module": repair_path, "blob": revision(f"{head}:{repair_path}"),
+            "status": "MODULE_COMPILED" if preflight_ok else "MODULE_BUILD_FAILED",
+            "proof_authority": False,
+        })
+        print("REPAIR PREFLIGHT END", repair_path, preflight_ok, flush=True)
 
     expected_status = {name: compile_one(expected_stage_path(name)) for name in expected_files}
     results = []
@@ -4061,7 +4086,7 @@ def main():
             "definitions": [r for r in target_results if units[r["unit"]] == owner],
         })
     require(
-        all(expected_status.values())
+        preflight_ok and all(expected_status.values())
         and all(r["status"] == "STOCK_TYPE_AND_AXIOM_PASS_PROVISIONAL" for r in results)
         and all(r["status"] == "DEFINITION_ELABORATED_NOT_PROOF" for r in target_results)
         and all(r["status"] == "FRAGMENT_COMPILE_AXIOM_PASS_TYPE_PENDING" for r in fragment_results),
