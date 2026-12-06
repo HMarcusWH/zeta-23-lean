@@ -1,11 +1,12 @@
 # Research plan: current routing and historical frontiers
 
-Use the [dated Round 4 snapshot](../../docs/CURRENT_STATE.md) and
-[current closure alternatives](integration/opica_round4/CLOSURE_OBLIGATIONS.json)
-for repository-wide orientation. The [project guide](../../docs/PROJECT_GUIDE.md)
-explains Steps 1–4, Paths A–D, combinations and failed-route lessons.
-The [live PR](https://github.com/HMarcusWH/zeta-23-lean/pull/298) controls the
-exact development head and validation state. RH and Step 4 remain OPEN.
+Start with the [current state](../../docs/CURRENT_STATE.md) for repository
+checkpoints and the [4 December referee edition](../../papers/2026-12-04/master/README.md)
+for the published argument. The [project guide](../../docs/PROJECT_GUIDE.md)
+explains Steps 1–4, Paths A–D, and the earlier unsuccessful approaches.
+[PR #298](https://github.com/HMarcusWH/zeta-23-lean/pull/298) and the
+[Round 4 closure register](integration/opica_round4/CLOSURE_OBLIGATIONS.json)
+record that stage of research. RH and Step 4 remain OPEN under manual admission.
 
 The plan below is a preserved sequence of earlier execution frontiers.
 Its dates, targets and pending-work labels retain their original source scope.
