@@ -65,9 +65,30 @@ lemma Data.m24_literal_preimage_candidate {P} (D : Data P) :
       finrank ℂ (F.comap B) := by
       rw [hcomap]
       exact (D.columnCoords.ofSubmodule' (F.comap B)).finrank_eq
+    -- Keep the original Filling group action and the literal Data action
+    -- separate until their coordinate maps have been identified.
+    let reindex : D.filling.GRes →* D.G :=
+      .mk' (fun x i => x i.fst i.snd) (by tauto)
+    let A := ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
+      ((D.principalRep (D.spaceY 0)).comp reindex) s ∘ₗ D.filling_fits.poincareMap.1
+    have hAB : A = B := by
+      apply LinearMap.ext
+      intro x
+      exact Subtype.ext (by rfl)
+    have hrow : finrank ℂ D.rows = D.rowDim := rfl
+    have hscale : D.filling.b = D.b := rfl
+    -- Expose only the scalar dimension and the original comap, avoiding
+    -- simp's asymmetric unfolding of rangeRestrict into codRestrict.
+    change ((D.filling.columnDim:ℝ)/(finrank ℂ D.rows:ℝ))*
+        ((finrank ℂ D.rows:ℝ)-finrank ℂ F-
+          Real.sqrt (19*(D.filling.b^4)⁻¹*(finrank ℂ D.rows:ℝ)*
+            ((finrank ℂ D.rows:ℝ)-finrank ℂ F))-
+          2*(D.filling.b^4)⁻¹*(finrank ℂ D.rows:ℝ)) ≤
+        (D.filling.columnDim:ℝ)-finrank ℂ (F.comap A) at hs
+    rw [hrow, hscale, hAB] at hs
     refine ⟨Sigma.uncurry s,?_⟩
     rw [hdim,hcol]
-    simpa [B,filling] using hs
+    exact hs
   open Fint in simp_rw [asAlgebraHom_eq_sum, reindex_equiv (Equiv.piCurry _)]
   simp [e₀,goodTupleFamilies,tupleIdem,Finset.prod_univ_sum,Fintype.prod_sigma]; rfl
 

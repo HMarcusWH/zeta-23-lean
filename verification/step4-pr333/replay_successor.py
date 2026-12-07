@@ -3843,6 +3843,9 @@ def parse_report(check, out, root):
     return parse_axiom_report(root, (out / f"{check.stem}.log").read_text(encoding="utf-8"))
 
 
+LITERAL_PREIMAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24LiteralDataPreimage.lean"
+LITERAL_PREIMAGE_BLOB = "63a2112c1aaf385c6e966166efd687c8da4bc610"
+
 REPAIR_PREFLIGHTS = {
     "continuation-m48-m49-tagged-handoff": ("Continuation/M49FixedCompletion.lean",),
     "continuation-m49-fixed-height": ("Continuation/M49FixedCompletion.lean", "Continuation/M49HeightReceipts.lean"),
@@ -3877,6 +3880,8 @@ def main():
     extension = frozen_json(M39_HEAD, "RESEARCH_EXTENSION_CONTRACTS.json")
     require(registry["claim"] == lock["claim"] == extension["claim"] == "RH_OPEN", "claim firewall")
     authenticate_actual_height_adapter(head)
+    require(revision(f"{head}:{LITERAL_PREIMAGE_SOURCE}") == LITERAL_PREIMAGE_BLOB,
+            "Round 20 literal preimage source pin differs")
     intake = frozen_json(M39_HEAD, "M15_M22_INTAKE.json")
     staged_intake = frozen_json(M39_HEAD, "M24_M26_INTAKE.json")
     added = frozen_json(M39_HEAD, "ADDED_PATHS.json")

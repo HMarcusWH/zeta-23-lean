@@ -8,7 +8,7 @@ import subprocess
 
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
-from replay_successor import REPAIR_PREFLIGHTS, RESEARCH_INTAKES, matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
+from replay_successor import LITERAL_PREIMAGE_SOURCE, LITERAL_PREIMAGE_BLOB, REPAIR_PREFLIGHTS, RESEARCH_INTAKES, matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
 
 
 ROOT = "ReplayFixture.root"
@@ -714,6 +714,19 @@ def test_round19_repair_bindings(directory):
     return 2 * len(expected) + 2 + 7
 
 
+def test_round20_literal_preimage(directory):
+    repo = directory.resolve().parent.parent
+    path = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24LiteralDataPreimage.lean"
+    data = (repo / path).read_bytes()
+    digest = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+    require(LITERAL_PREIMAGE_SOURCE == path and LITERAL_PREIMAGE_BLOB == "63a2112c1aaf385c6e966166efd687c8da4bc610",
+            "Round 20 literal preimage binding differs")
+    require(digest == LITERAL_PREIMAGE_BLOB, "Round 20 reviewed literal preimage differs")
+    require("Continuation/M24LiteralDataPreimage.lean" in REPAIR_PREFLIGHTS["continuation-intake-core"],
+            "Round 20 literal preimage preflight missing")
+    return 3
+
+
 def test_stock_lean(lean):
     accepted = (
         (ROOT, "ReplayFixture.expected", []),
@@ -759,6 +772,7 @@ if __name__ == "__main__":
         "m34_namespace_checks": test_m34_namespace_qualification(),
         "m49_inner_product_scope_checks": test_m49_inner_product_scope(),
         "round19_repair_binding_checks": test_round19_repair_bindings(args.registry_dir),
+        "round20_literal_preimage_checks": test_round20_literal_preimage(args.registry_dir),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),
