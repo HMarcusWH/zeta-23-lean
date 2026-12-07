@@ -8,7 +8,7 @@ The generalized results use its weighted remainder and pole data without
 identifying the weighted and literal ramps.
 
 Statement numbering follows the 29 November 2026 research plans for Papers
-XXXIV and XXXV.
+XXXIV and XXXV. Their [29 November PDF editions](../papers/2026-11-29/README.md) use this numbering. Use the [4 December journal and companion statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) for the consolidated papers.
 
 ## Paper XXXIV
 
@@ -57,6 +57,4 @@ declaration closure, and runs fresh stock replay. The artifact ties the proof
 and audit logs to one head, tree, run and attempt. A local compatibility build
 provides development evidence only.
 
-The stock RH terminals are inherited from the parent stack. Formal project
-admission of RH remains open. The generalized proofs and their dependencies
-require exact-head qualification.
+The [29 November generalized proof run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257953464) passed at `b4e8e58f` for the declarations in this profile. For the inherited RH endpoints and their separate verification, see the [route and receipt index](../verification/README.md). Formal project admission remains open.

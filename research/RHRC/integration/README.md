@@ -1,18 +1,19 @@
 # Integration packages and authority boundaries
 
-**Later source epoch.** The [current state](../../../docs/CURRENT_STATE.md)
-records the integrated terminal routes and the [native verification stack](../../../verification/native-three-proof/README.md).
-The original packages below keep their exact release contracts and historical
-receipt scopes. Current validation uses the
-[integrated source validator](documentation_combined/merge_all_scope.py).
-No parent contract is silently narrowed or considered completed by the merge.
+The [current state](../../../docs/CURRENT_STATE.md) records the integrated terminal
+routes. The [4 December correspondence report](../../../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
+identifies the two native declarations in the referee edition and the exact
+stage checked by Lean and Nanoda. The [native verification guide](../../../verification/native-three-proof/README.md)
+describes the checker profiles. Each earlier package retains its release contract
+and dated evidence.
 
-This index covers the mathematical and research-tool packages present in the
-[21 November 2026 archive](../../../docs/CURRENT_STATE.md). Begin with the
+This index covers the packages in the [21 November research archive](../../../docs/RESEARCH_ARCHIVE_2026-11-21.md)
+and the later Round 7 research packages. Begin with the
 [project guide](../../../docs/PROJECT_GUIDE.md) for the argument,
 [reusable components](../../../docs/REUSABLE_COMPONENTS.md) for another
 application, or [reproduction recipes](../../../docs/REPRODUCIBILITY.md) for
-checks. This repository's independent Step 4 estimates remain open.
+checks. The November snapshot recorded open independent Step 4 estimates. For the
+later strict and native endpoints, use the [route receipts](../../../verification/README.md).
 
 | Package | Mathematical or operational role | Read first |
 | --- | --- | --- |
@@ -25,6 +26,7 @@ checks. This repository's independent Step 4 estimates remain open.
 | Arithmetic frontier | Moment slices, finite certificate soundness and the zero-strip/RH rate ladder | [Current package guide](opica_round4/arithmetic_frontier/README.md), [12 November handover](opica_round4/arithmetic_frontier/HANDOVER_2026-11-12.md) |
 | Round 5 parity bridge | Moment shift, exact seed dimensions and the short exact sequence | [ParityMomentBridge.lean](../../../Zeta23/OPICARound5/ParityMomentBridge.lean) |
 | Round 6 | Finite native-cell and prime-factor algebra, survivor costs, parity deficits, stopping trees and paper-route constraints | [Programme](opica_round6/README.md), [constraint register](opica_round6/CONSTRAINTS.json), [finite audit](../../../Zeta23/OPICARound6/PrimeFactorPaths/Verify.lean) |
+| Round 7 | Proof-chain compression and minimum sufficient mathematics, with separate research and qualification receipts | [Unified compression](opica_round7_unified_compression/README.md), [Minimum Sufficient Mathematics](opica_round7_minimum_sufficient/README.md) |
 | Governed composition | Bounded proof search, source-bound evidence, independent consumers and acceptance aggregation | [Runtime guide](opica_composition/README.md), [framework guide](../../../docs/FRAMEWORKS.md) |
 
 Package rounds differ from the four mathematical steps. A later package does
