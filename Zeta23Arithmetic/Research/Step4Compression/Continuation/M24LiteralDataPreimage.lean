@@ -22,8 +22,7 @@ lemma Data.m24_literal_preimage_candidate {P} (D : Data P) :
         Real.sqrt (19*(D.b^4)⁻¹*D.rowDim*((D.rowDim:ℝ)-finrank ℂ F))-
         2*(D.b^4)⁻¹*D.rowDim)≤
       (finrank ℂ D.Column:ℝ)-finrank ℂ (F.comap (D.goodProjTranslate s ∘ₗ D.poincare)) := by
-  have := D.columnCoords.nontrivial
-  have hc : 0<finrank ℂ D.Column := finrank_pos
+  have hc : 0<finrank ℂ D.Column := finrank_pos_iff.2 D.columnCoords.nontrivial
   have hcol : finrank ℂ D.Column=D.filling.columnDim := by
     rw [D.columnCoords.finrank_eq]
     simp [Filling.columnDim]
@@ -76,8 +75,7 @@ lemma Data.m24_literal_preimage_candidate {P} (D : Data P) :
 on the uncompiled M21/M23/M24 proof bodies, not on the old spread theorem.
 No formal qualification or registry admission is implied. -/
 lemma Data.m24_exact_enough_candidate {P} (D : Data P) : ExactEnough D := by
-  have := D.columnCoords.nontrivial
-  have hc : 0<finrank ℂ D.Column := finrank_pos
+  have hc : 0<finrank ℂ D.Column := finrank_pos_iff.2 D.columnCoords.nontrivial
   obtain ⟨hd,hdc,hpre⟩ := D.m24_literal_preimage_candidate
   have hb : 1000≤D.b := D.le_of_hasLogBound
   have hdc' : (1-6/D.b^4)*(finrank ℂ D.Column:ℝ)≤D.rowDim := by
@@ -95,8 +93,7 @@ lemma Data.m24_strong_selection_candidate {P} (D : Data P) :
     ∃ t : Finset D.G,
       (t.card:ℝ)*finrank ℂ D.Column≤(80/19:ℝ)*D.rowDim*Real.log D.b+finrank ℂ D.Column ∧
       (1-104/D.b^4)*D.rowDim≤finrank ℂ ↥(⨆ s ∈ t,(D.projectedPoincare s).range) := by
-  have := D.columnCoords.nontrivial
-  have hc : 0<finrank ℂ D.Column := finrank_pos
+  have hc : 0<finrank ℂ D.Column := finrank_pos_iff.2 D.columnCoords.nontrivial
   obtain ⟨hd,hdc,hpre⟩ := D.m24_literal_preimage_candidate
   have hb : 1000≤D.b := D.le_of_hasLogBound
   have hdc' : (1-6/D.b^4)*(finrank ℂ D.Column:ℝ)≤D.rowDim := by

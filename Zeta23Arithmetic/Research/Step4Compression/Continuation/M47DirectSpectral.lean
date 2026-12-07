@@ -52,7 +52,7 @@ theorem m47_matrix_psd_of_energy (b : OrthonormalBasis (Fin d) ℂ W)
     rw [m47_matrix_action,m47_coord_inner]
     apply Complex.nonneg_iff.mpr
     refine ⟨hpos x,?_⟩
-    change RCLike.im ⟪x,A x⟫_ℂ = 0
+    change 0 = RCLike.im ⟪x,A x⟫_ℂ
     have h := inner_im_symm (𝕜 := ℂ) x (A x)
     rw [hA x x] at h
     linarith only [h]
@@ -63,8 +63,9 @@ private theorem m47_matrix_real_smul (b : OrthonormalBasis (Fin d) ℂ W)
     (r : ℝ) (A : End ℂ W) :
     m47Matrix b ((r:ℂ) • A) = r • m47Matrix b A := by
   calc
-    _ = (r:ℂ) • m47Matrix b A :=
-      map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (r:ℂ) A
+    _ = (r:ℂ) • m47Matrix b A := by
+      unfold m47Matrix
+      exact map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (r:ℂ) A
     _ = _ := (RCLike.real_smul_eq_coe_smul (K := ℂ) r (m47Matrix b A)).symm
 
 /-- The uniform coordinate average retains the actual group cardinal.
@@ -78,8 +79,9 @@ theorem m47_matrix_average (b : OrthonormalBasis (Fin d) ℂ W)
   have ha : ((Fintype.card I : ℂ)⁻¹) = (a : ℂ) := by
     dsimp only [a]
     rw [Complex.ofReal_inv, Complex.ofReal_natCast]
-  have hsum : m47Matrix b (∑ s : I, F s) = ∑ s : I, m47Matrix b (F s) :=
-    map_sum (LinearMap.toMatrix b.toBasis b.toBasis) F Finset.univ
+  have hsum : m47Matrix b (∑ s : I, F s) = ∑ s : I, m47Matrix b (F s) := by
+    unfold m47Matrix
+    exact map_sum (LinearMap.toMatrix b.toBasis b.toBasis) F Finset.univ
   change a • (∑ s : I, m47Matrix b (F s)) =
     m47Matrix b (((Fintype.card I : ℂ)⁻¹) • (∑ s : I, F s))
   rw [ha, m47_matrix_real_smul, hsum]
@@ -124,6 +126,28 @@ private theorem m47_mean_sub_proj_energy (R : I → Submodule ℂ W)
       inner_smul_right,Complex.sub_re,Complex.re_ofReal_mul]
   exact congrArg₂ (fun a z : ℝ => a - μ*z) (m42_average_energy R x) hp
 
+/-- Transport the operator difference on abstract endomorphisms before
+substituting any of the arithmetic projections. -/
+private theorem m47_matrix_sub_real_smul (b : OrthonormalBasis (Fin d) ℂ W)
+    (A B : End ℂ W) (μ : ℝ) :
+    m47Matrix b (A - (μ:ℂ) • B) = m47Matrix b A - μ • m47Matrix b B := by
+  calc
+    _ = m47Matrix b A - m47Matrix b ((μ:ℂ) • B) := by
+      unfold m47Matrix
+      exact map_sub (LinearMap.toMatrix b.toBasis b.toBasis) A ((μ:ℂ) • B)
+    _ = _ := congrArg (fun M => m47Matrix b A - M)
+      (m47_matrix_real_smul b μ B)
+
+/-- Separate the PSD transport from the concrete mean and projection terms. -/
+private theorem m47_matrix_difference_psd (b : OrthonormalBasis (Fin d) ℂ W)
+    (A B : End ℂ W) (μ : ℝ)
+    (hs : (A - (μ:ℂ) • B).IsSymmetric)
+    (hp : ∀ x : W, 0 ≤ (⟪x,(A - (μ:ℂ) • B) x⟫_ℂ).re) :
+    (m47Matrix b A - μ • m47Matrix b B).PosSemidef := by
+  have h := m47_matrix_psd_of_energy b (A - (μ:ℂ) • B) hs hp
+  rw [m47_matrix_sub_real_smul b A B μ] at h
+  exact h
+
 /-- Preserve the actual half-coverage inequality as the frozen quarter
 PSD inequality. -/
 theorem m47_matrix_coverage (b : OrthonormalBasis (Fin d) ℂ W)
@@ -132,21 +156,12 @@ theorem m47_matrix_coverage (b : OrthonormalBasis (Fin d) ℂ W)
       (∑ s : I,‖(R s).starProjection x‖^2)/(Fintype.card I:ℝ)) :
     (averageProjection (fun s=>m47Matrix b (R s).starProjection.toLinearMap)-
       μ • m47Matrix b H.starProjection.toLinearMap).PosSemidef := by
-  let P : End ℂ W := H.starProjection.toLinearMap
-  let A : End ℂ W := m42Average R - (μ:ℂ) • P
-  have hA : A.IsSymmetric := m47_mean_sub_proj_symmetric R H μ
-  have hpos (x : W) : 0≤(⟪x,A x⟫_ℂ).re :=
-    (m47_mean_sub_proj_energy R H μ x).symm ▸ sub_nonneg.mpr (hE x)
-  have h := m47_matrix_psd_of_energy b A hA hpos
-  have heq : m47Matrix b A =
-      m47Matrix b (m42Average R) - μ • m47Matrix b P := calc
-    _ = m47Matrix b (m42Average R) -
-        m47Matrix b ((μ:ℂ) • P) :=
-      map_sub (LinearMap.toMatrix b.toBasis b.toBasis) _ _
-    _ = _ := congrArg (fun M => m47Matrix b (m42Average R) - M)
-      (m47_matrix_real_smul b μ P)
-  rw [m47_matrix_average]
-  exact heq ▸ h
+  rw [m47_matrix_average b R]
+  apply m47_matrix_difference_psd b (m42Average R) H.starProjection.toLinearMap μ
+  · exact m47_mean_sub_proj_symmetric R H μ
+  · intro x
+    rw [m47_mean_sub_proj_energy R H μ x]
+    exact sub_nonneg.mpr (hE x)
 
 /-- Construct the rectangular and orthonormal coordinates on abstract
 submodules, before instantiating the arithmetic row and column carriers.

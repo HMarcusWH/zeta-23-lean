@@ -49,13 +49,21 @@ private theorem m47_covariance_coordinates
     rw [Submodule.map_comp]
     exact m47_matrix_projection b (R s)
   · change m47Matrix b (rho 1) = 1
-    rw [map_one,m47_matrix_one]
+    rw [map_one,m47_matrix_one] <;>
+      (ext i j; by_cases hij : i = j <;> simp [Matrix.one_apply, hij])
   · intro s t
     change m47Matrix b (rho (s*t))=m47Matrix b (rho s)*m47Matrix b (rho t)
     rw [map_mul]
     exact m47_matrix_mul b _ _
   · intro s
-    exact m47_matrix_unitary b rho hU s
+    obtain ⟨hl,hr⟩ := m47_matrix_unitary b rho hU s
+    constructor
+    · change (m47Matrix b (rho s))ᴴ * m47Matrix b (rho s) = _
+      rw [hl] <;>
+        (ext i j; by_cases hij : i = j <;> simp [Matrix.one_apply, hij])
+    · change m47Matrix b (rho s) * (m47Matrix b (rho s))ᴴ = _
+      rw [hr] <;>
+        (ext i j; by_cases hij : i = j <;> simp [Matrix.one_apply, hij])
   · intro s
     have hRs : R s = (R 1).map (rho s) := hR s
     have htransport (x : L) :

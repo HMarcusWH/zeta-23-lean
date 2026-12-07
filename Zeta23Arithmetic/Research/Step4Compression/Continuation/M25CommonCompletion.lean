@@ -40,14 +40,14 @@ theorem m25_common_quotient_of_period_generators
   let γ : PrimePadicIso → ℂ := fun ι => (c (θ ι)/c 1:ℂ)
   have hβ : ∀ σ a,(D.Θ 1 (z a)).normSqAt σ≤exp β := by
     intro σ a
-    exact ez a ▸ normSqAt_goodProjTranslate_le ((hψ a).2 σ)
+    exact ez a ▸ Data.normSqAt_goodProjTranslate_le ((hψ a).2 σ)
   have hγ0 : ∀ ι,γ ι≠0 := by intro ι; dsimp [γ]; simp
   have hγ : HeightLe g (fun ι=>(‖γ ι‖^2:)⁻¹) := by
     simpa [γ,g] using hc θ hfit
   have hlocal : ∀ (ι : PrimePadicIso) (j : ℂ →+* ℂ_[ι.1]) (a : Fin k),
       γ ι • D.Θ (θ ι) (z a) ∈ integralForms ⟨j⟩ := by
     intro ι j a
-    exact ez a ▸ goodProjTranslate_mem_integralForms ⟨j⟩
+    exact ez a ▸ Data.goodProjTranslate_mem_integralForms ⟨j⟩
       ((hψ a).1 _ _ ⟨j⟩ (hfit.1 ι)) 1
   have hQ := m25_schur_price_of_complement_norms P D n k y z β hβ
   have hprice0 : β+g≤D.b^3/4 := by
