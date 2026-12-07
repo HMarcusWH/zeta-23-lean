@@ -672,7 +672,7 @@ def test_round19_repair_bindings(directory):
     prefix = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
     expected = {
         "M47DirectSpectral.lean": ("f282205c0eee9ef762385cf11f848b991660909a", 1),
-        "M25AggregateComposition.lean": ("7c444ca75ccfe13f4e4b942a0616a3a4c6706a70", 3),
+        "M25AggregateComposition.lean": ("6ce0bbe0591e195b73a9750201231e66035833ec", 3),
         "M49FixedCompletion.lean": ("5a6c0c6ba7cde82eb1d1be0f31f9a1fbc59102e3", 1),
         "M49HeightReceipts.lean": ("cc90a6e835b08acf2e19116155cd63c0cdc56c9d", 1),
         "M49QuotientReceipt.lean": ("160301889920adffc47bfa6f3bcf861c9742967f", 1),
