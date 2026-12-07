@@ -1,13 +1,14 @@
 """Exercise the rigid-type and exact-root axiom checks without the research corpus."""
 
 import argparse
+import hashlib
 import json
 import pathlib
 import subprocess
 
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
-from replay_successor import matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
+from replay_successor import REPAIR_PREFLIGHTS, RESEARCH_INTAKES, matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
 
 
 ROOT = "ReplayFixture.root"
@@ -667,6 +668,52 @@ def test_research_scope_imports(directory):
     return len(cases) + 239
 
 
+def test_round19_repair_bindings(directory):
+    prefix = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
+    expected = {
+        "M47DirectSpectral.lean": ("f282205c0eee9ef762385cf11f848b991660909a", 1),
+        "M25AggregateComposition.lean": ("7c444ca75ccfe13f4e4b942a0616a3a4c6706a70", 3),
+        "M49FixedCompletion.lean": ("5a6c0c6ba7cde82eb1d1be0f31f9a1fbc59102e3", 1),
+        "M49HeightReceipts.lean": ("cc90a6e835b08acf2e19116155cd63c0cdc56c9d", 1),
+        "M49QuotientReceipt.lean": ("160301889920adffc47bfa6f3bcf861c9742967f", 1),
+        "M26StrongResidual.lean": ("4de2faa74a6dd917d872724b0770c82dfdc6d600", 4),
+        "M24AttributedShortNormalization.lean": ("9e545c484f2e7f95df02793f3c0759d0ee6601a1", 3),
+    }
+    repo = directory.resolve().parent.parent
+
+    def blob(path):
+        data = (repo / path).read_bytes()
+        return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+    for name, (digest, count) in expected.items():
+        path = prefix + name
+        bindings = [
+            record[key][path]
+            for record in RESEARCH_INTAKES.values()
+            for key in ("source_blobs", "retained_core_blobs")
+            if path in record.get(key, {})
+        ]
+        require(bindings == [digest] * count, f"Round 19 exact active binding differs: {name}")
+        require(blob(path) == digest, f"Round 19 reviewed source differs: {name}")
+    fixture = "verification/step4-pr333/expected/M49FixedHeightExpected.lean"
+    require(blob(fixture) == "7b3e8413383be1972218c881845a1cdb2cd62750",
+            "Round 19 must retain the independent M49 fixture")
+    require(RESEARCH_INTAKES["continuation-m49-fixed-height"]["expected_notation_scope_repair"]["freeze"]
+            == "985644eaa40452f62d7bfdb056057c1baa328309", "M49 fixture provenance differs")
+    for scope, name in (
+        ("continuation-m42-m47-direct-s3-attributed", "M47DirectSpectral"),
+        ("continuation-m28-paid-source-attributed", "M25AggregateComposition"),
+        ("continuation-m49-fixed-height", "M49FixedCompletion"),
+        ("continuation-m49-fixed-height", "M49HeightReceipts"),
+        ("continuation-m49-remaining-receivers-attributed", "M49QuotientReceipt"),
+        ("continuation-intake-core", "M26StrongResidual"),
+        ("continuation-intake-attributed", "M24AttributedShortNormalization"),
+    ):
+        require("Continuation/" + name + ".lean" in REPAIR_PREFLIGHTS[scope],
+                f"Round 19 missing repair preflight: {name}")
+    return 2 * len(expected) + 2 + 7
+
+
 def test_stock_lean(lean):
     accepted = (
         (ROOT, "ReplayFixture.expected", []),
@@ -711,6 +758,7 @@ if __name__ == "__main__":
         "fixture_notation_checks": test_reviewed_fixture_notation(),
         "m34_namespace_checks": test_m34_namespace_qualification(),
         "m49_inner_product_scope_checks": test_m49_inner_product_scope(),
+        "round19_repair_binding_checks": test_round19_repair_bindings(args.registry_dir),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),

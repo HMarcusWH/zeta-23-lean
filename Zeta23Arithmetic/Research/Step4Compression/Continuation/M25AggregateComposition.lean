@@ -53,7 +53,9 @@ theorem m25_strong_completion_of_short
     have h := mul_le_mul_of_nonneg_right hnear' (show 0≤D.b^4 by positivity)
     have heq : (104/D.b^4*(D.rowDim:ℝ))*D.b^4=104*D.rowDim := by
       field_simp [hb0.ne']; <;> ring
-    rwa [heq] at h
+    calc
+      (k:ℝ)*D.b^4 ≤ (104/D.b^4*(D.rowDim:ℝ))*D.b^4 := h
+      _ = 104*D.rowDim := heq
   have hq : (t.card:ℝ)*finrank ℂ D.Column≤(80/19:ℝ)*D.rowDim*D.logB+finrank ℂ D.Column := by
     simpa [Data.b] using ht
   have hell : 64≤D.logB := D.le_of_hasLogBound

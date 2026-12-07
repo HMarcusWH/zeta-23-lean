@@ -60,9 +60,16 @@ theorem m49_gamma_nonzero (w : M49FixedCompletion D n y V δ) :
   intro ι
   simp [m49Gamma]
 
-theorem m49_gamma_height (w : M49FixedCompletion D n y V δ) :
+/-- Retain the donor's explicit complex inverse for the determinant interfaces. -/
+theorem m49_gamma_height_donor (w : M49FixedCompletion D n y V δ) :
     HeightLe (m49G D) (fun ι => (‖m49Gamma D w.period w.θ ι‖^2:)⁻¹) := by
   simpa [m49Gamma,m49G] using w.period_cost w.θ w.fit
+
+/-- Literal frozen GammaHeight interface. The cast/inverse conversion is
+proved, not accepted by relaxing the exact-type challenge. -/
+theorem m49_gamma_height (w : M49FixedCompletion D n y V δ) :
+    HeightLe (m49G D) (fun ι => (‖m49Gamma D w.period w.θ ι‖ ^ 2)⁻¹) := by
+  simpa only [Complex.ofReal_inv, Complex.ofReal_pow] using m49_gamma_height_donor w
 
 theorem m49_complement_integral (w : M49FixedCompletion D n y V δ) :
     ∀ (ι : PrimePadicIso) (j : ℂ →+* ℂ_[ι.1]) (a : Fin w.k),

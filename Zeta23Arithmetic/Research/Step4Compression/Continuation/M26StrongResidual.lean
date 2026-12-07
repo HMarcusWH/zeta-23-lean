@@ -95,6 +95,13 @@ theorem m26_balanced_at_epsilon (supply : TwelveRemainderSupply)
       (12*(P.N₀.totient:ℝ))*D.x^(-1/2+5*ε) at hp
   rwa [hDx] at hp
 
+/-- Literal cancellation of the same signed second-scale terms. -/
+private theorem m26_signed_cancel (p q a B T : ℝ)
+    (hfirst : p-q+a ≤ B) (hsecond : q-a ≤ T) : p ≤ B+T := by
+  calc
+    p = (p-q+a)+(q-a) := by ring
+    _ ≤ B+T := add_le_add hfirst hsecond
+
 /-- The original selector (or the independently qualified Gamma selector)
 can now be applied without weakening the exponent. -/
 theorem m26_upper_at_epsilon (selector : SignedSelector) (supply : TwelveRemainderSupply)
@@ -114,7 +121,7 @@ theorem m26_upper_at_epsilon (selector : SignedSelector) (supply : TwelveRemaind
     rw [Real.rpow_def_of_pos (by linarith : 0<x)]
     congr 1 <;> ring
   rw [htail] at hw
-  linarith only [hfirst,hw]
+  exact m26_signed_cancel _ _ _ _ _ hfirst hw
 
 /-- Fixed C and complete first-scale coverage for every requested s. -/
 theorem m26_parameter_balanced_of_twelve (supply : TwelveRemainderSupply) :
@@ -123,7 +130,9 @@ theorem m26_parameter_balanced_of_twelve (supply : TwelveRemainderSupply) :
   let ε : ℝ := min (s/12) (1/200)
   have hε : 0<ε := by dsimp [ε]; positivity
   have hε1 : ε<1/100 := by dsimp [ε]; linarith [min_le_right (s/12) (1/200:ℝ)]
-  have hgap : 5*ε≤s := by dsimp [ε]; linarith [min_le_left (s/12) (1/200:ℝ)]
+  have hgap : 5 * ε ≤ s := by
+    dsimp [ε]
+    linarith [min_le_left (s/12) (1/200:ℝ), hs]
   let C : ℝ := 12*(P.N₀.totient:ℝ)
   have hC : 0<C := by
     have h := Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne P.N₀))
@@ -160,7 +169,11 @@ theorem m26_parameter_tolerance_of_balanced (selector : SignedSelector)
     have hl := Real.log_nonneg (by linarith : 1≤x)
     nlinarith only [hl,hs,mul_nonneg hl hs.le]
   have hpoint : primeError P.d P.N₀ x≤(C+1)*x^(-1/2+s) := by
-    nlinarith only [hfirst,hw,htail]
+    calc
+      primeError P.d P.N₀ x ≤ C*x^(-1/2+s)+exp (-((10^6:ℝ)*log x)) :=
+        m26_signed_cancel _ _ _ _ _ hfirst hw
+      _ ≤ C*x^(-1/2+s)+x^(-1/2+s) := add_le_add_left htail _
+      _ = (C+1)*x^(-1/2+s) := by ring
   exact hpoint.trans (hB x hxB).le
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

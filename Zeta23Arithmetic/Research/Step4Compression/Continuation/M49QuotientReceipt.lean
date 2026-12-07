@@ -27,7 +27,7 @@ theorem m49_quotient_receipt (w : M49FixedCompletion D n y V δ) :
   ⟨w.z,w.θ,m49Gamma D w.period w.θ,w.e,m49Lattice D w.θ,
     m49_theta_injective w,w.independent,w.dim_eq,w.fit,(m49_vol_nonzero w).1,
     (m49_vol_nonzero w).2,D.heightLe_volume_ratio_sq w.fit,w.prefix_cov,
-    m49_schur_price w,m49_gamma_nonzero w,m49_gamma_height w,w.sum_e,
+    m49_schur_price w,m49_gamma_nonzero w,m49_gamma_height_donor w,w.sum_e,
     m49_pairing_integral w,m49_recombine w⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

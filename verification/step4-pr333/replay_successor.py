@@ -280,10 +280,10 @@ RESEARCH_INTAKES = {
      'expected_provenance': 'M49_ARCHIVED_ATTRIBUTED_RECONSTRUCTION_SEPARATELY_STATED',
      'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean': '4164410da6e216e12e3c76cfed191913bf1a8845'},
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': 'a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': '9e545c484f2e7f95df02793f3c0759d0ee6601a1',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '36fa26f6271aea064edee01e3794a302eea87137',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '7c444ca75ccfe13f4e4b942a0616a3a4c6706a70',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': '3397a7912ff8aff8b9267defd2ed07c73bad3f04',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean': '466114461408e166953083b13767ae9bef76114e',
@@ -309,10 +309,10 @@ RESEARCH_INTAKES = {
      'expected_provenance': 'M50_ARCHIVED_ATTRIBUTED_RECONSTRUCTION_SEPARATELY_STATED',
      'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50AttributedHandoff.lean': '78d157ef509b9af42a63523c83f82f041939abb4'},
      'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean': '23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': 'a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean': '9e545c484f2e7f95df02793f3c0759d0ee6601a1',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean': 'd47d87c2fa9939da9add0058929d169e86240fa1',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean': '36fa26f6271aea064edee01e3794a302eea87137',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '7c444ca75ccfe13f4e4b942a0616a3a4c6706a70',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': '3397a7912ff8aff8b9267defd2ed07c73bad3f04',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean': '466114461408e166953083b13767ae9bef76114e',
@@ -320,7 +320,7 @@ RESEARCH_INTAKES = {
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26Downstream.lean': '4a5bebeff81ae0843049dfce6aefce1f57b40d57',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26Population.lean': 'a0d64f9b6dfb2726cace7a94660363ce6274d360',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean': 'de4f0ceb7ea5925b661b35ee8dfcb0d116c335a2',
-                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean': '87984918e3d2f1080b39ded1615367fc1a4f4d36',
+                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean': '4de2faa74a6dd917d872724b0770c82dfdc6d600',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean': '45f3e4d58249897874cc4c373b4dee928d8efac6'},
      'roots': {'Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_attributed_tagged_supply': ('Step4PR333Expected.M50AttributedHandoff.TaggedSupply',
                                                                                                         'Zeta23Arithmetic/Research/Step4Compression/Continuation/M50AttributedHandoff.lean'),
@@ -398,7 +398,7 @@ RESEARCH_INTAKES = {
                'Zeta23Arithmetic.Research.Step4Compression.Continuation.m28_joint_suppliers_of_half_paid': ('Step4PR333Expected.ContinuationM28.JointSuppliers',
                                                                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M28JointCompletion.lean')},
      'attributed': True,
-     'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '003022220e7aa737b804e41c3ab075db1a2b44a0',
+     'retained_core_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean': '7c444ca75ccfe13f4e4b942a0616a3a4c6706a70',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean': '3397a7912ff8aff8b9267defd2ed07c73bad3f04',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean': 'd6e05f828f656af0ea70252506d78ba7fd46695c',
                              'Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean': '466114461408e166953083b13767ae9bef76114e',
@@ -464,7 +464,7 @@ RESEARCH_INTAKES = {
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean": "d47d87c2fa9939da9add0058929d169e86240fa1",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean": "36fa26f6271aea064edee01e3794a302eea87137",
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean": "a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean": "9e545c484f2e7f95df02793f3c0759d0ee6601a1",
         },
         "roots": {
             "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_attributed_normalization_candidate":
@@ -899,7 +899,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26Population.lean":
                 "a0d64f9b6dfb2726cace7a94660363ce6274d360",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean":
-                "87984918e3d2f1080b39ded1615367fc1a4f4d36",
+                "4de2faa74a6dd917d872724b0770c82dfdc6d600",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean":
                 "45f3e4d58249897874cc4c373b4dee928d8efac6",
         },
@@ -935,7 +935,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelectorData.lean":
                 "c88e10086169db8639a91f2545cea1d6c276eece",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49QuotientReceipt.lean":
-                "daf52744d9d2b19d2b05f50502f82c368ecff72f",
+                "160301889920adffc47bfa6f3bcf861c9742967f",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50TaggedRates.lean":
                 "0ec07d7539663fcd8cb77249ae30edf42b6bfa38",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50RestrictedSelector.lean":
@@ -951,7 +951,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean":
                 "346e08780b5a7e386b53969be7ed290bc814fea4",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean":
-                "87984918e3d2f1080b39ded1615367fc1a4f4d36",
+                "4de2faa74a6dd917d872724b0770c82dfdc6d600",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean":
                 "45f3e4d58249897874cc4c373b4dee928d8efac6",
         },
@@ -1023,7 +1023,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean":
                 "de4f0ceb7ea5925b661b35ee8dfcb0d116c335a2",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26StrongResidual.lean":
-                "87984918e3d2f1080b39ded1615367fc1a4f4d36",
+                "4de2faa74a6dd917d872724b0770c82dfdc6d600",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26UniformRebase.lean":
                 "45f3e4d58249897874cc4c373b4dee928d8efac6",
         },
@@ -1327,7 +1327,7 @@ RESEARCH_INTAKES = {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M42SpectralHalf.lean":
                 "2c601bd291789f403dfdefdea0228b7fd3e00502",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectSpectral.lean":
-                "1a8beaed70ba323e1fe60e62dfa5217541514564",
+                "f282205c0eee9ef762385cf11f848b991660909a",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47DirectEnough.lean":
                 "2c55c0ac47ae55b9326411536199fc97cc956a98",
         },
@@ -1491,11 +1491,11 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M49_ARCHIVE_HEIGHT_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletion.lean":
-                "57d3835467fe8aa9e91b54193abead8cc6b5fb17",
+                "5a6c0c6ba7cde82eb1d1be0f31f9a1fbc59102e3",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49FixedCompletionData.lean":
                 "7107a8de2aae095721322a32944ac7c5ed6a340d",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49HeightReceipts.lean":
-                "7cd6d84dc2285572586bced462369dc630a6f84e",
+                "cc90a6e835b08acf2e19116155cd63c0cdc56c9d",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean":
@@ -3843,6 +3843,19 @@ def parse_report(check, out, root):
     return parse_axiom_report(root, (out / f"{check.stem}.log").read_text(encoding="utf-8"))
 
 
+REPAIR_PREFLIGHTS = {
+    "continuation-m48-m49-tagged-handoff": ("Continuation/M49FixedCompletion.lean",),
+    "continuation-m49-fixed-height": ("Continuation/M49FixedCompletion.lean", "Continuation/M49HeightReceipts.lean"),
+    "continuation-m49-remaining-receivers-attributed": ("Continuation/M49QuotientReceipt.lean",),
+    "continuation-m28-paid-source-attributed": ("Continuation/M25CommonCompletion.lean", "Continuation/M25AggregateComposition.lean"),
+    "continuation-intake-core": ("Continuation/M24LiteralDataPreimage.lean", "Continuation/M26StrongResidual.lean"),
+    "continuation-intake-attributed": ("Continuation/M24AttributedShortNormalization.lean",),
+    "continuation-m42-m47-direct-s3-attributed": ("Continuation/M47DirectSpectral.lean",),
+    "continuation-m47-physical-covariance-attributed": ("Continuation/M47CovarianceReceipt.lean",),
+    "continuation-m35-actual-physical-attributed": ("Continuation/M35PhysicalEnergy.lean",),
+    "compact-support-gamma-slack": ("S34Slack/RebaseReceivers.lean",),
+}
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("epoch", choices=sorted({epoch for epoch, _ in ROOT_COUNTS}))
@@ -3996,27 +4009,19 @@ def main():
     # Repaired production modules get a dependency-authenticated compilation
     # preflight. This is diagnostic only; the complete frozen-root replay
     # and every original acceptance condition below remain mandatory.
-    repaired_first = {
-        "continuation-m48-m49-tagged-handoff": "Continuation/M49FixedCompletion.lean",
-        "continuation-m49-fixed-height": "Continuation/M49FixedCompletion.lean",
-        "continuation-m28-paid-source-attributed": "Continuation/M25CommonCompletion.lean",
-        "continuation-intake-core": "Continuation/M24LiteralDataPreimage.lean",
-        "continuation-m42-m47-direct-s3-attributed": "Continuation/M47DirectSpectral.lean",
-        "continuation-m47-physical-covariance-attributed": "Continuation/M47CovarianceReceipt.lean",
-        "continuation-m35-actual-physical-attributed": "Continuation/M35PhysicalEnergy.lean",
-        "compact-support-gamma-slack": "S34Slack/RebaseReceivers.lean",
-    }.get(scope)
     preflight_ok = True
-    if repaired_first is not None:
-        repair_path = "Zeta23Arithmetic/Research/Step4Compression/" + repaired_first
+    for index, repaired in enumerate(REPAIR_PREFLIGHTS.get(scope, ())):
+        repair_path = "Zeta23Arithmetic/Research/Step4Compression/" + repaired
         print("REPAIR PREFLIGHT START", repair_path, flush=True)
-        preflight_ok = compile_one(repair_path)
-        write_json(out / "repair-preflight.json", {
+        passed = compile_one(repair_path)
+        preflight_ok = preflight_ok and passed
+        receipt_name = "repair-preflight.json" if index == 0 else f"repair-preflight-{pathlib.Path(repaired).stem}.json"
+        write_json(out / receipt_name, {
             **context, "module": repair_path, "blob": revision(f"{head}:{repair_path}"),
-            "status": "MODULE_COMPILED" if preflight_ok else "MODULE_BUILD_FAILED",
+            "status": "MODULE_COMPILED" if passed else "MODULE_BUILD_FAILED",
             "proof_authority": False,
         })
-        print("REPAIR PREFLIGHT END", repair_path, preflight_ok, flush=True)
+        print("REPAIR PREFLIGHT END", repair_path, passed, flush=True)
 
     expected_status = {name: compile_one(expected_stage_path(name)) for name in expected_files}
     results = []

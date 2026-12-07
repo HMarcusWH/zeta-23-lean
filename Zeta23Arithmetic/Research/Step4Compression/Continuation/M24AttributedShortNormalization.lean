@@ -62,24 +62,43 @@ private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
   · intro U
     grw [← mul_sum, sum_allowedLoss_mul_log_le]
   · intro l _ ι ϑ c
-    refine (exists_indexDvd_Bmu_divisible (D := D) (p := l) (Int.ceil_lt_add_one _)).elim
-      fun n a ↦ a.2.elim fun _ b ↦
-      (IndexDvd.sup (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)) (f :=
-        ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
-        (D.ramifiedColumns.subtype.restrictScalars embValRing) le_rfl (fun φ _ h ↦ by
-          apply m24_scaled_image_mem (D.Θ ϑ) (q : ℂ) (D.projectedPoincare s φ)
-            (integralForms ι : Set _)
-          refine goodProjTranslate_mem_integralForms (D := D) (ϑ := ϑ)
-            (a := (q : ℂ)) (z := D.poincare (D.scaledInclusion φ)) ι ?_ s
-          intro g
-          erw [weylGauge_smul, congr($(S ..).1 g)]
-          simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g)) t _ y
-      fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
-      fun u ⟨k, h⟩ ↦ ⟨?_, h⟩
-    apply (Valuation.valuationSubring.integers _).le_of_dvd at k
-    simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at k
-    grw [← k, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
-    linarith [mul_le_mul_of_nonneg_right a.1 (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+    letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
+    obtain ⟨k, hk, K, hK, hB⟩ :=
+      exists_indexDvd_Bmu_divisible (D := D) (p := l) (Int.ceil_lt_add_one _)
+    let f (s : D.G) : D.ramifiedColumns →ₗ[embValRing] D.rows :=
+      ((q : ℂ) • D.projectedPoincare s).restrictScalars embValRing
+    let M : Submodule embValRing D.ramifiedColumns :=
+      integralColumns.comap (D.ramifiedColumns.subtype.restrictScalars embValRing)
+    let N' : Submodule embValRing D.rows :=
+      (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)
+    have hcomap (s : D.G) : IndexDvd M (N'.comap (f s)) ((l : embValRing)^k) := by
+      refine hK.comap (D.ramifiedColumns.subtype.restrictScalars embValRing) le_rfl ?_
+      intro φ _ hφ
+      change D.Θ ϑ ((q : ℂ) • D.projectedPoincare s φ) ∈ integralForms ι
+      apply m24_scaled_image_mem (D.Θ ϑ) (q : ℂ) (D.projectedPoincare s φ)
+        (integralForms ι : Set _)
+      refine goodProjTranslate_mem_integralForms (D := D) (ϑ := ϑ)
+        (a := (q : ℂ)) (z := D.poincare (D.scaledInclusion φ)) ι ?_ s
+      intro g
+      erw [weylGauge_smul, congr($(S ..).1 g)]
+      simpa [v, weylGauge_smul, ← Int.floor_neg] using (hB _ _ (G ϑ) c _ hφ φ.2).2 g
+    have hspan (i : Fin n) :
+        y i ∈ span embValRing (Set.image2 (f ·) (↑t : Set D.G)
+          (↑M : Set D.ramifiedColumns) ∪ (↑N' : Set D.rows)) := by
+      rcases h i with ⟨s, hs, φ, hφ, rfl⟩
+      apply subset_span
+      left
+      refine ⟨s, hs, φ, ?_, rfl⟩
+      change (φ : D.Column) ∈ integralColumns
+      exact hφ l
+    obtain ⟨u, hdet, hu⟩ := IndexDvd.sup (f := f) (N' := N') hcomap t n y hspan
+    refine ⟨u, ?_, ?_⟩
+    · apply (Valuation.valuationSubring.integers _).le_of_dvd at hdet
+      simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at hdet
+      grw [← hdet, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
+      linarith [mul_le_mul_of_nonneg_right hk (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+    · intro i
+      exact hu i
 
 end Data
 

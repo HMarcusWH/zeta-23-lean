@@ -64,8 +64,14 @@ private theorem m47_matrix_real_smul (b : OrthonormalBasis (Fin d) ℂ W)
     m47Matrix b ((r:ℂ) • A) = r • m47Matrix b A := by
   calc
     _ = (r:ℂ) • m47Matrix b A := by
-      unfold m47Matrix
-      exact map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (r:ℂ) A
+      first
+      | ext i j
+        simp only [m47_matrix_entry, Matrix.smul_apply, LinearMap.smul_apply,
+          inner_smul_right, smul_eq_mul]
+        done
+      | letI : DecidableEq (Fin d) := instDecidableEqFin d
+        unfold m47Matrix
+        exact map_smul (LinearMap.toMatrix b.toBasis b.toBasis) (r:ℂ) A
     _ = _ := (RCLike.real_smul_eq_coe_smul (K := ℂ) r (m47Matrix b A)).symm
 
 /-- The uniform coordinate average retains the actual group cardinal.
@@ -80,8 +86,13 @@ theorem m47_matrix_average (b : OrthonormalBasis (Fin d) ℂ W)
     dsimp only [a]
     rw [Complex.ofReal_inv, Complex.ofReal_natCast]
   have hsum : m47Matrix b (∑ s : I, F s) = ∑ s : I, m47Matrix b (F s) := by
-    unfold m47Matrix
-    exact map_sum (LinearMap.toMatrix b.toBasis b.toBasis) F Finset.univ
+    first
+    | ext i j
+      simp only [m47_matrix_entry, Matrix.sum_apply, LinearMap.sum_apply, inner_sum]
+      done
+    | letI : DecidableEq (Fin d) := instDecidableEqFin d
+      unfold m47Matrix
+      exact map_sum (LinearMap.toMatrix b.toBasis b.toBasis) F Finset.univ
   change a • (∑ s : I, m47Matrix b (F s)) =
     m47Matrix b (((Fintype.card I : ℂ)⁻¹) • (∑ s : I, F s))
   rw [ha, m47_matrix_real_smul, hsum]
@@ -133,8 +144,13 @@ private theorem m47_matrix_sub_real_smul (b : OrthonormalBasis (Fin d) ℂ W)
     m47Matrix b (A - (μ:ℂ) • B) = m47Matrix b A - μ • m47Matrix b B := by
   calc
     _ = m47Matrix b A - m47Matrix b ((μ:ℂ) • B) := by
-      unfold m47Matrix
-      exact map_sub (LinearMap.toMatrix b.toBasis b.toBasis) A ((μ:ℂ) • B)
+      first
+      | ext i j
+        simp only [m47_matrix_entry, Matrix.sub_apply, LinearMap.sub_apply, inner_sub_right]
+        done
+      | letI : DecidableEq (Fin d) := instDecidableEqFin d
+        unfold m47Matrix
+        exact map_sub (LinearMap.toMatrix b.toBasis b.toBasis) A ((μ:ℂ) • B)
     _ = _ := congrArg (fun M => m47Matrix b A - M)
       (m47_matrix_real_smul b μ B)
 

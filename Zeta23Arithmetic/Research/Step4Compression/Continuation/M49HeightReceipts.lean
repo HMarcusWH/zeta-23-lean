@@ -55,7 +55,7 @@ theorem m49_defect_receipt (w : M49FixedCompletion D n y V δ) :
     m49_theta_injective w,w.independent,w.dim_eq,w.fit,(m49_vol_nonzero w).1,
     (m49_vol_nonzero w).2,D.heightLe_volume_ratio_sq w.fit,w.prefix_cov,
     m49_full_covolume w,by simpa using m49_price_eighth w,
-    m49_gamma_nonzero w,m49_gamma_height w,w.sum_e,m49_pairing_integral w,m49_recombine w⟩
+    m49_gamma_nonzero w,m49_gamma_height_donor w,w.sum_e,m49_pairing_integral w,m49_recombine w⟩
 
 /-- Retain the exact θ in the conclusion instead of hiding it in a second
 existential height receipt. This height receiver calls the retained
@@ -66,7 +66,7 @@ theorem m49_forward_height (w : M49FixedCompletion D n y V δ) :
   S4Q.heightLe_volume_rows_of_quotient_receipt P D n w.k y w.z V (m49Q D w.k) δ (m49G D)
     w.θ (m49Gamma D w.period w.θ) w.e (m49Lattice D w.θ)
     (m49_theta_injective w) w.independent w.dim_eq (m49_full_covolume w)
-    (m49_gamma_nonzero w) (m49_gamma_height w) w.sum_e (m49_pairing_integral w) (m49_recombine w)
+    (m49_gamma_nonzero w) (m49_gamma_height_donor w) w.sum_e (m49_pairing_integral w) (m49_recombine w)
 
 /-- Paired heights cancel on that literal θ and the same nonzero volumes.
 No fresh fitting family is chosen after computing the forward price. -/
