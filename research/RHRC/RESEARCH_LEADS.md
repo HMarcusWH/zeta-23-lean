@@ -1,8 +1,6 @@
 # RHRC living research leads ledger
 
-> **Claim firewall: RH remains OPEN.**
->
-> This is a research inventory, not theorem authority. Exact Lean/compiler/CI state wins.
+> The leads and PR numbers below retain their original research checkpoints. For the later native terminal receipts and manual admission status, see the [current state](../../docs/CURRENT_STATE.md).
 
 ## Post-#278 / PR #279 active lead — production regular-endpoint germ
 
