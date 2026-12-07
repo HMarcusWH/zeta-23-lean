@@ -37,9 +37,9 @@ def module(path):
     return path.removesuffix(".lean").replace("/", ".")
 
 
-def outputs(graph, roots=M49_ROOTS, native_source_joins=False):
+def outputs(graph, roots=M49_ROOTS, native_source_joins=False, *, additional_project_modules=()):
     """Reject wrong origins, extra or missing records, and any open edge."""
-    project_modules = {origin for _, origin in roots}
+    project_modules = {origin for _, origin in roots} | set(additional_project_modules)
     nodes = {}
     edges = dict.fromkeys(CHANNELS, 0)
     with graph.open(encoding="utf-8") as f:
@@ -108,7 +108,8 @@ def audit_native_source_joins(stage, out, roots, logrun):
                        native_source_joins=True)
 
 
-def audit_scope(stage, out, roots, logrun, source_module, registered_roots, native_source_joins=False):
+def audit_scope(stage, out, roots, logrun, source_module, registered_roots, native_source_joins=False,
+                *, additional_project_modules=(), exclude_arithmetic_rh=False):
     """Use isolated audit objects so replay source inventory stays unchanged."""
     named_roots = sorted((root["root"], module(root["file"])) for root in roots)
     require(named_roots == registered_roots, "unexpected closure audit root population")
@@ -126,10 +127,10 @@ def audit_scope(stage, out, roots, logrun, source_module, registered_roots, nati
         + "  Step4Closure.exportClosure #[\n"
         + ",\n".join(f"    (`{name}, `{origin})" for name, origin in named_roots)
         + f"\n  ] {json.dumps(str(graph), ensure_ascii=False)}"
-        + (" true\n" if native_source_joins else "\n"), encoding="utf-8")
+        + (" false true\n" if exclude_arithmetic_rh else (" true\n" if native_source_joins else "\n")), encoding="utf-8")
     require(logrun(["lake", "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$2" "$3"',
                     "_", str(objects), f"--root={out}", str(driver)], "closure-audit"), "compiler dependency export failed")
-    receipt = outputs(graph, registered_roots, native_source_joins)
+    receipt = outputs(graph, registered_roots, native_source_joins, additional_project_modules=additional_project_modules)
     module_path = source_module.replace(".", "/")
     receipt["module_object_sha256"] = sha256(
         stage / ".lake/build/lib/lean" / (module_path + ".olean"))
