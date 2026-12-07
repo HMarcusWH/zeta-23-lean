@@ -3120,6 +3120,9 @@ ROOT_COUNTS = {
     ("compact", "continuation-intake-attributed"): 10,
     ("compact", "continuation-intake-population"): 3,
 }
+from compact_support_eligibility import SCOPES as COMPACT_SUPPORT_SCOPES, selection as compact_support_selection
+
+ROOT_COUNTS.update({("compact", scope): count for scope, (_, count) in COMPACT_SUPPORT_SCOPES.items()})
 DEFINITION_COUNTS = {("native", "original"): 5, ("compact", "original"): 22}
 
 
@@ -3694,6 +3697,9 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
     require(key in ROOT_COUNTS, "unsupported epoch and scope")
     declarations = candidates["units"] + candidates["partial_receivers"] + candidates["helper_checks"] + extension["roots"]
     roots = [r for r in declarations if r["epoch"] == epoch and r.get("replay_scope", "original") == scope]
+    if scope in COMPACT_SUPPORT_SCOPES:
+        require(epoch == "compact" and not roots, "compact support scope already enrolled")
+        roots = compact_support_selection(candidates, registry, scope)
     if scope == "source-joins":
         require(not roots, "unexpected preassigned native join scope")
         units = {"S5.00a", "S5.00b"}
