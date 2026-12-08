@@ -1,0 +1,53 @@
+name: Step 4 and December publication exact composition review
+on:
+  push:
+    branches: [research/step4-publication-composition-20261208-s3-family-r25, research/step4-publication-composition-20261208-shared-r26]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: ${{ github.workspace }}
+jobs:
+  source-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate both historical seals, exact union and classification
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-publication-review"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B -m research.RHRC.integration.opica_composition.cli check-descendant --repo . --output "$out/composed-source.json"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification > "$out/classification.json"
+          python3 -B - "$out/composed-source.json" <<'PY'
+          import json, sys, os
+          from pathlib import Path
+          r=json.loads(Path(sys.argv[1]).read_bytes())
+          if not (r["checked_commit"]==os.environ["GITHUB_SHA"]
+                  and r["composition_step_parent"]=="64d01e476cdb67d7e1e38bd92ec84da9731c8d59"
+                  and r["composition_publication_parent"]=="f6471f0e2027e2aaaca1315e0768826ee01e5840"
+                  and r["step4_proof_acceptance"] is False
+                  and r["proof_acceptance"] is False):
+              raise SystemExit("Incorrect composition receipt")
+          PY
+      - name: Challenge the new and both parent policies
+        run: |
+          set -euo pipefail
+          tests=(research.RHRC.integration.documentation_combined.test_step4_publication_scope research.RHRC.integration.documentation_combined.test_step4_scope research.RHRC.integration.documentation_combined.test_december_publication_scope)
+          python3 -B -m unittest "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/step4-publication-review/policy-tests.log"
+          python3 -O -B -m unittest "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/step4-publication-review/policy-tests-optimized.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: step4-publication-source-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-publication-review/
+          if-no-files-found: error
