@@ -1,0 +1,232 @@
+"""Qualify the three direct S3 declarations at the compact compiler epoch."""
+
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+import subprocess
+
+from closure_successor import CHANNELS, KINDS, AXIOMS, sha256
+from intake_successor import MARKER, challenge
+from m36_policy import parse_axiom_report, require
+from replay_successor import tracked_inventory, direct_elaboration_args, direct_elaboration_profile
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+FREEZE = "2a2fefd7b0aa678ae66842423dddef92f5ccf104"
+R23 = "994a89572452c01085e1528adc279c7cc4c514e1"
+S3 = "Zeta23Arithmetic.Research.Step4Compression.S3."
+CONT = "Zeta23Arithmetic.Research.Step4Compression.Continuation."
+COMMON = "Zeta23Arithmetic.Research.Step4Compression.Common."
+FIXTURE = "S3DirectCompletionExpected"
+FMOD = "Step4PR333Expected." + FIXTURE
+FNS = "Step4PR333Expected.S3DirectCompletion."
+ENOUGH = S3 + "enough_forms_via_projected_coverage_direct"
+FAMILY = S3 + "exists_family_covolumeSq_le_via_projected_coverage_direct"
+TERMINAL = S3 + "riemannHypothesis_s3_projected_coverage_direct"
+ROOTS = [
+    (ENOUGH, S3 + "IndependentSupplier", "Enough"),
+    (FAMILY, S3 + "IndependentSupplier", "Family"),
+    (TERMINAL, S3 + "Terminal", "Terminal"),
+]
+FORBIDDEN = {
+    "Data.enough_forms", "Data.finrank_rows_ne_zero", "Data.ramifiedColumns_fill_rows",
+    "Filling.Fits.exists_translate_finrank_comap_le", "exists_few_translates",
+    "Data.exists_family_covolumeSq_le", "star_inequality", "eventually_primeError_le_rpow",
+}
+REQUIRED = {
+    ENOUGH: {CONT + "m47_direct_enough_supplier_candidate", "Data.m47_actual_positive_row_candidate"},
+    FAMILY: {ENOUGH, CONT + "m48_exact_short_of_enough_normalization", "Data.short_forms"},
+    TERMINAL: {ENOUGH, FAMILY, COMMON + "rh_of_star_supply", COMMON + "star_of_exact_covolume",
+               "Data.short_forms", "Data.integral_forms_long", "Data.abs_mainHeight_add_remainder_le",
+               COMMON + "retained_selector"},
+}
+DIRS = ("Zeta23/Step4Compression", "Zeta23Arithmetic/Research/Step4Compression")
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", REPO, *args])
+
+
+def identity():
+    return {"head": git("rev-parse", "HEAD").decode().strip(),
+            "tree": git("rev-parse", "HEAD^{tree}").decode().strip(), "fixture_freeze": FREEZE,
+            "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
+
+
+def save(path, obj):
+    path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+
+
+def prepare(stage, out):
+    git("merge-base", "--is-ancestor", R23, FREEZE)
+    git("merge-base", "--is-ancestor", FREEZE, "HEAD")
+    fixture = f"verification/step4-pr333/expected/{FIXTURE}.lean"
+    target = "Zeta23Arithmetic/Research/Step4Compression/S3/DirectFamilyTarget.lean"
+    for path in (fixture, target):
+        require(git("show", f"HEAD:{path}") == git("show", f"{FREEZE}:{path}"), f"changed freeze: {path}")
+    for _, module, _ in ROOTS:
+        path = module.replace(".", "/") + ".lean"
+        require(not git("ls-tree", FREEZE, "--", path), f"candidate preceded independent fixture: {path}")
+    for row in git("ls-tree", "-r", "-z", "HEAD", "--", *DIRS).split(b"\0"):
+        if not row:
+            continue
+        header, raw = row.split(b"\t", 1)
+        path = raw.decode()
+        if not path.endswith(".lean"):
+            continue
+        mode, kind, blob = header.split()
+        require((mode, kind) == (b"100644", b"blob"), f"unexpected mode: {path}")
+        data = git("cat-file", "blob", blob.decode())
+        dest = stage / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+    expected = stage / (FMOD.replace(".", "/") + ".lean")
+    expected.parent.mkdir(parents=True, exist_ok=True)
+    expected.write_bytes(git("show", f"{FREEZE}:{fixture}"))
+    require(not any((stage / ".lake/build").rglob("*.olean")), "stale build objects at preparation")
+    direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
+    save(out / "s3-source.json", {**identity(), "sources": tracked_inventory(stage)})
+
+
+def run(stage, out, name, command):
+    log = out / (name + ".log")
+    print("START", name, flush=True)
+    with log.open("wb") as stream:
+        rc = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT).returncode
+    if rc:
+        raise RuntimeError(f"{name} exit {rc}\n" + log.read_text(errors="replace")[-12000:])
+    print("PASS", name, flush=True)
+    return log
+
+
+def compile_and_compare(stage, out):
+    profile = direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
+    # Match the successful R23 compact replay's per-module elaboration. The
+    # compact Lake file has narrower globs for Zeta23 than the source tree.
+    built = set()
+
+    def build(module):
+        if module in built:
+            return
+        path = module.replace(".", "/") + ".lean"
+        if any(path.startswith(d + "/") for d in DIRS):
+            source = (stage / path).read_text()
+            for line in re.findall(r"^(?:(?:public|private) )?import\s+([^\n]+)", source, re.M):
+                for dep in line.split("--", 1)[0].split():
+                    if dep.startswith(("Zeta23.", "Zeta23Arithmetic.", "Zeta23WindowArithmetic.")):
+                        build(dep)
+            obj = stage / ".lake/build/lib/lean" / Path(path).with_suffix(".olean")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            run(stage, out, "module-" + module, ["lake", "env", "lean",
+                *direct_elaboration_args(path, profile), "-o", str(obj), path])
+        else:
+            run(stage, out, "retained-" + module, ["lake", "build", module])
+        built.add(module)
+
+    build(S3 + "Terminal")
+    path = FMOD.replace(".", "/") + ".lean"
+    obj = stage / ".lake/build/lib/lean" / Path(path).with_suffix(".olean")
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    run(stage, out, "fixture-build", ["lake", "env", "lean", *direct_elaboration_args(path, profile),
+                                      "-o", str(obj), path])
+    imports = f"import Lean\nimport {FMOD}\nimport {S3}Terminal\n"
+    check = out / "S3Stock.lean"
+    checks = []
+    for name, _, expected in ROOTS:
+        typ = FNS + expected
+        checks.append(f"example : {typ} := @{name}\n" + challenge(name, typ) + f"\n#print axioms {name}\n")
+    check.write_text(imports + "\n".join(checks))
+    log = run(stage, out, "rigid-and-axioms", ["lake", "env", "lean", str(check)]).read_text()
+    require(log.count(MARKER) == len(ROOTS), "rigid comparison denominator")
+    axioms = {root: parse_axiom_report(root, log) for root, _, _ in ROOTS}
+    require(all(x is not None for x in axioms.values()), "missing root or nonstandard axioms")
+    save(out / "s3-stock.json", {**identity(), "roots": ROOTS, "axioms": axioms,
+         "object_sha256": {m: sha256(stage / ".lake/build/lib/lean" / (m.replace(".", "/") + ".olean"))
+                           for m in {FMOD, *(r[1] for r in ROOTS)}}})
+    names = ["s3_direct_check_" + t.lower() for _, _, t in ROOTS]
+    for mod in ("S3Challenge", "S3Solution"):
+        lines = [f"import {FMOD}"]
+        if mod == "S3Solution":
+            lines.append(f"import {S3}Terminal")
+        for alias, (root, _, t) in zip(names, ROOTS, strict=True):
+            value = "by sorry" if mod == "S3Challenge" else "@" + root
+            lines.append(f"theorem {alias} : {FNS}{t} := {value}")
+        (out / (mod + ".lean")).write_text("\n".join(lines) + "\n")
+    save(out / "s3-comparator.json", {"challenge_module": "S3Challenge", "solution_module": "S3Solution",
+         "theorem_names": names, "permitted_axioms": sorted(AXIOMS), "enable_nanoda": True})
+
+
+def audit_graph(path):
+    nodes = {}
+    root_map = [[r, m] for r, m, _ in ROOTS]
+    with path.open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            if "schema" in row:
+                require(row == {"schema": "STEP4_DEPENDENCY_CLOSURE_V1", "count": len(nodes),
+                                "roots": root_map} and not stream.read(1), "incomplete closure")
+                break
+            name = row["name"]
+            kind = row["kind"]
+            require(name not in nodes and kind in KINDS, f"bad record {name}")
+            require(kind != "AXIOM" or name in AXIOMS, f"unexpected axiom {name}")
+            edges = [set(row[c]) for c in CHANNELS]
+            refs = set.union(*edges[:3])
+            require(edges[-1] <= refs, f"unknown instance target in {name}")
+            nodes[name] = (row["module"], kind, refs)
+        else:
+            raise ValueError("missing closure footer")
+    counts = {}
+    union = set()
+    for root, module, _ in ROOTS:
+        require(nodes[root][:2] == (module, "THEOREM"), f"wrong theorem {root}")
+        seen, todo = set(), [root]
+        while todo:
+            name = todo.pop()
+            if name in seen:
+                continue
+            require(name in nodes and name not in FORBIDDEN, f"{root} reaches {name}")
+            origin, _, edges = nodes[name]
+            require(not origin.startswith("Zeta23.RHReference."), f"{root} uses archived endpoint {name}")
+            seen.add(name)
+            todo.extend(edges - seen)
+        missing = REQUIRED[root] - seen
+        require(not missing, f"{root} missing retained/proposed inputs: {sorted(missing)}")
+        counts[root] = len(seen)
+        union.update(seen)
+    require(len(union) == len(nodes), "unreachable closure rows")
+    return {"declarations": len(nodes), "counts": counts, "excluded": sorted(FORBIDDEN),
+            "required": {r: sorted(v) for r, v in REQUIRED.items()}, "sha256": sha256(path)}
+
+
+def closure(stage, out):
+    objects = out / "objects"
+    objects.mkdir(exist_ok=True)
+    exporter = HERE / "Step4Closure.lean"
+    run(stage, out, "exporter-build", ["lake", "env", "lean", f"--root={HERE}",
+        "-o", str(objects / "Step4Closure.olean"), str(exporter)])
+    driver, graph = out / "S3Closure.lean", out / "s3-closure.jsonl"
+    pairs = ",\n".join(f"    (`{r}, `{m})" for r, m, _ in ROOTS)
+    driver.write_text(f"import Step4Closure\nimport {S3}Terminal\nset_option maxHeartbeats 0 in\n"
+        f"set_option maxRecDepth 8192 in\nrun_cmd do\n  Step4Closure.exportClosure #[\n{pairs}\n  ] "
+        + json.dumps(str(graph)) + "\n")
+    run(stage, out, "four-channel-export", ["lake", "env", "bash", "-c",
+        'export LEAN_PATH="$1:$LEAN_PATH"; exec lean --tstack=400000 "$2"', "_", str(objects), str(driver)])
+    save(out / "s3-closure.json", {**identity(), **audit_graph(graph)})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("prepare", "stock", "closure"))
+    parser.add_argument("stage", type=Path)
+    parser.add_argument("out", type=Path)
+    args = parser.parse_args()
+    stage, out = args.stage.resolve(), args.out.resolve()
+    if args.mode == "prepare":
+        prepare(stage, out)
+    else:
+        lock = json.loads((out / "s3-source.json").read_bytes())
+        require(lock == {**identity(), "sources": tracked_inventory(stage)}, "source identity changed")
+        (compile_and_compare if args.mode == "stock" else closure)(stage, out)
