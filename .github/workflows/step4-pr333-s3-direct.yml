@@ -10,6 +10,7 @@ on:
       - verification/step4-pr333/qualify_s3_direct.sh
       - Zeta23Arithmetic/Research/Step4Compression/S3/IndependentSupplier.lean
       - Zeta23Arithmetic/Research/Step4Compression/S3/Terminal.lean
+      - Zeta23Arithmetic/Research/Step4Compression/S3/*OfRowPos.lean
   pull_request:
     branches: [main]
   workflow_dispatch:

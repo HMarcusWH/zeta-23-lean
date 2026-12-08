@@ -33,13 +33,14 @@ ROOTS = [
 FORBIDDEN = {
     "Data.enough_forms", "Data.finrank_rows_ne_zero", "Data.ramifiedColumns_fill_rows",
     "Filling.Fits.exists_translate_finrank_comap_le", "exists_few_translates",
-    "Data.exists_family_covolumeSq_le", "star_inequality", "eventually_primeError_le_rpow",
+    "Data.exists_family_covolumeSq_le", "Data.integral_forms_long", "star_inequality",
+    "eventually_primeError_le_rpow",
 }
 REQUIRED = {
     ENOUGH: {CONT + "m47_direct_enough_supplier_candidate", "Data.m47_actual_positive_row_candidate"},
     FAMILY: {ENOUGH, CONT + "m48_exact_short_of_enough_normalization", "Data.short_forms"},
     TERMINAL: {ENOUGH, FAMILY, COMMON + "rh_of_star_supply", COMMON + "star_of_exact_covolume",
-               "Data.short_forms", "Data.integral_forms_long", "Data.abs_mainHeight_add_remainder_le",
+               "Data.short_forms", "Data.s3_integral_forms_long_of_row_pos", "Data.abs_mainHeight_add_remainder_le",
                COMMON + "retained_selector"},
 }
 DIRS = ("Zeta23/Step4Compression", "Zeta23Arithmetic/Research/Step4Compression")
@@ -101,7 +102,7 @@ def run(stage, out, name, command):
     return log
 
 
-def compile_and_compare(stage, out):
+def build_module(stage, out, target):
     profile = direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
     # Match the successful R23 compact replay's per-module elaboration. The
     # compact Lake file has narrower globs for Zeta23 than the source tree.
@@ -125,7 +126,12 @@ def compile_and_compare(stage, out):
             run(stage, out, "retained-" + module, ["lake", "build", module])
         built.add(module)
 
-    build(S3 + "Terminal")
+    build(target)
+
+
+def compile_and_compare(stage, out):
+    build_module(stage, out, S3 + "Terminal")
+    profile = direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
     path = FMOD.replace(".", "/") + ".lean"
     obj = stage / ".lake/build/lib/lean" / Path(path).with_suffix(".olean")
     obj.parent.mkdir(parents=True, exist_ok=True)
@@ -204,6 +210,29 @@ def audit_graph(path):
 def closure(stage, out):
     objects = out / "objects"
     objects.mkdir(exist_ok=True)
+    # Use the same compiled, endpoint-sized closure traversal exercised by
+    # the December native receipts. A renamed closed RH proof is ineligible.
+    run(stage, out, "auditcore-build", ["lake", "build", "Zeta23.OPICANativeTerminal.AuditCore"])
+    guard = out / "S3EndpointCut.lean"
+    guard.write_text(f"""import {S3}Terminal
+import Zeta23.OPICANativeTerminal.AuditCore
+open Lean Elab Command
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+run_cmd do
+  let target := `{TERMINAL}
+  let stock := mkConst `RiemannHypothesis
+  let env := (← getEnv).setExporting false
+  let deps ← liftTermElabM (OPICANativeTerminalAudit.closure target)
+  for n in deps do
+    if n != target then
+      let some c := env.find? n | throwError "missing declaration {{n}}"
+      let isRH ← liftTermElabM (Meta.withNewMCtxDepth (Meta.isDefEq c.type stock))
+      if isRH then throwError "pre-existing unconditional RH used via {{n}}"
+  logInfo m!"S3_RH_ENDPOINT_CUT_PASS {{deps.size}}"
+""")
+    log = run(stage, out, "s3-preexisting-endpoint-cut", ["lake", "env", "lean", "--tstack=400000", str(guard)])
+    require(log.read_text().count("S3_RH_ENDPOINT_CUT_PASS") == 1, "endpoint dependency cut incomplete")
     exporter = HERE / "Step4Closure.lean"
     run(stage, out, "exporter-build", ["lake", "env", "lean", f"--root={HERE}",
         "-o", str(objects / "Step4Closure.olean"), str(exporter)])

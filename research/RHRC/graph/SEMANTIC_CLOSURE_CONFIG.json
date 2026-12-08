@@ -1785,8 +1785,10 @@
     "Zeta23.RHReference.NativeDirect.GeneralizedLiteralRateTransfer": "MASTER_PAPER_GENERALIZED_SUPPORT",
     "Zeta23.RHReference.NativeDirect.GeneralizedRateTransfer": "MASTER_PAPER_GENERALIZED_SUPPORT",
     "Zeta23.RHReference.NativeDirect.GeneralizedWindowSupply": "MASTER_PAPER_GENERALIZED_SUPPORT",
+    "Zeta23Arithmetic.Research.Step4Compression.S3.ComparisonFormsOfRowPos": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.S3.DirectFamilyTarget": "STEP4_OPEN_TARGET_DEFINITION",
     "Zeta23Arithmetic.Research.Step4Compression.S3.IndependentSupplier": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S3.LongFormsOfRowPos": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.S3.Terminal": "STEP4_ATTRIBUTED_CANDIDATE"
   },
   "reachable_module_roles": {
