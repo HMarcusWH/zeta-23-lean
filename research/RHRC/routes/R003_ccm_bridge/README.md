@@ -1,6 +1,8 @@
-# R003 CCM bridge — active route
+# R003 CCM bridge
 
-> **RH remains OPEN.**
+The route, obligations and PR numbers below describe the R003 research checkpoint.
+The [current state](../../../../docs/CURRENT_STATE.md) and [verification index](../../../../verification/README.md)
+identify the later checked endpoints and pending manual admission.
 
 ## Current authority and route
 
