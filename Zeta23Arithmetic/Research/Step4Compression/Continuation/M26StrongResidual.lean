@@ -172,7 +172,8 @@ theorem m26_parameter_tolerance_of_balanced (selector : SignedSelector)
     calc
       primeError P.d P.N₀ x ≤ C*x^(-1/2+s)+exp (-((10^6:ℝ)*log x)) :=
         m26_signed_cancel _ _ _ _ _ hfirst hw
-      _ ≤ C*x^(-1/2+s)+x^(-1/2+s) := add_le_add_left htail _
+      _ ≤ C*x^(-1/2+s)+x^(-1/2+s) :=
+        add_le_add (le_refl (C*x^(-1/2+s))) htail
       _ = (C+1)*x^(-1/2+s) := by ring
   exact hpoint.trans (hB x hxB).le
 
