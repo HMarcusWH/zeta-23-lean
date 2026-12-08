@@ -82,6 +82,36 @@ theorem deterministic_quadratic_selector {R S : ℝ → ℝ}
   exact combine_tails (by linarith) (by norm_num : (0:ℝ)≤1) hCD hA
     (by simpa using hv) (by simpa using hw)
 
+private theorem abs_residual_of_two_sides {v w A b : ℝ} (hp : v - A*w ≤ b)
+    (hn : -v - A*(-w) ≤ b) : |v - A*w| ≤ b := by
+  rw [mul_neg] at hn
+  exact abs_le.mpr ⟨by linarith only [hn], hp⟩
+
+/-- At the single time 24T the absolute residual is small simultaneously
+for all admissible coefficients. -/
+theorem deterministic_linear_selector_abs {R S : ℝ → ℝ}
+    (hr : EighthPowerTail R) (hs : EighthPowerTail S) :
+    ∀ᶠ T : ℝ in atTop, 24*T ∈ Icc T (T^2) ∧ ∀ A ∈ Icc 0 (exp T),
+      |R (exp (24*T)) - A*S (exp (24*T))| ≤ exp (-T) := by
+  have neg_tail {f : ℝ → ℝ} (h : EighthPowerTail f) : EighthPowerTail (fun x => -f x) := by
+    simpa only [EighthPowerTail, abs_neg] using h
+  filter_upwards [deterministic_linear_selector hr hs,
+    deterministic_linear_selector (neg_tail hr) (neg_tail hs)] with T hp hn
+  exact ⟨hp.1, fun A hA => abs_residual_of_two_sides (hp.2 A hA) (hn.2 A hA)⟩
+
+/-- At the single time T² the stretched-exponential tails control the
+absolute residual simultaneously for all admissible coefficients. -/
+theorem deterministic_quadratic_selector_abs {R S : ℝ → ℝ}
+    (hr : StretchedExponentialTail R) (hs : StretchedExponentialTail S) :
+    ∀ᶠ T : ℝ in atTop, T^2 ∈ Icc T (T^2) ∧ ∀ A ∈ Icc 0 (exp T),
+      |R (exp (T^2)) - A*S (exp (T^2))| ≤ exp (-T) := by
+  have neg_tail {f : ℝ → ℝ} (h : StretchedExponentialTail f) :
+      StretchedExponentialTail (fun x => -f x) := by
+    simpa only [StretchedExponentialTail, abs_neg] using h
+  filter_upwards [deterministic_quadratic_selector hr hs,
+    deterministic_quadratic_selector (neg_tail hr) (neg_tail hs)] with T hp hn
+  exact ⟨hp.1, fun A hA => abs_residual_of_two_sides (hp.2 A hA) (hn.2 A hA)⟩
+
 /-- A signed second-scale choice for just this pair of functions. -/
 def FixedPairWindow (R S : ℝ → ℝ) : Prop :=
   ∀ᶠ T : ℝ in atTop, ∀ A ∈ Icc 0 (exp T),

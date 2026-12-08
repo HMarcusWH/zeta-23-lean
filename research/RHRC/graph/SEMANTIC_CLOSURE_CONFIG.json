@@ -1810,7 +1810,9 @@
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ServedFixture": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ServedObstruction": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48UnmarkedScale": "STEP4_ATTRIBUTED_CANDIDATE",
-    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.IndependentSupplier": "STEP4_ATTRIBUTED_CANDIDATE"
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.IndependentSupplier": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23.Step4Compression.Analytic.Perron.FiniteAbel": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ProjectedRank": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",

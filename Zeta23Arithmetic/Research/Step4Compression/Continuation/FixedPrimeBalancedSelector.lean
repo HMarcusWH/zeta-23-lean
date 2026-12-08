@@ -28,11 +28,16 @@ theorem m50_restricted_of_stretched_exponential
   restricted_of_fixed_pair_windows fun P =>
     fixed_pair_window_of_stretched_exponential (h P).1 (h P).2
 
+theorem m50_restricted_of_eighth_power
+    (h : ∀ P : Parameters, EighthPowerTail (primeError P.d P.N₀) ∧
+      EighthPowerTail (primeError P.d 1)) : M50RestrictedSelector :=
+  restricted_of_fixed_pair_windows fun P =>
+    fixed_pair_window_of_eighth_power (h P).1 (h P).2
+
 theorem m50_schedule_of_eighth_power
     (h : ∀ P : Parameters, EighthPowerTail (primeError P.d P.N₀) ∧
       EighthPowerTail (primeError P.d 1)) : M50SelectorSchedule :=
-  m50_schedule_of_restricted (restricted_of_fixed_pair_windows fun P =>
-    fixed_pair_window_of_eighth_power (h P).1 (h P).2)
+  m50_schedule_of_restricted (m50_restricted_of_eighth_power h)
 
 /-- The arithmetic selector alone eliminates the second-scale coefficient in an
 eventual parameter balance. The exponent gap absorbs its fixed amplitude. -/

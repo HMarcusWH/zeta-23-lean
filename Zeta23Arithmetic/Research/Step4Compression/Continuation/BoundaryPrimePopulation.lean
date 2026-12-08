@@ -1,4 +1,5 @@
 import Zeta23.Step4Compression.Analytic.Perron.BoundaryResidues
+import Zeta23.Step4Compression.Analytic.Perron.FiniteAbel
 import Zeta23.Step4Compression.Analytic.Perron.ResidueSummability
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.FixedPrimePopulation
 import Zeta23.Step4Compression.Weighted.CompleteWindow
@@ -25,6 +26,16 @@ theorem primeError_centered_kernel (d M : ℕ) [Fact d.Prime] [NeZero M]
   unfold primeError lambdaSum
   simp only [pow_zero, pow_one, mul_one, div_one]
   rw [smoothed_kernel_sum (lambdaClass d M) x hx]
+
+/-- The arithmetic error in partial-sum coordinates, with the original
+logarithmic derivative and logarithm subtracted at the same cutoff. -/
+theorem primeError_centered_integral (d M : ℕ) [Fact d.Prime] [NeZero M]
+    (x : ℝ) (hx : 1 ≤ x) :
+    primeError d M x =
+      (∫ t in (1 : ℝ)..x, (∑ k ∈ Finset.Icc 1 ⌊t⌋₊, lambdaClass d M k) / t ^ 2)
+        - x.log / M.totient - (logDerivMean d M 1).re := by
+  rw [primeError_centered_kernel d M x (zero_lt_one.trans_le hx),
+      finite_abel_perron (lambdaClass d M) hx]
 
 /-- Each residue uses the signed logarithmic-derivative multiplicity divided
 by the two Perron denominators. A bound on the shifted line at 1/16 and the
