@@ -1389,7 +1389,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M48_ARCHIVE_ACTUAL_PREFIX_CONDITIONAL_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ActualPrefix.lean":
-                "f724566c155cdf584c934ba191efc997efbc92e0",
+                "2af2a15b16d81234e5446d9d85ee33d7ef6c1262",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean":
@@ -3847,6 +3847,7 @@ LITERAL_PREIMAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuati
 LITERAL_PREIMAGE_BLOB = "ab7e1ce8ba9bffbf27c5837a88b2e2bc8eb00405"
 
 REPAIR_PREFLIGHTS = {
+    "continuation-m48-actual-prefix": ("Continuation/M48ActualPrefix.lean",),
     "continuation-m48-m49-tagged-handoff": ("Continuation/M49FixedCompletion.lean",),
     "continuation-m49-fixed-height": ("Continuation/M49FixedCompletion.lean", "Continuation/M49HeightReceipts.lean"),
     "continuation-m49-remaining-receivers-attributed": ("Continuation/M49QuotientReceipt.lean",),

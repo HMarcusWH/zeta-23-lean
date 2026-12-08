@@ -28,7 +28,7 @@ theorem m48_strong_prefix_of_normalization (D : Data P)
     norm_num at hh
     linarith
   have h5 : 5*(D.b^4)⁻¹ ≤ (1/2:ℝ) := by
-    rw [mul_inv_eq_div]
+    rw [← div_eq_mul_inv]
     exact (div_le_iff₀ (by positivity)).mpr (by linarith)
   have hdim := D.m47_actual_row_rank_candidate
   have hc2 : (finrank ℂ D.Column:ℝ) ≤ 2*D.rowDim := by

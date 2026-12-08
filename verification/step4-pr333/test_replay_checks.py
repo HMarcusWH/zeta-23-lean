@@ -678,6 +678,7 @@ def test_round19_repair_bindings(directory):
         "M49QuotientReceipt.lean": ("160301889920adffc47bfa6f3bcf861c9742967f", 1),
         "M26StrongResidual.lean": ("622cf4d75026d18241279e8eeee6946145d0c228", 4),
         "M24AttributedShortNormalization.lean": ("dca2d9e3bfb50b01266852e2562c8dfc00f9c47d", 3),
+        "M48ActualPrefix.lean": ("2af2a15b16d81234e5446d9d85ee33d7ef6c1262", 1),
     }
     repo = directory.resolve().parent.parent
 
@@ -708,10 +709,11 @@ def test_round19_repair_bindings(directory):
         ("continuation-m49-remaining-receivers-attributed", "M49QuotientReceipt"),
         ("continuation-intake-core", "M26StrongResidual"),
         ("continuation-intake-attributed", "M24AttributedShortNormalization"),
+        ("continuation-m48-actual-prefix", "M48ActualPrefix"),
     ):
         require("Continuation/" + name + ".lean" in REPAIR_PREFLIGHTS[scope],
                 f"Round 19 missing repair preflight: {name}")
-    return 2 * len(expected) + 2 + 7
+    return 2 * len(expected) + 2 + 8
 
 
 def test_round20_literal_preimage(directory):
