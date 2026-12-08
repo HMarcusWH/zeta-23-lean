@@ -40,7 +40,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:README.md",
-      "heading_count": 14,
+      "heading_count": 12,
       "path": "README.md",
       "route_mentions": []
     },
@@ -140,8 +140,18 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/CURRENT_STATE.md",
-      "heading_count": 17,
+      "heading_count": 18,
       "path": "docs/CURRENT_STATE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:docs/DOCUMENTATION_AUDIT_2026-12-05.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/DOCUMENTATION_AUDIT_2026-12-05.md",
+      "heading_count": 5,
+      "path": "docs/DOCUMENTATION_AUDIT_2026-12-05.md",
       "route_mentions": []
     },
     {
@@ -208,7 +218,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/REPRODUCIBILITY.md",
-      "heading_count": 21,
+      "heading_count": 22,
       "path": "docs/REPRODUCIBILITY.md",
       "route_mentions": []
     },
@@ -228,7 +238,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/RESULTS_AND_FORMALIZATION.md",
-      "heading_count": 59,
+      "heading_count": 61,
       "path": "docs/RESULTS_AND_FORMALIZATION.md",
       "route_mentions": []
     },
@@ -324,11 +334,111 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/README.md",
+      "heading_count": 2,
+      "path": "papers/2026-12-04/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/RELEASE_PROOFREAD.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/RELEASE_PROOFREAD.md",
+      "heading_count": 4,
+      "path": "papers/2026-12-04/RELEASE_PROOFREAD.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md",
+      "heading_count": 7,
+      "path": "papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md",
+      "heading_count": 7,
+      "path": "papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Canonical_Weil_Release_Proofread.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Canonical_Weil_Release_Proofread.md",
+      "heading_count": 4,
+      "path": "papers/2026-12-04/master/Canonical_Weil_Release_Proofread.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Publication_Link_Audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Publication_Link_Audit.md",
+      "heading_count": 1,
+      "path": "papers/2026-12-04/master/Publication_Link_Audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Publication_Readiness.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Publication_Readiness.md",
+      "heading_count": 6,
+      "path": "papers/2026-12-04/master/Publication_Readiness.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/README.md",
+      "heading_count": 3,
+      "path": "papers/2026-12-04/master/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/REPRODUCE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/REPRODUCE.md",
+      "heading_count": 1,
+      "path": "papers/2026-12-04/master/REPRODUCE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/companion-download/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/companion-download/README.md",
+      "heading_count": 1,
+      "path": "papers/2026-12-04/master/companion-download/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:papers/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:papers/README.md",
-      "heading_count": 8,
+      "heading_count": 13,
       "path": "papers/README.md",
       "route_mentions": []
     },
@@ -522,7 +632,7 @@
       "document_role": "LIVING_VALIDATION_PROTOCOL",
       "file_class": "LIVING_SSOT",
       "file_id": "rh:file:research/RHRC/VALIDATION_PROTOCOL.md",
-      "heading_count": 42,
+      "heading_count": 43,
       "path": "research/RHRC/VALIDATION_PROTOCOL.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -4145,6 +4255,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:research/RHRC/integration/opica_round6/evidence/step4-harmonic-recovery-2026-11-19/DELAYED_GAIN.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6836,6 +6956,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:verification/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/README.md",
+      "heading_count": 1,
+      "path": "verification/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:verification/compact-window/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6893,9 +7023,69 @@
       "heading_count": 3,
       "path": "verification/opica-strict-step4/README.md",
       "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/CONTINUATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/CONTINUATION.md",
+      "heading_count": 21,
+      "path": "verification/step4-pr333/CONTINUATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/README.md",
+      "route_mentions": []
     }
   ],
-  "entry_count": 667,
+  "entry_count": 686,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",
