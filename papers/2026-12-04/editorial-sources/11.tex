@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,geometry,fancyhdr}
+\geometry{paperwidth=612.000bp,paperheight=792.000bp,left=27mm,right=27mm,top=26mm,bottom=25mm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\definecolor{ink}{HTML}{20495A}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily Editorial corrections}\fancyfoot[R]{\small\sffamily C\thepage}
+\begin{document}
+{\small\sffamily\color{ink}4 DECEMBER 2026}\par\vspace{3pt}
+{\huge\bfseries Corrections}\par\vspace{2pt}
+{\large\itshape One-Coefficient Cross-Parity Rigidity and Resolvent Source Coupling in the Finite Weil--CCM Hierarchy}\par
+\vspace{4pt}\hrule\vspace{4pt}
+\subsection*{Page 9. The coefficient in Lemma 4.1}
+Here is the calculation of $B_N$ in (36). Put $K=N+1$ and $s_j=\sum_{n=-N}^{N}n^j$. Equations (27)--(28) imply that $D_Kc_+$ and $g_K$ agree at the outer coordinates, since every predecessor vector vanishes there. Equation (32) and evenness therefore give
+\[
+ (c_+)_{K}=(c_+)_{-K}=h,\qquad h=K^2-\eta_K .
+\]
+On the old grid write $(c_+)_n=A_N+B_N n^2$. The two even boundary equations become
+\[
+ s_0A_N+s_2B_N=-2h,\qquad s_2A_N+s_4B_N=-2K^2h .
+\]
+The vectors $1$ and $n^2$ are linearly independent on this grid for $N\ge1$, hence $s_4-s_2^2/s_0>0$. Eliminating $A_N$, then substituting (29)--(31), gives
+\[
+ B_N=\frac{-2h(K^2-s_2/s_0)}{s_4-s_2^2/s_0}=-\frac{6}{2N-1}.
+\]
+Multiplication by $n$ now gives (36).
+
+\end{document}
