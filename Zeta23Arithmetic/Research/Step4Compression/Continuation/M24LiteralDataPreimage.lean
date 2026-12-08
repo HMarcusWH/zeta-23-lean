@@ -38,7 +38,9 @@ lemma Data.m24_literal_preimage_candidate {P} (D : Data P) :
   erw [(?_ : Representation.asAlgebraHom _ _ = (principalRep ..).asAlgebraHom D.e₀), Shape.r,
     card_rowIndex, ← Nat.card_congr (.piCurry _)] at h
   · obtain ⟨hd,hdc,hpre⟩ := h D.finrank_rows_le_mass hcols
-    refine ⟨by exact_mod_cast hd,by simpa [← hcol,filling] using hdc,?_⟩
+    refine ⟨by exact_mod_cast hd, ?_, ?_⟩
+    · rw [hcol]
+      exact hdc
     intro F
     obtain ⟨s,hs⟩ := hpre F
     let B := ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
@@ -55,12 +57,8 @@ lemma Data.m24_literal_preimage_candidate {P} (D : Data P) :
     have hcomap : F.comap (D.goodProjTranslate (Sigma.uncurry s) ∘ₗ D.poincare)=
         (F.comap B).comap D.columnCoords.toLinearMap := by
       rw [hb]
-      ext x
-      simp only [Submodule.mem_comap,LinearMap.smul_apply,LinearMap.comp_apply]
-      constructor
-      · intro hx
-        simpa [smul_smul,hκ] using F.smul_mem κ⁻¹ hx
-      · exact F.smul_mem κ
+      exact (Submodule.comap_smul _ F κ hκ).trans
+        (Submodule.comap_comp D.columnCoords.toLinearMap B F)
     have hdim : finrank ℂ (F.comap (D.goodProjTranslate (Sigma.uncurry s) ∘ₗ D.poincare))=
       finrank ℂ (F.comap B) := by
       rw [hcomap]

@@ -677,7 +677,7 @@ def test_round19_repair_bindings(directory):
         "M49HeightReceipts.lean": ("cc90a6e835b08acf2e19116155cd63c0cdc56c9d", 1),
         "M49QuotientReceipt.lean": ("160301889920adffc47bfa6f3bcf861c9742967f", 1),
         "M26StrongResidual.lean": ("622cf4d75026d18241279e8eeee6946145d0c228", 4),
-        "M24AttributedShortNormalization.lean": ("9e545c484f2e7f95df02793f3c0759d0ee6601a1", 3),
+        "M24AttributedShortNormalization.lean": ("9cb2a39b56bd4fda47abfc2524eb5aa321071dde", 3),
     }
     repo = directory.resolve().parent.parent
 
@@ -719,7 +719,7 @@ def test_round20_literal_preimage(directory):
     path = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24LiteralDataPreimage.lean"
     data = (repo / path).read_bytes()
     digest = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
-    require(LITERAL_PREIMAGE_SOURCE == path and LITERAL_PREIMAGE_BLOB == "63a2112c1aaf385c6e966166efd687c8da4bc610",
+    require(LITERAL_PREIMAGE_SOURCE == path and LITERAL_PREIMAGE_BLOB == "ab7e1ce8ba9bffbf27c5837a88b2e2bc8eb00405",
             "Round 20 literal preimage binding differs")
     require(digest == LITERAL_PREIMAGE_BLOB, "Round 20 reviewed literal preimage differs")
     require("Continuation/M24LiteralDataPreimage.lean" in REPAIR_PREFLIGHTS["continuation-intake-core"],

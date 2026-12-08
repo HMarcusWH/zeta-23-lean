@@ -41,14 +41,6 @@ private lemma m24_attributed_short_norm {P} (D : Data P) (q : ℚ) (q0 : 0 < q)
         simp [sub_mul, -mem_filter, -union_singleton]
         grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)
 
-/-- Move the scalar through the linear map before testing membership.
-The target set need not be closed under complex scalar multiplication. -/
-private lemma m24_scaled_image_mem {V W : Type*} [AddCommMonoid V] [Module ℂ V]
-    [AddCommMonoid W] [Module ℂ W] (f : V →ₗ[ℂ] W) (a : ℂ) (x : V) (S : Set W)
-    (h : a • f x ∈ S) : f (a • x) ∈ S := by
-  rw [f.map_smul]
-  exact h
-
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
@@ -75,8 +67,7 @@ private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
       refine hK.comap (D.ramifiedColumns.subtype.restrictScalars embValRing) le_rfl ?_
       intro φ _ hφ
       change D.Θ ϑ ((q : ℂ) • D.projectedPoincare s φ) ∈ integralForms ι
-      apply m24_scaled_image_mem (D.Θ ϑ) (q : ℂ) (D.projectedPoincare s φ)
-        (integralForms ι : Set _)
+      rw [(D.Θ ϑ).map_smul]
       refine goodProjTranslate_mem_integralForms (D := D) (ϑ := ϑ)
         (a := (q : ℂ)) (z := D.poincare (D.scaledInclusion φ)) ι ?_ s
       intro g
