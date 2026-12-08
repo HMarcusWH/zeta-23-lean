@@ -677,7 +677,7 @@ def test_round19_repair_bindings(directory):
         "M49HeightReceipts.lean": ("cc90a6e835b08acf2e19116155cd63c0cdc56c9d", 1),
         "M49QuotientReceipt.lean": ("160301889920adffc47bfa6f3bcf861c9742967f", 1),
         "M26StrongResidual.lean": ("622cf4d75026d18241279e8eeee6946145d0c228", 4),
-        "M24AttributedShortNormalization.lean": ("9cb2a39b56bd4fda47abfc2524eb5aa321071dde", 3),
+        "M24AttributedShortNormalization.lean": ("dca2d9e3bfb50b01266852e2562c8dfc00f9c47d", 3),
     }
     repo = directory.resolve().parent.parent
 

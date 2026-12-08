@@ -76,10 +76,10 @@ private lemma m24_attributed_short_index {P} (D : Data P) (q : ℚ)
     have hspan (i : Fin n) :
         y i ∈ span embValRing (Set.image2 (f ·) (↑t : Set D.G)
           (↑M : Set D.ramifiedColumns) ∪ (↑N' : Set D.rows)) := by
-      rcases h i with ⟨s, hs, φ, hφ, rfl⟩
+      rcases h i with ⟨s, hs, φ, hφ, he⟩
       apply subset_span
       left
-      refine ⟨s, hs, φ, ?_, rfl⟩
+      refine ⟨s, hs, φ, ?_, he⟩
       change (φ : D.Column) ∈ integralColumns
       exact hφ l
     obtain ⟨u, hdet, hu⟩ := IndexDvd.sup (f := f) (N' := N') hcomap t n y hspan

@@ -47,6 +47,8 @@ jobs:
         run: python3 -B verification/step4-pr333/qualify_shared.py stock "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
       - name: Export proof dependencies and check permitted inputs
         run: python3 -B verification/step4-pr333/qualify_shared.py closure "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
+      - name: Replay the frozen theorem challenges with Nanoda and the Lean kernel
+        run: python3 -B verification/step4-pr333/qualify_shared_alternate.py "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
       - name: Preserve receipts and diagnostic logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
