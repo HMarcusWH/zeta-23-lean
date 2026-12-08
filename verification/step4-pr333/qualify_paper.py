@@ -1,0 +1,189 @@
+"""Compile the paper implementations on the compact epoch and compare their frozen endpoints."""
+import argparse
+import json
+import os
+import tempfile
+from pathlib import Path
+
+from closure_successor import AXIOMS, sha256
+from intake_successor import MARKER, challenge
+from m36_policy import parse_axiom_report, require
+from qualify_shared import CONT, source, toolchain
+from qualify_shared_alternate import check_markers, export_module
+from replay_successor import tracked_inventory
+from s3_direct import REPO, build_module, git, identity, run, save
+
+BASE = "50e1693bdd74938fe67e0b6c1bdd3ab36caad7cf"
+S34 = "Zeta23Arithmetic.Research.Step4Compression.S34Plus."
+GWIN = "Zeta23.Step4Compression.Analytic.GWIN."
+PERRON = "Zeta23.Step4Compression.Analytic.Perron."
+WEIGHT = "Zeta23.Step4Compression.Weighted."
+# Each group runs in its own clean stage. Supporting lemmas have their own
+# axiom reports. Frozen interfaces additionally have separate kernel exports.
+MODULES = {
+    "long": {S34+"IndependentSupplier": ["long_forms_five_halves_via_trace", "long_forms_independent"]},
+    "selector": {
+        GWIN+"FixedPrimeTail": ["deterministic_linear_selector", "deterministic_quadratic_selector"],
+        CONT+"FixedPrimeBalancedSelector": ["m50_restricted_of_stretched_exponential",
+            "m50_schedule_of_eighth_power", "balanced_good_iff_pointwise_window_good",
+            "parameter_upper_of_fixed_pair_window", "countRich_balanced_windows_of_eighth_power"],
+        CONT+"M51M50Handoff": ["m51_restricted_selector_candidate"]},
+    "prime": {
+        PERRON+"ResidueSummability": ["summable_smoothed_residue_of_unit_count",
+                                     "summable_norm_residue_of_cardinality_count"],
+        PERRON+"BoundaryResidues": ["smoothed_kernel_sum", "boundary_bound_of_residues",
+                                    "eighth_bound_of_centered_formula"],
+        CONT+"BoundaryPrimePopulation": ["primeError_centered_kernel", "primeError_eighth_of_shifted_formula",
+                                         "primeError_eighth_of_counted_formula", "good_of_eighth_bound",
+                                         "populations_of_eighth_bound"],
+        CONT+"AttributedPrimePopulation": ["tolerance_of_attributed_prime_estimate",
+                                           "population_via_attributed_prime_estimate"]},
+    "normalization": {
+        CONT+"M48ServedObstruction": ["Data.collisionSum_ge_first_top_term", "Data.logB_pow_fifty_le_m",
+            "m48_served_example", "m48_served_unmarked_expense", "m48_served_example_requires_retained_branch"],
+        CONT+"M48ServedFixture": ["trial_division_certificates", "residue_certificates"],
+        CONT+"M48UnmarkedScale": ["Data.zero_index_of_unmarked_scale",
+            "Data.unmarkedScaleExponent_ramified_add_one_le"],
+        CONT+"M48HybridNormalization": ["Data.exists_hybrid_rational_scale", "exists_m48_hybrid_normalization",
+                                         "exists_m48_hybrid_normalization_sharp", "m50_tagged_supply_of_m48_hybrid"]},
+}
+# Expressions below use only definitions in the independently recorded base.
+# Validate those files before using them on either side of the comparison.
+FROZEN = {
+    "long": [("long_forms_independent", S34+"long_forms_independent", S34+"long_forms_independent_target",
+              [S34+"Targets"])],
+    "selector": [("restricted_selector", CONT+"m51_restricted_selector_candidate", CONT+"M50RestrictedSelector",
+                  [CONT+"M50RestrictedSelectorData"])],
+    "prime": [("fixed_prime_population", CONT+"population_via_attributed_prime_estimate",
+               f"{WEIGHT}S1.countRich_good_supplier_target ∧ {WEIGHT}S1.countRich_good_supplier_null_sequence_target ∧ "
+               f"{WEIGHT}S1.selected_prime_cofinal_supplier_target ∧ {WEIGHT}S2.selected_prime_pointwise_supplier_target",
+               [WEIGHT+"S1.Targets", WEIGHT+"S2.Targets"])],
+    "normalization": [("hybrid_supply", CONT+"m50_tagged_supply_of_m48_hybrid", CONT+"M50TaggedSupply",
+                       [CONT+"M50TaggedRatesData"])],
+}
+
+
+# The compact-stage auditor traverses theorem types, bodies and structural
+# recursors. These cuts distinguish the two fixed-prime paths on the same head.
+CUTS = {
+    "long": [(S34+"long_forms_independent",
+              [CONT+"trace_common_period", CONT+"m49_forward_height", "Data.s3_heightLe_volume_ratio_sq_of_row_pos"],
+              [CONT+"m49_exact_long_direct", "Data.integral_forms_long", "Data.m24_short_normalization_attributed"])],
+    "selector": [(CONT+"m50_restricted_of_stretched_exponential",
+                  [GWIN+"fixed_pair_window_of_stretched_exponential"], ["eventually_primeError_le_rpow"])],
+    "prime": [(CONT+"population_via_attributed_prime_estimate", ["eventually_primeError_le_rpow"], []),
+              (CONT+"primeError_eighth_of_shifted_formula", [PERRON+"boundary_bound_of_residues"],
+               ["eventually_primeError_le_rpow", "star_inequality"])],
+    "normalization": [(CONT+"m50_tagged_supply_of_m48_hybrid",
+                       [CONT+"exists_m48_hybrid_normalization", "Data.zero_index_of_unmarked_scale",
+                        CONT+"taggedSupply_iff_normalization_via_trace"], ["Data.m24_short_normalization_attributed"])],
+}
+
+
+def check_dependencies(stage, out, group, imports):
+    run(stage, out, "build-auditor", ["lake", "build", "Zeta23.OPICANativeTerminal.AuditCore"])
+    commands = []
+    for root, required, forbidden in CUTS[group]:
+        command = ["set_option maxHeartbeats 0 in", "set_option maxRecDepth 8192 in", "run_cmd do",
+                   f"  let deps ← liftTermElabM (OPICANativeTerminalAudit.closure `{root})"]
+        for name in required:
+            command.append(f'  unless deps.contains `{name} do throwError "expected dependency {name}"')
+        for name in forbidden:
+            command.append(f'  if deps.contains `{name} then throwError "excluded dependency {name}"')
+        command.append(f'  logInfo "PAPER_CHECKED_CLOSURE {root}"')
+        commands.append("\n".join(command))
+    probe = out / "Dependencies.lean"
+    probe.write_text("import Zeta23.OPICANativeTerminal.AuditCore\n" + imports +
+                     "open Lean Elab Command\n" + "\n".join(commands) + "\n")
+    log = run(stage, out, "dependency-cuts", ["lake", "env", "lean", "--tstack=400000", str(probe)])
+    output = log.read_text()
+    for root, _, _ in CUTS[group]:
+        require(output.count("PAPER_CHECKED_CLOSURE " + root) == 1, "incomplete dependency traversal")
+    return sha256(log)
+
+
+def qualify(group, stage, out):
+    out.mkdir(parents=True, exist_ok=True)
+    head = identity()
+    git("merge-base", "--is-ancestor", BASE, head["head"])
+    inventory = json.loads((out.parent / "s3-source.json").read_bytes())
+    require(inventory["head"] == head["head"] and inventory["sources"] == tracked_inventory(stage),
+            "staged source differs from the recorded head")
+    require(not any((stage / ".lake/build").rglob("*.olean")), "inherited project objects")
+    compiler = toolchain(stage, out)
+    groups = MODULES[group]
+    frozen = FROZEN[group]
+    for _, _, _, mods in frozen:
+        for module in mods:
+            path = source(module)
+            require((stage / path).read_bytes() == git("show", f"{BASE}:{path.as_posix()}"),
+                    f"frozen interface changed: {module}")
+    driver_mod = CONT+"PaperQualificationImports"
+    driver = stage / source(driver_mod)
+    require(not driver.exists(), "staging driver already exists")
+    driver.write_text("".join(f"import {m}\n" for m in sorted(groups)))
+    try:
+        build_module(stage, out, driver_mod)
+    finally:
+        driver.unlink()
+    roots = []
+    for module, names in groups.items():
+        path = source(module)
+        require((stage / path).read_bytes() == git("show", f'{head["head"]}:{path.as_posix()}'),
+                f"staged implementation differs: {module}")
+        for name in names:
+            prefix = module if module == CONT+"M48ServedFixture" else module.rsplit(".", 1)[0]
+            roots.append(name if "." in name else prefix+"."+name)
+    imports = "".join(f"import {m}\n" for m in sorted(groups))
+    probe = out / "PaperProofs.lean"
+    exact = "".join(f"def paper_target_{alias} : Prop := {typ}\n"
+                    f"example : paper_target_{alias} := @{root}\n" +
+                    challenge(root, "paper_target_"+alias) + "\n" for alias, root, typ, _ in frozen)
+    probe.write_text("import Lean\n"+imports+exact+"set_option pp.universes false\n" +
+                     "".join(f"#print axioms {n}\n" for n in roots))
+    log = run(stage, out, "exact-types-and-axioms", ["lake", "env", "lean", str(probe)]).read_text()
+    axioms = {n:parse_axiom_report(n, log) for n in roots}
+    require(log.count(MARKER) == len(frozen) and all(v is not None for v in axioms.values()),
+            "missing type comparison or impermissible axiom")
+    require(inventory["sources"] == tracked_inventory(stage), "source drift after compilation")
+    dependency_digest = check_dependencies(stage, out, group, imports)
+    save(out / "stock.json", {**head, "compiler":compiler, "baseline":BASE, "group":group,
+        "axioms":axioms, "dependency_cut_sha256":dependency_digest, "objects":{m:sha256(stage/".lake/build/lib/lean"/source(m).with_suffix(".olean"))
+                                    for m in groups}})
+    if not frozen:
+        return
+    prefix = run(stage,out,"lean-prefix",["lean","--print-prefix"]).read_text().strip()
+    os.environ["PATH"] = str(Path(prefix)/"bin")+os.pathsep+os.environ["PATH"]
+    os.environ["COMPARATOR_BWRAP"] = "/usr/bin/bwrap"
+    run(stage,out,"checker-preflight",["bash",str(REPO/"verification/opica-native-terminal/checker-preflight.sh"),
+                                      str(out/"checker-preflight")])
+    names = ["paper_checked_"+alias for alias, _, _, _ in frozen]
+    config = out/"comparator.json"
+    save(config, {"challenge_module":"PaperChallenge", "solution_module":"PaperSolution",
+                  "theorem_names":names, "permitted_axioms":sorted(AXIOMS), "enable_nanoda":True})
+    base_imports = {m for _, _, _, mods in frozen for m in mods}
+    exports = {}
+    with tempfile.TemporaryDirectory(prefix="paper-exports-",dir=stage.parent) as temp:
+        work = Path(temp)
+        for mod in ("PaperChallenge","PaperSolution"):
+            reference = mod == "PaperChallenge"
+            # Only the independent comparator challenge may contain placeholders.
+            decls = [f"theorem {name} : {typ} := " + ("by sorry" if reference else "@"+root)
+                     for name, (_,root,typ,_) in zip(names,frozen,strict=True)]
+            exports[mod] = export_module(stage,out,work,mod,base_imports if reference else base_imports|set(groups),
+                                         decls,names)
+        log = run(stage,out,"compare",["lake","comparator","--config",str(config),
+                  "--challenge-from-export="+str(work/"PaperChallenge.ndjson"),
+                  "--solution-from-export="+str(work/"PaperSolution.ndjson")])
+        check_markers(log.read_text())
+    save(out/"alternate.json",{**head,"group":group,"exports":exports,"stock_sha256":sha256(out/"stock.json"),
+                               "nanoda_accepted":True,"lean_kernel_accepted":True})
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("group", choices=MODULES)
+    cli.add_argument("stage", type=Path)
+    cli.add_argument("out", type=Path)
+    args = cli.parse_args()
+    qualify(args.group,args.stage.resolve(),args.out.resolve())

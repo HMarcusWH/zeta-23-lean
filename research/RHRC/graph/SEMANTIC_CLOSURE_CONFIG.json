@@ -1799,7 +1799,18 @@
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.SharedCompletionSuppliers": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.TraceCompletionSuppliers": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.FixedPrimePopulation": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
-    "Zeta23Arithmetic.Research.Step4Compression.Continuation.TraceFixedPrimePopulation": "STEP4_ATTRIBUTED_CANDIDATE"
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.TraceFixedPrimePopulation": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23.Step4Compression.Analytic.GWIN.FixedPrimeTail": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Analytic.Perron.BoundaryResidues": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Analytic.Perron.ResidueSummability": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.AttributedPrimePopulation": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.BoundaryPrimePopulation": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.FixedPrimeBalancedSelector": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48HybridNormalization": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ServedFixture": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ServedObstruction": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48UnmarkedScale": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.IndependentSupplier": "STEP4_ATTRIBUTED_CANDIDATE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",
