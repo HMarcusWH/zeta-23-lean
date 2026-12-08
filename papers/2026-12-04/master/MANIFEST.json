@@ -1,0 +1,49 @@
+{
+  "archive_date": "2026-12-04",
+  "research_archive_commit": "fcd12ecdaef817b70d16bb48e705e84ed5751894",
+  "proof_source_commit": "4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af",
+  "prior_publication_source_sha256": "1b0ec83f0c0f987ace133ae8556be6d3642cfa7d6ce4a22e39d04ca3eb0ec71b",
+  "publication_scope": "Editorial/citation revision. No Lean source or proof-admission change.",
+  "files": [
+    {
+      "name": "Canonical_Weil_Journal.pdf",
+      "bytes": 791314,
+      "pages": 58,
+      "sha256": "42fdcce18dc69b22bf9f967e12e57717db3f094c07d26152254eb810a4c0a659",
+      "git_blob_sha1": "92875df63533b6537dce1842e31976f5e8eab4ba",
+      "storage": "direct PDF"
+    },
+    {
+      "name": "Canonical_Weil_Companion.pdf",
+      "bytes": 4789904,
+      "pages": 642,
+      "sha256": "d8ac7ed65568b0a90a03ee46a1b51e9c362f43e25b317305aaf0cd2ff23d39b1",
+      "git_blob_sha1": "57bdf3dddfcb8fa70283686195ee45f216b32c86",
+      "storage": "seven byte-exact segments under companion-download/ (assemble_companion.py)"
+    },
+    {
+      "name": "Canonical_Weil_Formal_Supplement.pdf",
+      "bytes": 247292,
+      "pages": 7,
+      "sha256": "2541cfa44b12abe49a47134da226a5f1885344bb26ee0c1001c15bde3805acb6",
+      "git_blob_sha1": "d4d3c4a28d236c07ec3ec00acee4d72d4b1250b8",
+      "storage": "direct PDF"
+    },
+    {
+      "name": "Canonical_Weil_Short_Version.pdf",
+      "bytes": 263784,
+      "pages": 5,
+      "sha256": "76fc5e6961c305ebe4537f957b2e26d9e0992d48c9f6eedfb4708eb597b3066e",
+      "git_blob_sha1": "71e295c8b908257854c0b9060281e4679fea4f98",
+      "storage": "direct PDF"
+    }
+  ],
+  "checks": {
+    "numbered_entries": 842,
+    "proof_locators": 99,
+    "cross_volume_named_links": 243,
+    "unresolved_cross_volume_links": 0,
+    "drive_links": 0,
+    "latex_warnings": "No undefined references or overfull boxes in core build."
+  }
+}
