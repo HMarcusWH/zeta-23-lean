@@ -1,16 +1,11 @@
 # The research programme: from a hypothetical zero to an independent contradiction
 
-**Historical programme account.** The November 21 snapshot did not establish
-RH; its independent Step 4 estimates remained open. The subsequent checked
-compact/Perron proof and integrated alternative source candidates are described
-in [current state](CURRENT_STATE.md). Manual project admission and independent
-human review remain OPEN. Supporting mathematics, conditional criteria,
-counterexamples and finite computations retain their own distinct roles.
+At the 21 November checkpoint the programme’s independent Step 4 estimates remained open. The [current state](CURRENT_STATE.md) records the later checks of the compact/Perron route and both native endpoints. The [4 December referee edition](../papers/2026-12-04/master/README.md) presents the spectral and displacement deductions. Manual admission and independent mathematical review remain open.
 
 This guide follows the mathematical source preserved in the
 [21 November 2026 historical snapshot](CURRENT_STATE.md#frozen-research-orientation--21-november-2026), including the later arithmetic
-frontier and Round 5/6 work. For individual claims, use the
-[results and formalization map](RESULTS_AND_FORMALIZATION.md). For another
+frontier and Round 5/6 work. For an individual paper, find its [latest edition](../papers/README.md#latest-editions) and use the
+[results and formalization map](RESULTS_AND_FORMALIZATION.md) for its claims. For another
 application, use the [component catalogue](REUSABLE_COMPONENTS.md),
 [worked examples](EXAMPLES.md) and [reproduction recipes](REPRODUCIBILITY.md).
 
