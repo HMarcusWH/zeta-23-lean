@@ -1789,7 +1789,8 @@
     "Zeta23Arithmetic.Research.Step4Compression.S3.DirectFamilyTarget": "STEP4_OPEN_TARGET_DEFINITION",
     "Zeta23Arithmetic.Research.Step4Compression.S3.IndependentSupplier": "STEP4_ATTRIBUTED_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.S3.LongFormsOfRowPos": "STEP4_ATTRIBUTED_CANDIDATE",
-    "Zeta23Arithmetic.Research.Step4Compression.S3.Terminal": "STEP4_ATTRIBUTED_CANDIDATE"
+    "Zeta23Arithmetic.Research.Step4Compression.S3.Terminal": "STEP4_ATTRIBUTED_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",
