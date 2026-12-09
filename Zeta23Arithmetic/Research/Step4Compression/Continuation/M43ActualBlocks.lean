@@ -61,7 +61,8 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
     obtain ⟨a,rfl⟩ := idx.surjective j
     rw [hv,idx.symm_apply_apply]
     exact m43_vector_eigen B A theta htheta a
-  refine ⟨{ coord := m43Coord basis
+  refine ⟨{
+    coord := m43Coord basis
     r := B.r
     d := m43Dim B
     m := B.m

@@ -120,7 +120,7 @@ RESEARCH_INTAKES = {
         "expected_blob": "5745aab12cca9ffc5ee4ff82127bc8f32b091590",
         "expected_provenance": "M43_ACTUAL_EIGENCOPY_BLOCKS_AND_LITERAL_S3_TARGET",
         "source_blobs": {
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean": "a626a719206100b28937d20960da8b7c463d4cec",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean": "c1fd414130967f71f74e15bd3e873ad05b7c78be",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43IsotypicJoin.lean": "5006b73ed5dddc68d6ea4fba732140871e35d2a2",
         },
         "retained_core_blobs": {
@@ -3847,6 +3847,7 @@ LITERAL_PREIMAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuati
 LITERAL_PREIMAGE_BLOB = "ab7e1ce8ba9bffbf27c5837a88b2e2bc8eb00405"
 
 REPAIR_PREFLIGHTS = {
+    "continuation-m43-actual-isotypic-attributed": ("Continuation/M43ActualBlocks.lean",),
     "continuation-m35-physical-blocks-receiver-attributed": ("Continuation/M35PhysicalBlocks.lean",),
     "continuation-m48-actual-prefix": ("Continuation/M48ActualPrefix.lean",),
     "continuation-m48-m49-tagged-handoff": ("Continuation/M49FixedCompletion.lean",),
