@@ -1,0 +1,35 @@
+{
+  "head": "45d4615d1cf6acb9beb13fc78ea413d591c3331a",
+  "files": [
+    {
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "theorems": 4,
+      "names": [
+        "exists_irredundant_integral_span_mod",
+        "exists_quotient_pivot_matrix",
+        "integral_span_recombination_matrix",
+        "exists_quotient_pivot_recombination_matrix"
+      ],
+      "statements_unchanged": true,
+      "stage_matches": true,
+      "sha256": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+      "theorems": 5,
+      "names": [
+        "norm_map_pow_eq_exp_price",
+        "integral_span_clearing_matrix_price",
+        "integral_span_clearing_matrix_pow_price",
+        "exists_quotient_pivot_matrix_pow_price",
+        "integral_span_recombination_matrix_price"
+      ],
+      "statements_unchanged": true,
+      "stage_matches": true,
+      "sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd"
+    }
+  ],
+  "total_theorems": 9,
+  "diff_check_pass": true,
+  "patch_sha256": "6b90218c70dabf10d68ab85631b484606be4816a071232247a8668ff566e69ac"
+}

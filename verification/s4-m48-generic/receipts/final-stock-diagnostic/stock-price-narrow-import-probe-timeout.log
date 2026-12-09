@@ -1,0 +1,9 @@
+{"probe":"narrow_imports","cpu":8,"timeout_seconds":60}
+    PID    PPID PSR %CPU   RSS     ELAPSED COMMAND
+      1       0   4  0.0  5976       01:00 codex
+      2       1   6  0.0  1964       01:00 bash
+      5       2   8  1.4  8896       01:00 python3
+      6       5   8  3.8 66116       01:00 lake
+     72       6   8 39.8 412812      00:53 lean
+     76       5   8  100  2524       00:00 ps
+{"probe": "narrow_imports", "cpu": 8, "seconds": 60.165, "returncode": 124, "user_seconds": 0.9221109999999999, "system_seconds": 1.759277, "maxrss_kib": 824684}

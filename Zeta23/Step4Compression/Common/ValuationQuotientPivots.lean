@@ -58,13 +58,14 @@ theorem exists_irredundant_integral_span_mod {K V Gamma I : Type*} [Field K]
         · apply Submodule.span_le.mpr
           rintro _ ⟨j, hj, rfl⟩
           by_cases hji : j = i
-          · simpa only [hji] using him
+          · subst j
+            exact him
           · exact Submodule.mem_sup_left (subset_span ⟨j, Finset.mem_erase.mpr ⟨hji, hj⟩, rfl⟩)
         · exact le_sup_right
-      · apply sup_le_sup (Submodule.span_mono ?_) le_rfl
-        apply Set.image_mono
-        intro j hj
-        exact Finset.mem_of_mem_erase hj
+      · exact sup_le_sup
+          (Submodule.span_mono (Set.image_mono (by
+            intro j hj
+            exact Finset.mem_of_mem_erase hj))) le_rfl
     obtain ⟨t, hts, hli, hmin, hteq⟩ := ih (s.erase i) (Finset.erase_ssubset hi)
     exact ⟨t, hts.trans (Finset.erase_subset _ _), hli, hmin, hteq.trans hspan.symm⟩
 
@@ -87,8 +88,9 @@ theorem exists_quotient_pivot_matrix {K V Gamma I : Type*} [Field K]
   refine ⟨t, fun i hi hn => hmin i hi (Submodule.mem_sup_right hn), hli, hmin, fun b hb => ?_⟩
   refine integral_span_clearing_matrix y N t b ?_ hb
   intro i
-  have hm : y i ∈ span O (y '' (Finset.univ : Set I)) ⊔ N :=
-    Submodule.mem_sup_left (subset_span ⟨i, Finset.mem_univ _, rfl⟩)
+  have hm : y i ∈ span O (y '' ((Finset.univ : Finset I) : Set I)) ⊔ N := by
+    apply Submodule.mem_sup_left
+    exact subset_span ⟨i, by simp, rfl⟩
   rw [← hspan, Set.image_eq_range] at hm
   exact hm
 
@@ -149,8 +151,9 @@ theorem exists_quotient_pivot_recombination_matrix {K V Gamma I : Type*} [Field 
   refine ⟨t, fun i hi hn => hmin i hi (Submodule.mem_sup_right hn), hli, hmin, fun B hB => ?_⟩
   refine integral_span_recombination_matrix y N t B ?_ hB
   intro i
-  have hm : y i ∈ span O (y '' (Finset.univ : Set I)) ⊔ N :=
-    Submodule.mem_sup_left (subset_span ⟨i, Finset.mem_univ _, rfl⟩)
+  have hm : y i ∈ span O (y '' ((Finset.univ : Finset I) : Set I)) ⊔ N := by
+    apply Submodule.mem_sup_left
+    exact subset_span ⟨i, by simp, rfl⟩
   rw [← hspan, Set.image_eq_range] at hm
   exact hm
 

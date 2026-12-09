@@ -1,5 +1,5 @@
 import Zeta23.Step4Compression.Common.ValuationQuotientPivots
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Normed.Field.Basic
 
 /-! Exact logarithmic prices for integral clearing matrices.
