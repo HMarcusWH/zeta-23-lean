@@ -47,6 +47,18 @@ jobs:
         run: python3 -B verification/step4-pr333/qualify_shared.py stock "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
       - name: Export proof dependencies and check permitted inputs
         run: python3 -B verification/step4-pr333/qualify_shared.py closure "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
+      - name: Provision alternate-kernel sandbox and check executables
+        run: |
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          test -x /usr/bin/bwrap
+          cd "$RUNNER_TEMP/stage"
+          prefix="$(lean --print-prefix)"
+          for tool in lean leanchecker leanexport; do
+            test -x "$prefix/bin/$tool" || { echo "Missing Lean executable: $prefix/bin/$tool"; exit 1; }
+          done
       - name: Replay the frozen theorem challenges with Nanoda and the Lean kernel
         run: python3 -B verification/step4-pr333/qualify_shared_alternate.py "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
       - name: Preserve receipts and diagnostic logs

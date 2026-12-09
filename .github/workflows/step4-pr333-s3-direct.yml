@@ -54,6 +54,18 @@ jobs:
       - id: stock
         name: Compile three exact declarations and compare independent types and axioms
         run: bash verification/step4-pr333/qualify_s3_direct.sh stock "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt"
+      - name: Provision alternate-kernel sandbox and check executables
+        run: |
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          test -x /usr/bin/bwrap
+          cd "$RUNNER_TEMP/stage"
+          prefix="$(lean --print-prefix)"
+          for tool in lean leanchecker leanexport; do
+            test -x "$prefix/bin/$tool" || { echo "Missing Lean executable: $prefix/bin/$tool"; exit 1; }
+          done
       - name: Replay exported proof with Nanoda and stock kernel
         run: bash verification/step4-pr333/qualify_s3_direct.sh alternate "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt"
       - name: Export and audit the actual transitive dependencies

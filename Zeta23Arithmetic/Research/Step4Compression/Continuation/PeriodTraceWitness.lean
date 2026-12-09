@@ -10,12 +10,13 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.PeriodTraceEstima
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion
 
 noncomputable section
-open Fintype Function Matrix MeasureTheory Real Space Submodule Data Parameters
+open Fintype Function Matrix MeasureTheory Real Space Submodule Data Parameters LinearMap
 open scoped BigOperators
 
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 variable {P : Parameters}
 
+set_option maxHeartbeats 16000000 in
 /-- Construct principal generators with one period at all places from the
 trace estimates and the retained grid coefficient identity. -/
 theorem trace_admissible_generators_span (D : Data P) :
