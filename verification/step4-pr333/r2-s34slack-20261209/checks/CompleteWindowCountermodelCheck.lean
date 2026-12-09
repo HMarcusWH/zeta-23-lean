@@ -1,0 +1,18 @@
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel
+import CompleteWindowCountermodelExpected
+
+open Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel
+
+example : S34SlackR2CountermodelExpected.EighthPowerTail := eighth_power_tail
+example : S34SlackR2CountermodelExpected.SignedSelector := signed_selector
+example : S34SlackR2CountermodelExpected.CofinalBalancedZeros := cofinal_balanced_zeros
+example : S34SlackR2CountermodelExpected.CompleteWindowFailure := complete_window_failure
+example : S34SlackR2CountermodelExpected.EventualCompleteWindowFailure := eventual_complete_window_failure
+example : S34SlackR2CountermodelExpected.BoundaryCompleteWindows := boundary_complete_windows
+
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel.eighth_power_tail
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel.signed_selector
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel.cofinal_balanced_zeros
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel.complete_window_failure
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel.eventual_complete_window_failure
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel.boundary_complete_windows

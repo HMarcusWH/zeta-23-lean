@@ -1,0 +1,67 @@
+{
+  "canonical_admission": false,
+  "new_paths": 70,
+  "new_rules": [
+    {
+      "file_class": "CI_WORKFLOW",
+      "id": "step4_r2_20261210_ci_workflow",
+      "pattern": "\\A(?:\\.github/workflows/step4\\-pr333\\-r2\\-composition\\.yml)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "DOCUMENTATION",
+      "id": "step4_r2_20261210_documentation",
+      "pattern": "\\A(?:verification/step4\\-pr333/r2\\-b051\\-b052/README\\.md|verification/step4\\-pr333/r2\\-integration\\-20261210/PROBES\\.md|verification/step4\\-pr333/r2\\-integration\\-20261210/README\\.md|verification/step4\\-pr333/r2\\-s34slack\\-20261209/ACTUAL_CLEARANCE_DERIVATION\\.md|verification/step4\\-pr333/r2\\-s34slack\\-20261209/COMPLETE_WINDOW_OBSTRUCTION\\.md)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "LEAN_SOURCE",
+      "id": "step4_r2_20261210_lean_source",
+      "pattern": "\\A(?:Zeta23/Step4Compression/Analytic/GWIN/FixedModulusDecay\\.lean|Zeta23/Step4Compression/Common/PhysicalIndexObstruction\\.lean|Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction\\.lean|Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction\\.lean|Zeta23/Step4Compression/Weighted/S2/EndpointResidueControl\\.lean|Zeta23/Step4Compression/Weighted/S2/ResidueQuantization\\.lean|Zeta23/Step4Compression/Weighted/S2/SelectedPrimeEndpoint\\.lean|Zeta23/Step4Compression/Weighted/S2/SelectedPrimeGrowthObstruction\\.lean|Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalIndexExamples\\.lean|Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalIndexTransfer\\.lean|Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedClearanceObstruction\\.lean|Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedClearanceScalar\\.lean|Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedDiagonalPrice\\.lean|Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualClearanceObstruction\\.lean|Zeta23Arithmetic/Research/Step4Compression/S34Slack/BalancedTolerance\\.lean|Zeta23Arithmetic/Research/Step4Compression/S34Slack/CompleteWindowCountermodel\\.lean|Zeta23Arithmetic/Research/Step4Compression/S4/UniversalClearanceSharpness\\.lean)\\Z",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "file_class": "REGISTRY",
+      "id": "step4_r2_20261210_registry",
+      "pattern": "\\A(?:verification/step4\\-pr333/r2\\-b051\\-b052/SUPPLEMENTAL_ROOTS\\.json|verification/step4\\-pr333/r2\\-gwin\\-20261209/IndependentDecayExpected\\.provenance\\.json|verification/step4\\-pr333/r2\\-integration\\-20261210/EVIDENCE_SOURCES\\.json|verification/step4\\-pr333/r2\\-integration\\-20261210/INPUTS\\.json|verification/step4\\-pr333/r2\\-integration\\-20261210/SOURCE_CLASSIFICATION\\.json|verification/step4\\-pr333/r2\\-integration\\-20261210/SUPPLEMENTAL_ROOTS\\.json|verification/step4\\-pr333/r2\\-s1\\-n2\\-20261209/Roots\\.json|verification/step4\\-pr333/r2\\-s34plus\\-20261209/R2SelectedRootFixtures\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "step4_r2_20261210_research_executable",
+      "pattern": "\\A(?:verification/step4\\-pr333/r2\\-b051\\-b052/controls\\.js|verification/step4\\-pr333/r2\\-b051\\-b052/controls\\.py|verification/step4\\-pr333/r2\\-integration\\-20261210/check_composition\\.py|verification/step4\\-pr333/r2\\-integration\\-20261210/generate_probes\\.py|verification/step4\\-pr333/r2\\-integration\\-20261210/qualify\\.py|verification/step4\\-pr333/r2\\-integration\\-20261210/test_composition\\.py|verification/step4\\-pr333/r2\\-integration\\-20261210/test_probes\\.py|verification/step4\\-pr333/r2\\-integration\\-20261210/test_qualify\\.py|verification/step4\\-pr333/r2\\-s1\\-n2\\-20261209/generate_probes\\.py|verification/step4\\-pr333/r2\\-s34plus\\-20261209/finite_controls\\.js|verification/step4\\-pr333/r2\\-s34slack\\-20261209/checks/check_actual_clearance_controls\\.js|verification/step4\\-pr333/r2\\-s34slack\\-20261209/checks/check_actual_clearance_controls\\.py|verification/step4\\-pr333/r2\\-s4/test_universal_clearance\\.py)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_FIXTURE",
+      "id": "step4_r2_20261210_research_fixture",
+      "pattern": "\\A(?:verification/step4\\-pr333/r2\\-b051\\-b052/expected/PhysicalIndexObstructionExpected\\.lean|verification/step4\\-pr333/r2\\-b051\\-b052/expected/PhysicalTransferExpected\\.lean|verification/step4\\-pr333/r2\\-gwin\\-20261209/IndependentDecayExpected\\.lean|verification/step4\\-pr333/r2\\-s1\\-n2\\-20261209/Expected\\.lean|verification/step4\\-pr333/r2\\-s3\\-20261209/expected/M47KernelRankExpected\\.lean|verification/step4\\-pr333/r2\\-s3\\-20261209/expected/RowPositiveExpected\\.lean|verification/step4\\-pr333/r2\\-s3\\-20261209/expected/StrongPhysicalBlocksExpected\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/R2SelectedCarrierExpected\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/R2SelectedDiagonalCheck\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/R2SelectedDiagonalExpected\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/R2SelectedScalarCheck\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/SelectedClearanceObstructionExpected\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/SelectedClearanceScalarExpected\\.lean|verification/step4\\-pr333/r2\\-s34plus\\-20261209/SelectedDiagonalPriceExpected\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/checks/ActualClearanceCheck\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/checks/BalancedToleranceCheck\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/checks/CompleteWindowCountermodelCheck\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/expected/ActualClearanceExpected\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/expected/ActualPivotDensityExpected\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/expected/BalancedToleranceExpected\\.lean|verification/step4\\-pr333/r2\\-s34slack\\-20261209/expected/CompleteWindowCountermodelExpected\\.lean|verification/step4\\-pr333/r2\\-s4/UniversalClearanceExpected\\.lean|verification/step4\\-pr333/s2\\-r2\\-20261209/ExpectedEndpoint\\.lean|verification/step4\\-pr333/s2\\-r2\\-20261209/ExpectedEndpointGeneric\\.lean|verification/step4\\-pr333/s2\\-r2\\-20261209/ExpectedGrowthObstruction\\.lean|verification/step4\\-pr333/s2\\-r2\\-20261209/ExpectedResidueQuantization\\.lean)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    }
+  ],
+  "old_roles_preserved": true,
+  "old_rules_preserved": true,
+  "production_module_count": 17,
+  "production_modules": [
+    "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+    "Zeta23.Step4Compression.Common.PhysicalIndexObstruction",
+    "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+    "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+    "Zeta23.Step4Compression.Weighted.S2.EndpointResidueControl",
+    "Zeta23.Step4Compression.Weighted.S2.ResidueQuantization",
+    "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeEndpoint",
+    "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeGrowthObstruction",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48PhysicalIndexExamples",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48PhysicalIndexTransfer",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedClearanceObstruction",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedClearanceScalar",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedDiagonalPrice",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClearanceObstruction",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Slack.BalancedTolerance",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Slack.CompleteWindowCountermodel",
+    "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalClearanceSharpness"
+  ],
+  "proof_acceptance": false,
+  "schema": "PR333_R2_SOURCE_CLASSIFICATION_V1",
+  "standalone_role": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+}
