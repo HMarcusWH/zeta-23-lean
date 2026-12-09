@@ -5,10 +5,12 @@ lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207,
 CrudeRows.lean:128–159 and 164–185 at pinned M39 head.
 These are invariant certificates, not calls to the old period-bound roots.
 They retain the primitive denominator, kernel-gauge and branching proofs.
-Uncompiled. In particular the named common-denominator metavariable follows
-exactly the original source's divisibility elaboration; it is not qualified.
+The common step denominator is explicit in M55ExplicitClearing. This
+adaptation is pending pinned replay; it retains the source integrality
+mechanisms and does not infer a failure of the original metavariable.
 -/
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M55UniversalEndTrace
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ExplicitClearing
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M54DualPriceCore
 import Zeta23Arithmetic.New.Exchange.CrudeRows
 
@@ -31,15 +33,14 @@ lemma m55_local_invariant_supply : ∃ N : ℕ, N ≠ 0 ∧
         ‖ιₚ ((N:ℂ)*D.endPairing v' v)‖ ≤ 1 :=
   D.endBranching.2.1.elim fun L ⟨B,C,_⟩ ↦ by
     choose a b c using boxes_endWeightData_le
-    use (∏ τ, (D.gProd ^ D.b₁ * D.N₁) ^ (D.m * (L τ).natAbs)) * (?ν ^ D.m) ^ 2,
+    use (∏ τ, (D.gProd ^ D.b₁ * D.N₁) ^ (D.m * (L τ).natAbs)) * (D.m55StepClearer ^ D.m) ^ 2,
       ?_, le_exp_of_log_le ?_, fun q k ↦
-      ⟨(fun z j g v ↦ weylGauge _ (D.endDetExp z j) g (((?ν : ℂ) • ·)^[j] v) ≤ 1),
+      ⟨(fun z j g v ↦ weylGauge _ (D.endDetExp z j) g (((D.m55StepClearer : ℂ) • ·)^[j] v) ≤ 1),
       ⟨k,fun _ _ _ j g h v ↦ .trans (by
         simpa [endKernel] using P.mem_raises_of_dvd (endDatum ..)
           (P.smul_vacuumDatum_mem_standardData norm_mul_gProd_pow_mem_modulus (by
-            simp [ite_mem]) q) embValRing.one_mem (by grw [card_prod, b, a, a]; use 1; exacts
-              [j.le, j, j]) g h ((_ : ℂ) • v))⟩,fun {g _ _} a b ↦ ?_⟩
-    iterate 2 simp [log_prod, log_mul, NeZero.ne, Finset.prod_eq_zero_iff, -Nat.cast_natAbs]
+            simp [ite_mem]) q) embValRing.one_mem (D.m55_step_clearer_dvd _ j) g h ((_ : ℂ) • v))⟩,fun {g _ _} a b ↦ ?_⟩
+    iterate 2 simp [m55StepClearer, log_prod, log_mul, NeZero.ne, Finset.prod_eq_zero_iff, -Nat.cast_natAbs]
     grw [C, b, c] <;> simp; simpa using D.le_of_hasLogBound
     erw [Nat.cast_mul, mul_assoc, Nat.cast_pow, sq, ← smul_eq_mul (_ * _), mul_smul, ← map_smul,
       ← D.endPairing.map_smul₂, map_mul, ιₚ.map_dotProduct, Nat.cast_pow]

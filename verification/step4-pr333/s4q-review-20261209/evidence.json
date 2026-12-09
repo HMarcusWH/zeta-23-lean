@@ -1,0 +1,357 @@
+{
+  "schema": "S4Q_REVIEW_HANDBACK_V1",
+  "date": "2026-12-09",
+  "source": {
+    "base": "35de178dbbca5700ec884f368ec7849075a296fe",
+    "tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+    "freeze": "853493979792613cf2985664b76de3a96502e52c",
+    "freezeTree": "784f31c708140309082a81f2491985cdb8c8f3c6",
+    "branch": "research/s4q-common-prefix-review-20261209"
+  },
+  "last_pr_readback_utc": "2026-12-09 14:49:45 UTC",
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER": "OPEN",
+    "promoted_by_this_review": false
+  },
+  "new_candidate_qualification": {
+    "source_bodies": true,
+    "independently_authored_expected_source": true,
+    "expected_source_freeze": "853493979792613cf2985664b76de3a96502e52c",
+    "stock": false,
+    "exact_types": false,
+    "axiom_audit": false,
+    "four_channel_closure": false,
+    "independent_repeat": false,
+    "alternate_kernel": false,
+    "scientific_admission": false
+  },
+  "source_blobs": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean",
+      "git_blob": "d18f14f93b4cbc35df767428d08f2b11cd4a665b"
+    },
+    {
+      "path": "verification/step4-pr333/expected/CommonPrefixQuotientExpected.lean",
+      "git_blob": "3f83d8c14f0041434e5b29a9efc6034c554bd599"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientReceipt.lean",
+      "git_blob": "552f47318f0ca0973562081c4cf482c25ebc79c2"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/TraceCommonPrefixQuotientReceipt.lean",
+      "git_blob": "b5dc5a11ff7a96c45b51a59c40befde4deb116c4"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ExplicitClearing.lean",
+      "git_blob": "d74e9835959ce180b5cec359d2264886e1730e04"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean",
+      "git_blob": "b7a4027e04f6371dcfbd36799e4e96f1b45273ec"
+    }
+  ],
+  "original_registry_blob": "35e3a76164f898cb8fac8183827d52e953d46e92",
+  "original_paper_map_blob": "e3bdf133614e21017687dc3ea789dee40137ab09",
+  "source_composition": {
+    "run_id": 48322792001,
+    "job_id": 148369593866,
+    "attempt": 1,
+    "artifact_id": 16295860370,
+    "zip_bytes": 13825,
+    "zip_sha256": "c0cc774c6e9521e79284e10a71571c7800d29a63270b2e9f4f282baca1a9ffb4",
+    "receipt_sha256": "aaa62af2caafff4176b821265d02e252215ad55d2b99d80c33391deb7397dd7a",
+    "classification_sha256": "875cd821e7e4d65557e36dd5a365e165fe4a3e904f68ee4706109fcb99debccc",
+    "status": "PASS_SOURCE_SCOPE_ONLY",
+    "paths": 8017,
+    "normal_policy_tests": 17,
+    "optimized_policy_tests": 17,
+    "proof_acceptance": false,
+    "current_compiler_accepted": false,
+    "canonical_admission": false
+  },
+  "observed_jobs": [
+    {
+      "scope": "shared period",
+      "run_id": 48322795205,
+      "job_id": 148369606903,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "shared attributed completion",
+      "run_id": 48322795205,
+      "job_id": 148369607159,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "shared attributed population",
+      "run_id": 48322795205,
+      "job_id": 148369607183,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "paper covolume",
+      "run_id": 48322794842,
+      "job_id": 148369605886,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "paper completion",
+      "run_id": 48322794842,
+      "job_id": 148369605919,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "paper long",
+      "run_id": 48322794842,
+      "job_id": 148369605991,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "contract source",
+      "run_id": 48322795036,
+      "job_id": 148369646044,
+      "attempt": 1,
+      "status": "queued"
+    },
+    {
+      "scope": "direct S3",
+      "run_id": 48322795270,
+      "job_id": 148369606562,
+      "attempt": 1,
+      "status": "in_progress"
+    }
+  ],
+  "job_snapshot_observed_before_utc": "2026-12-09 14:43:37 UTC",
+  "local_validation": {
+    "assembly": {
+      "command": "python3 -B verification/step4-pr333/test_assembly.py",
+      "head": "35de178dbbca5700ec884f368ec7849075a296fe",
+      "tests": 6,
+      "result": "PASS",
+      "exit_code": 0,
+      "kind": "source_and_policy_only"
+    },
+    "optimized_assembly": {
+      "command": "python3 -O -B verification/step4-pr333/test_assembly.py",
+      "head": "35de178dbbca5700ec884f368ec7849075a296fe",
+      "result": "started_completion_not_recovered",
+      "reason": "executor went offline"
+    },
+    "compiler": {
+      "version": "4.35.0",
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version_output_verified": true,
+      "source_replay_performed": false
+    },
+    "mathlib_required": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "host_replay_performed": false,
+    "source_scan": [
+      {
+        "placeholderTokens": [],
+        "theoremBodies": 0
+      },
+      {
+        "placeholderTokens": [],
+        "theoremBodies": 0
+      },
+      {
+        "placeholderTokens": [],
+        "theoremBodies": 12
+      },
+      {
+        "placeholderTokens": [],
+        "theoremBodies": 1
+      },
+      {
+        "placeholderTokens": [],
+        "theoremBodies": 2
+      },
+      {
+        "placeholderTokens": [],
+        "theoremBodies": 3
+      }
+    ],
+    "new_finite_controls_executed": false,
+    "blocker": "Executor filesystem filled and execution service later disconnected/offline before authenticated clean module replay."
+  },
+  "original_fixtures": [
+    {
+      "path": "verification/step4-pr333/expected/PeriodTraceWitnessExpected.lean",
+      "freeze": "bd4666e8b03b84e1abdfae028be3b81e22cd7805",
+      "blob": "6fe8f4f54c3d2d9fcc2d4053eb8e492db0ab6d02"
+    },
+    {
+      "path": "verification/step4-pr333/expected/TraceRemainingInputsExpected.lean",
+      "freeze": "bd4666e8b03b84e1abdfae028be3b81e22cd7805",
+      "blob": "4385a7d4b30101dbd2e02c63330ac4859a36860d"
+    },
+    {
+      "path": "verification/step4-pr333/expected/RelativePeriodCompletionExpected.lean",
+      "freeze": "23988269bb14f02d1c371e0d073f545d31c6387b",
+      "blob": "c24fabe6797aba61199cf25fc00b22930e9ee404"
+    }
+  ],
+  "units": [
+    {
+      "id": "S4.Q01",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.gram_block_schur_quotient_det",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "source_status": "support source body: projector, residual Gram, PSD, Schur determinant",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q02",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.psd_gram_singular_prefix_det_zero",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "source_status": "support source body: singular prefix; no inverse on this branch",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q03",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.quotient_gram_det_le_trace_power",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+      "source_status": "support source body: spectral AM-GM and separate empty block",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q04",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.covolumeSq_append_le_of_quotient",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean",
+      "source_status": "conditional source body: one actual family and all embeddings",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q05",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.heightLe_volume_rows_of_quotient_receipt",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean",
+      "source_status": "conditional source body: original determinant/local-pairing hypotheses",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q06",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.quotient_priced_scalar_bound",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCompletion.lean",
+      "source_status": "support source body: original scalar rearrangement, no division",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q07",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.data_integral_quotient_completion",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/IndependentSupplier.lean",
+      "source_status": "existing hybrid candidate; independent supplier not admitted",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q08",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.quotient_budget_admissible_scales",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/IndependentSupplier.lean",
+      "source_status": "existing hybrid candidate through shared_targets_via_m48_hybrid",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "S4.Q09",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.star_inequality_via_quotient_completion",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/IndependentSupplier.lean",
+      "source_status": "existing receiver from hybrid Q08; independent replacement not admitted",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "I333.S4Q.C",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ConditionalClosure.lean",
+      "source_status": "conditional candidate from QuotientSupplier",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    },
+    {
+      "id": "I333.S4Q.T",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.riemannHypothesis_s4_quotient_completion",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/Terminal.lean",
+      "source_status": "existing hybrid terminal plus M51 selector and weighted transfer; not admitted",
+      "current_head_stock": "not_established_in_inspected_evidence",
+      "current_head_exact_type": "not_established_in_inspected_evidence",
+      "current_head_axioms": "not_established_in_inspected_evidence",
+      "current_head_dependency_closure": "not_established_in_inspected_evidence",
+      "current_head_independent_repeat": "not_established_in_inspected_evidence",
+      "current_head_alternate_kernel": "not_established_in_inspected_evidence",
+      "scientific_admission": false
+    }
+  ],
+  "independent_supplier_boundary": "forall (P : Parameters) (D : Data P), Nonempty (M48Normalization D), with an admissible independent proof dependency mechanism. A hybrid source inhabitant already exists.",
+  "historical_compiler_debt": {
+    "run_id": 48194939065,
+    "job_id": 147932143245,
+    "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean",
+    "current_blob": "abd20189002c3b559241f2182ebe95c88bd6781a",
+    "diagnosis": "Twist versus MFoldTwist",
+    "new_head_replay": false
+  }
+}
