@@ -38,16 +38,18 @@ multiplied by physical row rank.
 
 ## Reproducible controls
 
-- `controls.py`: Python implementation, authored but **not executed**, in
-  either ordinary or optimized mode, because the executor failed.
+- `controls.py`: Python implementation. Ordinary and optimized (`-O`)
+  executions subsequently passed the 15 model/lexical controls after the
+  executor returned. Their actual receipts are external to this source tree.
 - `controls.js`: independently executable exact BigInt/rational model
   controls, plus one explicitly numerical logarithm diagnostic and lexical
   source checks. It was executed in `functions.exec` against authenticated
   reads of the proof source commit.
 - The actual JavaScript receipt is external evidence in the handback bundle;
-  it is not a Lean acceptance receipt.
+  it is not a Lean acceptance receipt. Its Python-blocked fields describe
+  that earlier run; the later Python receipts record the recovered executor.
 
-When a working executor is available, the Python commands are:
+The reproducible Python commands are:
 
 ```bash
 python3 verification/step4-pr333/r2-b051-b052/controls.py --repo . --out /tmp/r2-b051-b052-controls-normal.json
