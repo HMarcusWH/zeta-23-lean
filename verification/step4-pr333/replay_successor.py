@@ -120,7 +120,7 @@ RESEARCH_INTAKES = {
         "expected_blob": "5745aab12cca9ffc5ee4ff82127bc8f32b091590",
         "expected_provenance": "M43_ACTUAL_EIGENCOPY_BLOCKS_AND_LITERAL_S3_TARGET",
         "source_blobs": {
-            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean": "c1fd414130967f71f74e15bd3e873ad05b7c78be",
+            "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean": "81d76d67a130ea2116fd312397ee4d3c64d507ba",
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43IsotypicJoin.lean": "5006b73ed5dddc68d6ea4fba732140871e35d2a2",
         },
         "retained_core_blobs": {

@@ -78,7 +78,7 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
     actual_rep := fun s x=>m43_matrix_action basis (rho s) x
     one := ?_
     mul := ?_
-    unitary := m43_matrix_unitary basis rho D.m35_physical_unitary
+    unitary := ?_
     covariance := m43_matrix_covariance basis rho D.m35_physical_unitary D.m35PhysicalRange
     irreducible := ?_
     inequivalent := ?_
@@ -88,13 +88,29 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
     energy_diagonal := ?_ }⟩
   · intro s
     have H := m43_matrix_projection basis (D.m35PhysicalRange.map (rho s))
-    rw [← D.m35_physical_range_covariance s, ← Submodule.map_comp] at H
+    change IsRangeProjection (m43Matrix basis
+      ((D.m35PhysicalRange.map (rho s)).starProjection.toLinearMap))
+      ((D.projectedPoincare s).range.map ((D.m35LiftEquiv.trans (m43Coord basis)).toLinearMap))
+    have hmap : (D.m35LiftEquiv.trans (m43Coord basis)).toLinearMap =
+        (m43Coord basis).toLinearMap.comp D.m35LiftMap := by
+      apply LinearMap.ext
+      intro x
+      rfl
+    rw [hmap, Submodule.map_comp, D.m35_physical_range_covariance s]
     exact H
   · simp [U,m43_matrix_one]
   · intro s t
     change m43Matrix basis (rho (s*t))=m43Matrix basis (rho s)*m43Matrix basis (rho t)
     rw [map_mul]
     exact m43_matrix_mul basis _ _
+  · intro s
+    have H := m43_matrix_unitary basis rho D.m35_physical_unitary s
+    have hdec : Classical.decEq (Fin D.rowDim) = instDecidableEqFin D.rowDim :=
+      Subsingleton.elim _ _
+    first
+    | exact H
+    | rw [hdec]
+      exact H
   · intro b
     exact m43_matrix_irreducible (localBasis b) (R (B.rep b))
       (m43_restricted_irreducible rho (F (B.rep b)) (hI (B.rep b)))
@@ -102,6 +118,7 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
     exact m43_matrix_inequivalent (localBasis b) (localBasis c) _ _ (B.distinct c b hne.symm)
   · intro b i s v w
     simp only [U,m43_matrix_entry,hv]
+    rw [m43_matrix_entry (localBasis b)]
     exact m43_vector_block_entry B rho hr b i s v w
   · intro b i s
     let L := F (B.copies ⟨b,i⟩)
@@ -120,15 +137,27 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
         exact hj (Finset.mem_image.mpr ⟨w,Finset.mem_univ _,rfl⟩)
       rw [hv]
       exact ho _ _ hneq (B.iso a.1 a.2.2 _).2
-    have hmask : m43Matrix basis L.starProjection.toLinearMap=m35CopyMask idx b i :=
-      m43_matrix_mask basis L I hm hperp
+    have hmask : m43Matrix basis L.starProjection.toLinearMap=m35CopyMask idx b i := by
+      refine (m43_matrix_mask basis L I hm hperp).trans ?_
+      ext j k
+      by_cases h : j = k
+      · subst k
+        simp only [Matrix.diagonal_apply, m35CopyMask, I, if_pos rfl,
+          Finset.mem_image, Finset.mem_univ, true_and]
+        try (split <;> split <;> simp_all)
+      · simp [Matrix.diagonal_apply, m35CopyMask, h]
     rw [←hmask]
     exact m43_invariant_copy_matrix basis rho D.m35_physical_unitary L (hI _).2.1 s
   · intro a a'
     change averageProjection Q (idx a) (idx a')=_
+    letI : DecidableEq (Fin D.rowDim) := instDecidableEqFin D.rowDim
     rw [m43_matrix_mean basis rho D.m35PhysicalRange,
-      m43_matrix_eigen_diagonal basis A _ hAeig,Matrix.diagonal_apply]
-    by_cases h : a=a' <;> simp [h,v,idx.injective.eq_iff]
+      m43_matrix_eigen_diagonal basis A _ hAeig]
+    by_cases h : a=a'
+    · subst a'
+      simp [Matrix.diagonal_apply, idx.symm_apply_apply]
+    · have h' : idx a ≠ idx a' := fun hh => h (idx.injective hh)
+      simp [Matrix.diagonal_apply, h, h']
   · intro x
     rw [←D.m35_physical_mean_energy]
     exact m43_diagonal_energy basis A _ hAeig x
