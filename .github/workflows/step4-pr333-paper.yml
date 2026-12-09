@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [long, selector, prime, normalization, weighted, spectral, completion, covolume, rebasing]
+        group: [long, selector, prime, normalization, weighted, spectral, completion, covolume, rebasing, native-prefix, family003]
     env:
       LEAN_ABORT_ON_PANIC: '1'
       LEAN_NUM_THREADS: '2'
@@ -46,10 +46,25 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      - name: Provision the sandbox for independent proof replay
+        if: matrix.group != 'family003'
+        working-directory: ${{ runner.temp }}/stage
+        run: |
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          test -x /usr/bin/bwrap
+          prefix="$(lean --print-prefix)"
+          for tool in lean leanchecker leanexport nanoda_bin; do
+            test -x "$prefix/bin/$tool" || { echo "Missing checker executable: $prefix/bin/$tool" >&2; exit 1; }
+          done
       - name: Compile the paper proofs and compare frozen endpoints
         run: |
           case "$GROUP" in
-            long|selector|prime|normalization) script=qualify_paper.py ;;
+            family003)
+              exec timeout --signal=TERM --kill-after=60s 330m python3 -B verification/step4-pr333/qualify_family003.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/family003" ;;
+            long|selector|prime|normalization|native-prefix) script=qualify_paper.py ;;
             *) script=qualify_assembly.py ;;
           esac
           python3 -B "verification/step4-pr333/$script" "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"

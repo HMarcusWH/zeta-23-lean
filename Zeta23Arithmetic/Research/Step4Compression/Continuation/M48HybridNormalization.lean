@@ -62,7 +62,7 @@ lemma exists_hybrid_rational_scale : ∃ q > (0 : ℚ),
 
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
-private lemma hybrid_short_norm (q : ℚ) (q0 : 0 < q)
+lemma hybrid_short_norm (q : ℚ) (q0 : 0 < q)
     (e : log q + log P.d ≤ ∑ l ∈ D.nonsplitPrimes ∪ {D.N}, (D.retainedScaleExponent l : ℝ) * log l) :
     ∃ S ⊆ D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ,
       (D.Θ 1 (((q : ℂ) • D.projectedPoincare s) φ)).normSqAt σ ≤
@@ -81,14 +81,19 @@ private lemma hybrid_short_norm (q : ℚ) (q0 : 0 < q)
         simp [sub_mul, -mem_filter, -union_singleton]
         grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)
 
-/-- The original one-place index argument, used only when the unmarked exponent
-would exceed the budget. This is where the attributed hard local input enters. -/
+/-- The arithmetic column bound transports to the projected rows by the
+seesaw and the finite sum of translated column lattices. -/
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
-private lemma hybrid_retained_index_at {l : ℕ} [Fact l.Prime] (ι : PadicPlace l)
+private lemma m48_projected_index_of_column_bound {l : ℕ} [Fact l.Prime] (ι : PadicPlace l)
     {q : ℚ} (v : ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.retainedScaleExponent l)
     (ϑ : D.Twist) (c : l.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
-    (h : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified) :
+    (h : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified)
+    (columns : ∀ {β : ℤ}, (β : ℝ) < (if l ∈ D.nonsplitPrimes then D.gain l else 0) -
+        D.allowedLoss l + 1 → ∃ k : ℕ, (k : ℝ) ≤ D.allowedLoss l * finrank ℂ D.Column ∧ ∃ K,
+      IndexDvd (Data.integralColumns (D := D)) K ((l : embValRing)^k) ∧
+        ∀ ϑ Ψ, IsGoodDatum ϑ Ψ → l.Coprime ϑ.levelNorm → ∀ φ ∈ K, φ ∈ D.ramifiedColumns →
+          (l : ℂ)^(-β) • Bμ ϑ Ψ φ ∈ integralFormsAt ⊤ 1) :
     ∃ u : Matrix (Fin n) (Fin n) embValRing,
       exp (-(t.card * finrank ℂ D.Column * (D.allowedLoss l * log l))) ≤ ‖ιₚ u.det‖ ∧
       ∀ i, D.Θ ϑ (∑ k, u i k • y k) ∈ integralForms ι := by
@@ -96,7 +101,7 @@ private lemma hybrid_retained_index_at {l : ℕ} [Fact l.Prime] (ι : PadicPlace
   choose Ψ G S using D.seesaw.choose_spec
   letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
   obtain ⟨k, hk, K, hK, hB⟩ :=
-    exists_indexDvd_Bmu_divisible (D := D) (p := l) (Int.ceil_lt_add_one _)
+    columns (Int.ceil_lt_add_one _)
   let f (s : D.G) : D.ramifiedColumns →ₗ[embValRing] D.rows :=
     ((q : ℂ) • D.projectedPoincare s).restrictScalars embValRing
   let M : Submodule embValRing D.ramifiedColumns :=
@@ -129,6 +134,35 @@ private lemma hybrid_retained_index_at {l : ℕ} [Fact l.Prime] (ι : PadicPlace
   grw [← hdet, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
   linarith [mul_le_mul_of_nonneg_right hk (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
 
+/-- The level prime splits by its defining congruence. -/
+lemma m48_level_not_nonsplit : D.N ∉ D.nonsplitPrimes := fun h =>
+  (Finset.mem_filter.mp h).2.2 (P.chiK_eq_one_of_modEq_one D.N_modEq_one)
+
+/-- The level Fourier preimage has logarithmic cost at most
+`|t| · dim(Column) · 4mfb · log N` on these very rows. -/
+set_option maxHeartbeats 4000000 in
+set_option synthInstance.maxHeartbeats 200000 in
+lemma m48_level_projected_index (ι : PadicPlace D.N) {q : ℚ}
+    (v : ‖(q : ℂ_[D.N])‖ = ‖(D.N : ℂ_[D.N])‖ ^ D.hybridScaleExponent D.N)
+    (ϑ : D.Twist) (c : D.N.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (h : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified) :
+    ∃ u : Matrix (Fin n) (Fin n) embValRing,
+      exp (-(t.card * finrank ℂ D.Column * (D.allowedLoss D.N * log D.N))) ≤ ‖ιₚ u.det‖ ∧
+      ∀ i, D.Θ ϑ (∑ k, u i k • y k) ∈ integralForms ι := by
+  have hs := D.m48_level_not_nonsplit
+  have hu : ¬ D.isUnmarkedScalePrime D.N := fun e => hs e.1
+  apply D.m48_projected_index_of_column_bound ι
+    (by simpa only [hybridScaleExponent, ite_eq_right hu] using v) ϑ c t y h
+  intro β hc
+  simp only [allowedLoss, ite_eq_right hs, ite_eq_left rfl, zero_sub] at hc ⊢
+  have hf : 1 ≤ D.m * D.f * D.b := D.le_of_hasLogBound
+  have k {ϑ Ψ φ} {a : ℝ} (hg : GaugeLe 1 (D.N ^ a) (D.Bμ ϑ Ψ φ)) (e : a ≤ -β := by linarith) :
+      (D.N : ℂ)^(-β) • Bμ ϑ Ψ φ ∈ integralFormsAt ⊤ 1 := ⟨⟨⟩, fun g ↦ by
+    erw [weylGauge_smul]; grw [hg g, e] <;> simp [norm_p_eq_inv, rpow_neg, NeZero.one_le, NeZero.ne]⟩
+  obtain ⟨e, he, hF⟩ := D.exists_indexDvd_fourierOp_pow
+  exact ⟨e, he, _, hF.comap _ le_rfl fun _ _ ↦ mem_comap.2,
+    fun _ _ G _ _ hK r ↦ k (D.gaugeLe_Bmu_at_N _ G r hK)⟩
+
 /-- Pay only the primes outside the entire unmarked class. -/
 lemma hybrid_short_index {q : ℚ}
     (v : ∀ l [Fact l.Prime], ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.hybridScaleExponent l)
@@ -155,8 +189,9 @@ lemma hybrid_short_index {q : ℚ}
       obtain ⟨u, hu, hi⟩ := hloc
       exact ⟨u, by simp [hl, hu], hi⟩
     · by_cases hard : l = D.N ∨ l ∈ D.nonsplitPrimes
-      · simpa only [if_neg hl] using D.hybrid_retained_index_at ι
+      · simpa only [if_neg hl] using D.m48_projected_index_of_column_bound ι
           (by simpa [hybridScaleExponent, hl] using v l) ϑ hQ t y h
+          (fun {_} hc => exists_indexDvd_Bmu_divisible (D := D) (p := l) hc)
       · have hN := fun (e : l = D.N) => hard (Or.inl e)
         have hout := fun (e : l ∈ D.nonsplitPrimes) => hard (Or.inr e)
         have hd : l ≠ P.d := fun e => hout (e.symm ▸ D.ramified_mem_nonsplit_scale)

@@ -10,31 +10,35 @@ open Submodule Matrix
 variable {O U V : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
   [AddCommGroup U] [Module O U] [AddCommGroup V] [Module O V]
 
-/-- At one place the loss exponent is h*r. A presentation of the image
-modulo integral rows by r generators is sufficient, including r = 0. -/
+/-- Each generator may have its own denominator. The determinant price is
+the sum of its local exponents, even for dependent generators. -/
+theorem projected_index_dvd_of_generator_exponents (M N : Submodule O V) (π : O)
+    {r : ℕ} (h : Fin r → ℕ) (g : (Fin r → O) →ₗ[O] V) (hgen : M ≤ (⊤ : Submodule O _).map g ⊔ N)
+    (hclear : ∀ j, π^(h j) • g (Pi.basisFun O (Fin r) j) ∈ N) :
+    IndexDvd M N (π^(∑ j, h j)) := by
+  classical
+  let A : Matrix (Fin r) (Fin r) O := diagonal fun j => π^(h j)
+  have hdet : A.det = π^(∑ j, h j) := by
+    dsimp [A]
+    rw [det_diagonal, Finset.prod_pow_eq_pow_sum]
+  have hmap : (⊤ : Submodule O _).map A.mulVecLin ≤ N.comap g := by
+    rintro _ ⟨v, _, rfl⟩
+    change g (A.mulVecLin v) ∈ N
+    rw [← (Pi.basisFun O (Fin r)).sum_repr (A.mulVecLin v), map_sum]
+    apply N.sum_mem
+    intro j _
+    rw [map_smul]
+    change (A.mulVecLin v j) • g (Pi.basisFun O (Fin r) j) ∈ N
+    rw [show A.mulVecLin v j = π^(h j) * v j from mulVec_diagonal (fun k : Fin r => π^(h k)) v j, mul_comm, mul_smul]
+    exact N.smul_mem _ (hclear j)
+  exact (IndexDvd.of_det_dvd hdet.dvd hmap).map g hgen (Submodule.map_comap_le _ _)
+
+/-- The uniform-height specialization prices r generators cleared by π^h. -/
 theorem projected_index_dvd_of_generators (M N : Submodule O V) (π : O)
     (r h : ℕ) (g : (Fin r → O) →ₗ[O] V) (hgen : M ≤ (⊤ : Submodule O _).map g ⊔ N)
     (hclear : ∀ j, π^h • g (Pi.basisFun O (Fin r) j) ∈ N) : IndexDvd M N (π^(h*r)) := by
-  classical
-  let A : Matrix (Fin r) (Fin r) O := diagonal fun _ => π^h
-  have hdet : A.det = π^(h*r) := by simp [A, det_diagonal, pow_mul]
-  have hmap : (⊤ : Submodule O _).map A.mulVecLin ≤ N.comap g := by
-    rintro _ ⟨v, _, rfl⟩
-    have mulv : A.mulVecLin v = π^h • v := by
-      funext i
-      exact mulVec_diagonal (fun _ : Fin r => π^h) v i
-    change g (A.mulVecLin v) ∈ N
-    rw [mulv, map_smul]
-    have hy : π^h • g v = ∑ j : Fin r, ((Pi.basisFun O (Fin r)).repr v j) •
-        (π^h • g (Pi.basisFun O (Fin r) j)) := by
-      conv_lhs => rw [← (Pi.basisFun O (Fin r)).sum_repr v]
-      rw [map_sum, Finset.smul_sum]
-      apply Finset.sum_congr rfl
-      intro j _
-      rw [map_smul, smul_comm]
-    rw [hy]
-    exact N.sum_mem fun j _ => N.smul_mem _ (hclear j)
-  exact (IndexDvd.of_det_dvd hdet.dvd hmap).map g hgen (Submodule.map_comap_le _ _)
+  simpa [Nat.mul_comm] using projected_index_dvd_of_generator_exponents M N π
+    (fun _ : Fin r => h) g hgen hclear
 
 /-- The same determinant bound applies to each translate before the finite
 union. The cardinality charges each translate once, independently of the

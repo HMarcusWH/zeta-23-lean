@@ -19,9 +19,13 @@ S34 = "Zeta23Arithmetic.Research.Step4Compression.S34Plus."
 GWIN = "Zeta23.Step4Compression.Analytic.GWIN."
 PERRON = "Zeta23.Step4Compression.Analytic.Perron."
 WEIGHT = "Zeta23.Step4Compression.Weighted."
+S5 = "Zeta23.Step4Compression.Native.S5."
+S5P = "Zeta23.Step4Compression.Native.S5Prefix."
 # Each group runs in its own clean stage. Supporting lemmas have their own
 # axiom reports. Frozen interfaces additionally have separate kernel exports.
 MODULES = {
+    "native-prefix": {S5P+"MertensBound": ["signedPrefix_eq_mertens_sub", "prefixMaxAll_le_of_mertens_bound",
+                                              "cofinal_prefixMaxAll_of_mertens"]},
     "long": {S34+"IndependentSupplier": ["long_forms_five_halves_via_trace", "long_forms_independent"]},
     "selector": {
         GWIN+"FixedPrimeTail": ["deterministic_linear_selector", "deterministic_quadratic_selector",
@@ -55,6 +59,11 @@ MODULES = {
 # Expressions below use only definitions in the independently recorded base.
 # Validate those files before using them on either side of the comparison.
 FROZEN = {
+    "native-prefix": [("mertens_prefix_bound", S5P+"prefixMaxAll_le_of_mertens_bound",
+        f"∀ (α X B : ℝ), {S5}admissibleX X → 0 ≤ B → "
+        "(∀ n : ℕ, (n : ℝ) ≤ X → "
+        "abs ((Finset.range (n+1)).sum (fun m => (ArithmeticFunction.moebius m : ℝ))) ≤ B * Real.sqrt n) → "
+        f"{S5P}prefixMaxAll α X ≤ 2 * B * Real.log X", [S5P+"Targets", S5+"Targets"])],
     "long": [("long_forms_independent", S34+"long_forms_independent", S34+"long_forms_independent_target",
               [S34+"Targets"])],
     "selector": [("restricted_selector", CONT+"m51_restricted_selector_candidate", CONT+"M50RestrictedSelector",
@@ -71,6 +80,9 @@ FROZEN = {
 # The compact-stage auditor traverses theorem types, bodies and structural
 # recursors. These cuts distinguish the two fixed-prime paths on the same head.
 CUTS = {
+    "native-prefix": [(S5P+"prefixMaxAll_le_of_mertens_bound",
+                       [S5P+"signedPrefix_eq_mertens_sub", S5P+"prefixMaxAll"], []),
+                      (S5P+"cofinal_prefixMaxAll_of_mertens", [S5P+"prefixMaxAll_le_of_mertens_bound"], [])],
     "long": [(S34+"long_forms_independent",
               [CONT+"trace_common_period", CONT+"m49_forward_height", "Data.s3_heightLe_volume_ratio_sq_of_row_pos"],
               [CONT+"m49_exact_long_direct", "Data.integral_forms_long", "Data.m24_short_normalization_attributed"])],
@@ -83,6 +95,15 @@ CUTS = {
                        [CONT+"exists_m48_hybrid_normalization", "Data.zero_index_of_unmarked_scale",
                         CONT+"taggedSupply_iff_normalization_via_trace"], ["Data.m24_short_normalization_attributed"])],
 }
+
+
+def exact_type_probe(frozen):
+    checks = []
+    for alias, root, typ, _ in frozen:
+        expected = "Step4PaperExpected." + alias
+        checks.append(f"def {expected} : Prop := {typ}\nexample : {expected} := @{root}\n" +
+                      challenge(root, expected))
+    return "\n".join(checks)
 
 
 def check_closure_markers(output, roots):
@@ -147,9 +168,7 @@ def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, depen
             roots.append(name if "." in name else prefix+"."+name)
     imports = "".join(f"import {m}\n" for m in sorted(groups))
     probe = out / "PaperProofs.lean"
-    exact = "".join(f"def paper_target_{alias} : Prop := {typ}\n"
-                    f"example : paper_target_{alias} := @{root}\n" +
-                    challenge(root, "paper_target_"+alias) + "\n" for alias, root, typ, _ in frozen)
+    exact = exact_type_probe(frozen)
     probe.write_text("import Lean\n"+imports+exact+"set_option pp.universes false\n" +
                      "".join(f"#print axioms {n}\n" for n in roots))
     log = run(stage, out, "exact-types-and-axioms", ["lake", "env", "lean", str(probe)]).read_text()

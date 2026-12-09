@@ -44,6 +44,14 @@ REQUIRED = {
                COMMON + "retained_selector"},
 }
 DIRS = ("Zeta23/Step4Compression", "Zeta23Arithmetic/Research/Step4Compression")
+# The compact stage already contains the R7 native sources, their 4.35
+# corrections and the reviewed strict Perron overlay. Its Lake globs are narrower.
+ARCHIVED_ANALYTIC_ROOTS = {
+    "Zeta23.ThmE.LocalCountChi", "Zeta23.ThmE.LandauChi", "Zeta23.RvM.LocalCount",
+    "Zeta23.RHReference.Perron.LiteralRampMellin", "Zeta23.RHReference.Perron.LiteralPerronRectangle",
+    "Zeta23.RHReference.Perron.LiteralPerronShift", "Zeta23.ThmE.FullLineChiProof",
+    "Zeta23.WeilEF.GoodHeights",
+}
 
 
 def git(*args):
@@ -108,16 +116,17 @@ def build_module(stage, out, target):
     # compact Lake file has narrower globs for Zeta23 than the source tree.
     built = set()
 
-    def build(module):
+    def build(module, archived_parent=False):
         if module in built:
             return
         path = module.replace(".", "/") + ".lean"
-        if any(path.startswith(d + "/") for d in DIRS):
+        archived = module in ARCHIVED_ANALYTIC_ROOTS or (archived_parent and module.startswith("Zeta23."))
+        if archived or any(path.startswith(d + "/") for d in DIRS):
             source = (stage / path).read_text()
             for line in re.findall(r"^(?:(?:public|private) )?import\s+([^\n]+)", source, re.M):
                 for dep in line.split("--", 1)[0].split():
                     if dep.startswith(("Zeta23.", "Zeta23Arithmetic.", "Zeta23WindowArithmetic.")):
-                        build(dep)
+                        build(dep, archived)
             obj = stage / ".lake/build/lib/lean" / Path(path).with_suffix(".olean")
             obj.parent.mkdir(parents=True, exist_ok=True)
             run(stage, out, "module-" + module, ["lake", "env", "lean",

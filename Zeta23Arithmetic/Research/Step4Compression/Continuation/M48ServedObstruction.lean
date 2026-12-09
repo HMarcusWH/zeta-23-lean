@@ -95,16 +95,14 @@ theorem m48_served_example (D : Data m48ServedParameters) :
 
 /-- Even replacing the totient by its upper bound N₀ gives a strict
 overrun of the global ordinary budget by the first collision alone. -/
-theorem m48_served_scalar_collision_over_budget (D : Data m48ServedParameters) :
-    D.logB * D.budget < (D.m : ℝ) * D.collisionSum 535919 ∅ := by
+theorem m48_served_scalar_collision_over_budget_pow_forty_one (D : Data m48ServedParameters) :
+    D.logB ^ 41 * D.budget < (D.m : ℝ) * D.collisionSum 535919 ∅ := by
   have hL : 64 ≤ D.logB := D.le_of_hasLogBound
-  have oneL : 1 ≤ D.logB := by linarith
   have h6 := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 64) hL 6
   have hc : (18480 * 535919 : ℝ) < D.logB ^ 6 := by norm_num at h6 ⊢; linarith
-  have hm : 18480 * 535919 * D.logB ^ 4 < (D.m : ℝ) := calc
-    _ < D.logB ^ 6 * D.logB ^ 4 := mul_lt_mul_of_pos_right hc (by positivity)
-    _ = D.logB ^ 10 := by ring
-    _ ≤ D.logB ^ 50 := pow_le_pow_right₀ oneL (by decide)
+  have hm : 18480 * 535919 * D.logB ^ 44 < (D.m : ℝ) := calc
+    _ < D.logB ^ 6 * D.logB ^ 44 := mul_lt_mul_of_pos_right hc (pow_pos (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 64) hL) 44)
+    _ = D.logB ^ 50 := by ring
     _ ≤ _ := D.logB_pow_fifty_le_m
   have ht : D.tops.card = towerDeg D.s := by simp [Data.tops, card_placeClass_eq]
   have hf : (D.f : ℝ) ≤ D.tops.card * (18480 : ℝ) := by
@@ -116,12 +114,20 @@ theorem m48_served_scalar_collision_over_budget (D : Data m48ServedParameters) :
   have hapos : 0 < (D.a : ℝ) := Data.HasLogBound.pos D
   have hC := D.collisionSum_ge_first_top_term (m48_served_order D)
   calc
-    _ = (D.f : ℝ) * D.a * D.logB ^ 4 := by unfold Data.budget; ring
-    _ ≤ (D.tops.card * 18480 : ℝ) * D.a * D.logB ^ 4 := by gcongr
+    _ = (D.f : ℝ) * D.a * D.logB ^ 44 := by unfold Data.budget; ring
+    _ ≤ (D.tops.card * 18480 : ℝ) * D.a * D.logB ^ 44 := by gcongr
     _ < (D.m : ℝ) * (D.tops.card * (D.a / (535919 : ℝ))) := by
       have h := mul_lt_mul_of_pos_right hm (mul_pos htpos hapos)
       linarith only [h]
     _ ≤ _ := mul_le_mul_of_nonneg_left hC (by positivity)
+
+theorem m48_served_scalar_collision_over_budget (D : Data m48ServedParameters) :
+    D.logB * D.budget < (D.m : ℝ) * D.collisionSum 535919 ∅ := by
+  have oneL : 1 ≤ D.logB := D.le_of_hasLogBound
+  have hL : D.logB ≤ D.logB ^ 41 := by
+    simpa using (pow_le_pow_right₀ oneL (show 1 ≤ 41 by decide))
+  exact (mul_le_mul_of_nonneg_right hL (Data.HasLogBound.pos D : 0 < D.budget).le).trans_lt
+    (m48_served_scalar_collision_over_budget_pow_forty_one D)
 
 private theorem served_log_ge_one : 1 ≤ Real.log 535919 :=
   (Real.le_log_iff_exp_le (by norm_num)).mpr
@@ -157,7 +163,8 @@ theorem m48_served_example_requires_retained_branch (D : Data m48ServedParameter
   have hL : 0 ≤ D.loss 535919 := (by positivity : 0 ≤
     D.f * D.logB ^ 2 * (D.a / (535919 : ℝ))).trans (D.le_loss 535919)
   have bound := D.sum_allowedLoss_mul_log_le {535919}
-  simp [Data.allowedLoss, hp] at bound
+  simp only [Finset.sum_singleton] at bound
+  rw [Data.allowedLoss, if_pos hp] at bound
   have ls := mul_le_mul_of_nonneg_left served_log_ge_one
     (show 0 ≤ 3 * D.loss 535919 by positivity)
   have hB : 0 ≤ D.budget := by
@@ -171,8 +178,9 @@ theorem m48_served_example_requires_retained_branch (D : Data m48ServedParameter
     have h' : (D.unmarkedScaleExponent 535919 : ℝ) ≤ D.retainedScaleExponent 535919 := by
       exact_mod_cast h
     apply (Int.le_ceil _).trans (h'.trans ?_)
-    simpa [Data.retainedScaleExponent, Data.allowedLoss, hp] using
+    simpa only [Data.retainedScaleExponent, Data.allowedLoss, if_pos hp] using
       (Int.floor_le (3 * D.loss 535919 - D.gain 535919))
-  linarith
+  have hprice : 3 * D.loss 535919 ≤ D.budget := ls.trans bound
+  linarith only [hprice, hc, hs, hlB, hL]
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

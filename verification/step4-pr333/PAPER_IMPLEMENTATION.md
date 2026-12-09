@@ -1,7 +1,7 @@
 # Step 4 paper implementations
 
 The `Step 4 paper proofs` workflow stages the draft's sources with the pinned
-Lean 4.35.0 compact arithmetic package. Four jobs check the original paper claims.
+Lean 4.35.0 compact arithmetic package. Four jobs check the original paper claims. The additional native-prefix job checks a finite-horizon Möbius estimate. The Family 003 job compiles the external analytic input with the project receivers.
 
 | Job | Entry point | Inputs and scope |
 |---|---|---|
@@ -10,9 +10,35 @@ Lean 4.35.0 compact arithmetic package. Four jobs check the original paper claim
 | Prime | `Continuation.BoundaryPrimePopulation` and `Continuation.AttributedPrimePopulation` | Finite Abel summation identifies the centered prime sum with its exact partial-sum integral for real x≥1. The 7/8 boundary estimates give the restricted population results once the actual shifted formula, line bound, zero strip and local counts are supplied. The separate all-exponent population theorem uses the credited geometric estimate in ArithmeticOnly. |
 | Normalization | `Continuation.M48HybridNormalization` | One rational scale gives zero local index on eligible unmarked primes, including the ramified prime. The witness feeds the existing trace-to-tagged equivalence. The served and level-prime bounds retain their source attribution. |
 
+## Build plan for all eleven paths
+
+The base for this integration is [133b6a8c](https://github.com/HMarcusWH/zeta-23-lean/commit/133b6a8c2061fe15b7496606ef7b578f1b8ed987). Its direct S3, shared period and checker-preflight repairs are included. The proof files below are candidates for the pinned arithmetic build. Record the exact commit and inspect the stock, dependency and alternate-kernel receipts before changing any route’s acceptance status.
+
+| Path | Next acceptance or mathematical obligation |
+|---|---|
+| S1-N2 | Check the independent restricted bound through the energy endpoint κ = 9/8. For the full range, establish estimates on sufficiently many fixed primes along a positive sequence of tolerances tending to zero. The credited full-range estimate has its own dependency and geometric review. |
+| S2 | Replay the one-eighth error bound for 7/8 < β < 1. For smaller β, prove a fixed-prime estimate with the prime selected before its eventual cutoff. Preserve the existing ceiling and twist-avoidance deductions. |
+| S3 | Run the direct and isotypic coverage checks. Inspect the repaired comparison forms and the physical inner product in their respective dependency reports. |
+| S4 | For independent normalization, bound the local indices of every finite family from all integral ramified columns, including dependent families, on the rational scale used for the ordinary norm. Qualify the narrower route separately with its permitted inputs. |
+| S4.Q | Run the fixed-prefix quotient completion using the selected short rows. Compare the determinant and local prices for those rows and their fitted twists. |
+| S34 | Replay the shared coverage and height deduction and check the row identifiers, twists and budgets at every place. |
+| S34+ | Replay the arbitrary admissible-prefix long comparison, including the empty prefix. For strict short, construct affordable exceptional-prime matrices on one near-spanning selection. The universal S4 normalization is a stronger sufficient input. |
+| S34+.S | Replay both relaxed-power and balanced-window deductions on the rebased data, including both selector choices. |
+| GWIN | Replay the signed selector with its polar moments. For the deterministic times, replay the pinned Family 003 composition. The classical quadratic-time alternative still takes the fixed-modulus progression estimate as input. |
+| S5 | The native long signed Möbius field requires cofinal subpower growth or a strict contraction at one fixed order. The existing conditional transfers keep their actual horizon. |
+| S5.P | The finite Möbius bound below applies simultaneously to all cutoffs at a given horizon. Prove a cofinal contraction on the actual moving cofactor intervals. Either unbounded-order route still needs one contraction factor across the selected orders. |
+
+The paper, direct S3, shared, canonical and full replay workflows answer different questions. S3’s old dependent-binder failure and the period elaboration failure were repaired on the base. Each linked build must compile those exact sources. The Family 003 replay must use the release proof with the project’s pinned toolchain. A finite-horizon bound or a conditional terminal carries only the hypotheses shown in its statement.
+
+## Verification of this integration
+
+Stock Lean 4.35.0 compiled ten analytic modules from source against the pinned Mathlib revision. All 42 public declarations in the local probe reported only the permitted axioms. A separate run compiled the archived literal Mellin inversion and the new weighted right-line module against that object. The three valuation-pivot lemmas compiled against Mathlib. The native-prefix proof was also checked against the actual definitions extracted from the frozen sources, including the empty-range convention, the comparison type and the cofinal conclusion. The four matching-order proof bodies were checked against isolated dependency interfaces.
+
+The Family 003 rehearsal authenticated 2,943 upstream sources and both patched dependency trees. Its hosted job builds the external proof and joins it to the arithmetic receivers. Full compact-stage compilation, dependency checks and independent-kernel exports are still required for the joined route candidates. The historical M27 mutation suite belongs to its frozen intake revision and passes its 300 controls there.
+
 ## Assembled routes
 
-Five further jobs compile the registered route compositions against that same compiler. The statement registry and independently recorded source for the checks are pinned to `d9113866290e030b5445d1766d052cc77a712e1b`. The 54 in-scope registration rows comprise 51 implementations at the planned names and three hybrid alternatives. Four source joins have prose specifications. Their Lean bodies and axioms are checked, and the receiving frozen endpoints have separate type comparisons. The historical ledger records admission separately from source assembly.
+Five further jobs compile the registered route compositions against that same compiler. The original statement registry and its referenced interfaces are pinned to `d9113866290e030b5445d1766d052cc77a712e1b`. This integration adds comparison statements for the character series, restricted populations and conditional cancellation. Those statements use the historical interfaces and are authored at this revision. The native-prefix comparison expands the finite sum against the archived prefix definitions. The 54 in-scope registration rows comprise 51 implementations at the planned names and three hybrid alternatives. Four source joins have prose specifications. Their Lean bodies and axioms are checked, and the receiving frozen endpoints have separate type comparisons. The historical ledger records admission separately from source assembly.
 
 | Job | Registered roles | What the assembled route uses |
 |---|---:|---|
@@ -26,20 +52,42 @@ The implemented strict-to-hybrid substitutions are `short_family_covolume_via_hy
 
 Run `python3 -B verification/step4-pr333/test_assembly.py` for the source registration and dependency-log tests. For full Lean checks, the hosted workflow builds each group in a clean arithmetic stage, checks declaration types and axioms, traverses the proof dependencies, and compares independent kernel exports. Each receipt records its own commit and compiler. [Frozen contracts](CONTRACTS.json) · [Assembly checks](qualify_assembly.py)
 
-## Remaining arithmetic
+## Further arithmetic on the selected rows and fixed prime pairs
 
-For the independent prime calculation, identify the primitive zero occurrences and
-their signed coefficients in the repository's `primeError`, prove its shifted
-contour identity including centering, and bound the shifted integral. Family 003
-provides nonvanishing separately at its own compiler pin. The bound at the
-closed exponent uses the summability calculation in `ResidueSummability`.
-The classical deterministic selector still needs the actual fixed-conductor
-Vinogradov–Korobov remainder estimate. [OpenAI's implementation](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean) · [Khale's zero-free region](https://doi.org/10.1093/qmath/haae010)
+### The selected family and its local determinant
 
-The module `M48ProjectedRank` derives a determinant index dividing p^(hr) from r generators modulo integral rows, each killed by p^h. For a finite set of translates the exponent multiplies by its cardinality.
+`Continuation.m48_selected_prefix_sharp` constructs a near-spanning family of actual integral source columns with its ordinary covolume bound and an archimedean saving of `2*n*log d`. It uses M47, the rational scale and the ordinary estimate. To obtain the strict S34P short family, it suffices to find **one** admissible selection at each arithmetic datum with the required total index on those same rows. The new terminal `riemannHypothesis_s34plus_joint_covolume_of_selected_index` takes precisely that supply.
 
-For strict M48, the remaining task is to bound the actual projected denominator
-cost at the served primes in the same normalization that controls the ordinary
-norm. The numerical example uses d = 9239 and p = 535919. Keep the level-prime
-and ordinary-place dependencies visible in the final audit. S5 and S5.P are on
-hold. Formal receipts identify their own commit, compiler and scope.
+At a nonsplit prime the difference of the two integer scale exponents gives a local clearing power for the physical projected span. An independently tested generator exponent may improve that bound. The diagonal determinant gives an index divisor with exponent equal to the sum of the smaller exponents, one per generator. At the explicit served prime 535919 with d = 9239, charging every generator the uniform clearing height runs into a factor exceeding `logB^41 - 1` in the necessary rank comparison. Cheaper individual valuations could still work. The upstream Hecke dimension bound controls column elementary divisors. A proof must connect those to the projected rows and sum their costs on one short selection. [Projected rows](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ServedClearance.lean) · [Selected prefix](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/M48SelectedPrefix.lean) · [Column bound](../../Zeta23Arithmetic/New/TwistedHecke/Counting.lean)
+
+For a dependent family, the valuation-ring argument chooses an independent subset of the nonintegral projected rows that spans them integrally. A block triangular matrix clears the entire original list. Its determinant is the product of the pivot clearances. Repeating rows therefore need not increase the price; the uniform exponent costs at most the dimension bound times the clearing exponent. For the fixture with d = 9239 and p = 535919, charging the uniform clearing exponent for every row dimension exceeds the full selected-prefix allowance whenever the row dimension is positive. This comparison concerns the price of that construction. The minimum determinant cost of the actual rows could be smaller. To meet the M48 budget one still needs small enough pivot exponents or a sufficiently small rank at the exceptional served places on the same rational scale. [Pivot construction](../../Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean) · [Physical rows](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ServedClearance.lean)
+
+At the level prime N, the Fourier preimage estimate supplies the clearing matrix for the selected rows. Its logarithmic determinant cost is at most `|t| · dim(Column) · allowedLoss(N) · log N`, where t is the selected set. The exact-short theorem charges this level cost once and requests matrices only for the remaining exceptional served primes. [Level-prime estimate](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean) · [Served-prime reduction](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/M48SelectedPrefix.lean)
+
+### The independent prime estimate
+
+The right-half-plane calculation expands the repository’s `lambdaClass` weights over the original and quadratically twisted Dirichlet characters. The principal character supplies the pole at one. With denominator ρ(ρ−1), each occurrence of an untwisted zero contributes −1/φ(18480), and a twisted occurrence contributes +1/φ(18480). Summing at a shared zero recovers its signed residue, including cancellations. Removing imprimitive Euler factors preserves analytic order throughout the open strip. The conductor-one branch uses the zeta count, and the other primitive characters use the archived local count. Together they give at most C(d) log(n+2) occurrences with n ≤ |Im ρ| < n+1, counting multiplicity at both signs of the height. [Character series](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorDirichletSeries.lean) · [Primitive orders](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimitiveCharacterOrders.lean) · [Quantitative count](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/CharacterZeroBandCount.lean)
+
+### Deterministic selectors
+
+For the linear choice 24T, a power tail with exponent α > 1/12 suffices. Shifting the exact arithmetic ramp from 2 to 43/48 gives a 5/48 power tail for all the fixed moduli in the selector. The shift includes the principal pole, the finite Euler factors of induced characters, the integrable shifted vertical and both horizontal limits. Evaluating the same selector at T²/24 gives the quadratic time T² with the original coefficient interval. Family 003 is the sole analytic premise of these two arithmetic selectors. The earlier, independently useful 43/48 shift also yields κ ≥ 19/16 for S1 and 43/48 < β < 1 for S2. [Contour shift](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorContourShift.lean) · [Family 003](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/docs/003.md)
+
+For the quadratic choice T², the fixed-modulus Vinogradov–Korobov prime number theorem for ordinary arithmetic progressions supplies the classical rate. The Lean reduction combines the reduced residue classes by the Chinese remainder theorem, bounds the exceptional powers of d by log x, absorbs the log-log loss, and applies Abel summation. The diagonal signed window determines the constant for the actual prime pair. The sole external analytic input of `quadratic_primeError_selector_of_ap_vk` is the published residue-class bound at the two fixed moduli N₀d and d. [Koukoulopoulos, Theorem 1.1](https://arxiv.org/abs/1203.0596) · [Residue classes](../../Zeta23/Step4Compression/Analytic/GWIN/FixedConductorClasses.lean) · [Arithmetic selector](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedConductorQuadraticSelector.lean)
+
+## The closed restricted endpoint
+
+The arithmetic right-line integral reproduces the original weighted finite sum for each positive real cutoff, including integral cutoffs where the last term is zero. Its normalized finite part at one is real. On the line 1/16, primitive reflection and the finite Euler corrections give a bound proportional to x^(−15/16). A common sequence of horizontal sides avoids zeros of all the participating characters. The finite signed residues tend to the sum over all actual occurrences. Taking the limit gives the complete centered explicit formula. At the 7/8 zero bound the resulting error is O_d(x^(−1/8)), including the boundary exponent. This supplies S1 for κ ≥ 9/8 and S2 for 7/8 < β < 1. [Exact inversion](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorRightLineComplex.lean) · [Signed residue limit](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorResidueExhaustion.lean) · [Population results](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorClosedEndpoint.lean)
+
+The Family 003 job is configured to reconstruct the reviewed OpenAI release and its two patched dependencies and to build its Dirichlet theorem with the project’s exact Lean 4.35.0 and Mathlib pins. A successful replay records the source revisions and the axioms of the composed selectors and population statements. OpenAI’s published source uses Lean 4.34.1. Source rehearsal identified 2,924 OpenAI modules and 19 modules from the two other packages. [Replay](qualify_family003.py) · [Published theorem](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/docs/003.md)
+
+## Independent arithmetic still required
+
+For strict S34P, the remaining task is to choose one admissible prefix for each arithmetic datum and construct clearing matrices at its exceptional served primes other than N. Their total logarithmic determinant cost, together with the explicit level-prime charge, must fit the original budget. The theorem `m48_exact_short_of_served_places` then supplies the strict short family. [Selected-prefix theorem](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/M48SelectedPrefix.lean)
+
+For full-range independent S1/S2, it suffices to prove that `weightedResidue d ρ = 0` for every allowed prime d and every ρ with Re ρ > 1/2. For each such location the formal proof sums all twisted and untwisted occurrences with their signed multiplicities. Absolute convergence permits regrouping the series, so these locations together contribute zero. Under this cancellation hypothesis and Family 003, the remaining occurrences give O_d(x^(−1/2)) and all four full-range population results. Proving cancellation for every allowed prime remains open. [Cancellation theorem](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorResidueCancellation.lean)
+
+The additional population theorem permits a different sufficiently large set of primes at each tolerance. For each of those primes, it asks for equality of the total twisted and untwisted zero orders throughout `1/2 + sᵢ < Re ρ ≤ 7/8`. The finite-height density bound gives this proposal a concrete obstruction. At any untwisted zero to the right of one half, the matching primes have a power-saving upper count. Requiring rich matching populations as `sᵢ → 0` would therefore establish zero-freeness in that half-plane for every character modulo 18480, including the principal character. [Matching-order theorems](../../Zeta23Arithmetic/Research/Step4Compression/Continuation/PrimeErrorResiduePopulation.lean)
+
+## Native moving intervals
+
+Write `M(n)` for the summatory Möbius function including the endpoint. At an admissible horizon X, assume `|M(n)| ≤ B√n` for every integer n ≤ X. The prefix on an actual cofactor interval is `M(u) − M(⌊L⌋)`. Both endpoints lie below X/k, and the definition of its lower cutoff gives `X/k ≤ L (log X)²`. This yields `prefixMaxAll α X ≤ 2B log X` at that same horizon for every cutoff α, including empty cofactor ranges. If the Mertens bound holds with B = X^(b+δ) on cofinal horizons for every δ > 0, the logarithm can be absorbed. For every ε > 0 there are cofinal horizons with `prefixMaxAll α X ≤ X^(b+ε)` for every α simultaneously. The native-prefix job compares the finite bound to a statement written in terms of the original targets and the finite Möbius sum. An independent cofinal estimate for B, or a stronger estimate for the actual increments, is still needed for a strict contraction. [Finite-horizon bound](../../Zeta23/Step4Compression/Native/S5Prefix/MertensBound.lean)
