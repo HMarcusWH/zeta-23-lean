@@ -1,7 +1,7 @@
 # Arithmetic frontier: guide to the final source
 
 This entry page describes the arithmetic-frontier material included in the
-[21 November 2026 snapshot](../../../../../docs/CURRENT_STATE.md). The dated
+[21 November 2026 snapshot](../../../../../docs/RESEARCH_ARCHIVE_2026-11-21.md). The dated
 [build specification](BUILD_SPEC.md) is preserved as its original contract.
 Later source and handovers record work beyond that initial increment.
 
