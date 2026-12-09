@@ -17,7 +17,7 @@
   "new_25_root_closure_receipt": null,
   "new_25_root_independent_repeat_receipt": null,
   "new_25_root_alternate_kernel_receipt": null,
-  "generic_narrow_check": "PENDING_ATTEMPT_NO_ACCEPTANCE",
+  "generic_narrow_check": "BLOCKED_BEFORE_THEOREM_CHECK_MISSING_MATHLIB_OBJECT",
   "original_unit_dispositions": [
     {
       "id": "S1.01",
@@ -322,5 +322,36 @@
     "NO_WORKFLOW_DISPATCH",
     "NO_MERGE",
     "NO_ADMISSION_PROMOTION"
-  ]
+  ],
+  "generic_narrow_receipt": "verification/step4-pr333/s1-n2-successor/generic-verification.json",
+  "generic_narrow_log": "verification/step4-pr333/s1-n2-successor/generic-compile.log",
+  "generic_narrow_exit_code": 1,
+  "generic_narrow_olean_produced": false,
+  "generic_narrow_theorem_body_reached": false,
+  "candidate_source_checks": {
+    "head": "0fdd58e608c409056f2a151b0540e398e7cfb85a",
+    "tests": [
+      {
+        "command": "python3 -B verification/step4-pr333/test_assembly.py",
+        "test_count": 6,
+        "exit_code": 0,
+        "seconds": 0.895,
+        "status": "PASS_SOURCE_DIAGNOSTICS_ONLY"
+      },
+      {
+        "command": "python3 -O -B verification/step4-pr333/test_assembly.py",
+        "test_count": 6,
+        "exit_code": 0,
+        "seconds": 0.841,
+        "status": "PASS_SOURCE_DIAGNOSTICS_ONLY"
+      }
+    ],
+    "qualification_driver_python_syntax": "PASS",
+    "qualification_driver_executed": false
+  },
+  "final_review_diff_intent": {
+    "added_files": 12,
+    "modified_existing_files": 0,
+    "deleted_existing_files": 0
+  }
 }

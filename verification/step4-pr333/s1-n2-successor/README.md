@@ -4,7 +4,7 @@
 
 This review adds four Lean modules with 25 supporting theorem bodies, separately authored expected propositions for every added theorem, and a scoped stock/type/axiom driver. It does not prove S1.09 or the selected-prime supplier. The original 15-unit S1 denominator and 186-unit project registry are unchanged.
 
-**New formal status:** All 25 additions remain uncompiled source candidates. A resource-limited narrow Mathlib-only check is being attempted separately; no new kernel acceptance is claimed here.
+**New formal status:** All 25 additions remain uncompiled source candidates. The final narrow Mathlib-only diagnostic exited at import loading because the pinned InfiniteSum.Real.olean was missing; it did not reach theorem checking. No new stock, exact-type, axiom, closure or alternate-kernel acceptance is claimed.
 
 The all-exponent, null-sequence and selected terminal declarations already exist on the baseline, but their values use the retained M48 hybrid arithmetic chain. Their names do not establish an independent dependency cut.
 
@@ -215,7 +215,12 @@ The hybrid tolerance uses m50_tagged_supply_of_m48_hybrid and m51_schedule_candi
 - Official Lean archive SHA-256 matched the release metadata: 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d.
 - Existing Lean executable reported the exact required 4.35.0 compiler commit.
 - Candidate and fixture Git blobs were fetched back and compared with submitted text.
-- The executor disconnected while the full authenticated stage was being prepared. It later reconnected; a narrow generic proof check was attempted separately. See the formal-status line and STATUS.json for its precise outcome.
+- On candidate commit 0fdd58e608c409056f2a151b0540e398e7cfb85a, both assembly source-test invocations were repeated: 6 tests PASS in normal mode and 6 PASS with Python optimization. These are source diagnostics, not Lean proof acceptance.
+- The supplied qualify.py passed Python syntax parsing. The 25-root driver itself was not executed.
+- Full authenticated stage preparation was not completed. The executor disconnected, and subsequent dependency setup was limited by available disk space. One dependency-materialization process received SIGKILL; its cause was not independently established.
+- The final direct generic diagnostic used Lean 4.35.0 at the pinned Mathlib source and exited 1 at import loading: Mathlib.Topology.Algebra.InfiniteSum.Real.olean was missing. No candidate .olean was produced and no theorem body or exact-type challenge was checked.
+- The complete command, search path, failure, source identities and earlier setup results are recorded in [generic-verification.json](generic-verification.json); the exact final compiler output is [generic-compile.log](generic-compile.log).
+- The local diagnostic narrowed the generic import and added one terminal newline. Its expected-source copy also had one extra terminal newline. Both byte differences were independently checked against the immutable repository blobs and are recorded explicitly; neither copy is reported as an exact-byte replay of the saved repository source.
 - The full new 25-root stock replay, four-channel closure, independent repeat, alternate-kernel replay and scientific admission are not established by this handback.
 
 ### Current baseline jobs, observed at 15:46:38 Stockholm
