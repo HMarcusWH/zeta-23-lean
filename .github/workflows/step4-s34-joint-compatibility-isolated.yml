@@ -1,0 +1,71 @@
+name: S34 isolated literal-witness compatibility
+on:
+  push:
+    branches: [work/s34-joint-receipts-20261209]
+    paths:
+      - Zeta23Arithmetic/Research/Step4Compression/S34/JointReceiptCompatibility.lean
+      - verification/step4-pr333/expected/JointReceiptCompatibilityExpected.lean
+      - verification/step4-pr333/qualify_s34_joint_compatibility_isolated.py
+      - .github/workflows/step4-s34-joint-compatibility-isolated.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 35de178dbbca5700ec884f368ec7849075a296fe
+          fetch-depth: 0
+          persist-credentials: false
+          path: baseline
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+          path: candidate
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Zeta23Arithmetic/Research/Step4Compression/S34/JointReceiptCompatibility.lean
+            /verification/step4-pr333/expected/JointReceiptCompatibilityExpected.lean
+            /verification/step4-pr333/qualify_s34_joint_compatibility_isolated.py
+            /verification/step4-pr333/qualify_s34_joint_budget_isolated.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Prepare unchanged authenticated baseline
+        working-directory: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash verification/step4-pr333/qualify_s3_direct.sh prepare "$RUNNER_TEMP/s34-geo-stage" "$RUNNER_TEMP/s34-geo-receipts/baseline"
+      - name: Install authenticated compact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+          rm -- "$archive"
+      - name: Compile the explicit two-file overlay and exact conditional types
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B candidate/verification/step4-pr333/qualify_s34_joint_compatibility_isolated.py "$GITHUB_WORKSPACE/baseline" "$RUNNER_TEMP/s34-geo-stage" "$RUNNER_TEMP/s34-geo-receipts"
+      - name: Preserve source-bound stock evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s34-compatibility-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/s34-geo-receipts
+          if-no-files-found: warn
