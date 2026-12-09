@@ -1,0 +1,190 @@
+Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:77:8: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6037311Z   ϑ
+2026-12-09T10:25:25.6037627Z has type
+2026-12-09T10:25:25.6037968Z   D.Twist
+2026-12-09T10:25:25.6038321Z but is expected to have type
+2026-12-09T10:25:25.6038752Z   D.MFoldTwist
+2026-12-09T10:25:25.6039113Z in the application
+2026-12-09T10:25:25.6039519Z   D.Θ ϑ
+2026-12-09T10:25:25.6040462Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:89:13: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6041441Z   ϑ
+2026-12-09T10:25:25.6041749Z has type
+2026-12-09T10:25:25.6042070Z   D.Twist
+2026-12-09T10:25:25.6042408Z but is expected to have type
+2026-12-09T10:25:25.6043059Z   D.MFoldTwist
+2026-12-09T10:25:25.6043409Z in the application
+2026-12-09T10:25:25.6043806Z   D.Θ ϑ
+2026-12-09T10:25:25.6044760Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:90:11: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6045822Z   ϑ
+2026-12-09T10:25:25.6046115Z has type
+2026-12-09T10:25:25.6046457Z   D.Twist
+2026-12-09T10:25:25.6046821Z but is expected to have type
+2026-12-09T10:25:25.6047251Z   D.MFoldTwist
+2026-12-09T10:25:25.6047637Z in the application
+2026-12-09T10:25:25.6048057Z   D.Θ ϑ
+2026-12-09T10:25:25.6048869Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:77:69: error: unsolved goals
+2026-12-09T10:25:25.6049767Z P : Parameters
+2026-12-09T10:25:25.6050115Z D : Data P
+2026-12-09T10:25:25.6050491Z p : ℕ
+2026-12-09T10:25:25.6050889Z inst✝ : Fact (Nat.Prime p)
+2026-12-09T10:25:25.6051333Z ι : PadicPlace p
+2026-12-09T10:25:25.6051750Z hsmall : D.IsSmallNonsplit p
+2026-12-09T10:25:25.6052219Z q : ℚ
+2026-12-09T10:25:25.6053268Z vq : ‖↑q‖ = ‖↑p‖ ^ D.unmarkedScaleExponent p
+2026-12-09T10:25:25.6053787Z ϑ : D.Twist
+2026-12-09T10:25:25.6054215Z hQ : p.Coprime ϑ.levelNorm
+2026-12-09T10:25:25.6054592Z s : D.G
+2026-12-09T10:25:25.6055022Z φ : SubmoduleElem D.ramifiedColumns
+2026-12-09T10:25:25.6055590Z hφ : φ ∈ D.integralRamified
+2026-12-09T10:25:25.6056082Z Ψ : D.Twist → Translations →₀ ℂ
+2026-12-09T10:25:25.6056607Z G : ∀ (ϑ : D.Twist), IsGoodDatum ϑ (Ψ ϑ)
+2026-12-09T10:25:25.6057093Z S :
+2026-12-09T10:25:25.6057560Z   ∀ (ϑ : D.Twist) (φ : ↥D.ramifiedColumns),
+2026-12-09T10:25:25.6058609Z     (Data.ι ϑ.toTameChar) (D.poincare ((↑⋯.choose • D.ramifiedColumns.subtype) φ)) = (Bμ ϑ.toTameChar (Ψ ϑ)) ↑φ
+2026-12-09T10:25:25.6059580Z hv : ↑φ ∈ integralColumns
+2026-12-09T10:25:25.6060436Z hg : GaugeLe 1 (↑p ^ (↑D.m * D.collisionSum p ∅ + D.loss p - D.gain p)) ((Bμ ϑ.toTameChar (Ψ ϑ)) ↑φ)
+2026-12-09T10:25:25.6061183Z k :
+2026-12-09T10:25:25.6061537Z   ∀ {β : ℤ},
+2026-12-09T10:25:25.6062529Z     ↑D.m * D.collisionSum p ∅ + D.loss p - D.gain p ≤ -↑β → ↑p ^ (-β) • (Bμ ϑ.toTameChar (Ψ ϑ)) ↑φ ∈ integralFormsAt ⊤ 1
+2026-12-09T10:25:25.6064220Z hk : ↑p ^ (- -D.unmarkedScaleExponent p) • (Bμ ϑ.toTameChar (Ψ ϑ)) ↑φ ∈ integralFormsAt ⊤ 1
+2026-12-09T10:25:25.6065205Z ⊢ (D.Θ sorry) (↑q • (D.projectedPoincare s) φ) ∈ integralForms ι
+2026-12-09T10:25:25.6066421Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:100:18: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6067743Z   ϑ
+2026-12-09T10:25:25.6068075Z has type
+2026-12-09T10:25:25.6068392Z   D.Twist
+2026-12-09T10:25:25.6068736Z but is expected to have type
+2026-12-09T10:25:25.6069126Z   D.MFoldTwist
+2026-12-09T10:25:25.6069474Z in the application
+2026-12-09T10:25:25.6069847Z   D.Θ ϑ
+2026-12-09T10:25:25.6070736Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:102:15: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6071776Z   ϑ
+2026-12-09T10:25:25.6072077Z has type
+2026-12-09T10:25:25.6072387Z   D.Twist
+2026-12-09T10:25:25.6072889Z but is expected to have type
+2026-12-09T10:25:25.6073337Z   D.MFoldTwist
+2026-12-09T10:25:25.6073639Z in the application
+2026-12-09T10:25:25.6073987Z   D.Θ ϑ
+2026-12-09T10:25:25.6074801Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:109:12: warning: This simp argument is unused:
+2026-12-09T10:25:25.6075772Z   Matrix.one_apply
+2026-12-09T10:25:25.6075975Z 
+2026-12-09T10:25:25.6076165Z Hint: Omit it from the simp argument list.
+2026-12-09T10:25:25.6076649Z   [apply] simp [hki, Ne.symm hki]
+2026-12-09T10:25:25.6089278Z 
+2026-12-09T10:25:25.6089735Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T10:25:25.6091075Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:109:30: warning: This simp argument is unused:
+2026-12-09T10:25:25.6092133Z   hki
+2026-12-09T10:25:25.6092313Z 
+2026-12-09T10:25:25.6092509Z Hint: Omit it from the simp argument list.
+2026-12-09T10:25:25.6093268Z   [apply] simp [Matrix.one_apply, Ne.symm hki]
+2026-12-09T10:25:25.6093636Z 
+2026-12-09T10:25:25.6094025Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T10:25:25.6095372Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:122:15: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6096520Z   ϑ
+2026-12-09T10:25:25.6096823Z has type
+2026-12-09T10:25:25.6097140Z   D.Twist
+2026-12-09T10:25:25.6097483Z but is expected to have type
+2026-12-09T10:25:25.6097861Z   D.MFoldTwist
+2026-12-09T10:25:25.6098168Z in the application
+2026-12-09T10:25:25.6098520Z   D.Θ ϑ
+2026-12-09T10:25:25.6099348Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:135:8: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6100394Z   ϑ
+2026-12-09T10:25:25.6100669Z has type
+2026-12-09T10:25:25.6100980Z   D.Twist
+2026-12-09T10:25:25.6101230Z but is expected to have type
+2026-12-09T10:25:25.6101478Z   D.MFoldTwist
+2026-12-09T10:25:25.6101913Z in the application
+2026-12-09T10:25:25.6102156Z   D.Θ ϑ
+2026-12-09T10:25:25.6106498Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:139:13: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6107211Z   ϑ
+2026-12-09T10:25:25.6107483Z has type
+2026-12-09T10:25:25.6107856Z   D.Twist
+2026-12-09T10:25:25.6108079Z but is expected to have type
+2026-12-09T10:25:25.6108325Z   D.MFoldTwist
+2026-12-09T10:25:25.6108547Z in the application
+2026-12-09T10:25:25.6108790Z   D.Θ ϑ
+2026-12-09T10:25:25.6109329Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:140:11: error: Application type mismatch: The argument
+2026-12-09T10:25:25.6109938Z   ϑ
+2026-12-09T10:25:25.6110118Z has type
+2026-12-09T10:25:25.6110304Z   D.Twist
+2026-12-09T10:25:25.6110506Z but is expected to have type
+2026-12-09T10:25:25.6110743Z   D.MFoldTwist
+2026-12-09T10:25:25.6111025Z in the application
+2026-12-09T10:25:25.6111319Z   D.Θ ϑ
+2026-12-09T10:25:25.6111787Z Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean:135:69: error: unsolved goals
+2026-12-09T10:25:25.6112316Z P : Parameters
+2026-12-09T10:25:25.6112524Z D : Data P
+2026-12-09T10:25:25.6112962Z p : ℕ
+2026-12-09T10:25:25.6113275Z inst✝ : Fact (Nat.Prime p)
+2026-12-09T10:25:25.6113579Z ι : PadicPlace p
+2026-12-09T10:25:25.6113886Z hN : p ≠ D.N
+2026-12-09T10:25:25.6114161Z hd : p ≠ P.d
+2026-12-09T10:25:25.6114369Z q : ℚ
+2026-12-09T10:25:25.6114785Z hq : ‖↑q‖ = 1
+2026-12-09T10:25:25.6115017Z ϑ : D.Twist
+2026-12-09T10:25:25.6115248Z hQ : p.Coprime ϑ.levelNorm
+2026-12-09T10:25:25.6115585Z s : D.G
+2026-12-09T10:25:25.6115933Z φ : SubmoduleElem D.ramifiedColumns
+2026-12-09T10:25:25.6116248Z hφ : φ ∈ D.integralRamified
+2026-12-09T10:25:25.6116618Z Ψ : D.Twist → Translations →₀ ℂ
+2026-12-09T10:25:25.6116961Z G : ∀ (ϑ : D.Twist), IsGoodDatum ϑ (Ψ ϑ)
+2026-12-09T10:25:25.6117225Z S :
+2026-12-09T10:25:25.6117622Z   ∀ (ϑ : D.Twist) (φ : ↥D.ramifiedColumns),
+2026-12-09T10:25:25.6118668Z     (Data.ι ϑ.toTameChar) (D.poincare ((↑⋯.choose • D.ramifiedColumns.subtype) φ)) = (Bμ ϑ.toTameChar (Ψ ϑ)) ↑φ
+2026-12-09T10:25:25.6119586Z hv : ↑φ ∈ integralColumns
+2026-12-09T10:25:25.6120147Z hg : GaugeLe 1 1 ((Bμ ϑ.toTameChar (Ψ ϑ)) ↑φ)
+2026-12-09T10:25:25.6120887Z ⊢ (D.Θ sorry) (↑q • (D.projectedPoincare s) φ) ∈ integralForms ι
+2026-12-09T10:25:25.6121226Z 
+2026-12-09T10:25:25.6150141Z ##[error]Process completed with exit code 1.
+2026-12-09T10:25:25.6281550Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T10:25:25.6281977Z with:
+2026-12-09T10:25:25.6282205Z   name: paper-normalization-48194939065-1
+2026-12-09T10:25:25.6283169Z   path: /home/runner/work/_temp/receipts
+!/home/runner/work/_temp/receipts/*/exporter
+!/home/runner/work/_temp/receipts/*/*.jsonl
+
+2026-12-09T10:25:25.6283776Z   if-no-files-found: warn
+2026-12-09T10:25:25.6284021Z   compression-level: 6
+2026-12-09T10:25:25.6284247Z   overwrite: false
+2026-12-09T10:25:25.6284479Z   include-hidden-files: false
+2026-12-09T10:25:25.6284738Z env:
+2026-12-09T10:25:25.6284932Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-09T10:25:25.6285160Z   LEAN_NUM_THREADS: 2
+2026-12-09T10:25:25.6285381Z   LAKE_ARTIFACT_CACHE: false
+2026-12-09T10:25:25.6285704Z   MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+2026-12-09T10:25:25.6286043Z   GROUP: normalization
+2026-12-09T10:25:25.6286334Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T10:25:25.6286803Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T10:25:25.6287247Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T10:25:25.6287646Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T10:25:25.6288051Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T10:25:25.6288457Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T10:25:25.6288789Z ##[endgroup]
+2026-12-09T10:25:25.8463518Z (node:16709) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T10:25:25.8464708Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T10:25:25.8644410Z With the provided path, there will be 18 files uploaded
+2026-12-09T10:25:25.8648589Z Artifact name is valid!
+2026-12-09T10:25:25.8649514Z Root directory input is valid!
+2026-12-09T10:25:26.1864879Z Beginning upload of artifact content to blob storage
+2026-12-09T10:25:26.2911193Z (node:16709) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T10:25:26.7669902Z Uploaded bytes 831495
+2026-12-09T10:25:26.8293525Z Finished uploading artifact content to blob storage!
+2026-12-09T10:25:26.8294592Z SHA256 digest of uploaded artifact zip is cdb6db7239022ac581e2d1810c6c7509a4d9746256e8a717751db8a517e1af2d
+2026-12-09T10:25:26.8296261Z Finalizing artifact upload
+2026-12-09T10:25:27.2274278Z Artifact paper-normalization-48194939065-1.zip successfully finalized. Artifact ID 16272250800
+2026-12-09T10:25:27.2275185Z Artifact paper-normalization-48194939065-1 has been successfully uploaded! Final size is 831495 bytes. Artifact ID is 16272250800
+2026-12-09T10:25:27.2282357Z Artifact download URL: https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48194939065/artifacts/16272250800
+2026-12-09T10:25:27.2505111Z Post job cleanup.
+2026-12-09T10:25:27.3406940Z [command]/usr/bin/git version
+2026-12-09T10:25:27.3453889Z git version 2.56.1
+2026-12-09T10:25:27.3496461Z Temporarily overriding HOME='/home/runner/work/_temp/4e4d24c5-0c88-41b2-b0d9-f8c1a019f9cf' before making global git config changes
+2026-12-09T10:25:27.3497843Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T10:25:27.3503850Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/zeta-23-lean/zeta-23-lean
+2026-12-09T10:25:27.3547911Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T10:25:27.3589814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T10:25:27.3940388Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T10:25:27.3982310Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T10:25:27.4320859Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T10:25:27.4366919Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T10:25:27.4847243Z Cleaning up orphan processes
+2026-12-09T10:25:27.5363177Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

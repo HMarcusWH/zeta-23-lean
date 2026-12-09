@@ -1,0 +1,10 @@
+["lake", "build", "Cache.Lean:c.o"]
+✔ [3/3] Built Cache.Lean:c.o (735ms)
+Build completed successfully (3 jobs).
+["lake", "build", "Batteries.Tactic.OpenPrivate:c.o"]
+✔ [3/3] Built Batteries.Tactic.OpenPrivate:c.o (2.6s)
+Build completed successfully (3 jobs).
+["lake", "build", "Cache.IO:c.o"]
+✔ [6/6] Built Cache.IO:c.o (3.4s)
+Build completed successfully (6 jobs).
+["lake", "build", "Cache.Hashing:c.o"]
