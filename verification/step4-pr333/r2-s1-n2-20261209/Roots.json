@@ -1,0 +1,126 @@
+{
+  "schema": "R2_S1_N2_ROOTS_V1",
+  "lane": "R2-06 / S1-N2",
+  "base_commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+  "scope": "Seven supplemental obstruction candidates; no original supplier or terminal is filled.",
+  "compiler": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "fixture": {
+    "path": "Expected.lean",
+    "git_blob": "2042bf0d3b48a673540e2b198941b4c3b8f9549c",
+    "freeze_commit": "c1a8d02bc15dc15968e4ea78fe5e67c8fc25d2f4",
+    "initial_freeze_commit": "86b8aaeaa27f06cecd90c698a5b5f17c449b6037",
+    "authorship": "Literal propositions authored during research, committed before candidate sources; no candidate alias or metaprogram synthesizes them."
+  },
+  "roots": [
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.eventual_weighted_energy_growth_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.EventualEnergyGrowth",
+      "literal_expected_definition": "def EventualEnergyGrowth : Prop :=\n  ∀ {d : Nat.Primes} (hd : AllowedPrime d)\n    (χ : DirichletCharacter ℂ 18480) {b h : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    TwistsAvoid d b |ρ.im| → 0 < h → h < 3 * (ρ.re - 1 / 2) →\n    ∀ᶠ Y : ℝ in atTop, Y ^ h ≤ weightedEnergy d Y",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.not_good_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.NotGood",
+      "literal_expected_definition": "def NotGood : Prop :=\n  ∀ {d : Nat.Primes} (hd : AllowedPrime d)\n    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    TwistsAvoid d b |ρ.im| → 0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ¬ Good κ d",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.good_subset_bad_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.GoodSubsetBad",
+      "literal_expected_definition": "def GoodSubsetBad : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    {d : Nat.Primes | Good κ d} ⊆ Bad b |ρ.im|",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.powerSaving_good_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.PowerSavingGood",
+      "literal_expected_definition": "def PowerSavingGood : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    PowerSavingCount {d : Nat.Primes | Good κ d}",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.nongood_massInf_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.NongoodMassInf",
+      "literal_expected_definition": "def NongoodMassInf : Prop := by\n  classical\n  exact ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ¬ Summable (fun d : Nat.Primes =>\n      if AllowedPrime d ∧ ¬ Good κ d then Real.log (d.1 : ℝ) / d.1 else 0)",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.energyBadSnapshot_mass_tendsto_atTop_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.SnapshotMassDiverges",
+      "literal_expected_definition": "def SnapshotMassDiverges : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →\n    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),\n      Tendsto X atTop atTop → Tendsto Y atTop atTop →\n      Tendsto\n        (fun n => ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),\n          Real.log (d.1 : ℝ) / d.1) atTop atTop",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.no_bounded_energy_snapshots_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.NoBoundedSnapshots",
+      "literal_expected_definition": "def NoBoundedSnapshots : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →\n    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),\n      Tendsto X atTop atTop → Tendsto Y atTop atTop →\n      ¬ ∃ K : ℝ, ∀ n,\n        ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),\n          Real.log (d.1 : ℝ) / d.1 ≤ K",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_policy": {
+    "basis": "Reuse central analytic four-channel dependency audit; supplemental explicit exclusions below must also be checked. These are intended gates, not an observed closure receipt.",
+    "forbidden_exact_additions": [
+      "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
+      "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
+      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
+      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
+      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal"
+    ],
+    "forbidden_origins": [
+      "Zeta23.RHReference.*"
+    ],
+    "required_actual_inputs": [
+      "Zeta23.Step4Compression.Weighted.S2.weightedResidue_ne_zero_of_untwisted_zero",
+      "Deduction.landau_window",
+      "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving",
+      "Zeta23.Step4Compression.Weighted.S1.eventually_energy_gt_of_not_good",
+      "Zeta23.Step4Compression.Weighted.S1.summable_not_good_of_bounded_energy_snapshots"
+    ],
+    "graph_status": "BLOCKED_ENVIRONMENT",
+    "dependency_authentication": "NOT_PERFORMED",
+    "source_note": "Imports are not a proof-dependency graph. No transitive forbidden-reference exclusion is certified."
+  },
+  "phase_status": {
+    "source_identity": "RECORDED",
+    "stock": "BLOCKED_ENVIRONMENT",
+    "literal_type_universe_binder": "BLOCKED_ENVIRONMENT",
+    "axioms": "BLOCKED_ENVIRONMENT",
+    "full_closure": "BLOCKED_ENVIRONMENT",
+    "fresh_repeat": "BLOCKED_ENVIRONMENT",
+    "independent_dependency_rebuild": "BLOCKED_ENVIRONMENT",
+    "alternate": "BLOCKED_ENVIRONMENT",
+    "negative_controls": "NOT_EXECUTED",
+    "python_normal_and_optimized": "NOT_EXECUTED"
+  },
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "central_registration": "NOT_REQUESTED_OR_PERFORMED",
+  "claim_status": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ]
+}

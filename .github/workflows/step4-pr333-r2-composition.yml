@@ -1,0 +1,174 @@
+name: Step 4 Round 2 composition and supplemental checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  STEP4_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+
+jobs:
+  composition:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install exact algebra control dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Authenticate source, all eight ancestors and unchanged contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/r2-integration-20261210
+          mkdir -p "$RUNNER_TEMP/r2-source"
+          python3 -B "$root/check_composition.py" --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/r2-source/composition.json" 2>&1 | tee "$RUNNER_TEMP/r2-source/composition.log"
+          python3 -B verification/step4-pr333/integration-20261209/check_integration.py --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/r2-source/original-composition.json" 2>&1 | tee "$RUNNER_TEMP/r2-source/original-composition.log"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check 2>&1 | tee "$RUNNER_TEMP/r2-source/source-seal.log"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification 2>&1 | tee "$RUNNER_TEMP/r2-source/classification.log"
+      - name: Exercise rejection and finite controls in both Python modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/r2-integration-20261210
+          for mode in normal optimized; do
+            args=(-B)
+            if [ "$mode" = optimized ]; then args=(-O -B); fi
+            python3 "${args[@]}" "$root/test_composition.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/composition-$mode.log"
+            python3 "${args[@]}" "$root/test_probes.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/probes-$mode.log"
+            python3 "${args[@]}" "$root/test_qualify.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/qualification-controls-$mode.log"
+            python3 "${args[@]}" verification/step4-pr333/r2-b051-b052/controls.py --repo . --out "$RUNNER_TEMP/r2-source/b051-b052-$mode.json"
+            python3 "${args[@]}" verification/step4-pr333/r2-s4/test_universal_clearance.py 2>&1 | tee "$RUNNER_TEMP/r2-source/universal-clearance-$mode.log"
+            python3 "${args[@]}" verification/step4-pr333/r2-s34slack-20261209/checks/check_actual_clearance_controls.py > "$RUNNER_TEMP/r2-source/slack-$mode.json"
+          done
+          node verification/step4-pr333/r2-s34plus-20261209/finite_controls.js > "$RUNNER_TEMP/r2-source/selected-price.json"
+      - name: Generate the exact supplemental proof consumers
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/generate_probes.py --repo . --out "$RUNNER_TEMP/r2-source/probes"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r2-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-source
+          if-no-files-found: warn
+
+  supplemental:
+    needs: composition
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scope: ["s3-kernel-rank", "s3-actual", "physical-transfer", "selected-scalar", "selected-actual", "universal-clearance", "actual-clearance", "balanced-tolerance", "window-countermodel", "s1-obstructions", "s2-endpoint-generic", "s2-quantization", "s2-growth", "s2-endpoint-actual", "gwin-decay"]
+        repeat: ["a", "b"]
+    env:
+      R2_SCOPE: ${{ matrix.scope }}
+      R2_REPEAT: ${{ matrix.repeat }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install runtime authentication dependency
+        run: python3 -m pip install zstandard==0.25.0
+      - name: Authenticate private pinned runtime
+        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh compact "$RUNNER_TEMP/r2-runtime" "$RUNNER_TEMP/r2-runtime-evidence"
+      - name: Prepare exact source and pinned package cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/integration-20261209
+          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-preparation" "$RUNNER_TEMP/r2-historical-checkouts"
+          python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-packages"
+          python3 -B "$root/analytic/compatibility/apply.py" "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-preparation/s3-source.json" "$RUNNER_TEMP/r2-compatibility"
+      - name: Compile independent expectations, fresh candidates and intended controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py stock \
+            --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --repeat "$R2_REPEAT" \
+            --stage "$RUNNER_TEMP/r2-stage" --source-receipt "$RUNNER_TEMP/r2-compatibility/source-effective.json" \
+            --runtime-receipt "$RUNNER_TEMP/r2-runtime-evidence/authentication/runtime-receipt.json" \
+            --out "$RUNNER_TEMP/r2-proof"
+      - name: Export and audit complete four-channel dependency closure
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py closure --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --stage "$RUNNER_TEMP/r2-stage" --out "$RUNNER_TEMP/r2-proof"
+      - name: Provision unchanged comparator sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          test -x /usr/bin/bwrap
+      - name: Run alternate kernels and forbidden-axiom rejection
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py alternate --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --stage "$RUNNER_TEMP/r2-stage" --out "$RUNNER_TEMP/r2-proof"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r2-supplemental-${{ matrix.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r2-proof
+            ${{ runner.temp }}/r2-preparation
+            ${{ runner.temp }}/r2-compatibility
+            ${{ runner.temp }}/r2-runtime-evidence
+            ${{ runner.temp }}/r2-packages
+          if-no-files-found: warn
+
+  supplemental-comparison:
+    needs: [composition, supplemental]
+    if: always() && needs.composition.result == 'success'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: ["s3-kernel-rank", "s3-actual", "physical-transfer", "selected-scalar", "selected-actual", "universal-clearance", "actual-clearance", "balanced-tolerance", "window-countermodel", "s1-obstructions", "s2-endpoint-generic", "s2-quantization", "s2-growth", "s2-endpoint-actual", "gwin-decay"]
+    env:
+      R2_SCOPE: ${{ matrix.scope }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: r2-supplemental-${{ matrix.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-repeat-a
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: r2-supplemental-${{ matrix.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-repeat-b
+      - name: Compare retained fresh objects, sources and full closure bytes
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py compare --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --first "$RUNNER_TEMP/r2-repeat-a/r2-proof" --second "$RUNNER_TEMP/r2-repeat-b/r2-proof" --out "$RUNNER_TEMP/r2-stock-repeat.json"
+      - name: Require alternate acceptance on both repeats
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py compare --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --first "$RUNNER_TEMP/r2-repeat-a/r2-proof" --second "$RUNNER_TEMP/r2-repeat-b/r2-proof" --require-alternate --out "$RUNNER_TEMP/r2-alternate-repeat.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r2-repeat-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r2-stock-repeat.json
+            ${{ runner.temp }}/r2-alternate-repeat.json
+          if-no-files-found: warn
