@@ -1,0 +1,346 @@
+{
+  "canonical_nine_source_bytes_unchanged": true,
+  "compatibility_three_interfaces_preserved": true,
+  "count": 12,
+  "proof_digest_scope": "Compiled-module artifact digests cover the proof bodies; individual Expr repr exports were deliberately not created.",
+  "roots": [
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 7184,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "repeat_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected0",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod",
+      "source": {
+        "bytes": 7876,
+        "git_blob": "0908bc8e74b5f871ea40964d25e1d0d8d8d1ddd8",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+        "sha256": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 9441,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "repeat_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected1",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix",
+      "source": {
+        "bytes": 7876,
+        "git_blob": "0908bc8e74b5f871ea40964d25e1d0d8d8d1ddd8",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+        "sha256": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 8766,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "repeat_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected2",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix",
+      "source": {
+        "bytes": 7876,
+        "git_blob": "0908bc8e74b5f871ea40964d25e1d0d8d8d1ddd8",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+        "sha256": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 9439,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "repeat_sha256": "03542193c70cfa636a5a69b8b9552d89576cd5c6841084b8a16a277aef6ae9c5",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected3",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix",
+      "source": {
+        "bytes": 7876,
+        "git_blob": "0908bc8e74b5f871ea40964d25e1d0d8d8d1ddd8",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+        "sha256": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 13273,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "repeat_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected4",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price",
+      "source": {
+        "bytes": 5837,
+        "git_blob": "c0219fd23f65fd882a8b5527196c19a53cdb0855",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+        "sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 15500,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "repeat_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected5",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price",
+      "source": {
+        "bytes": 5837,
+        "git_blob": "c0219fd23f65fd882a8b5527196c19a53cdb0855",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+        "sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 15318,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "repeat_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected6",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price",
+      "source": {
+        "bytes": 5837,
+        "git_blob": "c0219fd23f65fd882a8b5527196c19a53cdb0855",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+        "sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 15721,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "repeat_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected7",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price",
+      "source": {
+        "bytes": 5837,
+        "git_blob": "c0219fd23f65fd882a8b5527196c19a53cdb0855",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+        "sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 14827,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": true,
+        "primary_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "repeat_sha256": "b6d33577596cf0c0661bf3049f3c4e7cecfacdf8d4e247cf1890041fc7291e88",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "S4GenericIndependentExpected.Expected8",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price",
+      "source": {
+        "bytes": 5837,
+        "git_blob": "c0219fd23f65fd882a8b5527196c19a53cdb0855",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+        "sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 3222,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": false,
+        "primary_sha256": "f51beb3aac8b098df7d482dd8862e1fce06ab0f9537f912cc8008eb90c002841",
+        "repeat_sha256": "7aa8898e07a8faddf2c23ae39952843486631ed45454b2b9b87c9bb39ed15f5d",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "Step4S4S34PlusIntegrationExpected.IrredundantSpanModulo",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo",
+      "source": {
+        "bytes": 4204,
+        "git_blob": "2cfc692a8c0c68bfdeda30848bc523c5bd2dbd7d",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivotsCompatibility.lean",
+        "sha256": "e93105347aed7c986356f04fad92be1eef424dcc21968746d41c6814da9b9b35"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 7172,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": false,
+        "primary_sha256": "f51beb3aac8b098df7d482dd8862e1fce06ab0f9537f912cc8008eb90c002841",
+        "repeat_sha256": "7aa8898e07a8faddf2c23ae39952843486631ed45454b2b9b87c9bb39ed15f5d",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "Step4S4S34PlusIntegrationExpected.IndependentOfIrredundantSpanModulo",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.independent_of_irredundant_span_modulo",
+      "source": {
+        "bytes": 4204,
+        "git_blob": "2cfc692a8c0c68bfdeda30848bc523c5bd2dbd7d",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivotsCompatibility.lean",
+        "sha256": "e93105347aed7c986356f04fad92be1eef424dcc21968746d41c6814da9b9b35"
+      }
+    },
+    {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_declarations": 9442,
+      "compiled_proof_artifact": {
+        "identical_except_single_source_directory": true,
+        "identical_raw_bytes": false,
+        "primary_sha256": "f51beb3aac8b098df7d482dd8862e1fce06ab0f9537f912cc8008eb90c002841",
+        "repeat_sha256": "7aa8898e07a8faddf2c23ae39952843486631ed45454b2b9b87c9bb39ed15f5d",
+        "scope": "SHA256 OF COMPLETE COMPILED MODULE CONTAINING THIS PROOF; NOT A PER-DECLARATION TERM EXPORT"
+      },
+      "exact_elaborated_type": "PASS",
+      "expected_constant": "Step4S4S34PlusIntegrationExpected.IrredundantQuotientPivotMatrix",
+      "four_channel_union_graph_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+      "rigid_universe_and_binder_comparison": "PASS",
+      "root": "Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix",
+      "source": {
+        "bytes": 4204,
+        "git_blob": "2cfc692a8c0c68bfdeda30848bc523c5bd2dbd7d",
+        "matches_reviewed_overlay": true,
+        "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivotsCompatibility.lean",
+        "sha256": "e93105347aed7c986356f04fad92be1eef424dcc21968746d41c6814da9b9b35"
+      }
+    }
+  ],
+  "source_commit": "124c35bc0fe188a2e9070c111357b44d4f373660",
+  "source_tree": "becd21806549aa36b0dbe9dd3287608613795ff1"
+}

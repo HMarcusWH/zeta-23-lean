@@ -1,0 +1,18 @@
+{
+  "branch": "work/s4-s34plus-integration-20261209",
+  "parent": "96c39f44c2f1d47597b4b5fabca9bf1590cc864f",
+  "freeze_commit": "a34e241d6c112e60249bf2a000e8fd3169d020b4",
+  "freeze_tree": "874c5c4119ffef4f5a57dd2f3b1454f050eeaedb",
+  "frozen_before_candidate_implementation": true,
+  "recorded_at_utc": "2026-12-09T17:47:42.878737+00:00",
+  "fixtures": {
+    "CompatibilityExpected.lean": {
+      "sha256": "bde6271793971dd7ef752ac418f9647ad63361f3fced089207fe16554562e072",
+      "git_blob": "df52ab4e59b3ac67d89d2c1d3049644bd038d4fe"
+    },
+    "GenericIndependentExpected.lean": {
+      "sha256": "e0ddda3dff1f02f46dc0dd1803a65038b5808f10224cb722aa58ca297b713410",
+      "git_blob": "39e9cd878d9462c69ac7322b9224dcc0d5142f9c"
+    }
+  }
+}

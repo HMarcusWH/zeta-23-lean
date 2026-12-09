@@ -1,0 +1,619 @@
+{
+  "arithmetic": {
+    "M48IdentityOnlyNegative": "BLOCKED_BEFORE_TARGET_NOT_AN_EXPECTED_NEGATIVE_PASS",
+    "S34P_09_cost_receipt": "UNMEASURED",
+    "S4_04_exact_consumer": "BLOCKED_BEFORE_TARGET_M49TaggedReceiptData_OBJECT_ABSENT",
+    "baseline_M48TaggedBasisData": "COMPILED",
+    "changed_M48_body_compilation": "NOT_REACHED",
+    "first_remaining_blocker": {
+      "argv": [
+        "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/bin/lean",
+        "--root=/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/arithmetic-alias-retry/source",
+        "-o",
+        "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/arithmetic-alias-retry/objects/Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.olean",
+        "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/arithmetic-alias-retry/source/Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean"
+      ],
+      "cwd": "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/arithmetic-alias-retry",
+      "diagnostic": "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/arithmetic-alias-retry/source/Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ShortWitnessData.lean:1:0: error: object file '/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/arithmetic-alias-retry/objects/Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.olean' of module Zeta23Arithmetic.Research.Step4Compression.Common.EndgameDefinitions does not exist\n",
+      "exit_code": 1,
+      "git_blob": "99a55bf1ca8144b2239ae94120752a6fa6db3a6c",
+      "log_sha256": "2c84e5a111133621f8f59c48469d021eb4aebac77d4ab645d70ae5f9b6fe24bc",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ShortWitnessData",
+      "object_sha256": null,
+      "seconds": 0.5468296310009464,
+      "source_origin": "baseline@35de178dbbca5700ec884f368ec7849075a296fe",
+      "source_sha256": "75cd0490d348ddd7015f6917f0249b79dc3d858877d9572c756f0cbcbfd3685a"
+    },
+    "full_arithmetic_closure": "NOT_RUN",
+    "owned_pinned_Mathlib_alias": "COMPILED",
+    "selected_index_fixture_and_six_Lean_negative_controls": "BLOCKED_BEFORE_TARGET",
+    "status": "BLOCKED_BEFORE_CHANGED_TARGET_BODIES",
+    "supplier_qualification": false
+  },
+  "baseline": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "checker_environment_and_binary_sha256": {
+    "arch": "x86_64",
+    "nonroot": true,
+    "os": "debian",
+    "tools": {
+      "bwrap": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "version": "13"
+  },
+  "compiler_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "controls": {
+    "baseline_assembly": {
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "receipt": "controls/assembly-baseline-receipts.json",
+      "status": "PASS",
+      "tests_per_mode": 6
+    },
+    "candidate_assembly": {
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "receipt": "controls/assembly-candidate-receipts.json",
+      "status": "PASS",
+      "tests_per_mode": 6
+    },
+    "policy_unit_controls": {
+      "candidate_seal_acceptance": false,
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "receipt": "controls/policy-baseline-receipts.json",
+      "status": "PASS_BASELINE_AUTHENTIC_POLICY_BYTES",
+      "tests_per_mode": 17
+    },
+    "s34_lattice": {
+      "exact_checks": 2423,
+      "floating_point_control": 1,
+      "receipt": "controls/s34-control-receipts.json",
+      "status": "PASS"
+    },
+    "s34_scalar": {
+      "exact_evaluations_per_mode": 19440,
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "receipt": "controls/s34-control-receipts.json",
+      "status": "PASS"
+    },
+    "s4_exact_synthetic": {
+      "checks": 152,
+      "fixtures": 28,
+      "receipt": "controls/s4-finite-controls.json",
+      "status": "PASS"
+    },
+    "selected_index_python": {
+      "fixture_mutations_rejected_per_mode": 6,
+      "lean_negative_types_executed": 0,
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "output_reuse_guard": "PASS",
+      "receipt": "controls/s34-control-receipts.json",
+      "status": "PASS_SOURCE_CONTROLS_ONLY"
+    },
+    "served_integer_metadata": {
+      "checks_per_mode": 6,
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "receipt": "controls/served-integer-controls.json",
+      "status": "PASS"
+    }
+  },
+  "environment": {
+    "cache_write_policy": "READ_ONLY_BY_PROCESS_NO_FILESYSTEM_IMMUTABILITY_CLAIM",
+    "candidate_objects": "FRESH",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "dependency_provenance_limit": "Package source revisions and manifest authenticated; no independent manifest authenticates inherited dependency object or runtime-library bytes.",
+    "lean_path": "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/generic-check2/objects:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/Cli/.lake/build/lib/lean",
+    "network_downloads": 0,
+    "packages": [
+      {
+        "name": "mathlib",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/mathlib/.lake/build/lib/lean",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/mathlib"
+      },
+      {
+        "name": "plausible",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/plausible/.lake/build/lib/lean",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/plausible"
+      },
+      {
+        "name": "LeanSearchClient",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/LeanSearchClient"
+      },
+      {
+        "name": "importGraph",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/importGraph/.lake/build/lib/lean",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/importGraph"
+      },
+      {
+        "name": "proofwidgets",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/proofwidgets/.lake/build/lib/lean",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/proofwidgets"
+      },
+      {
+        "name": "aesop",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/aesop/.lake/build/lib/lean",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/aesop"
+      },
+      {
+        "name": "Qq",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/Qq/.lake/build/lib/lean",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/Qq"
+      },
+      {
+        "name": "batteries",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/batteries/.lake/build/lib/lean",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/batteries"
+      },
+      {
+        "name": "Cli",
+        "object_root": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/Cli/.lake/build/lib/lean",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage/.lake/packages/Cli"
+      }
+    ]
+  },
+  "evidence_refs": [
+    {
+      "bytes": 2274,
+      "path": "candidate-source-binding.json",
+      "sha256": "8d17018c2dffeb7d2ee0ad233acd41f4d8f5f1f52e850945232ac31738128fa9"
+    },
+    {
+      "bytes": 10402,
+      "path": "generic-check2/commands.json",
+      "sha256": "ec856a3223704aee82e37ea397583a11be7afe04f4763e5a8601bf30ac87f8ca"
+    },
+    {
+      "bytes": 3935,
+      "path": "generic-check2/exact-types-and-axioms.json",
+      "sha256": "64a9b67a183311701ab6dc9d06b2cd60b3151ac5c9f7db2bcfc36eb74ba615eb"
+    },
+    {
+      "bytes": 1001927,
+      "path": "generic-check2/dependency-closure.jsonl.gz",
+      "sha256": "0818b6e1fbb636208d487a3277c4fca46f5116cb03d22cc545c0c03e94fc3c11"
+    },
+    {
+      "bytes": 701,
+      "path": "generic-check2/closure-negative-controls.json",
+      "sha256": "3e3831bfa568125ab1c1dcae69ac869bcfed78fa1d622085a8f1c4aa5cd5e523"
+    },
+    {
+      "bytes": 9289,
+      "path": "generic-repeat/commands.json",
+      "sha256": "310497f24b5abccd2d8661d1109e7ca9d86f454b838c8e9c67638a41b28f1929"
+    },
+    {
+      "bytes": 2317,
+      "path": "generic-repeat/receipt.json",
+      "sha256": "abb97cf86ef961fe4f703f49df32be8d4884f987cc7ca6bd65e0d15faa227b0f"
+    },
+    {
+      "bytes": 1001927,
+      "path": "generic-repeat/dependency-closure.jsonl.gz",
+      "sha256": "2b4a2b9b701a38c09d8de559a311ded7f3cbf44dc2cc9a713f15d0f8db6dbb6f"
+    },
+    {
+      "bytes": 1741,
+      "path": "checker-controls/commands.json",
+      "sha256": "ae16000ae5aa05260148271d94f0665c1f127c1800fd7ed82075f61066fcff68"
+    },
+    {
+      "bytes": 1077,
+      "path": "checker-controls/receipt.json",
+      "sha256": "31f92a2d6dee590cc58dbb9af075920663e32b6b92388cf1016afba1422d61f4"
+    },
+    {
+      "bytes": 855,
+      "path": "alternate-preflight-retry/receipt.json",
+      "sha256": "02989b86786ac2cab2b4d332d9669376a43d969977e932d0baaff168315a3a7f"
+    },
+    {
+      "bytes": 18630,
+      "path": "arithmetic-probes/receipt.json",
+      "sha256": "2f379c60fd218c9761402566d63095a80af27f33a5dd539e497fd3c59a43fa00"
+    },
+    {
+      "bytes": 44233,
+      "path": "arithmetic-alias-retry/receipt.json",
+      "sha256": "03f1708286758b7948569793f1cc1ede0146e3d2c44ee533ed10d4ed366aba31"
+    },
+    {
+      "bytes": 1274,
+      "path": "arithmetic-alias-retry/S4CompletionExpected-probe.json",
+      "sha256": "bacbe8fdd8fc493cc651474dbad7cf4385c7b10a2a2ba83eb8ab20a0e32a8002"
+    }
+  ],
+  "fixture_freeze": "a34e241d6c112e60249bf2a000e8fd3169d020b4",
+  "fixture_repair": {
+    "expected_propositions_changed": false,
+    "failed_log": {
+      "bytes": 4415,
+      "path": "generic-primary/logs/compile-independent-nine-fixture.log",
+      "sha256": "3fbc87ae6e9ff752e5b892239393ecf8be803e0fae4ea1ffd21bfe6b94167fb7"
+    },
+    "fixture_authority": "Supplementary new comparison; not an original frozen S4 unit fixture",
+    "frozen_bytes_unchanged": true,
+    "frozen_fixture_sha256": "e0ddda3dff1f02f46dc0dd1803a65038b5808f10224cb722aa58ca297b713410",
+    "original_new_fixture_status": "FAILED_STANDALONE_UNKNOWN_NormedField",
+    "wrapper_change": "Prefix exactly import Mathlib.Analysis.Normed.Field.Basic and preserve every frozen byte after it.",
+    "wrapper_sha256": "91dc313847c4ee4fa8e12b301207803360f7f149eb5c224243ebdf5d5e485dec"
+  },
+  "generic": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "alternate_kernel": {
+      "exit_code": 1,
+      "reason": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+      "sandbox_policy_changed": false,
+      "status": "BLOCKED_PREFLIGHT_BEFORE_CANDIDATE"
+    },
+    "attributed_arithmetic_origins": 0,
+    "axiom_report_count": 15,
+    "axioms_scope": "12 new roots plus three unchanged baseline dependency roots",
+    "canonical_nine_stock_bodies": "PASS_FRESH_OUTPUTS",
+    "compatibility_three_stock_bodies": "PASS_FRESH_OUTPUTS",
+    "exact_type_count": 12,
+    "four_channel_closure": {
+      "closure_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+      "declarations": 15922,
+      "edges": {
+        "instance_refs": 94909,
+        "structural_refs": 2648,
+        "type_refs": 133749,
+        "value_refs": 223935
+      },
+      "project_declarations": [
+        "Zeta23.Step4Compression.Common.exists_independent_integral_span",
+        "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod",
+        "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod._simp_1_1",
+        "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod._simp_1_2",
+        "Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix",
+        "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo",
+        "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo._simp_1_1",
+        "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo._simp_1_2",
+        "Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix",
+        "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix",
+        "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price",
+        "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix",
+        "Zeta23.Step4Compression.Common.independent_of_irredundant_span_modulo",
+        "Zeta23.Step4Compression.Common.integral_span_clearing_matrix",
+        "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price",
+        "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price",
+        "Zeta23.Step4Compression.Common.integral_span_recombination_matrix",
+        "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price",
+        "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price"
+      ],
+      "roots": [
+        {
+          "declarations": 7113,
+          "module": "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+          "name": "Zeta23.Step4Compression.Common.exists_independent_integral_span"
+        },
+        {
+          "declarations": 8766,
+          "module": "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+          "name": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix"
+        },
+        {
+          "declarations": 9435,
+          "module": "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+          "name": "Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix"
+        },
+        {
+          "declarations": 7184,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+          "name": "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod"
+        },
+        {
+          "declarations": 9441,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+          "name": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix"
+        },
+        {
+          "declarations": 8766,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+          "name": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix"
+        },
+        {
+          "declarations": 9439,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+          "name": "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix"
+        },
+        {
+          "declarations": 13273,
+          "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+          "name": "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price"
+        },
+        {
+          "declarations": 15500,
+          "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+          "name": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price"
+        },
+        {
+          "declarations": 15318,
+          "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+          "name": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price"
+        },
+        {
+          "declarations": 15721,
+          "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+          "name": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price"
+        },
+        {
+          "declarations": 14827,
+          "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+          "name": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price"
+        },
+        {
+          "declarations": 3222,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+          "name": "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo"
+        },
+        {
+          "declarations": 7172,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+          "name": "Zeta23.Step4Compression.Common.independent_of_irredundant_span_modulo"
+        },
+        {
+          "declarations": 9442,
+          "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+          "name": "Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix"
+        }
+      ]
+    },
+    "fresh_kernel_attempts": [
+      {
+        "argv": [
+          "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/bin/leanchecker",
+          "--fresh",
+          "--verbose",
+          "GenericSupportChecks"
+        ],
+        "cwd": "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/generic-check2/source",
+        "elapsed_seconds": 517.0320441479998,
+        "exit_code": 0,
+        "log_bytes": 44,
+        "log_sha256": "112f390750a4afb7510dd6c59dc44a4c0a3a8d68823c1129ca137a6d908a38a5",
+        "tag": "fresh-kernel-generic",
+        "timed_out": false,
+        "timeout_seconds": 600
+      },
+      {
+        "argv": [
+          "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/bin/leanchecker",
+          "--fresh",
+          "--verbose",
+          "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility"
+        ],
+        "cwd": "/workspace/scratch/c724eb31c198/s4_s34plus_integration/qualification/generic-check2/source",
+        "elapsed_seconds": 439.74940096499995,
+        "exit_code": 0,
+        "log_bytes": 91,
+        "log_sha256": "926c7f9767ddcea914151a9fa9bc2209d1fa67e2d8b287f5ab4eda5897e4bf30",
+        "tag": "fresh-kernel-compatibility",
+        "timed_out": false,
+        "timeout_seconds": 600
+      }
+    ],
+    "fresh_kernel_status": "PASS",
+    "fresh_project_repeat": {
+      "closure_comparison": {
+        "closure": {
+          "closure_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+          "declarations": 15922,
+          "edges": {
+            "instance_refs": 94909,
+            "structural_refs": 2648,
+            "type_refs": 133749,
+            "value_refs": 223935
+          },
+          "project_declarations": [
+            "Zeta23.Step4Compression.Common.exists_independent_integral_span",
+            "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod",
+            "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod._simp_1_1",
+            "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod._simp_1_2",
+            "Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix",
+            "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo",
+            "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo._simp_1_1",
+            "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo._simp_1_2",
+            "Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix",
+            "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix",
+            "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price",
+            "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix",
+            "Zeta23.Step4Compression.Common.independent_of_irredundant_span_modulo",
+            "Zeta23.Step4Compression.Common.integral_span_clearing_matrix",
+            "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price",
+            "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price",
+            "Zeta23.Step4Compression.Common.integral_span_recombination_matrix",
+            "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price",
+            "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price"
+          ],
+          "roots": [
+            {
+              "declarations": 7113,
+              "module": "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+              "name": "Zeta23.Step4Compression.Common.exists_independent_integral_span"
+            },
+            {
+              "declarations": 8766,
+              "module": "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+              "name": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix"
+            },
+            {
+              "declarations": 9435,
+              "module": "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+              "name": "Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix"
+            },
+            {
+              "declarations": 7184,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+              "name": "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod"
+            },
+            {
+              "declarations": 9441,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+              "name": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix"
+            },
+            {
+              "declarations": 8766,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+              "name": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix"
+            },
+            {
+              "declarations": 9439,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+              "name": "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix"
+            },
+            {
+              "declarations": 13273,
+              "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+              "name": "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price"
+            },
+            {
+              "declarations": 15500,
+              "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+              "name": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price"
+            },
+            {
+              "declarations": 15318,
+              "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+              "name": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price"
+            },
+            {
+              "declarations": 15721,
+              "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+              "name": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price"
+            },
+            {
+              "declarations": 14827,
+              "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+              "name": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price"
+            },
+            {
+              "declarations": 3222,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+              "name": "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo"
+            },
+            {
+              "declarations": 7172,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+              "name": "Zeta23.Step4Compression.Common.independent_of_irredundant_span_modulo"
+            },
+            {
+              "declarations": 9442,
+              "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivotsCompatibility",
+              "name": "Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix"
+            }
+          ]
+        },
+        "identical_graph_bytes": true,
+        "primary_closure_sha256": "f536081f21106bf9fceb75a6822d8422c384d6cd30a6ad64aae002fa7048b572",
+        "same_edge_counts": true
+      },
+      "independent_dependency_rebuild": false,
+      "object_comparisons": {
+        "bytes": 4021,
+        "path": "generic-repeat/object-path-comparison.json",
+        "sha256": "f106e0f6fdae9886f39238943c95aa2fdd854e53a75437a9b6b2a1aa90de366b"
+      },
+      "status": "PASS"
+    },
+    "repaired_literal_consumer": "PASS",
+    "rigid_binder_universe_comparisons": 12,
+    "root_type_and_proof_artifact_inventory": {
+      "bytes": 16592,
+      "path": "ROOT_TYPE_PROOF_ARTIFACT_INVENTORY.json",
+      "sha256": "f8ff727e0e6f0c0937d15d292faa87b236934eb3f275290ce5259f70599226af"
+    },
+    "unresolved_closure_edges": 0
+  },
+  "important_limits": [
+    "Compiler binary, source package revisions and manifest were authenticated. No independent artifact manifest authenticates inherited Mathlib/dependency/runtime object bytes.",
+    "Fresh project outputs and repeat re-elaboration are not an independent dependency rebuild.",
+    "Historical S4 generic object hashes differ from newly compiled objects and are not counted as current-source proof evidence.",
+    "Source tests, integer/rational controls and import failures do not prove an arithmetic supplier.",
+    "No global source seal, contract, manual claim flag or original frozen fixture was modified by this qualification work."
+  ],
+  "proof_authority": {
+    "holds": [
+      "RH_OPEN",
+      "C1_OPEN",
+      "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+    ],
+    "original_28_unit_promotions": [],
+    "scientific_admission": false,
+    "selected_index_supplier": "OPEN",
+    "supplier_promotions": 0,
+    "universal_normalization_supplier": "OPEN"
+  },
+  "reproduction_scripts": [
+    {
+      "bytes": 15152,
+      "path": "generic_replay.py",
+      "sha256": "2e1ffa00aecc2d7e11e4d53f9fe5df8d6731401d86a7e221ff390bf03b0ff515"
+    },
+    {
+      "bytes": 2184,
+      "path": "generic_repeat.py",
+      "sha256": "8e004faac989628a79f13e7869ea639505ff99c69e0b2fa59a5bf49a9f1f5762"
+    },
+    {
+      "bytes": 2954,
+      "path": "checker_controls.py",
+      "sha256": "7c491ec68756a30aa314f32ec68be88467e6c8d3d37c7182601cba462606e7cd"
+    },
+    {
+      "bytes": 4075,
+      "path": "arithmetic_import_probe.py",
+      "sha256": "21ccf4abe7bd317dab3d97d833fbf91c0556fc34c14dcd043445a0c18d7b2b4f"
+    },
+    {
+      "bytes": 3703,
+      "path": "arithmetic_alias_retry.py",
+      "sha256": "a9196a28dec80602b8e39da6a70ecc88db037d1f27f170a194dd1d78df5aa34d"
+    },
+    {
+      "bytes": 822,
+      "path": "served_integer_controls.py",
+      "sha256": "0774fe70644ff8d8e5885f064a533a5f8d8a588e690a4e7053a14be1589c8fe2"
+    }
+  ],
+  "schema": "S4_S34PLUS_BOUNDED_QUALIFICATION_V1",
+  "scope": "GENERIC SUPPORT AND INTEGRATION CONTROLS ONLY; ACTUAL ARITHMETIC AND SUPPLIERS UNQUALIFIED",
+  "source_commit": "124c35bc0fe188a2e9070c111357b44d4f373660",
+  "source_tree": "becd21806549aa36b0dbe9dd3287608613795ff1",
+  "status": "PARTIAL_LOCAL_QUALIFICATION_ARITHMETIC_AND_ALTERNATE_BLOCKED"
+}
