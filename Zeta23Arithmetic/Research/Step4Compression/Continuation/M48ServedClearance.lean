@@ -173,10 +173,10 @@ theorem m48_projected_family_pivots {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
   refine ⟨J, hJ, hli, fun v htest => ?_⟩
   let b (j : J) : embValRing := (p : embValRing)^(min (v j) (D.m48ProjectedClearance p))
   have clear (j : J) : b j • y j ∈ N := by
+    change D.Θ ϑ (b j • y j) ∈ integralForms ι
     by_cases hj : v j < D.m48ProjectedClearance p
     · simpa only [b, min_eq_left hj.le] using htest j hj
     · obtain ⟨s, _, φ, hφ, he⟩ := hy j
-      change D.Θ ϑ (b j • y j) ∈ integralForms ι
       rw [← he]
       simpa only [b, min_eq_right (le_of_not_gt hj)] using
         D.m48_clear_projected_row ι hp vq ϑ hQ s hφ
