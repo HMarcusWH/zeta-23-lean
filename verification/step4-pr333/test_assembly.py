@@ -12,6 +12,80 @@ from s3_direct import build_module, git
 
 
 class AssemblyChecks(unittest.TestCase):
+
+    def test_spectral_terminal_spread_cut_and_retained_short_boundary(self):
+        from qualify_assembly import ARITH, CONT, DIRECT_COVERAGE, ISOTYPIC, OLD, S3
+
+        base = S3 + "riemannHypothesis_s3_projected_coverage"
+        cuts = {root: (required, set(excluded))
+                for root, required, excluded in configuration("spectral")[2]}
+        # Literal names prevent a shared exclusion-list deletion from silently
+        # weakening either spectral terminal's policy.
+        forbidden = {
+            "Data.enough_forms", "Data.finrank_rows_ne_zero",
+            "Data.ramifiedColumns_fill_rows",
+            "Filling.Fits.exists_translate_finrank_comap_le",
+            "exists_few_translates", "Data.exists_family_covolumeSq_le",
+            "Data.integral_forms_long", "star_inequality",
+            "eventually_primeError_le_rpow",
+        }
+        for root in (base, base + "_isotypic"):
+            required, excluded = cuts[root]
+            self.assertTrue(forbidden <= excluded, root)
+            self.assertTrue(set(OLD) <= excluded, root)
+            self.assertNotIn("Data.short_forms", excluded)
+            self.assertNotIn(CONT + "m48_retained_normalization_candidate", excluded)
+            self.assertTrue(set(required).isdisjoint(excluded), root)
+        self.assertEqual(cuts[base][0],
+                         [DIRECT_COVERAGE, ARITH + "S34.exact_enough_of_source_spectral_coverage"])
+        self.assertIn(ISOTYPIC, cuts[base][1])
+        self.assertEqual(cuts[base + "_isotypic"][0],
+                         [ISOTYPIC, S3 + "spectral_coverage_of_isotypic",
+                          S3 + "coverage_of_block_tail_count"])
+        self.assertIn(DIRECT_COVERAGE, cuts[base + "_isotypic"][1])
+        self.assertEqual(cuts[base + "_direct"],
+                         ([CONT + "m47_direct_enough_supplier_candidate"], set(OLD + [ISOTYPIC])))
+
+    def test_spectral_terminal_cut_commands_cover_both_variants(self):
+        import qualify_paper as paper
+        from qualify_assembly import S3
+
+        base = S3 + "riemannHypothesis_s3_projected_coverage"
+        roots = [base, base + "_isotypic"]
+        cuts = [cut for cut in configuration("spectral")[2] if cut[0] in roots]
+        self.assertEqual({root for root, _, _ in cuts}, set(roots))
+        with tempfile.TemporaryDirectory() as directory:
+            stage = Path(directory) / "stage"
+            out = Path(directory) / "out"
+            stage.mkdir()
+            out.mkdir()
+            complete = True
+
+            def fake_run(_stage, _out, name, _command):
+                log = out / (name + ".log")
+                reported = roots if complete else roots[:1]
+                log.write_text("\n".join("PAPER_CHECKED_CLOSURE " + root for root in reported)
+                               if name == "dependency-cuts" else "")
+                return log
+
+            with patch.object(paper, "run", side_effect=fake_run):
+                paper.check_dependencies(stage, out, cuts, "import " + S3 + "Terminal\n")
+            generated = (out / "Dependencies.lean").read_text()
+            for root, required, excluded in cuts:
+                start = "OPICANativeTerminalAudit.closure " + chr(96) + root + ")"
+                stop = 'logInfo "PAPER_CHECKED_CLOSURE ' + root + '"'
+                block = generated.split(start, 1)[1].split(stop, 1)[0]
+                for name in excluded:
+                    self.assertIn("if deps.contains " + chr(96) + name +
+                                  ' then throwError "excluded dependency ' + name + '"', block)
+                for name in required:
+                    self.assertIn("unless deps.contains " + chr(96) + name +
+                                  ' do throwError "expected dependency ' + name + '"', block)
+                self.assertNotIn("if deps.contains " + chr(96) + "Data.short_forms ", block)
+            complete = False
+            with patch.object(paper, "run", side_effect=fake_run):
+                with self.assertRaisesRegex(ValueError, "incomplete dependency traversal"):
+                    paper.check_dependencies(stage, out, cuts, "import " + S3 + "Terminal\n")
     def test_family003_receipts_detect_receiver_and_upstream_mutations(self):
         import qualify_family003 as family
 

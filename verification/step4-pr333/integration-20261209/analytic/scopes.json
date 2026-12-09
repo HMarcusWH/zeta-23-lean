@@ -1,0 +1,551 @@
+{
+  "compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "epoch": "compact",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_contract_units": 186,
+  "schema": "STEP4_ANALYTIC_SUPPLEMENTAL_SCOPES_V1",
+  "scopes": {
+    "family003": {
+      "fixtures": [
+        {
+          "freeze": null,
+          "module": "Family003Expected",
+          "path": "verification/step4-pr333/expected/Family003Expected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "0991f74490e9f007be50b02cbb5ee4c5f8df93d7710c7fe4150839ab51b44b33"
+        },
+        {
+          "freeze": null,
+          "module": "FamilyReceiverExpected",
+          "path": "verification/step4-pr333/integration-20261209/analytic/FamilyReceiverExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "ec102758eaebdcd014314aefd2ffe795096c6bf58516909e9d1f9d8ac84a2b53"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Step4Family003Expected.Nonvanishing",
+          "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+          "root": "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re"
+        },
+        {
+          "expected": "Step4Family003Expected.LinearSelector",
+          "module": "Family003Selector",
+          "root": "Step4Family003.linear_selector"
+        },
+        {
+          "expected": "Step4Family003Expected.QuadraticSelector",
+          "module": "Family003Selector",
+          "root": "Step4Family003.quadratic_selector"
+        },
+        {
+          "expected": "Step4Family003Expected.ClosedPopulations",
+          "module": "Family003Selector",
+          "root": "Step4Family003.closed_populations"
+        },
+        {
+          "expected": "Step4Family003Expected.RestrictedPopulations",
+          "module": "Family003Selector",
+          "root": "Step4Family003.restricted_populations"
+        },
+        {
+          "expected": "Step4IntegrationAnalyticExpected.PrimeErrorPowerTail",
+          "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.PrimeErrorContourShift",
+          "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.primeError_power_tail_of_seven_eighths"
+        }
+      ]
+    },
+    "family003-receiver": {
+      "fixtures": [
+        {
+          "freeze": null,
+          "module": "FamilyReceiverExpected",
+          "path": "verification/step4-pr333/integration-20261209/analytic/FamilyReceiverExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "ec102758eaebdcd014314aefd2ffe795096c6bf58516909e9d1f9d8ac84a2b53"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Step4IntegrationAnalyticExpected.PrimeErrorPowerTail",
+          "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.PrimeErrorContourShift",
+          "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.primeError_power_tail_of_seven_eighths"
+        }
+      ]
+    },
+    "gwin": {
+      "fixtures": [
+        {
+          "freeze": null,
+          "module": "GammaMeanExpected",
+          "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "545fd6a92354215fcca27b511ba7604f5df34e8e40028cef2c1d746254787a7c"
+        },
+        {
+          "freeze": null,
+          "module": "CenteringExpected",
+          "path": "verification/step4-pr333/integration-20261209/analytic/CenteringExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "7855d677c88bb8b093ebdad9608f4f557b7990ac8f69f21ec52a85c805a95697"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "GWINQualification.SignedMeanUniform",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.GammaWindow",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_signed_mean_uniform_eventually"
+        },
+        {
+          "expected": "Step4IntegrationAnalyticExpected.OppositeSamples",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.FixedConductorCentering",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.abs_le_of_opposite_diagonal_samples"
+        },
+        {
+          "expected": "Step4IntegrationAnalyticExpected.DiagonalOscillation",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.FixedConductorCentering",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.stretched_tail_of_diagonal_oscillation"
+        },
+        {
+          "expected": "Step4IntegrationAnalyticExpected.CenteredCountWindow",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.FixedConductorCentering",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.stretched_tail_of_count_and_diagonal_window"
+        }
+      ]
+    },
+    "gwin-original": {
+      "fixtures": [
+        {
+          "freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+          "module": "Step4PR333Expected.WeightedExpected",
+          "path": "verification/step4-pr333/expected/WeightedExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "7c6bc84470c3a39e725418db769579e936c4f73c99c21694b6f1a8466a3e907a"
+        },
+        {
+          "freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+          "module": "Step4PR333Expected.AdditionalWeightedExpected",
+          "path": "verification/step4-pr333/expected/AdditionalWeightedExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "f21a0b43394f147ce9a14eefad09d134782c5361749b10d5c190c3dd0fc12763"
+        },
+        {
+          "freeze": "c3102a679e95b86591791a583947d233afebeaec",
+          "module": "Step4PR333Expected.GammaSuccessorExpected",
+          "path": "verification/step4-pr333/expected/GammaSuccessorExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "b9696f3854e33236df27aeed8cefd2dcbb9a8e8bd9cf00bf6ce544be15f2a3dc"
+        },
+        {
+          "freeze": "45a67d38b20449dd2662a8bb7ba41c91a128189d",
+          "module": "Step4PR333Expected.GammaOriginalExpected",
+          "path": "verification/step4-pr333/expected/GammaOriginalExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "1649ad482db81ecec2c3840d314e873e5e0a01607bcd88f9a5aee3465f9a0b7a"
+        },
+        {
+          "freeze": "bbbeea9001d8cf784c70e217fa9afd24cc41951f",
+          "module": "Step4PR333Expected.RebaseExpected",
+          "path": "verification/step4-pr333/expected/RebaseExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "e01bf5286716f86d0738ff3b9c3e08871910253e7b0a3360fafbb90ea0fd854a"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Step4PR333Expected.Weighted.GWIN01",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.GammaMoments",
+          "registry_unit_id": "GWIN.01",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.common_polar_moment_radius"
+        },
+        {
+          "expected": "Step4PR333Expected.AdditionalWeighted.GWIN02",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.GammaMoments",
+          "registry_unit_id": "GWIN.02",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_weight_normalization"
+        },
+        {
+          "expected": "Step4PR333Expected.GammaSuccessor.GammaSignedMean",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.GammaWindow",
+          "registry_unit_id": "GWIN.03",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_signed_mean_uniform"
+        },
+        {
+          "expected": "Step4PR333Expected.GammaSuccessor.GWIN06",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.GammaWindow",
+          "registry_unit_id": "GWIN.06",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.exists_window_sub_mul_le_gamma"
+        },
+        {
+          "expected": "Step4PR333Expected.GammaOriginal.LowerTail",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.OriginalGammaTails",
+          "registry_unit_id": "GWIN.04",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_lower_tail_subexp"
+        },
+        {
+          "expected": "Step4PR333Expected.GammaOriginal.UpperTail",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.OriginalGammaTails",
+          "registry_unit_id": "GWIN.05",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_upper_tail_subexp"
+        },
+        {
+          "expected": "Step4PR333Expected.Rebase.GWIN07",
+          "module": "Zeta23.Step4Compression.Analytic.GWIN.SecondScale",
+          "registry_unit_id": "GWIN.07",
+          "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_second_scale_rebase_receiver"
+        }
+      ]
+    },
+    "s1": {
+      "fixtures": [
+        {
+          "freeze": "69fe5e53c562881436290e76b350aaaac4eb74c7",
+          "module": "Step4S1N2Expected.SupplierExpected",
+          "path": "verification/step4-pr333/s1-n2-successor/SupplierExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "cab906357781213297fe8549d86bf36060004431b6a35440c65df3ac2937b7ad"
+        },
+        {
+          "freeze": "69fe5e53c562881436290e76b350aaaac4eb74c7",
+          "module": "Step4S1N2Expected.HelpersExpected",
+          "path": "verification/step4-pr333/s1-n2-successor/HelpersExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "0168dcfbe68dc90b18414c20d836c87c2949ff8e066543e37cad000dbd91691e"
+        },
+        {
+          "freeze": "69fe5e53c562881436290e76b350aaaac4eb74c7",
+          "module": "Step4S1N2Expected.SnapshotExpected",
+          "path": "verification/step4-pr333/s1-n2-successor/SnapshotExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "54fb8ec6fd805898a7b3ac028ce834026b5723935d5f5f47f070dbafb76e47c4"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.CountRichMonotone",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_mono_of_subset"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.GoodMonotone",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.Good.mono"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.GeneralGoodMonotone",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.GeneralGood.mono"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.CountRichGoodMonotone",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_mono"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.NullSequenceToAll",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_of_null_sequence"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.AllToNullSequence",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence_of_all_exponents"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.AllNullEquivalence",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_iff_null_sequence"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.GoodPrimeTwistSelection",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.exists_good_prime_twistsAvoid"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.AllToSelected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier_of_countRich_good_supplier"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.NullToSelected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier_of_countRich_null_sequence"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.SelectedAbove",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SupplierReductions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_above_of_countRich_good_above"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.PowerSavingFromNotCountRich",
+          "module": "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence",
+          "root": "Zeta23.Step4Compression.Weighted.S1.powerSavingCount_of_not_countRich"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.CountRichNotPowerSaving",
+          "module": "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_iff_not_powerSavingCount"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.PrimeCountUnion",
+          "module": "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence",
+          "root": "Zeta23.Step4Compression.Weighted.S1.primeCountBelow_union_le"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentHelperExpected.PowerSavingUnion",
+          "module": "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence",
+          "root": "Zeta23.Step4Compression.Weighted.S1.powerSavingCount_union"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.CountRichDifference",
+          "module": "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_sdiff_of_powerSavingCount"
+        },
+        {
+          "expected": "Verification.Step4.S1N2.IndependentExpected.GoodTwistPersistence",
+          "module": "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_twistsAvoid"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.persistentSnapshotWeightExpected",
+          "module": "Zeta23.Step4Compression.Common.FiniteWeightPersistence",
+          "root": "Zeta23.Step4Compression.Common.summable_indicator_of_bounded_persistent_snapshots"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.finitePrimeLabelsMembershipExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.mem_finitePrimeLabels"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.energySnapshotMembershipExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.mem_energyBadSnapshot"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.eventuallyEnergyGtOfNotGoodExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.eventually_energy_gt_of_not_good"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.summableNotGoodOfBoundedSnapshotsExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.summable_not_good_of_bounded_energy_snapshots"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.massInfGoodOfSummableNotGoodExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.massInf_good_of_summable_not_good"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.countRichGoodOfBoundedSnapshotsExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_of_bounded_energy_snapshots"
+        },
+        {
+          "expected": "Zeta23.Step4Compression.S1SnapshotExpected.selectedGoodOfBoundedSnapshotsExpected",
+          "module": "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions",
+          "root": "Zeta23.Step4Compression.Weighted.S1.selected_good_of_bounded_energy_snapshots"
+        }
+      ]
+    },
+    "s1-original": {
+      "fixtures": [
+        {
+          "freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+          "module": "Step4PR333Expected.WeightedExpected",
+          "path": "verification/step4-pr333/expected/WeightedExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "7c6bc84470c3a39e725418db769579e936c4f73c99c21694b6f1a8466a3e907a"
+        },
+        {
+          "freeze": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
+          "module": "Step4PR333Expected.WeightedSuccessorExpected",
+          "path": "verification/step4-pr333/expected/WeightedSuccessorExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "3e7f6e68ac95985bd3ed9a175d23f982288e3b662cfdc83148e49de4ca58c2b1"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Step4PR333Expected.Weighted.S1SelectedC",
+          "module": "Zeta23.Step4Compression.Weighted.S1.ConditionalClosure",
+          "registry_unit_id": "I333.S1.SELECTED.C",
+          "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_selected_prime_cofinal_supplier"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S101",
+          "module": "Zeta23.Step4Compression.Weighted.S1.BadDensity",
+          "registry_unit_id": "S1.01",
+          "root": "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S102",
+          "module": "Zeta23.Step4Compression.Weighted.S1.MassCounting",
+          "registry_unit_id": "S1.02",
+          "root": "Zeta23.Step4Compression.Weighted.S1.massInf_implies_countRich"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S104",
+          "module": "Zeta23.Step4Compression.Weighted.S1.BadDensity",
+          "registry_unit_id": "S1.04",
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_twist_selection"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S105",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimeConfinement",
+          "registry_unit_id": "S1.05",
+          "root": "Zeta23.Step4Compression.Weighted.S1.displacement_le_of_countRich_good"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S106",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimeConfinement",
+          "registry_unit_id": "S1.06",
+          "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_supplier"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S107",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimeConfinement",
+          "registry_unit_id": "S1.07",
+          "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_cofinal_exponents"
+        },
+        {
+          "expected": "Step4PR333Expected.WeightedSuccessor.S108",
+          "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimeConfinement",
+          "registry_unit_id": "S1.08",
+          "root": "Zeta23.Step4Compression.Weighted.S1.general_weighted_displacement_le_of_countRich_good"
+        }
+      ]
+    },
+    "s2": {
+      "fixtures": [
+        {
+          "freeze": null,
+          "module": "Step4S2ConsequencesExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/ExpectedTypes.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "5e8c4b7239e0c428a2f4a4517aee9669f8ca300588bc08cdd849fff6976f439c"
+        },
+        {
+          "freeze": null,
+          "module": "Step4S2ViolationsExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/CofinalViolationsExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "249a7c9fc8952d519c405cf5543580250c96fa55268e1541ee61a881f0272017"
+        },
+        {
+          "freeze": null,
+          "module": "Step4S2SupportExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/SupportExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "179ffcdf9848fe9b5c01fae1c2aa9ad9a5d6fee1feeffbe72051d20cda251906"
+        },
+        {
+          "freeze": null,
+          "module": "Step4S2CancellationExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/SelectedCancellationExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "79c5ebd228653ddf2ee724a21a19919df842e43989c3dab5260a0b20feede7e0"
+        },
+        {
+          "freeze": null,
+          "module": "Step4S2CancellationCoreExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/SelectedCancellationCoreExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "b56b61475ac133e884f2d7c803f8afdbf13fff0d18ddbc1eb9b42b91658d022b"
+        },
+        {
+          "freeze": null,
+          "module": "Step4S2ClosedEighthExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/ClosedEighthExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "766667ae2ac41a7d5c17f0d88f1cddf2750e81eb4b5320b22752cceee3567a38"
+        },
+        {
+          "freeze": null,
+          "module": "Step4S2PowerControlsExpected",
+          "path": "verification/step4-pr333/s2-selected-consequences/PowerControlsExpected.lean",
+          "provenance": "SUPPLEMENTAL_NOT_HISTORICAL_FREEZE",
+          "sha256": "6feac1ecbd4cba224a3538ebdd005ff8b98b7f97d54d5b23a6f3c96291b053fb"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Step4S2ConsequencesExpected.UntwistedResidue",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences",
+          "root": "Zeta23.Step4Compression.Weighted.S2.weightedResidue_ne_zero_of_untwisted_zero"
+        },
+        {
+          "expected": "Step4S2ConsequencesExpected.ResidueVanishes",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences",
+          "root": "Zeta23.Step4Compression.Weighted.S2.weightedResidue_eq_zero_of_selected_prime_upper"
+        },
+        {
+          "expected": "Step4S2ConsequencesExpected.FiniteHeightNonvanishing",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences",
+          "root": "Zeta23.Step4Compression.Weighted.S2.untwisted_nonvanishing_of_selected_prime_upper"
+        },
+        {
+          "expected": "Step4S2ConsequencesExpected.SupplierNonvanishing",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences",
+          "root": "Zeta23.Step4Compression.Weighted.S2.untwisted_nonvanishing_of_selected_prime_pointwise_supplier"
+        },
+        {
+          "expected": "Step4S2ViolationsExpected.CofinalViolations",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences",
+          "root": "Zeta23.Step4Compression.Weighted.S2.cofinal_primeError_violations_of_untwisted_zero"
+        },
+        {
+          "expected": "Step4S2CancellationCoreExpected.Necessity",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeResidueNecessity",
+          "root": "Zeta23.Step4Compression.Weighted.S2.selected_residue_cancellation_of_pointwise_supplier"
+        },
+        {
+          "expected": "Step4S2CancellationExpected.Sufficiency",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeResidueCriterion",
+          "root": "Zeta23.Step4Compression.Weighted.S2.selected_prime_pointwise_supplier_of_residue_cancellation"
+        },
+        {
+          "expected": "Step4S2CancellationExpected.Equivalence",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeResidueCriterion",
+          "root": "Zeta23.Step4Compression.Weighted.S2.selected_prime_pointwise_supplier_iff_residue_cancellation"
+        },
+        {
+          "expected": "Step4S2PowerControlsExpected.CoefficientOne",
+          "module": "Zeta23.Step4Compression.Weighted.S2.PowerControls",
+          "root": "Zeta23.Step4Compression.Weighted.S2.eventual_power_coefficient_one_iff"
+        },
+        {
+          "expected": "Step4S2PowerControlsExpected.MovingParameter",
+          "module": "Zeta23.Step4Compression.Weighted.S2.PowerControls",
+          "root": "Zeta23.Step4Compression.Weighted.S2.moving_horizon_parameter_does_not_fix"
+        }
+      ]
+    },
+    "s2-original": {
+      "fixtures": [
+        {
+          "freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+          "module": "Step4PR333Expected.WeightedExpected",
+          "path": "verification/step4-pr333/expected/WeightedExpected.lean",
+          "provenance": "HISTORICAL_INDEPENDENT_FREEZE",
+          "sha256": "7c6bc84470c3a39e725418db769579e936c4f73c99c21694b6f1a8466a3e907a"
+        }
+      ],
+      "roots": [
+        {
+          "expected": "Step4PR333Expected.Weighted.S201",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeLandau",
+          "registry_unit_id": "S2.01",
+          "root": "Zeta23.Step4Compression.Weighted.S2.entireL_ne_zero_of_selected_prime_upper"
+        },
+        {
+          "expected": "Step4PR333Expected.Weighted.S202",
+          "module": "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeLandau",
+          "registry_unit_id": "S2.02",
+          "root": "Zeta23.Step4Compression.Weighted.S2.rh_of_selected_prime_pointwise_supplier"
+        }
+      ]
+    }
+  },
+  "supplier_promotions": 0
+}

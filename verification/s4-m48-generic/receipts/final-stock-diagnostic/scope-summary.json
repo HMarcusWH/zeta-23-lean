@@ -1,0 +1,37 @@
+{
+  "status": "NINE_THEOREM_BODIES_STOCK_COMPILED_WORKING_SOURCE_ONLY",
+  "baseline": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "parent_review_commit": "45d4615d1cf6acb9beb13fc78ea413d591c3331a",
+  "source_tuple": "parent_review_commit plus the attached generic-proof-repair.patch",
+  "source_tuple_is_not_a_full_commit_qualification": true,
+  "compiler": "Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "new_roots_stock_compiled": 9,
+  "original_s4_units_admitted": 0,
+  "generic_consumers_completed": false,
+  "axiom_audit_completed": false,
+  "fresh_kernel_completed": false,
+  "alternate_kernel_completed": false,
+  "arithmetic_qualified": false,
+  "universal_supplier_proved": false,
+  "sources": {
+    "ValuationPivotMatrix": {
+      "path": "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean",
+      "source_sha256": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0",
+      "git_blob": "cf50a47dd638f4146b615f6a584368fd552fedc3",
+      "object_sha256": "6e408d47d867172a538944b652b246cb1b9fe0681aa51c0490dca738b872fc1a"
+    },
+    "ValuationQuotientPivots": {
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "source_sha256": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef",
+      "git_blob": "0908bc8e74b5f871ea40964d25e1d0d8d8d1ddd8",
+      "object_sha256": "e3aba2ccad8282e4ad0d9db40d5094590914d90ea4c2d27dc49860655ab5bb74"
+    },
+    "PivotDeterminantPrice": {
+      "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+      "source_sha256": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd",
+      "git_blob": "c0219fd23f65fd882a8b5527196c19a53cdb0855",
+      "object_sha256": "567fe7badfebdd1cb6785ad4c26b818924948087fb13b0386d93c9fe06e22622"
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schema": "S34SLACK_REVIEW_EVIDENCE_20261209",
+  "qualification": "PARTIAL_LOCAL_SUPPORT_AND_SOURCE_REPAIR",
+  "proof_authority": false,
+  "canonical_admission": false,
+  "independent_supplier_proved": false,
+  "base_commit": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "base_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "proposed_review_branch": "review/s34slack-m50-review-20261209-c450",
+  "compiler": {
+    "version": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "platform": "x86_64-unknown-linux-gnu"
+  },
+  "compact_mathlib": {
+    "required_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "fetch_succeeded": true,
+    "cache_setup_completed": false,
+    "mathlib_dependent_proof_passed": false
+  },
+  "m50_repair": {
+    "old_git_blob": "481ca86d594d4aaa87e1bff5b5c61d74ba311e1e",
+    "new_git_blob": "739da316cfad247c785018c9bb8e16fac9daf2f2",
+    "parser_probe_completed": false,
+    "real_inequality_elaboration_completed": false,
+    "whole_module_compiled": false,
+    "five_expected_checks_completed": false,
+    "six_conclusions_qualified": false
+  },
+  "actual_tests": [
+    {
+      "command": "python3 -B verification/step4-pr333/test_assembly.py",
+      "scope": "baseline and M50-only patched checkout",
+      "result": "PASS",
+      "checks": 6
+    },
+    {
+      "command": "python3 -O -B verification/step4-pr333/test_assembly.py",
+      "scope": "baseline and M50-only patched checkout",
+      "result": "PASS",
+      "checks": 6
+    },
+    {
+      "command": "python3 -B verification/step4-pr333/test_replay_checks.py",
+      "scope": "before later replay source rebind",
+      "result": "PASS",
+      "stock_lean_checks": 0
+    },
+    {
+      "command": "python3 -O -B verification/step4-pr333/test_replay_checks.py",
+      "scope": "before later replay source rebind",
+      "result": "PASS",
+      "stock_lean_checks": 0,
+      "receipt_equal_to_normal": true
+    },
+    {
+      "command": "python3 -B verification/step4-pr333/test_replay_checks.py --lean <pinned-lean-4.35.0>",
+      "scope": "all three repair files, after source rebind",
+      "result": "PASS",
+      "result_json": {
+        "fixture_notation_checks": 9,
+        "m34_namespace_checks": 7,
+        "m49_inner_product_scope_checks": 9,
+        "parser_and_generator_checks": 13,
+        "proof_authority": false,
+        "research_scope_import_checks": 248,
+        "round19_repair_binding_checks": 35,
+        "round20_literal_preimage_checks": 3,
+        "scope_checks": 100,
+        "status": "PASS",
+        "stock_lean_checks": 5,
+        "versioned_contract_checks": 8
+      }
+    },
+    {
+      "command": "git diff --check",
+      "scope": "M50-only patch",
+      "result": "PASS"
+    },
+    {
+      "command": "lean RelaxedBudgetScalar.lean",
+      "scope": "standalone ordered-ring proofs",
+      "exit_code": 0,
+      "roots": [
+        "S34SlackAudit.tagged_aggregate_headroom",
+        "S34SlackAudit.coarse_clearance_over_relaxed_budget"
+      ],
+      "axioms_each": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_hash_measured_before_outage": false
+    },
+    {
+      "command": "lean SignedQuantifierControls.lean",
+      "scope": "standalone logical countermodels",
+      "exit_code": 0,
+      "roots": [
+        "S34SlackQuantifierControls.coefficient_after_scale",
+        "S34SlackQuantifierControls.signed_selector",
+        "S34SlackQuantifierControls.no_common_coefficient",
+        "S34SlackQuantifierControls.positive_bound_counterexample",
+        "S34SlackQuantifierControls.candidates_cofinal_at_each_scale",
+        "S34SlackQuantifierControls.no_fixed_eventual_candidate"
+      ],
+      "axioms_nontrivial_roots": [
+        "propext",
+        "Quot.sound"
+      ],
+      "axioms_candidates_cofinal_at_each_scale": [],
+      "source_sha256": "fe1b5277cfce9a0100130869f32f70e22b732616a9362db4e40d132c0f80528b",
+      "log_sha256": "99ce1955389e5f955535d6fdd961f125e42668cca6c0d93e7c2f22d089728509",
+      "source_copy_reconstructed_after_outage_matches_measured_hash": true
+    }
+  ],
+  "historical_s34s01": {
+    "run_id": 48301200896,
+    "attempt": 1,
+    "job_id": 148293652047,
+    "artifact_id": 16290879563,
+    "head": "14d2110269f8391ea99685a623546a272b369e75",
+    "tree": "f7fb5c5e70d60e44e99ba1d657e54efd4deb1463",
+    "zip_sha256": "8d4f84292d431d9088b04d9b25768ac51e9dfea150fd7624f322cc20ac88b828",
+    "zip_downloaded_and_rehashed": true,
+    "compiler_version": "4.33.0-rc2",
+    "compiler_commit": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "exact_type_marker": "STEP4_M27_EXACT_TYPE_PASS",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependency_declarations": 16295,
+    "recorded_dependency_graph_sha256": "b86e8665240a9d2327cd0ab4532b74c5c75ca190e1764f744b4a9b4dfe0327f5",
+    "edge_counts": {
+      "instance_refs": 104565,
+      "structural_refs": 2644,
+      "type_refs": 139317,
+      "value_refs": 237170
+    },
+    "lean4lean_pin": "5518bf83860bab48e8d53f1f447cdd6c50c30c3f",
+    "lean4lean_tree": "f6dc8afe8c916c03f89fe94a4ae7150da28f9e37",
+    "replayed_declarations": 15581,
+    "qualification": "PROVISIONAL_REPLAY_ONLY",
+    "independence": "FRESH_REPEAT_ONLY_NOT_INDEPENDENT_QUALIFICATION",
+    "proof_authority": false,
+    "denominator": 1,
+    "note": "Top-level replay receipt retains pending later stages; separate closure receipt and alternate log contain the described evidence. Original compiled objects were not newly rehashed."
+  },
+  "hosted_snapshot": {
+    "base_commit": "35de178dbbca5700ec884f368ec7849075a296fe",
+    "source_composition": {
+      "run_id": 48322792001,
+      "job_id": 148369593866,
+      "status": "success",
+      "scope": "SOURCE_ONLY",
+      "proof_acceptance": false
+    },
+    "alternate": {
+      "run_id": 48322795318,
+      "s34s01_job_id": 148369608858,
+      "status": "queued"
+    },
+    "full_replay": {
+      "run_id": 48322795036,
+      "status": "queued"
+    },
+    "shared": {
+      "run_id": 48322795205,
+      "status": "queued"
+    },
+    "paper": {
+      "run_id": 48322794842,
+      "status": "queued"
+    },
+    "note": "Observed snapshot, not promised eventual outcome."
+  },
+  "final_tree_build_completed": false,
+  "reason": "Executor offline; final review packaging preserved via GitHub API.",
+  "new_workflow_dispatch": false,
+  "file_hashes": {
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean": {
+      "sha256": "32c6c8ea05086aefdf7bfe7796d4827e6a76834d8be7556bd4c0c128d4875825",
+      "bytes": 3682
+    },
+    "verification/step4-pr333/replay_successor.py": {
+      "sha256": "d401c1c68101f65bec9259bbc8a41ceef21f6d5d234f3ef204174c74b07a837f",
+      "bytes": 295401
+    },
+    "verification/step4-pr333/test_replay_checks.py": {
+      "sha256": "ba5fd50045169d8f47e9f5a75d1e99c57928dfc53920358c333953e5079616e7",
+      "bytes": 48169
+    },
+    "verification/step4-pr333/reviews/s34slack_20261209/RelaxedBudgetScalar.lean": {
+      "sha256": "348dd397d0efcfdd9bd7a6f613a1a80b16257fe4ec3e01e70f0a0390ba745598",
+      "bytes": 2268
+    },
+    "verification/step4-pr333/reviews/s34slack_20261209/SignedQuantifierControls.lean": {
+      "sha256": "fe1b5277cfce9a0100130869f32f70e22b732616a9362db4e40d132c0f80528b",
+      "bytes": 3722
+    },
+    "verification/step4-pr333/reviews/s34slack_20261209/S34SlackDefinitionExpected.lean": {
+      "sha256": "4b59e76821c106bb76c4a6353a63e0293cab56e9ae8f5de243704861da08a429",
+      "bytes": 1806
+    },
+    "verification/step4-pr333/reviews/s34slack_20261209/S34SlackDefinitionCheck.lean": {
+      "sha256": "91f9222400e9b4bc7052f692fb75331b29d18d0c5ba0ade6e28c46a88f185102",
+      "bytes": 1050
+    },
+    "verification/step4-pr333/reviews/s34slack_20261209/HANDOFF.md": {
+      "sha256": "69e68ad74fbe99453dfef32464666fe418bd4fb7d8d13fe35a213d4bee6bf1ab",
+      "bytes": 18045
+    },
+    "verification/step4-pr333/reviews/s34slack_20261209/UNIT_LEDGER.json": {
+      "sha256": "bc010c456fb1473459312f3f62da8e4be63df8fced3a3c35263a4d8776f1d11d",
+      "bytes": 15138
+    }
+  }
+}

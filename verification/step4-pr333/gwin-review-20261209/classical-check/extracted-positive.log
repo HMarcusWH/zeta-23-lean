@@ -1,0 +1,1 @@
+/tmp/gwin-classical-checks/ExtractOppositeSamples.lean:1:0: error: object file '/tmp/gwin-native-stage/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Hint.olean' of module Mathlib.Tactic.Hint does not exist

@@ -1,0 +1,71 @@
+name: S34 isolated joint-budget scalar qualification
+on:
+  push:
+    branches: [work/s34-joint-receipts-20261209, work/s34-scalar-repair-20261209]
+    paths:
+      - .github/workflows/step4-s34-joint-budget-isolated.yml
+      - Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean
+      - verification/step4-pr333/expected/JointBudgetReceiversExpected.lean
+      - verification/step4-pr333/qualify_s34_joint_budget_isolated.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scalar:
+    name: Fresh scalar check (${{ matrix.mode }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [normal, optimized]
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+      CHECK_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/step4-s34-joint-budget-isolated.yml
+            /Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean
+            /verification/step4-pr333/expected/JointBudgetReceiversExpected.lean
+            /verification/step4-pr333/qualify_s34_joint_budget_isolated.py
+            /verification/step4-pr333/Step4Closure.lean
+            /verification/step4-pr333/closure_successor.py
+            /verification/step4-pr333/intake_successor.py
+            /verification/step4-pr333/intake_gate.py
+            /verification/step4-pr333/m36_policy.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install authenticated compact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+          rm -- "$archive"
+      - name: Verify five new scalar proofs, exact types, closures and controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$CHECK_MODE" = optimized ]; then args+=(-O); fi
+          python3 "${args[@]}" -B verification/step4-pr333/qualify_s34_joint_budget_isolated.py "$RUNNER_TEMP/s34-scalar" "$RUNNER_TEMP/s34-receipts"
+      - name: Preserve exact proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s34-scalar-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/s34-receipts
+          if-no-files-found: warn

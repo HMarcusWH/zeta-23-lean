@@ -1,0 +1,76 @@
+{
+  "closure": {
+    "closure_sha256": "dc5084449bae29472dbcadf726b681e082f1b5abdb270a9a36c587cbc37d394f",
+    "declarations": 271,
+    "edges": {
+      "instance_refs": 371,
+      "structural_refs": 121,
+      "type_refs": 969,
+      "value_refs": 1519
+    },
+    "project_declarations": [
+      "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero",
+      "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+    ],
+    "roots": [
+      {
+        "declarations": 179,
+        "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+        "name": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero"
+      },
+      {
+        "declarations": 223,
+        "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+        "name": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+      }
+    ]
+  },
+  "closure_origins": [
+    "Init.Core",
+    "Init.Data.Nat.Basic",
+    "Init.Data.Nat.Div.Basic",
+    "Init.Data.Nat.Dvd",
+    "Init.Data.Nat.Lemmas",
+    "Init.Prelude",
+    "Init.PropLemmas",
+    "Init.SimpLemmas",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic"
+  ],
+  "fixture_before_candidate": true,
+  "forbidden_axiom_parser_control_rejected": true,
+  "logs": {
+    "logs/candidate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/closure-extractor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/exact-type-axioms-Divides.log": "20d5863f1a540769048c5cdaaa9612cc469d78b00988bd71c47aaaf745484278",
+    "logs/exact-type-axioms-Nonzero.log": "aa19c2221f9f155bbd130a921e3a99e0e5eb1de5405d88ae073af191798ec350",
+    "logs/four-channel-closure.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/frozen-expected.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/negative-exact-type.log": "2f52e25637eb10c9974d1fc0b0b345febbefce1e616de8edb2802a654b829007"
+  },
+  "negative_exact_type_rejected": true,
+  "objects": {
+    "Step4Closure.olean": "6675cb29e6888eeea808e248489ef19bde8b7d360567c29d47323c8e688bcb7b",
+    "Step4PR333Expected/M55ClearingArithmeticExpected.olean": "1632a49104fd8779c3e73b55e1b2d17dda25024a90520fe1931755c7412175eb",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ClearingArithmetic.olean": "79ee8be6a817e78d9ce9142d35593f8503f248701b2479e7a69feb70e0f7d545"
+  },
+  "pass": "first",
+  "preexisting_project_objects": 0,
+  "roots": [
+    {
+      "axioms": [
+        "propext"
+      ],
+      "expected": "Step4PR333Expected.M55ClearingArithmetic.Nonzero",
+      "rigid_exact_type_passed": true,
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "expected": "Step4PR333Expected.M55ClearingArithmetic.Divides",
+      "rigid_exact_type_passed": true,
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+    }
+  ]
+}

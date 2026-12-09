@@ -1,0 +1,3 @@
+⚠ [9046/9057] Built Zeta23Arithmetic.Lib.General.LinearAlgebra.Base (829s)
+warning: Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9047/9057] Built Zeta23Arithmetic.Lib.General.Analysis.ZpowSum (833s)

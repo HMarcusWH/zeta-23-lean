@@ -1,0 +1,5 @@
+/tmp/pr333-rellich-port-20261209/RellichKondrachov/MeasureTheory/Function/LpSpace/Restrict.lean:7:0: error: unknown module prefix 'Batteries'
+
+No directory 'Batteries' or file 'Batteries.olean' in the search path entries:
+/workspace/scratch/a57114a0f8e5/qualification/mathlib-artifacts/lib/lean
+/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/lib/lean

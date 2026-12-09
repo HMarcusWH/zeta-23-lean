@@ -138,6 +138,46 @@ class Step4ScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ContractError, "native evidence structural budget exceeded"):
             load_native_evidence(b"[" * 65 + b"0" + b"]" * 65)
 
+    def test_supplemental_additions_require_the_exact_reviewed_blob(self):
+        self.assertEqual(len(scope.REVIEWED_SUPPLEMENTAL_ADDITIONS), 93)
+        for path, blob in scope.REVIEWED_SUPPLEMENTAL_ADDITIONS.items():
+            with self.subTest(path=path):
+                self.assertTrue(scope._approved_namespace(path, blob, added=True))
+                self.assertFalse(scope._approved_namespace(path, "0" * 40, added=True))
+                self.assertFalse(scope._approved_namespace(path, blob, added=False))
+                authored = {**self.authored, path: (*scope.REGULAR, blob)}
+                reviewed = {"added": [scope.SELF, path], "edited": self.reviewed["edited"]}
+                policy = self.make_policy(reviewed, authored)
+                self.assertEqual(policy["stack_to_authored"]["added"][path][2], blob)
+                with self.assertRaisesRegex(ContractError, "outside reviewed scope"):
+                    self.make_policy(reviewed, {**authored, path: row("0")})
+                with self.assertRaisesRegex(ContractError, "source type or mode"):
+                    self.make_policy(reviewed, {**authored, path: ("100755", "blob", blob)})
+
+    def test_supplemental_allowance_does_not_expand_any_namespace(self):
+        for path in (
+            "research/step4-s34plus-20261209/unreviewed.json",
+            "verification/s4-m48-generic/unreviewed.lean",
+            "verification/s4-s34plus-integration/unreviewed.py",
+            ".github/workflows/s4-unreviewed.yml",
+            *scope.FROZEN_VERIFICATION,
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(scope._approved_namespace(path, "0" * 40, added=True))
+                self.assertFalse(scope._approved_namespace(path, "0" * 40, added=False))
+
+    def test_seal_binds_supplemental_path_and_rejects_later_mutation(self):
+        path, blob = next(iter(scope.REVIEWED_SUPPLEMENTAL_ADDITIONS.items()))
+        self.authored[path] = (*scope.REGULAR, blob)
+        self.reviewed["added"].append(path)
+        self.policy = self.make_policy()
+        self.digest = sha256(canonical_bytes(self.policy) + b"\n").hexdigest()
+        self.validator = self.template.replace(scope._pin_line(scope.UNSEALED), scope._pin_line(self.digest))
+        self.current[path] = (*scope.REGULAR, blob)
+        self.assertEqual(self.classify(), [])
+        with self.assertRaisesRegex(ContractError, "Unsealed Step 4 source"):
+            self.classify(current={**self.current, path: row("0")})
+
 
 if __name__ == "__main__":
     unittest.main()

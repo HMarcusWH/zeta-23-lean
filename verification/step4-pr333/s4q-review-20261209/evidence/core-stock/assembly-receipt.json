@@ -1,0 +1,21 @@
+{
+  "commit": "c8b7a08c8320fda12c91a262bd2f1590dd147f8e",
+  "tree": "08096815180dc973b8eef41116eea08036f3bd7e",
+  "test": "verification/step4-pr333/test_assembly.py",
+  "results": {
+    "normal": {
+      "exit_code": 0,
+      "tests": 6,
+      "sha256": "33aca778ba9c15add0f6d64f04aa9b638cfb0db848aa9e9c0d58e9ebc1968c12"
+    },
+    "optimized": {
+      "exit_code": 0,
+      "tests": 6,
+      "sha256": "88788305598ecf415558cabbfab5a441c1bd01202805d7de9053e9ddca35d1aa"
+    }
+  },
+  "scope": "source assembly and diagnostic controls; no Lean acceptance",
+  "lean_source_worktree_clean": true,
+  "local_runner_change": "qualified negative-control expected-constant name only",
+  "proof_acceptance": false
+}

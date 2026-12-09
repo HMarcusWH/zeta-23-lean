@@ -5,6 +5,8 @@ import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ShortWitnessDa
 The collision estimate, the seesaw identity and integrality of the good
 projector used below are the retained Alpöge / Claude arithmetic inputs.
 The local result concerns every integral input, before any prefix is selected.
+Row lifts quantify over MFoldTwist, as required by Theta and IndexLe; only
+the column gauge and seesaw inputs use its underlying Twist.
 -/
 noncomputable section
 open Finset Module Parameters Real Submodule LevelPlaces.LevelForm
@@ -72,14 +74,14 @@ matrix is needed for additional vectors from the same translate. -/
 lemma projected_integral_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : D.IsSmallNonsplit p) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.unmarkedScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
     {φ : D.ramifiedColumns} (hφ : φ ∈ D.integralRamified) :
     D.Θ ϑ (((q : ℂ) • D.projectedPoincare s) φ) ∈ integralForms ι := by
   choose Ψ G S using D.seesaw.choose_spec
   have hv : (φ : D.Column) ∈ integralColumns := hφ p
-  have hg := (G ϑ).gaugeLe_collisionSum hQ hv hsmall
+  have hg := (G ϑ.toTwist).gaugeLe_collisionSum hQ hv hsmall
   have k {β : ℤ} (he : (D.m : ℝ) * D.collisionSum p ∅ + D.loss p - D.gain p ≤ -(β : ℝ)) :
-      (p : ℂ) ^ (-β) • D.Bμ ϑ (Ψ ϑ) (φ : D.Column) ∈ integralFormsAt ⊤ 1 := by
+      (p : ℂ) ^ (-β) • D.Bμ ϑ.toTwist (Ψ ϑ.toTwist) (φ : D.Column) ∈ integralFormsAt ⊤ 1 := by
     refine ⟨⟨⟩, fun g => ?_⟩
     erw [weylGauge_smul]
     grw [hg g, he] <;> simp [norm_p_eq_inv, rpow_neg, NeZero.one_le, NeZero.ne]
@@ -91,12 +93,12 @@ lemma projected_integral_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicP
   refine goodProjTranslate_mem_integralForms (D := D) (ϑ := ϑ)
     (a := (q : ℂ)) (z := D.poincare (D.scaledInclusion φ)) ι ?_ s
   intro g
-  erw [weylGauge_smul, congr($(S ..).1 g)]
+  erw [weylGauge_smul, congr($(S ϑ.toTwist φ).1 g)]
   simpa [vq, weylGauge_smul] using hk.2 g
 
 /-- Integral rows are cleared simultaneously by the identity. -/
 lemma unit_index_of_integral_family {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
-    (ϑ : D.Twist) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) {n : ℕ} (y : Fin n → D.rows)
     (h : ∀ i, D.Θ ϑ (y i) ∈ integralForms ι) :
     ∃ u : Matrix (Fin n) (Fin n) embValRing, u.det = 1 ∧
       ∀ i, D.Θ ϑ (∑ k, u i k • y k) ∈ integralForms ι := by
@@ -115,7 +117,7 @@ family, including dependent and empty families. -/
 lemma zero_index_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : D.IsSmallNonsplit p) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.unmarkedScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ}
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ}
     (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified) :
     ∃ u : Matrix (Fin n) (Fin n) embValRing, u.det = 1 ∧
@@ -130,18 +132,18 @@ lemma zero_index_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
 unramified gauge gives integral rows directly at every twist prime to p. -/
 lemma projected_integral_of_unit_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hN : p ≠ D.N) (hd : p ≠ P.d) {q : ℚ} (hq : ‖(q : ℂ_[p])‖ = 1)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
     {φ : D.ramifiedColumns} (hφ : φ ∈ D.integralRamified) :
     D.Θ ϑ (((q : ℂ) • D.projectedPoincare s) φ) ∈ integralForms ι := by
   choose Ψ G S using D.seesaw.choose_spec
   have hv : (φ : D.Column) ∈ integralColumns := hφ p
-  have hg := (G ϑ).gaugeLe_one hQ hv hN hd
+  have hg := (G ϑ.toTwist).gaugeLe_one hQ hv hN hd
   change D.Θ ϑ ((q : ℂ) • D.projectedPoincare s φ) ∈ integralForms ι
   rw [(D.Θ ϑ).map_smul]
   refine goodProjTranslate_mem_integralForms (D := D) (ϑ := ϑ)
     (a := (q : ℂ)) (z := D.poincare (D.scaledInclusion φ)) ι ?_ s
   intro g
-  erw [weylGauge_smul, congr($(S ..).1 g)]
+  erw [weylGauge_smul, congr($(S ϑ.toTwist φ).1 g)]
   simpa [hq] using hg g
 
 end Data

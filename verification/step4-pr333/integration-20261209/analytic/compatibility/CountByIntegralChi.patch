@@ -1,0 +1,21 @@
+--- a/Zeta23/ThmE/CountByIntegralChi.lean
++++ b/Zeta23/ThmE/CountByIntegralChi.lean
+@@ -62,6 +62,7 @@
+ lemma logDeriv_completedLSym (hχ1 : χ ≠ 1) {s : ℂ} (hΛ : completedLFunction χ s ≠ 0) :
+     logDeriv (completedLSym χ) s = Real.log q / 2 + logDeriv (completedLFunction χ) s := by
+   unfold completedLSym
++  change logDeriv ((fun s : ℂ => (q : ℂ) ^ (s / 2)) * completedLFunction χ) s = _
+   rw [logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2)) (g := completedLFunction χ) s
+     (qpow_ne_zero s) hΛ (differentiable_qpow s) (differentiable_completedLFunction hχ1 s), logDeriv_qpow]
+ 
+@@ -165,7 +166,9 @@
+   have e1 : logDeriv (completedLSym χ) s
+       = logDeriv (fun z => ((q : ℂ) ^ (z / 2) * gammaFactor χ z) * χ.LFunction z) s := by
+     simp only [logDeriv_apply, hev.deriv_eq, hev.eq_of_nhds]
+-  rw [e1, logDeriv_mul (f := fun z => (q : ℂ) ^ (z / 2) * gammaFactor χ z) (g := χ.LFunction) s
++  rw [e1]
++  change logDeriv ((fun z : ℂ => (q : ℂ) ^ (z / 2) * gammaFactor χ z) * χ.LFunction) s = _
++  rw [logDeriv_mul (f := fun z => (q : ℂ) ^ (z / 2) * gammaFactor χ z) (g := χ.LFunction) s
+     hAne hL hA ((differentiable_LFunction hχ1) s), add_comm]
+ 
+ /-! ## The count -/

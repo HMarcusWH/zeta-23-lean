@@ -1,0 +1,12 @@
+{
+  "status": "TIMED_OUT_NO_AXIOM_RESULT",
+  "seconds": 240,
+  "scope": "seven axiom printers, three baseline and four new quotient roots",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "/workspace/scratch/8d91f3fe3c43/zeta-23-lean/verification/s4-m48-generic/QuotientAxioms.lean"
+  ],
+  "axiom_result_available": false
+}
