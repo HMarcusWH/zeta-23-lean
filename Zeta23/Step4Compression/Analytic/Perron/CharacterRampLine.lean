@@ -37,7 +37,7 @@ theorem character_logDeriv_gap_strip {q : ℕ} [NeZero q] (χ : DirichletCharact
     let E := fun s : ℂ => ∏ p ∈ q.primeFactors, eulerFactor p s
     let B : ℝ := ∑ p ∈ q.primeFactors, ‖Complex.log (p:ℂ)‖/(1-(p:ℝ)^(-(43/48:ℝ)))
     have eqL (z : ℂ) (hz : z≠1) : (1:DirichletCharacter ℂ q).LFunction z = E z*riemannZeta z :=
-      DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta q hz
+      DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta (N := q) hz
     have freeζ (z : ℂ) (hlo : 7/8<z.re) (hz : z≠1) : riemannZeta z≠0 := by
       intro h; exact free z hlo hz (by rw [eqL z hz,h,mul_zero])
     obtain ⟨C,hC,bound⟩ := zeta_logDeriv_gap_strip freeζ
