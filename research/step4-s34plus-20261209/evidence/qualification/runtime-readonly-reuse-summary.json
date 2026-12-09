@@ -1,0 +1,14 @@
+{
+  "authenticated_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "verified_peer": "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux",
+  "verification": "all installed own regular files byte hash matched peer; symlinks matched",
+  "file_count": 12736,
+  "total_bytes": 2381538669,
+  "full_verification_receipt": {
+    "path": "/workspace/scratch/54030fea9fc8/qualification/runtime-readonly-reuse.json",
+    "bytes": 2289374,
+    "sha256": "df2181ce85936d3d72e3daf5b65602268b8d088da6faaf056b4fc7f47b8bbba7",
+    "git_blob": "27a90316296178d5583a7f6229dc9ec0eb57628b"
+  },
+  "cleanup": "Only our own duplicate runtime and authenticated archive removed; peer runtime not modified."
+}

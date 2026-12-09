@@ -107,7 +107,7 @@ example {O F : Type*} [CommRing O] [NormedField F] (sigma : O →+* F)
 
 example : ¬ ∃ price : ℝ, Real.exp (-price) ≤ 0 := by
   rintro ⟨price, h⟩
-  exact (Real.exp_pos _).not_le h
+  exact not_le_of_gt (Real.exp_pos _) h
 
 end S4GenericSupportChecks
 

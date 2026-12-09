@@ -1,4 +1,4 @@
-import Zeta23.Step4Compression.Common.ValuationPivotMatrix
+import Zeta23.Step4Compression.Common.ValuationQuotientPivots
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48HybridNormalization
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ProjectedRank
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ServedObstruction
@@ -142,10 +142,11 @@ theorem m48_projected_index_of_tested_exponents {p : ℕ} [Fact p.Prime] (ι : P
   · rw [min_eq_right (le_of_not_gt hj)]
     exact D.m48_clear_projected_span ι hsmall vq ϑ hQ t _ (hrow j)
 
-/-- For every actual family, remove the integral rows and select
-field-independent pivots from the rest. The determinant exponent counts
-only these pivots, even when the caller's family repeats a row arbitrarily
-often. A finer clearance on a pivot can be used without changing the others. -/
+/-- For every actual family, remove generators redundant modulo the integral
+rows, including relations between field-independent rows. The determinant
+exponent charges only the remaining pivots. A finer clearance on one pivot
+can be used without changing the others. The family and scale stay fixed
+before the local place, multifold twist, and pivot selection. -/
 theorem m48_projected_family_pivots {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hp : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
@@ -167,8 +168,8 @@ theorem m48_projected_family_pivots {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
   have hd (a b : ℂ) (hb : b ≠ 0) (hle : w a ≤ w b) : a / b ∈ w.valuationSubring := by
     rw [w.mem_valuationSubring_iff, map_div₀, div_le_one₀ (w.pos_iff.mpr hb)]
     exact hle
-  obtain ⟨J, hJ, hli, mat⟩ :=
-    Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix
+  obtain ⟨J, hJ, hli, _hirredundant, mat⟩ :=
+    Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix
       w.valuationSubring.toSubring w hn hd y N
   refine ⟨J, hJ, hli, fun v htest => ?_⟩
   let b (j : J) : embValRing := (p : embValRing)^(min (v j) (D.m48ProjectedClearance p))
@@ -289,5 +290,18 @@ theorem m48_served_uniform_rowdim_over_selected_budget (D : Data m48ServedParame
     _ = (D.rowDim : ℝ) * (5 * Real.log (1 + D.b^2) * D.budget) := by ring
     _ < (D.rowDim : ℝ) * (D.m48ProjectedClearance 535919 : ℝ) :=
       mul_lt_mul_of_pos_left hprice (Nat.cast_pos.mpr hr)
+
+/-- The same negative control with the actual logarithmic determinant
+price. The factor log p is part of the price, rather than a new lower
+bound on the optimum index of the selected rows. -/
+theorem m48_served_uniform_logprice_over_selected_budget (D : Data m48ServedParameters)
+    (hr : 0 < D.rowDim) :
+    5 * (D.rowDim : ℝ) * Real.log (1 + D.b^2) * D.budget <
+      (D.rowDim : ℝ) * (D.m48ProjectedClearance 535919 : ℝ) * Real.log (535919 : ℝ) := by
+  have hl : (1 : ℝ) ≤ Real.log (535919 : ℝ) :=
+    (Real.le_log_iff_exp_le (by norm_num)).mpr
+      (Real.exp_one_lt_three.le.trans (by norm_num))
+  exact (m48_served_uniform_rowdim_over_selected_budget D hr).trans_le
+    (le_mul_of_one_le_right (by positivity) hl)
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

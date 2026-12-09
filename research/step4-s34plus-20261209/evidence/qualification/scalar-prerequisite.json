@@ -1,0 +1,14 @@
+{
+  "status": "PREREQUISITE_PROBE_ONLY",
+  "command": [
+    "/workspace/scratch/54030fea9fc8/qualification/runtime-minimal/bin/lean",
+    "-j1",
+    "-M1024",
+    "/workspace/scratch/54030fea9fc8/s34plus-repo/Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean"
+  ],
+  "exit_code": 1,
+  "source_sha256": "c172206e89e19e3e145a99f58b8e745ed8b946cb81f63333068f059dcd7393a9",
+  "source_git_blob": "a27ade9defdbcc1eec1eb8fec6d410c958235267",
+  "log_sha256": "bcad910bac1c15e5b09391cb58eaaaad6c246936b660286ba96fae2b51cb9e76",
+  "theorem_verification": false
+}

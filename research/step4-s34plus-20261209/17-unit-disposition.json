@@ -1,0 +1,216 @@
+{
+  "schema": "S34PLUS_LONG_AGGREGATE_SOURCE_HANDBACK_V1",
+  "source_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "registry_blob": "35e3a76164f898cb8fac8183827d52e953d46e92",
+  "frozen_unit_count": 17,
+  "registry_mutated": false,
+  "proof_authority": false,
+  "compiler_receipts": "Separate qualification receipts control formal status; no promotion is made by this source audit.",
+  "units": [
+    {
+      "unit_id": "S34P.01",
+      "role": "SUPPORT_PROOF",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.nonzero_rows_of_nonempty_independent_family",
+      "source_disposition": "SUPPORT_BODY_PRESENT",
+      "note": "Generic independent-family positive finrank; not actual Data row positivity."
+    },
+    {
+      "unit_id": "S34P.02::aggregate-2L",
+      "role": "SUPPORT_PROOF",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.aggregate_covolume_budget_cancel",
+      "source_disposition": "SUPPORT_BODY_PRESENT",
+      "note": "Scalar paired-covolume cancellation with aggregate coefficient 2L."
+    },
+    {
+      "unit_id": "S34P.02::old-long-3L",
+      "role": "SUPPORT_PROOF",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.aggregate_covolume_budget_cancel_old_long",
+      "source_disposition": "SUPPORT_BODY_PRESENT",
+      "note": "Separate scalar cancellation using the original 3L long inequality."
+    },
+    {
+      "unit_id": "S34P.03",
+      "role": "OPEN_SOURCE_JOIN_TARGET",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.joint_covolume_receipt_exact",
+      "source_disposition": "HYBRID_BODY_PRESENT",
+      "note": "Same-family receipt is projected from shared_targets_via_m48_hybrid; source join has no frozen Lean target definition."
+    },
+    {
+      "unit_id": "S34P.04",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.short_family_covolume_independent",
+      "source_disposition": "STRICT_SUPPLIER_OPEN",
+      "note": "Registered strict root absent. Hybrid alternative short_family_covolume_via_hybrid and conditional normalization/selected-index receivers exist."
+    },
+    {
+      "unit_id": "S34P.05::exact-long",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.long_forms_independent",
+      "source_disposition": "TRACE_BODY_PRESENT_QUALIFICATION_PENDING",
+      "note": "Arbitrary-prefix long_forms_five_halves_via_trace gives coefficient 5/2, then exact target coefficient 3. Empty row space is handled separately."
+    },
+    {
+      "unit_id": "S34P.05::selected-quotient",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.long_forms_independent_selected_quotient",
+      "source_disposition": "HYBRID_BODY_PRESENT",
+      "note": "Projects joint_covolume_receipt_exact. New selected-prefix common completion remains conditional on actual IndexLe for that selected family."
+    },
+    {
+      "unit_id": "S34P.06",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.joint_aggregate_supply",
+      "source_disposition": "HYBRID_BODY_PRESENT_STRICT_SUPPLIER_OPEN",
+      "note": "Existing body uses hybrid receipts. New joint_aggregate_supply_of_selected_index proves a candidate implication M48SelectedIndexSupply -> literal FullAggregateSupplier; hypothesis remains open."
+    },
+    {
+      "unit_id": "S34P.07",
+      "role": "CONDITIONAL_PROOF",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.star_of_aggregate_budget",
+      "source_disposition": "CONDITIONAL_SUPPORT_BODY_PRESENT",
+      "note": "Positive-rank division consumes the actual aggregate budget."
+    },
+    {
+      "unit_id": "S34P.08::exact",
+      "role": "BLOCKED_REPLACEMENT",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.prime_error_via_joint_covolume",
+      "source_disposition": "STRICT_REPLACEMENT_OPEN",
+      "note": "Strict registered root absent. Hybrid alternative and of_short receiver exist; selected-index receiver is conditional."
+    },
+    {
+      "unit_id": "S34P.08::aggregate",
+      "role": "BLOCKED_REPLACEMENT",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.prime_error_via_joint_covolume_aggregate",
+      "source_disposition": "HYBRID_BODY_PRESENT",
+      "note": "Uses the existing hybrid joint_aggregate_supply and M51 rebase."
+    },
+    {
+      "unit_id": "S34P.09",
+      "role": "ENGINEERING_GATE",
+      "planned_root": null,
+      "source_disposition": "NET_CLOSURE_COST_UNMEASURED",
+      "note": "No net dependency/cost reduction is claimed; fresh four-channel closure costs still required."
+    },
+    {
+      "unit_id": "I333.S34PLUS.EXACT.C",
+      "role": "CONDITIONAL_PROOF",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_exact_joint_covolume_supplier",
+      "source_disposition": "CONDITIONAL_BODY_PRESENT",
+      "note": "Exact short/long/row-positivity supplier implies stock RH."
+    },
+    {
+      "unit_id": "I333.S34PLUS.AGG.C",
+      "role": "CONDITIONAL_PROOF",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier",
+      "source_disposition": "CONDITIONAL_BODY_PRESENT",
+      "note": "Aggregate supplier implies stock RH."
+    },
+    {
+      "unit_id": "I333.S34PLUS.T::exact",
+      "role": "TERMINAL_CANDIDATE",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_joint_covolume",
+      "source_disposition": "STRICT_TERMINAL_OPEN",
+      "note": "Registered strict terminal absent. Hybrid terminal is alternative; normalization and selected-index conditional terminals are distinct extension roots."
+    },
+    {
+      "unit_id": "I333.S34PLUS.T::aggregate",
+      "role": "TERMINAL_CANDIDATE",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_joint_covolume_aggregate",
+      "source_disposition": "HYBRID_BODY_PRESENT",
+      "note": "Aggregate terminal inherits the existing hybrid supplier."
+    },
+    {
+      "unit_id": "I333.S34PLUS.ROWPOS",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "planned_root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.data_rowdim_pos_for_exact_covolume",
+      "source_disposition": "M47_BODY_PRESENT_QUALIFICATION_PENDING",
+      "note": "Actual positive row dimension comes from D.m47_actual_positive_row_candidate; independent from generic S34P.01."
+    }
+  ],
+  "extensions": [
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.fixed_completion_quotient_of_row_pos",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixCompletion.lean",
+      "blob": "c97088c01d1753be8caab463c4c3978457ed394e",
+      "scope": "Explicit positive Data row dimension and an arbitrary actual M49FixedCompletion imply its FullQuotientCompletion; empty prefix allowed.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.fixed_completion_paired_lower_of_row_pos",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixCompletion.lean",
+      "blob": "c97088c01d1753be8caab463c4c3978457ed394e",
+      "scope": "Forward and reciprocal heights on the same completion/fitted twists imply its paired lower covolume inequality.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_prefix_length_pos",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixCompletion.lean",
+      "blob": "c97088c01d1753be8caab463c4c3978457ed394e",
+      "scope": "Original near-spanning fields plus existing actual M47 row positivity imply selected prefix n>0.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_prefix_common_completion",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixCompletion.lean",
+      "blob": "c97088c01d1753be8caab463c4c3978457ed394e",
+      "scope": "One period chosen before every selected w; actual IndexLe on w.y implies same-family completion, quotient, paired lower and eighth complement price.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_near_aggregate_budget",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean",
+      "blob": "a27ade9defdbcc1eec1eb8fec6d410c958235267",
+      "scope": "Mathlib-only real-algebra budget under explicit quadratic defect, price, scale and height hypotheses.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_log_charge_le",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixAggregate.lean",
+      "blob": "0cf19c1e399e97738e342cedd110938941a2db56",
+      "scope": "Actual source scale gives log(1+b^2)<=3 logB.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_prefix_aggregate_budget",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixAggregate.lean",
+      "blob": "0cf19c1e399e97738e342cedd110938941a2db56",
+      "scope": "Original selected-index cap and actual fixed completion imply literal aggregate budget, using retained m49_raw_main_height_abs.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    },
+    {
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.joint_aggregate_supply_of_selected_index",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixAggregate.lean",
+      "blob": "0cf19c1e399e97738e342cedd110938941a2db56",
+      "scope": "M48SelectedIndexSupply -> FullAggregateSupplier, exactly the S34P.06 target definition, on the same w; no unconditional supplier.",
+      "kind": "ADDITIVE_PROOF_BODY_CANDIDATE",
+      "unconditional_supplier": false
+    }
+  ],
+  "exact_remaining_hypothesis": "For every P and D, there exist one w : M48SelectedPrefix D and delta : Real with delta <= 5*rowDim*log(1+b^2)*budget and D.IndexLe w.y delta.",
+  "provenance": "Period/grid/local-pairing/reciprocal-height and raw-main-height arithmetic retain Alpoge / Claude / Anthropic, lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207.",
+  "scalar_controls": {
+    "evaluations_per_mode": 19440,
+    "modes": [
+      "normal",
+      "optimized"
+    ],
+    "receipt_sha256": "cefee5b602c7f70fdb7092c018899d14831797a92bf6cad45526d0004e574bec",
+    "actual_Data_evaluated": false,
+    "omission_counterexamples": 10,
+    "double_index_counterexample": true
+  },
+  "qualifier_source_controls": {
+    "python_fixture_tampers_rejected": 6,
+    "lean_negative_types_generated": 6,
+    "lean_negative_controls": "NOT_RUN",
+    "receipt_sha256": "cf3cf02d2f8385778a4ddf086e5b28d20ba461c2aff51a38f3fc134c95d8ef3e"
+  },
+  "qualification_gap": "Legacy assembly audits the conditional selected-index terminal closure but omits its exact endpoint comparison. Separate focused runner pins structure to 35de178d and independently transcribes its hypothesis; original d9113866 freeze remains untouched."
+}
