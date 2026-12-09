@@ -2,7 +2,7 @@
   "schema": "S4Q_REVIEW_ARTIFACT_INDEX_V1",
   "authored_lean_source_commit": "c8b7a08c8320fda12c91a262bd2f1590dd147f8e",
   "authored_lean_source_tree": "08096815180dc973b8eef41116eea08036f3bd7e",
-  "note": "This metadata commit does not change any Lean source; source qualification remains scoped to the receipts. Index excludes its own bytes.",
+  "note": "This evidence commit does not change the candidate mathematical Lean source. Generated Lean audit probes are included. Qualification remains scoped to the receipts. The index excludes its own bytes.",
   "files": [
     {
       "path": "HANDBACK.md",
