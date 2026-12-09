@@ -4,10 +4,10 @@
   "execution": "Hosted JavaScript; no unzip, Python, Lean, or shell process executed",
   "zip": {
     "name": "R2_S1-N2_evidence_2026-12-09.zip",
-    "bytes": 388467,
-    "sha256": "7cfdcefb946b1e9c65651b48af2c4dfa3707530b6bbab0d8ad3d367a05147cc0",
-    "git_blob": "4d3faf860f9d9ecf62ad88d4014491f8a256dfb4",
-    "members": 51,
+    "bytes": 471321,
+    "sha256": "1ce624188eb637fe756e0fccc7a22ed8d42ba8b10084231fb4b090f51168e6a2",
+    "git_blob": "432b6a9903e6a5ecefc8348f51076d7feff285a0",
+    "members": 56,
     "compression": "stored"
   },
   "checks": {
@@ -383,10 +383,10 @@
     },
     {
       "name": "R2_S1-N2_handback_2026-12-09.md",
-      "bytes": 37327,
-      "crc32": "35c63509",
-      "sha256": "44d5b4601529b5e6a2eceef4989069ba0259df461af338d7dd560ea1b9b27654",
-      "git_blob": "db45609cc4ff065dbe0bba7fa02af92379d57024"
+      "bytes": 38816,
+      "crc32": "1f004121",
+      "sha256": "09f799d0fa6e8c260cc98e20caf951e179132209c10b4df20e8e4278eceaa10c",
+      "git_blob": "e97638ddbb5208288564b33087c3b14171e13869"
     },
     {
       "name": "R2_S1-N2_2026-12-09.patch",
@@ -403,11 +403,46 @@
       "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8"
     },
     {
+      "name": "evidence/concurrent_pr_update.json",
+      "bytes": 10641,
+      "crc32": "bf58ed48",
+      "sha256": "839c8724977937d8c7a0e5608924da17ef615e94b69705d4a156b3c0ebbe82a0",
+      "git_blob": "a6236be8dcdcb705c521225c987cbf019ddf3438"
+    },
+    {
+      "name": "evidence/latest_pr333_commit.json",
+      "bytes": 1580,
+      "crc32": "de609bf0",
+      "sha256": "7e390b6d50ed6eff94205afeebf9309f292f670f39c3fc2dec58f93d3a9fe5b4",
+      "git_blob": "0c3fa1ae8c584cbc3a22181e8627cb3c28bf47d1"
+    },
+    {
+      "name": "evidence/latest_pr333_compare.json",
+      "bytes": 45271,
+      "crc32": "d4924cb8",
+      "sha256": "76d9ac7bb7145216c60e32c4acfba314c2de0ee91442a5295b69c272716d1df5",
+      "git_blob": "e7344739135099aed6e0e9ee80a7dcae45baf40a"
+    },
+    {
+      "name": "evidence/latest_pr333_metadata.json",
+      "bytes": 8004,
+      "crc32": "d027ae11",
+      "sha256": "82cdb30e18c0de8ccdb0c54b5e392a43067d1675cddad5b6d4dea53356e4ba40",
+      "git_blob": "73aa3c0bd52c4f50add938801e2c3b69d0c793c4"
+    },
+    {
+      "name": "evidence/first_delivery_readback.json",
+      "bytes": 2347,
+      "crc32": "03ac219d",
+      "sha256": "923c9e64920e3e28d36ae4a936ce89160599ac222cdb26ba10269a2fd1ff0098",
+      "git_blob": "b6de26b35470853e3e1d62a8c1c6ecff556680f7"
+    },
+    {
       "name": "R2_S1-N2_manifest.json",
-      "bytes": 65224,
-      "crc32": "a66fc4bf",
-      "sha256": "da659582084f46bbc91049b9e8e0302b1c393fe1e64fe2efe0ec8992cc9d955f",
-      "git_blob": "48423aa5ba43a55f71217268735d6d9c1fb094fe"
+      "bytes": 78020,
+      "crc32": "d543088c",
+      "sha256": "af6deaf3747441f9b5c8fe113c1ede46e0f0729f412a4fcd599d6531187ff420",
+      "git_blob": "df4ac24267bd7367bcd507d416722d5caf2c32b7"
     }
   ]
 }

@@ -22,11 +22,15 @@
   },
   "delivery": {
     "branch": "research/step4-r2-s1-n2-delivery-20261209",
-    "parent_source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
     "head_reference_note": "Delivery commit/tree are reported by the repository ref and final handback message; this manifest deliberately does not claim a self-containing commit hash.",
     "location": "verification/step4-pr333/r2-s1-n2-20261209/delivery",
     "drive_upload": false,
-    "drive_blocker": "Available upload_file requires an absolute local file path; no executor is available to materialize the bytes."
+    "drive_blocker": "Available upload_file requires an absolute local file path; no executor is available to materialize the bytes.",
+    "source_ancestor": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+    "initial_delivery_commit": "b4f0b52aae87855b5d4070f4933f35197ec90fed",
+    "artifact_refresh_parent": "b4f0b52aae87855b5d4070f4933f35197ec90fed",
+    "source_branch_unchanged": true,
+    "note": "The refresh adds only authenticated concurrent-head information to delivery documents/evidence. Source candidate and its five-file patch are unchanged."
   },
   "source_files": [
     {
@@ -1377,9 +1381,9 @@
       },
       {
         "path": "R2_S1-N2_handback_2026-12-09.md",
-        "bytes": 37327,
-        "git_blob": "db45609cc4ff065dbe0bba7fa02af92379d57024",
-        "sha256": "44d5b4601529b5e6a2eceef4989069ba0259df461af338d7dd560ea1b9b27654"
+        "bytes": 38816,
+        "git_blob": "e97638ddbb5208288564b33087c3b14171e13869",
+        "sha256": "09f799d0fa6e8c260cc98e20caf951e179132209c10b4df20e8e4278eceaa10c"
       },
       {
         "path": "R2_S1-N2_2026-12-09.patch",
@@ -1392,6 +1396,36 @@
         "bytes": 8240,
         "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
         "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0"
+      },
+      {
+        "path": "evidence/concurrent_pr_update.json",
+        "bytes": 10641,
+        "git_blob": "a6236be8dcdcb705c521225c987cbf019ddf3438",
+        "sha256": "839c8724977937d8c7a0e5608924da17ef615e94b69705d4a156b3c0ebbe82a0"
+      },
+      {
+        "path": "evidence/latest_pr333_commit.json",
+        "bytes": 1580,
+        "git_blob": "0c3fa1ae8c584cbc3a22181e8627cb3c28bf47d1",
+        "sha256": "7e390b6d50ed6eff94205afeebf9309f292f670f39c3fc2dec58f93d3a9fe5b4"
+      },
+      {
+        "path": "evidence/latest_pr333_compare.json",
+        "bytes": 45271,
+        "git_blob": "e7344739135099aed6e0e9ee80a7dcae45baf40a",
+        "sha256": "76d9ac7bb7145216c60e32c4acfba314c2de0ee91442a5295b69c272716d1df5"
+      },
+      {
+        "path": "evidence/latest_pr333_metadata.json",
+        "bytes": 8004,
+        "git_blob": "73aa3c0bd52c4f50add938801e2c3b69d0c793c4",
+        "sha256": "82cdb30e18c0de8ccdb0c54b5e392a43067d1675cddad5b6d4dea53356e4ba40"
+      },
+      {
+        "path": "evidence/first_delivery_readback.json",
+        "bytes": 2347,
+        "git_blob": "b6de26b35470853e3e1d62a8c1c6ecff556680f7",
+        "sha256": "923c9e64920e3e28d36ae4a936ce89160599ac222cdb26ba10269a2fd1ff0098"
       }
     ]
   },
@@ -1402,5 +1436,280 @@
     "RH_OPEN",
     "C1_OPEN",
     "STEP4_INDEPENDENT_SUPPLIER_OPEN"
-  ]
+  ],
+  "concurrent_integration_update": {
+    "observed_at_utc": "2026-12-09 22:38:23 UTC",
+    "pr333_head": "3d57f323224c48385b47b13e04cab3b2bfb59f83",
+    "pr333_tree": "a24349cad77ce02828adb6f0a1539e8707fc79e1",
+    "assigned_base": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+    "candidate_source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+    "source_epoch_substituted": false,
+    "incoming_delta": {
+      "commits": 4,
+      "files": 8,
+      "additions": 45,
+      "deletions": 16,
+      "entries": [
+        {
+          "filename": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 5,
+          "changes": 18,
+          "previous_filename": null,
+          "pre_git_blob": "81d76d67a130ea2116fd312397ee4d3c64d507ba",
+          "post_git_blob": "b82b07aabe3967c9cb45dd84cb27614fe4e363ca"
+        },
+        {
+          "filename": "research/RHRC/integration/documentation_combined/STEP4_PUBLICATION_SCOPE.json",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null,
+          "pre_git_blob": "6fea3f0dd6fd259c7401a517262e0c30fc536727",
+          "post_git_blob": "f3536f444d79df8bdc333b2a51cea3b71a6db92e"
+        },
+        {
+          "filename": "research/RHRC/integration/documentation_combined/STEP4_SUCCESSOR_SCOPE.json",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null,
+          "pre_git_blob": "77ba26834b9b908f46b2664be47f3e36fd1c7c51",
+          "post_git_blob": "9a5588b2981f3bf9f05a191d78d48ac5b8a134ea"
+        },
+        {
+          "filename": "research/RHRC/integration/documentation_combined/step4_publication_scope.py",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null,
+          "pre_git_blob": "b4e5e10cd84329f145abf2e5dab1977e0b286c09",
+          "post_git_blob": "ed06afc99cd870504343b9196d730d9d5d0895f9"
+        },
+        {
+          "filename": "research/RHRC/integration/documentation_combined/step4_scope.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null,
+          "pre_git_blob": "f146558c667dfa1943ced656eee8b2c94c44ab71",
+          "post_git_blob": "e9068e03af7499263047032dcc749f4e8185c03d"
+        },
+        {
+          "filename": "verification/step4-pr333/integration-20261209/check_integration.py",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 3,
+          "changes": 27,
+          "previous_filename": null,
+          "pre_git_blob": "bb823a77d1d12ea7d607f82b7adab52e0c88f810",
+          "post_git_blob": "237dee90916a3fb5597ad8b8613b6807480b54da"
+        },
+        {
+          "filename": "verification/step4-pr333/replay_successor.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null,
+          "pre_git_blob": "da54fef1692523b33f26acb23d1d71b9a67c7492",
+          "post_git_blob": "db41964eb64d947e78a639194f8174366a6f2df0"
+        },
+        {
+          "filename": "verification/step4-pr333/test_replay_checks.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null,
+          "pre_git_blob": "7e58deeedd8065ca66c8ff1334cb3453809ac3a9",
+          "post_git_blob": "3882cfdf4d6d0e16fbe515f51723cfbe9c0124e1"
+        }
+      ]
+    },
+    "direct_source_inputs": [
+      {
+        "path": "Zeta23/Step4Compression/Common/Definitions.lean",
+        "base_blob": "8551dde2f3642299b6d962cc3b25b9cfd9d62e3a",
+        "latest_blob": "8551dde2f3642299b6d962cc3b25b9cfd9d62e3a",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Common/RateLemmas.lean",
+        "base_blob": "4933ed80c004cbce2800f95bb18bc58a59f558a2",
+        "latest_blob": "4933ed80c004cbce2800f95bb18bc58a59f558a2",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean",
+        "base_blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+        "latest_blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/CountingDefinitions.lean",
+        "base_blob": "2f8c5f5e66f5e528225897b80017383b2c5268ac",
+        "latest_blob": "2f8c5f5e66f5e528225897b80017383b2c5268ac",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/Targets.lean",
+        "base_blob": "643453eed8c37c0baacf20555396016a13eb0b4b",
+        "latest_blob": "643453eed8c37c0baacf20555396016a13eb0b4b",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+        "base_blob": "b2c0269901cde629ba30eadbb1686a5ffbc81845",
+        "latest_blob": "b2c0269901cde629ba30eadbb1686a5ffbc81845",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+        "base_blob": "1ca779b4b4b2324e4a27f4121e9534844d256a08",
+        "latest_blob": "1ca779b4b4b2324e4a27f4121e9534844d256a08",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/MassCounting.lean",
+        "base_blob": "e3b10c9a7febeb779bdb81d5eb4ac196827ebe79",
+        "latest_blob": "e3b10c9a7febeb779bdb81d5eb4ac196827ebe79",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/FiniteHorizonExceptions.lean",
+        "base_blob": "42ba9dc3f87702fc7cf6a5bbba5da229614f5185",
+        "latest_blob": "42ba9dc3f87702fc7cf6a5bbba5da229614f5185",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeConsequences.lean",
+        "base_blob": "d2dcedcb98278e9b94fdccb1c09fcef725e6968e",
+        "latest_blob": "d2dcedcb98278e9b94fdccb1c09fcef725e6968e",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData.lean",
+        "base_blob": "6d8e3818245f7e30bec0fa61cadded5b44204120",
+        "latest_blob": "6d8e3818245f7e30bec0fa61cadded5b44204120",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/OPICATerminal/Analytic/Weighted/PrimeErrorSource.lean",
+        "base_blob": "4f32eaa8285a24e971548bc683b2cd543a2929fc",
+        "latest_blob": "4f32eaa8285a24e971548bc683b2cd543a2929fc",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedGrowth.lean",
+        "base_blob": "95550f2828e466bb77bcbfd01e97f39b1cccffbf",
+        "latest_blob": "95550f2828e466bb77bcbfd01e97f39b1cccffbf",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/CompleteWindow.lean",
+        "base_blob": "6c5f91814857fc67559d5e7537b5af30463ecf7d",
+        "latest_blob": "6c5f91814857fc67559d5e7537b5af30463ecf7d",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26Population.lean",
+        "base_blob": "a0d64f9b6dfb2726cace7a94660363ce6274d360",
+        "latest_blob": "a0d64f9b6dfb2726cace7a94660363ce6274d360",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedPrimePopulation.lean",
+        "base_blob": "4866678572f036d23ea88e61771eba6dd9f5a63f",
+        "latest_blob": "4866678572f036d23ea88e61771eba6dd9f5a63f",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/BoundaryPrimePopulation.lean",
+        "base_blob": "bc4c0fe1dd8b0246766bca2407160ac8f1b46da7",
+        "latest_blob": "bc4c0fe1dd8b0246766bca2407160ac8f1b46da7",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/HybridPrimeTolerance.lean",
+        "base_blob": "a4fa4636a8bf7874aa49cfa128bc1c16a7330559",
+        "latest_blob": "a4fa4636a8bf7874aa49cfa128bc1c16a7330559",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/Terminal.lean",
+        "base_blob": "6b54fe31d22bf4be751b67b072030b8128207b78",
+        "latest_blob": "6b54fe31d22bf4be751b67b072030b8128207b78",
+        "unchanged": true
+      },
+      {
+        "path": "verification/step4-pr333/SOURCE_LOCK.json",
+        "base_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+        "latest_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+        "unchanged": true
+      },
+      {
+        "path": "verification/step4-pr333/integration-20261209/README.md",
+        "base_blob": "7b845336e0b6f298a5baebb73920e32faacde0db",
+        "latest_blob": "7b845336e0b6f298a5baebb73920e32faacde0db",
+        "unchanged": true
+      },
+      {
+        "path": "verification/step4-pr333/integration-20261209/analytic/README.md",
+        "base_blob": "b5733293ec1d0f4b540f4e4268e8cc35cdae575f",
+        "latest_blob": "b5733293ec1d0f4b540f4e4268e8cc35cdae575f",
+        "unchanged": true
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/IndependentSupplier.lean",
+        "base_blob": "f2056ff34b2ba14501d9d2e8a3791c14b6b672ca",
+        "latest_blob": "f2056ff34b2ba14501d9d2e8a3791c14b6b672ca",
+        "unchanged": true
+      },
+      {
+        "path": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+        "base_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+        "latest_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+        "unchanged": true
+      }
+    ],
+    "patch_paths": [
+      {
+        "path": "verification/step4-pr333/r2-s1-n2-20261209/Expected.lean",
+        "absent_from_latest": true,
+        "postimage_blob": "2042bf0d3b48a673540e2b198941b4c3b8f9549c"
+      },
+      {
+        "path": "verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py",
+        "absent_from_latest": true,
+        "postimage_blob": "ac8f1a86cdeecf98a065b825c0d2136eb4678cd2"
+      },
+      {
+        "path": "verification/step4-pr333/r2-s1-n2-20261209/Roots.json",
+        "absent_from_latest": true,
+        "postimage_blob": "497a679a29d7b5cb451a58d8b7d1edf5f7ea5482"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean",
+        "absent_from_latest": true,
+        "postimage_blob": "5c5a485ab243f00930e43f0ab2fb9aa39e51e52d"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean",
+        "absent_from_latest": true,
+        "postimage_blob": "f59585f0cddfe021a6cffea4c882970c2ded260b"
+      }
+    ],
+    "patch_replay_on_latest": "ADDED_PATHS_ABSENT_POSTIMAGES_IDENTICAL_CONCURRENT_EIGHT_MODIFICATIONS_PRESERVED_IN_MEMORY",
+    "actual_git_apply_on_latest": false,
+    "transitive_unchanged_cone_certified": false,
+    "qualification_transfer": false,
+    "pr333_written_by_this_lane": false,
+    "main_written_by_this_lane": false
+  }
 }
