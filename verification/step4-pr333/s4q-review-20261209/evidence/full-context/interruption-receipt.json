@@ -1,0 +1,49 @@
+{
+  "schema": "S4Q_REVIEW_INTERRUPTED_V1",
+  "status": "INTERRUPTED_BEFORE_NEW_HELPER",
+  "candidate_commit": "dc0846a2a4743f69b3ac1bfb9a1c0ed316692ce0",
+  "candidate_tree": "b3397f61e3e763574fbc348f933e46006707ea61",
+  "observed_utc": "2026-12-09T16:23:36Z",
+  "preflight_sha256": "27da82f2ab919fbbe09aa271d0dc0ffb26032c32577d0a64a4ed74ff09a42d99",
+  "observed_new_root_checks": 0,
+  "observed_inherited_module_objects": 2,
+  "project_artifact_hashes": {
+    ".lake/build/lib/lean/Zeta23Arithmetic/Lib/General/Analysis/ZpowSum.olean.hash": {
+      "bytes": 16,
+      "sha256": "1b62af81fe5ad910fb027ab3aec699394f2236e1301dae38bcff3df5ee4a0430"
+    },
+    ".lake/build/lib/lean/Zeta23Arithmetic/Lib/General/Analysis/ZpowSum.olean": {
+      "bytes": 1156208,
+      "sha256": "090db132551e7bc7a0ae7647888656db1fdfb20536f80586e94e36084c77634b"
+    },
+    ".lake/build/lib/lean/Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.olean.hash": {
+      "bytes": 16,
+      "sha256": "5dbded6103f772570c0091b67535acd37ae5979b0a29228953ab333949b5a98a"
+    },
+    ".lake/build/lib/lean/Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.olean": {
+      "bytes": 828176,
+      "sha256": "7c2c87c63d3a96db532dfa4feeda4b4c2f810ba7e83bc94f12028c705b04d587"
+    }
+  },
+  "reason": "Two retained prerequisite modules completed in 829s and 833s. Broad run stopped before new M55 module to finish independently checkable arithmetic and deliver current scoped work. No Lean theorem error was observed.",
+  "stock_candidate_acceptance": false,
+  "fixture_elaboration_completed": false,
+  "constructor_exact_type_checks_completed": 0,
+  "new_helper_axiom_checks_completed": 0,
+  "proof_acceptance": false,
+  "scientific_admission": false,
+  "logs": {
+    "compiler-githash.log": {
+      "bytes": 41,
+      "sha256": "3210a17608d78e1841a0a504c21167150e6a388cf44a077f06e3fcd3a823fe31"
+    },
+    "compiler-version.log": {
+      "bytes": 106,
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    },
+    "helper-first-build/retained-Zeta23Arithmetic.New.Exchange.GridMove.log": {
+      "bytes": 358,
+      "sha256": "55597ae427d4ef09077fbb9429f9397750e530115fcfd761507f0f34e2116b36"
+    }
+  }
+}

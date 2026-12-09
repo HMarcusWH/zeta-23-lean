@@ -1,0 +1,93 @@
+{
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "95a2823664d175d2fb302787270ab95ae48693bc",
+    "base": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+    "updated_at": "2026-12-09T16:18:36Z"
+  },
+  "period": {
+    "id": 148369606903,
+    "name": "Verify period",
+    "status": "in_progress",
+    "conclusion": null,
+    "run_id": 48322795205,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Stage the current proofs in the pinned arithmetic build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Check stock compilation, exact statements and transitive axioms",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 6
+      },
+      {
+        "name": "Export proof dependencies and check permitted inputs",
+        "status": "pending",
+        "conclusion": null,
+        "number": 7
+      },
+      {
+        "name": "Provision alternate-kernel sandbox and check executables",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8
+      },
+      {
+        "name": "Replay the frozen theorem challenges with Nanoda and the Lean kernel",
+        "status": "pending",
+        "conclusion": null,
+        "number": 9
+      },
+      {
+        "name": "Preserve receipts and diagnostic logs",
+        "status": "pending",
+        "conclusion": null,
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "pending",
+        "conclusion": null,
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "pending",
+        "conclusion": null,
+        "number": 20
+      }
+    ]
+  },
+  "observed_utc": "2026-12-09 16:38:03 UTC"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "HARNESS_ERROR_AFTER_TWO_POSITIVE_ROOT_CHECKS",
+  "candidate_commit": "c8b7a08c8320fda12c91a262bd2f1590dd147f8e",
+  "runner_sha256": "db0edd23fba5a9db424745cf300c6ab0ad7a55c1f080f52972685d0c06a921e8",
+  "error": "ValueError: invalid constant identity",
+  "cause": "Unqualified expected constant name in negative-control setup rejected by unchanged original identity guard",
+  "positive_exact_type_axiom_checks_completed": 2,
+  "complete_stock_receipt_issued": false,
+  "mathematical_source_changed_for_retry": false,
+  "resolution": "Qualify the negative-control constant name and rerun into a fresh output directory",
+  "successful_receipt": "m55-clearing-arithmetic-stock.json"
+}

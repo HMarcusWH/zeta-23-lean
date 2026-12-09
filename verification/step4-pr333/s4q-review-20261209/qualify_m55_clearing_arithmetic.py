@@ -168,8 +168,9 @@ def main():
             checked.append({"root": root, "expected": target, "axioms": axioms,
                             "rigid_exact_type_passed": True})
         negative = work / "RejectWrongType.lean"
-        negative.write_text("import Lean\nimport " + MODULE + "\ndef WrongTarget : Prop := False\n"
-                            + challenge(ROOTS[0][0], "WrongTarget"))
+        negative.write_text("import Lean\nimport " + MODULE
+                            + "\ndef M55ClearingNegative.WrongTarget : Prop := False\n"
+                            + challenge(ROOTS[0][0], "M55ClearingNegative.WrongTarget"))
         report = run("negative-exact-type", negative, expected_failure=True)
         require(MARKER not in report, "Wrong exact type was accepted")
         require(parse_axiom_report(ROOTS[0][0], "'" + ROOTS[0][0]
