@@ -1,7 +1,7 @@
 name: S34 isolated joint-budget scalar qualification
 on:
   push:
-    branches: [work/s34-joint-receipts-20261209]
+    branches: [work/s34-joint-receipts-20261209, work/s34-scalar-repair-20261209]
     paths:
       - .github/workflows/step4-s34-joint-budget-isolated.yml
       - Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean

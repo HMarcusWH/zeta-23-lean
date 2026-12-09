@@ -85,6 +85,6 @@ theorem joint_remainder_bound_of_common_height
   have hmul : R*n ≤ B*n := by
     subst d
     nlinarith only [hshort, hlower, hpaid]
-  exact (mul_le_mul_iff_right₀ hn).mp hmul
+  exact (mul_le_mul_iff_right₀ hn).mp (by simpa only [mul_comm] using hmul)
 
 end Zeta23Arithmetic.Research.Step4Compression.S34
