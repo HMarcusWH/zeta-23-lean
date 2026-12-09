@@ -1,6 +1,6 @@
 # OPICA Round 4 and the later arithmetic frontier
 
-The [frozen source overview](../../../../docs/CURRENT_STATE.md) describes the
+The [current source overview](../../../../docs/CURRENT_STATE.md) describes the
 whole repository. Read the [arithmetic-frontier guide](arithmetic_frontier/README.md)
 for the later November increments, then the [Round 5 bridge](../../../../Zeta23/OPICARound5/ParityMomentBridge.lean)
 and [Round 6 finite arithmetic](../opica_round6/README.md). The original Round 4
