@@ -680,7 +680,7 @@ def test_round19_repair_bindings(directory):
         "M24AttributedShortNormalization.lean": ("dca2d9e3bfb50b01266852e2562c8dfc00f9c47d", 3),
         "M48ActualPrefix.lean": ("2af2a15b16d81234e5446d9d85ee33d7ef6c1262", 1),
         "M35PhysicalBlocks.lean": ("dc82d3c96b9fece0c46f76ab77e33d37ee59dad3", 1),
-        "M43ActualBlocks.lean": ("81d76d67a130ea2116fd312397ee4d3c64d507ba", 1),
+        "M43ActualBlocks.lean": ("b82b07aabe3967c9cb45dd84cb27614fe4e363ca", 1),
         "M50Population.lean": ("739da316cfad247c785018c9bb8e16fac9daf2f2", 1),
     }
     repo = directory.resolve().parent.parent
