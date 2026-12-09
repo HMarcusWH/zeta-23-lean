@@ -3,7 +3,7 @@
 ## Find a failed inference
 
 Use this table with the [project guide](../../../docs/PROJECT_GUIDE.md) and
-[final source snapshot](../../../docs/CURRENT_STATE.md). The linked controls
+[current verification guide](../../../docs/CURRENT_STATE.md). The linked controls
 have different roles: exact finite counterexamples, actual-source calculations,
 and logical-strength/quantifier checks. Their conclusions stay with the source
 and assumptions tested.

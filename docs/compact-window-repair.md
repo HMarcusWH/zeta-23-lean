@@ -1,5 +1,7 @@
 # Compact-source repair for the native window endings
 
+At `e8626e4f`, the [29 November compact fallback run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) passed all six jobs, including an independent build and a separate Nanoda comparison for each ending. The [route inventory](../verification/native-three-proof/ROUTES.json) lists these compact fallbacks separately from the two native endpoints in the [4 December referee edition](../papers/2026-12-04/master/README.md). The account below describes the repair at its original November checkpoint.
+
 ## Decision and implementation plan
 
 The working path for the two new native endings uses the compact arithmetic
@@ -228,8 +230,8 @@ candidate. It should not be used to explain the dependency structure of the
 compact repair. Its source listing or the new consumers' narrow green checks do
 not establish its full terminal acceptance.
 
-Any updated manuscript must retain the compact arithmetic attribution and state
-that fixed-strip zero exclusion occurs before the new native endings. The new
+A manuscript presenting these compact fallback compositions must retain the
+arithmetic attribution and state where the fixed-strip and Perron inputs enter. The new
 endings provide alternate deductions and a quantitative reusable theorem; they
 do not provide independent arithmetic evidence for RH.
 

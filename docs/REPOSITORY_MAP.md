@@ -1,14 +1,15 @@
 # Repository map and graph reading guide
 
-## Post-#331 additions
+## Publications and proof sources
 
 | Area | Entry point |
 | --- | --- |
-| Terminal proof candidates and checked strict route | [RHReference](../Zeta23/RHReference), [current receipt boundaries](CURRENT_STATE.md) |
-| Native analytic energy and rate transfer | [OPICATerminal](../Zeta23/OPICATerminal), [native qualification](../verification/native-three-proof/README.md) |
+| Referee edition, 4 December 2026 | [Journal, companion, supplement and overview](../papers/2026-12-04/master/README.md), [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) |
+| Research manuscripts | [Latest editions of all 52 manuscripts](../papers/README.md#latest-editions), [4 December corrections](../papers/2026-12-04/RELEASE_PROOFREAD.md), [dated archives](../papers/README.md#dated-manuscript-releases) |
+| Checked terminal proofs | [Current state](CURRENT_STATE.md), [compact/Perron receipt](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728), [native spectral and displacement receipts](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
+| Native analytic energy and rate transfer | [OPICATerminal](../Zeta23/OPICATerminal), [generalized statement map](master-paper-generalizations.md) |
 | Credited arithmetic source ports | [Zeta23Arithmetic](../Zeta23Arithmetic), [Zeta23WindowArithmetic](../Zeta23WindowArithmetic) |
-| Revised/new manuscripts | [November 29 archive](../papers/2026-11-29/README.md), [generalized statement map](master-paper-generalizations.md) |
-| Current source validation | [Integrated and maintenance source scope](../research/RHRC/integration/documentation_combined/merge_all_scope.py) |
+| Source validation and research tooling | [Integration and maintenance source checks](../research/RHRC/integration/documentation_combined/merge_all_scope.py), [Round 7](../research/RHRC/integration/opica_round7_unified_compression/README.md) |
 
 The remainder of the map describes the preserved November 21 architecture.
 Source-only auxiliary modules do not gain default-build or proof authority
@@ -31,7 +32,7 @@ and agents to the same records rather than maintaining a second theorem ledger.
 | November arithmetic frontier | [Package guide](../research/RHRC/integration/opica_round4/arithmetic_frontier/README.md), [Lean modules](../Zeta23/OPICARound4/ArithmeticFrontier), [build specification](../research/RHRC/integration/opica_round4/arithmetic_frontier/BUILD_SPEC.md) and [12 November handover](../research/RHRC/integration/opica_round4/arithmetic_frontier/HANDOVER_2026-11-12.md); moment slices, certificates, rate bounds and their logical strength. |
 | Round 5 parity bridge | [ParityMomentBridge.lean](../Zeta23/OPICARound5/ParityMomentBridge.lean); its namespace is `Zeta23.OPICARound4.ArithmeticFrontier`, despite its Round 5 file path. |
 | Round 6 finite arithmetic | [PrimeFactorPaths](../Zeta23/OPICARound6/PrimeFactorPaths) and [research guide](../research/RHRC/integration/opica_round6/README.md); native cells, signed costs, stopping trees, finite replays and paper reductions. |
-| Manuscripts and written research | [43-PDF index](../papers/README.md), [archive manifest](../papers/MANIFEST_2026-11-21.json), [archive overview](RESEARCH_ARCHIVE_2026-11-21.md) and [result map](RESULTS_AND_FORMALIZATION.md). Later Markdown research is indexed with the relevant package. |
+| Manuscripts and written research | [43-PDF index](../papers/README.md#all-pdfs-in-this-snapshot), [archive manifest](../papers/MANIFEST_2026-11-21.json), [archive overview](RESEARCH_ARCHIVE_2026-11-21.md) and [result map](RESULTS_AND_FORMALIZATION.md). Later Markdown research is indexed with the relevant package. |
 | Research control/history | [RHRC](../research/RHRC/README.md), [authority policy](../research/RHRC/DOCUMENTATION_AUTHORITY.md), route READMEs, dated deltas, [dead routes](../research/RHRC/DEAD_ROUTES.md) and [countermodels](../research/RHRC/countermodels/README.md). |
 | Integration packages | [Package index](../research/RHRC/integration/README.md), [governed runtime](../research/RHRC/integration/opica_composition/README.md), contracts, inventories and open obligations. The final [Round 6 constraint register](../research/RHRC/integration/opica_round6/CONSTRAINTS.json) complements the earlier closure registers. |
 | Frameworks | [Framework guide](FRAMEWORKS.md), [FFBBP](../research/RHRC/ffbbp/README.md), [OoL](../research/RHRC/ool/README.md), [Permansson](../research/RHRC/permansson/README.md). |
