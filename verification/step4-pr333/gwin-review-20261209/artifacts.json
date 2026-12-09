@@ -1,0 +1,164 @@
+{
+  "schema": "GWIN_REVIEW_ARTIFACTS_V1",
+  "date": "2026-12-09",
+  "source_base": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "source_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "branch": "research/gwin-review-20261209",
+  "scope": "Source candidate, source-only rehearsal, mathematical audit and uncompiled Lean probes",
+  "proof_acceptance": false,
+  "proof_authority": false,
+  "canonical_admission": false,
+  "new_lean_proof_checks_completed": 0,
+  "source_rehearsal": {
+    "modules": 2943,
+    "counts": {
+      "OAI": 2924,
+      "PrimeNumberTheoremAnd": 4,
+      "RellichKondrachov": 15
+    },
+    "receipt_sha256": "37d4cfe82d4f4bdaba837ddbbfea2dbe0cb3e6a8902ea14d54c4989997a1252a",
+    "upstream_full_manifest_sha256": "3d5c9d442fcc41632780e457f4a0b45c4088cf0c312ff1ad99234cb708e9526b",
+    "full_manifest_recovered": false
+  },
+  "artifact_recovery": "Production gamma diff, classical production files, executed qualifier and original summary receipt matched pre-outage hashes. Other recovered probes came from exact successful patch inputs. Split gamma challenge/check and this handback are new post-outage artifacts. All 19 listed blobs were fetched by the root and SHA-256 computed after recovery.",
+  "hash_algorithm_self_tests": [
+    "SHA-256 empty string PASS",
+    "SHA-256 abc PASS"
+  ],
+  "controls_observed_before_outage": {
+    "assembly": {
+      "normal": 6,
+      "optimized": 6
+    },
+    "family003": {
+      "normal": 8,
+      "optimized": 8
+    },
+    "all_passed": true
+  },
+  "not_run": [
+    "new Lean proof compilation",
+    "new exact-type kernel comparisons",
+    "new axiom checks",
+    "proof dependency closure",
+    "independent repeat",
+    "alternate kernels",
+    "negative Lean sign control"
+  ],
+  "files": [
+    {
+      "path": "verification/step4-pr333/expected/Family003Expected.lean",
+      "git_blob": "54c9bc4f5659a87514ec0908f6a3f75e32dcb62d",
+      "sha256": "0991f74490e9f007be50b02cbb5ee4c5f8df93d7710c7fe4150839ab51b44b33",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/CheckFixedConductorCentering.lean",
+      "git_blob": "e8d0659e68fa2ed00304a994411f3fb10906adc5",
+      "sha256": "a3e45488e90f96f3b046cae9cb1c15bdb19a79097f208d7f42ac27f31383e7fc",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-reconstruction-receipt.json",
+      "git_blob": "2b1a470d51e31b05d793c9ed820bb25ceb4fb096",
+      "sha256": "76920ed2d759cb791d8898c85a2656c861d1bd6465a7257fcbe37bfc4c7ad42d",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-recovery.json",
+      "git_blob": "02416d3e7200812baa1245c7143093fec2477d04",
+      "sha256": "7a33d1d52cbc0c554cabb998cde37d9453ee70ab383ebfedf412f387650714d6",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-source-only.json",
+      "git_blob": "6a84bc36dbd33f3ea962f103b80c527a37acba4c",
+      "sha256": "37d4cfe82d4f4bdaba837ddbbfea2dbe0cb3e6a8902ea14d54c4989997a1252a",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/gamma.patch",
+      "git_blob": "dcf2930b63ef466afd0d27017ea4ef1f29edfa35",
+      "sha256": "ce531114be37ddcbd4f3994199e5a2c93ec194f9c920e689cdeda20665866996",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanCheck.lean",
+      "git_blob": "1353abad33d10286163a51df59b37acb3aa25f8f",
+      "sha256": "2d60920144fb8efa6a2be425dc5d2ab4dc20faddf15166dbe86f4c24ee378062",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanCombinedProbe.lean",
+      "git_blob": "9db877954f6b0040ac950909e3a35f442d2a265b",
+      "sha256": "9ab09eca7964bff7312e5019a1758c8033acfe10c156e664b6f4700825cfb32e",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanExpected.lean",
+      "git_blob": "07896a141adc6551acbbbb007dc7c594400f8afa",
+      "sha256": "545fd6a92354215fcca27b511ba7604f5df34e8e40028cef2c1d746254787a7c",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaRawProbe.lean",
+      "git_blob": "d539bfaae368d3ddf34f951b848c3e78d1a03747",
+      "sha256": "3272492c02885882bb8dd52a163badcd67f254c17f269b9a22ed71e2c3624e1f",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/README.md",
+      "git_blob": "406db1cb579510520ea556a44844ffc1173c0cb1",
+      "sha256": "7acf169ab6bcf44003a9431171f8e86d02a2305f56a3ff3d17287fcb5b44a1d3",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/signed-window-audit.md",
+      "git_blob": "86f139e6501733ac283154a9c06c1414b0063e34",
+      "sha256": "69106cf0f879657b3388336745841cc6b19a820fdb4ad6ddcb2daa66058c43b5",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/WrongSignControl.lean",
+      "git_blob": "5bc29a2313c7bb75da317d7b3a7395f692e64652",
+      "sha256": "905ef5f8fb87f70c6e9319d8d4a541a01af01add8e982893f61782a55b6263f7",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/qualify_family003.py",
+      "git_blob": "7abd3cce59439f3dca7d42888048a1bc05e63435",
+      "sha256": "33c1cf1057329916992dc64b205edf725382c2ed56ea050acf8f0826af7007b8",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "verification/step4-pr333/test_family003.py",
+      "git_blob": "c89386d49f71d31046155ce16d2cac5f61222a55",
+      "sha256": "4c93f092c022c1b6fbae0df1e8bbcd7570d3f5c606b8b4b169e7d0173d07f5ba",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/FixedConductorCentering.lean",
+      "git_blob": "c45b4ae8bf29dae3f7a8cf57ebe83b088397c003",
+      "sha256": "c7422b2607108fedda393a5d4f84729d178925f3d6833b437de06d2fa09ac60d",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
+      "git_blob": "35a28e1e3763f3c88186be5ae551ca714571daf1",
+      "sha256": "8407b970556ab2f3270c33039611c35a9ab7489e564f5e8e621a6fe2795058f1",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
+      "git_blob": "27ba46176ddb74955e69c5840f11728005f61a4e",
+      "sha256": "17b34f70866604666fd551c671cae83f37a2d0570f844ae6b1d1fa19a435c8a7",
+      "readback": "EXACT_BLOB_READ"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedConductorQuadraticSelector.lean",
+      "git_blob": "7cb4f3ab324b7e202f39859fadc74fc29955ef98",
+      "sha256": "bff3446004ec1db844cd169079b26f5dc793e6eeaa23b5181cabe62b8e868f7e",
+      "readback": "EXACT_BLOB_READ"
+    }
+  ]
+}

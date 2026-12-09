@@ -1,0 +1,59 @@
+{
+  "schema": "GWIN_CLASSICAL_RECONSTRUCTION_V1",
+  "baseline": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "baseline_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "source_only": true,
+  "proof_acceptance": false,
+  "stock_compiler": "NOT_RUN_EXECUTOR_OFFLINE",
+  "type_kernel": "NOT_RUN",
+  "axiom_check": "NOT_RUN",
+  "dependency_closure": "NOT_RUN",
+  "independent_kernel": "NOT_RUN",
+  "negative_lean_control": "NOT_RUN",
+  "pure_js_sha256_known_vectors": [
+    "empty string PASS",
+    "abc PASS"
+  ],
+  "production_reconstruction": "both production files match SHA256 measured before outage",
+  "probe_reconstruction": "literal contents from recorded successful apply_patch; no pre-outage probe hash was measured",
+  "original_arithmetic_signatures_unchanged": [
+    "stretched_tail_of_diagonal_oscillation",
+    "FixedConductorPrimeCount",
+    "fixed_conductor_prime_count_of_ap",
+    "primeError_stretched_of_fixed_conductor_count",
+    "quadratic_primeError_selector_of_fixed_conductor_counts",
+    "quadratic_primeError_selector_of_ap_vk"
+  ],
+  "files": [
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/FixedConductorCentering.lean",
+      "blob_sha": "c45b4ae8bf29dae3f7a8cf57ebe83b088397c003",
+      "sha256": "c7422b2607108fedda393a5d4f84729d178925f3d6833b437de06d2fa09ac60d",
+      "authenticity": "MATCHED_PRE_OUTAGE_SHA256",
+      "github_readback_exact": true
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedConductorQuadraticSelector.lean",
+      "blob_sha": "7cb4f3ab324b7e202f39859fadc74fc29955ef98",
+      "sha256": "bff3446004ec1db844cd169079b26f5dc793e6eeaa23b5181cabe62b8e868f7e",
+      "authenticity": "MATCHED_PRE_OUTAGE_SHA256",
+      "github_readback_exact": true
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/CheckFixedConductorCentering.lean",
+      "blob_sha": "e8d0659e68fa2ed00304a994411f3fb10906adc5",
+      "sha256": "a3e45488e90f96f3b046cae9cb1c15bdb19a79097f208d7f42ac27f31383e7fc",
+      "authenticity": "RECONSTRUCTED_LITERAL_ORIGINAL_PATCH",
+      "github_readback_exact": true
+    },
+    {
+      "path": "verification/step4-pr333/gwin-review-20261209/WrongSignControl.lean",
+      "blob_sha": "5bc29a2313c7bb75da317d7b3a7395f692e64652",
+      "sha256": "905ef5f8fb87f70c6e9319d8d4a541a01af01add8e982893f61782a55b6263f7",
+      "authenticity": "RECONSTRUCTED_LITERAL_ORIGINAL_PATCH",
+      "github_readback_exact": true
+    }
+  ],
+  "remaining_input": "For each fixed P : Parameters, FixedModulusAPVK (P.N₀ * P.d) ∧ FixedModulusAPVK P.d. No Lean proof supplied.",
+  "reference": "Koukoulopoulos, arXiv:1203.0596v3, Theorem 1.1; classical mathematical source, not a Lean theorem."
+}

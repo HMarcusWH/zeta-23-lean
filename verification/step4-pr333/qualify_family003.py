@@ -1,5 +1,6 @@
 """Replay OpenAI's Dirichlet 7/8 proof with the arithmetic selectors and closed endpoint."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -7,9 +8,10 @@ import re
 import subprocess
 
 from closure_successor import sha256
+from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from qualify_shared import MATHLIB, toolchain
-from s3_direct import CONT, build_module, identity, run, save
+from s3_direct import CONT, HERE, build_module, git, identity, run, save
 
 
 OPENAI = "231fff3d84657fd4e36282e32c099d048bbe6b68"
@@ -25,7 +27,36 @@ POPULATION = "Step4Family003.restricted_populations"
 # These are the third-party source libraries imported by this endpoint. Their
 # revisions are read from the authenticated upstream manifest below.
 PACKAGES = {"PrimeNumberTheoremAnd": "PrimeNumberTheoremAnd", "rellich-kondrachov": "RellichKondrachov"}
-PROBE = f"""import {PROOF_MODULE}
+# These values were read from the pinned upstream manifest and exact patch
+# blobs, rather than inferred from package names or a mutable default branch.
+DEPENDENCY_PINS = {
+    "PrimeNumberTheoremAnd": {
+        "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git",
+        "revision": "c39a751132c88b6e8080b74c74023fd95b3d8be0",
+        "patch_sha256": "0890432340c0025973bcfe070b634355fa366cc831595f68526e4c73c8903d82",
+    },
+    "rellich-kondrachov": {
+        "url": "https://github.com/abenenson/rellich-kondrachov.git",
+        "revision": "70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23",
+        "patch_sha256": "0c121d8517dfeadc93ef24fe2deb56beec7cb3998e2552dee8f61c780b1408c8",
+    },
+}
+EXPECTED = HERE / "expected/Family003Expected.lean"
+EXPECTED_BASE = "35de178dbbca5700ec884f368ec7849075a296fe"
+EXPECTED_IMPORTS = (
+    "Zeta23Arithmetic.New.Data.Different",
+    "Zeta23.Step4Compression.Weighted.S1.Targets",
+)
+EXPECTED_ROOTS = (
+    (PROOF, "Nonvanishing"),
+    (TARGET, "LinearSelector"),
+    (QUADRATIC, "QuadraticSelector"),
+    (CLOSED, "ClosedPopulations"),
+    (POPULATION, "RestrictedPopulations"),
+)
+EXACT_MARKER = "FAMILY003_EXACT_TYPE_PASS "
+PROBE = f"""import Family003Expected
+import {PROOF_MODULE}
 import {RECEIVER}
 import {CLOSED_RECEIVER}
 
@@ -70,6 +101,47 @@ set_option pp.universes false
 #print axioms {QUADRATIC}
 #print axioms {CLOSED}
 """
+
+
+def exact_type_probe():
+    checks = []
+    for root, name in EXPECTED_ROOTS:
+        expected = "Step4Family003Expected." + name
+        check = challenge(root, expected)
+        marker = f'  Lean.logInfo "{MARKER}"'
+        require(check.count(marker) == 1, "unexpected rigid comparison template")
+        checks.append(f"example : {expected} := @{root}\n" +
+                      check.replace(marker, f'  Lean.logInfo "{EXACT_MARKER}{root}"'))
+    return "\n".join(checks)
+
+
+def stock_reports(log):
+    reported = [line.partition(EXACT_MARKER)[2].strip()
+                for line in log.splitlines() if EXACT_MARKER in line]
+    require(Counter(reported) == Counter(root for root, _ in EXPECTED_ROOTS),
+            "incomplete or duplicated Family 003 exact-type comparison")
+    axioms = {root: parse_axiom_report(root, log) for root, _ in EXPECTED_ROOTS}
+    require(all(names is not None for names in axioms.values()),
+            "missing theorem or nonstandard axioms")
+    return axioms
+
+
+def expected_source():
+    for module in EXPECTED_IMPORTS:
+        path = module.replace(".", "/") + ".lean"
+        require(git("show", f"HEAD:{path}") == git("show", f"{EXPECTED_BASE}:{path}"),
+                "changed independent statement definitions: " + path)
+    data = EXPECTED.read_bytes()
+    require(re.findall(r"^import ([\w.]+)$", data.decode(), re.M) == list(EXPECTED_IMPORTS),
+            "unexpected expected-statement imports")
+    return data
+
+
+def lean_with_receipts(out, *args):
+    # Positional arguments keep paths out of shell program text. The expected
+    # fixture and composed object live outside the authenticated receiver stage.
+    return ["lake", "env", "bash", "-c",
+            'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"', "_", str(out), *args]
 
 
 def git_at(directory, *args):
@@ -129,7 +201,7 @@ def source_closure(libraries):
     return dict(sorted(seen.items()))
 
 
-def replay_config(stage, out):
+def fetch_upstream(stage):
     work = stage / ".family003"
     work.mkdir()
     upstream = work / "upstream"
@@ -147,15 +219,33 @@ def replay_config(stage, out):
     pinned = {}
     for name, root in PACKAGES.items():
         package = packages[name]
+        expected = DEPENDENCY_PINS[name]
+        patch = upstream / "lean/patches" / f"{name}-lean4341.patch"
+        require(package["url"] == expected["url"] and package["rev"] == expected["revision"]
+                and sha256(patch) == expected["patch_sha256"],
+                "upstream dependency identity differs from the reviewed release: " + name)
         dest = work / name
         checkout(dest, package["url"], package["rev"])
-        patch = upstream / "lean/patches" / f"{name}-lean4341.patch"
         git_at(dest, "apply", "--index", "--whitespace=nowarn", str(patch))
         git_at(dest, "apply", "--check", "--reverse", str(patch))
         libraries[root] = dest
         pinned[name] = {"url": package["url"], "revision": package["rev"], "patch_sha256": sha256(patch),
                         "patched_tree": git_at(dest, "write-tree").decode().strip()}
     mods = source_closure(libraries)
+    record = {"repository": "openai/math", "revision": OPENAI,
+        "tree": git_at(upstream, "rev-parse", "HEAD^{tree}").decode().strip(),
+        "original_toolchain": "leanprover/lean4:v4.34.1",
+        "original_mathlib": ORIGINAL_MATHLIB, "replay_mathlib": MATHLIB,
+        "manifest_sha256": sha256(manifest_file), "module": PROOF_MODULE,
+        "source_modules": list(mods), "source_sha256": mods, "dependencies": pinned,
+        "source_count": len(mods),
+        "source_counts_by_library": dict(sorted(Counter(m.split(".", 1)[0] for m in mods).items())),
+        "proof_acceptance": False}
+    return libraries, record
+
+
+def replay_config(stage, out):
+    libraries, record = fetch_upstream(stage)
     # Keep the receiver's manifest, mathlib cache and build directory. Use a
     # separate Lake file so the receiver's frozen configuration stays verifiable.
     config = stage / "family003.toml"
@@ -164,20 +254,16 @@ def replay_config(stage, out):
         text += (f'\n[[lean_lib]]\nname = "{root}"\nsrcDir = "{directory.relative_to(stage).as_posix()}"\n'
                  '[lean_lib.leanOptions]\nautoImplicit = false\n')
     config.write_text(text)
-    record = {"repository": "openai/math", "revision": OPENAI,
-        "original_mathlib": ORIGINAL_MATHLIB, "replay_mathlib": MATHLIB, "manifest_sha256": sha256(manifest_file),
-        "lakefile_sha256": sha256(config), "module": PROOF_MODULE, "source_modules": list(mods),
-        "source_sha256": mods, "dependencies": pinned}
+    record["lakefile_sha256"] = sha256(config)
     save(out / "upstream.json", record)
     return config, libraries, record
 
 
-def verify_replay_sources(stage, config, libraries, record):
+def verify_upstream_sources(libraries, record):
     upstream = libraries["OAI"].parent
     require(git_at(upstream, "rev-parse", "HEAD").decode().strip() == OPENAI,
             "OpenAI checkout changed during replay")
-    require(sha256(config) == record["lakefile_sha256"] and
-            sha256(upstream / "lean/lake-manifest.json") == record["manifest_sha256"] and
+    require(sha256(upstream / "lean/lake-manifest.json") == record["manifest_sha256"] and
             (upstream / "lean/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.34.1",
             "replay configuration or upstream pin changed")
     for name, root in PACKAGES.items():
@@ -189,8 +275,34 @@ def verify_replay_sources(stage, config, libraries, record):
                 f"patched dependency changed during replay: {name}")
     for module, digest in record["source_sha256"].items():
         require(sha256(module_path(libraries, module)) == digest, f"compiled upstream source changed: {module}")
+    require(source_closure(libraries) == record["source_sha256"], "upstream import closure changed")
+
+
+def verify_replay_sources(stage, config, libraries, record):
+    require(sha256(config) == record["lakefile_sha256"], "replay configuration or upstream pin changed")
+    verify_upstream_sources(libraries, record)
     require(git_at(stage / ".lake/packages/mathlib", "rev-parse", "HEAD").decode().strip() == MATHLIB,
             "receiver mathlib revision changed during replay")
+
+
+def rehearse_sources(stage, out):
+    """Authenticate release sources only; never manufacture a proof receipt."""
+    require(not (stage / ".family003").exists(), "upstream working directory already exists")
+    stage.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    libraries, record = fetch_upstream(stage)
+    verify_upstream_sources(libraries, record)
+    save(out / "upstream.json", record)
+    receipt = {**identity(), "status": "PASS_SOURCE_REHEARSAL_ONLY",
+        "upstream_receipt_sha256": sha256(out / "upstream.json"),
+        "qualifier_sha256": sha256(Path(__file__)),
+        "source_count": record["source_count"],
+        "source_counts_by_library": record["source_counts_by_library"],
+        "stock_exact_types_and_axioms": "NOT_RUN", "dependency_closure": "NOT_RUN",
+        "independent_repeat": "NOT_RUN", "alternate_kernel": "NOT_RUN",
+        "proof_acceptance": False, "proof_authority": False, "canonical_admission": False}
+    save(out / "family003-source-only.json", receipt)
+    print(json.dumps(receipt, sort_keys=True), flush=True)
 
 
 def qualify(stage, out):
@@ -205,6 +317,8 @@ def qualify(stage, out):
     require(not any((stage / ".lake/build").rglob("*.olean")), "unexpected prebuilt project modules")
     pins = receiver_configuration(stage)
     compiler = toolchain(stage, out)
+    fixture_source = expected_source()
+    fixture_digest = hashlib.sha256(fixture_source).hexdigest()
     config, libraries, record = replay_config(stage, out)
     upstream_digest = sha256(out / "upstream.json")
     run(stage, out, "openai-nonvanishing", ["lake", "--file", config.name, "--fail-fast", "build",
@@ -212,34 +326,49 @@ def qualify(stage, out):
     driver_module = CONT + "Family003ReceiverImports"
     driver = stage / (driver_module.replace(".", "/") + ".lean")
     require(not driver.exists(), "receiver driver already exists")
-    driver.write_text(f"import {RECEIVER}\nimport {CLOSED_RECEIVER}\n")
+    driver.write_text("".join(f"import {m}\n" for m in (*EXPECTED_IMPORTS, RECEIVER, CLOSED_RECEIVER)))
     try:
         build_module(stage, out, driver_module)
     finally:
         driver.unlink()
+    fixture = out / "Family003Expected.lean"
+    fixture.write_bytes(fixture_source)
+    fixture_obj = out / "Family003Expected.olean"
+    run(stage, out, "independent-expected-types", ["lake", "env", "lean", "-j1", f"--root={out}",
+                                                  "-o", str(fixture_obj), str(fixture)])
     proof = out / "Family003Selector.lean"
-    proof.write_text(PROBE)
+    composed_probe = PROBE + exact_type_probe()
+    proof.write_text(composed_probe)
     obj = out / "Family003Selector.olean"
-    log = run(stage, out, "composed-selector", ["lake", "env", "lean", "-j1", f"--root={out}",
-                                              "-o", str(obj), str(proof)]).read_text()
-    axioms = {name: parse_axiom_report(name, log) for name in (PROOF, TARGET, QUADRATIC, POPULATION, CLOSED)}
-    require(all(names is not None for names in axioms.values()), "missing theorem or nonstandard axioms")
+    log_path = run(stage, out, "composed-selector", lean_with_receipts(out, "-j1", f"--root={out}",
+                                                                     "-o", str(obj), str(proof)))
+    axioms = stock_reports(log_path.read_text())
     verify_replay_sources(stage, config, libraries, record)
     require(original["sources"] == receiver_sources(stage) and pins == receiver_configuration(stage),
             "receiver sources or configuration changed during replay")
     require(sha256(receipt) == receiver_digest and sha256(out / "upstream.json") == upstream_digest and
-            proof.read_text() == PROBE, "proof or source receipt changed during replay")
+            proof.read_text() == composed_probe and EXPECTED.read_bytes() == fixture_source and
+            fixture.read_bytes() == fixture_source,
+            "proof, expected statement, or source receipt changed during replay")
     require(run(stage, out, "compiler-after", ["lean", "--version"]).read_text().strip() == compiler,
             "receiver compiler changed during replay")
     save(out / "family003-selector.json", {**ident, "receiver_source_receipt_sha256": receiver_digest,
          "upstream_receipt_sha256": upstream_digest, "receiver_configuration_sha256": pins, "source_commit": OPENAI, "compiler": compiler,
          "mathlib": MATHLIB, "roots": axioms, "proof_sha256": sha256(proof),
-         "composed_olean_sha256": sha256(obj)})
+         "composed_olean_sha256": sha256(obj), "exact_type_roots": list(EXPECTED_ROOTS),
+         "expected_source_base": EXPECTED_BASE, "expected_source_sha256": fixture_digest,
+         "expected_olean_sha256": sha256(fixture_obj), "stock_log_sha256": sha256(log_path),
+         "qualifier_sha256": sha256(Path(__file__)),
+         "status": "PASS_STOCK_EXACT_TYPES_AND_AXIOMS_PROVISIONAL",
+         "dependency_closure": "NOT_RUN", "independent_repeat": "NOT_RUN", "alternate_kernel": "NOT_RUN",
+         "proof_acceptance": False, "proof_authority": False, "canonical_admission": False})
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("stage", type=Path)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--source-only", action="store_true",
+                     help="authenticate the pinned upstream import closure without running Lean")
     args = cli.parse_args()
-    qualify(args.stage.resolve(), args.out.resolve())
+    (rehearse_sources if args.source_only else qualify)(args.stage.resolve(), args.out.resolve())
