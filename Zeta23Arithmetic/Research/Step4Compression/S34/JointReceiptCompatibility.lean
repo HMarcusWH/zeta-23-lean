@@ -26,7 +26,7 @@ open Zeta23Arithmetic.Research.Step4Compression.Continuation
 
 namespace Zeta23Arithmetic.Research.Step4Compression.S34
 
-variable {P : Parameters}
+variable (P : Parameters)
 
 /-- Direct full-Gram completion on the literal tagged family.  The stronger
 eighth price is paid by the same `Q`, `g`, local losses and period ratio. -/
@@ -137,6 +137,6 @@ theorem joint_short_completion_compatibility
     w.prefix_cov, m49_full_covolume w, m49_schur_price w,
     m49_gamma_nonzero w, m49_gamma_height_donor w, w.sum_e,
     m49_pairing_integral w, m49_recombine w, m49_recombine_pair w, m49_forward_height w,
-    joint_paired_lower_of_tagged_row_pos D tag, m49_price_eighth w⟩
+    joint_paired_lower_of_tagged_row_pos P D tag, m49_price_eighth w⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.S34
