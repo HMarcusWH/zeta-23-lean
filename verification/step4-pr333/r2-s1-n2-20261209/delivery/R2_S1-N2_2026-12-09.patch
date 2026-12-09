@@ -1,0 +1,741 @@
+diff --git a/verification/step4-pr333/r2-s1-n2-20261209/Expected.lean b/verification/step4-pr333/r2-s1-n2-20261209/Expected.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..2042bf0d3b48a673540e2b198941b4c3b8f9549c
+--- /dev/null
++++ b/verification/step4-pr333/r2-s1-n2-20261209/Expected.lean
+@@ -0,0 +1,75 @@
++import Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions
++
++/-!
++Independent literal propositions for the R2-06 character-zero obstruction.
++Only baseline interfaces are imported (including theorem-bearing baseline modules). No R2 candidate declaration is imported,
++aliased, inspected or used to synthesize an expected proposition.
++Authored during the mathematical investigation; committed before candidate sources.
++This source freeze is not an elaborated-type or compiler acceptance receipt.
++-/
++
++noncomputable section
++open Filter Set Complex DirichletCharacter
++open scoped BigOperators Topology
++open Zeta23.OPICATerminal.Weighted Zeta23.Step4Compression.Common
++open Zeta23.Step4Compression.Weighted.S1
++
++namespace Verification.Step4.R2S1N2Expected
++
++def EventualEnergyGrowth : Prop :=
++  ∀ {d : Nat.Primes} (hd : AllowedPrime d)
++    (χ : DirichletCharacter ℂ 18480) {b h : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    TwistsAvoid d b |ρ.im| → 0 < h → h < 3 * (ρ.re - 1 / 2) →
++    ∀ᶠ Y : ℝ in atTop, Y ^ h ≤ weightedEnergy d Y
++
++def NotGood : Prop :=
++  ∀ {d : Nat.Primes} (hd : AllowedPrime d)
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    TwistsAvoid d b |ρ.im| → 0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →
++    ¬ Good κ d
++
++def GoodSubsetBad : Prop :=
++  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →
++    {d : Nat.Primes | Good κ d} ⊆ Bad b |ρ.im|
++
++def PowerSavingGood : Prop :=
++  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →
++    PowerSavingCount {d : Nat.Primes | Good κ d}
++
++def NongoodMassInf : Prop := by
++  classical
++  exact ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →
++    ¬ Summable (fun d : Nat.Primes =>
++      if AllowedPrime d ∧ ¬ Good κ d then Real.log (d.1 : ℝ) / d.1 else 0)
++
++def SnapshotMassDiverges : Prop :=
++  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →
++    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →
++    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),
++      Tendsto X atTop atTop → Tendsto Y atTop atTop →
++      Tendsto
++        (fun n => ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),
++          Real.log (d.1 : ℝ) / d.1) atTop atTop
++
++def NoBoundedSnapshots : Prop :=
++  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},
++    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →
++    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →
++    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →
++    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),
++      Tendsto X atTop atTop → Tendsto Y atTop atTop →
++      ¬ ∃ K : ℝ, ∀ n,
++        ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),
++          Real.log (d.1 : ℝ) / d.1 ≤ K
++
++end Verification.Step4.R2S1N2Expected
+diff --git a/verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py b/verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ac8f1a86cdeecf98a065b825c0d2136eb4678cd2
+--- /dev/null
++++ b/verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py
+@@ -0,0 +1,208 @@
++#!/usr/bin/env python3
++"""Generate external R2-06 probes; generation is not proof qualification."""
++
++import argparse
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import subprocess
++
++HERE = Path(__file__).resolve().parent
++REPO = HERE.parents[2]
++VERIFY = HERE.parent
++BASE = "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4"
++FREEZE = "c1a8d02bc15dc15968e4ea78fe5e67c8fc25d2f4"
++FIXTURE_BLOB = "2042bf0d3b48a673540e2b198941b4c3b8f9549c"
++HELPER_BLOB = "2748702ad9de848923cd8b43abadc6c05b2e52c8"
++FIXTURE_MODULE = "Step4R2S1N2Expected"
++EXPECTED_NS = "Verification.Step4.R2S1N2Expected."
++S1 = "Zeta23.Step4Compression.Weighted.S1."
++CHAR = S1 + "R2CharacterEnergyObstruction"
++SNAP = S1 + "R2SnapshotObstruction"
++
++PAIRS = [
++    (CHAR + ".eventual_weighted_energy_growth_of_untwisted_zero",
++     CHAR, EXPECTED_NS + "EventualEnergyGrowth"),
++    (CHAR + ".not_good_of_untwisted_zero",
++     CHAR, EXPECTED_NS + "NotGood"),
++    (CHAR + ".good_subset_bad_of_untwisted_zero",
++     CHAR, EXPECTED_NS + "GoodSubsetBad"),
++    (CHAR + ".powerSaving_good_of_untwisted_zero",
++     CHAR, EXPECTED_NS + "PowerSavingGood"),
++    (SNAP + ".nongood_massInf_of_untwisted_zero",
++     SNAP, EXPECTED_NS + "NongoodMassInf"),
++    (SNAP + ".energyBadSnapshot_mass_tendsto_atTop_of_untwisted_zero",
++     SNAP, EXPECTED_NS + "SnapshotMassDiverges"),
++    (SNAP + ".no_bounded_energy_snapshots_of_untwisted_zero",
++     SNAP, EXPECTED_NS + "NoBoundedSnapshots"),
++]
++COMPILER = {
++    "lean_version": "4.35.0",
++    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
++    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
++}
++
++
++def require(condition, message):
++    if not condition:
++        raise RuntimeError(message)
++
++
++def git(*args):
++    return subprocess.check_output(["git", "-C", str(REPO), *args])
++
++
++def sha256(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def blob(data):
++    header = ("blob " + str(len(data)) + "\0").encode()
++    return hashlib.sha1(header + data).hexdigest()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--out", required=True, type=Path)
++    args = parser.parse_args()
++    out = args.out.resolve()
++    require(not out.exists(), "output already exists")
++    require(not out.is_relative_to(REPO), "output must be outside source")
++    git("merge-base", "--is-ancestor", BASE, "HEAD")
++    git("merge-base", "--is-ancestor", FREEZE, "HEAD")
++    inputs = {}
++
++    def read_bound(path, expected_blob=None, baseline=False):
++        data = path.read_bytes()
++        rel = path.relative_to(REPO).as_posix()
++        require(git("show", "HEAD:" + rel) == data,
++                "uncommitted source differs: " + rel)
++        if expected_blob is not None:
++            require(blob(data) == expected_blob, "Git blob differs: " + rel)
++        if baseline:
++            require(git("show", BASE + ":" + rel) == data,
++                    "baseline helper dependency differs: " + rel)
++        inputs[rel] = {
++            "git_blob": blob(data), "sha256": sha256(data), "bytes": len(data)
++        }
++        return data
++
++    roots_data = read_bound(HERE / "Roots.json")
++    roots = json.loads(roots_data)
++    require(roots.get("schema") == "R2_S1_N2_ROOTS_V1", "Roots schema differs")
++    rows = roots.get("roots")
++    require(isinstance(rows, list) and all(isinstance(r, dict) for r in rows),
++            "invalid root records")
++    actual = [(r.get("name"), r.get("module"), r.get("expected")) for r in rows]
++    require(len(actual) == 7 and set(actual) == set(PAIRS),
++            "root/module/expectation population differs")
++    require(all(roots.get("compiler", {}).get(k) == v
++                for k, v in COMPILER.items()), "declared epoch differs")
++    fixture_info = {
++        "path": "Expected.lean",
++        "git_blob": FIXTURE_BLOB,
++        "freeze_commit": FREEZE,
++    }
++    require(all(roots.get("fixture", {}).get(k) == v
++                for k, v in fixture_info.items()), "fixture metadata differs")
++    fixture = read_bound(HERE / "Expected.lean", FIXTURE_BLOB)
++    fixture_rel = (HERE / "Expected.lean").relative_to(REPO).as_posix()
++    require(git("show", FREEZE + ":" + fixture_rel) == fixture,
++            "fixture freeze differs")
++    for module in (CHAR, SNAP):
++        read_bound(REPO / (module.replace(".", "/") + ".lean"))
++    read_bound(Path(__file__).resolve())
++
++    helper_path = VERIFY / "integration-20261209/analytic/checks.py"
++    read_bound(helper_path, HELPER_BLOB, baseline=True)
++    for name in ("closure_successor.py", "intake_successor.py", "m36_policy.py"):
++        read_bound(VERIFY / name, baseline=True)
++    spec = importlib.util.spec_from_file_location("r2_s1_n2_checks", helper_path)
++    require(spec is not None and spec.loader is not None, "cannot load helper")
++    checks = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(checks)
++
++    header = (
++        "import Lean\n"
++        f"import {FIXTURE_MODULE}\n"
++        f"import {CHAR}\n"
++        f"import {SNAP}\n"
++        + checks.BINDER_HELPER + "\n"
++    )
++    exact = header + "\n".join(
++        f"example : {expected} := @{name}\n"
++        + checks.exact_probe(name, expected)
++        + f"\nset_option pp.universes false\n#print axioms {name}\n"
++        for name, _, expected in PAIRS
++    )
++
++    control_base = "import Lean\n" + checks.BINDER_HELPER + """
++namespace R2S1N2Control
++def Expected : Prop := ∀ P : Prop, P → P
++def WrongProposition : Prop := ∀ P : Prop, P → False
++def ExtraPremise : Prop := True → Expected
++def ImplicitBinder : Prop := ∀ {P : Prop}, P → P
++theorem actual (P : Prop) (h : P) : P := h
++end R2S1N2Control
++"""
++    controls = {
++        "PositiveControl.lean": ("Expected", None),
++        "NegativeWrongProposition.lean":
++            ("WrongProposition", checks.TYPE_FAILURE),
++        "NegativeExtraPremise.lean":
++            ("ExtraPremise", checks.TYPE_FAILURE),
++        "NegativeImplicitBinder.lean":
++            ("ImplicitBinder", checks.BINDER_FAILURE),
++    }
++    files = {
++        FIXTURE_MODULE + ".lean": fixture,
++        "ExactTypes.lean": exact.encode(),
++    }
++    for filename, (expected, _) in controls.items():
++        text = control_base + checks.exact_probe(
++            "R2S1N2Control.actual", "R2S1N2Control." + expected
++        )
++        if expected == "Expected":
++            text += "\n#print axioms R2S1N2Control.actual\n"
++        files[filename] = text.encode()
++
++    manifest = {
++        "schema": "R2_S1_N2_GENERATED_PROBES_V1",
++        "status": "GENERATED_ONLY",
++        "source_head": git("rev-parse", "HEAD").decode().strip(),
++        "source_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
++        "fixture_freeze": FREEZE,
++        "required_compiler_not_observed": COMPILER,
++        "inputs": inputs,
++        "outputs": {
++            name: {"bytes": len(data), "sha256": sha256(data)}
++            for name, data in files.items()
++        },
++        "negative_expected_diagnostics": {
++            name: diagnostic
++            for name, (_, diagnostic) in controls.items()
++            if diagnostic is not None
++        },
++        "execution": {
++            phase: "NOT_RUN" for phase in (
++                "stock", "exact_types", "binders", "axioms", "controls",
++                "closure", "repeat", "dependency_rebuild", "alternate"
++            )
++        },
++        "proof_acceptance": False,
++        "independent_supplier_admitted": False,
++        "canonical_admission": False,
++    }
++    files["generation.json"] = (
++        json.dumps(manifest, indent=2, sort_keys=True) + "\n"
++    ).encode()
++    out.mkdir(parents=True, exist_ok=False)
++    for name, data in files.items():
++        with (out / name).open("xb") as stream:
++            stream.write(data)
++    print("GENERATED_ONLY", out)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/verification/step4-pr333/r2-s1-n2-20261209/Roots.json b/verification/step4-pr333/r2-s1-n2-20261209/Roots.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..497a679a29d7b5cb451a58d8b7d1edf5f7ea5482
+--- /dev/null
++++ b/verification/step4-pr333/r2-s1-n2-20261209/Roots.json
+@@ -0,0 +1,126 @@
++{
++  "schema": "R2_S1_N2_ROOTS_V1",
++  "lane": "R2-06 / S1-N2",
++  "base_commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
++  "scope": "Seven supplemental obstruction candidates; no original supplier or terminal is filled.",
++  "compiler": {
++    "lean_version": "4.35.0",
++    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
++    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
++  },
++  "fixture": {
++    "path": "Expected.lean",
++    "git_blob": "2042bf0d3b48a673540e2b198941b4c3b8f9549c",
++    "freeze_commit": "c1a8d02bc15dc15968e4ea78fe5e67c8fc25d2f4",
++    "initial_freeze_commit": "86b8aaeaa27f06cecd90c698a5b5f17c449b6037",
++    "authorship": "Literal propositions authored during research, committed before candidate sources; no candidate alias or metaprogram synthesizes them."
++  },
++  "roots": [
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.eventual_weighted_energy_growth_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.EventualEnergyGrowth",
++      "literal_expected_definition": "def EventualEnergyGrowth : Prop :=\n  ∀ {d : Nat.Primes} (hd : AllowedPrime d)\n    (χ : DirichletCharacter ℂ 18480) {b h : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    TwistsAvoid d b |ρ.im| → 0 < h → h < 3 * (ρ.re - 1 / 2) →\n    ∀ᶠ Y : ℝ in atTop, Y ^ h ≤ weightedEnergy d Y",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    },
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.not_good_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.NotGood",
++      "literal_expected_definition": "def NotGood : Prop :=\n  ∀ {d : Nat.Primes} (hd : AllowedPrime d)\n    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    TwistsAvoid d b |ρ.im| → 0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ¬ Good κ d",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    },
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.good_subset_bad_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.GoodSubsetBad",
++      "literal_expected_definition": "def GoodSubsetBad : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    {d : Nat.Primes | Good κ d} ⊆ Bad b |ρ.im|",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    },
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.powerSaving_good_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.PowerSavingGood",
++      "literal_expected_definition": "def PowerSavingGood : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    PowerSavingCount {d : Nat.Primes | Good κ d}",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    },
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.nongood_massInf_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.NongoodMassInf",
++      "literal_expected_definition": "def NongoodMassInf : Prop := by\n  classical\n  exact ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ¬ Summable (fun d : Nat.Primes =>\n      if AllowedPrime d ∧ ¬ Good κ d then Real.log (d.1 : ℝ) / d.1 else 0)",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    },
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.energyBadSnapshot_mass_tendsto_atTop_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.SnapshotMassDiverges",
++      "literal_expected_definition": "def SnapshotMassDiverges : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →\n    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),\n      Tendsto X atTop atTop → Tendsto Y atTop atTop →\n      Tendsto\n        (fun n => ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),\n          Real.log (d.1 : ℝ) / d.1) atTop atTop",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    },
++    {
++      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.no_bounded_energy_snapshots_of_untwisted_zero",
++      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
++      "expected": "Verification.Step4.R2S1N2Expected.NoBoundedSnapshots",
++      "literal_expected_definition": "def NoBoundedSnapshots : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →\n    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),\n      Tendsto X atTop atTop → Tendsto Y atTop atTop →\n      ¬ ∃ K : ℝ, ∀ n,\n        ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),\n          Real.log (d.1 : ℝ) / d.1 ≤ K",
++      "status": "CANDIDATE_UNCOMPILED",
++      "proof_acceptance": false
++    }
++  ],
++  "allowed_axioms": [
++    "propext",
++    "Classical.choice",
++    "Quot.sound"
++  ],
++  "dependency_policy": {
++    "basis": "Reuse central analytic four-channel dependency audit; supplemental explicit exclusions below must also be checked. These are intended gates, not an observed closure receipt.",
++    "forbidden_exact_additions": [
++      "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
++      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
++      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
++      "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
++      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
++      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
++      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal"
++    ],
++    "forbidden_origins": [
++      "Zeta23.RHReference.*"
++    ],
++    "required_actual_inputs": [
++      "Zeta23.Step4Compression.Weighted.S2.weightedResidue_ne_zero_of_untwisted_zero",
++      "Deduction.landau_window",
++      "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving",
++      "Zeta23.Step4Compression.Weighted.S1.eventually_energy_gt_of_not_good",
++      "Zeta23.Step4Compression.Weighted.S1.summable_not_good_of_bounded_energy_snapshots"
++    ],
++    "graph_status": "BLOCKED_ENVIRONMENT",
++    "dependency_authentication": "NOT_PERFORMED",
++    "source_note": "Imports are not a proof-dependency graph. No transitive forbidden-reference exclusion is certified."
++  },
++  "phase_status": {
++    "source_identity": "RECORDED",
++    "stock": "BLOCKED_ENVIRONMENT",
++    "literal_type_universe_binder": "BLOCKED_ENVIRONMENT",
++    "axioms": "BLOCKED_ENVIRONMENT",
++    "full_closure": "BLOCKED_ENVIRONMENT",
++    "fresh_repeat": "BLOCKED_ENVIRONMENT",
++    "independent_dependency_rebuild": "BLOCKED_ENVIRONMENT",
++    "alternate": "BLOCKED_ENVIRONMENT",
++    "negative_controls": "NOT_EXECUTED",
++    "python_normal_and_optimized": "NOT_EXECUTED"
++  },
++  "proof_acceptance": false,
++  "independent_supplier_admitted": false,
++  "central_registration": "NOT_REQUESTED_OR_PERFORMED",
++  "claim_status": [
++    "RH_OPEN",
++    "C1_OPEN",
++    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
++  ]
++}
+diff --git a/Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean b/Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c5a485ab243f00930e43f0ab2fb9aa39e51e52d
+--- /dev/null
++++ b/Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean
+@@ -0,0 +1,165 @@
++import Zeta23.Step4Compression.Weighted.S1.BadDensity
++import Zeta23.Step4Compression.Common.RateLemmas
++import Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences
++
++/-!
++# Character-zero obstruction to S1 populations
++
++A zero of any untwisted character modulo 18480 is retained by finite-height
++twist avoidance. The existing S2 signed-residue bridge is reused directly.
++The localization argument below adapts GeneralWeightedGrowth's zeta proof
++to that arbitrary character zero; the actual arithmetic field is unchanged.
++
++The conductor and energy threshold remain fixed before the horizon.
++No arithmetic upper, RH, GRH or matching-order supplier is assumed.
++These are obstruction results, not an independent S1 supplier.
++-/
++
++noncomputable section
++open Complex DirichletCharacter Filter Set
++open scoped BigOperators Topology
++open Zeta23.OPICATerminal Zeta23.OPICATerminal.Weighted
++open Zeta23.Step4Compression.Common
++
++namespace Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction
++
++/-- The complete-window localization and signed pole data apply to an
++arbitrary untwisted character zero. Nonvanishing on Re = 1 supplies the strip
++fact that the prior zeta-specific proof obtained from the zeta carrier. -/
++private theorem eventual_general_energy_growth
++    {d : Nat.Primes} (hd : AllowedPrime d)
++    (χ : DirichletCharacter ℂ 18480) {b p L h : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0)
++    (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hAvoid : TwistsAvoid d b |ρ.im|)
++    (hp : 1 ≤ p) (hL : 1 < L) (_hh : 0 < h)
++    (hm : h < p * L * (ρ.re - 1 / 2)) :
++    ∀ᶠ Y : ℝ in atTop, Y ^ h ≤ generalWeightedEnergy d p L Y := by
++  have hρOne : ρ.re < 1 :=
++    lt_of_not_ge (fun h => (entireL_ne_zero χ h) hz)
++  have hp0 : 0 < p := by linarith
++  have ha : 0 < ρ.re - 1 / 2 := by linarith
++  have hratio : h / (p * (ρ.re - 1 / 2)) < L :=
++    (div_lt_iff₀ (mul_pos hp0 ha)).2 (by
++      rw [show L * (p * (ρ.re - 1 / 2)) =
++        p * L * (ρ.re - 1 / 2) by ring]
++      exact hm)
++  obtain ⟨c, hcmax, hcL⟩ :=
++    exists_between (max_lt_iff.mpr ⟨hL, hratio⟩)
++  have hc : 1 < c := (le_max_left _ _).trans_lt hcmax
++  have hc0 : 0 < c := by linarith
++  have hpc : 0 < p * c := mul_pos hp0 hc0
++  have hhc : h < p * c * (ρ.re - 1 / 2) := by
++    have hcross := (div_lt_iff₀ (mul_pos hp0 ha)).1
++      ((le_max_right (1 : ℝ) (h / (p * (ρ.re - 1 / 2)))).trans_lt hcmax)
++    exact hcross.trans_eq (by ring)
++  have hthreshold : 1 / 2 + h / (p * c) < ρ.re := by
++    have hdiv : h / (p * c) < ρ.re - 1 / 2 :=
++      (div_lt_iff₀ hpc).2 (by simpa [mul_comm] using hhc)
++    linarith
++  obtain ⟨θ, hθmax, hθρ⟩ :=
++    exists_between (max_lt_iff.mpr ⟨hbρ, hthreshold⟩)
++  have hbθ : b < θ := (le_max_left _ _).trans_lt hθmax
++  have hθ : 1 / 2 < θ := hb.trans hbθ
++  have hθb : θ - b < 1 := by linarith
++  have hθmoment : h < p * c * (θ - 1 / 2) := by
++    have hdiv : h / (p * c) < θ - 1 / 2 := by
++      have hθlower := (le_max_right b (1 / 2 + h / (p * c))).trans_lt hθmax
++      linarith
++    have hcross := (div_lt_iff₀ hpc).1 hdiv
++    exact hcross.trans_eq (by ring)
++  have hwidth : 0 < L / c - 1 := by
++    apply sub_pos.mpr
++    exact (lt_div_iff₀ hc0).2 (by simpa using hcL)
++  by_contra hn
++  rw [eventually_atTop] at hn
++  push Not at hn
++  have hbad : ∀ B : ℝ, ∃ Y : ℝ,
++      max B 2 ≤ Y ∧
++        generalPositiveWindowEnergy (weightedRamp d) p L Y ≤ Y ^ h := by
++    intro B
++    obtain ⟨Y, hY, hlt⟩ := hn (max B 2)
++    exact ⟨Y, hY, hlt.le⟩
++  have hW := shifted_windowHypU_of_cofinal_general_energy (b := b)
++    (fun _ _ hu => weightedRamp_continuousOn d hu)
++    hp hc hcL hθ hθmoment hbad
++  obtain ⟨F, hP⟩ :=
++    weighted_shifted_poleData d hd hb (abs_nonneg _) hAvoid
++  have hPole : ρ - (b : ℂ) ∈ shiftedPoleSet (weightedResidue d) b := by
++    change 0 < (ρ - (b : ℂ)).re ∧
++      weightedResidue d ((ρ - (b : ℂ)) + (b : ℂ)) ≠ 0
++    rw [sub_add_cancel, Complex.sub_re, Complex.ofReal_re]
++    exact ⟨sub_pos.mpr hbρ,
++      Zeta23.Step4Compression.Weighted.S2.weightedResidue_ne_zero_of_untwisted_zero
++        (by linarith) χ hz hbρ.le le_rfl hAvoid⟩
++  have hconf := Deduction.landau_window hP
++    (sub_pos.mpr hbθ) hθb hwidth hW _ hPole
++  rw [Complex.sub_re, Complex.ofReal_re] at hconf
++  linarith
++
++/-- Actual quadratic positive energy grows on every sufficiently late
++complete window. The threshold may depend on the fixed auxiliary prime. -/
++theorem eventual_weighted_energy_growth_of_untwisted_zero
++    {d : Nat.Primes} (hd : AllowedPrime d)
++    (χ : DirichletCharacter ℂ 18480) {b h : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hAvoid : TwistsAvoid d b |ρ.im|) (hh : 0 < h)
++    (hm : h < 3 * (ρ.re - 1 / 2)) :
++    ∀ᶠ Y : ℝ in atTop, Y ^ h ≤ weightedEnergy d Y := by
++  have hm' : h < (2 : ℝ) * (3 / 2) * (ρ.re - 1 / 2) := by
++    nlinarith [hm]
++  have hG := eventual_general_energy_growth (p := 2) (L := 3 / 2)
++    hd χ hz hb hbρ hAvoid (by norm_num) (by norm_num) hh hm'
++  filter_upwards [hG, eventually_ge_atTop (2 : ℝ)] with Y hGY hY2
++  rw [← generalWeightedEnergy_two_three_halves d Y hY2]
++  exact hGY
++
++/-- A fixed amplitude cannot overcome the strict exponent gap. The cofinal
++Good windows are used after the fixed-prime lower threshold is chosen. -/
++theorem not_good_of_untwisted_zero
++    {d : Nat.Primes} (hd : AllowedPrime d)
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hAvoid : TwistsAvoid d b |ρ.im|) (hκ : 0 ≤ κ)
++    (hgap : κ < 3 * (ρ.re - 1 / 2)) :
++    ¬ Good κ d := by
++  rintro ⟨_, C, _, hu⟩
++  obtain ⟨h, hκh, hm⟩ := exists_between hgap
++  have hh : 0 < h := hκ.trans_lt hκh
++  obtain ⟨B, hB⟩ := eventually_atTop.mp
++    (eventual_weighted_energy_growth_of_untwisted_zero
++      hd χ hz hb hbρ hAvoid hh hm)
++  obtain ⟨B', hB'⟩ := eventual_strict_power_gap h κ C hκh
++  obtain ⟨Y, hY, hYU⟩ := hu (max B B')
++  have hlate : max B B' ≤ Y := (le_max_left _ _).trans hY
++  exact (not_lt_of_ge
++    ((hB Y ((le_max_left _ _).trans hlate)).trans hYU))
++    (hB' Y ((le_max_right _ _).trans hlate))
++
++/-- Below the character-zero energy exponent, every Good prime is forced
++into the genuine finite-height twist exceptional set. -/
++theorem good_subset_bad_of_untwisted_zero
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hκ : 0 ≤ κ) (hgap : κ < 3 * (ρ.re - 1 / 2)) :
++    {d : Nat.Primes | Good κ d} ⊆ Bad b |ρ.im| := by
++  intro d hg
++  change AllowedPrime d ∧ ¬ TwistsAvoid d b |ρ.im|
++  refine ⟨hg.1, ?_⟩
++  intro hAvoid
++  exact (not_good_of_untwisted_zero hg.1 χ hz hb hbρ hAvoid hκ hgap) hg
++
++/-- This is a counting upper bound, not only failure of an individual
++selected prime or of a full-range supplier. -/
++theorem powerSaving_good_of_untwisted_zero
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hκ : 0 ≤ κ) (hgap : κ < 3 * (ρ.re - 1 / 2)) :
++    PowerSavingCount {d : Nat.Primes | Good κ d} := by
++  have hsub := good_subset_bad_of_untwisted_zero χ hz hb hbρ hκ hgap
++  obtain ⟨η, hη, hη1, C, hC, X₀, upper⟩ :=
++    bad_count_power_saving b |ρ.im| hb (abs_nonneg _)
++  refine ⟨η, hη, hη1, C, hC, X₀, fun X hX => ?_⟩
++  exact (Nat.cast_le.mpr (primeCountBelow_mono hsub X)).trans (upper X hX)
++
++end Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction
+diff --git a/Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean b/Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean
+new file mode 100644
+index 0000000000000000000000000000000000000000..f59585f0cddfe021a6cffea4c882970c2ded260b
+--- /dev/null
++++ b/Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean
+@@ -0,0 +1,137 @@
++import Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction
++import Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions
++
++/-!
++# Actual energy snapshots in the presence of an untwisted zero
++
++An untwisted character zero to the right of one half forces power-saving
++good-prime populations below its energy threshold. The complementary actual
++nongood primes have divergent logarithmic mass. Every finite set of these
++primes eventually persists in every sufficiently late energy snapshot.
++
++The conclusion is divergence along every pair of cofinal cutoff schedules,
++not only failure of a uniform bound along some chosen subsequence. Neither
++schedule, nor the snapshots themselves, is assumed monotone. Amplitudes are
++fixed functions of the prime before the observation index.
++-/
++
++noncomputable section
++open Filter Set Finset Complex DirichletCharacter
++open scoped BigOperators Topology
++open Zeta23.OPICATerminal.Weighted Zeta23.Step4Compression.Common
++
++namespace Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction
++
++/-- Nonsummable persistent nonnegative mass eventually exceeds every bound.
++This finite-subsum argument does not exchange an infinite sum and a limit. -/
++private theorem persistent_mass_tendsto
++    {α : Type*} (w : α → ℝ) (hw : ∀ a, 0 ≤ w a)
++    (P : Set α) (snapshots : ℕ → Finset α)
++    (hdiv : ¬ Summable (P.indicator w))
++    (hpersist : ∀ a ∈ P, ∀ᶠ n : ℕ in atTop, a ∈ snapshots n) :
++    Tendsto (fun n => ∑ a ∈ snapshots n, w a) atTop atTop := by
++  classical
++  have hnonneg : ∀ a, 0 ≤ P.indicator w a := by
++    intro a
++    by_cases ha : a ∈ P
++    · simpa only [Set.indicator_of_mem ha] using hw a
++    · simp only [Set.indicator_of_notMem ha, le_refl]
++  have hfinite (s : Finset α) :
++      ∀ᶠ n : ℕ in atTop, ∀ a ∈ s, a ∈ P → a ∈ snapshots n := by
++    induction s using Finset.induction_on with
++    | empty => exact Filter.Eventually.of_forall (by simp)
++    | @insert a s ha ih =>
++      have hthis : ∀ᶠ n : ℕ in atTop, a ∈ P → a ∈ snapshots n := by
++        by_cases hP : a ∈ P
++        · exact (hpersist a hP).mono (fun n hn _ => hn)
++        · exact Filter.Eventually.of_forall (fun _ h => (hP h).elim)
++      filter_upwards [ih, hthis] with n hn hna
++      intro c hc hP
++      rcases Finset.mem_insert.mp hc with rfl | hc
++      · exact hna hP
++      · exact hn c hc hP
++  apply Filter.tendsto_atTop.2
++  intro K
++  have hex : ∃ s : Finset α, K < ∑ a ∈ s, P.indicator w a := by
++    by_contra hn
++    push_neg at hn
++    apply hdiv
++    exact summable_of_sum_le hnonneg (c := K) hn
++  obtain ⟨s, hs⟩ := hex
++  filter_upwards [hfinite s] with n hn
++  have hsub : s.filter (fun a => a ∈ P) ⊆ snapshots n := by
++    intro a ha
++    obtain ⟨has, haP⟩ := Finset.mem_filter.mp ha
++    exact hn a has haP
++  calc
++    K ≤ ∑ a ∈ s, P.indicator w a := hs.le
++    _ = ∑ a ∈ s.filter (fun a => a ∈ P), w a := by
++      simp only [Finset.sum_filter, Set.indicator]
++    _ ≤ ∑ a ∈ snapshots n, w a :=
++      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun a _ _ => hw a)
++
++/-- Actual allowed primes failing Good have divergent log-weighted mass.
++Only MassInf-to-CountRich is used; its converse is not assumed. -/
++theorem nongood_massInf_of_untwisted_zero
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hκ : 0 ≤ κ) (hgap : κ < 3 * (ρ.re - 1 / 2)) :
++    MassInf {d : Nat.Primes | AllowedPrime d ∧ ¬ Good κ d} := by
++  intro hbad
++  have hgood : CountRich {d : Nat.Primes | Good κ d} :=
++    massInf_implies_countRich _ (massInf_good_of_summable_not_good κ hbad)
++  have hsave := R2CharacterEnergyObstruction.powerSaving_good_of_untwisted_zero
++    χ hz hb hbρ hκ hgap
++  obtain ⟨d, hd, hnd⟩ := countRich_not_subset_power_saving
++    {d : Nat.Primes | Good κ d} {d : Nat.Primes | Good κ d} hgood hsave
++  exact hnd hd
++
++/-- Every cofinal observation schedule sees divergent actual bad-energy mass.
++Each amplitude A d is fixed before the observation index n. -/
++theorem energyBadSnapshot_mass_tendsto_atTop_of_untwisted_zero
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hκ : 0 ≤ κ) (hgap : κ < 3 * (ρ.re - 1 / 2))
++    (A : Nat.Primes → ℝ) (hA : ∀ d, AllowedPrime d → 0 < A d)
++    (X : ℕ → ℕ) (Y : ℕ → ℝ)
++    (hX : Tendsto X atTop atTop) (hY : Tendsto Y atTop atTop) :
++    Tendsto
++      (fun n => ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),
++        Real.log (d.1 : ℝ) / d.1) atTop atTop := by
++  classical
++  let w : Nat.Primes → ℝ := fun d => Real.log (d.1 : ℝ) / d.1
++  let P : Set Nat.Primes := {d | AllowedPrime d ∧ ¬ Good κ d}
++  have hw (d : Nat.Primes) : 0 ≤ w d := by
++    have hd1 : (1 : ℝ) ≤ d.1 := by exact_mod_cast d.property.one_lt.le
++    exact div_nonneg (Real.log_nonneg hd1) (Nat.cast_nonneg _)
++  have hdiv : ¬ Summable (P.indicator w) := by
++    simpa only [MassInf, MassWeight, Set.indicator, Set.mem_setOf_eq, P, w] using
++      nongood_massInf_of_untwisted_zero χ hz hb hbρ hκ hgap
++  have hpersist (d : Nat.Primes) (hd : d ∈ P) :
++      ∀ᶠ n : ℕ in atTop, d ∈ energyBadSnapshot κ A (X n) (Y n) := by
++    have hx : ∀ᶠ n : ℕ in atTop, d.1 ≤ X n :=
++      hX.eventually (eventually_ge_atTop d.1)
++    have hy := hY.eventually
++      (eventually_energy_gt_of_not_good κ d hd.1 hd.2 (A d) (hA d hd.1))
++    filter_upwards [hx, hy] with n hxn hyn
++    exact (mem_energyBadSnapshot d κ A (X n) (Y n)).mpr ⟨hxn, hd.1, hyn⟩
++  exact persistent_mass_tendsto w hw P
++    (fun n => energyBadSnapshot κ A (X n) (Y n)) hdiv hpersist
++
++/-- The prior bounded-snapshot supplier cannot hold below this zero's energy
++threshold, for any fixed amplitudes and any cofinal cutoff schedules. -/
++theorem no_bounded_energy_snapshots_of_untwisted_zero
++    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ}
++    (hz : entireL χ ρ = 0) (hb : 1 / 2 < b) (hbρ : b < ρ.re)
++    (hκ : 0 ≤ κ) (hgap : κ < 3 * (ρ.re - 1 / 2))
++    (A : Nat.Primes → ℝ) (hA : ∀ d, AllowedPrime d → 0 < A d)
++    (X : ℕ → ℕ) (Y : ℕ → ℝ)
++    (hX : Tendsto X atTop atTop) (hY : Tendsto Y atTop atTop) :
++    ¬ ∃ K : ℝ, ∀ n,
++      ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),
++        Real.log (d.1 : ℝ) / d.1 ≤ K := by
++  rintro ⟨K, hbound⟩
++  exact (nongood_massInf_of_untwisted_zero χ hz hb hbρ hκ hgap)
++    (summable_not_good_of_bounded_energy_snapshots κ A hA X Y hX hY K hbound)
++
++end Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction

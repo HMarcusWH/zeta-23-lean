@@ -1,0 +1,1406 @@
+{
+  "schema": "R2_S1_N2_DELIVERY_MANIFEST_V1",
+  "assignment": "R2-06 / S1-N2",
+  "date": "2026-12-09",
+  "repository": "HMarcusWH/zeta-23-lean",
+  "base": {
+    "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+    "tree": "7e6367c8e4567952e3af41c223e83e3c4f0b1d5e"
+  },
+  "candidate": {
+    "branch": "research/step4-r2-s1-n2-20261209",
+    "head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+    "tree": "971b9d23a08d83ec7bfea309935bb13f813f3766",
+    "delta": {
+      "files_added": 5,
+      "files_modified": 0,
+      "files_deleted": 0,
+      "lines_added": 711,
+      "lines_deleted": 0
+    },
+    "parent_commit": "c1a8d02bc15dc15968e4ea78fe5e67c8fc25d2f4"
+  },
+  "delivery": {
+    "branch": "research/step4-r2-s1-n2-delivery-20261209",
+    "parent_source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+    "head_reference_note": "Delivery commit/tree are reported by the repository ref and final handback message; this manifest deliberately does not claim a self-containing commit hash.",
+    "location": "verification/step4-pr333/r2-s1-n2-20261209/delivery",
+    "drive_upload": false,
+    "drive_blocker": "Available upload_file requires an absolute local file path; no executor is available to materialize the bytes."
+  },
+  "source_files": [
+    {
+      "path": "verification/step4-pr333/r2-s1-n2-20261209/Expected.lean",
+      "status": "added",
+      "mode": "100644",
+      "pre_git_blob": null,
+      "post_git_blob": "2042bf0d3b48a673540e2b198941b4c3b8f9549c",
+      "bytes": 3243,
+      "sha256": "4c50c90e8cbb70d9c454e8ffa40365f70c0568129900f963f5b392f61253bee0",
+      "additions": 75,
+      "deletions": 0,
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4"
+    },
+    {
+      "path": "verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py",
+      "status": "added",
+      "mode": "100644",
+      "pre_git_blob": null,
+      "post_git_blob": "ac8f1a86cdeecf98a065b825c0d2136eb4678cd2",
+      "bytes": 7768,
+      "sha256": "f70c9ba2987a7e01580782ab15008bae590f9e3877b22c9c895bcd68e0879904",
+      "additions": 208,
+      "deletions": 0,
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4"
+    },
+    {
+      "path": "verification/step4-pr333/r2-s1-n2-20261209/Roots.json",
+      "status": "added",
+      "mode": "100644",
+      "pre_git_blob": null,
+      "post_git_blob": "497a679a29d7b5cb451a58d8b7d1edf5f7ea5482",
+      "bytes": 8376,
+      "sha256": "ac17f8d13fa0acba122d57378b1c5838d8b1cdfacabe25ca604a8dc670a8adf4",
+      "additions": 126,
+      "deletions": 0,
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean",
+      "status": "added",
+      "mode": "100644",
+      "pre_git_blob": null,
+      "post_git_blob": "5c5a485ab243f00930e43f0ab2fb9aa39e51e52d",
+      "bytes": 7573,
+      "sha256": "88668e66c404b0b6aa87d92007864f59a6ee39fe2dde0ec555b33e07f208cf09",
+      "additions": 165,
+      "deletions": 0,
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean",
+      "status": "added",
+      "mode": "100644",
+      "pre_git_blob": null,
+      "post_git_blob": "f59585f0cddfe021a6cffea4c882970c2ded260b",
+      "bytes": 6620,
+      "sha256": "6ce027a77d471f0d7488110c531d6ec2411fd22616cae6acd371744aeef0a0d2",
+      "additions": 137,
+      "deletions": 0,
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4"
+    }
+  ],
+  "mathematical_result": {
+    "status": "CONDITIONAL_OBSTRUCTION_DERIVED",
+    "independent_arithmetic_upper": false,
+    "new_upper_exponent_range": false,
+    "summary": "An untwisted character zero with displacement delta>0 forces PowerSavingCount Good_kappa and divergent actual bad-energy snapshot mass for 0<=kappa<3*delta, with arbitrary positive fixed amplitudes and arbitrary cofinal cutoff schedules.",
+    "assumptions": [
+      "chi : DirichletCharacter Complex 18480",
+      "entireL chi rho = 0",
+      "1/2 < b < rho.re",
+      "0 <= kappa < 3*(rho.re-1/2)",
+      "Fixed-prime growth/non-Good roots additionally assume AllowedPrime d and TwistsAvoid d b |rho.im|; growth uses 0<h<3*(rho.re-1/2).",
+      "Snapshot roots additionally quantify A positive on allowed primes and X,Y tending to infinity."
+    ],
+    "exclusions": [
+      "No existence of an off-line zero is proved.",
+      "No equality-boundary conclusion at kappa=3*delta.",
+      "No quantitative divergence rate or relative-density conclusion.",
+      "No converse CountRich implies MassInf.",
+      "No global nonvanishing inferred from finite-height avoidance alone.",
+      "No equivalence with GRH and no all-conductor claim."
+    ],
+    "smallest_remaining_input": "Actual bounded unnormalized snapshots for a specified positive null sequence, or genuinely rich direct actual-energy population bounds at those exponents."
+  },
+  "new_supplemental_roots": [
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.eventual_weighted_energy_growth_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.EventualEnergyGrowth",
+      "literal_expected_definition": "def EventualEnergyGrowth : Prop :=\n  ∀ {d : Nat.Primes} (hd : AllowedPrime d)\n    (χ : DirichletCharacter ℂ 18480) {b h : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    TwistsAvoid d b |ρ.im| → 0 < h → h < 3 * (ρ.re - 1 / 2) →\n    ∀ᶠ Y : ℝ in atTop, Y ^ h ≤ weightedEnergy d Y",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.not_good_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.NotGood",
+      "literal_expected_definition": "def NotGood : Prop :=\n  ∀ {d : Nat.Primes} (hd : AllowedPrime d)\n    (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    TwistsAvoid d b |ρ.im| → 0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ¬ Good κ d",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.good_subset_bad_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.GoodSubsetBad",
+      "literal_expected_definition": "def GoodSubsetBad : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    {d : Nat.Primes | Good κ d} ⊆ Bad b |ρ.im|",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.powerSaving_good_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.PowerSavingGood",
+      "literal_expected_definition": "def PowerSavingGood : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    PowerSavingCount {d : Nat.Primes | Good κ d}",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.nongood_massInf_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.NongoodMassInf",
+      "literal_expected_definition": "def NongoodMassInf : Prop := by\n  classical\n  exact ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ¬ Summable (fun d : Nat.Primes =>\n      if AllowedPrime d ∧ ¬ Good κ d then Real.log (d.1 : ℝ) / d.1 else 0)",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.energyBadSnapshot_mass_tendsto_atTop_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.SnapshotMassDiverges",
+      "literal_expected_definition": "def SnapshotMassDiverges : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →\n    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),\n      Tendsto X atTop atTop → Tendsto Y atTop atTop →\n      Tendsto\n        (fun n => ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),\n          Real.log (d.1 : ℝ) / d.1) atTop atTop",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    },
+    {
+      "name": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction.no_bounded_energy_snapshots_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R2SnapshotObstruction",
+      "expected": "Verification.Step4.R2S1N2Expected.NoBoundedSnapshots",
+      "literal_expected_definition": "def NoBoundedSnapshots : Prop :=\n  ∀ (χ : DirichletCharacter ℂ 18480) {b κ : ℝ} {ρ : ℂ},\n    entireL χ ρ = 0 → 1 / 2 < b → b < ρ.re →\n    0 ≤ κ → κ < 3 * (ρ.re - 1 / 2) →\n    ∀ (A : Nat.Primes → ℝ), (∀ d, AllowedPrime d → 0 < A d) →\n    ∀ (X : ℕ → ℕ) (Y : ℕ → ℝ),\n      Tendsto X atTop atTop → Tendsto Y atTop atTop →\n      ¬ ∃ K : ℝ, ∀ n,\n        ∑ d ∈ energyBadSnapshot κ A (X n) (Y n),\n          Real.log (d.1 : ℝ) / d.1 ≤ K",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false
+    }
+  ],
+  "root_count": 7,
+  "qualified_new_roots": 0,
+  "owned_original_unit_count": 15,
+  "owned_original_units": [
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S101",
+          "file": "Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.01"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving",
+      "frozen_requires_proofs": [],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "SUPPORT_PROOF",
+      "frozen_statement": "For b>1/2, T≥0, choose 0<η0<min(1,(b−1/2)/9), saving η=η0/2>0; ∃ C>0 and nat X0 such that all X≥X0 have N_Bad(b,T)(X)≤C X^(1−η). Exact finite union over ξ:DirichletCharacter ℂ 18480, genuine prime labels and closed height boundary.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.01",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S102",
+          "file": "Zeta23/Step4Compression/Weighted/S1/MassCounting.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.massInf_implies_countRich",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.02"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.massInf_implies_countRich",
+      "frozen_requires_proofs": [],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "SUPPORT_PROOF",
+      "frozen_statement": "∀ G⊆Nat.Primes, ¬ Summable(MassWeight G) → CountRich G. Prove contrapositive via dyadic log-weight bound and summability. No converse.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.02",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "generic",
+          "expected": "Step4PR333Expected.Generic.S103Select",
+          "file": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_not_subset_power_saving",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.03"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.countRich_not_subset_power_saving",
+      "frozen_requires_proofs": [],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "SUPPORT_PROOF",
+      "frozen_statement": "For G,B sets of Nat.Primes, CountRich G and ∃η∈(0,1), C>0, X0, ∀X≥X0, N_B(X)≤C X^(1−η) imply ∃d∈G, d∉B.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.03",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S104",
+          "file": "Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.countRich_twist_selection",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.04"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.countRich_twist_selection",
+      "frozen_requires_proofs": [
+        "S1.01",
+        "S1.03"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "CONDITIONAL_PROOF",
+      "frozen_statement": "Given G⊆AllowedPrime, CountRich G, b>1/2, T≥0, ∃ d∈G with TwistsAvoid d b T.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.04",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S105",
+          "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.displacement_le_of_countRich_good",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.05"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.displacement_le_of_countRich_good",
+      "frozen_requires_proofs": [
+        "S1.04"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "CONDITIONAL_PROOF",
+      "frozen_statement": "∀κ≥0, CountRich {d|Good κ d} → a≤κ/3. Choose ρ,b,θ,c,h, fixed d then fixed C_d, then arbitrarily late Y. No supremum attainment or moving prime.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.05",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S106",
+          "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_supplier",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.06"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_supplier",
+      "frozen_requires_proofs": [
+        "S1.05",
+        "I333.01"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "CONDITIONAL_PROOF",
+      "frozen_statement": "(∀ κ>0, CountRich {d|Good κ d}) → stock RiemannHypothesis.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.06",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S107",
+          "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_cofinal_exponents",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.07"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.rh_of_countRich_cofinal_exponents",
+      "frozen_requires_proofs": [
+        "S1.05",
+        "I333.01"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "CONDITIONAL_PROOF",
+      "frozen_statement": "∀ κ:ℕ→ℝ, (∀i,κ i>0) → Tendsto κ atTop (𝓝 0) → (∀i,CountRich {d|Good (κ i) d}) → stock RH.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.07",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.WeightedSuccessor.S108",
+          "file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.general_weighted_displacement_le_of_countRich_good",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "S1.08"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimeConfinement.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.general_weighted_displacement_le_of_countRich_good",
+      "frozen_requires_proofs": [
+        "S1.04"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "CONDITIONAL_PROOF",
+      "frozen_statement": "∀ fixed p≥1, λ>1, κ≥0, CountRich of actual generalized Good_{p,λ,κ} (same allowed d and fixed C_d; cofinal actual generalWeightedEnergy d p λ Y≤C_d Y^κ) → a≤κ/(pλ).",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.08",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/IndependentSupplier.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
+      "frozen_requires_proofs": [],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "OPEN_SUPPLIER_TARGET",
+      "frozen_statement": "Actual proof ∀κ>0, CountRich Gκ.",
+      "frozen_target_definition": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_target",
+      "frozen_target_definition_file": "Zeta23/Step4Compression/Weighted/S1/Targets.lean",
+      "mandatory_support": false,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.09::all-exponents",
+      "round2_disposition": "OPEN_MATHEMATICS_INDEPENDENT_SUPPLIER",
+      "retained_hybrid_source_body_present": true,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/IndependentSupplier.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
+      "frozen_requires_proofs": [],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "OPEN_SUPPLIER_TARGET",
+      "frozen_statement": "Actual proof ∃κ:ℕ→ℝ, all κ i>0, κ→0, all CountRich G_(κ i); one specified sequence.",
+      "frozen_target_definition": "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence_target",
+      "frozen_target_definition_file": "Zeta23/Step4Compression/Weighted/S1/Targets.lean",
+      "mandatory_support": false,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.09::null-sequence",
+      "round2_disposition": "OPEN_MATHEMATICS_INDEPENDENT_SUPPLIER",
+      "retained_hybrid_source_body_present": true,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/Terminal.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
+      "frozen_requires_proofs": [
+        "S1.06",
+        "S1.09::all-exponents"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "TERMINAL_CANDIDATE",
+      "frozen_statement": "Exact stock RH through S1.06 and qualified S1.09 all-exponents.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": false,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.10::all-exponents",
+      "round2_disposition": "BLOCKED_PENDING_INDEPENDENT_SUPPLIER",
+      "retained_hybrid_source_body_present": true,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/Terminal.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
+      "frozen_requires_proofs": [
+        "S1.07",
+        "S1.09::null-sequence"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "TERMINAL_CANDIDATE",
+      "frozen_statement": "Exact stock RH through S1.07 and qualified S1.09 null-sequence.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": false,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "S1.10::null-sequence",
+      "round2_disposition": "BLOCKED_PENDING_INDEPENDENT_SUPPLIER",
+      "retained_hybrid_source_body_present": true,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/IndependentSupplier.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
+      "frozen_requires_proofs": [],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "OPEN_SUPPLIER_TARGET",
+      "frozen_statement": "∀κ>0, b>1/2, T≥0, ∃d, AllowedPrime d ∧ TwistsAvoid d b T ∧ Good κ d.",
+      "frozen_target_definition": "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier_target",
+      "frozen_target_definition_file": "Zeta23/Step4Compression/Weighted/S1/Targets.lean",
+      "mandatory_support": false,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "I333.S1.SELECTED.TARGET",
+      "round2_disposition": "OPEN_MATHEMATICS_INDEPENDENT_SUPPLIER",
+      "retained_hybrid_source_body_present": true,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [
+        {
+          "epoch": "compact",
+          "expected": "Step4PR333Expected.Weighted.S1SelectedC",
+          "file": "Zeta23/Step4Compression/Weighted/S1/ConditionalClosure.lean",
+          "owner": "s1-n2",
+          "proof_authority": false,
+          "root": "Zeta23.Step4Compression.Weighted.S1.rh_of_selected_prime_cofinal_supplier",
+          "status": "CANDIDATE_UNCOMPILED",
+          "unit_id": "I333.S1.SELECTED.C"
+        }
+      ],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/ConditionalClosure.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.rh_of_selected_prime_cofinal_supplier",
+      "frozen_requires_proofs": [
+        "I333.01"
+      ],
+      "frozen_requires_target_definitions": [
+        "I333.S1.SELECTED.TARGET"
+      ],
+      "frozen_role": "CONDITIONAL_PROOF",
+      "frozen_statement": "Assume selected-prime target ∀κ>0, b>1/2,T≥0, ∃d AllowedPrime ∧ TwistsAvoid d b T ∧ Good κ d. Use actual fixed-d lower for selected off-line zero and cofinal upper with fixed C, derive stock RH without CountRich. Target definition is premise, not proof dependency.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": true,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "I333.S1.SELECTED.C",
+      "round2_disposition": "UNCHANGED_NO_NEW_QUALIFICATION",
+      "retained_hybrid_source_body_present": false,
+      "round2_admission_changed": false
+    },
+    {
+      "admission_changed": false,
+      "composed_source_qualification": "NOT_EVALUATED",
+      "effective_candidate_mappings": [],
+      "existing_versioned_override": null,
+      "frozen_epoch_label": "compact_native",
+      "frozen_planned_file": "Zeta23/Step4Compression/Weighted/S1/Terminal.lean",
+      "frozen_planned_root": "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal",
+      "frozen_requires_proofs": [
+        "I333.S1.SELECTED.C",
+        "I333.S1.SELECTED.TARGET"
+      ],
+      "frozen_requires_target_definitions": [],
+      "frozen_role": "TERMINAL_CANDIDATE",
+      "frozen_statement": "Exact stock RH through the selected-prime cofinal supplier, not CountRich.",
+      "frozen_target_definition": null,
+      "frozen_target_definition_file": null,
+      "mandatory_support": false,
+      "optional_research": false,
+      "owner": "s1-n2",
+      "research_hold": false,
+      "support_alternative_group": null,
+      "unit_id": "I333.S1.SELECTED.T",
+      "round2_disposition": "BLOCKED_PENDING_INDEPENDENT_SUPPLIER",
+      "retained_hybrid_source_body_present": true,
+      "round2_admission_changed": false
+    }
+  ],
+  "fixture": {
+    "path": "Expected.lean",
+    "git_blob": "2042bf0d3b48a673540e2b198941b4c3b8f9549c",
+    "freeze_commit": "c1a8d02bc15dc15968e4ea78fe5e67c8fc25d2f4",
+    "initial_freeze_commit": "86b8aaeaa27f06cecd90c698a5b5f17c449b6037",
+    "authorship": "Literal propositions authored during research, committed before candidate sources; no candidate alias or metaprogram synthesizes them."
+  },
+  "source_lock": {
+    "path": "verification/step4-pr333/SOURCE_LOCK.json",
+    "git_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+    "modified": false
+  },
+  "expected_runtime": {
+    "compact": {
+      "lean_version": "4.35.0",
+      "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "host_S103": {
+      "lean_version": "4.33.0-rc2",
+      "mathlib_commit": "51e6992efd06126df61a496bebf8f49482a4e129"
+    },
+    "observed_runtime": null,
+    "observed_runtime_binary_hash": null
+  },
+  "baseline_source_inputs": [
+    {
+      "path": "Zeta23/Step4Compression/Common/Definitions.lean",
+      "git_blob": "8551dde2f3642299b6d962cc3b25b9cfd9d62e3a",
+      "bytes": 1375,
+      "sha256": "8c0005c59068b4bc82ecfb1bb2a4dda8807eb4c1c60828cfb3ba5fdf2b3640d9",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/RateLemmas.lean",
+      "git_blob": "4933ed80c004cbce2800f95bb18bc58a59f558a2",
+      "bytes": 1604,
+      "sha256": "adf3e4513a5fb5ad6b8a96b34f38322bf324ff91996abdc40982641027074500",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean",
+      "git_blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+      "bytes": 2482,
+      "sha256": "b7300a35a21620771dba37246122ede6f14ae6c8fc53255110171915b958f13d",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/CountingDefinitions.lean",
+      "git_blob": "2f8c5f5e66f5e528225897b80017383b2c5268ac",
+      "bytes": 372,
+      "sha256": "5a7631d9d75954065b3e90ccd7e0006c9f9082ec6d6176c0569389cad5b8420f",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/Targets.lean",
+      "git_blob": "643453eed8c37c0baacf20555396016a13eb0b4b",
+      "bytes": 1447,
+      "sha256": "4ea08105f92dd92087c2c89540d63ef83af9b083e2276b08c2d10de1b3782979",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+      "git_blob": "b2c0269901cde629ba30eadbb1686a5ffbc81845",
+      "bytes": 3784,
+      "sha256": "d3ac7a7cd648b08b4c8b5253c8a74aa4e33a3eb9b786a9732a9e3b6fca9090cd",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+      "git_blob": "1ca779b4b4b2324e4a27f4121e9534844d256a08",
+      "bytes": 1990,
+      "sha256": "b97cc1c3fa28a27c2faf188ef74b47378d502e724e093b70b91c169955f9f88b",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/MassCounting.lean",
+      "git_blob": "e3b10c9a7febeb779bdb81d5eb4ac196827ebe79",
+      "bytes": 7863,
+      "sha256": "d555088414cffcef3ddb44ce9a3a232b71b55953a6fd7a564304c7baff972846",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/FiniteHorizonExceptions.lean",
+      "git_blob": "42ba9dc3f87702fc7cf6a5bbba5da229614f5185",
+      "bytes": 6432,
+      "sha256": "bd06790c2bcc2774db9c5f690cb4bb576a738b6fd3bc0c195d650f8b2dbb7963",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeConsequences.lean",
+      "git_blob": "d2dcedcb98278e9b94fdccb1c09fcef725e6968e",
+      "bytes": 6429,
+      "sha256": "590066f34436022bfab5d973ae3bd78bacbcbfc308f85b855bccaec330ee520b",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData.lean",
+      "git_blob": "6d8e3818245f7e30bec0fa61cadded5b44204120",
+      "bytes": 6054,
+      "sha256": "8708a6440859e09b06da90d87bb42873d9db786f101388346490f329a6145819",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/PrimeErrorSource.lean",
+      "git_blob": "4f32eaa8285a24e971548bc683b2cd543a2929fc",
+      "bytes": 3261,
+      "sha256": "dd60a7c8f4ee79461a28d2f8ee081c743d5eae3f640ea17c6c68f1355e5c38b0",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedGrowth.lean",
+      "git_blob": "95550f2828e466bb77bcbfd01e97f39b1cccffbf",
+      "bytes": 5647,
+      "sha256": "c3891520b8a77d2a1d35f59141f6c901ecf6c9eee660f8afd9aa18adbf1aaae0",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/CompleteWindow.lean",
+      "git_blob": "6c5f91814857fc67559d5e7537b5af30463ecf7d",
+      "bytes": 5398,
+      "sha256": "184e4e7256d7d342a6409752559656d4e552b3e137dcc3457b1b5a748f4bb7f3",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26Population.lean",
+      "git_blob": "a0d64f9b6dfb2726cace7a94660363ce6274d360",
+      "bytes": 2229,
+      "sha256": "e48032527443879d12a127d02e7de19d87d8dbfecabe79eb392e5c322d1845bd",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedPrimePopulation.lean",
+      "git_blob": "4866678572f036d23ea88e61771eba6dd9f5a63f",
+      "bytes": 6407,
+      "sha256": "85268c07c3a9fddaacbe00e445ce2d53c698040409e9cbbd0f2aa0ecce9581cb",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/BoundaryPrimePopulation.lean",
+      "git_blob": "bc4c0fe1dd8b0246766bca2407160ac8f1b46da7",
+      "bytes": 7740,
+      "sha256": "2bb172bf54080a0f7cefffe7be0e904bce84921f4b0364cc3f4d81be2a845a03",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/HybridPrimeTolerance.lean",
+      "git_blob": "a4fa4636a8bf7874aa49cfa128bc1c16a7330559",
+      "bytes": 907,
+      "sha256": "4808b1d80197c232692fa00af2edd9af8eb7d4c11b93a043e42ee2101a6359ef",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/Terminal.lean",
+      "git_blob": "6b54fe31d22bf4be751b67b072030b8128207b78",
+      "bytes": 934,
+      "sha256": "8c5cdb04c80f521440501dd2a861b6ce2458d4e4c659112bc8a1cd88a5e04eeb",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "verification/step4-pr333/SOURCE_LOCK.json",
+      "git_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+      "bytes": 7475,
+      "sha256": "4802670c60f391b130556931676ef1a9ef0fb2ac07bc0106ed9c1191b2903f70",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "verification/step4-pr333/integration-20261209/README.md",
+      "git_blob": "7b845336e0b6f298a5baebb73920e32faacde0db",
+      "bytes": 11183,
+      "sha256": "f915a32c224e96e5abaa5b0deebc0e8d97817de931cb27fe7b324db78f3b7ad5",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "verification/step4-pr333/integration-20261209/analytic/README.md",
+      "git_blob": "b5733293ec1d0f4b540f4e4268e8cc35cdae575f",
+      "bytes": 11402,
+      "sha256": "033ab715185ecf912d82c44c7342a7759f831b4dcbf864ddbf676576e99b6310",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/IndependentSupplier.lean",
+      "git_blob": "f2056ff34b2ba14501d9d2e8a3791c14b6b672ca",
+      "bytes": 790,
+      "sha256": "b29091c7f8b73d68c4cfd4f5afe99d827c7a7db907bc4bd8262a27c00ec40bae",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Selected read-only source evidence; not the complete transitive dependency graph."
+    },
+    {
+      "path": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+      "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+      "bytes": 8240,
+      "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0",
+      "commit": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+      "role": "Read-only exact comparator/binder/closure-policy helper; generator reuses it."
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_policy": {
+    "basis": "Reuse central analytic four-channel dependency audit; supplemental explicit exclusions below must also be checked. These are intended gates, not an observed closure receipt.",
+    "forbidden_exact_additions": [
+      "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
+      "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
+      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
+      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
+      "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal"
+    ],
+    "forbidden_origins": [
+      "Zeta23.RHReference.*"
+    ],
+    "required_actual_inputs": [
+      "Zeta23.Step4Compression.Weighted.S2.weightedResidue_ne_zero_of_untwisted_zero",
+      "Deduction.landau_window",
+      "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving",
+      "Zeta23.Step4Compression.Weighted.S1.eventually_energy_gt_of_not_good",
+      "Zeta23.Step4Compression.Weighted.S1.summable_not_good_of_bounded_energy_snapshots"
+    ],
+    "graph_status": "BLOCKED_ENVIRONMENT",
+    "dependency_authentication": "NOT_PERFORMED",
+    "source_note": "Imports are not a proof-dependency graph. No transitive forbidden-reference exclusion is certified.",
+    "inherited_forbidden_exact": [
+      "sorryAx",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "IsPolar.exists_window_sub_mul_le",
+      "Data.short_forms",
+      "Data.enough_forms",
+      "Data.integral_forms_long",
+      "Data.exists_indexDvd_Bmu_divisible",
+      "Data.hybrid_short_index",
+      "star_inequality",
+      "eventually_primeError_le_rpow",
+      "Zeta23.Step4Compression.Weighted.S2.selected_prime_historical_calibration",
+      "Zeta23Arithmetic.Principal.principal_weighted_upper"
+    ]
+  },
+  "transitive_closure_verified": false,
+  "independent_dependency_rebuild": false,
+  "baseline_source_preservation": {
+    "basis": "Complete recursive Git tree comparison obtained through GitHub",
+    "base": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+    "head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+    "base_leaf_count": 8339,
+    "head_leaf_count": 8344,
+    "unchanged_leaves": 8339,
+    "additions": [
+      "Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean",
+      "Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean",
+      "verification/step4-pr333/r2-s1-n2-20261209/Expected.lean",
+      "verification/step4-pr333/r2-s1-n2-20261209/Roots.json",
+      "verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py"
+    ],
+    "modifications": [],
+    "deletions": [],
+    "registries_unchanged": true,
+    "dependency_object_authentication": false
+  },
+  "attribution": {
+    "preserved": true,
+    "retained_arithmetic": "Alpoge / Claude / Anthropic",
+    "upstream": "lsernau/grh-lean",
+    "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "license": "Apache-2.0",
+    "old_hybrid_root": "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
+    "hybrid_reclassified_as_independent": false
+  },
+  "phase_status": {
+    "source_identity": "RECORDED_AND_READ_BACK",
+    "literal_expectation_source": "FROZEN_BEFORE_CANDIDATE_COMMIT",
+    "static_review": "NO_CONCRETE_DEFECT_FOUND",
+    "stock": "BLOCKED_ENVIRONMENT",
+    "exact_type_universe_binder": "BLOCKED_ENVIRONMENT",
+    "axioms": "BLOCKED_ENVIRONMENT",
+    "closure": "BLOCKED_ENVIRONMENT",
+    "repeat": "BLOCKED_ENVIRONMENT",
+    "dependency_authentication": "BLOCKED_ENVIRONMENT",
+    "independent_dependency_rebuild": "BLOCKED_ENVIRONMENT",
+    "alternate": "BLOCKED_ENVIRONMENT",
+    "negative_controls": "NOT_EXECUTED",
+    "python_normal_and_optimized": "NOT_EXECUTED",
+    "patch": "IN_MEMORY_PATCH_REPLAY_PASS",
+    "git_apply": "NOT_EXECUTED",
+    "drive_upload": "BLOCKED_ENVIRONMENT"
+  },
+  "first_failure": {
+    "status": "BLOCKED_ENVIRONMENT",
+    "first_blocked_phase": "Local terminal/executor access before any Lean invocation",
+    "terminal_error_text": "No execution environment is selected for this turn.",
+    "provenance": "Text transcribed from the earlier terminal tool result in this session. No program began execution; no compiler exit code or diagnostics exist.",
+    "local_command_execution": false,
+    "compiler_invocation": false,
+    "environment_attach_or_list_tool_available": false,
+    "observed_compiler": null,
+    "compiler_binary_sha256": null,
+    "dependency_objects": null,
+    "lean_objects": [],
+    "closure_graphs": [],
+    "alternate_checker_logs": [],
+    "probe_generator_execution": "NOT_EXECUTED",
+    "python_control_execution": "NOT_EXECUTED",
+    "drive": {
+      "destination_id": "1sF66eM15qDermQzDx2ShGodTjz24G0E5",
+      "destination_name": "arithmetic audit",
+      "metadata_readback": true,
+      "upload_executed": false,
+      "upload_blocker": "Available upload_file requires an absolute local file path; no executor is available to materialize the bytes.",
+      "write_access_verified": false
+    },
+    "not_a_proof_rejection": true
+  },
+  "existing_ci": {
+    "run_id": 48405046154,
+    "head_sha": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+    "observed_at_utc": "2026-12-09 22:24:57 UTC",
+    "total_jobs": 43,
+    "returned_jobs": 43,
+    "source_job": {
+      "id": 148664872351,
+      "status": "completed",
+      "conclusion": "success",
+      "claim": "PASS_SOURCE_SCOPE_ONLY"
+    },
+    "lane_jobs": [
+      {
+        "id": 148672644045,
+        "name": "native (s1-generic, b)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148672644413,
+        "name": "native (s1-generic, a)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148672645524,
+        "name": "compact (s1, b)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148672645534,
+        "name": "compact (s1-original, b)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148672645600,
+        "name": "compact (s1-original, a)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 148672645686,
+        "name": "compact (s1, a)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "new_workflows_dispatched": 0,
+    "new_head_proof_receipt": false
+  },
+  "receipts": {
+    "source_readback": "evidence/source_readback.json",
+    "tree_preservation": "evidence/tree_preservation.json",
+    "patch_validation": "evidence/patch_validation.json",
+    "static_review": "evidence/static_review.md",
+    "environment": "evidence/environment_limit.json",
+    "stock": null,
+    "closure": null,
+    "repeat": null,
+    "alternate": null
+  },
+  "next_exact_test": {
+    "phase": "Stock compile the actual character-energy module at the pinned compact epoch, then the independent literal comparator.",
+    "source_module": "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction",
+    "generator": "verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py",
+    "commands_executed": false,
+    "central_scope_registered": false,
+    "note": "Stage preparation/overlays must have their own authenticated candidate receipt; existing base seals do not silently cover this head."
+  },
+  "handoffs": [
+    {
+      "lane": "R2-07 / S2",
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+      "input": "Existing signed-residue bridge reused; new actual-energy and snapshot obstruction, pending qualification."
+    },
+    {
+      "lane": "R2-05 / S34+.S",
+      "source_head": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+      "input": "Exact complete-window normalization and restricted endpoint audit; no stronger upper supplied."
+    },
+    {
+      "lane": "R2-08 / GWIN",
+      "input": "Retain SevenEighthsNonvanishing until actual Family003 proof is qualified; no shared source changed."
+    }
+  ],
+  "archive": {
+    "name": "R2_S1-N2_evidence_2026-12-09.zip",
+    "format": "ZIP method 0 (stored), deterministic DOS timestamp 2026-12-09 00:00",
+    "self_hash_policy": "The manifest and ZIP hashes are recorded in the external R2_S1-N2_SHA256SUMS.txt and archive-integrity report. No self-referential ZIP hash is embedded.",
+    "manifest_index_scope": "All ZIP members except this manifest are listed below with their exact bytes and SHA-256; this manifest itself is externally hashed.",
+    "payload_files": [
+      {
+        "path": "candidate/verification/step4-pr333/r2-s1-n2-20261209/Expected.lean",
+        "bytes": 3243,
+        "git_blob": "2042bf0d3b48a673540e2b198941b4c3b8f9549c",
+        "sha256": "4c50c90e8cbb70d9c454e8ffa40365f70c0568129900f963f5b392f61253bee0"
+      },
+      {
+        "path": "candidate/verification/step4-pr333/r2-s1-n2-20261209/generate_probes.py",
+        "bytes": 7768,
+        "git_blob": "ac8f1a86cdeecf98a065b825c0d2136eb4678cd2",
+        "sha256": "f70c9ba2987a7e01580782ab15008bae590f9e3877b22c9c895bcd68e0879904"
+      },
+      {
+        "path": "candidate/verification/step4-pr333/r2-s1-n2-20261209/Roots.json",
+        "bytes": 8376,
+        "git_blob": "497a679a29d7b5cb451a58d8b7d1edf5f7ea5482",
+        "sha256": "ac17f8d13fa0acba122d57378b1c5838d8b1cdfacabe25ca604a8dc670a8adf4"
+      },
+      {
+        "path": "candidate/Zeta23/Step4Compression/Weighted/S1/R2CharacterEnergyObstruction.lean",
+        "bytes": 7573,
+        "git_blob": "5c5a485ab243f00930e43f0ab2fb9aa39e51e52d",
+        "sha256": "88668e66c404b0b6aa87d92007864f59a6ee39fe2dde0ec555b33e07f208cf09"
+      },
+      {
+        "path": "candidate/Zeta23/Step4Compression/Weighted/S1/R2SnapshotObstruction.lean",
+        "bytes": 6620,
+        "git_blob": "f59585f0cddfe021a6cffea4c882970c2ded260b",
+        "sha256": "6ce027a77d471f0d7488110c531d6ec2411fd22616cae6acd371744aeef0a0d2"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Common/Definitions.lean",
+        "bytes": 1375,
+        "git_blob": "8551dde2f3642299b6d962cc3b25b9cfd9d62e3a",
+        "sha256": "8c0005c59068b4bc82ecfb1bb2a4dda8807eb4c1c60828cfb3ba5fdf2b3640d9"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Common/RateLemmas.lean",
+        "bytes": 1604,
+        "git_blob": "4933ed80c004cbce2800f95bb18bc58a59f558a2",
+        "sha256": "adf3e4513a5fb5ad6b8a96b34f38322bf324ff91996abdc40982641027074500"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean",
+        "bytes": 2482,
+        "git_blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+        "sha256": "b7300a35a21620771dba37246122ede6f14ae6c8fc53255110171915b958f13d"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/CountingDefinitions.lean",
+        "bytes": 372,
+        "git_blob": "2f8c5f5e66f5e528225897b80017383b2c5268ac",
+        "sha256": "5a7631d9d75954065b3e90ccd7e0006c9f9082ec6d6176c0569389cad5b8420f"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/Targets.lean",
+        "bytes": 1447,
+        "git_blob": "643453eed8c37c0baacf20555396016a13eb0b4b",
+        "sha256": "4ea08105f92dd92087c2c89540d63ef83af9b083e2276b08c2d10de1b3782979"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/BadDensity.lean",
+        "bytes": 3784,
+        "git_blob": "b2c0269901cde629ba30eadbb1686a5ffbc81845",
+        "sha256": "d3ac7a7cd648b08b4c8b5253c8a74aa4e33a3eb9b786a9732a9e3b6fca9090cd"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/PopulationCounting.lean",
+        "bytes": 1990,
+        "git_blob": "1ca779b4b4b2324e4a27f4121e9534844d256a08",
+        "sha256": "b97cc1c3fa28a27c2faf188ef74b47378d502e724e093b70b91c169955f9f88b"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/MassCounting.lean",
+        "bytes": 7863,
+        "git_blob": "e3b10c9a7febeb779bdb81d5eb4ac196827ebe79",
+        "sha256": "d555088414cffcef3ddb44ce9a3a232b71b55953a6fd7a564304c7baff972846"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/FiniteHorizonExceptions.lean",
+        "bytes": 6432,
+        "git_blob": "42ba9dc3f87702fc7cf6a5bbba5da229614f5185",
+        "sha256": "bd06790c2bcc2774db9c5f690cb4bb576a738b6fd3bc0c195d650f8b2dbb7963"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S2/SelectedPrimeConsequences.lean",
+        "bytes": 6429,
+        "git_blob": "d2dcedcb98278e9b94fdccb1c09fcef725e6968e",
+        "sha256": "590066f34436022bfab5d973ae3bd78bacbcbfc308f85b855bccaec330ee520b"
+      },
+      {
+        "path": "baseline/Zeta23/OPICATerminal/Analytic/Weighted/WeightedPoleData.lean",
+        "bytes": 6054,
+        "git_blob": "6d8e3818245f7e30bec0fa61cadded5b44204120",
+        "sha256": "8708a6440859e09b06da90d87bb42873d9db786f101388346490f329a6145819"
+      },
+      {
+        "path": "baseline/Zeta23/OPICATerminal/Analytic/Weighted/PrimeErrorSource.lean",
+        "bytes": 3261,
+        "git_blob": "4f32eaa8285a24e971548bc683b2cd543a2929fc",
+        "sha256": "dd60a7c8f4ee79461a28d2f8ee081c743d5eae3f640ea17c6c68f1355e5c38b0"
+      },
+      {
+        "path": "baseline/Zeta23/OPICATerminal/Analytic/Weighted/GeneralWeightedGrowth.lean",
+        "bytes": 5647,
+        "git_blob": "95550f2828e466bb77bcbfd01e97f39b1cccffbf",
+        "sha256": "c3891520b8a77d2a1d35f59141f6c901ecf6c9eee660f8afd9aa18adbf1aaae0"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/CompleteWindow.lean",
+        "bytes": 5398,
+        "git_blob": "6c5f91814857fc67559d5e7537b5af30463ecf7d",
+        "sha256": "184e4e7256d7d342a6409752559656d4e552b3e137dcc3457b1b5a748f4bb7f3"
+      },
+      {
+        "path": "baseline/Zeta23Arithmetic/Research/Step4Compression/Continuation/M26Population.lean",
+        "bytes": 2229,
+        "git_blob": "a0d64f9b6dfb2726cace7a94660363ce6274d360",
+        "sha256": "e48032527443879d12a127d02e7de19d87d8dbfecabe79eb392e5c322d1845bd"
+      },
+      {
+        "path": "baseline/Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedPrimePopulation.lean",
+        "bytes": 6407,
+        "git_blob": "4866678572f036d23ea88e61771eba6dd9f5a63f",
+        "sha256": "85268c07c3a9fddaacbe00e445ce2d53c698040409e9cbbd0f2aa0ecce9581cb"
+      },
+      {
+        "path": "baseline/Zeta23Arithmetic/Research/Step4Compression/Continuation/BoundaryPrimePopulation.lean",
+        "bytes": 7740,
+        "git_blob": "bc4c0fe1dd8b0246766bca2407160ac8f1b46da7",
+        "sha256": "2bb172bf54080a0f7cefffe7be0e904bce84921f4b0364cc3f4d81be2a845a03"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/HybridPrimeTolerance.lean",
+        "bytes": 907,
+        "git_blob": "a4fa4636a8bf7874aa49cfa128bc1c16a7330559",
+        "sha256": "4808b1d80197c232692fa00af2edd9af8eb7d4c11b93a043e42ee2101a6359ef"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/Terminal.lean",
+        "bytes": 934,
+        "git_blob": "6b54fe31d22bf4be751b67b072030b8128207b78",
+        "sha256": "8c5cdb04c80f521440501dd2a861b6ce2458d4e4c659112bc8a1cd88a5e04eeb"
+      },
+      {
+        "path": "baseline/verification/step4-pr333/SOURCE_LOCK.json",
+        "bytes": 7475,
+        "git_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+        "sha256": "4802670c60f391b130556931676ef1a9ef0fb2ac07bc0106ed9c1191b2903f70"
+      },
+      {
+        "path": "baseline/verification/step4-pr333/integration-20261209/README.md",
+        "bytes": 11183,
+        "git_blob": "7b845336e0b6f298a5baebb73920e32faacde0db",
+        "sha256": "f915a32c224e96e5abaa5b0deebc0e8d97817de931cb27fe7b324db78f3b7ad5"
+      },
+      {
+        "path": "baseline/verification/step4-pr333/integration-20261209/analytic/README.md",
+        "bytes": 11402,
+        "git_blob": "b5733293ec1d0f4b540f4e4268e8cc35cdae575f",
+        "sha256": "033ab715185ecf912d82c44c7342a7759f831b4dcbf864ddbf676576e99b6310"
+      },
+      {
+        "path": "baseline/Zeta23/Step4Compression/Weighted/S1/IndependentSupplier.lean",
+        "bytes": 790,
+        "git_blob": "f2056ff34b2ba14501d9d2e8a3791c14b6b672ca",
+        "sha256": "b29091c7f8b73d68c4cfd4f5afe99d827c7a7db907bc4bd8262a27c00ec40bae"
+      },
+      {
+        "path": "fixture-history/86b8aaeaa27f06cecd90c698a5b5f17c449b6037/Expected.lean",
+        "bytes": 3439,
+        "git_blob": "4678edf018dd233a52c4d45fb3c03293c4eecc4d",
+        "sha256": "7cda4f78a489e1a002857f7c103f477723b760a57f751d1c2894780ef2b7635d"
+      },
+      {
+        "path": "evidence/fixture_initial_commit.json",
+        "bytes": 1596,
+        "git_blob": "d5525dd38fd9b379840a26ac86152b55db982b73",
+        "sha256": "e78cd969db2f75eaecf93abcd50c490c4a524de53bd5ad48effa2d0b8246b82b"
+      },
+      {
+        "path": "evidence/fixture_final_commit.json",
+        "bytes": 1576,
+        "git_blob": "c36651cb3b6089928f8dd9e88e401fa96303893d",
+        "sha256": "3a5b8802cdb23fde1aed22146478455b154bdc154a2a2ede54d84eec17ef93c6"
+      },
+      {
+        "path": "evidence/base_commit.json",
+        "bytes": 4085,
+        "git_blob": "60622b6e32cfc01f645d4e301a0381e18e4bd3b8",
+        "sha256": "ecd0003a4358ce82e8310ff1a3a0345b640b3e955fdbba80006b22d249f64304"
+      },
+      {
+        "path": "evidence/candidate_commit.json",
+        "bytes": 1178,
+        "git_blob": "24e866743146b8cafce96ba35bb4442dc5474f3a",
+        "sha256": "0346b46d7c4192673b22c406bd51a22f8c41bc06216f61f0f0d4f1b0b0f060c3"
+      },
+      {
+        "path": "evidence/base_to_candidate_compare.json",
+        "bytes": 1988,
+        "git_blob": "b55e7b5e88d7c4fe67152125f6a15d94345309c8",
+        "sha256": "5b05423dee979e0e85a916ffdcc3bd029e267909900b799e56315cfc25033919"
+      },
+      {
+        "path": "evidence/pr333_after_source.json",
+        "bytes": 7283,
+        "git_blob": "9619a326f0edb16ce4c1ccae7f61124b75a27315",
+        "sha256": "7833070084053bcdba77ce9ad846f173468e37d0de09be68e503f045d90baaac"
+      },
+      {
+        "path": "evidence/central_jobs_48405046154.json",
+        "bytes": 40347,
+        "git_blob": "bad3b759980cdcdbbf5eae317f09355151079291",
+        "sha256": "be676cfb2cff0f27c51cc89e2b266bf3f9e6c13ac30fb16a26f1a3cdad639ed4"
+      },
+      {
+        "path": "evidence/readback_time.json",
+        "bytes": 48,
+        "git_blob": "cfabbdfbabc0fc538ad773fe188fdef5ff86a1c1",
+        "sha256": "26f8735c2affe2ab65e7a2404eb5bfd7565154bad21ab9693b8bf6674d3aa16e"
+      },
+      {
+        "path": "evidence/drive_destination_metadata.json",
+        "bytes": 612,
+        "git_blob": "33613a6ef091f661a92be44f5d9d9b92c4558320",
+        "sha256": "deb56c2175e058548dee14d1b7fd5359da94035e31c749c995c6b1c1342f9690"
+      },
+      {
+        "path": "evidence/tree_preservation.json",
+        "bytes": 751,
+        "git_blob": "4dcbc3f49fb656394b30e7696991eddfab49dd13",
+        "sha256": "8ee5827fa379ff47c5722e132fc22e01faca707f1e1ce0cbed8dae7c9c7ad8bb"
+      },
+      {
+        "path": "evidence/source_readback.json",
+        "bytes": 1537,
+        "git_blob": "17147e7b9bea9f900d4bf30e664a7d350b142fca",
+        "sha256": "c40322f2067c4be9eb68842799512f0aeca2b277efa224d14ea7af13f28fea53"
+      },
+      {
+        "path": "evidence/patch_validation.json",
+        "bytes": 1652,
+        "git_blob": "56f54781bf1639ff731546021ef173f38959ee5e",
+        "sha256": "9d827d4f87bf54caf4402e524f36a8830e75e14abb3fee8ae69f708b2b08daf6"
+      },
+      {
+        "path": "evidence/environment_limit.json",
+        "bytes": 1139,
+        "git_blob": "873cf80b5cb95f88190fc6cd8b14fdcfac607bab",
+        "sha256": "0d44f9182fa6c3d2ea64fb60851a97e0f973a4c7e5181ad65b9ca92868c50207"
+      },
+      {
+        "path": "evidence/static_review.md",
+        "bytes": 1951,
+        "git_blob": "bcd952edd1424ced4860c9ed673c663330aa9a83",
+        "sha256": "3c75a3741121aa57ca287bdeb4cef19c92fe85c4bf21e66e5fe102b114d83476"
+      },
+      {
+        "path": "evidence/hash_prechecks.json",
+        "bytes": 1022,
+        "git_blob": "ee7741706552e49f565a5a858e5afcc4a59e62d2",
+        "sha256": "b56f062a3a7ca0200df378b77be7c6439b781310b2fcc41cd23bef3c87408781"
+      },
+      {
+        "path": "evidence/integrity_helpers.cjs",
+        "bytes": 6260,
+        "git_blob": "a7b6df50f6cfcadae0ac572c90eb9641f0324367",
+        "sha256": "2a202a0a2b03742d2ac644398465119780c2e154523fb7945c4b288647a6af6f"
+      },
+      {
+        "path": "evidence/original_15_unit_routes.json",
+        "bytes": 18555,
+        "git_blob": "78b41cebfca280d7517d330f1104d33bc1fe001d",
+        "sha256": "c37e72cf5403d5fb42595911b43e051e1896593b1181ad7bf40b4884db952591"
+      },
+      {
+        "path": "evidence/candidate_lexical_scan.json",
+        "bytes": 519,
+        "git_blob": "0a72aaa055684c8b806693d59b74655f972e5ae3",
+        "sha256": "27c2aa2f2441beb5e06d32a4799bd3fd585b98d61a3af00aead71f1bd7cc2c90"
+      },
+      {
+        "path": "R2_S1-N2_handback_2026-12-09.md",
+        "bytes": 37327,
+        "git_blob": "db45609cc4ff065dbe0bba7fa02af92379d57024",
+        "sha256": "44d5b4601529b5e6a2eceef4989069ba0259df461af338d7dd560ea1b9b27654"
+      },
+      {
+        "path": "R2_S1-N2_2026-12-09.patch",
+        "bytes": 36023,
+        "git_blob": "cd2ad6312538aa193c64e6bf2e5230302147ffcb",
+        "sha256": "371f39966e4fd47feb5844fde8742e61ad7f119eb265d51d66fc7eda67c4a8da"
+      },
+      {
+        "path": "baseline/verification/step4-pr333/integration-20261209/analytic/checks.py",
+        "bytes": 8240,
+        "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+        "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0"
+      }
+    ]
+  },
+  "proof_acceptance": false,
+  "canonical_admission": false,
+  "independent_supplier_admitted": false,
+  "claim_status": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ]
+}
