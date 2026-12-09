@@ -1,5 +1,7 @@
 # Post-green research record for the compact-source repair
 
+At `e8626e4f`, the [29 November compact fallback run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) passed all six jobs, including an independent build and a separate Nanoda comparison for each ending. The [route inventory](../verification/native-three-proof/ROUTES.json) lists these compact fallbacks separately from the two native endpoints in the [4 December referee edition](../papers/2026-12-04/master/README.md). The account below describes the repair at its original November checkpoint.
+
 This record accompanies [the implementation plan](compact-window-repair.md).
 It separates historical complete qualification, new local bridge checks, and
 the fresh hosted qualification required for the new terminal compositions.
@@ -144,7 +146,7 @@ so all weights vanish while the von Mangoldt function need not vanish. This
 does not exclude an asymptotic averaging argument with explicitly controlled
 correction terms.
 
-## Highest-leverage next moves
+## Next steps recorded before the 29 November qualification
 
 1. Complete the fresh full-source hosted qualification for both compact endings
    and harvest every attached workflow before assigning new theorem authority.
