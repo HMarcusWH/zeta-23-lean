@@ -41,7 +41,7 @@ also applies to served primes where the identity gives no budget. -/
 theorem m48_clear_projected_row {p : ℕ} [hp : Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
     {φ : D.ramifiedColumns} (hφ : φ ∈ D.integralRamified) :
     D.Θ ϑ ((p : embValRing) ^ D.m48ProjectedClearance p • (((q : ℂ) • D.projectedPoincare s) φ))
       ∈ integralForms ι := by
@@ -61,7 +61,7 @@ power clears every row, irrespective of how many terms are used. -/
 theorem m48_clear_projected_span {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) :
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) :
     ∀ x ∈ span embValRing (Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified),
       D.Θ ϑ ((p : embValRing)^D.m48ProjectedClearance p • x) ∈ integralForms ι := by
@@ -77,7 +77,7 @@ physical family, with no hypothesis about linear independence or generators. -/
 theorem m48_projected_family_matrix {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified) :
     ∃ A : Matrix (Fin n) (Fin n) embValRing,
@@ -102,7 +102,7 @@ translate set, so this estimate charges no extra translate factor. -/
 theorem m48_projected_index_of_rank {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
     (r : ℕ) (g : (Fin r → embValRing) →ₗ[embValRing] D.rows) :
     let M := span embValRing (Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified)
@@ -122,7 +122,7 @@ on the same physical family of translates. -/
 theorem m48_projected_index_of_tested_exponents {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
     {r : ℕ} (g : (Fin r → embValRing) →ₗ[embValRing] D.rows) (v : Fin r → ℕ) :
     let M := span embValRing (Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified)
@@ -149,7 +149,7 @@ often. A finer clearance on a pivot can be used without changing the others. -/
 theorem m48_projected_family_pivots {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hp : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified) :
     ∃ J : Finset (Fin n), (∀ i ∈ J, D.Θ ϑ (y i) ∉ integralForms ι) ∧
@@ -188,7 +188,7 @@ The clearing matrix still acts on the entire caller-supplied family. -/
 theorem m48_projected_family_rank_matrix {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hp : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified) :
     ∃ r ≤ D.rowDim, ∃ A : Matrix (Fin n) (Fin n) embValRing,
