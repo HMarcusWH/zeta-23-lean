@@ -138,6 +138,52 @@ class GeometryGateControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Lean comparator identifier"):
                     gate.write_comparator(base, rows, ["Expected.Module"], bad)
 
+    def test_generic_repeats_use_stable_paths_and_archive_fresh_raw_objects(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            work, out = base / "work", base / "out"
+            work.mkdir(); out.mkdir()
+            called = []
+            def qualify(repo, head, active, output, support, fresh, lean, cache, fixture):
+                self.assertFalse(active.exists())
+                self.assertFalse(output.exists())
+                self.assertTrue(fresh)
+                active.mkdir(); output.mkdir()
+                objects = active / "objects"
+                objects.mkdir()
+                # Model the exact observed issue: the object retains its source
+                # filename. We compare raw bytes, without normalizing them.
+                (objects / "Candidate.olean").write_bytes(
+                    b"raw-object-source:" + str(active / "source/Candidate.lean").encode())
+                called.append(active)
+            runner = SimpleNamespace(qualify=qualify)
+            for number in (1, 2):
+                gate.run_generic_pass(runner, base, "head", work, out, number, base / "lean", base / "cache")
+                self.assertFalse((work / "active").exists())
+                self.assertTrue((work / ("run-" + str(number)) / "objects/Candidate.olean").is_file())
+            self.assertEqual(called, [work / "active", work / "active"])
+            self.assertEqual(gate.digest(work / "run-1/objects/Candidate.olean"),
+                             gate.digest(work / "run-2/objects/Candidate.olean"))
+            with self.assertRaisesRegex(ValueError, "must be fresh"):
+                gate.run_generic_pass(runner, base, "head", work, out, 1, base / "lean", base / "cache")
+
+    def test_failed_generic_pass_is_not_archived_or_reused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            work, out = base / "work", base / "out"
+            work.mkdir(); out.mkdir()
+            def fail(repo, head, active, *args):
+                active.mkdir()
+                (active / "failure-evidence").write_text("preserve")
+                raise RuntimeError("inner verification failed")
+            runner = SimpleNamespace(qualify=fail)
+            with self.assertRaisesRegex(RuntimeError, "inner verification failed"):
+                gate.run_generic_pass(runner, base, "head", work, out, 1, base / "lean", base / "cache")
+            self.assertEqual((work / "active/failure-evidence").read_text(), "preserve")
+            self.assertFalse((work / "run-1").exists())
+            with self.assertRaisesRegex(ValueError, "must be fresh"):
+                gate.run_generic_pass(runner, base, "head", work, out, 2, base / "lean", base / "cache")
+
     def test_import_failure_is_not_an_expected_negative(self):
         with tempfile.TemporaryDirectory() as temporary:
             out = Path(temporary)

@@ -647,6 +647,25 @@ def stock(args):
         raise
 
 
+def run_generic_pass(runner, repo, head, work, out, number, lean, cache):
+    """Keep embedded source locations stable without reusing proof objects.
+
+    Lean objects can contain the absolute source filename. Each pass starts at
+    the same absent logical work path; its untouched outputs are archived only
+    after the inner verifier succeeds. Raw object hashes remain the comparison.
+    """
+    require(number in (1, 2), "unexpected generic repeat number")
+    active = work / "active"
+    archived = work / ("run-" + str(number))
+    require(not active.exists() and not archived.exists(), "generic pass work must be fresh")
+    runner.qualify(repo, head, active, out / ("run-" + str(number)),
+                   "verification/s4-m48-generic/GenericSupportChecks.lean", True,
+                   lean.resolve(), cache.resolve(),
+                   repo / "verification/s4-s34plus-integration/expected/S4GenericExpected.lean")
+    require(active.is_dir(), "successful generic runner did not create its work directory")
+    active.rename(archived)
+
+
 def generic(args):
     repo, work, out = args.repo.resolve(), args.work.resolve(), args.out.resolve()
     require(not work.exists() and not out.exists(), "generic work and receipt directories must be fresh")
@@ -669,10 +688,7 @@ def generic(args):
                     "generic fixture differs from independent freeze: " + filename)
         receipts = []
         for n in (1, 2):
-            runner.qualify(repo, head, work / ("run-" + str(n)), out / ("run-" + str(n)),
-                           "verification/s4-m48-generic/GenericSupportChecks.lean", True,
-                           args.lean.resolve(), args.cache.resolve(),
-                           repo / "verification/s4-s34plus-integration/expected/S4GenericExpected.lean")
+            run_generic_pass(runner, repo, head, work, out, n, args.lean, args.cache)
             receipt = json.loads((out / ("run-" + str(n)) / "receipt.json").read_bytes())
             require(receipt["source_commit"] == head and receipt["source_tree"] == state["tree"], "generic source mismatch")
             require(receipt["status"] == "PASS_LOCAL_STOCK_EXACT_CLOSURE_FRESH", "generic run incomplete")

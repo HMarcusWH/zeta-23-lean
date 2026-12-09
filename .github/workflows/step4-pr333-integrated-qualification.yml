@@ -67,6 +67,9 @@ jobs:
 
   compact:
     needs: source-controls
+    # Repeats use separate runners with identical logical compiler paths.
+    # Lean retains diagnostic filenames in object metadata; a/b belong only
+    # in job and artifact identities, never in compiled-source paths.
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     strategy:
@@ -89,12 +92,12 @@ jobs:
       - name: Install runtime authentication dependency
         run: python3 -m pip install zstandard==0.25.0
       - name: Authenticate private compact runtime
-        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh compact "$RUNNER_TEMP/runtime-$REPEAT" "$RUNNER_TEMP/runtime-evidence"
+        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh compact "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/runtime-evidence"
       - name: Prepare the current compact source and exact dependencies
         run: |
           root=verification/step4-pr333/integration-20261209
-          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/stage-$REPEAT" "$RUNNER_TEMP/preparation" "$RUNNER_TEMP/historical-checkouts"
-          python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/stage-$REPEAT" "$RUNNER_TEMP/packages"
+          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/preparation" "$RUNNER_TEMP/historical-checkouts"
+          python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/packages"
       - name: Provision the unchanged comparator sandbox
         run: |
           sudo apt-get update
@@ -105,13 +108,13 @@ jobs:
         run: |
           set -euo pipefail
           root=verification/step4-pr333/integration-20261209
-          stage="$RUNNER_TEMP/stage-$REPEAT"
+          stage="$RUNNER_TEMP/stage"
           source_receipt="$RUNNER_TEMP/preparation/s3-source.json"
           out="$RUNNER_TEMP/proof"
           export COMPARATOR_BWRAP=/usr/bin/bwrap
           case "$QUALIFICATION_SCOPE" in
             generic)
-              python3 -B "$root/geometry/qualify.py" generic --repo . --head "$SOURCE_SHA" --lean "$(command -v lean)" --cache "$stage" --work "$RUNNER_TEMP/generic-work-$REPEAT" --out "$out"
+              python3 -B "$root/geometry/qualify.py" generic --repo . --head "$SOURCE_SHA" --lean "$(command -v lean)" --cache "$stage" --work "$RUNNER_TEMP/generic-work" --out "$out"
               cp verification/step4-pr333/reviews/s34slack_20261209/RelaxedBudgetScalar.lean "$stage/IntegrationSlackScalar.lean"
               cp verification/step4-pr333/reviews/s34slack_20261209/SignedQuantifierControls.lean "$stage/IntegrationSlackQuantifierControls.lean"
               (cd "$stage" && lake env lean -o "$out/IntegrationSlackScalar.olean" IntegrationSlackScalar.lean) > "$out/slack-scalar-compiler.log" 2>&1
@@ -139,7 +142,7 @@ jobs:
           esac
           capture_args=(--repo . --scope "$QUALIFICATION_SCOPE" --root "$RUNNER_TEMP" --stage "$stage")
           if [ "$QUALIFICATION_SCOPE" = generic ]; then
-            capture_args+=(--work "$RUNNER_TEMP/generic-work-$REPEAT")
+            capture_args+=(--work "$RUNNER_TEMP/generic-work")
           fi
           python3 -B "$root/compare_compact.py" capture "${capture_args[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -193,6 +196,7 @@ jobs:
 
   native:
     needs: source-controls
+    # These jobs are isolated; stable paths preserve raw object reproducibility.
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     strategy:
@@ -214,13 +218,13 @@ jobs:
           python-version: '3.13'
       - run: python3 -m pip install zstandard==0.25.0
       - name: Authenticate private host runtime
-        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh host "$RUNNER_TEMP/runtime-$REPEAT" "$RUNNER_TEMP/runtime-evidence"
+        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh host "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/runtime-evidence"
       - name: Build every mandatory root against freshly rebuilt dependencies
         run: |
           native=verification/step4-pr333/integration-20261209/native
-          python3 -B "$native/qualify.py" prepare --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-$REPEAT" --out "$RUNNER_TEMP/proof"
-          python3 -B "$native/fetch_dependencies.py" --stage "$RUNNER_TEMP/native-$REPEAT" --out "$RUNNER_TEMP/proof/dependency-sources.json"
-          python3 -B "$native/qualify.py" stock --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-$REPEAT" --out "$RUNNER_TEMP/proof" --runtime-receipt "$RUNNER_TEMP/runtime-evidence/authentication/runtime-receipt.json" --rebuild-dependencies
+          python3 -B "$native/qualify.py" prepare --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof"
+          python3 -B "$native/fetch_dependencies.py" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof/dependency-sources.json"
+          python3 -B "$native/qualify.py" stock --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof" --runtime-receipt "$RUNNER_TEMP/runtime-evidence/authentication/runtime-receipt.json" --rebuild-dependencies
       - name: Replay every root with the pinned independent checker
         run: |
           checker="$RUNNER_TEMP/lean4lean"
@@ -231,7 +235,7 @@ jobs:
           git init -q "$batteries"
           git -C "$batteries" fetch --depth=1 https://github.com/leanprover-community/batteries.git 76e1c118b0700b4ceafe99532e887d6431625e1a
           git -C "$batteries" checkout --detach FETCH_HEAD
-          python3 -B verification/step4-pr333/integration-20261209/native/qualify.py alternate --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-$REPEAT" --out "$RUNNER_TEMP/proof" --checker "$checker"
+          python3 -B verification/step4-pr333/integration-20261209/native/qualify.py alternate --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof" --checker "$checker"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
