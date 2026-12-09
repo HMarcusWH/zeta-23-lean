@@ -1,0 +1,211 @@
+{
+  "schema": "S2_HANDOFF_SOURCE_V1",
+  "date": "2026-12-09",
+  "status": "REVIEW_SOURCE_ONLY_UNCOMPILED",
+  "base_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "base_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "arithmetic_parent": "21d8cd42b40cfd8dfb4e290b28860cb4615c7ca8",
+  "main_at_readback": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+  "intended_review_branch": "research/s2-selected-landau-20261209-review",
+  "compiler": {
+    "version": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "platform": "Linux",
+    "operational_version_checked": true,
+    "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "authenticated_stage_complete": false
+  },
+  "new_candidate_lemma_count": 10,
+  "new_research_target_definition_count": 1,
+  "frozen_lane_unit_count": 4,
+  "new_root_qualification": {
+    "stock_lean": "NOT_RUN",
+    "exact_elaborated_types": "NOT_RUN",
+    "axioms": "NOT_RUN",
+    "dependency_closure": "NOT_RUN",
+    "independent_repeat": "NOT_RUN",
+    "alternate_kernel": "NOT_RUN",
+    "proof_acceptance": false,
+    "scientific_admission": false
+  },
+  "existing_s2_qualification": {
+    "S201": "SOURCE_AUDIT_ONLY_PROOF_QUALIFICATION_NOT_COMPLETED",
+    "S202": "SOURCE_AUDIT_ONLY_PROOF_QUALIFICATION_NOT_COMPLETED",
+    "S203": "CALIBRATION_NOT_RUN",
+    "S204": "INDEPENDENT_SUPPLIER_OPEN_HYBRID_BODY_NOT_QUALIFIED"
+  },
+  "observed_controls": {
+    "source_baseline_only": true,
+    "assembly_normal": {
+      "passed": 6,
+      "total": 6
+    },
+    "assembly_optimized": {
+      "passed": 6,
+      "total": 6
+    },
+    "replay_normal": "PASS",
+    "replay_optimized": "PASS",
+    "stock_lean_verifier_smoke_normal": {
+      "passed": 5,
+      "total": 5
+    },
+    "stock_lean_verifier_smoke_optimized": {
+      "passed": 5,
+      "total": 5
+    },
+    "s2_mathematical_roots_compiled": 0,
+    "new_lean_escape_token_scan": "PASS_SOURCE_TEXT_ONLY",
+    "probe_generator_executed": false
+  },
+  "hosted_source_receipt": {
+    "run_id": 48322792001,
+    "attempt": 1,
+    "job_id": 148369593866,
+    "artifact_id": 16295860370,
+    "archive_bytes": 13825,
+    "archive_sha256": "c0cc774c6e9521e79284e10a71571c7800d29a63270b2e9f4f282baca1a9ffb4",
+    "archive_independently_downloaded_and_hashed": true,
+    "scope": "BASELINE_SOURCE_ONLY",
+    "normal_tests": 17,
+    "optimized_tests": 17,
+    "proof_acceptance": false
+  },
+  "baseline_runs_last_observed": [
+    {
+      "id": 48322795036,
+      "scope": "full_contracts",
+      "status": "queued"
+    },
+    {
+      "id": 48322795205,
+      "scope": "shared_populations",
+      "status": "queued"
+    },
+    {
+      "id": 48322794842,
+      "scope": "paper_proofs",
+      "status": "queued"
+    },
+    {
+      "id": 48322795318,
+      "scope": "alternate_non_s2_roots",
+      "status": "queued"
+    }
+  ],
+  "infrastructure_blockers": [
+    "First historical worktree preparation exit128: No space left on device",
+    "Sparse recovery reached START strict-stage; final outcome unreadable",
+    "Executor became offline; no successful Mathlib fetch/build or S2 proof execution established"
+  ],
+  "provenance": {
+    "retained_arithmetic_upstream": "lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207",
+    "attribution": "Levent Alpöge / Claude / Anthropic",
+    "family003_pin": "openai/math@231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "family003_rebuilt": false,
+    "dependency_savings_measured": false,
+    "full_closure_measured": false
+  },
+  "reconstruction": {
+    "method": "recovered successful tool-input source text after executor outage",
+    "consequences_original_sha256_matched": true,
+    "all_seven_fixture_original_sha256_matched": true,
+    "power_controls_local_write_failed": true,
+    "power_controls_preserved_as_new_remote_source": true,
+    "existing_frozen_files_modified": false,
+    "private_research_documents_copied": false
+  },
+  "raw_local_logs": {
+    "last_saved_outside_repo": true,
+    "final_bytes_available_after_outage": false,
+    "hashes_not_invented": true
+  },
+  "inventory": [
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/ClosedEighthExpected.lean",
+      "sha256": "766667ae2ac41a7d5c17f0d88f1cddf2750e81eb4b5320b22752cceee3567a38",
+      "utf8_bytes": 2004,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:43:48.885698Z"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/CofinalViolationsExpected.lean",
+      "sha256": "249a7c9fc8952d519c405cf5543580250c96fa55268e1541ee61a881f0272017",
+      "utf8_bytes": 640,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:43:48.877597Z"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/ExpectedTypes.lean",
+      "sha256": "5e8c4b7239e0c428a2f4a4517aee9669f8ca300588bc08cdd849fff6976f439c",
+      "utf8_bytes": 1769,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:41:20.441888Z"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/generate_probes.py",
+      "sha256": "1f49a61f85f54257824aaaef71bde79a83ebf3370c9c588ce51b7339b16cfc7a",
+      "utf8_bytes": 8639,
+      "role": "unexecuted_probe_generator"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/HANDBACK.md",
+      "sha256": "d799b7c34a2dd2cd1cd8be921c867b1751a57d01867a848a3179681f09065b98",
+      "utf8_bytes": 18670,
+      "role": "handback"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/PowerControlsExpected.lean",
+      "sha256": "6feac1ecbd4cba224a3538ebdd005ff8b98b7f97d54d5b23a6f3c96291b053fb",
+      "utf8_bytes": 549,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:46:51.294707Z"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/SelectedCancellationCoreExpected.lean",
+      "sha256": "b56b61475ac133e884f2d7c803f8afdbf13fff0d18ddbc1eb9b42b91658d022b",
+      "utf8_bytes": 844,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:46:27.563039Z"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/SelectedCancellationExpected.lean",
+      "sha256": "79c5ebd228653ddf2ee724a21a19919df842e43989c3dab5260a0b20feede7e0",
+      "utf8_bytes": 1424,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:43:13.624987Z"
+    },
+    {
+      "path": "verification/step4-pr333/s2-selected-consequences/SupportExpected.lean",
+      "sha256": "179ffcdf9848fe9b5c01fae1c2aa9ad9a5d6fee1feeffbe72051d20cda251906",
+      "utf8_bytes": 1279,
+      "role": "independent_expected_source",
+      "statement_recorded_at_utc": "2026-12-09T14:43:13.623075Z"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S2/PowerControls.lean",
+      "sha256": "1b6f3d3d4890b9543da5611c007df2177e72368efbbd3b9e2666cb76d879ebcb",
+      "utf8_bytes": 1523,
+      "role": "candidate_lean_source"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeConsequences.lean",
+      "sha256": "590066f34436022bfab5d973ae3bd78bacbcbfc308f85b855bccaec330ee520b",
+      "utf8_bytes": 6429,
+      "role": "candidate_lean_source"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeResidueCriterion.lean",
+      "sha256": "08519e0c9c624a03d5ae40e2b8557e347007fdcffd5a16a1fe63501c9c619684",
+      "utf8_bytes": 2257,
+      "role": "candidate_lean_source"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeResidueNecessity.lean",
+      "sha256": "48ff5b6fe8c35f3cddbb7172bc3904e4b2d3fac8b3342cf41dfb1b782d666dae",
+      "utf8_bytes": 1519,
+      "role": "candidate_lean_source"
+    }
+  ],
+  "manifest_self_hash_included": false
+}
