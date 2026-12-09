@@ -1,8 +1,11 @@
 # S4 / M48 quotient-support review handoff
 
-Date: 9 December 2026  
-Base: `35de178dbbca5700ec884f368ec7849075a296fe`  
-Base tree: `d5de256b4896caeb40e51479943992fd6701e4c7`  
+Date: 9 December 2026
+
+Base: `35de178dbbca5700ec884f368ec7849075a296fe`
+
+Base tree: `d5de256b4896caeb40e51479943992fd6701e4c7`
+
 Isolated review branch: `research/s4-m48-quotient-support-20261209-8d91`
 
 ## 1. Result and evidence boundary
