@@ -43,7 +43,7 @@ theorem trace_admissible_generators_span (D : Data P) :
   erw [r.range_eq_map, ← e.range, e.range_eq_map, ← span_isShort_eq_top (B :=
     (D.x ^ 99 * D.b ^ 2).exp) (classAut_eq_bot_of_le_chosenLevel (principalLevel_le_chosenLevel
     piGBar_dvd_gridLevelGen) (a _ zero_le)) P.cycloConductor_mem_different (by grw [b, a] <;> simp)
-    (by grw [shortBasisConst, a _ zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound), map_span,
+    (by grw [shortBasisConst, a _ zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound), Submodule.map_span,
     e.image_eq_preimage_symm, map_span_le]
   have E ϑ x v (φ : D.gridLevelForms _) : FixedByEndLevels ϑ (·.rec (Ξ ϑ x v) φ.1) := Bool.rec
     (h' .. ▸ levelSpace_anti (Subgroup.map_mono fun k b ↦ funext fun i ↦ by simpa using! (congrArg
@@ -90,7 +90,7 @@ theorem trace_common_period (D : Data P) :
   intro n y
   have himage : span ℂ (D.goodProjTranslate 1 '' admissiblePeriodGenerators D c) = ⊤ :=
     ((hspan ▸ span_image (D.goodProjTranslate 1)).trans
-      (by simp [range_smul, NeZero.ne, Module.End.one_eq_id]; rfl))
+      (by simp [range_smul, NeZero.ne, Module.End.one_eq_id] <;> rfl))
   apply top_unique
   calc
     ⊤ = span ℂ (D.goodProjTranslate 1 '' admissiblePeriodGenerators D c) := himage.symm
