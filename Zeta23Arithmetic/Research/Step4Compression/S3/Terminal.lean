@@ -16,4 +16,19 @@ theorem riemannHypothesis_s3_projected_coverage_direct : RiemannHypothesis := by
     (fun n y δ V hi hb hI hV =>
       Data.s3_integral_forms_long_of_row_pos (D := D) hrow hi hb hI hV)
 
+theorem riemannHypothesis_s3_projected_coverage : RiemannHypothesis := by
+  apply rh_of_star_supply
+  intro P D
+  have hrow := (enough_forms_via_projected_coverage D).2.1
+  exact star_of_exact_covolume P D hrow (exists_family_covolumeSq_le_via_projected_coverage D)
+    (fun n y δ V hi hb hI hV => Data.s3_integral_forms_long_of_row_pos (D := D) hrow hi hb hI hV)
+
+theorem riemannHypothesis_s3_projected_coverage_isotypic : RiemannHypothesis := by
+  apply rh_of_star_supply
+  intro P D
+  have hrow := (enough_forms_via_projected_coverage_isotypic D).2.1
+  exact star_of_exact_covolume P D hrow
+    (exists_family_covolumeSq_le_via_projected_coverage_isotypic D)
+    (fun n y δ V hi hb hI hV => Data.s3_integral_forms_long_of_row_pos (D := D) hrow hi hb hI hV)
+
 end Zeta23Arithmetic.Research.Step4Compression.S3

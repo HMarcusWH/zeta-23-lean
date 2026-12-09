@@ -1,5 +1,6 @@
 """Compile the paper implementations on the compact epoch and compare their frozen endpoints."""
 import argparse
+from collections import Counter
 import json
 import os
 import tempfile
@@ -84,10 +85,16 @@ CUTS = {
 }
 
 
-def check_dependencies(stage, out, group, imports):
+def check_closure_markers(output, roots):
+    marker = "PAPER_CHECKED_CLOSURE "
+    reported = [line.partition(marker)[2].strip() for line in output.splitlines() if marker in line]
+    require(Counter(reported) == Counter(roots), "incomplete dependency traversal")
+
+
+def check_dependencies(stage, out, cuts, imports):
     run(stage, out, "build-auditor", ["lake", "build", "Zeta23.OPICANativeTerminal.AuditCore"])
     commands = []
-    for root, required, forbidden in CUTS[group]:
+    for root, required, forbidden in cuts:
         command = ["set_option maxHeartbeats 0 in", "set_option maxRecDepth 8192 in", "run_cmd do",
                    f"  let deps ← liftTermElabM (OPICANativeTerminalAudit.closure `{root})"]
         for name in required:
@@ -101,26 +108,26 @@ def check_dependencies(stage, out, group, imports):
                      "open Lean Elab Command\n" + "\n".join(commands) + "\n")
     log = run(stage, out, "dependency-cuts", ["lake", "env", "lean", "--tstack=400000", str(probe)])
     output = log.read_text()
-    for root, _, _ in CUTS[group]:
-        require(output.count("PAPER_CHECKED_CLOSURE " + root) == 1, "incomplete dependency traversal")
+    check_closure_markers(output, [root for root, _, _ in cuts])
     return sha256(log)
 
 
-def qualify(group, stage, out):
+def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, dependencies=None):
+    groups = MODULES[group] if modules is None else modules
+    frozen = FROZEN[group] if endpoints is None else endpoints
+    cuts = CUTS[group] if dependencies is None else dependencies
     out.mkdir(parents=True, exist_ok=True)
     head = identity()
-    git("merge-base", "--is-ancestor", BASE, head["head"])
+    git("merge-base", "--is-ancestor", base, head["head"])
     inventory = json.loads((out.parent / "s3-source.json").read_bytes())
     require(inventory["head"] == head["head"] and inventory["sources"] == tracked_inventory(stage),
             "staged source differs from the recorded head")
     require(not any((stage / ".lake/build").rglob("*.olean")), "inherited project objects")
     compiler = toolchain(stage, out)
-    groups = MODULES[group]
-    frozen = FROZEN[group]
     for _, _, _, mods in frozen:
         for module in mods:
             path = source(module)
-            require((stage / path).read_bytes() == git("show", f"{BASE}:{path.as_posix()}"),
+            require((stage / path).read_bytes() == git("show", f"{base}:{path.as_posix()}"),
                     f"frozen interface changed: {module}")
     driver_mod = CONT+"PaperQualificationImports"
     driver = stage / source(driver_mod)
@@ -150,8 +157,8 @@ def qualify(group, stage, out):
     require(log.count(MARKER) == len(frozen) and all(v is not None for v in axioms.values()),
             "missing type comparison or impermissible axiom")
     require(inventory["sources"] == tracked_inventory(stage), "source drift after compilation")
-    dependency_digest = check_dependencies(stage, out, group, imports)
-    save(out / "stock.json", {**head, "compiler":compiler, "baseline":BASE, "group":group,
+    dependency_digest = check_dependencies(stage, out, cuts, imports)
+    save(out / "stock.json", {**head, "compiler":compiler, "baseline":base, "group":group,
         "axioms":axioms, "dependency_cut_sha256":dependency_digest, "objects":{m:sha256(stage/".lake/build/lib/lean"/source(m).with_suffix(".olean"))
                                     for m in groups}})
     if not frozen:

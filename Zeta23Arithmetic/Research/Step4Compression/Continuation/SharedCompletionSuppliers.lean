@@ -22,7 +22,7 @@ namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 variable {P : Parameters}
 
 /-- The backward height uses the dimension field of the chosen prefix. -/
-private theorem quotient_of_tagged_row_pos (D : Data P) (r : M49TaggedReceipt D) :
+theorem quotient_of_tagged_row_pos (D : Data P) (r : M49TaggedReceipt D) :
     FullQuotientCompletion D r.prefix.w.basis.n r.completion.k r.prefix.w.basis.y
       (m49PrefixV D r.prefix) (m49PrefixDelta D r.prefix) (m49Q D r.completion.k) (m49G D) := by
   let w := r.completion
@@ -32,7 +32,8 @@ private theorem quotient_of_tagged_row_pos (D : Data P) (r : M49TaggedReceipt D)
     w.prefix_cov,m49_schur_price w,m49_gamma_nonzero w,m49_gamma_height_donor w,w.sum_e,
     m49_pairing_integral w,m49_recombine w⟩
 
-private theorem paid_of_tagged_row_pos (D : Data P) (r : M49TaggedReceipt D) : PaidStrongCompletion D := by
+/-- Strong completion with the family, complement and index of the given tag. -/
+theorem paid_of_tagged_row_pos (D : Data P) (r : M49TaggedReceipt D) : PaidStrongCompletion D := by
   let p := r.prefix
   let w := r.completion
   have hq : (p.w.basis.used.card:ℝ)*finrank ℂ D.Column≤

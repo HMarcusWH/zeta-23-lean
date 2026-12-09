@@ -1,0 +1,22 @@
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.IndependentSupplier
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.RebaseReceivers
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.WindowReceivers
+
+/-! The four S34S.09 compositions share the hybrid M48 arithmetic. The gamma
+and retained variants use their respective signed-window proofs. -/
+namespace Zeta23Arithmetic.Research.Step4Compression.S34Slack
+
+theorem riemannHypothesis_via_balanced_supplier : RiemannHypothesis :=
+  rh_of_countRich_balanced_windows independent_slack_or_balanced_supplier_balanced_windows
+
+theorem riemannHypothesis_via_balanced_supplier_balanced_retained : RiemannHypothesis :=
+  rh_of_countRich_balanced_windows_retained_window
+    independent_slack_or_balanced_supplier_balanced_windows
+
+theorem riemannHypothesis_via_balanced_supplier_power : RiemannHypothesis :=
+  rh_of_relaxed_power_supplier independent_slack_or_balanced_supplier
+
+theorem riemannHypothesis_via_balanced_supplier_power_retained : RiemannHypothesis :=
+  rh_of_relaxed_power_supplier_retained_window independent_slack_or_balanced_supplier
+
+end Zeta23Arithmetic.Research.Step4Compression.S34Slack

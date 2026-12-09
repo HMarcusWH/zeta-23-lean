@@ -1,3 +1,4 @@
+import Zeta23Arithmetic.Research.Step4Compression.S34Plus.ExactReceivers
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.PeriodTraceWitness
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M49HeightReceipts
 import Zeta23Arithmetic.Research.Step4Compression.S3.LongFormsOfRowPos
@@ -8,7 +9,7 @@ forward determinant bound and the reciprocal bound use the same fitted
 twists. The arithmetic of the grid, periods and reciprocal volumes retains
 its Alpöge / Claude / Anthropic attribution. -/
 noncomputable section
-open Real Module Submodule Parameters LevelPlaces.LevelForm
+open Filter Real Module Submodule Parameters LevelPlaces.LevelForm
 namespace Zeta23Arithmetic.Research.Step4Compression.S34Plus
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 
@@ -60,5 +61,56 @@ theorem long_forms_independent : long_forms_independent_target := by
   have hL : 0 < D.logB * D.budget := Data.HasLogBound.pos D
   have hdL : 0 ≤ (D.rowDim : ℝ) * (D.logB * D.budget) := by positivity
   nlinarith only [h, hdL]
+
+open Zeta23Arithmetic.Research.Step4Compression.Common
+open Zeta23Arithmetic.Research.Step4Compression.S34
+
+theorem data_rowdim_pos_for_exact_covolume : data_rowdim_pos_for_exact_covolume_target :=
+  fun D => D.m47_actual_positive_row_candidate
+
+/-- The exact short-family interface can receive any normalization,
+including a future independent construction on the actual served columns. -/
+theorem short_family_covolume_of_normalization
+    (hN : ∀ (P : Parameters) (D : Data P), Nonempty (M48Normalization D)) :
+    short_family_covolume_independent_target := by
+  intro P D
+  exact m48_exact_short_of_enough_normalization D (hN P D) D.m47_exact_enough_candidate
+
+/-- Same short-family statement, with the marked-prime and level-prime inputs
+of the hybrid normalization credited explicitly. -/
+theorem short_family_covolume_via_hybrid : short_family_covolume_independent_target :=
+  short_family_covolume_of_normalization fun _ D => ⟨(exists_m48_hybrid_normalization D).choose⟩
+
+theorem long_forms_independent_selected_quotient : long_forms_independent_selected_quotient_target := by
+  intro P D
+  obtain ⟨n,k,y,V,δ,J,Q,g,hn,hk,hi,hI,hw,_,hl,_⟩ := joint_covolume_receipt_exact P D
+  exact ⟨n,k,y,V,δ,Q,g,hn,hk,hi,hI,hw,hl⟩
+
+theorem joint_aggregate_supply : joint_aggregate_supply_target := by
+  intro P D
+  obtain ⟨n,k,y,V,δ,J,Q,g,hn,hk,hi,hI,hw,hs,_,hbudget⟩ := joint_covolume_receipt_exact P D
+  exact ⟨n,k,y,V,δ,J,Q,g,hn,hk,hi,hI,hs,hw,hbudget⟩
+
+/-- Factor the upper so that an independent short-family proof can replace the
+hybrid one without changing the positive row bound or arbitrary-prefix long. -/
+theorem prime_error_via_joint_covolume_of_short (hs : short_family_covolume_independent_target)
+    (P : Parameters) {ε : ℝ} (h : 0 < ε / 6 ∧ ε < 1 / 100) :
+    ∀ᶠ x in Filter.atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1) := by
+  have star : StarSupply := fun P D =>
+    star_of_exact_covolume P D (data_rowdim_pos_for_exact_covolume D) (hs D)
+      (fun _ y δ V => long_forms_independent D y δ V)
+  exact parameter_upper_of_star m51_signed_selector_candidate star P ε h.1 h.2
+
+theorem prime_error_via_joint_covolume_hybrid (P : Parameters) {ε : ℝ}
+    (h : 0 < ε / 6 ∧ ε < 1 / 100) :
+    ∀ᶠ x in Filter.atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1) :=
+  prime_error_via_joint_covolume_of_short short_family_covolume_via_hybrid P h
+
+theorem prime_error_via_joint_covolume_aggregate (P : Parameters) {ε : ℝ}
+    (h : 0 < ε / 6 ∧ ε < 1 / 100) :
+    ∀ᶠ x in Filter.atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1) := by
+  have star : StarSupply := fun P D =>
+    star_of_aggregate_receipt D (aggregate_supplier_of_full_receipts joint_aggregate_supply P D)
+  exact parameter_upper_of_star m51_signed_selector_candidate star P ε h.1 h.2
 
 end Zeta23Arithmetic.Research.Step4Compression.S34Plus
