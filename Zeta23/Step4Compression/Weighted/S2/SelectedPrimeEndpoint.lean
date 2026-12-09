@@ -141,7 +141,8 @@ theorem primeError_eighth_little_o_of_boundary_cancellation
     · exact cancel ρ he.symm
     · exact endpoint_weightedResidue_zero_above_eighth hNV d hl
   simpa only [show (7 : ℝ) / 8 - 1 = -(1 : ℝ) / 8 by norm_num] using
-    primeError_little_o_of_closed_residue_cancellation hNV d hd (by norm_num) hclosed ε hε
+    primeError_little_o_of_closed_residue_cancellation hNV d hd
+      (θ := (7 : ℝ) / 8) (by norm_num) hclosed ε hε
 
 /-- The amplitude-one endpoint follows from actual equality-line cancellation,
 not from a constant-times bound at the same exponent. -/
