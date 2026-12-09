@@ -141,6 +141,14 @@ alternate phases, and the selected-index checker retains its documented
 export-retention limitation. The native full gate has its own stricter
 dependency-rebuild and independent-checker requirements.
 
+Repeats retain identical logical compiler paths. Lean can serialize diagnostic
+filenames into an object even when its declarations and dependency graph are
+unchanged. The local generic driver therefore builds each pass in a fresh
+`work/active` directory and archives the completed directory as `run-1` or
+`run-2`. Hosted repeats run on separate machines using the same logical runtime
+and source paths; their job and artifact labels carry `a` or `b`. Object hashes
+are compared without stripping, normalizing or rewriting any object bytes.
+
 ## Compatibility changes and evidence boundaries
 
 The two retained `CountByIntegralChi` Pi-product rewrites are repaired only in
