@@ -1,6 +1,6 @@
 import Zeta23.Step4Compression.Analytic.GWIN.FixedConductorClasses
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.BoundaryPrimePopulation
-import Zeta23.Step4Compression.Analytic.GWIN.FixedPrimeTail
+import Zeta23.Step4Compression.Analytic.GWIN.FixedConductorCentering
 import Zeta23.Step4Compression.Analytic.GWIN.M51PolarWindow
 
 /-! Quadratic second-scale selection for the repository's two prime errors,
@@ -44,26 +44,8 @@ namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 diagonal window identifies the center in both directions. -/
 theorem stretched_tail_of_diagonal_oscillation {R : ℝ → ℝ} (win : FixedPairWindow R R)
     (osc : ∀ᶠ v : ℝ in atTop, ∀ w ≥ v, |R (exp w) - R (exp v)| ≤ exp (-v^(11/20:ℝ))) :
-    StretchedExponentialTail R := by
-  refine ⟨1/2, by norm_num, ?_⟩
-  have grow : Tendsto (fun v : ℝ => exp ((1/2:ℝ)*v^(11/20:ℝ))) atTop atTop :=
-    tendsto_exp_atTop.comp ((tendsto_rpow_atTop (by norm_num)).const_mul_atTop (by norm_num))
-  filter_upwards [win,osc,grow.eventually_ge_atTop 2,tendsto_exp_atTop.eventually_ge_atTop 2,
-    eventually_ge_atTop (1:ℝ)] with v hW hO hg h2 hv
-  obtain ⟨w,hw,hU⟩ := hW 0 ⟨le_rfl,(exp_pos v).le⟩
-  obtain ⟨z,hz,hD⟩ := hW 2 ⟨by norm_num,h2⟩
-  have how := abs_le.mp (hO w hw.1)
-  have hoz := abs_le.mp (hO z hz.1)
-  have he : exp (-v) ≤ exp (-v^(11/20 : ℝ)) := by
-    apply exp_le_exp.mpr
-    exact neg_le_neg (by simpa using Real.rpow_le_rpow_of_exponent_le hv (by norm_num : (11/20:ℝ) ≤ 1))
-  have hab : |R (exp v)| ≤ 2*exp (-v^(11/20:ℝ)) := abs_le.mpr
-    ⟨by linarith only [hoz.2,hD,he], by linarith only [how.1,hU,he]⟩
-  apply hab.trans
-  calc
-    _ ≤ exp ((1/2:ℝ)*v^(11/20:ℝ))*exp (-v^(11/20:ℝ)) :=
-      mul_le_mul_of_nonneg_right hg (exp_pos _).le
-    _ = _ := by rw [← exp_add]; congr 1; ring
+    StretchedExponentialTail R :=
+  Zeta23.Step4Compression.Analytic.GWIN.stretched_tail_of_diagonal_oscillation win osc
 
 /-- Weighted fixed-conductor PNT with enough logarithmic slack for Abel summation.
 Here d is prime, d ≡ 7 mod 8 and gcd(d,M)=1 in the transfer below. Thorner and
@@ -89,9 +71,9 @@ theorem primeError_stretched_of_fixed_conductor_count (d M : ℕ) [Fact d.Prime]
     (hd : d % 8 = 7) (hc : M.Coprime d) (count : FixedConductorPrimeCount d M) :
     StretchedExponentialTail (primeError d M) := by
   have polar := isPolar_primeError hd hc
-  apply stretched_tail_of_diagonal_oscillation (m51_original_signed_window _ _ _ _ polar polar)
-  apply oscillation_of_fixed_conductor_chebyshev count
-  apply partial_sum_increments (lambdaClass d M) (1/(M.totient:ℝ)) (logDerivMean d M 1).re
+  apply stretched_tail_of_count_and_diagonal_window
+    (lambdaClass d M) (1/(M.totient:ℝ)) (logDerivMean d M 1).re (primeError d M)
+    count (m51_original_signed_window _ _ _ _ polar polar)
   intro x hx
   simpa only [one_div, div_eq_mul_inv, one_mul, mul_one, mul_comm] using primeError_centered_integral d M x hx
 

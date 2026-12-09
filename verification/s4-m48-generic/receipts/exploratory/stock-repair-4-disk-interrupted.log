@@ -1,0 +1,7 @@
+⚠ [1681/1683] Replayed Zeta23.Step4Compression.Common.ValuationPivotMatrix
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.LinearAlgebra.Dimension.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.Algebra.Module.Submodule.RestrictScalars` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1682/1688] Built Zeta23.Step4Compression.Common.ValuationQuotientPivots (29s)

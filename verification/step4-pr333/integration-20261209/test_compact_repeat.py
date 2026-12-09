@@ -1,0 +1,144 @@
+"""Reject fabricated compact repeats and preserve incomplete-scope boundaries."""
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import compare_compact as gate
+
+
+class CompactRepeatControls(unittest.TestCase):
+    def record(self, stage="/private/a", *, closure="PASS_COMPLETE_FOUR_CHANNELS", alternate=None):
+        normalized = {"head": "a" * 40, "tree": "b" * 40, "scope": "s34", "roots": [["Actual.root", "Actual", "Expected"]],
+                      "object_hashes": {"candidate/Actual": "c" * 64}, "exact_types": "PASS", "binders": "PASS",
+                      "closure": closure, "alternate": alternate or "PASS_RETAINED_EXPORTS_AND_ACTUAL_KERNEL_LOGS",
+                      "proof_acceptance": False}
+        return {"schema": gate.SCHEMA + "_CAPTURE", "head": "a" * 40, "tree": "b" * 40, "scope": "s34",
+                "normalized": normalized, "execution": {"hostname": "host", "stage": stage}}
+
+    def test_complete_project_repeat_still_not_full_dependency_qualification(self):
+        result = gate.compare_records(self.record(), self.record("/private/b"))
+        self.assertEqual(result["fresh_project_repeat"], "PASS_ACTUAL_RETAINED_OBJECTS_AND_REPARSED_EVIDENCE")
+        self.assertFalse(result["full_qualification"])
+        self.assertFalse(result["proof_acceptance"])
+        self.assertEqual(result["missing_full_qualification_gates"], ["independently_authenticated_dependency_rebuilds"])
+
+    def test_s3_partial_result_cannot_be_promoted_by_repeat(self):
+        a = self.record(closure="NOT_RUN", alternate="NOT_RUN")
+        a["normalized"]["binders"] = "NOT_RUN"
+        b = deepcopy(a); b["execution"]["stage"] = "/private/b"
+        result = gate.compare_records(a, b)
+        self.assertEqual(result["missing_full_qualification_gates"],
+                         ["independently_authenticated_dependency_rebuilds", "binders", "closure", "alternate"])
+        self.assertFalse(result["full_qualification"])
+
+    def test_selected_index_cut_and_deleted_exports_remain_incomplete(self):
+        a = self.record(closure="DEPENDENCY_CUT_ONLY_FULL_GRAPH_NOT_RETAINED",
+                        alternate="REPORTED_ACCEPTANCE_EXPORT_PAYLOADS_NOT_RETAINED")
+        b = deepcopy(a); b["execution"]["stage"] = "/private/b"
+        result = gate.compare_records(a, b)
+        self.assertIn("closure", result["missing_full_qualification_gates"])
+        self.assertIn("alternate", result["missing_full_qualification_gates"])
+
+    def test_source_tree_or_head_drift_rejected(self):
+        for key in ("head", "tree", "scope"):
+            a, b = self.record(), self.record("/private/b")
+            b[key] = "different"
+            with self.assertRaisesRegex(ValueError, "source/scope"):
+                gate.compare_records(a, b)
+
+    def test_missing_root_or_changed_object_rejected(self):
+        for key, value in (("roots", []), ("object_hashes", {"candidate/Actual": "d" * 64}),
+                           ("closure", "NOT_RUN")):
+            a, b = self.record(), self.record("/private/b")
+            b["normalized"][key] = value
+            with self.assertRaisesRegex(ValueError, "root/fixture/object/closure"):
+                gate.compare_records(a, b)
+
+    def test_same_execution_not_a_repeat(self):
+        with self.assertRaisesRegex(ValueError, "same execution"):
+            gate.compare_records(self.record(), self.record())
+
+    def test_unknown_schema_rejected(self):
+        a, b = self.record(), self.record("/private/b")
+        b["schema"] = "FUTURE_GREEN_WRAPPER"
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            gate.compare_records(a, b)
+
+    def test_named_root_population_rejects_missing_duplicate_wrong(self):
+        gate.exact_population(["a", "b"], ["a", "b"], "roots")
+        for rows in (["a"], ["a", "a"], ["a", "c"]):
+            with self.assertRaises(ValueError):
+                gate.exact_population(rows, ["a", "b"], "roots")
+
+    def test_fabricated_pass_without_actual_axiom_reports_rejected(self):
+        with self.assertRaisesRegex(ValueError, "axiom roots"):
+            gate.check_axioms("PASS\nSTOCK_EXACT_CLOSURE_PASS\n", ["Actual.root"], {"Actual.root": []})
+        with self.assertRaises(ValueError):
+            gate.check_axioms("'Actual.root' depends on axioms: [sorryAx]\n", ["Actual.root"], {"Actual.root": []})
+
+    def test_axiom_population_rejects_duplicates_and_wrong_receipt(self):
+        good = "'Actual.root' does not depend on any axioms\n"
+        gate.check_axioms(good, ["Actual.root"], {"Actual.root": []})
+        with self.assertRaises(ValueError):
+            gate.check_axioms(good * 2, ["Actual.root"], {"Actual.root": []})
+        with self.assertRaisesRegex(ValueError, "receipt differs"):
+            gate.check_axioms(good, ["Actual.root"], {"Actual.root": ["propext"]})
+
+    def test_unsafe_paths_rejected(self):
+        for name in ("../secret", "/absolute", "", ".", "logs/../../outside"):
+            with self.assertRaises(ValueError):
+                gate.safe_relative(name)
+
+    def test_capture_binds_real_objects_and_rejects_artifact_tampering(self):
+        ident = {"head": "a" * 40, "tree": "b" * 40}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); stage = root / "stage"; stage.mkdir()
+            (root / "proof").mkdir()
+            (root / "proof/check.log").write_text("actual recorded check\n")
+            obj = stage / "Actual.olean"; obj.write_bytes(b"recorded object bytes")
+            expected = gate.digest(obj)
+            c = gate.Context(root, root, "s34", stage=stage, capture=True, ident=ident)
+            c.file("proof/check.log")
+            c.object("candidate/Actual", expected, obj)
+            normalized = {"roots": [["Actual.root", "Actual", "Expected"]], "exact_types": "PASS", "binders": "PASS",
+                          "closure": "NOT_RUN", "alternate": "NOT_RUN"}
+            c.finish(deepcopy(normalized))
+            read = gate.Context(root, root, "s34", ident=ident)
+            read.file("proof/check.log")
+            read.object("candidate/Actual", expected)
+            read.finish(deepcopy(normalized))
+            (root / "readback/objects" / expected).write_bytes(b"changed object")
+            bad = gate.Context(root, root, "s34", ident=ident)
+            with self.assertRaisesRegex(ValueError, "digest drift"):
+                bad.object("candidate/Actual", expected)
+
+    def test_missing_actual_object_cannot_be_captured_from_hash_alone(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); stage = root / "stage"; stage.mkdir()
+            c = gate.Context(root, root, "s34", stage=stage, capture=True,
+                             ident={"head": "a" * 40, "tree": "b" * 40})
+            with self.assertRaisesRegex(ValueError, "actual recorded object absent"):
+                c.object("candidate/Actual", "c" * 64, stage / "Missing.olean")
+
+    def test_fabricated_capture_status_without_required_manifest_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "proof").mkdir()
+            (root / "proof/receipt.json").write_text('{"status":"PASS"}')
+            with self.assertRaises(FileNotFoundError):
+                gate.Context(root, root, "s34", ident={"head": "a" * 40, "tree": "b" * 40})
+
+    def test_scope_inventory_is_explicit_and_complete(self):
+        self.assertEqual(len(gate.SCOPES), 18)
+        self.assertIn("scalar", gate.GEOMETRY)
+        self.assertNotIn("arbitrary-future-supplier", gate.SCOPES)
+
+
+if __name__ == "__main__":
+    unittest.main()

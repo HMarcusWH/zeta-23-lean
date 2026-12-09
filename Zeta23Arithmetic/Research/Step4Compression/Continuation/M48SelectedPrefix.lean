@@ -90,7 +90,7 @@ def m48ExceptionalPlaces (D : Data P) : Finset ℕ :=
 /-- Clearing matrices for this selected family at the indicated finite set of primes. -/
 def M48ExceptionalMatricesOn (D : Data P) (w : M48SelectedPrefix D) (places : Finset ℕ)
     (price : ℕ → ℝ) : Prop :=
-  ∀ p [Fact p.Prime], p ∈ places → ∀ (ι : PadicPlace p) ϑ,
+  ∀ p [Fact p.Prime], p ∈ places → ∀ (ι : PadicPlace p) (ϑ : D.MFoldTwist),
       p.Coprime ϑ.levelNorm → ∃ A : Matrix (Fin w.n) (Fin w.n) embValRing,
         exp (-price p) ≤ ‖ιₚ A.det‖ ∧
         ∀ i, D.Θ ϑ (∑ j, A i j • w.y j) ∈ integralForms ι

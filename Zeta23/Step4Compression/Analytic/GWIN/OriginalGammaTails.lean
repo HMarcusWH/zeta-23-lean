@@ -8,8 +8,14 @@ namespace Zeta23.Step4Compression.Analytic.GWIN
 
 private theorem raw_integral (k : ℕ) (r : ℝ) (hr : 0<r) :
     (∫ v : ℝ in Ioi 0,v^k*exp (-r*v))=(k.factorial:ℝ)/r^(k+1) := by
-  have hh : (-(r:ℂ)).re<0 := by simpa using neg_neg_of_pos hr
-  exact_mod_cast (laplace_pow hh k)
+  have h := Real.integral_rpow_mul_exp_neg_mul_Ioi
+    (a := (k:ℝ)+1) (r := r) (by positivity) hr
+  rw [show (k:ℝ)+1-1=(k:ℝ) by ring] at h
+  simp only [Real.rpow_natCast, Real.Gamma_nat_eq_factorial] at h
+  have hcast : ((k:ℝ)+1) = ((k+1:ℕ):ℝ) := by simp
+  rw [hcast, Real.rpow_natCast, one_div, inv_pow] at h
+  rw [div_eq_mul_inv, mul_comm (k.factorial : ℝ)]
+  simpa only [neg_mul] using h
 
 private theorem raw_integrable (k : ℕ) (r : ℝ) (hr : 0<r) :
     IntegrableOn (fun v : ℝ=>v^k*exp (-r*v)) (Ioi 0) := by

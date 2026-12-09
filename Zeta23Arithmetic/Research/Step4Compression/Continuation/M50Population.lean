@@ -21,7 +21,9 @@ theorem m50_parameter_balanced (supply : M50TaggedSupply) : ParameterBalanced :=
   let ε : ℝ := min (s/12) (1/200)
   have hε : 0<ε := by dsimp [ε]; positivity
   have hε1 : ε<1/100 := by dsimp [ε]; linarith [min_le_right (s/12) (1/200:ℝ)]
-  have hgap : 5*ε≤s := by dsimp [ε]; linarith [min_le_left (s/12) (1/200:ℝ)]
+  have hgap : (5 : ℝ) * ε ≤ s := by
+    dsimp [ε]
+    linarith [min_le_left (s / 12) (1 / 200 : ℝ)]
   let C : ℝ := (23/2:ℝ)*(P.N₀.totient:ℝ)
   have hC : 0<C := by
     have h := Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne P.N₀))

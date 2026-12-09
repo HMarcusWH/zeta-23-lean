@@ -1,0 +1,39 @@
+{
+  "compiler": "leanprover/lean4:v4.35.0",
+  "effective_tree": "a780227cda98b7cd9fd3cde2ae50677014700aab",
+  "historical_evidence": {
+    "artifact_id": 16290548682,
+    "artifact_sha256": "d5fe1d5c8c9bf2e284900771bea2bdaa098a1bcfa0d46ffff0928ed1310339ab",
+    "job_id": 148094515663,
+    "log_sha256": "6fcc096492a8b9fbc0d0cae966923b72248eff73b374039c531c450f21014c05",
+    "source_errors": 33
+  },
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_patch_sha256": "0c121d8517dfeadc93ef24fe2deb56beec7cb3998e2552dee8f61c780b1408c8",
+  "original_patched_tree": "bfcc493ea4ec5071682badfba06ea30c0f40c2eb",
+  "original_revision": "70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23",
+  "original_sources_changed": false,
+  "original_upstream_manifest_changed": false,
+  "patch_sha256": "0e8844323f239d6ad7c7e893934186fac575cc24256d75d3e887785650e6bf67",
+  "proof_acceptance": false,
+  "reason": "Three pinned Mathlib indicator lemmas now consume NullMeasurableSet. Apply MeasurableSet.nullMeasurableSet to existing hs. Retain all original statements and hypotheses; later 31 declaration/instance errors are observed after the first invalid definition. Full Family003 acceptance still requires its six-root gates.",
+  "rows": [
+    {
+      "after_git_blob": "e52ca377ed6b7e5eee69f597e13e8bf3956573ac",
+      "after_sha256": "a6bf342d868dc5708039bb79a43e87b78dfa226181efed9d76b3f8ed7aa4a536",
+      "before_git_blob": "5d1561eda43a34a2e94485162972c0ad6a92a0c1",
+      "before_sha256": "481877b5f297a98b1c8e3d7b8efc1864d0c92f3b9f8ec43faf90f44112330f87",
+      "module": "RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict",
+      "path": "RellichKondrachov/MeasureTheory/Function/LpSpace/Restrict.lean",
+      "private_declaration_headers_unchanged": 1,
+      "public_declaration_headers_unchanged": 5,
+      "replacement": {
+        "after": "(f := fun x : \u03b1 => f x) hs.nullMeasurableSet)",
+        "before": "(f := fun x : \u03b1 => f x) hs)",
+        "count": 3
+      }
+    }
+  ],
+  "schema": "STEP4_RELLICH_COMPACT_COMPATIBILITY_V1",
+  "status": "NARROW_STOCK_COMPILE_PASS_REUSED_DEPENDENCIES"
+}

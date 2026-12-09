@@ -1,0 +1,81 @@
+diff --git a/Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean b/Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean
+index 5b607648..35a28e1e 100644
+--- a/Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean
++++ b/Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean
+@@ -12,8 +12,14 @@ namespace Zeta23.Step4Compression.Analytic.GWIN
+ 
+ private theorem raw_gamma_integral (k : ℕ) (r : ℝ) (hr : 0<r) :
+     (∫ v : ℝ in Ioi 0,v^k*exp (-r*v))=(k.factorial:ℝ)/r^(k+1) := by
+-  have hh : (-(r:ℂ)).re<0 := by simpa using neg_neg_of_pos hr
+-  exact_mod_cast (laplace_pow hh k)
++  have h := Real.integral_rpow_mul_exp_neg_mul_Ioi
++    (a := (k:ℝ)+1) (r := r) (by positivity) hr
++  rw [show (k:ℝ)+1-1=(k:ℝ) by ring] at h
++  simp only [Real.rpow_natCast, Real.Gamma_nat_eq_factorial] at h
++  have hcast : ((k:ℝ)+1) = ((k+1:ℕ):ℝ) := by simp
++  rw [hcast, Real.rpow_natCast, one_div, inv_pow] at h
++  rw [div_eq_mul_inv, mul_comm (k.factorial : ℝ)]
++  simpa only [neg_mul] using h
+ 
+ private theorem raw_gamma_integrable (k : ℕ) (r : ℝ) (hr : 0<r) :
+     IntegrableOn (fun v : ℝ=>v^k*exp (-r*v)) (Ioi 0) := by
+@@ -108,6 +114,38 @@ theorem gamma_tilt_budgets (R : ℝ) (hR : 3<R) :
+     linarith only [h3k,htquad,ht8]
+   exact ⟨ht,ht3,hmean,hleft,hright⟩
+ 
++/-- The complete eventual signed-mean estimate at the frozen quadratic
++order. The common radius is fixed before the clock, and the threshold is
++uniform for every coefficient in the full interval `[0, exp t]`. -/
++theorem gamma_signed_mean_uniform_eventually (E E' : ℝ→ℝ) (R : ℝ)
++    (hR : 3<R)
++    (hM : ∀ᶠ t : ℝ in atTop, momentBound E R t ∧ momentBound E' R t) :
++    ∀ᶠ t : ℝ in atTop, ∀ X∈Icc 0 (exp t),
++      let k := Nat.ceil (t^2/9)
++      let Z : ℝ := (k.factorial:ℝ)/3^(k+1)
++      |∫ v in Ioi 0,v^k*exp (-3*v)*(E v-X*E' v)|/Z ≤
++        3*t*(1+X)*(3/R)^k ∧
++      3*t*(1+X)*(3/R)^k ≤ exp (-t)/4 := by
++  filter_upwards [hM,gamma_tilt_budgets R hR] with t hm ht X hX
++  let k := Nat.ceil (t^2/9)
++  obtain ⟨ht9,_,hmean,_,_⟩ := ht
++  have ht0 : 0≤t := by linarith
++  refine ⟨gamma_signed_mean_uniform E E' R t X k (by linarith) hX.1 hm.1 hm.2,?_⟩
++  have htx : t≤exp t := by linarith [Real.add_one_le_exp t]
++  have h1x : 1+X≤2*exp t := by
++    linarith [hX.2,Real.one_le_exp_iff.mpr ht0]
++  have hscalar : 3*t*(1+X)*(3/R)^k≤6*exp (2*t)*(3/R)^k := by
++    have hh := mul_le_mul htx h1x (by linarith [hX.1]) (Real.exp_pos _).le
++    have hpow : 0≤(3/R)^k := by positivity
++    have he : exp t*exp t=exp (2*t) := by
++      rw [← Real.exp_add]
++      congr 1
++      ring
++    apply mul_le_mul_of_nonneg_right _ hpow
++    rw [← he]
++    nlinarith only [hh]
++  exact hscalar.trans hmean
++
+ private theorem gamma_growth_budget (t X : ℝ) (ht : 0≤t) (ht3 : log 3≤t)
+     (hX : 0≤X) (hX' : X≤exp t) :
+     t*(1+X)+1≤exp (3*t) := by
+diff --git a/Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean b/Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean
+index 610bcb22..27ba4617 100644
+--- a/Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean
++++ b/Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean
+@@ -8,8 +8,14 @@ namespace Zeta23.Step4Compression.Analytic.GWIN
+ 
+ private theorem raw_integral (k : ℕ) (r : ℝ) (hr : 0<r) :
+     (∫ v : ℝ in Ioi 0,v^k*exp (-r*v))=(k.factorial:ℝ)/r^(k+1) := by
+-  have hh : (-(r:ℂ)).re<0 := by simpa using neg_neg_of_pos hr
+-  exact_mod_cast (laplace_pow hh k)
++  have h := Real.integral_rpow_mul_exp_neg_mul_Ioi
++    (a := (k:ℝ)+1) (r := r) (by positivity) hr
++  rw [show (k:ℝ)+1-1=(k:ℝ) by ring] at h
++  simp only [Real.rpow_natCast, Real.Gamma_nat_eq_factorial] at h
++  have hcast : ((k:ℝ)+1) = ((k+1:ℕ):ℝ) := by simp
++  rw [hcast, Real.rpow_natCast, one_div, inv_pow] at h
++  rw [div_eq_mul_inv, mul_comm (k.factorial : ℝ)]
++  simpa only [neg_mul] using h
+ 
+ private theorem raw_integrable (k : ℕ) (r : ℝ) (hr : 0<r) :
+     IntegrableOn (fun v : ℝ=>v^k*exp (-r*v)) (Ioi 0) := by

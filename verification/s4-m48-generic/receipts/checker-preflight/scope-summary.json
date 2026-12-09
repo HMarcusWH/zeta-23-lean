@@ -1,0 +1,51 @@
+{
+  "cpu": 7,
+  "export_comparator_smoke_run": false,
+  "failure": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+  "files": {
+    "bwrap-probe.log": {
+      "bytes": 80,
+      "sha256": "31c2cb0dffdeb9049fa2269e24af62df15e4161d4f752a648faf9630259725fe"
+    },
+    "checker-environment.json": {
+      "bytes": 596,
+      "sha256": "ef08d59f9f83708bc417cdee695ceccde59358203e10863ea5460689e8e0deee"
+    },
+    "checker-runner.log": {
+      "bytes": 472,
+      "sha256": "3d225372b6798cdf08e6e45f1b3f3ec85a7fee6c69cb63d833eb474cfbe2364e"
+    },
+    "checker-tools.sha256": {
+      "bytes": 446,
+      "sha256": "f72fd57dca515ffe006993ead8f4ba4dd97d66bfce3d963270b97cafe1877d1a"
+    },
+    "invocation-exit.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "invocation.json": {
+      "bytes": 786,
+      "sha256": "8f3e2f932869157fd9cbbb0c69eda46ae339a2ae4bbebcd671150ffedb685dd5"
+    },
+    "invocation.log": {
+      "bytes": 80,
+      "sha256": "31c2cb0dffdeb9049fa2269e24af62df15e4161d4f752a648faf9630259725fe"
+    },
+    "userns-probe.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "forbidden_axiom_control_run": false,
+  "fresh_smoke_run": false,
+  "launcher_exit_code": 0,
+  "lean_num_threads": 1,
+  "mathlib_or_arithmetic_build_run": false,
+  "nanoda_smoke_run": false,
+  "schema": "S4_CHECKER_PREFLIGHT_SCOPE_V1",
+  "script_exit_code": 1,
+  "source_or_policy_modified": false,
+  "status": "BLOCKED_AT_BWRAP_SANDBOX",
+  "stock_smoke_run": false,
+  "user_namespace_probe": "continued successfully to bwrap under set -euo pipefail"
+}

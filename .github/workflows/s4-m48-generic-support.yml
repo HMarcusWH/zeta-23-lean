@@ -1,0 +1,65 @@
+name: S4 M48 generic support only
+on:
+  push:
+    branches:
+      - research/s4-m48-quotient-support-20261209-8d91
+    paths:
+      - Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean
+      - Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean
+      - Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean
+      - verification/s4-m48-generic/**
+      - verification/opica-native-terminal/MATHLIB_MANIFEST.json
+      - .github/workflows/s4-m48-generic-support.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: s4-m48-generic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generic-support:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/research/s4-m48-quotient-support-20261209-8d91'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean
+            /Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean
+            /Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean
+            /verification/s4-m48-generic/
+            /verification/opica-native-terminal/MATHLIB_MANIFEST.json
+            /.github/workflows/s4-m48-generic-support.yml
+      - name: Prepare exact generic source and fixture inventory
+        run: python3 -B verification/s4-m48-generic/qualify.py prepare "$RUNNER_TEMP/s4-generic-stage" "$RUNNER_TEMP/s4-generic-receipts"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/s4-generic-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Check finite controls, stock proofs, axioms and fresh kernel
+        run: python3 -B verification/s4-m48-generic/qualify.py check "$RUNNER_TEMP/s4-generic-stage" "$RUNNER_TEMP/s4-generic-receipts"
+      - name: Preserve generic-only receipt and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s4-m48-generic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/s4-generic-receipts
+          if-no-files-found: warn

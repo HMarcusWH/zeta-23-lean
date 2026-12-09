@@ -1,0 +1,383 @@
+{
+  "S34.08": "OPEN_ORIGINAL_COMPARISON_NOT_DISCHARGED",
+  "diagnostic_original_source_comparisons": [
+    {
+      "counts_as_supplemental_endpoint": false,
+      "expected": "Step4PR333IntegrationExpected.S34SourceJoin.Conditional",
+      "expected_result": "NOMINAL_INTERFACE_PASS_AND_LITERAL_EXACT_MISMATCH",
+      "fixture": "verification/step4-pr333/integration-20261209/geometry/expected/S34SourceJoinExpected.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointCoverageCompletion",
+      "original_contract_discharge": false,
+      "required_input": "M49TaggedReceipt D",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_short_completion_receipt",
+      "scope": "s34",
+      "status": "IMPLEMENTED_NOT_EXECUTED",
+      "unit_id": "S34.08"
+    }
+  ],
+  "original_contract_discharge": [],
+  "root_count": 29,
+  "roots": [
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.CommonPrefixQuotient.Fixed",
+      "fixture": "verification/step4-pr333/expected/CommonPrefixQuotientExpected.lean",
+      "fixture_freeze": "853493979792613cf2985664b76de3a96502e52c",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_85349397_FIXTURE_WITH_EXTERNAL_PERIOD_FIT_AND_PREFIX",
+      "frozen_prerequisites": {
+        "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean": "d18f14f93b4cbc35df767428d08f2b11cd4a665b"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4Q.CommonPrefixQuotientReceipt",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.fixed_prefix_receipt_of_relative_span",
+      "scientific_admission": false,
+      "scope": "common-prefix"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.CommonPrefixQuotient.Common",
+      "fixture": "verification/step4-pr333/expected/CommonPrefixQuotientExpected.lean",
+      "fixture_freeze": "853493979792613cf2985664b76de3a96502e52c",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_85349397_FIXTURE_WITH_EXTERNAL_PERIOD_FIT_AND_PREFIX",
+      "frozen_prerequisites": {
+        "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean": "d18f14f93b4cbc35df767428d08f2b11cd4a665b"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4Q.CommonPrefixQuotientReceipt",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.common_prefix_receipts_of_relative_spans",
+      "scientific_admission": false,
+      "scope": "common-prefix"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.CommonPrefixQuotient.Trace",
+      "fixture": "verification/step4-pr333/expected/CommonPrefixQuotientExpected.lean",
+      "fixture_freeze": "853493979792613cf2985664b76de3a96502e52c",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_85349397_FIXTURE_WITH_EXTERNAL_PERIOD_FIT_AND_PREFIX",
+      "frozen_prerequisites": {
+        "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean": "d18f14f93b4cbc35df767428d08f2b11cd4a665b"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4Q.TraceCommonPrefixQuotientReceipt",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.trace_common_prefix_quotient_receipts",
+      "scientific_admission": false,
+      "scope": "common-prefix"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.M55ClearingArithmetic.Nonzero",
+      "fixture": "verification/step4-pr333/expected/M55ClearingArithmeticExpected.lean",
+      "fixture_freeze": "13be9218945a27c878ad46d288a9e788db0885f7",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_13be9218_INIT_ONLY_FIXTURE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero",
+      "scientific_admission": false,
+      "scope": "m55-core"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.M55ClearingArithmetic.Divides",
+      "fixture": "verification/step4-pr333/expected/M55ClearingArithmeticExpected.lean",
+      "fixture_freeze": "13be9218945a27c878ad46d288a9e788db0885f7",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_13be9218_INIT_ONLY_FIXTURE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd",
+      "scientific_admission": false,
+      "scope": "m55-core"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333IntegrationExpected.SelectedPrefixBudget.Aggregate",
+      "fixture": "verification/step4-pr333/integration-20261209/geometry/expected/SelectedPrefixBudgetExpected.lean",
+      "fixture_freeze": null,
+      "fixture_provenance": "SUPPLEMENTAL_LITERAL_EXPECTATION_AUTHORED_AT_INTEGRATION_NOT_HISTORICAL_FREEZE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedPrefixBudget",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_near_aggregate_budget",
+      "scientific_admission": false,
+      "scope": "selected-budget"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointReceiptCompatibility.DefectEighth",
+      "fixture": "verification/step4-pr333/expected/JointReceiptCompatibilityExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointReceiptCompatibility",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_defect_completion_of_tagged_row_pos_eighth",
+      "scientific_admission": false,
+      "scope": "s34"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointReceiptCompatibility.PairedLower",
+      "fixture": "verification/step4-pr333/expected/JointReceiptCompatibilityExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointReceiptCompatibility",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_paired_lower_of_tagged_row_pos",
+      "scientific_admission": false,
+      "scope": "s34"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointReceiptCompatibility.SourceCompatibility",
+      "fixture": "verification/step4-pr333/expected/JointReceiptCompatibilityExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointReceiptCompatibility",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_short_completion_compatibility",
+      "scientific_admission": false,
+      "scope": "s34"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333IntegrationExpected.M55Actual.Nonzero",
+      "fixture": "verification/step4-pr333/integration-20261209/geometry/expected/M55ActualExpected.lean",
+      "fixture_freeze": null,
+      "fixture_provenance": "SUPPLEMENTAL_LITERAL_EXPECTATION_AUTHORED_AT_INTEGRATION_NOT_HISTORICAL_FREEZE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ExplicitClearing",
+      "original_contract_discharge": [],
+      "root": "Data.m55_step_clearer_ne_zero",
+      "scientific_admission": false,
+      "scope": "m55"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333IntegrationExpected.M55Actual.Divides",
+      "fixture": "verification/step4-pr333/integration-20261209/geometry/expected/M55ActualExpected.lean",
+      "fixture_freeze": null,
+      "fixture_provenance": "SUPPLEMENTAL_LITERAL_EXPECTATION_AUTHORED_AT_INTEGRATION_NOT_HISTORICAL_FREEZE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ExplicitClearing",
+      "original_contract_discharge": [],
+      "root": "Data.m55_step_clearer_dvd",
+      "scientific_admission": false,
+      "scope": "m55"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333IntegrationExpected.M55Actual.LocalInvariantSupply",
+      "fixture": "verification/step4-pr333/integration-20261209/geometry/expected/M55ActualExpected.lean",
+      "fixture_freeze": null,
+      "fixture_provenance": "SUPPLEMENTAL_LITERAL_EXPECTATION_AUTHORED_AT_INTEGRATION_NOT_HISTORICAL_FREEZE",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ActualInvariants",
+      "original_contract_discharge": [],
+      "root": "Data.m55_local_invariant_supply",
+      "scientific_admission": false,
+      "scope": "m55"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.Irredundant",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.QuotientMatrix",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.Recombination",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.QuotientRecombination",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.PowerPrice",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.ClearingPrice",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.ClearingPowerPrice",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.QuotientPowerPrice",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4GenericExpected.RecombinationPrice",
+      "fixture": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4S34PlusIntegrationExpected.QuotientCompatibility.Extraction",
+      "fixture": "verification/s4-s34plus-integration/expected/QuotientCompatibilityExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientCompatibility",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.exists_irredundant_span_modulo",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4S34PlusIntegrationExpected.QuotientCompatibility.Independence",
+      "fixture": "verification/s4-s34plus-integration/expected/QuotientCompatibilityExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientCompatibility",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.independent_of_irredundant_span_modulo",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "S4S34PlusIntegrationExpected.QuotientCompatibility.ScalarMatrix",
+      "fixture": "verification/s4-s34plus-integration/expected/QuotientCompatibilityExpected.lean",
+      "fixture_freeze": "f1dfeb2428a079a42f33edccc2e569dda79dc428",
+      "module": "Zeta23.Step4Compression.Common.ValuationQuotientCompatibility",
+      "original_contract_discharge": [],
+      "root": "Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix",
+      "scientific_admission": false,
+      "scope": "generic"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointBudgetReceivers.CommonPrice",
+      "fixture": "verification/step4-pr333/expected/JointBudgetReceiversExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE_WITH_1ac0305b_SCALAR_REPAIR",
+      "frozen_candidate_sources": {
+        "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean": "ff474133b3bb5353178a3df870ba49bc24754b33"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudgetReceivers",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_defect_quotient_budgets_of_common_price",
+      "scientific_admission": false,
+      "scope": "scalar"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointBudgetReceivers.QuotientRankCap",
+      "fixture": "verification/step4-pr333/expected/JointBudgetReceiversExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE_WITH_1ac0305b_SCALAR_REPAIR",
+      "frozen_candidate_sources": {
+        "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean": "ff474133b3bb5353178a3df870ba49bc24754b33"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudgetReceivers",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_quotient_budget_of_rank_cap",
+      "scientific_admission": false,
+      "scope": "scalar"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointBudgetReceivers.PriceEquality",
+      "fixture": "verification/step4-pr333/expected/JointBudgetReceiversExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE_WITH_1ac0305b_SCALAR_REPAIR",
+      "frozen_candidate_sources": {
+        "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean": "ff474133b3bb5353178a3df870ba49bc24754b33"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudgetReceivers",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_budget_equivalence_of_price_eq",
+      "scientific_admission": false,
+      "scope": "scalar"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointBudgetReceivers.IndexCap",
+      "fixture": "verification/step4-pr333/expected/JointBudgetReceiversExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE_WITH_1ac0305b_SCALAR_REPAIR",
+      "frozen_candidate_sources": {
+        "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean": "ff474133b3bb5353178a3df870ba49bc24754b33"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudgetReceivers",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_budgets_of_common_index_cap",
+      "scientific_admission": false,
+      "scope": "scalar"
+    },
+    {
+      "epoch": "compact-4.35.0",
+      "expected": "Step4PR333Expected.JointBudgetReceivers.Remainder",
+      "fixture": "verification/step4-pr333/expected/JointBudgetReceiversExpected.lean",
+      "fixture_freeze": "5793b631385bc572190119453e1bfef29d4703e1",
+      "fixture_provenance": "PRESERVED_INDEPENDENT_5793b631_FIXTURE_WITH_1ac0305b_SCALAR_REPAIR",
+      "frozen_candidate_sources": {
+        "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean": "ff474133b3bb5353178a3df870ba49bc24754b33"
+      },
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudgetReceivers",
+      "original_contract_discharge": [],
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34.joint_remainder_bound_of_common_height",
+      "scientific_admission": false,
+      "scope": "scalar"
+    }
+  ],
+  "schema": "PR333_GEOMETRY_SUPPLEMENTAL_ROOTS_V1"
+}

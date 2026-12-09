@@ -1,0 +1,9 @@
+import Zeta23.Step4Compression.Common.ValuationQuotientPivots
+
+#print axioms Zeta23.Step4Compression.Common.exists_independent_integral_span
+#print axioms Zeta23.Step4Compression.Common.integral_span_clearing_matrix
+#print axioms Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix
+#print axioms Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod
+#print axioms Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix
+#print axioms Zeta23.Step4Compression.Common.integral_span_recombination_matrix
+#print axioms Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix
