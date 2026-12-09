@@ -17,6 +17,31 @@ open Zeta23Arithmetic.Research.Step4Compression.Continuation
 
 namespace R2S34PlusExpected
 
+def PrimePriceNonneg : Prop :=
+  ∀ {P : Parameters} (D : Data P) (w : M48SelectedPrefix D) (p : ℕ),
+    0 ≤ (w.n : ℝ) * (D.m48ProjectedClearance p : ℝ) * log p
+
+def LevelPriceNonneg : Prop :=
+  ∀ {P : Parameters} (D : Data P) (w : M48SelectedPrefix D),
+    0 ≤ (w.t.card : ℝ) * (finrank ℂ D.Column : ℝ) *
+      (D.allowedLoss D.N * log D.N)
+
+def PrimePriceLeTotal : Prop :=
+  ∀ {P : Parameters} (D : Data P) (w : M48SelectedPrefix D) {p : ℕ},
+    p ∈ (m48ExceptionalPlaces D).erase D.N →
+    (w.n : ℝ) * (D.m48ProjectedClearance p : ℝ) * log p ≤
+      (w.t.card : ℝ) * (finrank ℂ D.Column : ℝ) *
+        (D.allowedLoss D.N * log D.N) +
+      ∑ q ∈ (m48ExceptionalPlaces D).erase D.N,
+        (w.n : ℝ) * (D.m48ProjectedClearance q : ℝ) * log q
+
+def DeterminantNorm : Prop :=
+  ∀ {P : Parameters} (D : Data P) (w : M48SelectedPrefix D)
+    {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
+    (A : Matrix (Fin w.n) (Fin w.n) embValRing),
+    A.det = (p : embValRing) ^ (D.m48ProjectedClearance p * w.n) →
+    ‖ιₚ A.det‖ = exp (-((w.n : ℝ) * (D.m48ProjectedClearance p : ℝ) * log p))
+
 def DiagonalLocal : Prop :=
   ∀ {P : Parameters} (D : Data P) (w : M48SelectedPrefix D)
     {p : ℕ} [Fact p.Prime], p ∈ D.nonsplitPrimes →
