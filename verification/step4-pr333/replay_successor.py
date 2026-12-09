@@ -166,7 +166,7 @@ RESEARCH_INTAKES = {
          'expected_freeze': 'dc9cd47bf33fa12c3d138bea2848e3ecd7073859',
          'expected_blob': 'b9e891073d2d1a633fea47f6beb715883674bf0c',
          'expected_provenance': 'M35_PHYSICAL_BLOCKS_RECEIVER_ARCHIVE_SEPARATELY_STATED',
-         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': 'caa8fd0852f531d0309bb5bfc4b764fb209dfb5b',
+         'source_blobs': {'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35PhysicalBlocks.lean': 'dc82d3c96b9fece0c46f76ab77e33d37ee59dad3',
                           'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean': '1543892fce242578f2d010c118678ba981c52baa'},
          'roots': {'Data.m35_isotypic_of_physical_blocks': ('Step4PR333Expected.M35PhysicalBlocksReceiver.ConditionalIsotypicCertificate',
                                                             'Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean')}},
@@ -3847,6 +3847,7 @@ LITERAL_PREIMAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuati
 LITERAL_PREIMAGE_BLOB = "ab7e1ce8ba9bffbf27c5837a88b2e2bc8eb00405"
 
 REPAIR_PREFLIGHTS = {
+    "continuation-m35-physical-blocks-receiver-attributed": ("Continuation/M35PhysicalBlocks.lean",),
     "continuation-m48-actual-prefix": ("Continuation/M48ActualPrefix.lean",),
     "continuation-m48-m49-tagged-handoff": ("Continuation/M49FixedCompletion.lean",),
     "continuation-m49-fixed-height": ("Continuation/M49FixedCompletion.lean", "Continuation/M49HeightReceipts.lean"),

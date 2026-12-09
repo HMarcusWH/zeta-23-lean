@@ -20,10 +20,12 @@ the exact assembly of all eigenspaces and unitary intertwiners is pending. -/
 structure M35PhysicalBlocks where
   coord : D.m35LiftedRows ≃ₗ[ℂ] (Fin D.rowDim → ℂ)
   r : ℕ
-  d m : Fin r → ℕ
+  d : Fin r → ℕ
+  m : Fin r → ℕ
   idx : (Σ b : Fin r,Fin (d b) × Fin (m b)) ≃ Fin D.rowDim
   theta : ∀ b,Fin (m b)→ℝ
-  Q U : D.G → Matrix (Fin D.rowDim) (Fin D.rowDim) ℂ
+  Q : D.G → Matrix (Fin D.rowDim) (Fin D.rowDim) ℂ
+  U : D.G → Matrix (Fin D.rowDim) (Fin D.rowDim) ℂ
   blockRep : ∀ b,D.G → Matrix (Fin (d b)) (Fin (d b)) ℂ
   dim_pos : ∀ b,0<d b
   inner_eq : ∀ x y : D.m35LiftedRows, (∑ i,star (coord x i)*coord y i)=⟪x,y⟫_ℂ
