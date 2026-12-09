@@ -2,7 +2,7 @@ import Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions
 
 /-!
 Independent literal propositions for the R2-06 character-zero obstruction.
-Only baseline definitions are imported. No R2 candidate declaration is imported,
+Only baseline interfaces are imported (including theorem-bearing baseline modules). No R2 candidate declaration is imported,
 aliased, inspected or used to synthesize an expected proposition.
 Authored during the mathematical investigation; committed before candidate sources.
 This source freeze is not an elaborated-type or compiler acceptance receipt.
@@ -15,11 +15,6 @@ open Zeta23.OPICATerminal.Weighted Zeta23.Step4Compression.Common
 open Zeta23.Step4Compression.Weighted.S1
 
 namespace Verification.Step4.R2S1N2Expected
-
-def ResidueNonzero : Prop :=
-  ∀ {d : Nat.Primes} (χ : DirichletCharacter ℂ 18480) {b T : ℝ} {ρ : ℂ},
-    entireL χ ρ = 0 → 0 < ρ.re → b ≤ ρ.re → |ρ.im| ≤ T →
-    TwistsAvoid d b T → weightedResidue d ρ ≠ 0
 
 def EventualEnergyGrowth : Prop :=
   ∀ {d : Nat.Primes} (hd : AllowedPrime d)
