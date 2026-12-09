@@ -885,7 +885,7 @@ RESEARCH_INTAKES = {
         "expected_provenance": "M50_ARCHIVED_CONDITIONAL_STATEMENTS_SEPARATELY_STATED",
         "source_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean":
-                "481ca86d594d4aaa87e1bff5b5c61d74ba311e1e",
+                "739da316cfad247c785018c9bb8e16fac9daf2f2",
         },
         "retained_core_blobs": {
             "Zeta23Arithmetic/Research/Step4Compression/Continuation/M26RebaseDefinitions.lean":
@@ -3847,6 +3847,7 @@ LITERAL_PREIMAGE_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuati
 LITERAL_PREIMAGE_BLOB = "ab7e1ce8ba9bffbf27c5837a88b2e2bc8eb00405"
 
 REPAIR_PREFLIGHTS = {
+    "continuation-m50-population-attributed": ("Continuation/M50Population.lean",),
     "continuation-m43-actual-isotypic-attributed": ("Continuation/M43ActualBlocks.lean",),
     "continuation-m35-physical-blocks-receiver-attributed": ("Continuation/M35PhysicalBlocks.lean",),
     "continuation-m48-actual-prefix": ("Continuation/M48ActualPrefix.lean",),
