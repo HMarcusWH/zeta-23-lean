@@ -22,7 +22,7 @@ PUBLICATION_TREE = "89aef9e06243f00bd8c904f26c28a6906a3539d9"
 SELF = "research/RHRC/integration/documentation_combined/step4_publication_scope.py"
 POLICY = "research/RHRC/integration/documentation_combined/STEP4_PUBLICATION_SCOPE.json"
 SCHEMA = "RHRC_STEP4_PUBLICATION_COMPOSITION_V1"
-POLICY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
+POLICY_SHA256 = "53fc13e1fba9e24339e3670da924f021d430856e615faa88a0278591ff3e7ff1"
 REGULAR = ("100644", "blob")
 CONFLICTS = {"research/RHRC/graph/FILE_CLASSES.json", "research/RHRC/integration/documentation_combined/merge_all_scope.py"}
 # Unmodified historical research note from add0b3ba7f7ce403087a9acc635128abfe8cbfcd.
