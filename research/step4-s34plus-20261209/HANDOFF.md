@@ -8,6 +8,8 @@
 |---|---|
 | Baseline PR #333 head | `35de178dbbca5700ec884f368ec7849075a296fe` |
 | Baseline tree | `d5de256b4896caeb40e51479943992fd6701e4c7` |
+| Latest PR head observed at handoff | `95a2823664d175d2fb302787270ab95ae48693bc` |
+| Latest PR tree observed at handoff | `6ef4afb4fc4073c5ee31326fadca0e8bc3338c2c` |
 | Arithmetic parent | `21d8cd42b40cfd8dfb4e290b28860cb4615c7ca8` |
 | Main observed at intake | `f6471f0e2027e2aaaca1315e0768826ee01e5840` |
 | Isolated review branch | `research/s34plus-quotient-pivots-35de178d-20261209` |
@@ -17,7 +19,7 @@
 | Frozen contracts blob | `35e3a76164f898cb8fac8183827d52e953d46e92` |
 | Implementation map blob | `e3bdf133614e21017687dc3ea789dee40137ab09` |
 
-The baseline was refreshed before edits and again after the candidate commit: PR #333 remained draft/open/unmerged at the same head. No write targeted PR #333's branch, main, an arithmetic owner branch, a frozen contract, an existing expected fixture, a source seal or a manual claim flag. `RH_OPEN / C1_OPEN / STEP4_INDEPENDENT_SUPPLIER_OPEN` remain unchanged.
+The baseline was refreshed before edits and again after the candidate commit. The final readback observed PR #333 advancing concurrently to `95a2823664d175d2fb302787270ab95ae48693bc`; it remained draft/open/unmerged. The six changed paths comprise one analytic source adjustment plus publication workflow/policy/seal updates, with no overlap against this review patch. [concurrent-pr-update.json](evidence/concurrent-pr-update.json) records the exact comparison. This patch and its proof-status evidence remain based on `35de178d`; no result is transferred to the newer PR head. No write targeted PR #333's branch, main, an arithmetic owner branch, a frozen contract, an existing expected fixture, a source seal or a manual claim flag. `RH_OPEN / C1_OPEN / STEP4_INDEPENDENT_SUPPLIER_OPEN` remain unchanged.
 
 The selected-index expected fixture was committed independently before this patch. It was transcribed from the literal assignment **after the existing terminal already existed**; it is not represented as a historical pre-candidate freeze. Original frozen fixtures are untouched. The initial [source manifest](source-manifest.json) records exact blobs for all 22 source/evidence files at the candidate commit. The subsequent qualification evidence is bound to this same candidate commit; no proof-source correction resulted from that attempt.
 
@@ -277,18 +279,18 @@ The period/grid/local pairing/ordinary gauge/arithmetic height sources retain **
 
 S34P.09 is **unmeasured**. No exact type/value/structural/instance closure counts, export graph hashes, or net retained/new dependency costs have been produced for the full selected-index terminal. No historical deletion count or prospective cut is reported as a saving. Compiler acceptance of a scalar support theorem would not pay those arithmetic closure costs.
 
-Original source seals remain byte-identical:
+On this review branch, the original source seals remain byte-identical:
 
 - `STEP4_SUCCESSOR_SCOPE.json`: SHA-256 `35ab998af3e0650d68613bada6089b86897a47ba8cee6f54681ed8f5b0784b8c`.
 - `STEP4_PUBLICATION_SCOPE.json`: SHA-256 `53fc13e1fba9e24339e3670da924f021d430856e615faa88a0278591ff3e7ff1`.
 - `DECEMBER_PUBLICATION_SCOPE.json`: SHA-256 `30a01767160bf2b4728daea45b1f6595dd12bc91eaf67c90d5c97c21178bc936`.
 
-These seals describe the original baseline. They have not been rebound or asserted to accept the proposed tree.
+These seals describe the original baseline. They have not been rebound or asserted to accept the proposed tree. The concurrently advanced PR has newer publication/successor seals; the old copies in this isolated branch must not overwrite those newer seals during composition.
 
 ## 10. Integration dependencies
 
 The branch is a reviewable proposal. Shared M48 edits are isolated here for S4 owner coordination, with the old/new blobs above; they were not integrated into a shared branch. S4.Q/S34 integration must retain the literal selected family, common period, actual fixed completion and fitted twists used by the new adapters.
 
-A composition needs to accept the shared twist-interface repair, compile its dependent M48 cone, then compile the selected-prefix completion/aggregate cone and run the focused exact terminal qualification. The existing full arithmetic stage and its remaining source failures are not bypassed by the small-module tests. Original replay pins and seals require the established composition process. The strict target and original manual holds stay open until the actual determinant-budget supplier and all required qualification/admission evidence exist.
+A composition needs to accept the shared twist-interface repair, compile its dependent M48 cone, then compile the selected-prefix completion/aggregate cone and run the focused exact terminal qualification. The existing full arithmetic stage and its remaining source failures are not bypassed by the small-module tests. Original replay pins and seals require the established composition process against the latest PR head. The final observed `95a28236` update has no overlapping changed path, but its source/CI evidence was not replayed here. The strict target and original manual holds stay open until the actual determinant-budget supplier and all required qualification/admission evidence exist.
 
 Relevant primary research read: [master revision 2](https://docs.google.com/document/d/1R-Ru1kO-GXyQ3plSmT8zx-G1zppSNEtX/edit), [reviewed specification](https://docs.google.com/document/d/1kcU6n2hIe9GR8Crp_oQG2h9q6bzSy7sk/edit), [M48](https://docs.google.com/document/d/1trg5GdxfmvT9QrsWY-dSDplesYZtEqWI/edit), [M49](https://docs.google.com/document/d/1OGYlEQgwGMfkC8N_6aDkLqLNbgk4xNea/edit), [B051](https://docs.google.com/document/d/16V7G-ElxHIlD-XwSFNGrrvof2j-6ITIpfy1q1quIBTM/edit), [B052](https://docs.google.com/document/d/1eCpW5CjpVDjRZYM0Trmoa7bsog4yYuL_Eq24FN-l61I/edit), [B053](https://docs.google.com/document/d/1GWcrRcxN-08njKSI2sj4McXiiQ-k6yOdOrvU5EVBVkY/edit), [ST29](https://docs.google.com/document/d/1kvtSxzn6HtqQi3Umq6ZmbuAM2vafQOno/edit), [ST30](https://docs.google.com/document/d/1I30GuCEh7o6Lz6EtX4j9wOcU1rdXHDbV/edit), and [ST31](https://docs.google.com/document/d/1tCiWB5zLu2LFz61DU6SAyhO68Ul0mHpj/edit). The detailed [mathematical report](math-research.md) records the local algebra, source-specific limitations and controls.
