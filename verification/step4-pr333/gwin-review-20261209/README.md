@@ -6,13 +6,17 @@
 
 This review candidate starts at PR #333 head `35de178dbbca5700ec884f368ec7849075a296fe`, tree `d5de256b4896caeb40e51479943992fd6701e4c7`. Live readback confirmed the same head, an open draft and unmerged PR, and main at `f6471f0e2027e2aaaca1315e0768826ee01e5840`.
 
-The assignment's completion criterion was not met. No new GWIN unit or composed Family 003 root is qualified by this handback. No new Lean proof compilation, axiom report, transitive proof closure, independent repeat, alternate-kernel receipt or scientific admission was obtained.
+The assignment's completion criterion was not met. No new GWIN unit or composed Family 003 root is qualified by this handback. No target theorem reached successful Lean compilation. No new axiom report, transitive proof closure, independent repeat, alternate-kernel receipt or scientific admission was obtained.
 
 The exact Lean executable was acquired and executed:
 `Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)`.
 Its binary SHA-256 was `bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38`; release archive SHA-256 was `7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d`. Mathlib source `56a005855ea17e0b0958f73ec801ae140b0a1679` was checked out. These establish runtime/source availability only, not a proof result.
 
-Official compact-stage preparation failed during an archived Git fetch (`Proxy CONNECT aborted`). A narrower pinned Mathlib stage was then attempted. The executor became offline before a Lean proof check completed, with `exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s`, followed by 502 errors. Attachment upload was blocked by the same outage. The cloud GitHub connection was used to preserve faithfully recovered review files, with no claimed post-outage compiler tests.
+Official compact-stage preparation failed during an archived Git fetch (`Proxy CONNECT aborted`). A narrower pinned Mathlib stage was then attempted. The executor became offline before a Lean proof check completed, with `exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s`, followed by 502 errors. Attachment upload was blocked by the same outage. The cloud GitHub connection preserved faithfully recovered review files in the initial review commit `12cb69239b2105fab336e51c43a06209533309f9`.
+
+The executor subsequently recovered. The complete Family 003 manifest was recovered byte-for-byte, and normal/optimized Python controls were rerun with saved logs. Pinned cache setup first encountered a stale lock, then storage exhaustion while materializing Cli. Relocating only the temporary stage allowed all 42 cache-client build steps to complete. Its 2,846-file narrow cache download was then killed with subprocess return code -9 after approximately 704 downloads. The record establishes termination, not a proven out-of-memory diagnosis.
+
+An exact-body, Linarith-only centering helper was submitted to Lean 4.35.0 with one thread. It exited 1 before theorem elaboration because `Mathlib.Tactic.Hint.olean` was absent. The wrong-sign control was consequently not run. Gamma.Basic.olean also remained absent, so gamma target checks did not run. See `classical-check/execution-receipt.json`, its actual compiler log, and the raw setup logs in `runtime/`. These outcomes are environment failures, not mathematical proof failures.
 
 ## Source and workflow evidence
 
@@ -38,7 +42,7 @@ Both private positive-rate gamma-integral proofs now use `Real.integral_rpow_mul
 Added:
 `Zeta23.Step4Compression.Analytic.GWIN.gamma_signed_mean_uniform_eventually`.
 
-For fixed `R > 3), actual common moment premises, `k = Nat.ceil (t^2/9)`, and `Z = k!/3^(k+1)`, it exposes, eventually and uniformly for `0 <= X <= exp t`:
+For fixed `R > 3`, actual common moment premises, `k = Nat.ceil (t^2/9)`, and `Z = k!/3^(k+1)`, it exposes, eventually and uniformly for `0 <= X <= exp t`:
 
 ```text
 |integral v>0, v^k exp(-3v) (E v - X E' v)| / Z
@@ -74,7 +78,7 @@ The first has the literal conclusion `|v| <= epsilon + delta` from `w <= epsilon
 
 The arithmetic `Continuation.stretched_tail_of_diagonal_oscillation` retains its existing signature as a wrapper. `primeError_stretched_of_fixed_conductor_count` instantiates the generic proof using the original lambdaClass, density `1 / phi(M)`, and centered logarithmic-derivative constant. All six original declaration signatures in `FixedConductorQuadraticSelector.lean` were compared against the baseline and preserved after whitespace normalization.
 
-A separate negative Lean control supplies `z <= epsilon` where `-z <= epsilon` is required. It has not yet been executed and must reject before any acceptance claim.
+A separate negative Lean control supplies `z <= epsilon` where `-z <= epsilon` is required. It has not been executed and must reject before any acceptance claim. The resumed extracted-helper attempt stopped at a missing import before proof elaboration; its preserved negative control is explicitly NOT_RUN.
 
 ### Family 003 qualifier
 
@@ -131,7 +135,7 @@ The packet's `verification/step4-pr333/expected/gwin/ExpectedTypes.lean` path do
 
 Actual closure: **2,943 source modules = 2,924 OAI + 4 PrimeNumberTheoremAnd + 15 RellichKondrachov**. These are source imports, not a Lean proof-dependency closure or accepted declarations.
 
-The full 2,943-entry `upstream.json` was saved locally before the outage. Its recorded hash is authentic; availability of the file itself must not be inferred from this summary. The archived source summary inherits an S3 `fixture_freeze` field from `s3_direct.identity()`; that field does not freeze the new Family003Expected fixture.
+The complete 572,727-byte, 2,943-entry upstream receipt was recovered after the executor returned. It is included as `family003-upstream.json`, and both the local file and immutable Git blob were checked against the recorded SHA-256 `3d5c9d442fcc41632780e457f4a0b45c4088cf0c312ff1ad99234cb708e9526b`. The earlier `family003-recovery.json` is retained as outage-time history; `family003-final-evidence.json` supersedes its availability limitations. The archived source summary inherits an S3 `fixture_freeze` field from `s3_direct.identity()`; that field does not freeze the new Family003Expected fixture.
 
 ## Tests and controls actually observed
 
@@ -144,7 +148,7 @@ The full 2,943-entry `upstream.json` was saved locally before the outage. Its re
 | Lean binary version | PASS | n/a | Compiler identity only |
 | New Lean proof compilation | NOT COMPLETED | n/a | No proof acceptance |
 
-The Family 003 negative controls reject missing/repeated/wrong exact-type roots, missing/repeated/unapproved axiom reports, unregistered imports, existing checkout reuse, and source-only execution that tries to invoke the compiler or emit a stock-acceptance receipt. The later attempted consolidated test-log file was not created after the outage.
+The Family 003 negative controls reject missing/repeated/wrong exact-type roots, missing/repeated/unapproved axiom reports, unregistered imports, existing checkout reuse, and source-only execution that tries to invoke the compiler or emit a stock-acceptance receipt. The post-recovery reruns produced all four raw logs and `family003-controls.json`. They repeated the 6/6 assembly and 8/8 Family 003 successes in normal and optimized modes on byte-identical source. No source-only reconstruction rerun was needed. The extracted Lean helper's exit-1 import failure is recorded separately and is not a successful negative control.
 
 ## Mathematical audit and receiving ranges
 
@@ -183,6 +187,8 @@ Then qualify the four composed roots separately:
 `Step4Family003.quadratic_selector`,
 `Step4Family003.closed_populations`,
 `Step4Family003.restricted_populations`.
+
+The tested qualifier requires a fresh authenticated compact receiver stage and its matching `s3-source.json`; the narrow GWIN stage used for the attempted checks cannot substitute. The default Family 003 runner now performs source authentication and provisional stock exact-type/axiom checks when the environment is complete. Full dependency closure, independent repeat and alternate kernels still need their separate reviewed orchestration; this patch does not implement or claim those gates.
 
 ### Classical alternative
 
