@@ -1,4 +1,4 @@
-import Zeta23.Step4Compression.Common.ValuationPivotMatrix
+import Zeta23.Step4Compression.Common.ValuationQuotientPivots
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48HybridNormalization
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ProjectedRank
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48ServedObstruction
@@ -41,7 +41,7 @@ also applies to served primes where the identity gives no budget. -/
 theorem m48_clear_projected_row {p : ℕ} [hp : Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
     {φ : D.ramifiedColumns} (hφ : φ ∈ D.integralRamified) :
     D.Θ ϑ ((p : embValRing) ^ D.m48ProjectedClearance p • (((q : ℂ) • D.projectedPoincare s) φ))
       ∈ integralForms ι := by
@@ -61,7 +61,7 @@ power clears every row, irrespective of how many terms are used. -/
 theorem m48_clear_projected_span {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) :
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) :
     ∀ x ∈ span embValRing (Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified),
       D.Θ ϑ ((p : embValRing)^D.m48ProjectedClearance p • x) ∈ integralForms ι := by
@@ -77,7 +77,7 @@ physical family, with no hypothesis about linear independence or generators. -/
 theorem m48_projected_family_matrix {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified) :
     ∃ A : Matrix (Fin n) (Fin n) embValRing,
@@ -102,7 +102,7 @@ translate set, so this estimate charges no extra translate factor. -/
 theorem m48_projected_index_of_rank {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
     (r : ℕ) (g : (Fin r → embValRing) →ₗ[embValRing] D.rows) :
     let M := span embValRing (Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified)
@@ -122,7 +122,7 @@ on the same physical family of translates. -/
 theorem m48_projected_index_of_tested_exponents {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G)
     {r : ℕ} (g : (Fin r → embValRing) →ₗ[embValRing] D.rows) (v : Fin r → ℕ) :
     let M := span embValRing (Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified)
@@ -142,14 +142,15 @@ theorem m48_projected_index_of_tested_exponents {p : ℕ} [Fact p.Prime] (ι : P
   · rw [min_eq_right (le_of_not_gt hj)]
     exact D.m48_clear_projected_span ι hsmall vq ϑ hQ t _ (hrow j)
 
-/-- For every actual family, remove the integral rows and select
-field-independent pivots from the rest. The determinant exponent counts
-only these pivots, even when the caller's family repeats a row arbitrarily
-often. A finer clearance on a pivot can be used without changing the others. -/
+/-- For every actual family, remove generators redundant modulo the integral
+rows, including relations between field-independent rows. The determinant
+exponent charges only the remaining pivots. A finer clearance on one pivot
+can be used without changing the others. The family and scale stay fixed
+before the local place, multifold twist, and pivot selection. -/
 theorem m48_projected_family_pivots {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hp : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified) :
     ∃ J : Finset (Fin n), (∀ i ∈ J, D.Θ ϑ (y i) ∉ integralForms ι) ∧
@@ -167,8 +168,8 @@ theorem m48_projected_family_pivots {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
   have hd (a b : ℂ) (hb : b ≠ 0) (hle : w a ≤ w b) : a / b ∈ w.valuationSubring := by
     rw [w.mem_valuationSubring_iff, map_div₀, div_le_one₀ (w.pos_iff.mpr hb)]
     exact hle
-  obtain ⟨J, hJ, hli, mat⟩ :=
-    Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix
+  obtain ⟨J, _hirredundant, hJ, hli, mat⟩ :=
+    Zeta23.Step4Compression.Common.exists_irredundant_quotient_pivot_matrix
       w.valuationSubring.toSubring w hn hd y N
   refine ⟨J, hJ, hli, fun v htest => ?_⟩
   let b (j : J) : embValRing := (p : embValRing)^(min (v j) (D.m48ProjectedClearance p))
@@ -188,7 +189,7 @@ The clearing matrix still acts on the entire caller-supplied family. -/
 theorem m48_projected_family_rank_matrix {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hp : p ∈ D.nonsplitPrimes) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.hybridScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)
       (↑t : Set D.G) D.integralRamified) :
     ∃ r ≤ D.rowDim, ∃ A : Matrix (Fin n) (Fin n) embValRing,
@@ -289,5 +290,18 @@ theorem m48_served_uniform_rowdim_over_selected_budget (D : Data m48ServedParame
     _ = (D.rowDim : ℝ) * (5 * Real.log (1 + D.b^2) * D.budget) := by ring
     _ < (D.rowDim : ℝ) * (D.m48ProjectedClearance 535919 : ℝ) :=
       mul_lt_mul_of_pos_left hprice (Nat.cast_pos.mpr hr)
+
+/-- The same negative control with the actual logarithmic determinant
+price. The factor log p is part of the price, rather than a new lower
+bound on the optimum index of the selected rows. -/
+theorem m48_served_uniform_logprice_over_selected_budget (D : Data m48ServedParameters)
+    (hr : 0 < D.rowDim) :
+    5 * (D.rowDim : ℝ) * Real.log (1 + D.b^2) * D.budget <
+      (D.rowDim : ℝ) * (D.m48ProjectedClearance 535919 : ℝ) * Real.log (535919 : ℝ) := by
+  have hl : (1 : ℝ) ≤ Real.log (535919 : ℝ) :=
+    (Real.le_log_iff_exp_le (by norm_num)).mpr
+      (Real.exp_one_lt_three.le.trans (by norm_num))
+  exact (m48_served_uniform_rowdim_over_selected_budget D hr).trans_le
+    (le_mul_of_one_le_right (by positivity) hl)
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

@@ -72,7 +72,7 @@ matrix is needed for additional vectors from the same translate. -/
 lemma projected_integral_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : D.IsSmallNonsplit p) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.unmarkedScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
     {φ : D.ramifiedColumns} (hφ : φ ∈ D.integralRamified) :
     D.Θ ϑ (((q : ℂ) • D.projectedPoincare s) φ) ∈ integralForms ι := by
   choose Ψ G S using D.seesaw.choose_spec
@@ -96,7 +96,7 @@ lemma projected_integral_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicP
 
 /-- Integral rows are cleared simultaneously by the identity. -/
 lemma unit_index_of_integral_family {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
-    (ϑ : D.Twist) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) {n : ℕ} (y : Fin n → D.rows)
     (h : ∀ i, D.Θ ϑ (y i) ∈ integralForms ι) :
     ∃ u : Matrix (Fin n) (Fin n) embValRing, u.det = 1 ∧
       ∀ i, D.Θ ϑ (∑ k, u i k • y k) ∈ integralForms ι := by
@@ -115,7 +115,7 @@ family, including dependent and empty families. -/
 lemma zero_index_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hsmall : D.IsSmallNonsplit p) {q : ℚ}
     (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.unmarkedScaleExponent p)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ}
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ}
     (y : Fin n → D.rows)
     (hy : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified) :
     ∃ u : Matrix (Fin n) (Fin n) embValRing, u.det = 1 ∧
@@ -130,7 +130,7 @@ lemma zero_index_of_unmarked_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
 unramified gauge gives integral rows directly at every twist prime to p. -/
 lemma projected_integral_of_unit_scale {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hN : p ≠ D.N) (hd : p ≠ P.d) {q : ℚ} (hq : ‖(q : ℂ_[p])‖ = 1)
-    (ϑ : D.Twist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
+    (ϑ : D.MFoldTwist) (hQ : p.Coprime ϑ.levelNorm) (s : D.G)
     {φ : D.ramifiedColumns} (hφ : φ ∈ D.integralRamified) :
     D.Θ ϑ (((q : ℂ) • D.projectedPoincare s) φ) ∈ integralForms ι := by
   choose Ψ G S using D.seesaw.choose_spec

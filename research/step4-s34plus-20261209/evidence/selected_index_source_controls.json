@@ -1,0 +1,14 @@
+{
+  "alternate_kernel": "NOT_RUN",
+  "fixture_blob": "6e8176fbc4e7321550fadfe83b3bea56b3b00e58",
+  "lean_control_source_sha256": "0d6d60a80adcb629bb7f572906a2dde8974b208ab8fce958732087bbe1d1daa5",
+  "lean_negative_controls": "NOT_RUN",
+  "lean_negative_types_generated": 6,
+  "nonempty_output_rejected": true,
+  "prior_receipt_preserved": true,
+  "proof_authority": false,
+  "python_fixture_tampers_rejected": 6,
+  "python_syntax_and_import": "PASS",
+  "scope": "PYTHON_SOURCE_CONTROLS_ONLY",
+  "stock_lean": "NOT_RUN"
+}

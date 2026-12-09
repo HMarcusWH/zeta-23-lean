@@ -87,7 +87,7 @@ set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 private lemma m48_projected_index_of_column_bound {l : ℕ} [Fact l.Prime] (ι : PadicPlace l)
     {q : ℚ} (v : ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.retainedScaleExponent l)
-    (ϑ : D.Twist) (c : l.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (c : l.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (h : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified)
     (columns : ∀ {β : ℤ}, (β : ℝ) < (if l ∈ D.nonsplitPrimes then D.gain l else 0) -
         D.allowedLoss l + 1 → ∃ k : ℕ, (k : ℝ) ≤ D.allowedLoss l * finrank ℂ D.Column ∧ ∃ K,
@@ -144,7 +144,7 @@ set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 lemma m48_level_projected_index (ι : PadicPlace D.N) {q : ℚ}
     (v : ‖(q : ℂ_[D.N])‖ = ‖(D.N : ℂ_[D.N])‖ ^ D.hybridScaleExponent D.N)
-    (ϑ : D.Twist) (c : D.N.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
+    (ϑ : D.MFoldTwist) (c : D.N.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
     (h : ∀ i, y i ∈ Set.image2 ((q : ℂ) • D.projectedPoincare ·) t D.integralRamified) :
     ∃ u : Matrix (Fin n) (Fin n) embValRing,
       exp (-(t.card * finrank ℂ D.Column * (D.allowedLoss D.N * log D.N))) ≤ ‖ιₚ u.det‖ ∧
