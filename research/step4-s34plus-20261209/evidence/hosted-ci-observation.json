@@ -1,0 +1,142 @@
+{
+  "observed_at_utc": "2026-12-09 15:13:00 UTC",
+  "source_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "scope": "BASELINE_HOSTED_CI_OBSERVATION_NOT_NEW_PATCH_ACCEPTANCE",
+  "review_candidate": "5a939d94c781b7f6a52ac5c4696ce0c640f75e03",
+  "runs": [
+    {
+      "name": "source_composition",
+      "run_id": 48322792001,
+      "jobs": [
+        {
+          "id": 148369593866,
+          "name": "source-composition",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "shared",
+      "run_id": 48322795205,
+      "jobs": [
+        {
+          "id": 148369606903,
+          "name": "Verify period",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369607159,
+          "name": "Verify attributed-completion",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369607183,
+          "name": "Verify attributed-population",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369607263,
+          "name": "Verify population",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369607285,
+          "name": "Verify coverage",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "name": "paper",
+      "run_id": 48322794842,
+      "jobs": [
+        {
+          "id": 148369605515,
+          "name": "Verify spectral",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369605886,
+          "name": "Verify covolume",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369605919,
+          "name": "Verify completion",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369605991,
+          "name": "Verify long",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606016,
+          "name": "Verify selector",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606027,
+          "name": "Verify rebasing",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606047,
+          "name": "Verify weighted",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606058,
+          "name": "Verify normalization",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606151,
+          "name": "Verify prime",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606196,
+          "name": "Verify native-prefix",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 148369606307,
+          "name": "Verify family003",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "name": "direct_s3",
+      "run_id": 48322795270,
+      "jobs": [
+        {
+          "id": 148369606562,
+          "name": "direct-s3",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "new_patch_qualified": false,
+  "scientific_admission": false
+}
