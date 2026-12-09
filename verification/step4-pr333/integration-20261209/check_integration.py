@@ -132,6 +132,27 @@ def validate_routes(inputs, routes, contracts_raw, candidates_raw, real_raw):
             "native routes differ from frozen source")
 
 
+# Exact post-integration compatibility repairs; original INPUTS.json stays frozen.
+# The historical accepted postimages must still be authenticated at this head.
+LATER_REPAIR_HEAD = "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4"
+LATER_REPAIRS = {
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean": ("81d76d67a130ea2116fd312397ee4d3c64d507ba", "b82b07aabe3967c9cb45dd84cb27614fe4e363ca"),
+    "verification/step4-pr333/replay_successor.py": ("da54fef1692523b33f26acb23d1d71b9a67c7492", "db41964eb64d947e78a639194f8174366a6f2df0"),
+    "verification/step4-pr333/test_replay_checks.py": ("7e58deeedd8065ca66c8ff1334cb3453809ac3a9", "3882cfdf4d6d0e16fbe515f51723cfbe9c0124e1"),
+}
+
+
+def verify_postimage(repo, read, path, digest):
+    if path in LATER_REPAIRS:
+        before, after = LATER_REPAIRS[path]
+        require(digest == before, "historical accepted repair postimage differs: " + path)
+        require(git(repo, "rev-parse", LATER_REPAIR_HEAD + ":" + path).decode().strip() == before,
+                "historical accepted repair origin differs: " + path)
+        require(git_blob(read(path)) == after, "reviewed successor repair differs: " + path)
+    else:
+        require(git_blob(read(path)) == digest, "composed or preserved postimage differs: " + path)
+
+
 def verify(repo, head=None):
     repo = repo.resolve()
     revision = git(repo, "rev-parse", head or "HEAD").decode().strip()
@@ -155,12 +176,12 @@ def verify(repo, head=None):
                                      VERIFY + "expected/").decode().splitlines() if p.endswith(".lean")}
     require(set(inputs["frozen_expected_blobs"]) == expected_paths, "frozen expectation path set differs")
     for row in inputs["paths"]:
-        require(git_blob(read(row["path"])) == row["accepted_blob"], "composed postimage differs: " + row["path"])
+        verify_postimage(repo, read, row["path"], row["accepted_blob"])
         original = git(repo, "rev-parse", row["donor"] + ":" + row["path"]).decode().strip()
         require(original == row["donor_blob"], "donor identity differs: " + row["path"])
     for field in ("preserved_live_repairs", "frozen_registry_blobs", "frozen_expected_blobs"):
         for path, digest in inputs[field].items():
-            require(git_blob(read(path)) == digest, field + " differs: " + path)
+            verify_postimage(repo, read, path, digest)
             origin = inputs["starting_pr_head"]["commit"] if field == "preserved_live_repairs" else inputs["baseline"]["commit"]
             require(git(repo, "rev-parse", origin + ":" + path).decode().strip() == digest,
                     "preservation origin differs: " + path)
@@ -170,7 +191,7 @@ def verify(repo, head=None):
             "unit census differs from frozen CONTRACTS")
     ancestry = []
     if head:
-        for ancestor in [inputs["starting_pr_head"]["commit"], *inputs["required_fixture_ancestors"],
+        for ancestor in [inputs["starting_pr_head"]["commit"], LATER_REPAIR_HEAD, *inputs["required_fixture_ancestors"],
                          *(d["commit"] for d in inputs["donors"])]:
             git(repo, "merge-base", "--is-ancestor", ancestor, revision)
             ancestry.append(ancestor)

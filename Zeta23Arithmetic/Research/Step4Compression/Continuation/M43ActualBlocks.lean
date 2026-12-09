@@ -18,6 +18,7 @@ open Zeta23Arithmetic.Research.Step4Compression.S3
 namespace Data
 variable {P} (D : Data P)
 
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Construct the full stronger physical block witness, including genuine
 irreducibility and inequivalence. The old witness is not a premise. -/
 lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
@@ -53,7 +54,8 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
   let basis := basis0.reindex idx
   have hv (a : M43Labels B) : basis (idx a)=m43Vector B a := by
     simp [basis,basis0,m43_basis_apply]
-  let localBasis (b : Fin B.r) := stdOrthonormalBasis ℂ (F (B.rep b))
+  let localBasis (b : Fin B.r) : OrthonormalBasis (Fin (m43Dim B b)) ℂ (F (B.rep b)) :=
+    stdOrthonormalBasis ℂ (F (B.rep b))
   let v (b : Fin B.r) (i : Fin (B.m b)) := theta (B.copies ⟨b,i⟩)
   let U (s : D.G) := m43Matrix basis (rho s)
   let Q (s : D.G) := m43Matrix basis (m35OrbitProj rho D.m35PhysicalRange s)
@@ -87,6 +89,7 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
     diagonal := ?_
     energy_diagonal := ?_ }⟩
   · intro s
+    letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
     have H := m43_matrix_projection basis (D.m35PhysicalRange.map (rho s))
     change IsRangeProjection (m43Matrix basis
       ((D.m35PhysicalRange.map (rho s)).starProjection.toLinearMap))
@@ -117,9 +120,13 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
   · intro b c hne
     exact m43_matrix_inequivalent (localBasis b) (localBasis c) _ _ (B.distinct c b hne.symm)
   · intro b i s v w
-    simp only [U,m43_matrix_entry,hv]
-    rw [m43_matrix_entry (localBasis b)]
-    exact m43_vector_block_entry B rho hr b i s v w
+    change m43Matrix basis (rho s) (idx ⟨b,(v,i)⟩) (idx ⟨b,(w,i)⟩) =
+      m43Matrix (localBasis b) (R (B.rep b) s) v w
+    calc
+      _ = ⟪m43Vector B ⟨b,v,i⟩,rho s (m43Vector B ⟨b,w,i⟩)⟫_ℂ := by
+        simp only [m43_matrix_entry,hv]
+      _ = _ := (m43_vector_block_entry B rho hr b i s v w).trans
+        (m43_matrix_entry (localBasis b) (R (B.rep b) s) v w).symm
   · intro b i s
     let L := F (B.copies ⟨b,i⟩)
     let I : Finset (Fin D.rowDim) := Finset.univ.image (fun w : Fin (m43Dim B b)=>idx ⟨b,(w,i)⟩)
@@ -155,7 +162,8 @@ lemma m43_actual_blocks_candidate : Nonempty D.M35PhysicalBlocks := by
       m43_matrix_eigen_diagonal basis A _ hAeig]
     by_cases h : a=a'
     · subst a'
-      simp [Matrix.diagonal_apply, idx.symm_apply_apply]
+      simp [Matrix.diagonal_apply, idx.symm_apply_apply] <;>
+        exact congrArg (fun c : M43Labels B => v c.1 c.2.2) (idx.symm_apply_apply a)
     · have h' : idx a ≠ idx a' := fun hh => h (idx.injective hh)
       simp [Matrix.diagonal_apply, h, h']
   · intro x
