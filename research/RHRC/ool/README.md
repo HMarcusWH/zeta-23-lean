@@ -7,9 +7,9 @@ inputs, source coupling, evidence boundaries and adaptation work. The
 [bounded infrastructure example](../../../docs/EXAMPLES.md#infrastructure-replay)
 separates a finite selector or graph query from kernel verification. A framework
 assessment does not change a theorem's status. For the full attempt, use the
-[frozen snapshot](../../../docs/CURRENT_STATE.md).
+[current verification guide](../../../docs/CURRENT_STATE.md).
 
-Claim firewall: **RH and Step 4 remain OPEN.**
+Claim firewall: Manual project admission of RH and Step 4 remains pending.
 
 ## Current entry point
 
