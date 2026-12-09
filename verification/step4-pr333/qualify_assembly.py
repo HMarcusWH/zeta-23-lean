@@ -5,7 +5,7 @@ from pathlib import Path
 
 from m36_policy import require
 from qualify_paper import qualify
-from s3_direct import git
+from s3_direct import FORBIDDEN as S3_DIRECT_FORBIDDEN, git
 
 BASE = "d9113866290e030b5445d1766d052cc77a712e1b"
 REGISTRY = "verification/step4-pr333/CONTRACTS.json"
@@ -283,10 +283,10 @@ def dependency_checks(group, endpoints):
             base = S3 + "riemannHypothesis_s3_projected_coverage"
             if root == base + "_isotypic":
                 required = [ISOTYPIC, S3 + "spectral_coverage_of_isotypic", S3 + "coverage_of_block_tail_count"]
-                excluded = OLD + [DIRECT_COVERAGE]
+                excluded = sorted(set(OLD) | S3_DIRECT_FORBIDDEN) + [DIRECT_COVERAGE]
             elif root == base:
                 required = [DIRECT_COVERAGE, ARITH + "S34.exact_enough_of_source_spectral_coverage"]
-                excluded = OLD + [ISOTYPIC]
+                excluded = sorted(set(OLD) | S3_DIRECT_FORBIDDEN) + [ISOTYPIC]
             else:
                 required = [CONT + "m47_direct_enough_supplier_candidate"]
                 excluded = OLD + [ISOTYPIC]

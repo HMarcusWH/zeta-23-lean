@@ -1,4 +1,5 @@
 import Zeta23Arithmetic.Research.Step4Compression.S3.SourceMatch
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M43IsotypicJoin
 import Zeta23Arithmetic.Research.Step4Compression.S34.JointCoverage
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M47DirectSpectral
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M48RetainedShort

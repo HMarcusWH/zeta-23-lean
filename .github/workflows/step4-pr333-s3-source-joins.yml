@@ -1,0 +1,79 @@
+name: Step 4 S3 supplemental source joins
+on:
+  push:
+    branches:
+      - research/step4-pr333-s3-direct-20261208-covariance-20261209
+    paths:
+      - .github/workflows/step4-pr333-s3-source-joins.yml
+      - verification/step4-pr333/qualify_s3_source_joins.py
+      - verification/step4-pr333/qualify_assembly.py
+      - verification/step4-pr333/test_assembly.py
+      - verification/step4-pr333/expected/S3SourceCovarianceExpected.lean
+      - Zeta23Arithmetic/Research/Step4Compression/S3/SourceMatch.lean
+      - Zeta23Arithmetic/Research/Step4Compression/S3/IndependentSupplier.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy-controls:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Check S3 cut policies in both Python modes
+        run: |
+          python3 -B verification/step4-pr333/test_assembly.py
+          python3 -O -B verification/step4-pr333/test_assembly.py
+
+  source-join:
+    needs: policy-controls
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [covariance, families]
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Stage the authenticated compact source epoch
+        run: bash verification/step4-pr333/qualify_s3_direct.sh prepare "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-source"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Compare exact source statements and reject changed receiving endpoints
+        run: python3 -B verification/step4-pr333/qualify_s3_source_joins.py "${{ matrix.group }}" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-source" "$RUNNER_TEMP/s3-supplemental"
+      - name: Preserve supplemental S3 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s3-source-join-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/s3-source
+            ${{ runner.temp }}/s3-supplemental
+            !${{ runner.temp }}/s3-supplemental/objects
+          if-no-files-found: warn

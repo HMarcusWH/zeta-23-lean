@@ -1,4 +1,4 @@
-import Zeta23Arithmetic.Research.Step4Compression.Continuation.M43IsotypicJoin
+import Zeta23Arithmetic.Research.Step4Compression.Continuation.M47CovarianceReceipt
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.M24SourceRankTransport
 import Zeta23Arithmetic.Research.Step4Compression.S3.IsotypicSpectrum
 
@@ -22,9 +22,7 @@ theorem data_projected_covariance {P : Parameters} (D : Data P) :
       U 1 = 1 ∧ (∀ s t, U (s*t) = U s * U t) ∧
       (∀ s, (U s)ᴴ * U s = 1 ∧ U s * (U s)ᴴ = 1) ∧
       ∀ s, Q s = U s * Q 1 * (U s)ᴴ := by
-  obtain ⟨e,Q,U,_,_,_,_,_,_,_,_,_,hmetric,hQ,h1,hmul,hunit,hcov,_⟩ :=
-    D.m43_actual_isotypic_candidate
-  exact ⟨e,Q,U,hmetric,hQ,h1,hmul,hunit,hcov⟩
+  exact D.m47_actual_covariance_candidate
 
 /-- Keep the physical row coordinates fixed while presenting each actual range
 by a matrix with precisely the number of source columns. -/
