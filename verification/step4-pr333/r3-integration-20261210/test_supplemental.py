@@ -33,6 +33,24 @@ class RoutingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "registry differs"):
             supplemental.validated_registry(altered, supplemental.REPO, check_files=False)
 
+    def test_selected_origins_are_bound_to_the_actual_compiler_sources(self):
+        _, record, roots = supplemental.registry(supplemental.REPO, "r3-actual-selected-endpoint-completion")
+        self.assertEqual(len(roots), 2)
+        for root in roots:
+            policy = root["dependency_policy"]
+            origins = policy["required_origins"]
+            self.assertEqual(len(origins), 32)
+            self.assertEqual(set(origins), set(policy["required_actual_inputs"]))
+            self.assertEqual(origins["HasType.prod"], "Zeta23Arithmetic.New.Core.ModuleIndex")
+        sources = record["selected_origin_source_bindings"]
+        self.assertEqual(len(sources), 25)
+        stock = {"project_source_sha256": {"project-sources/" + path: source["sha256"]
+                                           for path, source in sources.items()}}
+        supplemental.check_selected_stage_bindings(record, stock)
+        stock["project_source_sha256"]["project-sources/Zeta23Arithmetic/New/Core/ModuleIndex.lean"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "different required origin source.+ModuleIndex.lean"):
+            supplemental.check_selected_stage_bindings(record, stock)
+
     def test_requirement_cannot_be_paid_by_other_root(self):
         rows = [
             {"id": "test1", "root": "Selected.cert", "dependency_policy": {
