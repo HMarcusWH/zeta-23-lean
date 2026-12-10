@@ -1,0 +1,15 @@
+{
+  "assigned_source_commit": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "revisions": [
+    {
+      "assigned_blob": "b59f1487277b258bc1f2b930e3423056c3ede86c",
+      "blob": "a3e9a3409a29fd479a515f9165fd48e964227f3f",
+      "bytes": 4329,
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S3.SourceMatch",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S3/SourceMatch.lean",
+      "sha256": "910bac06a8d6a65105671dd0a95dbbe864d0e3666c9c7acbc9a482881121c473",
+      "source_commit": "1f3bfd3f0fda16b60a06c963c0002462a2364fa6"
+    }
+  ],
+  "schema": "S3_NARROW_SOURCE_REVISIONS_V1"
+}
