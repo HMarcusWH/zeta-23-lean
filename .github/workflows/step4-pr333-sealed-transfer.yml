@@ -1,4 +1,4 @@
-name: Transfer the sealed PR 333 successor
+name: Seal and transfer the reviewed PR 333 follow-through
 
 on:
   push:
@@ -12,36 +12,165 @@ jobs:
   import:
     if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/research/step4-pr333-sealed-transfer-20261210'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 55
+    env:
+      ORIGINAL: fcb5e2c969438028371679b9f441eeba872383f3
+      PREVIOUS: 9930b7f0acbd075434cc1aabf07018962e98061e
+      AUTHORED: 39d3132d9f85703a1aa19103911ca5ffc000351c
+      MAIN: f6471f0e2027e2aaaca1315e0768826ee01e5840
+      ORIGINAL_REF: refs/heads/research/step4-pr333-sealed-import-20261210
+      PR_REF: refs/heads/research/step4-closure-routes-20261201
+      TARGET_REF: refs/heads/research/step4-pr333-followthrough-import-20261210
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - name: Authenticate the sealed successor and transfer its exact objects
+
+      - name: Authenticate the inputs and seal the reviewed source on Linux
         shell: bash
         run: |
           set -euo pipefail
-          original=fcb5e2c969438028371679b9f441eeba872383f3
-          authored=940b401df536d043f72e344081a5e367f2e09b4e
-          sealed=9930b7f0acbd075434cc1aabf07018962e98061e
-          fixture=1f96cfd3b19e34b07c9c955f59a877a13cf4c5e6
-          prior=refs/heads/research/step4-pr333-sealed-import-20261210
-          target=refs/heads/research/step4-pr333-sealed-successor-20261210
-          bundle=transport/PR333_R3_audited_sealed_successor.bundle
-          policy=research/RHRC/integration/documentation_combined/STEP4_R3_SUCCESSOR_SCOPE.json
-          test "$(git ls-remote --refs origin "$prior" | cut -f1)" = "$original"
-          test "$(git rev-parse "$original^{tree}")" = 73903c6d38c0bdeadc2e69a5542a7f80a1a3a77e
-          test "$(wc -c < "$bundle")" -eq 686163
-          printf '%s  %s\n' 00b153573f26968d1a2319c81bf4eb15e2f1f34785a063446979f8df6e16c762 "$bundle" | sha256sum --check
-          test "$(git bundle list-heads "$bundle")" = "$sealed refs/heads/r3-audited-sealed"
+          export GIT_NO_REPLACE_OBJECTS=1
+          bundle="$GITHUB_WORKSPACE/transport/PR333_R3_followthrough_activation_authored.bundle"
+          review="$GITHUB_WORKSPACE/transport/followthrough-activation-authored-review.json"
+          stage="$RUNNER_TEMP/followthrough-stage"
+          receipts="$RUNNER_TEMP/followthrough-receipts"
+          prefix=research/RHRC/integration/documentation_combined
+          mkdir -p "$receipts"
+          ref_sha() { git ls-remote --refs origin "$1" | cut -f1; }
+          test "$(ref_sha "$ORIGINAL_REF")" = "$ORIGINAL"
+          test "$(ref_sha "$PR_REF")" = "$PREVIOUS"
+          test "$(ref_sha refs/heads/main)" = "$MAIN"
+          test -z "$(ref_sha "$TARGET_REF")"
+          test "$(git rev-parse "$ORIGINAL^{tree}")" = 73903c6d38c0bdeadc2e69a5542a7f80a1a3a77e
+          test "$(git rev-parse "$PREVIOUS^{tree}")" = f8193aa803cc8c02df0ee4e95a7151f12e59188b
+          read -ra original_parents <<< "$(git show -s --format=%P "$ORIGINAL")"
+          test "${#original_parents[@]}" -eq 17
+          test "${original_parents[0]}" = 3dc7023b9ba36c191204914470ff7b6e2a8484ba
+          test "$(wc -c < "$bundle")" -eq 250020
+          test "$(wc -c < "$review")" -eq 74960
+          printf '%s  %s\n' \
+            b0575e39d2c00932ad34cd1f8c18979c6deadc1cf8a8ffd3ad1543e57fb75212 "$bundle" \
+            e6b69c1ac8304a9b6041ec2b11b12908e1cdf4c75ab10248c6b10fcb0f19db90 "$review" | sha256sum --check
+          test "$(git bundle list-heads "$bundle")" = "$AUTHORED refs/heads/r3-followthrough-activation-authored"
           git bundle verify "$bundle"
           git bundle unbundle "$bundle"
-          test "$(git rev-parse "$sealed^{tree}")" = f8193aa803cc8c02df0ee4e95a7151f12e59188b
-          test "$(git show -s --format=%P "$sealed")" = "$authored"
-          test "$(git show -s --format=%P "$authored")" = "$original $fixture 92441c4ce47df241e1ed4d67695b23803c820868"
-          test "$(git show "$sealed:$policy" | sha256sum | cut -d' ' -f1)" = ae32a0f15e4ae6f55a0a2dba948cdd0e20e09b25dd430d21b3506873c001f232
-          git merge-base --is-ancestor "$original" "$sealed"
-          if [[ -z "$(git ls-remote --refs origin "$target")" ]]; then
-            git push origin "$sealed:$target"
-          fi
-          test "$(git ls-remote --refs origin "$target" | cut -f1)" = "$sealed"
+          test "$(git rev-parse "$AUTHORED^{tree}")" = 49bbbae21fbc4a0f05334dd48ced32aa01a115c6
+          test "$(git show -s --format=%P "$AUTHORED")" = "$ORIGINAL 1f96cfd3b19e34b07c9c955f59a877a13cf4c5e6 4623494e0e76bd83e7029578eb87752ba7153e5f"
+          git merge-base --is-ancestor "$PREVIOUS" "$AUTHORED"
+          git worktree add --detach "$stage" "$AUTHORED"
+          cd "$stage"
+          git --version
+          python3 --version
+          python3 -B -m research.RHRC.integration.documentation_combined.step4_r3_scope \
+            --repo "$stage" --authored "$AUTHORED" --reviewed "$review" --out "$receipts/seal-ordinary"
+          python3 -O -B -m research.RHRC.integration.documentation_combined.step4_r3_scope \
+            --repo "$stage" --authored "$AUTHORED" --reviewed "$review" --out "$receipts/seal-optimized"
+          for name in STEP4_R3_SUCCESSOR_SCOPE.json step4_r3_scope.py; do
+            cmp "$receipts/seal-ordinary/$name" "$receipts/seal-optimized/$name"
+            cp "$receipts/seal-ordinary/$name" "$prefix/$name"
+          done
+          git add -- "$prefix/STEP4_R3_SUCCESSOR_SCOPE.json" "$prefix/step4_r3_scope.py"
+          git -c user.name='Codex' -c user.email='codex@openai.com' -c commit.gpgsign=false \
+            commit -m 'Seal the reviewed Round 3 follow-through source'
+          sealed="$(git rev-parse HEAD)"
+          test "$(git show -s --format=%P HEAD)" = "$AUTHORED"
+          git diff-tree --no-commit-id --name-only -r "$AUTHORED" "$sealed" > "$receipts/seal-delta.txt"
+          printf '%s\n' "$prefix/STEP4_R3_SUCCESSOR_SCOPE.json" "$prefix/step4_r3_scope.py" | cmp - "$receipts/seal-delta.txt"
+          test -z "$(git status --porcelain)"
+          printf '%s\n' "$sealed" > "$receipts/sealed-head.txt"
+
+      - name: Run existing source, classification, and supplemental controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_NO_REPLACE_OBJECTS=1
+          stage="$RUNNER_TEMP/followthrough-stage"
+          receipts="$RUNNER_TEMP/followthrough-receipts"
+          driver=verification/step4-pr333/r3-integration-20261210
+          cd "$stage"
+          sealed="$(cat "$receipts/sealed-head.txt")"
+          test "$(git rev-parse HEAD)" = "$sealed"
+          for mode in ordinary optimized; do
+            options=(-B)
+            if [[ "$mode" == optimized ]]; then options=(-O -B); fi
+            python3 "${options[@]}" -m research.RHRC.integration.documentation_combined.merge_all_scope \
+              --check > "$receipts/source-$mode.json"
+            python3 "${options[@]}" -m research.RHRC.integration.documentation_combined.merge_all_scope \
+              --check-classification > "$receipts/classification-$mode.json"
+            python3 "${options[@]}" "$driver/supplemental.py" matrix \
+              --head "$sealed" --previous-head "$PREVIOUS" --out "$receipts/matrix-$mode.json"
+            for test_file in test_supplemental.py test_compact_dependency_transfer.py test_campaign_activation.py; do
+              python3 "${options[@]}" "$driver/$test_file" 2>&1 | tee "$receipts/${test_file%.py}-$mode.log"
+            done
+          done
+          for name in source classification matrix; do
+            cmp "$receipts/$name-ordinary.json" "$receipts/$name-optimized.json"
+          done
+          python3 -B - "$receipts" <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          folder = Path(sys.argv[1])
+          matrix = json.loads((folder / "matrix-ordinary.json").read_bytes())
+          if matrix["scopes"] != ["r3-s3-actual7", "r3-relative-period-support"] or matrix["proof_acceptance"] is not False:
+              raise SystemExit("Incorrect qualification activation")
+          source = json.loads((folder / "source-ordinary.json").read_bytes())
+          classification = json.loads((folder / "classification-ordinary.json").read_bytes())
+          if source["round3_original_paths"] != 171 or source["proof_acceptance"] is not False:
+              raise SystemExit("Incorrect original source population or admission flags")
+          if classification["classification"] != "PASS" or classification["terminal_claim"] != "RH_OPEN":
+              raise SystemExit("Incorrect classification result")
+          head = (folder / "sealed-head.txt").read_text().strip()
+          tree = subprocess.check_output(["git", "rev-parse", head + "^{tree}"], text=True).strip()
+          if source["checked_commit"] != head or source["checked_tree"] != tree:
+              raise SystemExit("Source receipt revision differs")
+          receipts = {
+              p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in sorted(folder.iterdir()) if p.is_file()
+          }
+          receipt = {
+              "audited_predecessor": os.environ["PREVIOUS"],
+              "authored": os.environ["AUTHORED"],
+              "original": os.environ["ORIGINAL"],
+              "sealed": head,
+              "tree": tree,
+              "source_scope": source["path_policy"],
+              "source_gates": ["ordinary", "optimized"],
+              "classification_gates": ["ordinary", "optimized"],
+              "proof_acceptance": False,
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "sha256": receipts,
+          }
+          (folder / "identity.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
+          cat "$receipts/identity.json"
+
+      - name: Retain the source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr333-followthrough-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/followthrough-receipts
+          if-no-files-found: warn
+
+      - name: Publish only to the isolated follow-through source ref
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipts="$RUNNER_TEMP/followthrough-receipts"
+          test -s "$receipts/identity.json"
+          ref_sha() { git ls-remote --refs origin "$1" | cut -f1; }
+          test "$(ref_sha "$ORIGINAL_REF")" = "$ORIGINAL"
+          test "$(ref_sha "$PR_REF")" = "$PREVIOUS"
+          test "$(ref_sha refs/heads/main)" = "$MAIN"
+          test -z "$(ref_sha "$TARGET_REF")"
+          sealed="$(cat "$receipts/sealed-head.txt")"
+          git merge-base --is-ancestor "$PREVIOUS" "$sealed"
+          git push origin "$sealed:$TARGET_REF"
+          test "$(ref_sha "$TARGET_REF")" = "$sealed"
