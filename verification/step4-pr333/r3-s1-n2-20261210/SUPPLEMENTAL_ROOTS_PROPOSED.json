@@ -87,27 +87,59 @@
       "module": "Zeta23.Step4Compression.Common.R3FiniteRecurrence",
       "source": "Zeta23/Step4Compression/Common/R3FiniteRecurrence.lean",
       "source_identity": {
-        "bytes": 2394,
-        "sha256": "58b1ab967867a1ad4bfdc716e2272ae943416dc830b24bcfa64e17c2410d646d",
-        "git_blob": "7e822c6e3482a2c6c2610505578765be1f0ef4f4"
+        "bytes": 2427,
+        "sha256": "8e5582771a7b47f3fa1331d11149fc90d83167f6fc15cd81a3f13c6f8722a5d6",
+        "git_blob": "b1e57ca273239d802e7912a6be703395f96c72ec"
       },
       "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedFinite.lean",
       "fixture_identity": {
-        "bytes": 960,
-        "sha256": "90c00090af39c3701616e479d913a04b050717fdbdb3588a9bf6e79e4e359e21",
-        "git_blob": "f51b47604be1c6c2d26e2a41962ec55aa5104f7e"
+        "bytes": 993,
+        "sha256": "363e38746cc9f41bda5622a8318efc2e43d7346188685204050132fb317b550c",
+        "git_blob": "d3a44f57c1c624d2eddf46a553dec75c002d4473"
       },
       "expected": "Verification.Step4.R3S1N2ExpectedFinite.RecurrentFiniteWeight",
       "fixture_module": "R3Expected.ExpectedFinite",
-      "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
+      "fixture_freeze_commit": "e8dd79d3932569d461af3702ed7a68986bb56a80",
       "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
-      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "status": "CANDIDATE_UNCOMPILED",
       "required_consumer_or_reduced_obligation": [
         "R3-06.04"
       ],
       "original_unit_discharge": [],
       "independent_supplier": false,
-      "proof_acceptance": false
+      "proof_acceptance": false,
+      "published_fixture_freeze_commit": "493b865809ba686abbf6ca636453c9e858267d06",
+      "qualification_status": "BLOCKED_ENVIRONMENT_REPAIRED_LITERAL_FIXTURE_TIMEOUT",
+      "original_fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
+      "fixture_repair_history": {
+        "original_fixture_identity": {
+          "bytes": 960,
+          "sha256": "90c00090af39c3701616e479d913a04b050717fdbdb3588a9bf6e79e4e359e21",
+          "git_blob": "f51b47604be1c6c2d26e2a41962ec55aa5104f7e"
+        },
+        "original_candidate_identity": {
+          "bytes": 2394,
+          "sha256": "58b1ab967867a1ad4bfdc716e2272ae943416dc830b24bcfa64e17c2410d646d",
+          "git_blob": "7e822c6e3482a2c6c2610505578765be1f0ef4f4"
+        },
+        "failed_published_source": "09c78374cd9bf625d5ffeca148b19a1571477929",
+        "diagnostics": [
+          "unknown namespace Topology",
+          "Set.indicator unavailable from imports"
+        ],
+        "repair": "Add Mathlib.Algebra.Notation.Indicator import; remove unused Topology scope. Literal proposition and candidate proof body unchanged.",
+        "local_fixture_repair": "e8dd79d3932569d461af3702ed7a68986bb56a80",
+        "local_candidate_repair": "e0e8eaa6d0ac95d3ea7035b559b540b2db23c4ff",
+        "published_fixture_repair": "493b865809ba686abbf6ca636453c9e858267d06",
+        "published_candidate_repair": "ede560a129421fe800d9b95fe133338cf7f5cf55",
+        "repaired_fixture_compile": {
+          "exit_code": 124,
+          "timeout_seconds": 180,
+          "log": "empty",
+          "object_produced": false
+        },
+        "candidate_compile": "NOT_RUN"
+      }
     },
     {
       "id": "R3-06.02",
@@ -130,14 +162,16 @@
       "fixture_module": "R3Expected.ExpectedSelection",
       "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
       "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
-      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "status": "CANDIDATE_UNCOMPILED",
       "required_consumer_or_reduced_obligation": [
         "R3-06.03",
         "R3-06.04"
       ],
       "original_unit_discharge": [],
       "independent_supplier": false,
-      "proof_acceptance": false
+      "proof_acceptance": false,
+      "published_fixture_freeze_commit": "cb5dfb94aacbe3b5c0204cd175465854938bc880",
+      "qualification_status": "BLOCKED_ENVIRONMENT_ACTUAL_S1_PREPARATION"
     },
     {
       "id": "R3-06.03",
@@ -160,7 +194,7 @@
       "fixture_module": "R3Expected.ExpectedSelection",
       "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
       "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
-      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "status": "CANDIDATE_UNCOMPILED",
       "required_consumer_or_reduced_obligation": [
         "S1.05",
         "S1.07",
@@ -169,7 +203,9 @@
       ],
       "original_unit_discharge": [],
       "independent_supplier": false,
-      "proof_acceptance": false
+      "proof_acceptance": false,
+      "published_fixture_freeze_commit": "cb5dfb94aacbe3b5c0204cd175465854938bc880",
+      "qualification_status": "BLOCKED_ENVIRONMENT_ACTUAL_S1_PREPARATION"
     },
     {
       "id": "R3-06.04",
@@ -192,7 +228,7 @@
       "fixture_module": "R3Expected.ExpectedSelection",
       "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
       "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
-      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "status": "CANDIDATE_UNCOMPILED",
       "required_consumer_or_reduced_obligation": [
         "S1.02",
         "S1.09::null-sequence",
@@ -200,7 +236,9 @@
       ],
       "original_unit_discharge": [],
       "independent_supplier": false,
-      "proof_acceptance": false
+      "proof_acceptance": false,
+      "published_fixture_freeze_commit": "cb5dfb94aacbe3b5c0204cd175465854938bc880",
+      "qualification_status": "BLOCKED_ENVIRONMENT_ACTUAL_S1_PREPARATION"
     },
     {
       "id": "R3-06.05",
@@ -223,14 +261,16 @@
       "fixture_module": "R3Expected.ExpectedSaturation",
       "fixture_freeze_commit": "a2e090ce2c8bd26dc65d272830044cad1913e87c",
       "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
-      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "status": "CANDIDATE_UNCOMPILED",
       "required_consumer_or_reduced_obligation": [
         "R3-06.06",
         "R3-05 complete-window handoff"
       ],
       "original_unit_discharge": [],
       "independent_supplier": false,
-      "proof_acceptance": false
+      "proof_acceptance": false,
+      "published_fixture_freeze_commit": "426fa7293a6aca859ed0fb27d4f87d990658a8ad",
+      "qualification_status": "BLOCKED_ENVIRONMENT_ACTUAL_S1_PREPARATION"
     },
     {
       "id": "R3-06.06",
@@ -253,14 +293,16 @@
       "fixture_module": "R3Expected.ExpectedSaturation",
       "fixture_freeze_commit": "a2e090ce2c8bd26dc65d272830044cad1913e87c",
       "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
-      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "status": "CANDIDATE_UNCOMPILED",
       "required_consumer_or_reduced_obligation": [
         "R3-06.03 obstruction",
         "R3-05 complete-window handoff"
       ],
       "original_unit_discharge": [],
       "independent_supplier": false,
-      "proof_acceptance": false
+      "proof_acceptance": false,
+      "published_fixture_freeze_commit": "426fa7293a6aca859ed0fb27d4f87d990658a8ad",
+      "qualification_status": "BLOCKED_ENVIRONMENT_ACTUAL_S1_PREPARATION"
     }
   ]
 }
