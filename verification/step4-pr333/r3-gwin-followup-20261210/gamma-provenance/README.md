@@ -101,6 +101,16 @@ change after the reviewed successor is rejected. This also rejects later
 content changes followed by reversion. Missing history objects, shallow graphs
 and Git grafts are failures. Git replacement objects are disabled.
 
+On the Round 3 composed history, the full-history view keeps two publication
+or composition commits per named path even though the path is inherited byte
+for byte from each commit's first parent. The exact policy-and-candidate list
+is `3dc7023`, `fcb5e2c`. The exact post-baseline fixture list is `832323d`,
+`3dc7023`. The validator checks the complete order, rehashes the named commits
+and trees, verifies the retained Round 3 seal ancestry, and checks both sides
+of every first-parent path edge against the original pinned bytes. An extra
+or reordered history entry still fails. The original freeze-to-baseline
+repair list and every repair's byte transition are unchanged.
+
 The source checkout may be sparse. Current committed policy and fixture bytes
 are authenticated from Git; an explicit `--fixture-root` supplies all live
 policy, fixture and candidate files for comparison. Any of those files also

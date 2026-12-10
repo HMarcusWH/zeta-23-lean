@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Stage the authenticated compact source epoch
-        run: bash verification/step4-pr333/qualify_s3_direct.sh prepare "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-source"
+        run: bash verification/step4-pr333/integration-20261209/prepare_compact.sh "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-source" "$RUNNER_TEMP/s3-historical-checkouts"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ runner.temp }}/stage
