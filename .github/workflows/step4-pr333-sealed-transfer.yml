@@ -1,4 +1,4 @@
-name: Transfer authenticated PR 333 Round 3 Git objects
+name: Transfer the sealed PR 333 successor
 
 on:
   push:
@@ -17,29 +17,31 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - name: Authenticate the bundle and transfer the sealed ancestor
+      - name: Authenticate the sealed successor and transfer its exact objects
         shell: bash
         run: |
           set -euo pipefail
-          base=9f62bf89b4e86adcdfea155c2322859bed000bdd
-          predecessor=3dc7023b9ba36c191204914470ff7b6e2a8484ba
-          sealed=fcb5e2c969438028371679b9f441eeba872383f3
-          bundle=transport/PR333_R3_committed_source.bundle
-          destination=refs/heads/research/step4-pr333-sealed-import-20261210
-          test "$(wc -c < "$bundle")" -eq 461564
-          printf '%s  %s\n' 7b318293280adb5b47b317c0759a93ce64befe556222c62c5e641b5f773fa95a "$bundle" | sha256sum --check
-          test "$(git rev-parse "$base^{tree}")" = 5065d9c3573765299fa37fc03ae72edc8f6b9a4d
-          test "$(git bundle list-heads "$bundle")" = "$sealed refs/heads/r3-committed-source"
+          original=fcb5e2c969438028371679b9f441eeba872383f3
+          authored=940b401df536d043f72e344081a5e367f2e09b4e
+          sealed=9930b7f0acbd075434cc1aabf07018962e98061e
+          fixture=1f96cfd3b19e34b07c9c955f59a877a13cf4c5e6
+          prior=refs/heads/research/step4-pr333-sealed-import-20261210
+          target=refs/heads/research/step4-pr333-sealed-successor-20261210
+          bundle=transport/PR333_R3_audited_sealed_successor.bundle
+          policy=research/RHRC/integration/documentation_combined/STEP4_R3_SUCCESSOR_SCOPE.json
+          test "$(git ls-remote --refs origin "$prior" | cut -f1)" = "$original"
+          test "$(git rev-parse "$original^{tree}")" = 73903c6d38c0bdeadc2e69a5542a7f80a1a3a77e
+          test "$(wc -c < "$bundle")" -eq 686163
+          printf '%s  %s\n' 00b153573f26968d1a2319c81bf4eb15e2f1f34785a063446979f8df6e16c762 "$bundle" | sha256sum --check
+          test "$(git bundle list-heads "$bundle")" = "$sealed refs/heads/r3-audited-sealed"
           git bundle verify "$bundle"
           git bundle unbundle "$bundle"
-          test "$(git rev-parse "$sealed^{tree}")" = 73903c6d38c0bdeadc2e69a5542a7f80a1a3a77e
-          test "$(git rev-parse "$sealed^1")" = "$predecessor"
-          test "$(git show -s --format=%P "$sealed" | wc -w)" -eq 17
-          test "$(git diff --name-only "$predecessor" "$sealed" | wc -l)" -eq 171
-          git merge-base --is-ancestor 82c516d17d5cb4c5f27787761d86d1ab9b8d7c35 95054745f3f510d528bde777fab0f15ddb7103bc
-          git merge-base --is-ancestor 880e0f7027a5b9404e715c8a3359d185e610c841 44b852c0def81f357ecfa586d483370e92616cde
-          current=$(git ls-remote --refs origin "$destination")
-          if [[ -z "$current" ]]; then
-            git push origin "$sealed:$destination"
+          test "$(git rev-parse "$sealed^{tree}")" = f8193aa803cc8c02df0ee4e95a7151f12e59188b
+          test "$(git show -s --format=%P "$sealed")" = "$authored"
+          test "$(git show -s --format=%P "$authored")" = "$original $fixture 92441c4ce47df241e1ed4d67695b23803c820868"
+          test "$(git show "$sealed:$policy" | sha256sum | cut -d' ' -f1)" = ae32a0f15e4ae6f55a0a2dba948cdd0e20e09b25dd430d21b3506873c001f232
+          git merge-base --is-ancestor "$original" "$sealed"
+          if [[ -z "$(git ls-remote --refs origin "$target")" ]]; then
+            git push origin "$sealed:$target"
           fi
-          test "$(git ls-remote --refs origin "$destination" | cut -f1)" = "$sealed"
+          test "$(git ls-remote --refs origin "$target" | cut -f1)" = "$sealed"
