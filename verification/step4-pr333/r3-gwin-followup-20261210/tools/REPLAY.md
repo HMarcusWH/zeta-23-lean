@@ -42,6 +42,21 @@ check, an independent dependency rebuild, an independent repeat, an arithmetic
 supplier admission, or acceptance of an original campaign unit. The output
 records these distinctions explicitly.
 
+Generated comparison consumers and controls use the tested module-aware header:
+`module`, separate `public import Lean` and `meta import Lean`, paired
+`public import M` and `import all M` for each directly imported candidate or
+fixture module, and `public section`. The comparison and literal proposition
+bodies remain byte-identical; `wrapper-headers.json` records both header forms
+and their body digests. The combined spelling `public import all M` is invalid,
+and `public meta import Lean` alone does not provide the ordinary declarations
+required by the unchanged comparator.
+
+This header transformation is limited to newly generated consumers and controls.
+`Step4Closure.lean` and its full-body closure driver remain in the original legacy
+import mode. Public-only imports can expose theorem types as axiom-shaped data;
+they do not supply a full four-channel proof closure. The later official named
+export continues to load private proof data and is checked separately.
+
 ## Inputs and specification
 
 The source and central checker repositories may be different checkouts. Both
@@ -166,14 +181,33 @@ python3 "$replay_tools/fresh_export_replay.py" \
   --dependency-bindings "$replay_cache_bindings" \
   --dependency-path "$replay_cache/.lake/build/lib/lean" \
   --dependency-path "$replay_cache/.lake/packages/batteries/.lake/build/lib/lean" \
+  --closure-memory-mb 4096 \
   --stage "$replay_stage" \
   --out "$replay_evidence/pass-a"
 ```
 
+The displayed 4096 MB closure profile is the one that completed the actual
+character-bound four-channel audit. Choose and record the appropriate explicit
+profile for a different root; the CLI default remains 2048 MB.
+
 `--cache-tool` can override the default sibling `narrow_cache.py` path. Its digest
-must still match the reviewed specification and is recorded. The per-command timeout defaults to 600 seconds. Lean runs
-with one thread and a 2048 MB memory limit. Progress is printed every 30 seconds
-while a command is running; a timeout cannot count as a successful negative.
+must still match the reviewed specification and is recorded. The per-command
+timeout defaults to 600 seconds. Ordinary Lean compilations use one thread and a
+2048 MB memory limit. `--closure-memory-mb` controls only the legacy full-body
+closure compilation and defaults to the existing 2048 MB profile. A larger value
+is an explicit operator choice, recorded in inputs and command arguments; the
+script never automatically escalates it. An explicitly selected 3072 MB legacy
+closure attempt in the character lane also failed with `memory_exception`.
+That larger limit did not establish a closure pass; this setting remains a
+resource choice, separate from the proof checks. A later explicitly selected
+4096 MB closure-only replay from retained source-bound objects succeeded in
+25.598 seconds, with peak RSS 3,162,120 KiB. Its 18,460-declaration graph passed
+all four channel checks (SHA-256
+`9e968367df340014180350aa22cdb2273297ea960a341636ec72ec3276ec9eba`).
+That result is a continuation from retained objects, not a fresh source repeat
+or an independent dependency rebuild.
+Progress is printed every 30 seconds while a command is running; a timeout cannot
+count as a successful negative.
 
 ## Ownership, repetitions, and retained evidence
 

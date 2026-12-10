@@ -122,6 +122,42 @@ def literal_proposition(text, declaration):
     return matches[0].strip()
 
 
+def module_wrapper(source, private_imports):
+    """Change only a generated wrapper header; preserve central/literal body bytes."""
+    match = re.match(r"\A(?:import [A-Za-z0-9_.]+\n)+", source)
+    require(match is not None, "unexpected generated wrapper import header")
+    old_header, body = source[:match.end()], source[match.end():]
+    imported = re.findall(r"(?m)^import ([A-Za-z0-9_.]+)$", old_header)
+    new_header = "module\n\n"
+    for module in imported:
+        new_header += "public import " + module + "\n"
+        if module == "Lean":
+            new_header += "meta import Lean\n"
+        if module in private_imports:
+            new_header += "import all " + module + "\n"
+    new_header += "\npublic section\n"
+    result = new_header + body
+    binding = {
+        "generated_legacy_source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+        "module_source_sha256": hashlib.sha256(result.encode()).hexdigest(),
+        "checker_and_literal_body_sha256": hashlib.sha256(body.encode()).hexdigest(),
+        "old_header": old_header, "new_header": new_header, "body_byte_preserved": True,
+        "direct_import_all_only": [m for m in imported if m in private_imports],
+        "full_closure_profile_changed": False,
+    }
+    return result, binding
+
+
+def checked_cache_inputs(tool, bindings, spec):
+    result = {}
+    for key, path in (("cache_tool_sha256", tool), ("dependency_bindings_sha256", bindings)):
+        require(re.fullmatch(r"[0-9a-f]{64}", spec.get(key, "")) is not None,
+                "missing reviewed cache identity: " + key)
+        result[key] = sha(path)
+        require(result[key] == spec[key], "cache input differs from reviewed specification: " + key)
+    return result
+
+
 def export_inventory(path, required_theorems, allowed_axioms):
     """Inventory only: the unchanged Lean checker validates expression semantics."""
     names, expressions, found, axioms = {0: ""}, set(), {}, []
@@ -267,6 +303,7 @@ def replay(args):
     objects.mkdir()
     save(out / "deleted-owned-objects.json", deleted)
     generated = {}
+    wrapper_headers = {}
 
     def write(module, data):
         path = stage / module_path(module)
@@ -274,6 +311,11 @@ def replay(args):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data if isinstance(data, bytes) else data.encode())
         generated[path.relative_to(stage).as_posix()] = {"sha256": sha(path), "bytes": path.stat().st_size}
+
+    def write_wrapper(module, text):
+        rewritten, binding = module_wrapper(text, set(modules) | {fixture["module"]})
+        wrapper_headers[module_path(module).as_posix()] = binding
+        write(module, rewritten)
 
     write(fixture["module"], fixture_data)
     source_bindings = {fixture["path"]: fixture_bound}
@@ -295,10 +337,10 @@ def replay(args):
         literal = literal_proposition(fixture_data.decode(), row["expected"])
         consumer += "\ntheorem " + row["receiver"] + " :\n  " + literal + " :=\n  @" + row["root"] + "\n"
         receivers.append({**row, "literal_proposition": literal, "fixture_sha256": fixture["sha256"]})
-    write("ReplayExact", consumer)
+    write_wrapper("ReplayExact", consumer)
     controls = probes.control_sources(checks)
     for name, (text, _) in controls.items():
-        write("ReplayControl" + name, text)
+        write_wrapper("ReplayControl" + name, text)
     negatives = spec.get("negative_controls", [])
     require(len({r["name"] for r in negatives}) == len(negatives), "duplicate domain negative control")
     for row in negatives:
@@ -308,7 +350,7 @@ def replay(args):
         text += checks.BINDER_HELPER + "\nnoncomputable section\n" + opening
         expected = "ReplayNegative." + row["name"]
         text += "def " + expected + " : Prop :=\n" + row["proposition"] + "\n"
-        write("ReplayReject" + row["name"], text + checks.exact_probe(row["root"], expected))
+        write_wrapper("ReplayReject" + row["name"], text + checks.exact_probe(row["root"], expected))
     write("Step4Closure", (central / VERIFY / "Step4Closure.lean").read_bytes())
     graph = stage / "closure-current.jsonl"
     if graph.exists():
@@ -325,6 +367,7 @@ def replay(args):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(stage / relative, target)
     save(out / "receiving-terms.json", receivers)
+    save(out / "wrapper-headers.json", wrapper_headers)
     state = {"status": "RUNNING", "roots": root_pairs, "commands": [],
              "alternate_checker": "NOT_RUN", "independent_dependency_rebuild": "NOT_RUN",
              "independent_repeat": "NOT_RUN", "original_unit_acceptance": False,
@@ -371,7 +414,8 @@ def replay(args):
         path = module_path(module)
         target = objects / path.with_suffix(".olean")
         target.parent.mkdir(parents=True, exist_ok=True)
-        argv = [runtime / "bin/lean", "-j1", "-M2048", "--profile"]
+        memory_mb = args.closure_memory_mb if module == "ReplayClosure" else 2048
+        argv = [runtime / "bin/lean", "-j1", "-M" + str(memory_mb), "--profile"]
         if module == "ReplayClosure":
             argv.append("--tstack=400000")
         argv += ["--root=" + str(stage), "-o", target, "-i", target.with_suffix(".ilean"), path]
@@ -395,18 +439,15 @@ def replay(args):
             require(all(p.resolve().is_relative_to(args.dependency_root.resolve()) for p in args.dependency_path),
                     "dependency search directory is outside authenticated root")
             tool = args.cache_tool.resolve()
-            require(re.fullmatch(r"[0-9a-f]{64}", spec.get("cache_tool_sha256", "")) is not None
-                    and sha(tool) == spec["cache_tool_sha256"], "cache verifier differs from reviewed specification")
-            require(re.fullmatch(r"[0-9a-f]{64}", spec.get("dependency_bindings_sha256", "")) is not None
-                    and sha(args.dependency_bindings) == spec["dependency_bindings_sha256"],
-                    "dependency binding manifest differs from reviewed specification")
+            cache_checked = checked_cache_inputs(tool, args.dependency_bindings, spec)
             text = command("dependency-byte-recheck", [sys.executable, tool, "verify", "--bindings",
                 args.dependency_bindings.resolve(), "--destination", args.dependency_root.resolve()])
             checked = json.loads(text)
             require(checked["status"] == "CACHE_BINDINGS_REVALIDATED"
                     and checked["objects"] == receipt["object_count"], "dependency byte recheck incomplete")
             dependencies.update(receipt_sha256=sha(args.dependency_receipt),
-                bindings_sha256=sha(args.dependency_bindings), cache_tool_sha256=sha(tool),
+                bindings_sha256=cache_checked["dependency_bindings_sha256"],
+                cache_tool_sha256=cache_checked["cache_tool_sha256"],
                 root=str(args.dependency_root.resolve()), object_count=checked["objects"])
             shutil.copyfile(args.dependency_receipt, out / "dependency-receipt.json")
             shutil.copyfile(args.dependency_bindings, out / "dependency-bindings.jsonl.gz")
@@ -418,7 +459,9 @@ def replay(args):
         inputs = {"source": source_id, "central": central_id, "spec_sha256": owner["spec_sha256"],
                   "driver_sha256": owner["driver_sha256"], "fixture": fixture, "source_bindings": source_bindings,
                   "generated_sources": generated, "central_helpers": helpers, "runtime": auth,
-                  "dependencies": dependencies, "lean_path": env["LEAN_PATH"], "stage": str(stage)}
+                  "dependencies": dependencies, "lean_path": env["LEAN_PATH"], "stage": str(stage),
+                  "wrapper_headers": wrapper_headers, "ordinary_compile_memory_mb": 2048,
+                  "legacy_closure_compile_memory_mb": args.closure_memory_mb}
         save(out / "inputs.json", inputs)
         version = command("compiler-version", [runtime / "bin/lean", "--version"])
         require("4.35.0" in version and LEAN_GITHASH in version, "compiler epoch differs")
@@ -477,8 +520,11 @@ def main():
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--cache-tool", type=Path, default=Path(__file__).with_name("narrow_cache.py"))
     parser.add_argument("--timeout", type=int, default=600, help="per command timeout in seconds")
+    parser.add_argument("--closure-memory-mb", type=int, default=2048,
+                        help="memory limit for the legacy full-body closure compiler only; no automatic escalation")
     args = parser.parse_args()
     require(args.timeout > 0, "timeout must be positive")
+    require(args.closure_memory_mb > 0, "closure memory limit must be positive")
     replay(args)
 
 
