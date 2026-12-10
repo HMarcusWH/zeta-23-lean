@@ -25,6 +25,7 @@ RELATIVE_PERIOD_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuatio
 SELECTED_ENDPOINT_SCHEMA = "STEP4_R3_SELECTED_ENDPOINT_COMPLETION_ROOTS_V1"
 SELECTED_ORIGIN_LOCK = HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_REQUIRED_ORIGINS.json"
 SELECTED_ORIGIN_LOCK_SHA256 = "a31af90988257ae615e775ceeb533f3366a204efce3f99d34944ace24608456e"
+S4_DISCOUNTED_TERMINAL_SCHEMA = "STEP4_R3_S4_DISCOUNTED_TERMINAL_ROOTS_V1"
 CENTRAL = {
     "STEP4_R3_CENTRAL_COMPLETION_ROOTS_V1": (
         HERE.parent / "r3-central-completion-20261210/CENTRAL_COMPLETION_ROOTS.json",
@@ -38,6 +39,9 @@ CENTRAL = {
         HERE.parent / "r3-relative-period-20261210/RELATIVE_PERIOD_ROOTS.json",
         "c9da4c72302f7be3e8314d4aaa01fd5a94d9fd414ba08ebc0c3e0cccfc76011d", 3,
         ("r3-relative-period-support",)),
+    S4_DISCOUNTED_TERMINAL_SCHEMA: (
+        HERE.parent / "r3-s4-whole-source-terminal-20261210/ROOTS.json",
+        "3225600d1d2e822633883ef97517d95924244303fa6c80f00ce5081ee6e12c76", 6, ("r3-s4-whole-source-terminal",)),
     "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1": (
         HERE.parent / "r3-s4-discounted-completion-20261210/ROOTS.json",
         "01a3a87713fd3c3695a6756ddf0adfa6c555648c57ce55ebe85e0ed4a37a06da", 1,
@@ -205,8 +209,10 @@ def central_registry(schema, repo, *, check_files=True):
             probes.validate_binding(repo, item["path"], item["sha256"], item["blob"])
         if schema == RELATIVE_PERIOD_SCHEMA:
             authenticate_relative_period_freeze(record, repo)
-        if schema == "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1":
-            row, = roots
+        if schema in ("STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1", S4_DISCOUNTED_TERMINAL_SCHEMA):
+            row = roots[0]
+            probes.require(all((root["source"], root["fixture"]) == (row["source"], row["fixture"])
+                               for root in roots), "discounted S4 source and fixture census differs")
             freeze = record["fixture_freeze"]
 
             def git(*args):
