@@ -12,6 +12,15 @@ open Zeta23.OPICATerminal.Weighted
 
 namespace R3S2FollowupExpected
 
+def EntireLBoundaryTailExplicit : Prop :=
+  ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (N : ℕ), 5 ≤ N →
+    (∑' ρ : {z : ℂ // 0 < z.re ∧ z.re < 1},
+      if ρ.1.re = (7 : ℝ) / 8 ∧ (N : ℝ) ≤ |ρ.1.im|
+        then (analyticOrderNatAt (entireL χ) ρ.1 : ℝ) / ‖ρ.1 * (1 - ρ.1)‖
+        else 0) ≤
+      2 / (Real.log ((19 : ℝ) / 13) * ((N : ℝ) - 1)) *
+        (Real.log (24 * (q : ℝ) * ((N : ℝ) + 5)) + 1)
+
 def SignedBoundaryTailExplicit : Prop :=
   ∀ (d : Nat.Primes) (N : ℕ), 5 ≤ N →
     (∑' ρ : {z : ℂ // 0 < z.re ∧ z.re < 1},
