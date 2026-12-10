@@ -1,0 +1,45 @@
+name: Transfer authenticated PR 333 Round 3 Git objects
+
+on:
+  push:
+    branches: [research/step4-pr333-sealed-transfer-20261210]
+    paths: [.github/workflows/step4-pr333-sealed-transfer.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/research/step4-pr333-sealed-transfer-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Authenticate the bundle and transfer the sealed ancestor
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=9f62bf89b4e86adcdfea155c2322859bed000bdd
+          predecessor=3dc7023b9ba36c191204914470ff7b6e2a8484ba
+          sealed=fcb5e2c969438028371679b9f441eeba872383f3
+          bundle=transport/PR333_R3_committed_source.bundle
+          destination=refs/heads/research/step4-pr333-sealed-import-20261210
+          test "$(wc -c < "$bundle")" -eq 461564
+          printf '%s  %s\n' 7b318293280adb5b47b317c0759a93ce64befe556222c62c5e641b5f773fa95a "$bundle" | sha256sum --check
+          test "$(git rev-parse "$base^{tree}")" = 5065d9c3573765299fa37fc03ae72edc8f6b9a4d
+          test "$(git bundle list-heads "$bundle")" = "$sealed refs/heads/r3-committed-source"
+          git bundle verify "$bundle"
+          git bundle unbundle "$bundle"
+          test "$(git rev-parse "$sealed^{tree}")" = 73903c6d38c0bdeadc2e69a5542a7f80a1a3a77e
+          test "$(git rev-parse "$sealed^1")" = "$predecessor"
+          test "$(git show -s --format=%P "$sealed" | wc -w)" -eq 17
+          test "$(git diff --name-only "$predecessor" "$sealed" | wc -l)" -eq 171
+          git merge-base --is-ancestor 82c516d17d5cb4c5f27787761d86d1ab9b8d7c35 95054745f3f510d528bde777fab0f15ddb7103bc
+          git merge-base --is-ancestor 880e0f7027a5b9404e715c8a3359d185e610c841 44b852c0def81f357ecfa586d483370e92616cde
+          current=$(git ls-remote --refs origin "$destination")
+          if [[ -z "$current" ]]; then
+            git push origin "$sealed:$destination"
+          fi
+          test "$(git ls-remote --refs origin "$destination" | cut -f1)" = "$sealed"
