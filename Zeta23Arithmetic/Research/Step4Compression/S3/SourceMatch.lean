@@ -8,7 +8,7 @@ Poincaré ranges. Both the projection and the repeated eigenvalues use the
 coordinates of the same certificate. -/
 noncomputable section
 open Matrix Module Finset LinearMap
-open scoped Matrix ComplexOrder BigOperators InnerProductSpace
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace Fint
 namespace Zeta23Arithmetic.Research.Step4Compression.S3
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 open Zeta23Arithmetic.Research.Step4Compression.S34
@@ -28,11 +28,12 @@ theorem data_projected_covariance {P : Parameters} (D : Data P) :
 /-- Keep the physical row coordinates fixed while presenting each actual range
 by a matrix with precisely the number of source columns. -/
 private theorem rectangular_range_in_coordinates {C W : Type*}
-    [AddCommGroup C] [Module ℂ C] [FiniteDimensional ℂ C] [AddCommGroup W] [Module ℂ W]
+    [AddCommMonoid C] [Module ℂ C] [Module.Finite ℂ C] [AddCommMonoid W] [Module ℂ W]
     {n : ℕ} (e : W ≃ₗ[ℂ] (Fin n → ℂ)) (A : C →ₗ[ℂ] W) :
     ∃ T : Matrix (Fin n) (Fin (finrank ℂ C)) ℂ,
       LinearMap.range T.mulVecLin = A.range.map e.toLinearMap := by
   classical
+  letI : AddCommGroup C := Module.addCommMonoidToAddCommGroup ℂ
   let p := (Module.finBasis ℂ C).equivFun
   let L := e.toLinearMap ∘ₗ A ∘ₗ p.symm.toLinearMap
   refine ⟨LinearMap.toMatrix' L, ?_⟩
@@ -67,7 +68,8 @@ theorem spectral_coverage_of_isotypic {P : Parameters} (D : Data P)
   letI : AddCommGroup D.ramifiedColumns := Module.addCommMonoidToAddCommGroup ℂ
   let A (s : D.G) : ↥D.Column →ₗ[ℂ] ↥D.rows :=
     D.goodProjTranslate s ∘ₗ D.poincare ∘ₗ D.ramifyingOp .univ
-  choose T hT using fun s => rectangular_range_in_coordinates e (A s)
+  choose T hT using fun s => rectangular_range_in_coordinates
+    (C := ↥D.Column) (W := ↥D.rows) e (A s)
   have hR (s : D.G) : LinearMap.range (T s).mulVecLin =
       (D.projectedPoincare s).range.map e.toLinearMap := by
     rw [m24_actual_ramified_range D s]

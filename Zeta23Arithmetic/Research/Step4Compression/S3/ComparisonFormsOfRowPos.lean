@@ -16,8 +16,9 @@ seal Subgroup.one levelSpace weylGauge
 attribute [local simp] apply_eq_evalForm map_classSum levelOf_le_Kf classSum
 
 theorem s3_exists_comparison_forms_of_row_pos {P : Parameters} {D : Data P}
-    (j : D.LiftIndex) (hrow : 0 < D.rowDim) : ∃ (γ : _ → ℂ) (A : Tables j →ₗ[ℂ] D.goodForms _) (gl : ∀ _, _
-    →ₗ[ℂ] _), (∀ ϑ, γ ϑ ≠ 0 ∧ ‖γ ϑ / γ 1‖ ^ 2 = Data.heckeValueProd j ϑ / Data.heckeValueProd j 1) ∧
+    (j : D.LiftIndex) (hrow : 0 < D.rowDim) :
+    ∃ (γ : D.Twist → ℂ) (A : Tables j →ₗ[ℂ] D.goodForms (D.spaceW j))
+      (gl : ∀ ϑ : D.Twist, Tables j →ₗ[ℂ] (D.auxPair ϑ j).FormV), (∀ ϑ, γ ϑ ≠ 0 ∧ ‖γ ϑ / γ 1‖ ^ 2 = Data.heckeValueProd j ϑ / Data.heckeValueProd j 1) ∧
   (∀ ϑ : D.Twist, (D.goodLift ϑ j).adjoint ∘ₗ gl ϑ = γ ϑ • A) ∧ Function.Surjective A ∧ (∀ (ϑ :
   D.Twist) y, AuxPair.IsTested _ D.e₀ (D.goodLift ϑ j).rangeᗮ (gl ϑ (A.adjoint y))) ∧
   (∀ ϑ ζ l [Fact l.Prime] (φ : PadicPlace l), l.Coprime ϑ.levelNorm → (∀ a, weylGauge (ι :=

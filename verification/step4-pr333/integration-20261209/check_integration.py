@@ -136,6 +136,7 @@ def validate_routes(inputs, routes, contracts_raw, candidates_raw, real_raw):
 # The historical accepted postimages must still be authenticated at this head.
 LATER_REPAIR_HEAD = "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4"
 LATER_REPAIRS = {
+    "Zeta23Arithmetic/Research/Step4Compression/S3/SourceMatch.lean": ("b59f1487277b258bc1f2b930e3423056c3ede86c", "a3e9a3409a29fd479a515f9165fd48e964227f3f"),
     "Zeta23Arithmetic/Research/Step4Compression/Continuation/M43ActualBlocks.lean": ("81d76d67a130ea2116fd312397ee4d3c64d507ba", "b82b07aabe3967c9cb45dd84cb27614fe4e363ca"),
     "verification/step4-pr333/replay_successor.py": ("da54fef1692523b33f26acb23d1d71b9a67c7492", "db41964eb64d947e78a639194f8174366a6f2df0"),
     "verification/step4-pr333/test_replay_checks.py": ("7e58deeedd8065ca66c8ff1334cb3453809ac3a9", "3882cfdf4d6d0e16fbe515f51723cfbe9c0124e1"),

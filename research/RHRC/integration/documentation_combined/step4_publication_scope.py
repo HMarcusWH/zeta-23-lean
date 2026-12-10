@@ -15,14 +15,14 @@ from ..opica_composition.canonical import load_bytes, require
 
 BASE = "a8f2c5930e79a26657fffeabb6833f68ba0d917b"
 BASE_TREE = "9d20fb60fd48d0645dce3ba6ea985081c782ae8e"
-STEP = "df62cc09188ec9a0b04d4cc53d1f7d69a524853f"
-STEP_TREE = "7d6cc0e0f99cbe416f309539ac1a89f524a6c0fe"
+STEP = "b50822eb701f14bb19d1b0c0b46f949050722543"
+STEP_TREE = "f3ecba7972b366c05d115a1b2f3c4f53ba756754"
 PUBLICATION = "f6471f0e2027e2aaaca1315e0768826ee01e5840"
 PUBLICATION_TREE = "89aef9e06243f00bd8c904f26c28a6906a3539d9"
 SELF = "research/RHRC/integration/documentation_combined/step4_publication_scope.py"
 POLICY = "research/RHRC/integration/documentation_combined/STEP4_PUBLICATION_SCOPE.json"
 SCHEMA = "RHRC_STEP4_PUBLICATION_COMPOSITION_V1"
-POLICY_SHA256 = "1cd5bfe74af89c84134903c73409a6f902db3b8f55d74aa28cf0139932f2cb62"
+POLICY_SHA256 = "0fedbc40fbc5256a070c62a745700766bc6915f34c0e8b21be5da207637d7ea3"
 REGULAR = ("100644", "blob")
 CONFLICTS = {"research/RHRC/graph/FILE_CLASSES.json", "research/RHRC/integration/documentation_combined/merge_all_scope.py"}
 # Unmodified historical research note from add0b3ba7f7ce403087a9acc635128abfe8cbfcd.
