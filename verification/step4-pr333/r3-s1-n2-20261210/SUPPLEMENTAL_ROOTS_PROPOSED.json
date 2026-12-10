@@ -1,0 +1,266 @@
+{
+  "schema": "STEP4_R3_S1_N2_SUPPLEMENTAL_PROPOSAL_V1",
+  "status": "PROPOSED_CENTRAL_REGISTRATION_REQUIRED",
+  "owner": "R3-06 S1-N2",
+  "assignment_base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "root_count": 6,
+  "original_contract_units": 186,
+  "owned_original_units": 15,
+  "original_expected_files": 136,
+  "original_registries": 5,
+  "changes_existing_registry": false,
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "compiler": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope_policy": {
+    "s1-r3-finite": {
+      "execution_class": "COMPACT_GENERIC",
+      "required_roots": [
+        "R3-06.01"
+      ],
+      "allowed_project_dependencies": []
+    },
+    "s1-r3-population": {
+      "execution_class": "COMPACT_ACTUAL_ARITHMETIC",
+      "required_roots": [
+        "R3-06.02",
+        "R3-06.03",
+        "R3-06.04"
+      ],
+      "required_actual_inputs": [
+        "Zeta23.Step4Compression.Weighted.S1.eventually_energy_gt_of_not_good"
+      ],
+      "forbidden_exact_additions": [
+        "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
+        "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
+        "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
+        "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
+        "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
+        "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
+        "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal"
+      ],
+      "forbidden_origins": [
+        "Zeta23.RHReference.*"
+      ]
+    },
+    "s1-r3-saturation": {
+      "execution_class": "COMPACT_ACTUAL_ARITHMETIC",
+      "required_roots": [
+        "R3-06.05",
+        "R3-06.06"
+      ],
+      "required_actual_inputs": [
+        "Zeta23.Step4Compression.Weighted.S1.R2CharacterEnergyObstruction.not_good_of_untwisted_zero",
+        "Zeta23.Step4Compression.Weighted.S2.weightedResidue_ne_zero_of_untwisted_zero",
+        "Deduction.landau_window",
+        "Zeta23.Step4Compression.Weighted.S1.bad_count_power_saving"
+      ],
+      "forbidden_exact_additions": [
+        "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
+        "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
+        "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
+        "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
+        "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
+        "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
+        "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal"
+      ],
+      "forbidden_origins": [
+        "Zeta23.RHReference.*"
+      ]
+    }
+  },
+  "central_registration_note": "The existing R2 generator deliberately requires exactly 61 roots and 15 scopes. This separate proposal is not passed through that validator by changing its gate. Reuse its consumer/comparator and closure machinery after central reviewed registration; any separate source-byte check has its own narrower disposition.",
+  "roots": [
+    {
+      "id": "R3-06.01",
+      "scope": "s1-r3-finite",
+      "root": "Zeta23.Step4Compression.Common.recurrent_finite_weight_le_static_weight",
+      "module": "Zeta23.Step4Compression.Common.R3FiniteRecurrence",
+      "source": "Zeta23/Step4Compression/Common/R3FiniteRecurrence.lean",
+      "source_identity": {
+        "bytes": 2394,
+        "sha256": "58b1ab967867a1ad4bfdc716e2272ae943416dc830b24bcfa64e17c2410d646d",
+        "git_blob": "7e822c6e3482a2c6c2610505578765be1f0ef4f4"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedFinite.lean",
+      "fixture_identity": {
+        "bytes": 960,
+        "sha256": "90c00090af39c3701616e479d913a04b050717fdbdb3588a9bf6e79e4e359e21",
+        "git_blob": "f51b47604be1c6c2d26e2a41962ec55aa5104f7e"
+      },
+      "expected": "Verification.Step4.R3S1N2ExpectedFinite.RecurrentFiniteWeight",
+      "fixture_module": "R3Expected.ExpectedFinite",
+      "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
+      "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
+      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "required_consumer_or_reduced_obligation": [
+        "R3-06.04"
+      ],
+      "original_unit_discharge": [],
+      "independent_supplier": false,
+      "proof_acceptance": false
+    },
+    {
+      "id": "R3-06.02",
+      "scope": "s1-r3-population",
+      "root": "Zeta23.Step4Compression.Weighted.S1.eventually_energyGoodSnapshot_subset_good",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R3NormalizedPopulation",
+      "source": "Zeta23/Step4Compression/Weighted/S1/R3NormalizedPopulation.lean",
+      "source_identity": {
+        "bytes": 7415,
+        "sha256": "161b1b82be7bce7fe31218a60aa38c6c21d66a5b7080c66bf1a301dac72bfe09",
+        "git_blob": "53c38233707197f0648c3e48aa2133a19ff4489a"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedSelection.lean",
+      "fixture_identity": {
+        "bytes": 2115,
+        "sha256": "62925fffe64746351ec489caee5822aad2e4b852979881b5afa71d1a1686ee64",
+        "git_blob": "fb8ca25f4264e0ec7a4ff5e939e8c5b244593964"
+      },
+      "expected": "Verification.Step4.R3S1N2ExpectedSelection.EventualFiniteGoodInclusion",
+      "fixture_module": "R3Expected.ExpectedSelection",
+      "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
+      "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
+      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "required_consumer_or_reduced_obligation": [
+        "R3-06.03",
+        "R3-06.04"
+      ],
+      "original_unit_discharge": [],
+      "independent_supplier": false,
+      "proof_acceptance": false
+    },
+    {
+      "id": "R3-06.03",
+      "scope": "s1-r3-population",
+      "root": "Zeta23.Step4Compression.Weighted.S1.countRich_good_of_recurrent_finite_counts",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R3NormalizedPopulation",
+      "source": "Zeta23/Step4Compression/Weighted/S1/R3NormalizedPopulation.lean",
+      "source_identity": {
+        "bytes": 7415,
+        "sha256": "161b1b82be7bce7fe31218a60aa38c6c21d66a5b7080c66bf1a301dac72bfe09",
+        "git_blob": "53c38233707197f0648c3e48aa2133a19ff4489a"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedSelection.lean",
+      "fixture_identity": {
+        "bytes": 2115,
+        "sha256": "62925fffe64746351ec489caee5822aad2e4b852979881b5afa71d1a1686ee64",
+        "git_blob": "fb8ca25f4264e0ec7a4ff5e939e8c5b244593964"
+      },
+      "expected": "Verification.Step4.R3S1N2ExpectedSelection.CountRichFromRecurrentFiniteCounts",
+      "fixture_module": "R3Expected.ExpectedSelection",
+      "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
+      "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
+      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "required_consumer_or_reduced_obligation": [
+        "S1.05",
+        "S1.07",
+        "S1.09::null-sequence",
+        "I333.S1.SELECTED.TARGET"
+      ],
+      "original_unit_discharge": [],
+      "independent_supplier": false,
+      "proof_acceptance": false
+    },
+    {
+      "id": "R3-06.04",
+      "scope": "s1-r3-population",
+      "root": "Zeta23.Step4Compression.Weighted.S1.massInf_good_of_recurrent_finite_deficits",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R3NormalizedPopulation",
+      "source": "Zeta23/Step4Compression/Weighted/S1/R3NormalizedPopulation.lean",
+      "source_identity": {
+        "bytes": 7415,
+        "sha256": "161b1b82be7bce7fe31218a60aa38c6c21d66a5b7080c66bf1a301dac72bfe09",
+        "git_blob": "53c38233707197f0648c3e48aa2133a19ff4489a"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedSelection.lean",
+      "fixture_identity": {
+        "bytes": 2115,
+        "sha256": "62925fffe64746351ec489caee5822aad2e4b852979881b5afa71d1a1686ee64",
+        "git_blob": "fb8ca25f4264e0ec7a4ff5e939e8c5b244593964"
+      },
+      "expected": "Verification.Step4.R3S1N2ExpectedSelection.MassInfFromRecurrentFiniteDeficits",
+      "fixture_module": "R3Expected.ExpectedSelection",
+      "fixture_freeze_commit": "9511b12fe34525938ea9df53b7d79d594a8b9138",
+      "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
+      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "required_consumer_or_reduced_obligation": [
+        "S1.02",
+        "S1.09::null-sequence",
+        "I333.S1.SELECTED.TARGET"
+      ],
+      "original_unit_discharge": [],
+      "independent_supplier": false,
+      "proof_acceptance": false
+    },
+    {
+      "id": "R3-06.05",
+      "scope": "s1-r3-saturation",
+      "root": "Zeta23.Step4Compression.Weighted.S1.R3SnapshotSaturation.finite_cutoff_saturation_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R3SnapshotSaturation",
+      "source": "Zeta23/Step4Compression/Weighted/S1/R3SnapshotSaturation.lean",
+      "source_identity": {
+        "bytes": 5398,
+        "sha256": "319f7c94e9ce9c901d1d88ddb09a564edf7500d9c5271464273c435d47a39d80",
+        "git_blob": "dc7771afb5427596cb1095562e6e7ac434814fce"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedSaturation.lean",
+      "fixture_identity": {
+        "bytes": 1991,
+        "sha256": "98f1f69ea51d092d6a6d7867fb0ad5f6299a509d9123dce9a2485adb99e52b9b",
+        "git_blob": "e969847ddb723983960345c75faf6f8d15dad4b1"
+      },
+      "expected": "Verification.Step4.R3S1N2Expected.FiniteCutoffSaturation",
+      "fixture_module": "R3Expected.ExpectedSaturation",
+      "fixture_freeze_commit": "a2e090ce2c8bd26dc65d272830044cad1913e87c",
+      "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
+      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "required_consumer_or_reduced_obligation": [
+        "R3-06.06",
+        "R3-05 complete-window handoff"
+      ],
+      "original_unit_discharge": [],
+      "independent_supplier": false,
+      "proof_acceptance": false
+    },
+    {
+      "id": "R3-06.06",
+      "scope": "s1-r3-saturation",
+      "root": "Zeta23.Step4Compression.Weighted.S1.R3SnapshotSaturation.snapshot_good_power_saving_of_untwisted_zero",
+      "module": "Zeta23.Step4Compression.Weighted.S1.R3SnapshotSaturation",
+      "source": "Zeta23/Step4Compression/Weighted/S1/R3SnapshotSaturation.lean",
+      "source_identity": {
+        "bytes": 5398,
+        "sha256": "319f7c94e9ce9c901d1d88ddb09a564edf7500d9c5271464273c435d47a39d80",
+        "git_blob": "dc7771afb5427596cb1095562e6e7ac434814fce"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-20261210/ExpectedSaturation.lean",
+      "fixture_identity": {
+        "bytes": 1991,
+        "sha256": "98f1f69ea51d092d6a6d7867fb0ad5f6299a509d9123dce9a2485adb99e52b9b",
+        "git_blob": "e969847ddb723983960345c75faf6f8d15dad4b1"
+      },
+      "expected": "Verification.Step4.R3S1N2Expected.SnapshotGoodPowerSaving",
+      "fixture_module": "R3Expected.ExpectedSaturation",
+      "fixture_freeze_commit": "a2e090ce2c8bd26dc65d272830044cad1913e87c",
+      "fixture_provenance": "Authored during this research and committed before corresponding candidate source; not a historical pre-investigation specification.",
+      "status": "CANDIDATE_UNCOMPILED_AT_MAP_AUTHORING",
+      "required_consumer_or_reduced_obligation": [
+        "R3-06.03 obstruction",
+        "R3-05 complete-window handoff"
+      ],
+      "original_unit_discharge": [],
+      "independent_supplier": false,
+      "proof_acceptance": false
+    }
+  ]
+}
