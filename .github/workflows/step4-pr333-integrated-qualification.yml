@@ -125,7 +125,15 @@ jobs:
               python3 -B "$root/geometry/qualify.py" stock --scope "$QUALIFICATION_SCOPE" --repo . --head "$SOURCE_SHA" --stage "$stage" --source-receipt "$source_receipt" --out "$out"
               python3 -B "$root/geometry/qualify.py" alternate --repo . --head "$SOURCE_SHA" --stage "$stage" --stock "$out" --out "$RUNNER_TEMP/alternate"
               ;;
-            s1|s1-original|s2|s2-original|gwin|gwin-original|family003-receiver|family003)
+            gwin-original)
+              python3 -B "$root/analytic/compatibility/apply.py" "$stage" "$source_receipt" "$RUNNER_TEMP/weighted-compatibility"
+              source_receipt="$RUNNER_TEMP/weighted-compatibility/source-effective.json"
+              adopted=verification/step4-pr333/r3-integration-20261210/gwin_original.py
+              python3 -B "$adopted" stock --stage "$stage" --out "$out" --source-receipt "$source_receipt"
+              python3 -B "$adopted" closure --stage "$stage" --out "$out"
+              python3 -B "$adopted" alternate --stage "$stage" --out "$out"
+              ;;
+            s1|s1-original|s2|s2-original|gwin|family003-receiver|family003)
               python3 -B "$root/analytic/compatibility/apply.py" "$stage" "$source_receipt" "$RUNNER_TEMP/weighted-compatibility"
               source_receipt="$RUNNER_TEMP/weighted-compatibility/source-effective.json"
               python3 -B "$root/analytic/qualify.py" stock "$QUALIFICATION_SCOPE" "$stage" "$out" --source-receipt "$source_receipt"
