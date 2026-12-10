@@ -68,7 +68,7 @@ Consequently, for every finite T>=0 one may choose **one** allowed prime d such
 that `TwistsAvoid d (7/8) T` and
 
 \[
-A_d<\frac1{20}<1.
+A_d<\frac{49}{1000}<\frac1{20}<1.
 \tag{4}
 \]
 
@@ -78,6 +78,22 @@ residue estimate on paper, derived from identified theorems; it is not an
 assumed small-budget input. A numerical value for the selected prime has not
 been certified. In particular, no finite-height avoidance certificate for the
 illustrative prime 9239 is claimed.
+
+In fact, the same paper proof gives the stronger actual estimate
+
+\[
+\sum_{7/8\le\Re\rho<1}|r_d(\rho)|<49/1000.
+\tag{4a}
+\]
+
+The Jensen disks below cover the entire horizontal width from7/8 to1;
+their maximum distance from the center occurs at the left endpoint. Both
+the finite untwisted certificate and the selected twisted avoidance apply
+to that whole rectangle. Thus every estimate below also bounds the total
+absolute grouped residue mass in this open right strip. The point rho=1
+is excluded. The new Lean tail candidate states only the boundary version;
+the strip strengthening is a paper corollary. No control of the growing
+factors x^(Re rho-7/8) is inferred from this unweighted mass bound.
 
 **Formal boundary.** Montgomery's quantitative density theorem and the finite
 zero-verification certificate are not proved or imported as axioms in the
@@ -442,13 +458,53 @@ condition as an abstract arithmetic restriction, but after(3) they provide no
 additional exclusion for the actual untwisted family. In particular, they
 cannot be used to manufacture a contradiction or remove hNV.
 
-## 6. Why this does not supply all-height avoidance near1/2
+## 6. A stronger near-half density route, and the remaining all-height gap
 
 For a prime-dependent avoidance height d^a, the general density estimate needs
 (2+a)*3(1-sigma)/(2-sigma)<1 to leave a sublinear number of bad primes. Some
-a>0 is possible only for sigma>4/5. This general-family route therefore does
-not approach1/2. A stronger quadratic-family estimate would have to be proved
-for the exact twisted family before changing that conclusion.
+a>0 is possible only for sigma>4/5. This particular general-family estimate
+therefore does not approach1/2.
+
+The companion `UNIFORM_TWIST_DENSITY.md` supplies a different paper argument
+for the exact fixed complex-character twist family. It adapts the arbitrary
+complex coefficient bounds and upper fourth-moment proof of Heath-Brown,
+then the arbitrary-family detector of Corrigan--Zhao. For each fixed primitive
+xi of conductor f and primitive quadratic eta of conductor q comparable to Q,
+coprime to f, it derives
+
+\[
+\sum_\eta N(\beta,T,\xi\eta)
+\ll_{\xi,\beta,\varepsilon}
+(QT)^\varepsilon(Q^3T^4)^{(1-\beta)/(2-\beta)}.
+\]
+
+Consequently, cofinally many allowed primes avoid the actual twist family
+through height d^a whenever
+
+\[
+\tfrac12<\beta<1,\qquad
+0<a<\frac{2\beta-1}{4(1-\beta)}.
+\]
+
+The constants are not asserted uniform as beta approaches1/2. The paper
+retains xi(n), including xi(l^2), inside the arbitrary complex coefficients;
+it does not quote a pure-quadratic theorem as though its statement already
+covered complex base characters. Neither nonvanishing nor the desired S2
+conclusion enters this derivation.
+
+With inner Jensen radius17/20 and the same outer radius19/20, the explicit
+tail extends uniformly to every fixed beta>1/2, replacing log(19/13) by
+log(19/17). The same published finite certificate and one selected prime then
+give actual signed boundary mass less than1/10, with zero finite contribution
+below5000 and an explicit same-prime infinite tail. The full derivation and
+the precise beta versus7/8 finite-avoidance distinction appear in the companion
+note. This is additional arithmetic progress on paper; no new formal
+qualification is assigned from it. The stronger7/8 constant49/1000 above
+continues to use only the separately checked classical Montgomery route.
+The wider disks also cover every site with beta<=Re rho<1, so the companion
+note proves the same1/10 bound for the entire actual signed residue mass in
+that strip, not only its boundary. This remains an unweighted coefficient
+estimate and does not remove any nonzero residue from the strip.
 
 More fundamentally, a small weighted high-zero tail at7/8 is enough only
 because hNV removes all exponents above that endpoint. At beta<7/8, an
@@ -461,8 +517,9 @@ to zero at large height.
 Thus(11) cannot be interpreted as exact all-height avoidance or cancellation.
 Using the desired full S2 supplier to deduce fixed-modulus nonvanishing and
 then feeding that nonvanishing into the selection argument would be circular.
-The restricted endpoint has been advanced; the original all-beta S2.04 and
-its independent nonvanishing-strength obligations remain open.
+The restricted endpoint has been advanced, and polynomial-height avoidance
+now reaches each fixed exponent above1/2 on paper. The original all-beta
+S2.04 and its independent nonvanishing-strength obligations remain open.
 
 ## 7. Exact external references and formal inputs still missing
 
