@@ -24,6 +24,8 @@ DONORS = {
 # Exact post-composition repair, preserving the original R2 manifest and donors.
 # SourceMatch failed in run 48405046095, job 148664870934.
 SUCCESSOR_REPAIR_PAIRS = {
+    "Zeta23Arithmetic/Research/Step4Compression/S3/ComparisonFormsOfRowPos.lean":
+        ("6e56c0ded0c99bba47bef4fe429ef691234f3b5b", "56c1e28f36beed5138eecccd4524f1b6cddde167"),
     "Zeta23Arithmetic/Research/Step4Compression/S3/SourceMatch.lean":
         ("b59f1487277b258bc1f2b930e3423056c3ede86c", "a3e9a3409a29fd479a515f9165fd48e964227f3f"),
     "verification/step4-pr333/integration-20261209/check_integration.py":
