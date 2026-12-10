@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -23,6 +24,7 @@ RELATIVE_PERIOD_FIXTURE = "verification/step4-pr333/expected/RelativePeriodCompl
 RELATIVE_PERIOD_FIXTURE_BLOB = "c24fabe6797aba61199cf25fc00b22930e9ee404"
 RELATIVE_PERIOD_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean"
 SELECTED_ENDPOINT_SCHEMA = "STEP4_R3_SELECTED_ENDPOINT_COMPLETION_ROOTS_V1"
+ALTERNATIVE_GWIN_SCHEMA = "STEP4_R3_ALTERNATIVE_GWIN_ROOTS_V1"
 SELECTED_ORIGIN_LOCK = HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_REQUIRED_ORIGINS.json"
 SELECTED_ORIGIN_LOCK_SHA256 = "a31af90988257ae615e775ceeb533f3366a204efce3f99d34944ace24608456e"
 CENTRAL = {
@@ -42,6 +44,10 @@ CENTRAL = {
         HERE.parent / "r3-s4-discounted-completion-20261210/ROOTS.json",
         "01a3a87713fd3c3695a6756ddf0adfa6c555648c57ce55ebe85e0ed4a37a06da", 1,
         ("r3-s4-discounted-completion",)),
+    ALTERNATIVE_GWIN_SCHEMA: (
+        HERE.parent / "r3-gwin-alternative-20261210/ROOTS.json",
+        "5cdddbff6d6acfd0a1d36bf5b8667d511264e7275c47e7752f12031d349a643b", 3,
+        ("r3-08-alternative-gwin-prime-power",)),
 }
 ACTIVATION = HERE / "ROUND3_ACTIVE_SCOPES.json"
 ACTIVATION_SCHEMA = "STEP4_R3_SUPPLEMENTAL_CAMPAIGN_V1"
@@ -117,6 +123,52 @@ def authenticate_relative_period_freeze(record, repo):
                    and not git("ls-tree", freeze, "--", RELATIVE_PERIOD_SOURCE)
                    and git("show", freeze + ":" + RELATIVE_PERIOD_FIXTURE) == (repo / RELATIVE_PERIOD_FIXTURE).read_bytes(),
                    "relative-period fixture did not precede the exact source")
+
+
+def authenticate_alternative_gwin_source(record, repo):
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", repo, *args],
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+
+    freeze, donor = record["fixture_freeze"], record["checked_donor_commit"]
+    rows = record["roots"]
+    fixture_paths = {row["fixture"] for row in rows} | {record["fixture_provenance_path"]}
+    paths = record["allowed_project_source_paths"]
+    modules = [path.removesuffix(".lean").replace("/", ".") for path in paths]
+    git("merge-base", "--is-ancestor", donor, "HEAD")
+    probes.require(git("rev-parse", freeze + "^").decode().strip() == record["original_assignment_base"]
+                   and git("rev-parse", donor + "^").decode().strip() == freeze
+                   and git("rev-parse", donor + "^{tree}").decode().strip() == record["checked_donor_tree"]
+                   and set(git("diff-tree", "--no-commit-id", "--name-status", "-r", freeze)
+                           .decode().splitlines()) == {"A\t" + path for path in fixture_paths}
+                   and not git("ls-tree", freeze, "--", *(row["source"] for row in rows)),
+                   "alternative GWIN original donor tree or independent freeze differs")
+    files = record["donor_source_bindings"]
+    probes.require(set(files) == fixture_paths | set(paths) | {record["original_proposal_path"]},
+                   "alternative GWIN donor binding census differs")
+    source = {}
+    for path, binding in files.items():
+        source[path] = probes.validate_binding(repo, path, binding["sha256"], binding["blob"])
+        for revision in ([freeze, donor, "HEAD"] if path in fixture_paths else [donor, "HEAD"]):
+            probes.require(git("rev-parse", revision + ":" + path).decode().strip() == binding["blob"],
+                           "alternative GWIN history differs at " + path)
+    proposal = json.loads(source[record["original_proposal_path"]])
+    original_roots = [(row["id"], row["root"], row["expected"]) for row in proposal["roots"]]
+    required = set().union(*(row["dependency_policy"]["required_actual_inputs"] for row in rows))
+    canonical_ids = {row["id"] for row in json.loads(REGISTRY.read_bytes())["roots"]}
+    probes.require(proposal["schema"] == "PROPOSED_R3_GWIN_ROOTS_V1"
+                   and proposal["fixture_freeze"] == freeze and proposal["allowed_project_modules"] == modules
+                   and proposal["proposal_only"] is True and proposal["independent_supplier_admitted"] is False
+                   and record["independent_supplier_admitted"] is False
+                   and original_roots == [(row["archived_proposal_id"], row["root"], row["expected"])
+                                         for row in rows]
+                   and not canonical_ids.intersection(row["id"] for row in rows)
+                   and all(row["source"] == proposal["candidate_module"].replace(".", "/") + ".lean"
+                           and row["fixture_module"] == proposal["fixture_module"]
+                           and row["dependency_policy"]["allowed_project_modules"] == modules for row in rows)
+                   and set(proposal["required_actual_inputs"]) <= required,
+                   "alternative GWIN archived policy or effective comparison IDs differ")
 
 
 def authenticate_selected_origins(record, repo, catalog_digest, *, check_files):
@@ -205,6 +257,8 @@ def central_registry(schema, repo, *, check_files=True):
             probes.validate_binding(repo, item["path"], item["sha256"], item["blob"])
         if schema == RELATIVE_PERIOD_SCHEMA:
             authenticate_relative_period_freeze(record, repo)
+        if schema == ALTERNATIVE_GWIN_SCHEMA:
+            authenticate_alternative_gwin_source(record, repo)
         if schema == "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1":
             row, = roots
             freeze = record["fixture_freeze"]
@@ -308,6 +362,7 @@ def per_root_policy(q, graph, rows):
         if policy.get("use_existing_analytic_exclusions"):
             forbidden |= q.checks.FORBIDDEN
         forbidden_origins = set(policy.get("forbidden_origins", []))
+        allowed_project_modules = policy.get("allowed_project_modules")
         required = set(policy.get("required_actual_inputs", []))
         origins = policy.get("required_origins", {})
         seen, pending = set(), [row["root"]]
@@ -318,6 +373,9 @@ def per_root_policy(q, graph, rows):
             origin, dependencies = nodes[current]
             probes.require(current not in forbidden and origin not in forbidden_origins,
                            f"{row['id']} reaches forbidden declaration or origin: {current} ({origin})")
+            if allowed_project_modules is not None:
+                probes.require(origin.split(".", 1)[0] in q.STANDARD or origin in allowed_project_modules,
+                               f"{row['id']} has unregistered project origin: {current} ({origin})")
             if current in origins:
                 probes.require(origin == origins[current], f"{row['id']} has wrong origin: {current}")
             seen.add(current)
@@ -329,6 +387,8 @@ def per_root_policy(q, graph, rows):
             "checked_origins": origins, "forbidden_inputs": sorted(forbidden),
             "forbidden_origins": sorted(forbidden_origins),
         }
+        if allowed_project_modules is not None:
+            results[row["id"]]["allowed_project_modules"] = allowed_project_modules
     return results
 
 
@@ -353,6 +413,11 @@ def verify_policy(q, args, evidence, *, stage=None):
     if record["schema"] == SELECTED_ENDPOINT_SCHEMA:
         check_selected_stage_bindings(record, stock)
         result["exact_selected_origin_lock_sha256"] = SELECTED_ORIGIN_LOCK_SHA256
+    if record["schema"] == ALTERNATIVE_GWIN_SCHEMA:
+        for path in record["allowed_project_source_paths"]:
+            probes.require(stock["project_source_sha256"].get("project-sources/" + path)
+                           == record["donor_source_bindings"][path]["sha256"],
+                           "alternative GWIN proof used a different required origin source: " + path)
     return result
 
 
