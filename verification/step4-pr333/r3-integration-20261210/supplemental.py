@@ -23,6 +23,7 @@ RELATIVE_PERIOD_FIXTURE = "verification/step4-pr333/expected/RelativePeriodCompl
 RELATIVE_PERIOD_FIXTURE_BLOB = "c24fabe6797aba61199cf25fc00b22930e9ee404"
 RELATIVE_PERIOD_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean"
 SELECTED_ENDPOINT_SCHEMA = "STEP4_R3_SELECTED_ENDPOINT_COMPLETION_ROOTS_V1"
+SELECTED_TERMINAL_SCHEMA = "STEP4_R3_SELECTED_ENDPOINT_TERMINAL_ROOTS_V1"
 SELECTED_ORIGIN_LOCK = HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_REQUIRED_ORIGINS.json"
 SELECTED_ORIGIN_LOCK_SHA256 = "a31af90988257ae615e775ceeb533f3366a204efce3f99d34944ace24608456e"
 CENTRAL = {
@@ -34,6 +35,10 @@ CENTRAL = {
         HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_ENDPOINT_COMPLETION_ROOTS.json",
         "3a34a6a3d543a650ce60714210751aaa37f47eaac7222ced268a53fbfb10d5f5", 2,
         ("r3-actual-selected-endpoint-completion",)),
+    SELECTED_TERMINAL_SCHEMA: (
+        HERE.parent / "r3-selected-endpoint-terminal-20261210/ROOTS.json",
+        "063a731da762041211e0b24b9962465ac6d7aa0eb3516ce15abf05d01121a00f", 1,
+        ("r3-actual-selected-endpoint-terminal",)),
     RELATIVE_PERIOD_SCHEMA: (
         HERE.parent / "r3-relative-period-20261210/RELATIVE_PERIOD_ROOTS.json",
         "c9da4c72302f7be3e8314d4aaa01fd5a94d9fd414ba08ebc0c3e0cccfc76011d", 3,
@@ -164,6 +169,38 @@ def authenticate_selected_origins(record, repo, catalog_digest, *, check_files):
     record["selected_origin_source_bindings"] = sources
 
 
+def authenticate_selected_terminal_origins(record, repo, *, check_files):
+    _, completion = central_registry(SELECTED_ENDPOINT_SCHEMA, repo, check_files=check_files)
+    aggregate, = (r for r in completion["roots"] if r["id"] == "R3-SELECTED-COMPLETION.02")
+    terminal, = record["roots"]
+    policy = terminal["dependency_policy"]
+    base = aggregate["dependency_policy"]
+    added = policy["required_origins"]
+    inherited = base["required_origins"]
+    sources = dict(completion["selected_origin_source_bindings"])
+    added_sources = record["terminal_origin_sources"]
+    probes.require(record["inherited_origin_root"] == aggregate["id"] and aggregate["root"] in added
+                   and len(added) == 12 and len(inherited) == 32 and not added.keys() & inherited.keys()
+                   and set(added) == set(policy["required_actual_inputs"])
+                   and set(added_sources) == {m.replace(".", "/") + ".lean" for m in added.values()},
+                   "selected terminal origin policy differs from the original aggregate route")
+    for path, binding in added_sources.items():
+        probes.require(sources.setdefault(path, binding) == binding,
+                       "selected terminal changed a retained origin source: " + path)
+        if check_files:
+            data = probes.validate_binding(repo, path, binding["sha256"], binding["blob"])
+            committed = subprocess.check_output(["git", "--no-replace-objects", "-C", repo, "show", "HEAD:" + path])
+            probes.require(data == committed, "selected terminal origin source differs from HEAD: " + path)
+    policy["required_origins"] = inherited | added
+    policy["required_actual_inputs"] = sorted(policy["required_origins"])
+    for field in ("forbidden_exact_additions", "forbidden_origins"):
+        policy[field] = sorted(set(base[field]) | set(policy[field]))
+    probes.require(not set(policy["forbidden_exact_additions"]) & policy["required_origins"].keys()
+                   and not set(policy["forbidden_origins"]) & set(policy["required_origins"].values()),
+                   "selected terminal has a required and forbidden origin input")
+    record["selected_origin_source_bindings"] = sources
+
+
 def central_registry(schema, repo, *, check_files=True):
     path, digest, count, scope_names = CENTRAL[schema]
     raw = path.read_bytes()
@@ -205,7 +242,7 @@ def central_registry(schema, repo, *, check_files=True):
             probes.validate_binding(repo, item["path"], item["sha256"], item["blob"])
         if schema == RELATIVE_PERIOD_SCHEMA:
             authenticate_relative_period_freeze(record, repo)
-        if schema == "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1":
+        if schema in {"STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1", SELECTED_TERMINAL_SCHEMA}:
             row, = roots
             freeze = record["fixture_freeze"]
 
@@ -217,9 +254,12 @@ def central_registry(schema, repo, *, check_files=True):
                 git("diff-tree", "--no-commit-id", "--name-status", "-r", freeze).decode().splitlines()
                 == ["A\t" + row["fixture"]] and not git("ls-tree", freeze, "--", row["source"])
                 and git("rev-parse", freeze + ":" + row["fixture"]).decode().strip() == row["fixture_blob"],
-                "discounted S4 fixture was not frozen before candidate integration")
+                ("selected terminal" if schema == SELECTED_TERMINAL_SCHEMA else "discounted S4")
+                + " fixture was not frozen before candidate integration")
     if schema == SELECTED_ENDPOINT_SCHEMA:
         authenticate_selected_origins(record, repo, digest, check_files=check_files)
+    if schema == SELECTED_TERMINAL_SCHEMA:
+        authenticate_selected_terminal_origins(record, repo, check_files=check_files)
     return path, record
 
 
@@ -332,7 +372,68 @@ def per_root_policy(q, graph, rows):
     return results
 
 
-def verify_policy(q, args, evidence, *, stage=None):
+def selected_terminal_guard(repo, terminal):
+    from types import SimpleNamespace
+
+    direct = load("r3_selected_terminal_endpoint_checker", S3 / "direct4_qualify.py")
+    _, original, _ = direct.load_tools(repo)
+    module = terminal["module"]
+    probes.require(module.endswith("SelectedEndpointTerminal"), "wrong selected terminal audit module")
+    return direct, direct.endpoint_cut_source(SimpleNamespace(
+        __file__=original.__file__, S3=module.removesuffix("Terminal"), TERMINAL=terminal["root"]))
+
+
+def selected_terminal_endpoint_cut(q, args, evidence, stock, terminal, *, execute):
+    direct, guard_source = selected_terminal_guard(args.repo, terminal)
+    core = Path("Zeta23/OPICANativeTerminal/AuditCore.lean")
+    core_source = args.repo / core
+    probes.require(core_source.read_bytes()
+                   == q.git(args.repo, "--no-replace-objects", "show", stock["head"] + ":" + core.as_posix())
+                   == q.git(args.repo, "--no-replace-objects", "show", direct.narrow.BASE + ":" + core.as_posix()),
+                   "selected terminal needs the original committed endpoint audit core")
+    receipt = evidence / "selected-terminal-endpoint-cut.json"
+    guard = evidence / "SelectedEndpointCut.lean"
+    objects = Path("selected-terminal-audit-objects")
+    core_object = objects / core.with_suffix(".olean")
+    stage = Path(stock["stage"])
+    retained = None if execute else json.loads(receipt.read_bytes())
+    origin = evidence if execute else Path(retained["executed_evidence_path"])
+    original_repo = args.repo if execute else Path(retained["executed_repo_path"])
+    commands = {
+        "selected-terminal-audit-core": q.lean(origin / objects, "--root=" + str(original_repo),
+                                               "-o", origin / core_object, original_repo / core),
+        "selected-terminal-rh-endpoint-cut": q.lean(origin / objects, "--tstack=400000", origin / guard.name),
+    }
+    if execute:
+        probes.require(stage == args.stage, "selected terminal audit stage differs from the stock stage")
+        (evidence / core_object).parent.mkdir(parents=True, exist_ok=False)
+        with guard.open("xb") as stream:
+            stream.write(guard_source.encode())
+        runner = q.Commands(stage, evidence)
+        for tag, argv in commands.items():
+            runner.run(tag, argv)
+    probes.require(guard.read_bytes() == guard_source.encode(), "selected terminal endpoint guard source changed")
+    hashes = {tag: q.sha(evidence / (tag + ".command.json")) for tag in commands}
+    for tag, argv in commands.items():
+        command, log = direct.verify_command(q, evidence, tag, hashes[tag], argv)
+        probes.require(command["cwd"] == str(stage), "selected terminal audit used the wrong stage")
+        if tag == "selected-terminal-rh-endpoint-cut":
+            probes.require(log.count("S3_RH_ENDPOINT_CUT_PASS") == 1, "selected terminal endpoint cut incomplete")
+    result = {
+        "schema": "PR333_R3_SELECTED_TERMINAL_ENDPOINT_CUT_V1", "head": stock["head"], "tree": stock["tree"],
+        "root": terminal["root"], "proof_acceptance": False,
+        "executed_evidence_path": str(origin), "executed_repo_path": str(original_repo),
+        "audit_core_source_sha256": q.sha(core_source), "guard_source_sha256": q.sha(guard),
+        "audit_core_object_sha256": q.sha(evidence / core_object), "commands": hashes,
+    }
+    if execute:
+        q.save(receipt, result)
+    else:
+        probes.require(result == retained, "selected terminal endpoint cut receipt changed")
+    return q.sha(receipt)
+
+
+def verify_policy(q, args, evidence, *, stage=None, execute_endpoint=False):
     stock, record, rows = q.verify_closure(args.repo, args.head, args.scope, evidence, stage)
     from compact_dependency_rebuild import NAME, verify_reuse
     directory = evidence / "dependency-rebuild"
@@ -350,9 +451,13 @@ def verify_policy(q, args, evidence, *, stage=None):
         "closure_sha256": q.sha(evidence / "closure.json"),
         "roots": per_root_policy(q, graph, rows), "proof_acceptance": False,
     }
-    if record["schema"] == SELECTED_ENDPOINT_SCHEMA:
+    if record["schema"] in {SELECTED_ENDPOINT_SCHEMA, SELECTED_TERMINAL_SCHEMA}:
         check_selected_stage_bindings(record, stock)
         result["exact_selected_origin_lock_sha256"] = SELECTED_ORIGIN_LOCK_SHA256
+    if record["schema"] == SELECTED_TERMINAL_SCHEMA:
+        terminal, = rows
+        result["exact_selected_terminal_endpoint_cut_sha256"] = selected_terminal_endpoint_cut(
+            q, args, evidence, stock, terminal, execute=execute_endpoint)
     return result
 
 
@@ -552,7 +657,8 @@ def run_phase(args):
     elif args.phase == "closure":
         probes.require(args.stage is not None, "closure stage required")
         q.closure(args)
-        q.save(args.out / "r3-per-root-closure.json", verify_policy(q, args, args.out, stage=args.stage))
+        q.save(args.out / "r3-per-root-closure.json", verify_policy(
+            q, args, args.out, stage=args.stage, execute_endpoint=True))
     elif args.phase == "fresh":
         probes.require(args.stage is not None, "fresh kernel stage required")
         fresh_replay(q, args, args.out, execute=True)

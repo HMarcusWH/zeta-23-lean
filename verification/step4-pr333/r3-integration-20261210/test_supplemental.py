@@ -51,6 +51,35 @@ class RoutingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different required origin source.+ModuleIndex.lean"):
             supplemental.check_selected_stage_bindings(record, stock)
 
+    def test_selected_terminal_inherits_strict_completion_and_binds_selector(self):
+        repo = supplemental.REPO
+        _, _, completion = supplemental.registry(repo, "r3-actual-selected-endpoint-completion")
+        _, record, (terminal,) = supplemental.registry(repo, "r3-actual-selected-endpoint-terminal")
+        aggregate, = (r for r in completion if r["id"] == "R3-SELECTED-COMPLETION.02")
+        base, policy = aggregate["dependency_policy"], terminal["dependency_policy"]
+        self.assertEqual(len(policy["required_origins"]), 44)
+        self.assertEqual({name: policy["required_origins"][name] for name in base["required_origins"]},
+                         base["required_origins"])
+        self.assertLessEqual(set(base["forbidden_exact_additions"]), set(policy["forbidden_exact_additions"]))
+        self.assertIn("Data.IsMarked.hasType_prod_markOperator_pow", policy["forbidden_exact_additions"])
+        self.assertIn("Zeta23Arithmetic.Research.Step4Compression.Common.retained_selector",
+                      policy["forbidden_exact_additions"])
+        self.assertIn(aggregate["root"], policy["required_actual_inputs"])
+        self.assertFalse(terminal["proof_acceptance"])
+        _, guard = supplemental.selected_terminal_guard(repo, terminal)
+        self.assertTrue(guard.startswith("import " + terminal["module"] + "\n"))
+        self.assertIn("let target := `" + terminal["root"], guard)
+        self.assertIn("Meta.isDefEq c.type stock", guard)
+        self.assertIn("pre-existing unconditional RH used via", guard)
+        sources = record["selected_origin_source_bindings"]
+        stock = {"project_source_sha256": {"project-sources/" + path: source["sha256"]
+                                           for path, source in sources.items()}}
+        supplemental.check_selected_stage_bindings(record, stock)
+        selector = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean"
+        stock["project_source_sha256"]["project-sources/" + selector] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "different required origin source.+M51M50Handoff.lean"):
+            supplemental.check_selected_stage_bindings(record, stock)
+
     def test_requirement_cannot_be_paid_by_other_root(self):
         rows = [
             {"id": "test1", "root": "Selected.cert", "dependency_policy": {
