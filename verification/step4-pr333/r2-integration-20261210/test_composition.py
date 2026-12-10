@@ -84,12 +84,25 @@ class CompositionControls(unittest.TestCase):
         before["protected.lean"] = old
         current = {p: new for p in self.m["integration_edited_paths"]}
         current["protected.lean"] = old
+        for path, (prior, repaired) in c.SUCCESSOR_REPAIR_PAIRS.items():
+            before[path] = ("100644", "blob", prior)
+            current[path] = ("100644", "blob", repaired)
         for p in [r["path"] for r in self.m["paths"]] + self.m["integration_added_paths"]:
             current[p] = new
         return before, current
 
     def test_exact_delta(self):
         c.validate_delta(self.m, *self.delta_fixture())
+
+    def test_exact_successor_repair_rejects_reversion_and_substitution(self):
+        for path in c.SUCCESSOR_REPAIR_PAIRS:
+            before, current = self.delta_fixture()
+            current[path] = ("100644", "blob", "3" * 40)
+            with self.assertRaisesRegex(ValueError, "successor repair blob"):
+                c.validate_delta(self.m, before, current)
+            current[path] = before[path]
+            with self.assertRaisesRegex(ValueError, "existing-source edit"):
+                c.validate_delta(self.m, before, current)
 
     def test_prior_source_mutation_rejected(self):
         before, current = self.delta_fixture()

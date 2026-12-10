@@ -21,6 +21,14 @@ DONORS = {
     "R2-07": ("f0139079794441e5a5df73794e0dde5a50ae238b", 8, 10),
     "R2-08": ("4e630d40a2e04853333edddf08c04ae3e0e036f3", 3, 2),
 }
+# Exact post-composition repair, preserving the original R2 manifest and donors.
+# SourceMatch failed in run 48405046095, job 148664870934.
+SUCCESSOR_REPAIR_PAIRS = {
+    "Zeta23Arithmetic/Research/Step4Compression/S3/SourceMatch.lean":
+        ("b59f1487277b258bc1f2b930e3423056c3ede86c", "a3e9a3409a29fd479a515f9165fd48e964227f3f"),
+    "verification/step4-pr333/integration-20261209/check_integration.py":
+        ("237dee90916a3fb5597ad8b8613b6807480b54da", "488c795d2799de184fb3328597287f5acfd1c780"),
+}
 METADATA_PATH = "verification/step4-pr333/r2-s34plus-20261209/finite_controls.js"
 METADATA_PAIR = ("6585ee1482d76cf6a96f9355f07f3861ab9307ca",
                  "4c46ee88d4f1f0e85f3b89124479ba8ebd6b0158")
@@ -121,7 +129,12 @@ def validate_delta(m, before, current):
     expected = {r["path"] for r in m["paths"]} | set(m["integration_added_paths"])
     require(added == expected, "composed addition inventory differs")
     changed = {p for p in before if before[p] != current[p]}
-    require(changed == set(m["integration_edited_paths"]), "unreviewed existing-source edit")
+    require(changed == set(m["integration_edited_paths"]) | set(SUCCESSOR_REPAIR_PAIRS),
+            "unreviewed existing-source edit or missing exact successor repair")
+    for path, (old, new) in SUCCESSOR_REPAIR_PAIRS.items():
+        require(before[path] == ("100644", "blob", old) and
+                current[path] == ("100644", "blob", new),
+                "successor repair blob differs: " + path)
     require(all(current[p][:2] == ("100644", "blob") for p in added | changed),
             "composition contains nonregular source")
 
