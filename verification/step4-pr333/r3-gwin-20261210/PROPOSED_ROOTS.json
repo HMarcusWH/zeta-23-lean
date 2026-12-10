@@ -1,0 +1,88 @@
+{
+  "schema": "R3_GWIN_PROPOSED_SUPPLEMENTAL_ROOTS_V1",
+  "status": "PROPOSED_FOR_CENTRAL_REVIEW",
+  "owner": "R3-08 GWIN",
+  "base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "source": "Zeta23/Step4Compression/Analytic/GWIN/ResidueClassPrimePower.lean",
+  "source_sha256": "50e252bd31e1079a6ae70ce3d5fe04e191f1f5e09d75b9ef0aabeb090b45d8dd",
+  "source_git_blob": "04ed23bba4941b7521b8eb62fcc6b3a91b0bb834",
+  "source_bytes": 4400,
+  "new_theorem_candidates": 4,
+  "mathematical_contributions": 1,
+  "original_unit_count_unchanged": 186,
+  "original_gwin_units_unchanged": 7,
+  "r2_roots_not_recounted": [
+    "R2-08.01",
+    "R2-08.02"
+  ],
+  "roots": [
+    {
+      "id": "R3-08.01",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_eq_sum_nonprime",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "expected": "R3GWINExpected.correctionIdentity",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "scope": "gwin-residue-prime-power",
+      "requires": []
+    },
+    {
+      "id": "R3-08.02",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_nonneg",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "expected": "R3GWINExpected.correctionNonnegative",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "scope": "gwin-residue-prime-power",
+      "requires": []
+    },
+    {
+      "id": "R3-08.03",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_le",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "expected": "R3GWINExpected.correctionBound",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "scope": "gwin-residue-prime-power",
+      "requires": [
+        "1 <= x"
+      ]
+    },
+    {
+      "id": "R3-08.04",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_prime_power_absorption",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "expected": "R3GWINExpected.correctionAbsorption",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "scope": "gwin-residue-prime-power",
+      "requires": [
+        "c > 0"
+      ]
+    }
+  ],
+  "allowed_project_modules": [
+    "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+    "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower"
+  ],
+  "required_actual_inputs": [
+    "ArithmeticFunction.vonMangoldt_apply_prime",
+    "Chebyshev.psi_sub_theta_eq_sum_not_prime",
+    "Chebyshev.psi_sub_theta_le",
+    "Zeta23.Step4Compression.Analytic.GWIN.fixed_power_log_absorption"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "arithmetic_supplier": "OPEN_MATHEMATICS",
+  "qualification": "SEPARATE_EXACT_SOURCE_RECEIPTS_REQUIRED",
+  "production_compact_stage_qualification": false,
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false
+}
