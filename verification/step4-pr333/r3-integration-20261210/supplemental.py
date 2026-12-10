@@ -38,6 +38,10 @@ CENTRAL = {
         HERE.parent / "r3-relative-period-20261210/RELATIVE_PERIOD_ROOTS.json",
         "c9da4c72302f7be3e8314d4aaa01fd5a94d9fd414ba08ebc0c3e0cccfc76011d", 3,
         ("r3-relative-period-support",)),
+    "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1": (
+        HERE.parent / "r3-s4-discounted-completion-20261210/ROOTS.json",
+        "01a3a87713fd3c3695a6756ddf0adfa6c555648c57ce55ebe85e0ed4a37a06da", 1,
+        ("r3-s4-discounted-completion",)),
 }
 ACTIVATION = HERE / "ROUND3_ACTIVE_SCOPES.json"
 ACTIVATION_SCHEMA = "STEP4_R3_SUPPLEMENTAL_CAMPAIGN_V1"
@@ -201,6 +205,19 @@ def central_registry(schema, repo, *, check_files=True):
             probes.validate_binding(repo, item["path"], item["sha256"], item["blob"])
         if schema == RELATIVE_PERIOD_SCHEMA:
             authenticate_relative_period_freeze(record, repo)
+        if schema == "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1":
+            row, = roots
+            freeze = record["fixture_freeze"]
+
+            def git(*args):
+                return subprocess.check_output(["git", "--no-replace-objects", "-C", repo, *args])
+
+            git("merge-base", "--is-ancestor", freeze, "HEAD")
+            probes.require(
+                git("diff-tree", "--no-commit-id", "--name-status", "-r", freeze).decode().splitlines()
+                == ["A\t" + row["fixture"]] and not git("ls-tree", freeze, "--", row["source"])
+                and git("rev-parse", freeze + ":" + row["fixture"]).decode().strip() == row["fixture_blob"],
+                "discounted S4 fixture was not frozen before candidate integration")
     if schema == SELECTED_ENDPOINT_SCHEMA:
         authenticate_selected_origins(record, repo, digest, check_files=check_files)
     return path, record
