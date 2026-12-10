@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Data.Real.Basic
 
@@ -10,7 +11,7 @@ the corresponding proof body. Freezing it is not a compiler receipt.
 
 noncomputable section
 open Filter Set Finset
-open scoped BigOperators Topology
+open scoped BigOperators
 
 namespace Verification.Step4.R3S1N2ExpectedFinite
 
