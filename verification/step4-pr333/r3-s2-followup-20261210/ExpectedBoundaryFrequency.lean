@@ -9,7 +9,7 @@ These expectations carry no qualification or scientific admission. -/
 
 noncomputable section
 open Filter Complex MeasureTheory
-open scoped Topology Interval
+open scoped Topology Interval ComplexOrder
 open Zeta23.OPICATerminal.Weighted
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 
