@@ -46,9 +46,12 @@ CENTRAL = {
 ACTIVATION = HERE / "ROUND3_ACTIVE_SCOPES.json"
 ACTIVATION_SCHEMA = "STEP4_R3_SUPPLEMENTAL_CAMPAIGN_V1"
 R2_ACTIVATION_SCHEMA = "STEP4_R2_SUCCESSOR_SUPPLEMENTAL_CAMPAIGN_V1"
+MIXED_ACTIVATION_SCHEMA = "STEP4_R2_R3_SUCCESSOR_SUPPLEMENTAL_CAMPAIGN_V1"
 R2_SUCCESSOR = HERE / "R2_SUCCESSOR_SOURCE_BINDING.json"
 R2_SUCCESSOR_SCHEMA = "STEP4_R2_SUCCESSOR_SOURCE_BINDINGS_V1"
 R2_SUCCESSOR_SHA256 = "2ae3bfb7e724ab2f720819746ce479a6c7b7bb845c2303cdfd5bd7acdd52b5e2"
+MIXED_CAMPAIGN = "r2-r3-successor"
+MIXED_REGISTRY_DIGESTS = {"r2-successor": R2_SUCCESSOR_SHA256, "r3": REGISTRY_SHA256}
 COMMIT = re.compile(r"[0-9a-f]{40}")
 LANE_COUNTS = {"R3-01": 7, "R3-02": 12, "R3-03": 16, "R3-04": 15,
                "R3-05": 17, "R3-06": 9, "R3-07": 8, "R3-08": 6}
@@ -470,17 +473,28 @@ def pull_request_plan(args, scopes):
     probes.require(q.git(args.repo, "merge-base", previous, ident["head"]).decode().strip() == previous,
                    "campaign requires a reviewed ancestor of the current pull request head")
     record = json.loads(marker)
-    is_r2 = isinstance(record, dict) and record.get("schema") == R2_ACTIVATION_SCHEMA
-    if is_r2:
+    schema = record.get("schema") if isinstance(record, dict) else None
+    if schema == R2_ACTIVATION_SCHEMA:
         r2 = r2_successor_registry(args.repo)
         selected = activation_scopes(record, r2["scopes"], previous, schema=R2_ACTIVATION_SCHEMA,
                                      digest=R2_SUCCESSOR_SHA256)
+        campaign = "r2-successor"
+    elif schema == MIXED_ACTIVATION_SCHEMA:
+        r2_names = set(r2_successor_registry(args.repo)["scopes"])
+        r3_names = set(scopes)
+        probes.require(not r2_names & r3_names, "Round 2 and Round 3 scope names overlap")
+        selected = activation_scopes(record, r2_names | r3_names, previous,
+                                     schema=MIXED_ACTIVATION_SCHEMA, digest=MIXED_REGISTRY_DIGESTS)
+        probes.require(r2_names.intersection(selected) and r3_names.intersection(selected),
+                       "mixed compact campaign requires scopes from both registries")
+        campaign = MIXED_CAMPAIGN
     else:
         selected = activation_scopes(record, scopes, previous)
+        campaign = "r3"
     return selected, {
         "head": ident["head"], "tree": ident["tree"], "reviewed_predecessor": previous,
         "marker": path, "marker_sha256": hashlib.sha256(marker).hexdigest(),
-        "campaign": "r2-successor" if is_r2 else "r3",
+        "campaign": campaign,
     }
 
 
@@ -508,10 +522,17 @@ def matrix_plan(args):
     campaign = activation["campaign"] if activation else ("r3" if requested else "source-only")
     if requested and set(requested) <= probes.SCOPE_COUNTS.keys():
         campaign = "r2-successor"
-        scopes = {name: {"execution_path": "EXISTING_SUPPLEMENTAL_DRIVER"} for name in requested}
-        digests = dict.fromkeys(requested, R2_SUCCESSOR_SHA256)
+    if campaign in ("r2-successor", MIXED_CAMPAIGN):
+        r2_names = set(requested) & probes.SCOPE_COUNTS.keys()
+        scopes.update({name: {"execution_path": "EXISTING_SUPPLEMENTAL_DRIVER"} for name in r2_names})
+        digests.update(dict.fromkeys(r2_names, R2_SUCCESSOR_SHA256))
+    digest = REGISTRY_SHA256
+    if campaign == "r2-successor":
+        digest = R2_SUCCESSOR_SHA256
+    elif campaign == MIXED_CAMPAIGN:
+        digest = MIXED_REGISTRY_DIGESTS
     args.out.write_bytes((json.dumps({
-        "registry_sha256": R2_SUCCESSOR_SHA256 if campaign == "r2-successor" else REGISTRY_SHA256,
+        "registry_sha256": digest,
         "registry_sha256_by_scope": {name: digests[name] for name in requested},
         "scopes": requested,
         "activation": activation,

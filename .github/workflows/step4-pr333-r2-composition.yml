@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       campaign: ${{ steps.plan.outputs.campaign }}
+      compact_successor: ${{ steps.plan.outputs.compact_successor }}
       scopes: ${{ steps.plan.outputs.scopes }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -91,6 +92,7 @@ jobs:
           root=verification/step4-pr333/r3-integration-20261210
           if ! test -f "$root/SUPPLEMENTAL_ROOTS.json"; then
             echo 'campaign=r2' >> "$GITHUB_OUTPUT"
+            echo 'compact_successor=false' >> "$GITHUB_OUTPUT"
             python3 - "$GITHUB_OUTPUT" <<'PY'
           import json, pathlib, sys
           registry = pathlib.Path('verification/step4-pr333/r2-integration-20261210/SUPPLEMENTAL_ROOTS.json')
@@ -125,6 +127,8 @@ jobs:
           scopes = plan['scopes']
           with open(sys.argv[2], 'a') as out:
               out.write('campaign=' + plan['campaign'] + '\n')
+              successor = plan['campaign'] in ('r2-successor', 'r3', 'r2-r3-successor')
+              out.write('compact_successor=' + json.dumps(successor) + '\n')
               out.write('scopes=' + json.dumps(scopes or ['source-only']) + '\n')
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -136,7 +140,7 @@ jobs:
 
   compact-dependencies:
     needs: composition
-    if: needs.composition.outputs.campaign == 'r3' || needs.composition.outputs.campaign == 'r2-successor'
+    if: needs.composition.outputs.compact_successor == 'true'
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     outputs:
@@ -199,7 +203,7 @@ jobs:
 
   supplemental:
     needs: [composition, compact-dependencies]
-    if: always() && needs.composition.result == 'success' && (needs.composition.outputs.campaign == 'r2' || ((needs.composition.outputs.campaign == 'r3' || needs.composition.outputs.campaign == 'r2-successor') && needs.compact-dependencies.result == 'success'))
+    if: always() && needs.composition.result == 'success' && (needs.composition.outputs.campaign == 'r2' || (needs.composition.outputs.compact_successor == 'true' && needs.compact-dependencies.result == 'success'))
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     strategy:
@@ -212,6 +216,7 @@ jobs:
       R2_SCOPE: ${{ matrix.scope }}
       R2_REPEAT: ${{ matrix.repeat }}
       CAMPAIGN: ${{ needs.composition.outputs.campaign }}
+      COMPACT_SUCCESSOR: ${{ needs.composition.outputs.compact_successor }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -235,17 +240,17 @@ jobs:
             python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-packages"
           fi
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: env.CAMPAIGN == 'r3' || env.CAMPAIGN == 'r2-successor'
+        if: env.COMPACT_SUCCESSOR == 'true'
         with:
           name: r3-compact-rebuild-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r3-prepared
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: env.CAMPAIGN == 'r3' || env.CAMPAIGN == 'r2-successor'
+        if: env.COMPACT_SUCCESSOR == 'true'
         with:
           name: r3-compact-transfer-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r3-transfer
       - name: Restore and authenticate shared compact dependency objects
-        if: env.CAMPAIGN == 'r3' || env.CAMPAIGN == 'r2-successor'
+        if: env.COMPACT_SUCCESSOR == 'true'
         env:
           ARCHIVE_SHA256: ${{ needs.compact-dependencies.outputs.archive_sha256 }}
         shell: bash
@@ -288,7 +293,7 @@ jobs:
         if: env.CAMPAIGN == 'r2'
         run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py alternate --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --stage "$RUNNER_TEMP/r2-stage" --out "$RUNNER_TEMP/r2-proof"
       - name: Run the successor scope with clean dependency rebuild
-        if: env.CAMPAIGN == 'r3' || env.CAMPAIGN == 'r2-successor'
+        if: env.COMPACT_SUCCESSOR == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -326,7 +331,7 @@ jobs:
 
   supplemental-comparison:
     needs: [composition, supplemental]
-    if: always() && needs.composition.result == 'success' && (needs.composition.outputs.campaign == 'r2' || needs.composition.outputs.campaign == 'r3' || needs.composition.outputs.campaign == 'r2-successor')
+    if: always() && needs.composition.result == 'success' && (needs.composition.outputs.campaign == 'r2' || needs.composition.outputs.compact_successor == 'true')
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     strategy:
@@ -336,6 +341,7 @@ jobs:
     env:
       R2_SCOPE: ${{ matrix.scope }}
       CAMPAIGN: ${{ needs.composition.outputs.campaign }}
+      COMPACT_SUCCESSOR: ${{ needs.composition.outputs.compact_successor }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -360,7 +366,7 @@ jobs:
         if: env.CAMPAIGN == 'r2'
         run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py compare --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --first "$RUNNER_TEMP/r2-repeat-a/r2-proof" --second "$RUNNER_TEMP/r2-repeat-b/r2-proof" --require-alternate --out "$RUNNER_TEMP/r2-alternate-repeat.json"
       - name: Compare both exact successor repeat and alternate receipts
-        if: env.CAMPAIGN == 'r3' || env.CAMPAIGN == 'r2-successor'
+        if: env.COMPACT_SUCCESSOR == 'true'
         shell: bash
         run: |
           set -euo pipefail

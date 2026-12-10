@@ -60,6 +60,27 @@ class CampaignActivationTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "reviewed predecessor and registry"):
                     supplemental.pull_request_plan(request, scopes)
 
+                r2_name = "s2-endpoint-generic"
+                r2_registry = {"scopes": {r2_name: {}}}
+                mixed = {"schema": supplemental.MIXED_ACTIVATION_SCHEMA,
+                         "registry_sha256": supplemental.MIXED_REGISTRY_DIGESTS,
+                         "reviewed_predecessor": request.head,
+                         "scopes": [r2_name, "test-first"]}
+                marker.write_bytes(json.dumps(mixed).encode())
+                request.previous_head = request.head
+                request.head = commit("activate both exact compact registries", marker)
+                with patch.object(supplemental, "r2_successor_registry", return_value=r2_registry):
+                    selection, receipt = supplemental.pull_request_plan(request, scopes)
+                    self.assertEqual(selection, mixed["scopes"])
+                    self.assertEqual(receipt["campaign"], supplemental.MIXED_CAMPAIGN)
+                    self.assertEqual(receipt["head"], request.head)
+                    request.previous_head = request.head
+                    marker.write_bytes(json.dumps({**mixed, "reviewed_predecessor": request.previous_head,
+                                                  "scopes": ["test-second"]}).encode())
+                    request.head = commit("mixed marker without a Round 2 scope", marker)
+                    with self.assertRaisesRegex(ValueError, "scopes from both registries"):
+                        supplemental.pull_request_plan(request, scopes)
+
     def test_activation_rejects_duplicate_or_unknown_scopes(self):
         predecessor = "1" * 40
         record = {"schema": supplemental.ACTIVATION_SCHEMA,
@@ -68,6 +89,28 @@ class CampaignActivationTest(unittest.TestCase):
         for invalid in ([], ["all"], ["actual", "actual"], ["held"], [1]):
             with self.subTest(scopes=invalid), self.assertRaisesRegex(ValueError, "exact registered scope"):
                 supplemental.activation_scopes({**record, "scopes": invalid}, ("actual",), predecessor)
+
+    def test_mixed_plan_retains_scope_digests_and_specialized_s3_route(self):
+        r2_name, s3_name = "s2-endpoint-generic", "r3-s3-actual7"
+        r3_scope = {"execution_path": "DELIVERED_S3_ACTUAL7"}
+        with tempfile.TemporaryDirectory() as work:
+            repo = Path(work).resolve()
+            args = SimpleNamespace(repo=repo, previous_head="1" * 40, scope=None, out=repo / "matrix.json")
+            registry = {"scopes": {s3_name: r3_scope}}
+            with patch.object(supplemental, "CENTRAL", {}), \
+                    patch.object(supplemental, "registry", return_value=(None, registry, None)), \
+                    patch.object(supplemental, "pull_request_plan", return_value=(
+                        [r2_name, s3_name], {"campaign": supplemental.MIXED_CAMPAIGN})):
+                supplemental.matrix_plan(args)
+            output = json.loads(args.out.read_bytes())
+        self.assertEqual(output["campaign"], supplemental.MIXED_CAMPAIGN)
+        self.assertEqual(output["registry_sha256"], supplemental.MIXED_REGISTRY_DIGESTS)
+        self.assertEqual(output["registry_sha256_by_scope"],
+                         {r2_name: supplemental.R2_SUCCESSOR_SHA256,
+                          s3_name: supplemental.REGISTRY_SHA256})
+        self.assertEqual(output["execution_routes"],
+                         {r2_name: "EXISTING_SUPPLEMENTAL_DRIVER", s3_name: r3_scope["execution_path"]})
+        self.assertFalse(output["proof_acceptance"])
 
 
 if __name__ == "__main__":
