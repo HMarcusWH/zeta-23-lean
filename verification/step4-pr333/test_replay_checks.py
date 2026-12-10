@@ -6,6 +6,7 @@ import json
 import pathlib
 import subprocess
 
+import replay_successor as replay
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
 from replay_successor import LITERAL_PREIMAGE_SOURCE, LITERAL_PREIMAGE_BLOB, REPAIR_PREFLIGHTS, RESEARCH_INTAKES, matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
@@ -685,8 +686,10 @@ def test_round19_repair_bindings(directory):
     }
     repo = directory.resolve().parent.parent
 
-    def blob(path):
-        data = (repo / path).read_bytes()
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", "-C", repo, *args])
+
+    def blob(data):
         return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
     for name, (digest, count) in expected.items():
@@ -698,9 +701,18 @@ def test_round19_repair_bindings(directory):
             if path in record.get(key, {})
         ]
         require(bindings == [digest] * count, f"Round 19 exact active binding differs: {name}")
-        require(blob(path) == digest, f"Round 19 reviewed source differs: {name}")
+        data = (repo / path).read_bytes()
+        if name == "M50Population.lean":
+            head = git("rev-parse", "HEAD").decode().strip()
+            transition = replay.authenticate_intake_source(head, path, digest, "M50-POPULATION")
+            if transition is not None:
+                original = git("show", f"{transition['predecessor']}:{path}")
+                require(blob(original) == digest, "Round 19 historical M50 population bytes differ")
+                require(blob(data) == transition["effective_blob"], "Reviewed R3 M50 population bytes differ")
+                continue
+        require(blob(data) == digest, f"Round 19 reviewed source differs: {name}")
     fixture = "verification/step4-pr333/expected/M49FixedHeightExpected.lean"
-    require(blob(fixture) == "7b3e8413383be1972218c881845a1cdb2cd62750",
+    require(blob((repo / fixture).read_bytes()) == "7b3e8413383be1972218c881845a1cdb2cd62750",
             "Round 19 must retain the independent M49 fixture")
     require(RESEARCH_INTAKES["continuation-m49-fixed-height"]["expected_notation_scope_repair"]["freeze"]
             == "985644eaa40452f62d7bfdb056057c1baa328309", "M49 fixture provenance differs")
