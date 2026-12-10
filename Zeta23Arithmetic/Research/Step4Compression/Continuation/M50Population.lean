@@ -31,6 +31,8 @@ theorem m50_parameter_balanced (supply : M50TaggedSupply) : ParameterBalanced :=
   refine ⟨C,hC,?_⟩
   filter_upwards [m50_wide_rates supply P ε hε hε1] with x hx
   obtain ⟨hx2,hsq,A,ha0,ha1,hae,hall⟩ := hx
+  have hscale : (1e6 : ℝ) = (10 : ℝ) ^ 6 := by norm_num
+  simp only [hscale] at hsq hae hall
   refine ⟨hx2,A,ha0,hae,fun u hu₁ hu₂=>?_⟩
   exact (hall u ⟨hu₁,hu₂.trans hsq⟩).trans (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith only [hgap])) hC.le)

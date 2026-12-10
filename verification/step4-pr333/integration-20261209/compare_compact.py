@@ -14,7 +14,7 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import socket
@@ -80,7 +80,9 @@ def module_path(name, extension=".olean"):
 
 def safe_relative(path):
     p = Path(path)
-    require(not p.is_absolute() and ".." not in p.parts and str(p) not in {"", "."}, "unsafe artifact path")
+    windows_path = PureWindowsPath(path)
+    require(not p.anchor and not windows_path.anchor and ".." not in p.parts
+            and ".." not in windows_path.parts and str(p) not in {"", "."}, "unsafe artifact path")
     return p
 
 

@@ -25,6 +25,9 @@ import narrow_s3_policy as narrow
 
 S3 = "Zeta23Arithmetic.Research.Step4Compression.S3."
 VERIFY_REL = "verification/step4-pr333/"
+REPLAY_HELPER = VERIFY_REL + "replay_successor.py"
+REPLAY_HELPER_REVIEW = "940b401df536d043f72e344081a5e367f2e09b4e"
+REPLAY_HELPER_REVIEW_SHA256 = "85695f5eba72226b11b1ac6fb6af2ff5334a09ccb9277eb1cf0577ac390d33e4"
 SCOPE = "s3-original-direct4"
 CONSUMER = "R3DirectProbe.Check"
 AUDIT_CORE = "Zeta23.OPICANativeTerminal.AuditCore"
@@ -58,19 +61,41 @@ def save(path, record):
     narrow.save_new(path, record)
 
 
+def authenticate_replay_helper(repo):
+    # This is the single reviewed M50 transport change to the shared replay helper.
+    # Check its exact bytes before either reused driver imports it.
+    path = repo / REPLAY_HELPER
+    require(path.is_file() and not path.is_symlink(), "missing regular replay helper")
+    data = path.read_bytes()
+
+    def git(*args):
+        return narrow.git(repo, "--no-replace-objects", *args)
+
+    require(data == git("show", "HEAD:" + REPLAY_HELPER), "replay helper differs from committed source")
+    if data == git("show", narrow.BASE + ":" + REPLAY_HELPER):
+        return
+    require(narrow.sha_bytes(data) == REPLAY_HELPER_REVIEW_SHA256,
+            "replay helper is outside the reviewed M50 transition")
+    require(data == git("show", REPLAY_HELPER_REVIEW + ":" + REPLAY_HELPER)
+            and git("merge-base", REPLAY_HELPER_REVIEW, "HEAD").decode().strip() == REPLAY_HELPER_REVIEW,
+            "replay helper lacks its reviewed M50 ancestry")
+
+
 def load_tools(repo):
+    authenticate_replay_helper(repo)
     q = narrow.load_existing_gate(repo)
     old_path = repo / (VERIFY_REL + "s3_direct.py")
     require(old_path.read_bytes() == q.git(repo, "show", narrow.BASE + ":" + VERIFY_REL + "s3_direct.py"),
             "existing direct driver changed")
     old = q.load("s3_direct4_unchanged_original_driver", old_path)
     paths = [Path(q.__file__), Path(q.probes.__file__), Path(q.checks.__file__),
-             repo / narrow.CLOSURE_REL, old_path, repo / (VERIFY_REL + "replay_successor.py")]
+             repo / narrow.CLOSURE_REL, old_path]
     for path in paths:
         relative = path.resolve().relative_to(repo.resolve()).as_posix()
         require(path.read_bytes() == q.git(repo, "show", narrow.BASE + ":" + relative),
                 "unchanged helper source differs: " + relative)
-    identities = {p.resolve().relative_to(repo.resolve()).as_posix(): narrow.sha(p) for p in paths}
+    identities = {p.resolve().relative_to(repo.resolve()).as_posix(): narrow.sha(p)
+                  for p in [*paths, repo / REPLAY_HELPER]}
     identities.update({"adapter": narrow.sha(HERE / "narrow_s3_policy.py"), "driver": narrow.sha(Path(__file__))})
     return q, old, identities
 

@@ -3,10 +3,13 @@
 import copy
 import json
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
 import origin87_qualify as gate
+
+REPO = Path(__file__).resolve().parents[3]
 
 
 class OriginCensusControls(unittest.TestCase):
@@ -62,6 +65,21 @@ class OriginCensusControls(unittest.TestCase):
         with patch.object(gate, 'load_tools', return_value=(object(), Direct)):
             with self.assertRaisesRegex(ValueError, 'missing real direct4 proof receipt'):
                 gate.context(Path('/repo'), '0' * 40, Path('/stage'), Path('/evidence'))
+
+    def test_exact_direct4_verifier_is_loaded(self):
+        _, direct = gate.load_tools(REPO)
+        self.assertEqual(len(direct.ROOT_SELECTION), 4)
+        self.assertEqual(Path(direct.__file__), REPO / gate.TOOLING / 'direct4_qualify.py')
+        self.assertIn(direct.narrow.sha(Path(direct.__file__)), gate.DIRECT_REVISIONS)
+
+    def test_unreviewed_direct4_is_not_imported(self):
+        with tempfile.TemporaryDirectory(prefix='s3-origin-direct-') as name:
+            repo = Path(name)
+            path = repo / gate.TOOLING / 'direct4_qualify.py'
+            path.parent.mkdir(parents=True)
+            path.write_text('raise RuntimeError("unexpected import")\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'unreviewed direct4 verifier bytes'):
+                gate.load_tools(repo)
 
 
 if __name__ == '__main__':

@@ -195,7 +195,7 @@ class NarrowS3Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "S3_NARROW_SOURCE_REVISION: only the exact reviewed SourceMatch"):
             adapter.authenticate_policy_sources(REPO, self.head, self.policy, path)
 
-    def test_mutated_unused_bound_source_is_rejected(self):
+    def private_source_view(self):
         # A temporary read-only git view shares existing objects, but every
         # worktree file is a private copy. No repository source is changed.
         view = self.directory / "source-view"
@@ -206,9 +206,41 @@ class NarrowS3Controls(unittest.TestCase):
             target = view / module["path"]
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((REPO / module["path"]).read_bytes())
+        if "reviewed_m35_successor_evidence" in self.auth:
+            target = view / adapter.M35_REVIEW
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((REPO / adapter.M35_REVIEW).read_bytes())
+        return view
+
+    def test_mutated_unused_bound_source_is_rejected(self):
+        view = self.private_source_view()
         path = "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean"
         (view / path).write_bytes((view / path).read_bytes() + b"\n-- unauthenticated source change\n")
         with self.assertRaisesRegex(ValueError, "S3_NARROW_WORKTREE_SOURCE:.*ProjectionGeometry"):
+            adapter.authenticate_policy_sources(view, self.head, self.policy, HERE / "SOURCE_REVISIONS.json")
+
+    def test_m35_cannot_be_authorized_by_the_original_caller_receipt(self):
+        record = adapter.read_json(HERE / "SOURCE_REVISIONS.json")
+        record["revisions"].append({**adapter.M35_RECEIVER_REPAIR, "source_commit": self.head})
+        path = self.directory / "wrong-receipt.json"
+        path.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "only the exact reviewed SourceMatch"):
+            adapter.authenticate_policy_sources(REPO, self.head, self.policy, path)
+
+    def test_m35_successor_binds_exact_head_and_review_bytes(self):
+        if "reviewed_m35_successor_evidence" not in self.auth:
+            self.skipTest("historical source keeps original M35 bytes")
+        source = self.auth["modules"][adapter.M35_RECEIVER]
+        self.assertEqual(source["assigned_blob"], adapter.M35_RECEIVER_REPAIR["assigned_blob"])
+        self.assertEqual(source["blob"], adapter.M35_RECEIVER_REPAIR["blob"])
+        self.assertEqual(source["source_commit"], self.head)
+        review = self.auth["reviewed_m35_successor_evidence"]
+        self.assertEqual(review["blob"], adapter.M35_REVIEW_BLOB)
+        self.assertFalse(review["proof_acceptance"])
+        view = self.private_source_view()
+        path = view / adapter.M35_REVIEW
+        path.write_bytes(path.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "S3_NARROW_M35_REVIEW: wrong repair evidence bytes"):
             adapter.authenticate_policy_sources(view, self.head, self.policy, HERE / "SOURCE_REVISIONS.json")
 
     def test_policy_file_change_is_rejected(self):

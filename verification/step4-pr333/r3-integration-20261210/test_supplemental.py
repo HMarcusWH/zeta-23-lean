@@ -33,6 +33,88 @@ class RoutingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "registry differs"):
             supplemental.validated_registry(altered, supplemental.REPO, check_files=False)
 
+    def test_selected_origins_are_bound_to_the_actual_compiler_sources(self):
+        _, record, roots = supplemental.registry(supplemental.REPO, "r3-actual-selected-endpoint-completion")
+        self.assertEqual(len(roots), 2)
+        for root in roots:
+            policy = root["dependency_policy"]
+            origins = policy["required_origins"]
+            self.assertEqual(len(origins), 32)
+            self.assertEqual(set(origins), set(policy["required_actual_inputs"]))
+            self.assertEqual(origins["HasType.prod"], "Zeta23Arithmetic.New.Core.ModuleIndex")
+        sources = record["selected_origin_source_bindings"]
+        self.assertEqual(len(sources), 25)
+        stock = {"project_source_sha256": {"project-sources/" + path: source["sha256"]
+                                           for path, source in sources.items()}}
+        supplemental.check_selected_stage_bindings(record, stock)
+        stock["project_source_sha256"]["project-sources/Zeta23Arithmetic/New/Core/ModuleIndex.lean"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "different required origin source.+ModuleIndex.lean"):
+            supplemental.check_selected_stage_bindings(record, stock)
+
+    def test_alternative_gwin_retains_original_freeze_without_changing_canonical_ids(self):
+        _, record, roots = supplemental.registry(supplemental.REPO, "r3-08-alternative-gwin-prime-power")
+        self.assertEqual(len(roots), 3)
+        self.assertEqual({row["id"] for row in roots}, {f"R3-08-ALT.0{i}" for i in range(1, 4)})
+        self.assertEqual({row["archived_proposal_id"] for row in roots}, {f"R3-08.0{i}" for i in range(1, 4)})
+        self.assertEqual(len(self.registry["roots"]), 90)
+        self.assertTrue(all(not row["proof_acceptance"] for row in roots))
+        altered = copy.deepcopy(record)
+        altered["checked_donor_tree"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "alternative GWIN original donor tree"):
+            supplemental.authenticate_alternative_gwin_source(altered, supplemental.REPO)
+
+    def test_alternative_gwin_project_origins_are_closed_on_all_four_channels(self):
+        _, _, rows = supplemental.registry(supplemental.REPO, "r3-08-alternative-gwin-prime-power")
+        row = rows[0]
+        channels = ("type_refs", "value_refs", "structural_refs", "instance_refs")
+        q = SimpleNamespace(CHANNELS=channels, STANDARD={"Mathlib"}, checks=SimpleNamespace(FORBIDDEN=set()))
+
+        def node(name, module, refs=()):
+            return {"name": name, "module": module, "type_refs": [], "value_refs": list(refs),
+                    "structural_refs": [], "instance_refs": []}
+
+        with tempfile.TemporaryDirectory() as temp:
+            graph = Path(temp) / "closure.jsonl"
+            required, origin = next(iter(row["dependency_policy"]["required_origins"].items()))
+            root = node(row["root"], row["module"], (required,))
+            supplier = node(required, origin)
+            graph.write_text("\n".join(json.dumps(item) for item in (root, supplier)) + "\n", encoding="utf-8")
+            self.assertEqual(supplemental.per_root_policy(q, graph, [row])[row["id"]]["reachable"], 2)
+            outsider = node("Other.input", "Zeta23.Step4Compression.Other")
+            root["structural_refs"] = root["instance_refs"] = [outsider["name"]]
+            graph.write_text("\n".join(json.dumps(item) for item in (root, supplier, outsider)) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unregistered project origin: Other.input"):
+                supplemental.per_root_policy(q, graph, [row])
+
+    def test_selected_terminal_inherits_strict_completion_and_binds_selector(self):
+        repo = supplemental.REPO
+        _, _, completion = supplemental.registry(repo, "r3-actual-selected-endpoint-completion")
+        _, record, (terminal,) = supplemental.registry(repo, "r3-actual-selected-endpoint-terminal")
+        aggregate, = (r for r in completion if r["id"] == "R3-SELECTED-COMPLETION.02")
+        base, policy = aggregate["dependency_policy"], terminal["dependency_policy"]
+        self.assertEqual(len(policy["required_origins"]), 44)
+        self.assertEqual({name: policy["required_origins"][name] for name in base["required_origins"]},
+                         base["required_origins"])
+        self.assertLessEqual(set(base["forbidden_exact_additions"]), set(policy["forbidden_exact_additions"]))
+        self.assertIn("Data.IsMarked.hasType_prod_markOperator_pow", policy["forbidden_exact_additions"])
+        self.assertIn("Zeta23Arithmetic.Research.Step4Compression.Common.retained_selector",
+                      policy["forbidden_exact_additions"])
+        self.assertIn(aggregate["root"], policy["required_actual_inputs"])
+        self.assertFalse(terminal["proof_acceptance"])
+        _, guard = supplemental.selected_terminal_guard(repo, terminal)
+        self.assertTrue(guard.startswith("import " + terminal["module"] + "\n"))
+        self.assertIn("let target := `" + terminal["root"], guard)
+        self.assertIn("Meta.isDefEq c.type stock", guard)
+        self.assertIn("pre-existing unconditional RH used via", guard)
+        sources = record["selected_origin_source_bindings"]
+        stock = {"project_source_sha256": {"project-sources/" + path: source["sha256"]
+                                           for path, source in sources.items()}}
+        supplemental.check_selected_stage_bindings(record, stock)
+        selector = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean"
+        stock["project_source_sha256"]["project-sources/" + selector] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "different required origin source.+M51M50Handoff.lean"):
+            supplemental.check_selected_stage_bindings(record, stock)
+
     def test_requirement_cannot_be_paid_by_other_root(self):
         rows = [
             {"id": "test1", "root": "Selected.cert", "dependency_policy": {

@@ -1,0 +1,187 @@
+{
+  "schema": "STEP4_R3_RELATIVE_PERIOD_ROOTS_V1",
+  "reviewed_source": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+  "composed_source_bytes_confirmed_at": "6c71fd614074f0583b4019ca3a6e4f2ab34701eb",
+  "scope_boundary": "Three existing relative-period support comparisons, separate from the sealed 90, seven central completion roots, two selected-endpoint assemblies, and original contract discharge.",
+  "fixture_freeze": "23988269bb14f02d1c371e0d073f545d31c6387b",
+  "previous_stock_comparison": {
+    "path": "verification/step4-pr333/qualify_relative_period.py",
+    "blob": "a1adf46dfdefb8916da0ecc8fcdff68ab6db31b1",
+    "sha256": "7a11c6f3d6abff0d8e7d6fd3d3d2939735e7b712caa5747da0e4c343a3d4453e"
+  },
+  "policy_basis": {
+    "existing_stock_gate": "The stock driver asserts exact frozen types and allowed axioms. It does not record transitive declaration limits.",
+    "construction": "The literal caller-supplied relative span and period produce the same-period completion through the named basis-extension theorem and the retained fit witness.",
+    "recovery": "The supplied completion gives the relative span by its own independent rows and their dimension. Neither basis extension nor a new fit witness enters this direction.",
+    "supply_equivalence": "The two existing relative-span directions are consumed on the same strong prefix. Neither direction obtains relative coverage from a full generator span or discharges it from a hybrid normalization.",
+    "negative_source_boundary": "Whole-origin exclusions are limited to the trace-supplier and trace-normalization proof modules. Other alternate period providers, unconditional completion or full-supply declarations are excluded by exact name, leaving their reusable helper declarations eligible."
+  },
+  "root_count": 3,
+  "roots": [
+    {
+      "id": "R3-RELATIVE-PERIOD.01",
+      "lane": "R3-RELATIVE-PERIOD",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.fixedCompletion_of_relative_span",
+      "scope": "r3-relative-period-support",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+      "source_commit": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "source_blob": "357b4be1abc54f929c78d38e6ede67f82c32ca91",
+      "source_sha256": "7dc97fdecf0e57e150d6bdf86c9614424d86bd839eaa3bab0c76e12c83c407db",
+      "fixture": "verification/step4-pr333/expected/RelativePeriodCompletionExpected.lean",
+      "fixture_module": "Step4PR333Expected.RelativePeriodCompletionExpected",
+      "fixture_freeze": "23988269bb14f02d1c371e0d073f545d31c6387b",
+      "fixture_blob": "c24fabe6797aba61199cf25fc00b22930e9ee404",
+      "fixture_sha256": "4d597e3ff9cc4471169a8b3794d5d28d83c8d70496f9d318577dd1fadaba8162",
+      "fixture_provenance": "INDEPENDENT_LITERAL_23988269_FREEZE_BEFORE_PRODUCTION_SOURCE",
+      "expected": "Step4PR333Expected.RelativePeriodCompletion.Construct",
+      "kind": "existing_root_supplemental_expectation",
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "required_actual_inputs": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.admissiblePeriodGenerators",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49FixedCompletion",
+          "exists_extend_basis_of_span_eq_top",
+          "exists_isFitFamily"
+        ],
+        "required_origins": {
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.fixedCompletion_of_relative_span": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.admissiblePeriodGenerators": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49FixedCompletion": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49FixedCompletionData",
+          "exists_extend_basis_of_span_eq_top": "Zeta23Arithmetic.New.Heights.OneDeterminant",
+          "exists_isFitFamily": "Zeta23Arithmetic.New.Selmer.FitTwistsExist"
+        },
+        "forbidden_exact_additions": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_period_generators_attributed_refactor",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_fixed_completion_exists",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_selected_period_completion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_selected_period_completion_sharp",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.trace_admissible_generators_span",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.trace_common_period",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_strong_prefix_via_trace",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_normalization_via_trace",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_tagged_supply_of_m48_hybrid",
+          "Data.crude_rows",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.relative_span_of_fixedCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_relative_coverage"
+        ],
+        "forbidden_origins": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.PeriodTraceWitness",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.TraceNormalization"
+        ]
+      }
+    },
+    {
+      "id": "R3-RELATIVE-PERIOD.02",
+      "lane": "R3-RELATIVE-PERIOD",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.relative_span_of_fixedCompletion",
+      "scope": "r3-relative-period-support",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+      "source_commit": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "source_blob": "357b4be1abc54f929c78d38e6ede67f82c32ca91",
+      "source_sha256": "7dc97fdecf0e57e150d6bdf86c9614424d86bd839eaa3bab0c76e12c83c407db",
+      "fixture": "verification/step4-pr333/expected/RelativePeriodCompletionExpected.lean",
+      "fixture_module": "Step4PR333Expected.RelativePeriodCompletionExpected",
+      "fixture_freeze": "23988269bb14f02d1c371e0d073f545d31c6387b",
+      "fixture_blob": "c24fabe6797aba61199cf25fc00b22930e9ee404",
+      "fixture_sha256": "4d597e3ff9cc4471169a8b3794d5d28d83c8d70496f9d318577dd1fadaba8162",
+      "fixture_provenance": "INDEPENDENT_LITERAL_23988269_FREEZE_BEFORE_PRODUCTION_SOURCE",
+      "expected": "Step4PR333Expected.RelativePeriodCompletion.Recover",
+      "kind": "existing_root_supplemental_expectation",
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "required_actual_inputs": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.admissiblePeriodGenerators",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49FixedCompletion",
+          "LinearIndependent.span_eq_top_of_card_eq_finrank'"
+        ],
+        "required_origins": {
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.relative_span_of_fixedCompletion": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.admissiblePeriodGenerators": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49FixedCompletion": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49FixedCompletionData",
+          "LinearIndependent.span_eq_top_of_card_eq_finrank'": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+        },
+        "forbidden_exact_additions": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_period_generators_attributed_refactor",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_fixed_completion_exists",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_selected_period_completion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_selected_period_completion_sharp",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.trace_admissible_generators_span",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.trace_common_period",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_strong_prefix_via_trace",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_normalization_via_trace",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_tagged_supply_of_m48_hybrid",
+          "Data.crude_rows",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.fixedCompletion_of_relative_span",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_relative_coverage",
+          "exists_extend_basis_of_span_eq_top",
+          "exists_isFitFamily"
+        ],
+        "forbidden_origins": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.PeriodTraceWitness",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.TraceNormalization"
+        ]
+      }
+    },
+    {
+      "id": "R3-RELATIVE-PERIOD.03",
+      "lane": "R3-RELATIVE-PERIOD",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_relative_coverage",
+      "scope": "r3-relative-period-support",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+      "source_commit": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "source_blob": "357b4be1abc54f929c78d38e6ede67f82c32ca91",
+      "source_sha256": "7dc97fdecf0e57e150d6bdf86c9614424d86bd839eaa3bab0c76e12c83c407db",
+      "fixture": "verification/step4-pr333/expected/RelativePeriodCompletionExpected.lean",
+      "fixture_module": "Step4PR333Expected.RelativePeriodCompletionExpected",
+      "fixture_freeze": "23988269bb14f02d1c371e0d073f545d31c6387b",
+      "fixture_blob": "c24fabe6797aba61199cf25fc00b22930e9ee404",
+      "fixture_sha256": "4d597e3ff9cc4471169a8b3794d5d28d83c8d70496f9d318577dd1fadaba8162",
+      "fixture_provenance": "INDEPENDENT_LITERAL_23988269_FREEZE_BEFORE_PRODUCTION_SOURCE",
+      "expected": "Step4PR333Expected.RelativePeriodCompletion.Supply",
+      "kind": "existing_root_supplemental_expectation",
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "required_actual_inputs": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.fixedCompletion_of_relative_span",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.relative_span_of_fixedCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.relativePeriodCoverage",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M50TaggedSupply",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49TaggedReceipt"
+        ],
+        "required_origins": {
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_relative_coverage": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.fixedCompletion_of_relative_span": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.relative_span_of_fixedCompletion": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.relativePeriodCoverage": "Zeta23Arithmetic.Research.Step4Compression.Continuation.RelativePeriodCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M50TaggedSupply": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M50TaggedRatesData",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49TaggedReceipt": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M49TaggedReceiptData"
+        },
+        "forbidden_exact_additions": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m22_period_generators_attributed_refactor",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m49_fixed_completion_exists",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m53_selected_period_completion",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m54_selected_period_completion_sharp",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.trace_admissible_generators_span",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.trace_common_period",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_strong_prefix_via_trace",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.taggedSupply_iff_normalization_via_trace",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m50_tagged_supply_of_m48_hybrid",
+          "Data.crude_rows"
+        ],
+        "forbidden_origins": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.PeriodTraceWitness",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.TraceNormalization"
+        ]
+      }
+    }
+  ]
+}

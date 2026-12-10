@@ -88,6 +88,10 @@ SLACK_SOURCE_BLOB = "aefb82ae18d5029a88c520a98fe2c89100c63d53"
 SLACK_EXPECTED = "Step4PR333Expected.Generic.S34S01"
 SLACK_EXPECTED_ORIGIN = "119d2c12183e7950321e66ae37509a5cae0fa236"
 SLACK_EXPECTED_BLOB = "d63725a1a10837e135730afea8114617d4bb8767"
+M50_POPULATION_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean"
+M50_POPULATION_R19_BLOB = "739da316cfad247c785018c9bb8e16fac9daf2f2"
+M50_POPULATION_R3_BLOB = "c548f4db290421831295bc14b7b32828a45192b5"
+M50_POPULATION_R3_REPAIR = "092375a6c10a3b65375bf109c62b4daa282418ff"
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 REPLAY_LAKEFILE_SHA256 = {
@@ -3124,7 +3128,7 @@ DEFINITION_COUNTS = {("native", "original"): 5, ("compact", "original"): 22}
 
 
 def git(*args):
-    return subprocess.check_output(["git", "-C", str(REPO), *args])
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(REPO), *args])
 
 
 def revision(ref):
@@ -3390,7 +3394,34 @@ def matches_m34_namespace_qualification(original, repaired):
     return original.count(before) == 1 and repaired == original.replace(before, after, 1)
 
 
-def authenticate_research_intake(head, record):
+def authenticate_intake_source(head, source, frozen_blob, owner):
+    active_blob = revision(f"{head}:{source}")
+    if (owner, source, frozen_blob) != ("M50-POPULATION", M50_POPULATION_SOURCE, M50_POPULATION_R19_BLOB):
+        require(active_blob == frozen_blob, f"{owner} candidate source differs: {source}")
+        return None
+    require(active_blob in (frozen_blob, M50_POPULATION_R3_BLOB), f"{owner} candidate source differs: {source}")
+    repair = M50_POPULATION_R3_REPAIR
+    repaired_ancestry = git("merge-base", repair, head).decode().strip() == repair
+    if active_blob == frozen_blob:
+        require(not repaired_ancestry, "M50 historical source cannot replace the reviewed successor")
+        return None
+    predecessor = revision(f"{repair}^1")
+    require(repaired_ancestry
+            and revision(f"{predecessor}:{source}") == frozen_blob
+            and revision(f"{repair}:{source}") == active_blob,
+            "M50 population repair ancestry or source identity differs")
+    before = git("show", f"{predecessor}:{source}")
+    after = git("show", f"{repair}:{source}")
+    anchor = "  obtain ⟨hx2,hsq,A,ha0,ha1,hae,hall⟩ := hx\n".encode("utf-8")
+    insertion = "  have hscale : (1e6 : ℝ) = (10 : ℝ) ^ 6 := by norm_num\n".encode("utf-8")
+    insertion += b"  simp only [hscale] at hsq hae hall\n"
+    require(before.count(anchor) == 1 and after == before.replace(anchor, anchor + insertion, 1),
+            "M50 population repair changed more than the reviewed scale transport")
+    return {"predecessor": predecessor, "repair": repair,
+            "historical_blob": frozen_blob, "effective_blob": active_blob}
+
+
+def authenticate_research_intake(head, record, source_transitions=None):
     freeze = record["expected_freeze"]
     parent = record["expected_parent"]
     path = expected_repo_path(record["expected_file"])
@@ -3556,7 +3587,9 @@ def authenticate_research_intake(head, record):
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
     for source, blob in record["source_blobs"].items():
-        require(revision(f"{head}:{source}") == blob, f"{owner} candidate source differs: {source}")
+        transition = authenticate_intake_source(head, source, blob, owner)
+        if transition is not None and source_transitions is not None:
+            source_transitions[source] = transition
     if owner == "M34-LOCAL-LETTERS":
         original_file = "verification/step4-pr333/expected/M34LocalLettersExpected.lean"
         original_freeze = "c78b85b6e4642e192d43c82f312214e6ebcbb771"
@@ -3922,14 +3955,15 @@ def main():
                 and revision(f"{historical_freeze}:{expected_repo_path(legacy['expected_file'])}") ==
                 legacy["expected_blob"], "S5.04d historical expected source differs")
         expected_sources[contract_successor["expected_file"]] = authenticate_research_intake(head, contract_successor)
+    source_transitions = {}
     if scope in RESEARCH_INTAKES:
         record = RESEARCH_INTAKES[scope]
-        expected_sources[record["expected_file"]] = authenticate_research_intake(head, record)
+        expected_sources[record["expected_file"]] = authenticate_research_intake(head, record, source_transitions)
     shared_sources = {}
     for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
         provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
-        authenticate_research_intake(head, provider)
-        shared_sources[path] = provider["source_blobs"][path]
+        authenticate_research_intake(head, provider, source_transitions)
+        shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
     retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
     elaboration = direct_elaboration_profile(epoch, (stage / "lakefile.toml").read_bytes())
@@ -3945,6 +3979,8 @@ def main():
         context["shared_source_blobs"] = shared_sources
     if retained_core:
         context["retained_core_source_blobs"] = retained_core
+    if source_transitions:
+        context["reviewed_source_transitions"] = source_transitions
     out.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "prepare":
@@ -3970,6 +4006,9 @@ def main():
             "replay inputs changed after preparation")
     inventory = json.loads((out / "stage-inventory.json").read_text(encoding="utf-8"))
     require(tracked_inventory(stage) == inventory, "stage mutated before compile")
+    for path in source_transitions:
+        require((stage / path).read_bytes() == git("show", f"{head}:{path}"),
+                f"stage differs from the exact reviewed successor source: {path}")
 
     def logrun(command, name):
         path = out / f"{name}.log"
