@@ -28,9 +28,9 @@ def ActualBoundaryFrequencyPSD : Prop :=
   ∀ (hNV : SevenEighthsNonvanishing) (d : Nat.Primes), AllowedPrime d →
     (∀ᶠ x : ℝ in atTop,
       primeError (d : ℕ) 18480 x ≤ x ^ (-(1 : ℝ) / 8)) →
-    ∀ (n : ℕ) (λ : Fin n → ℝ), Function.Injective λ →
+    ∀ (n : ℕ) (freq : Fin n → ℝ), Function.Injective freq →
       Matrix.PosSemidef (fun i j : Fin n =>
         (if i = j then (1 : ℂ) else 0) -
-          weightedResidue d ((7 : ℂ) / 8 + ((λ i - λ j : ℝ) : ℂ) * Complex.I))
+          weightedResidue d ((7 : ℂ) / 8 + ((freq i - freq j : ℝ) : ℂ) * Complex.I))
 
 end R3S2FollowupExpected
