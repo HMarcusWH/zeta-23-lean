@@ -1,0 +1,78 @@
+{
+  "schema": "PR333_R3_REVIEWED_COMPATIBILITY_TRANSITIONS_V1",
+  "seal_ancestor": "fcb5e2c969438028371679b9f441eeba872383f3",
+  "compact_changes": [
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/FixedConductorCentering.lean",
+      "preimage_git_blob": "c45b4ae8bf29dae3f7a8cf57ebe83b088397c003",
+      "postimage_git_blob": "84608148de903af6c9ef60186d6fe2a86d40bfcb",
+      "preimage_sha256": "c7422b2607108fedda393a5d4f84729d178925f3d6833b437de06d2fa09ac60d",
+      "postimage_sha256": "0f9001eef3b06e3c21a6683db29d1c16f1a7024ddd9a75ac2672a9ccbd83223e",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Explicitly compare real rpow to exponent one and keep the original decay statement."
+    },
+    {
+      "path": "Zeta23Arithmetic/Lib/DiscreteSeries/CuspKernel/CircleMean.lean",
+      "preimage_git_blob": "30b79de591523da1347fc87c59d9b73ff86f32b8",
+      "postimage_git_blob": "69731bc1dcf8a60719f39bbf75c147bff9b35e42",
+      "preimage_sha256": "918ed9d75829168ef4d7ec1936a2fdcd6ad1c35289c488b42b91a85935507001",
+      "postimage_sha256": "ddb283ba1cbe27045d1bb10bd5c60483ac86f69a0652251ed0788b302dc761b9",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Use explicit semiconjugation and circle-radius norm cancellation in the two failed proofs."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean",
+      "preimage_git_blob": "8411be2f325e4d66eb58cca85a29821786c5639c",
+      "postimage_git_blob": "596c73a843edd797c7b4732820fb5423bc47d428",
+      "preimage_sha256": "958a11e7a011c04d46c23117cbc9dbd454090a92b2d610c96b719fcc3cb83d39",
+      "postimage_sha256": "3648c8c8bc2452e006fc8fbbeedfed08f9467161ef32002e9f9536b9cf3e608a",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Name the primality instance, align local option scope and use explicit price and off-support zero arithmetic."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean",
+      "preimage_git_blob": "739da316cfad247c785018c9bb8e16fac9daf2f2",
+      "postimage_git_blob": "c548f4db290421831295bc14b7b32828a45192b5",
+      "preimage_sha256": "32c6c8ea05086aefdf7bfe7796d4827e6a76834d8be7556bd4c0c128d4875825",
+      "postimage_sha256": "6be7bb4458132bbe683493a19a0eb11f5ee5a59e8fba3bb944bb1e1de68df985",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Transport the exact real value of 10^6 explicitly across the numeral encodings."
+    },
+    {
+      "path": "Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral.lean",
+      "preimage_git_blob": "67c59c35901208f330210ab2eaa305ecf16e9372",
+      "postimage_git_blob": "fd808b29e42ae13fcfb88334473e500d6e5d2fdc",
+      "literal_headers_unchanged": true,
+      "literal_statement_sha256": "fcba0381d0c83144c276fad1b672224d66e9ab6c8ed9bf136a1904d64708e4f4",
+      "reason": "Replace failing automated polynomial differentiation with explicit induction and product-rule proof.",
+      "native_diagnostic": "EXTRACTED_PROOF_PASS_4.33.0-rc2",
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "prior_smoke_run": 48572598676,
+      "prior_smoke_candidate_blob": "9f888c21ede37b6cef0a0f989f36767ba07bece3"
+    }
+  ],
+  "native_invalid_export": {
+    "path": "verification/step4-pr333/integration-20261209/native/checks.py",
+    "preimage_git_blob": "1a69d6b445c0ca4fd67239567e5c54986e3d1c88",
+    "postimage_git_blob": "3877db9096385bb6d1db07965457f71886702cdd",
+    "mathematical_replay_main": "BYTE_IDENTICAL",
+    "diagnostic_receipt_sha256": "0d9efadbf5f8b3cbe77f378d956954a930027040a2a9f26dd5acf13464eda38f",
+    "local_strict_controls": "VALID_AND_EXACT_REJECTION_PASS_FALSIFICATIONS_FAIL_CLOSED",
+    "required_hosted_replay": "NOT_RUN"
+  },
+  "weighted_and_family003": {
+    "stage_only_policy": "BIND_ORIGINAL_AND_EFFECTIVE_SOURCE_INVENTORIES",
+    "source_compatibility_tests_normal_optimized": "PASS",
+    "required_hosted_replay": "NOT_RUN"
+  },
+  "m47_retained_evidence": {
+    "run": 48467595049,
+    "proof_source": "f5ac334fa0abf6cc567cb8df5ff13cf487718799",
+    "whole_repeat": "INCOMPLETE"
+  },
+  "proof_acceptance": false
+}

@@ -441,7 +441,10 @@ if __name__ == "__main__":
     cli.add_argument("group", choices=GROUPS)
     cli.add_argument("stage", type=Path)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--source-receipt", type=Path,
+                     help="authenticated effective stage receipt for the weighted scope")
     args = cli.parse_args()
     modules, endpoints, cuts = configuration(args.group)
     qualify(args.group, args.stage.resolve(), args.out.resolve(), base=BASE, modules=modules,
-            endpoints=endpoints, dependencies=cuts)
+            endpoints=endpoints, dependencies=cuts,
+            source_receipt=args.source_receipt.resolve() if args.source_receipt else None)

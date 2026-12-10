@@ -1945,7 +1945,11 @@
     "Zeta23Arithmetic.Research.Step4Compression.S4.CommonScaleBudget": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.S4.MarkedSourceCost": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalSourceDepth": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
-    "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceIndex": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+    "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceIndex": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.SelectedEndpointCompletion": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.SelectedIndexBudget": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.SelectedIndexCompletion": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.WholeSourceNormalization": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",

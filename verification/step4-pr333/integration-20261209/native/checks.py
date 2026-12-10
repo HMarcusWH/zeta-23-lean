@@ -134,8 +134,11 @@ def alternate_source(rows):
     return r'''import Lean4Lean.Replay
 open Lean Lean4Lean.Replay
 
--- A valid then deliberately invalid serialized ConstantInfo payload go through
--- the same independent replay entry point before the real root population.
+-- Run the positive serialized payload through the full independent replay.
+-- Replay the negative payload's dependencies in a separate fresh environment,
+-- then check its exact declaration with the same independent kernel primitive.
+-- Match the raw exception before the pinned replay wrapper's expression formatter
+-- can access absent extensions.
 unsafe def exportControls : IO Unit := do
   Lean.withImportModules #[`Init] {} (trustLevel := 0) fun env => do
     let good := `NativeExportControl.valid
@@ -149,16 +152,17 @@ unsafe def exportControls : IO Unit := do
     let (n, _) ← replay ctx (.empty `NativeExportControl) (some good)
     if n == 0 then throw <| IO.userError "empty positive export replay"
     IO.println s!"NATIVE_VALID_EXPORT_PASS {n}"
-    let rejected ← try
-      let _ ← replay ctx (.empty `NativeExportControl) (some bad)
-      pure false
-    catch e =>
-      let message := e.toString
-      if (message.splitOn "NativeExportControl.invalid").length < 2 ||
-          (message.splitOn "type mismatch").length < 2 then
-        throw <| IO.userError s!"invalid export failed for the wrong reason: {message}"
-      pure true
-    unless rejected do throw <| IO.userError "independent kernel accepted invalid proof payload"
+    let (_, withFalse) ← replay ctx (.empty `NativeExportControl) (some ``False)
+    let (_, ready) ← replay ctx withFalse (some ``True.intro)
+    let .thmInfo expected := invalid | throw <| IO.userError "invalid export is not a theorem"
+    match Lean4Lean.addDecl ready (.thmDecl expected) true (fuel := ctx.fuel) with
+    | .error (.declTypeMismatch _ (.thmDecl actual) foundType) =>
+      unless actual.name == bad && actual.levelParams == expected.levelParams &&
+          actual.type == mkConst ``False && actual.value == mkConst ``True.intro &&
+          foundType == mkConst ``True do
+        throw <| IO.userError "independent checker returned a different declaration type mismatch"
+    | .error _ => throw <| IO.userError "invalid export failed for a different kernel reason"
+    | .ok _ => throw <| IO.userError "independent kernel accepted invalid proof payload"
     IO.println "NATIVE_INVALID_EXPORT_REJECTED"
 
 unsafe def main : IO UInt32 := do

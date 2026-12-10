@@ -45,8 +45,9 @@ theorem stretched_tail_of_diagonal_oscillation {R : ℝ → ℝ}
     (hO w hw.1) (hO z hz.1)
   have he : exp (-v) ≤ exp (-v ^ (11/20 : ℝ)) := by
     apply exp_le_exp.mpr
-    exact neg_le_neg (by simpa using Real.rpow_le_rpow_of_exponent_le hv
-      (by norm_num : (11/20 : ℝ) ≤ 1))
+    have hpow : v ^ (11/20 : ℝ) ≤ v ^ (1 : ℝ) :=
+      Real.rpow_le_rpow_of_exponent_le hv (by norm_num)
+    exact neg_le_neg (by simpa only [Real.rpow_one] using hpow)
   calc
     |R (exp v)| ≤ exp (-v) + exp (-v ^ (11/20 : ℝ)) := hab
     _ ≤ 2 * exp (-v ^ (11/20 : ℝ)) := by linarith only [he]

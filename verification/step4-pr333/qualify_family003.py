@@ -305,12 +305,18 @@ def rehearse_sources(stage, out):
     print(json.dumps(receipt, sort_keys=True), flush=True)
 
 
-def qualify(stage, out):
+def qualify(stage, out, *, source_receipt=None):
     out.mkdir(parents=True, exist_ok=True)
     ident = identity()
     receipt = out.parent / "s3-source.json"
     receiver_digest = sha256(receipt)
-    original = json.loads(receipt.read_text())
+    if source_receipt is None:
+        original = json.loads(receipt.read_text())
+        overlay_receipt = {}
+    else:
+        from paper_stage_compatibility import exercise, load
+        original, binding = exercise(receipt, source_receipt, ident)
+        overlay_receipt = {"receiver_source_compatibility": binding}
     require(not (stage / ".family003").exists(), "upstream working directory already exists")
     require(original["head"] == ident["head"] and original["sources"] == receiver_sources(stage),
             "receiver source inventory mismatch")
@@ -321,7 +327,13 @@ def qualify(stage, out):
     fixture_digest = hashlib.sha256(fixture_source).hexdigest()
     config, libraries, record = replay_config(stage, out)
     upstream_digest = sha256(out / "upstream.json")
-    run(stage, out, "openai-nonvanishing", ["lake", "--file", config.name, "--fail-fast", "build",
+    effective_config = config
+    if source_receipt is not None:
+        rellich = load("rellich")
+        effective_config = rellich.prepare(stage, out, config, libraries, record, ident)
+        (out / "family003-original.toml").write_bytes(config.read_bytes())
+        (out / "family003-effective.toml").write_bytes(effective_config.read_bytes())
+    run(stage, out, "openai-nonvanishing", ["lake", "--file", effective_config.name, "--fail-fast", "build",
                                           "+" + PROOF_MODULE + ":olean"])
     driver_module = CONT + "Family003ReceiverImports"
     driver = stage / (driver_module.replace(".", "/") + ".lean")
@@ -344,6 +356,14 @@ def qualify(stage, out):
                                                                      "-o", str(obj), str(proof)))
     axioms = stock_reports(log_path.read_text())
     verify_replay_sources(stage, config, libraries, record)
+    if source_receipt is not None:
+        require(exercise(receipt, source_receipt, ident) == (original, binding),
+                "effective Family003 receiver receipt changed")
+        external = rellich.verify(stage, out, config, libraries, record, ident)
+        require(sha256(out / "family003-original.toml") == external["original_config_sha256"]
+                and sha256(out / "family003-effective.toml") == external["effective_config_sha256"],
+                "archived Family003 Lake configurations changed")
+        overlay_receipt["external_compatibility_receipt_sha256"] = sha256(out / "external-compatibility.json")
     require(original["sources"] == receiver_sources(stage) and pins == receiver_configuration(stage),
             "receiver sources or configuration changed during replay")
     require(sha256(receipt) == receiver_digest and sha256(out / "upstream.json") == upstream_digest and
@@ -352,7 +372,7 @@ def qualify(stage, out):
             "proof, expected statement, or source receipt changed during replay")
     require(run(stage, out, "compiler-after", ["lean", "--version"]).read_text().strip() == compiler,
             "receiver compiler changed during replay")
-    save(out / "family003-selector.json", {**ident, "receiver_source_receipt_sha256": receiver_digest,
+    save(out / "family003-selector.json", {**ident, **overlay_receipt, "receiver_source_receipt_sha256": receiver_digest,
          "upstream_receipt_sha256": upstream_digest, "receiver_configuration_sha256": pins, "source_commit": OPENAI, "compiler": compiler,
          "mathlib": MATHLIB, "roots": axioms, "proof_sha256": sha256(proof),
          "composed_olean_sha256": sha256(obj), "exact_type_roots": list(EXPECTED_ROOTS),
@@ -370,5 +390,12 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--source-only", action="store_true",
                      help="authenticate the pinned upstream import closure without running Lean")
+    cli.add_argument("--source-receipt", type=Path,
+                     help="use both reviewed stage-only compatibility transformations in compact proof replay")
     args = cli.parse_args()
-    (rehearse_sources if args.source_only else qualify)(args.stage.resolve(), args.out.resolve())
+    if args.source_only:
+        require(args.source_receipt is None, "source-only rehearsal retains the original frozen upstream source")
+        rehearse_sources(args.stage.resolve(), args.out.resolve())
+    else:
+        qualify(args.stage.resolve(), args.out.resolve(),
+                source_receipt=args.source_receipt.resolve() if args.source_receipt else None)

@@ -133,14 +133,23 @@ def check_dependencies(stage, out, cuts, imports):
     return sha256(log)
 
 
-def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, dependencies=None):
+def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, dependencies=None,
+            source_receipt=None):
     groups = MODULES[group] if modules is None else modules
     frozen = FROZEN[group] if endpoints is None else endpoints
     cuts = CUTS[group] if dependencies is None else dependencies
     out.mkdir(parents=True, exist_ok=True)
     head = identity()
     git("merge-base", "--is-ancestor", base, head["head"])
-    inventory = json.loads((out.parent / "s3-source.json").read_bytes())
+    original_receipt = out.parent / "s3-source.json"
+    if source_receipt is None:
+        inventory = json.loads(original_receipt.read_bytes())
+        overlay_receipt = {}
+    else:
+        require(group == "weighted", "stage-only paper overlay applies only to the weighted scope")
+        from paper_stage_compatibility import exercise
+        inventory, binding = exercise(original_receipt, source_receipt, head)
+        overlay_receipt = {"source_compatibility": binding}
     require(inventory["head"] == head["head"] and inventory["sources"] == tracked_inventory(stage),
             "staged source differs from the recorded head")
     require(not any((stage / ".lake/build").rglob("*.olean")), "inherited project objects")
@@ -176,8 +185,12 @@ def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, depen
     require(log.count(MARKER) == len(frozen) and all(v is not None for v in axioms.values()),
             "missing type comparison or impermissible axiom")
     require(inventory["sources"] == tracked_inventory(stage), "source drift after compilation")
+    if source_receipt is not None:
+        require(exercise(original_receipt, source_receipt, head) == (inventory, binding),
+                "effective weighted paper source receipt changed")
     dependency_digest = check_dependencies(stage, out, cuts, imports)
     save(out / "stock.json", {**head, "compiler":compiler, "baseline":base, "group":group,
+        **overlay_receipt,
         "axioms":axioms, "dependency_cut_sha256":dependency_digest, "objects":{m:sha256(stage/".lake/build/lib/lean"/source(m).with_suffix(".olean"))
                                     for m in groups}})
     if not frozen:
@@ -207,6 +220,7 @@ def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, depen
                   "--solution-from-export="+str(work/"PaperSolution.ndjson")])
         check_markers(log.read_text())
     save(out/"alternate.json",{**head,"group":group,"exports":exports,"stock_sha256":sha256(out/"stock.json"),
+                               **overlay_receipt,
                                "nanoda_accepted":True,"lean_kernel_accepted":True})
 
 
