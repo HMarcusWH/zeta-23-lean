@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock
 
 import validate as v
 
@@ -83,6 +84,37 @@ class ProposalControls(unittest.TestCase):
                          ["6b2e219f8984022e64e4c7126b36cc64a80ae158",
                           "46e3063f8931354e04540e227074ed683371cc70"])
         self.assertEqual(f["repairs"][0]["postimage"], f["repairs"][1]["preimage"])
+
+    def test_composed_history_retains_exact_ordered_integration_seals(self):
+        history = self.record["validated_integration_merge_history"]
+        self.assertEqual(len(history), 18)
+        if any(history.values()):
+            for row in self.m["policy_inputs"] + self.m["candidate_sources"]:
+                self.assertEqual(history[row["path"]], [v.PUBLICATION_SEAL, v.ROUND3_DONOR_SEAL])
+            for row in self.m["fixtures"]:
+                self.assertEqual(history[row["path"]], [v.R2_BINDING_SEAL, v.PUBLICATION_SEAL])
+
+    def test_composed_history_rejects_reordered_and_extra_seals(self):
+        reader = Mock()
+        row = self.m["policy_inputs"][0]
+        for observed in ([v.ROUND3_DONOR_SEAL, v.PUBLICATION_SEAL],
+                         [v.PUBLICATION_SEAL, v.ROUND3_DONOR_SEAL, "a" * 40]):
+            reader.path_history.return_value = observed
+            self.rejected("extra/unapproved or reordered repair history", v.reviewed_source_history,
+                          reader, self.m["source_snapshot_commit"], "b" * 40, row["path"],
+                          row["source_snapshot"])
+        reader.ancestor.assert_not_called()
+
+    def test_composed_history_rejects_content_change_at_named_merge(self):
+        reader = Mock()
+        reader.path_history.return_value = [v.PUBLICATION_SEAL, v.ROUND3_DONOR_SEAL]
+        tree, first_parent, _ = v.INTEGRATION_SEALS[v.PUBLICATION_SEAL]
+        reader.commit.return_value = {"tree": tree, "parents": [first_parent, "a" * 40]}
+        before = b"inherited content\n"
+        reader.file.side_effect = [before, b"changed content\n"]
+        self.rejected("integration merge changed protected bytes", v.reviewed_source_history,
+                      reader, self.m["source_snapshot_commit"], "b" * 40,
+                      self.m["qualifier_path"], v.identity(before))
 
     def test_manifest_unknown_swap_is_rejected(self):
         proposal = self.proposed_copy()
