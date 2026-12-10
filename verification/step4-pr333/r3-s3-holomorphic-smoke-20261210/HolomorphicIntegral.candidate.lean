@@ -79,42 +79,50 @@ derivative v ↦ ∑ᵢ (∂P/∂Xᵢ)(x)·vᵢ, given by the formal partial der
 @[fun_prop] lemma hasFDerivAt_mvPolynomial_eval {ι} [Fintype ι] (P : MvPolynomial ι ℂ) x :
   HasFDerivAt (𝕜 := ℂ) (P.eval ·) (∑ i, (P.pderiv i).eval x • .proj i) x := by
   classical
-  refine P.induction_on ?_ ?_ ?_
+  apply P.induction_on
   · intro a
-    simp [add_smul, mul_smul, ← smul_sum, apply_ite] <;> fun_prop
+    have hc : HasFDerivAt (𝕜 := ℂ) (fun _ : ι → ℂ => a) 0 x :=
+      hasFDerivAt_const a x
+    convert hc using 1
+    · ext y
+      simp
+    · ext y
+      simp
   · intro p q hp hq
-    have hD :
-        (∑ i, ((p + q).pderiv i).eval x •
-          (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)) =
+    have hmap : (∑ i, ((p + q).pderiv i).eval x •
+        (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)) =
         (∑ i, (p.pderiv i).eval x • ContinuousLinearMap.proj i) +
-        (∑ i, (q.pderiv i).eval x • ContinuousLinearMap.proj i) := by
-      simp [add_smul, Finset.sum_add_distrib]
-    simpa only [MvPolynomial.eval_add, hD, Pi.add_apply] using hp.add hq
+          (∑ i, (q.pderiv i).eval x • ContinuousLinearMap.proj i) := by
+      ext y
+      simp [Finset.sum_add_distrib, add_mul]
+    rw [hmap]
+    simpa only [map_add] using hp.fun_add hq
   · intro p n hp
-    have hn : HasFDerivAt (𝕜 := ℂ) (fun y : ι → ℂ => y n)
-        (ContinuousLinearMap.proj n) x := by fun_prop
-    have hX :
-        (∑ i, ((MvPolynomial.X n : MvPolynomial ι ℂ).pderiv i).eval x •
-          (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)) =
-        ContinuousLinearMap.proj n := by
-      rw [Finset.sum_eq_single n]
-      · simp
-      · intro i _ hi
-        simp [MvPolynomial.pderiv_X_of_ne (Ne.symm hi)]
-      · simp
-    have hD :
-        (∑ i, ((p * MvPolynomial.X n).pderiv i).eval x •
-          (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)) =
-        p.eval x • (∑ i, ((MvPolynomial.X n : MvPolynomial ι ℂ).pderiv i).eval x •
-          ContinuousLinearMap.proj i) +
-        x n • (∑ i, (p.pderiv i).eval x • ContinuousLinearMap.proj i) := by
-      rw [Finset.smul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro i _
-      simp only [MvPolynomial.pderiv_mul, MvPolynomial.eval_add, MvPolynomial.eval_mul,
-        MvPolynomial.eval_X, add_smul, smul_smul]
-      ac_rfl
-    simpa only [MvPolynomial.eval_mul, MvPolynomial.eval_X, hD, hX, Pi.mul_apply] using hp.mul hn
+    let L : (ι → ℂ) →L[ℂ] ℂ := .proj n
+    have hfun : (fun y : ι → ℂ => y n) = (L : (ι → ℂ) → ℂ) := by
+      funext y
+      exact (ContinuousLinearMap.proj_apply n y).symm
+    have hproj : HasFDerivAt (𝕜 := ℂ) (fun y : ι → ℂ => y n) L x := by
+      rw [hfun]
+      exact L.hasFDerivAt
+    have hmap : (∑ i, ((p * MvPolynomial.X n).pderiv i).eval x •
+        (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)) =
+        p.eval x • L + x n • (∑ i, (p.pderiv i).eval x • ContinuousLinearMap.proj i) := by
+      ext y
+      simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.add_apply,
+        ContinuousLinearMap.smul_apply, smul_eq_mul, ContinuousLinearMap.proj_apply, L]
+      calc
+        _ = ∑ i : ι, (x n * ((p.pderiv i).eval x * y i) +
+            if i = n then p.eval x * y n else 0) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          by_cases h : i = n
+          · subst i
+            simp [MvPolynomial.pderiv_mul] <;> ring
+          · simp [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X_of_ne (Ne.symm h), h] <;> ring
+        _ = _ := by simp [Finset.sum_add_distrib, Finset.mul_sum, add_comm]
+    rw [hmap]
+    simpa only [map_mul, MvPolynomial.eval_X] using hp.fun_mul hproj
 
 variable {E F : _} {X} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace
   ℂ F] [MeasurableSpace X] {μ : Measure X}

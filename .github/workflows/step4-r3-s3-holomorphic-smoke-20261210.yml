@@ -25,7 +25,7 @@ env:
   ORCHESTRATION_PATH: verification/step4-pr333/r3-s3-hosted-20261210/hosted_twopass.py
   ORCHESTRATION_SHA256: 3c14f1777dfdd1f3af83084de2c21fd289993de65f32652ae56c55b008f55bc4
   CANDIDATE_PATH: verification/step4-pr333/r3-s3-holomorphic-smoke-20261210/HolomorphicIntegral.candidate.lean
-  CANDIDATE_BLOB: 9f888c21ede37b6cef0a0f989f36767ba07bece3
+  CANDIDATE_BLOB: fd808b29e42ae13fcfb88334473e500d6e5d2fdc
   PYTHONDONTWRITEBYTECODE: '1'
   LEAN_ABORT_ON_PANIC: '1'
   LEAN_NUM_THREADS: '2'
