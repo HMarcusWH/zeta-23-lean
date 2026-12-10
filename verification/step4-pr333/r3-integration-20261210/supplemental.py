@@ -29,6 +29,14 @@ SELECTED_TERMINAL_SCHEMA = "STEP4_R3_SELECTED_ENDPOINT_TERMINAL_ROOTS_V1"
 SELECTED_ORIGIN_LOCK = HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_REQUIRED_ORIGINS.json"
 SELECTED_ORIGIN_LOCK_SHA256 = "a31af90988257ae615e775ceeb533f3366a204efce3f99d34944ace24608456e"
 S4_DISCOUNTED_TERMINAL_SCHEMA = "STEP4_R3_S4_DISCOUNTED_TERMINAL_ROOTS_V1"
+TERMINAL_ROOTS = {
+    SELECTED_TERMINAL_SCHEMA: (
+        "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedEndpointTerminal",
+        "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_selected_endpoint"),
+    S4_DISCOUNTED_TERMINAL_SCHEMA: (
+        "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceTerminal",
+        "Zeta23Arithmetic.Research.Step4Compression.S4.riemannHypothesis_s4_discounted_whole_source"),
+}
 CENTRAL = {
     "STEP4_R3_CENTRAL_COMPLETION_ROOTS_V1": (
         HERE.parent / "r3-central-completion-20261210/CENTRAL_COMPLETION_ROOTS.json",
@@ -445,19 +453,20 @@ def per_root_policy(q, graph, rows):
     return results
 
 
-def selected_terminal_guard(repo, terminal):
+def terminal_guard(repo, terminal):
     from types import SimpleNamespace
 
     direct = load("r3_selected_terminal_endpoint_checker", S3 / "direct4_qualify.py")
     _, original, _ = direct.load_tools(repo)
     module = terminal["module"]
-    probes.require(module.endswith("SelectedEndpointTerminal"), "wrong selected terminal audit module")
+    probes.require((module, terminal["root"]) in TERMINAL_ROOTS.values(),
+                   "wrong terminal audit root or module")
     return direct, direct.endpoint_cut_source(SimpleNamespace(
         __file__=original.__file__, S3=module.removesuffix("Terminal"), TERMINAL=terminal["root"]))
 
 
-def selected_terminal_endpoint_cut(q, args, evidence, stock, terminal, *, execute):
-    direct, guard_source = selected_terminal_guard(args.repo, terminal)
+def terminal_endpoint_cut(q, args, evidence, stock, terminal, *, execute):
+    direct, guard_source = terminal_guard(args.repo, terminal)
     core = Path("Zeta23/OPICANativeTerminal/AuditCore.lean")
     core_source = args.repo / core
     probes.require(core_source.read_bytes()
@@ -493,7 +502,7 @@ def selected_terminal_endpoint_cut(q, args, evidence, stock, terminal, *, execut
         if tag == "selected-terminal-rh-endpoint-cut":
             probes.require(log.count("S3_RH_ENDPOINT_CUT_PASS") == 1, "selected terminal endpoint cut incomplete")
     result = {
-        "schema": "PR333_R3_SELECTED_TERMINAL_ENDPOINT_CUT_V1", "head": stock["head"], "tree": stock["tree"],
+        "schema": "PR333_R3_TERMINAL_ENDPOINT_CUT_V1", "head": stock["head"], "tree": stock["tree"],
         "root": terminal["root"], "proof_acceptance": False,
         "executed_evidence_path": str(origin), "executed_repo_path": str(original_repo),
         "audit_core_source_sha256": q.sha(core_source), "guard_source_sha256": q.sha(guard),
@@ -532,9 +541,10 @@ def verify_policy(q, args, evidence, *, stage=None, execute_endpoint=False):
             probes.require(stock["project_source_sha256"].get("project-sources/" + path)
                            == record["donor_source_bindings"][path]["sha256"],
                            "alternative GWIN proof used a different required origin source: " + path)
-    if record["schema"] == SELECTED_TERMINAL_SCHEMA:
-        terminal, = rows
-        result["exact_selected_terminal_endpoint_cut_sha256"] = selected_terminal_endpoint_cut(
+    if record["schema"] in TERMINAL_ROOTS:
+        identity = TERMINAL_ROOTS[record["schema"]]
+        terminal, = (row for row in rows if (row["module"], row["root"]) == identity)
+        result["exact_terminal_endpoint_cut_sha256"] = terminal_endpoint_cut(
             q, args, evidence, stock, terminal, execute=execute_endpoint)
     return result
 

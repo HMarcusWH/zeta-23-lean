@@ -101,7 +101,7 @@ class RoutingTest(unittest.TestCase):
                       policy["forbidden_exact_additions"])
         self.assertIn(aggregate["root"], policy["required_actual_inputs"])
         self.assertFalse(terminal["proof_acceptance"])
-        _, guard = supplemental.selected_terminal_guard(repo, terminal)
+        _, guard = supplemental.terminal_guard(repo, terminal)
         self.assertTrue(guard.startswith("import " + terminal["module"] + "\n"))
         self.assertIn("let target := `" + terminal["root"], guard)
         self.assertIn("Meta.isDefEq c.type stock", guard)
@@ -114,6 +114,18 @@ class RoutingTest(unittest.TestCase):
         stock["project_source_sha256"]["project-sources/" + selector] = "0" * 64
         with self.assertRaisesRegex(ValueError, "different required origin source.+M51M50Handoff.lean"):
             supplemental.check_selected_stage_bindings(record, stock)
+
+    def test_universal_terminal_cut_binds_exactly_the_rh_root(self):
+        repo = supplemental.REPO
+        _, _, rows = supplemental.registry(repo, "r3-s4-whole-source-terminal")
+        identity = supplemental.TERMINAL_ROOTS[supplemental.S4_DISCOUNTED_TERMINAL_SCHEMA]
+        terminal, = (row for row in rows if (row["module"], row["root"]) == identity)
+        _, guard = supplemental.terminal_guard(repo, terminal)
+        self.assertIn("let target := `" + terminal["root"], guard)
+        self.assertIn("pre-existing unconditional RH used via", guard)
+        receiver = next(row for row in rows if row != terminal)
+        with self.assertRaisesRegex(ValueError, "wrong terminal audit root or module"):
+            supplemental.terminal_guard(repo, receiver)
 
     def test_requirement_cannot_be_paid_by_other_root(self):
         rows = [
