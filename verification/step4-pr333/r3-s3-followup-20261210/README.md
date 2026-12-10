@@ -95,3 +95,17 @@ python -B direct4_qualify.py verify \
 ```
 
 `plan` writes the exact packet and source/import plan without invoking Lean. It labels its output `SOURCE_PLAN_ONLY_NOT_EXECUTED`. The targeted Python controls are run with `python -B -m unittest -v test_direct4_qualify` and again with `-O`; they do not constitute execution of the intended Lean rejection controls. Independent repeat, dependency rebuild and the unchanged alternate-checker/preflight chain remain separate gates. The driver neither bypasses nor relabels a failure of those gates.
+
+## Actual projected-map and physical-lift qualification
+
+`actual7_qualify.py` is a separate proposed seven-root scope. It checks the three unchanged actual projected-map candidates and four physical-lift candidates against separately frozen literal fixtures. The original projected-map fixture remains fixed at `e7d644a733554b784d97940821125b3f6a0f6efb`; the physical fixture was independently committed at `f479810e046e0714289dca06d559a50691aa37c3` before its candidate existed. `RankPhysicalRoots.json` preserves their proposed status and exact required-input/exclusion cuts.
+
+Stock requires an already verified same-head direct4 stage. It authenticates all reused project objects, compiles both independent fixtures before either candidate module, then runs the unchanged rigid comparison and controls for all seven roots. It does not rewrite a frozen registry. The physical conclusions retain the caller's positive rational scale and every original twist. The matrix conclusion is for fixed bases of the original ramified source and the actual theta-one range. Nonzero complex rank or a matrix entry does not certify a nonintegral valuation quotient, an affordable selected-family index, or strict independent M48 normalization.
+
+## All 87 actual compiler origins
+
+`origin87_qualify.py run` requires real direct4 stock and closure receipts. It compiles only the two additional bound-origin modules missing from the direct cone and asks the pinned compiler for the exact origin of every one of the 87 bound declarations, including definitions. The exact ordered population, live and retained extra objects, command records, source bytes and donor receipts are verified before and after the census. The two conditional modules receive metadata coverage only. Use `verify` to recheck the complete receipt.
+
+## Fresh and alternate kernels
+
+`kernel_qualify.py` accepts only `s3-original-direct4` and `s3-actual-physical7`. Its `fresh`, `alternate`, `verify-fresh` and `verify-alternate` phases require authentic stock and closure evidence for that exact scope and source. The alternate phase retains the unchanged mandatory sandbox preflight, all original primitive exports, both Nanoda and stock-kernel acceptance, and the real forbidden-axiom negative control. The registered generic M47 scope continues to use unchanged R2 qualification. Cached dependency authentication does not establish an independent source rebuild. Successful individual receipts make no automatic scientific admission or original-unit discharge.
