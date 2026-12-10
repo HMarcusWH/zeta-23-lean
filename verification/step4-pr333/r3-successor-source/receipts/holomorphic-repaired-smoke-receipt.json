@@ -1,0 +1,31 @@
+{
+  "schema": "PR333_R3_HOLOMORPHIC_HOSTED_SMOKE_REVIEW_V1",
+  "run": 48618611192,
+  "attempt": 1,
+  "job": 149410390647,
+  "workflow_head": "0fd0dbfd1a9c6e8107e7e6edd718057202fd5d3f",
+  "proof_source": "f5ac334fa0abf6cc567cb8df5ff13cf487718799",
+  "proof_source_tree": "5aa7ddaf8f4c6c945aedc62c17f75c464014812d",
+  "candidate_blob": "fd808b29e42ae13fcfb88334473e500d6e5d2fdc",
+  "candidate_sha256": "d6bb66e2e65380ec5b2a6cce3c1b79abd90d41d5f4f3a00fb469d4184ae4de53",
+  "literal_header_unchanged": true,
+  "compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "platform": "x86_64-unknown-linux-gnu",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_tree": "0db52fa68e6b0c5b917c22bc6383325391a00610",
+  "artifact": {
+    "id": 16445587600,
+    "bytes": 3082105,
+    "verified_sha256": "475ba867e9e80a4173aad2ceba87b52577a3071e3d0e4a0fb581d03e92f90de3",
+    "source_binding_sha256": "870223e3e1070fa3bb13a50cad95339cdccf76e3a41a0cc9f213425a4d2841c2",
+    "runtime_receipt_sha256": "d7c6d679d8f2880fe75da672bcec807f831070580afa369e8c0b4414a4da8cb0",
+    "effective_source_receipt_sha256": "65b26a4a069cb05af1926022cb493063e8073067c484d20d7ced4021523b4b96",
+    "package_receipt_sha256": "bded578c418230d4121c9259743566840ae516a714a2f380cdff91582a3a8a4a",
+    "holomorphic_object_sha256": "0997bfacc705c2f3bec7e687a66a42c4d9cb326d886b595cf1d06ea03fbd3f84"
+  },
+  "result": "PASS_THREE_MODULE_STOCK_SMOKE_ONLY",
+  "audited_source_byte_match": "9930b7f0acbd075434cc1aabf07018962e98061e",
+  "audited_source_runtime_receipt": null,
+  "dependency_rebuild": "NOT_PERFORMED",
+  "proof_acceptance": false
+}
