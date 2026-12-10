@@ -13,7 +13,7 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from replay_successor import tracked_inventory
 
-MANIFEST_SHA256 = "5ff6099dbbaa7acd5002b49fe0dee962c9c607aa4e62afdac80485dff6641b34"
+MANIFEST_SHA256 = "ecf8f6cdbe80b16662c801727720c6b49756f71274ca34a8e4ba9dcf96510bd5"
 PATHS = {
     "Zeta23Arithmetic/Lib/DiscreteSeries/CuspKernel/CircleMean.lean",
     "Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral.lean",

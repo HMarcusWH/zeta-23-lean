@@ -1,14 +1,58 @@
 #!/usr/bin/env python3
-"""Exercise the shared dependency receipt validator with source-only controls."""
+"""Exercise compact source and dependency receipt validators without Lean."""
 
+import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import compact_dependency_rebuild as dependencies
+from supplemental import load
 
 
 class DependencyTransferTest(unittest.TestCase):
+    def test_committed_support_manifest_applies_exact_repairs(self):
+        repo = dependencies.REPO
+        directory = repo / "verification/step4-pr333/r3-successor-source"
+        manifest = directory / "REPAIRS.json"
+        repairs = load("compact_support_stage_repairs", directory / "apply_compact_sources.py")
+        rows = [row for row in json.loads(manifest.read_bytes())["compact_changes"]
+                if row["path"] in repairs.PATHS]
+        self.assertEqual(len(rows), 2)
+        head, tree = repairs.git(repo, "rev-parse", "HEAD", "HEAD^{tree}").decode().splitlines()
+        with tempfile.TemporaryDirectory() as work:
+            stage = Path(work).resolve() / "stage"
+            for row in rows:
+                path = stage / row["path"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(repairs.git(repo, "cat-file", "blob", row["preimage_git_blob"]))
+            (stage / "lean-toolchain").write_text("leanprover/lean4:v4.35.0\n", encoding="utf-8")
+            receipt = stage.parent / "s3-source.json"
+            sources = repairs.tracked_inventory(stage)
+            receipt.write_bytes(json.dumps({"head": head, "tree": tree, "sources": sources}).encode())
+            original_receipt = receipt.read_bytes()
+            read_bytes = Path.read_bytes
+
+            def modified_manifest(path):
+                data = read_bytes(path)
+                return data + b"\n" if path == manifest else data
+
+            with patch.object(Path, "read_bytes", modified_manifest):
+                with self.assertRaisesRegex(ValueError, "reviewed compact support-repair manifest differs"):
+                    repairs.apply(repo, stage, receipt, manifest)
+            self.assertEqual(receipt.read_bytes(), original_receipt)
+            self.assertEqual(repairs.tracked_inventory(stage), sources)
+
+            repairs.apply(repo, stage, receipt, manifest)
+            effective = json.loads(receipt.read_bytes())
+            stage_repairs = effective["reviewed_r3_compact_repairs"]
+            self.assertFalse(stage_repairs["proof_acceptance"])
+            self.assertEqual(receipt.with_name(stage_repairs["predecessor_receipt"]).read_bytes(), original_receipt)
+            self.assertEqual(effective["sources"], repairs.tracked_inventory(stage))
+            for row in rows:
+                self.assertEqual(repairs.blob((stage / row["path"]).read_bytes()), row["postimage_git_blob"])
+
     def test_receipt_requires_same_clean_rebuild_and_runtime_members(self):
         gate = dependencies.gate
         with tempfile.TemporaryDirectory() as work:
