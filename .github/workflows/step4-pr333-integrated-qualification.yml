@@ -36,8 +36,16 @@ jobs:
         run: |
           set -euo pipefail
           root=verification/step4-pr333/integration-20261209
-          python3 -B "$root/check_integration.py" --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/composition.json"
-          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
+          r3_anchor=fcb5e2c969438028371679b9f441eeba872383f3
+          if git --no-replace-objects merge-base --is-ancestor "$r3_anchor" "$SOURCE_SHA"; then
+            python3 -B verification/step4-pr333/r3-successor-source/verify_predecessor.py \
+              --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/r3-source-gates"
+            python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_r3_scope
+            python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_step4_r3_scope
+          else
+            python3 -B "$root/check_integration.py" --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/composition.json"
+            python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
+          fi
           mkdir "$RUNNER_TEMP/finite-controls"
           node --version > "$RUNNER_TEMP/finite-controls/node-version.txt"
           node verification/s4-m48-generic/controls.mjs > "$RUNNER_TEMP/finite-controls/s4-rational.json"
@@ -62,6 +70,7 @@ jobs:
           name: integrated-source-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/composition.json
+            ${{ runner.temp }}/r3-source-gates
             ${{ runner.temp }}/finite-controls
           if-no-files-found: warn
 

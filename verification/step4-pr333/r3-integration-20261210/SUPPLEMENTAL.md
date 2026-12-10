@@ -37,6 +37,31 @@ endpoint roots require the original intermediate family matrix. Fresh replay
 uses the delivered checker command/verifier, and the final comparison
 requires both named repeats, both fresh receipts and both alternate receipts.
 
+To run reviewed Round 2 and Round 3 compact scopes on one source head, commit a
+new `ROUND3_ACTIVE_SCOPES.json` marker with the reviewed successor. Replace
+`<previous-pr-head>` with the full Git SHA of PR #333 immediately before
+publication. The normal PR synchronization authenticates the changed marker,
+previous-head ancestry, clean current checkout and both exact registries.
+
+```json
+{
+  "schema": "STEP4_R2_R3_SUCCESSOR_SUPPLEMENTAL_CAMPAIGN_V1",
+  "registry_sha256": {
+    "r2-successor": "2ae3bfb7e724ab2f720819746ce479a6c7b7bb845c2303cdfd5bd7acdd52b5e2",
+    "r3": "861cb5ff451f2ef0f5df5b28302223740080d56e3d47b9ecd5e6b67cc7414b3e"
+  },
+  "reviewed_predecessor": "<previous-pr-head>",
+  "scopes": ["s2-endpoint-generic", "r3-02-actual-intermediate-family-matrix", "r3-03-selected-endpoint-supply"]
+}
+```
+
+List distinct registered scopes, including at least one from each round in a
+mixed marker. Include only scopes that need execution on this head. The
+composition workflow runs one authenticated clean compact
+dependency build for the campaign. Each selected scope retains its registry
+digest, qualification route, two fresh runs and receipt comparison on the
+same successor head. An unchanged marker starts no proof matrix.
+
 `gwin_original.py` runs the exact delivered Gamma successor-provenance
 validator before invoking the unchanged analytic qualification phases for
 `gwin-original`. It keeps all original freeze labels and bytes. Git 2.56 or

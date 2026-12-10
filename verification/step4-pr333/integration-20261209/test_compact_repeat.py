@@ -91,7 +91,8 @@ class CompactRepeatControls(unittest.TestCase):
             gate.check_axioms(good, ["Actual.root"], {"Actual.root": ["propext"]})
 
     def test_unsafe_paths_rejected(self):
-        for name in ("../secret", "/absolute", "", ".", "logs/../../outside"):
+        for name in ("../secret", "/absolute", "", ".", "logs/../../outside", "C:outside",
+                     r"C:\outside", r"logs\..\outside", r"\outside"):
             with self.assertRaises(ValueError):
                 gate.safe_relative(name)
 
