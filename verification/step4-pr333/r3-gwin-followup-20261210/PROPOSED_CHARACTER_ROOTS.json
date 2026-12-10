@@ -1,0 +1,57 @@
+{
+  "schema": "R3_GWIN_FOLLOWUP_CHARACTER_BOUND_PROPOSAL_V1",
+  "status": "PROPOSED_SUPPLEMENTAL_ROOTS_NOT_ADMITTED",
+  "canonical_prior_interface": {
+    "commit": "95054745f3f510d528bde777fab0f15ddb7103bc",
+    "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+    "sha256": "50e252bd31e1079a6ae70ce3d5fe04e191f1f5e09d75b9ef0aabeb090b45d8dd",
+    "changed": false
+  },
+  "equivalent_alternative": {
+    "commit": "bd979d45d5fa19747ee43ecaf3194d845619a4f5",
+    "module": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+    "qualification_receipts_transfer": false
+  },
+  "fixture": {
+    "path": "verification/step4-pr333/r3-gwin-followup-20261210/CharacterBoundsExpected.lean",
+    "module": "CharacterBoundsExpected",
+    "freeze": "880e0f7027a5b9404e715c8a3359d185e610c841",
+    "parent": "95054745f3f510d528bde777fab0f15ddb7103bc",
+    "sha256": "9e4fa68c4cc601130a2cfa604bca46c2943939a43fde731dbf8220c923140a61",
+    "git_blob": "5887872867753495926368cde2864cfc70876565",
+    "bytes": 1240,
+    "candidate_absent_at_freeze": true
+  },
+  "candidate": {
+    "path": "Zeta23/Step4Compression/Analytic/GWIN/FixedModulusCharacterBounds.lean",
+    "module": "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusCharacterBounds",
+    "sha256": "568d42a3552f02e3cbf6e65b22aff5289be484dd33c5917812f009f537a7db12"
+  },
+  "roots": [
+    {
+      "proposed_id": "R3-08-FOLLOWUP.CHAR.01",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.nonprincipal_character_partial_sum_le",
+      "expected": "R3GWINFollowupExpected.characterPartialSumBound",
+      "statement": "For every positive q, actual nonprincipal complex Dirichlet character modulo q, and natural N, the norm of the sum over Icc 1 N is at most q."
+    },
+    {
+      "proposed_id": "R3-08-FOLLOWUP.CHAR.02",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.nonprincipal_character_log_twist_le",
+      "expected": "R3GWINFollowupExpected.characterLogTwistBound",
+      "statement": "For every positive q, actual nonprincipal complex Dirichlet character modulo q, N >= 1 and real t, the norm of the sum of chi(n)*exp(i*t*log(n)) over Icc 1 N is at most q*(1+abs(t)*log(N))."
+    }
+  ],
+  "accounting": {
+    "new_declaration_roots": 2,
+    "new_mathematical_contributions": 1,
+    "original_frozen_units_discharged": 0,
+    "prior_prime_power_roots_recounted": false,
+    "fixed_modulus_apvk_proved": false,
+    "family003_qualified_by_this_proposal": false,
+    "arbitrary_small_s1_s2_tolerances_supplied": false
+  },
+  "proof_acceptance": false,
+  "canonical_admission": false,
+  "independent_supplier_admitted": false,
+  "qualification": "Separate execution receipts must identify the exact committed candidate, frozen fixture, compiler, dependencies, expected types, axioms, closure and named exports."
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "R3_GWIN_LITERAL_FIXTURE_PROVENANCE_V1",
+  "status": "FROZEN_BEFORE_CANDIDATE",
+  "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+  "fixture_commit": "82c516d17d5cb4c5f27787761d86d1ab9b8d7c35",
+  "fixture_git_blob": "22eae713e66e721cbe6cfb177941352a1ddd1fb7",
+  "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+  "fixture_bytes": 1952,
+  "base_commit": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "authorship": "Parent authored literal expanded propositions without candidate import; separate candidate agent wrote proof after freeze acknowledgement.",
+  "candidate_original_sha256": "50e252bd31e1079a6ae70ce3d5fe04e191f1f5e09d75b9ef0aabeb090b45d8dd",
+  "candidate_repaired": false,
+  "publication_note": "One unreferenced cloud tree e447bd581e1664afbee1cb90bde977ed9e5862aa was created during outage; no cloud commit or branch resulted. Actual source lineage is local fixture commit followed by candidate commit.",
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false
+}

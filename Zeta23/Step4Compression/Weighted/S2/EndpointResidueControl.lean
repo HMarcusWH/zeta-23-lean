@@ -88,7 +88,8 @@ theorem eventual_residue_bound_of_strict_locations {ι : Type*}
   calc
     _ ≤ C * x ^ ((1 : ℝ) / 16 - 1) +
         (∑' i, ‖a i‖ * x ^ ((ρ i).re - θ)) * x ^ (θ - 1) :=
-      add_le_add_left hseries _
+      by simpa only [add_comm] using (add_le_add_left hseries
+        (C * x ^ ((1 : ℝ) / 16 - 1)))
     _ = (C * x ^ ((1 : ℝ) / 16 - θ) +
         ∑' i, ‖a i‖ * x ^ ((ρ i).re - θ)) * x ^ (θ - 1) := by
       rw [hlineeq, add_mul]

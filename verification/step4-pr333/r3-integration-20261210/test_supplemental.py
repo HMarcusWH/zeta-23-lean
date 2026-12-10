@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Verify exact registry and root-specific policy behavior without Lean."""
+
+import copy
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+
+import supplemental
+
+
+class RoutingTest(unittest.TestCase):
+    def setUp(self):
+        self.registry = json.loads(supplemental.REGISTRY.read_bytes())
+
+    def test_population_and_existing_fixture_aliases(self):
+        supplemental.validated_registry(self.registry, supplemental.REPO)
+        fixtures = self.registry["fixtures"]
+        for alias in ("R3Expected.F001", "R3Expected.F002", "R3Expected.F003"):
+            donor_paths = [f for f in fixtures if f["donor_module"] == alias]
+            self.assertEqual(len(donor_paths), 2)
+            self.assertNotEqual(donor_paths[0]["module"], donor_paths[1]["module"])
+            for f in donor_paths:
+                self.assertEqual(supplemental.probes.blob((supplemental.REPO / f["path"]).read_bytes()),
+                                 f["blob"])
+
+    def test_mutated_route_is_rejected(self):
+        altered = copy.deepcopy(self.registry)
+        row = next(r for r in altered["roots"] if r["id"] == "R3-03-FU.08")
+        row["dependency_policy"]["required_actual_inputs"].remove("Data.m48_marked_intermediate_family_matrix")
+        with self.assertRaisesRegex(ValueError, "registry differs"):
+            supplemental.validated_registry(altered, supplemental.REPO, check_files=False)
+
+    def test_requirement_cannot_be_paid_by_other_root(self):
+        rows = [
+            {"id": "test1", "root": "Selected.cert", "dependency_policy": {
+                "required_actual_inputs": ["Actual.required"],
+                "required_origins": {"Actual.required": "Actual.Original"},
+            }},
+            {"id": "test2", "root": "Other.cert", "dependency_policy": {}},
+        ]
+        channels = ("type_refs", "value_refs", "structural_refs", "instance_refs")
+        q = SimpleNamespace(CHANNELS=channels)
+
+        def node(name, module, refs):
+            return {"name": name, "module": module, "type_refs": [], "value_refs": refs,
+                    "structural_refs": [], "instance_refs": []}
+
+        with tempfile.TemporaryDirectory() as temp:
+            graph = Path(temp) / "closure.jsonl"
+
+            def write(nodes):
+                graph.write_text("".join(json.dumps(node) + "\n" for node in nodes), encoding="utf-8")
+
+            a = node("Selected.cert", "Selected.Scope", [])
+            b = node("Other.cert", "Other.Scope", ["Actual.required"])
+            c = node("Actual.required", "Actual.Original", [])
+            write([a, b, c])
+            with self.assertRaisesRegex(ValueError, "test1 misses"):
+                supplemental.per_root_policy(q, graph, rows)
+            a["value_refs"].append("Actual.required")
+            write([a, b, c])
+            self.assertEqual(supplemental.per_root_policy(q, graph, rows)["test1"]["reachable"], 2)
+            c["module"] = "Actual.Alternate"
+            write([a, b, c])
+            with self.assertRaisesRegex(ValueError, "wrong origin"):
+                supplemental.per_root_policy(q, graph, rows)
+
+
+if __name__ == "__main__":
+    unittest.main()
