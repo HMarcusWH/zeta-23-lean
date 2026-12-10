@@ -141,14 +141,35 @@ lemma integral_idem_mul_eq_zero [IsTopologicalGroup G] [SecondCountableTopology 
     simp_all [T]; grw [← hW]; simpa [dist_eq_norm', ← mul_assoc, *, integral_sub, he.comp_mul_left,
       ← l _ (by simpa using div_mem (hb x) ha) (_ * x), ← integral_mul_left_eq_self (fun g ↦ e (_ *
       g) * _) (b x)] using! hd (he.sub (he.comp_mul_left (b x)⁻¹)) f x
-  have := by simpa [((by ext; simp [U, S, T, ← integral_const_mul, *, hP _ ha, add_mul, exp_add, m,
-    circleMap, mul_left_comm] : SemiconjBy U S (exp ((↑n)⁻¹ * Real.pi * -I) • S)).pow_right
-    n).eq, mul_sub, smul_pow, ← exp_nat_mul, h0.ne', field, mul_two, SameRay.rfl.norm_add] using
-    norm_add_le_of_le (norm_mul_le_of_le w (refl ‖S ^ n‖)) (norm_mul_le_of_le le_rfl w)
+  have hSC : SemiconjBy U S (exp ((↑n)⁻¹ * Real.pi * -I) • S) := by
+    ext
+    simp [U, S, T, ← integral_const_mul, *, hP _ ha, add_mul, exp_add, m,
+      circleMap, mul_left_comm]
+  have hnC : (n : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
+  have harg : (n : ℂ) * ((n : ℂ)⁻¹ * Real.pi * -I) = -(Real.pi * I) := by
+    rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hnC, one_mul, mul_neg]
+  have hroot : exp ((n : ℂ)⁻¹ * Real.pi * -I) ^ n = -1 := by
+    rw [← exp_nat_mul, harg, exp_neg, exp_pi_mul_I]
+    norm_num
+  have hrot : U * S ^ n = -(S ^ n * U) := by
+    rw [(hSC.pow_right n).eq, smul_pow, hroot, neg_one_smul, neg_mul]
+  have hsum : (1 - U) * S ^ n + S ^ n * (1 - U) = S ^ n + S ^ n := by
+    rw [sub_mul, mul_sub, one_mul, mul_one, hrot]
+    abel
+  have hbound := norm_add_le_of_le (norm_mul_le_of_le w (le_rfl : ‖S ^ n‖ ≤ ‖S ^ n‖))
+    (norm_mul_le_of_le (le_rfl : ‖S ^ n‖ ≤ ‖S ^ n‖) w)
+  rw [hsum, SameRay.rfl.norm_add] at hbound
+  have hnormzero : ‖S ^ n‖ = 0 :=
+    le_antisymm (by linarith only [hbound]) (norm_nonneg _)
+  have hiter (y : p) : (⇑S)^[n] y = 0 := by
+    have hop := (S ^ n).le_opNorm y
+    rw [hnormzero, zero_mul] at hop
+    have hzero : (S ^ n) y = 0 := norm_le_zero_iff.1 hop
+    simpa only [FunLike.coe_pow_eq_iterate] using hzero
   refine congr($((Function.Injective.of_ker S fun ⟨f, k, _⟩ h ↦ Subtype.ext (norm_le_zero_iff.1
     (le_imp_le_of_lt_imp_lt (mul_lt_mul_of_pos_right hn) ((le_div_iff₀' (by simpa)).1
-    (norm_le_of_nonempty.2 fun x ↦ .trans (b := ‖T (m * f - m x • f) x‖) ?_ ?_))))).iterate _ ((this
-    _ ⟨V f, by simp_all [T]⟩).trans (iterate_map_zero ..).symm)).1 x)
+    (norm_le_of_nonempty.2 fun x ↦ .trans (b := ‖T (m * f - m x • f) x‖) ?_ ?_))))).iterate _
+    ((hiter ⟨V f, by simp_all [T]⟩).trans (iterate_map_zero ..).symm)).1 x)
   simpa [(congr($h) : T (m * f) = 0), m] using congr(‖$k x‖).ge
   rw [← mul_div, mul_right_comm, ← integral_const_mul]
   apply norm_integral_le_of_norm_le; fun_prop; simp [← sub_mul, m]

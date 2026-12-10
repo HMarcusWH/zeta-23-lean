@@ -5,7 +5,10 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
+import re
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -15,14 +18,61 @@ REGISTRY = HERE / "SUPPLEMENTAL_ROOTS.json"
 S3 = HERE.parent / "r3-s3-followup-20261210"
 REGISTRY_SHA256 = "861cb5ff451f2ef0f5df5b28302223740080d56e3d47b9ecd5e6b67cc7414b3e"
 REGISTRY_SCHEMA = "STEP4_R3_SUPPLEMENTAL_ROOTS_V1"
+RELATIVE_PERIOD_SCHEMA = "STEP4_R3_RELATIVE_PERIOD_ROOTS_V1"
+RELATIVE_PERIOD_FREEZE = "23988269bb14f02d1c371e0d073f545d31c6387b"
+RELATIVE_PERIOD_FIXTURE = "verification/step4-pr333/expected/RelativePeriodCompletionExpected.lean"
+RELATIVE_PERIOD_FIXTURE_BLOB = "c24fabe6797aba61199cf25fc00b22930e9ee404"
+RELATIVE_PERIOD_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean"
+SELECTED_ENDPOINT_SCHEMA = "STEP4_R3_SELECTED_ENDPOINT_COMPLETION_ROOTS_V1"
+ALTERNATIVE_GWIN_SCHEMA = "STEP4_R3_ALTERNATIVE_GWIN_ROOTS_V1"
+SELECTED_ORIGIN_LOCK = HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_REQUIRED_ORIGINS.json"
+SELECTED_ORIGIN_LOCK_SHA256 = "a31af90988257ae615e775ceeb533f3366a204efce3f99d34944ace24608456e"
+CENTRAL = {
+    "STEP4_R3_CENTRAL_COMPLETION_ROOTS_V1": (
+        HERE.parent / "r3-central-completion-20261210/CENTRAL_COMPLETION_ROOTS.json",
+        "7f4d6cdf56a18e6173a21da94a54ba5e6dd6065e32642a9f758967c868269491", 7,
+        ("r3-central-scalar", "r3-central-selected", "r3-central-whole")),
+    SELECTED_ENDPOINT_SCHEMA: (
+        HERE.parent / "r3-selected-endpoint-completion-20261210/SELECTED_ENDPOINT_COMPLETION_ROOTS.json",
+        "3a34a6a3d543a650ce60714210751aaa37f47eaac7222ced268a53fbfb10d5f5", 2,
+        ("r3-actual-selected-endpoint-completion",)),
+    RELATIVE_PERIOD_SCHEMA: (
+        HERE.parent / "r3-relative-period-20261210/RELATIVE_PERIOD_ROOTS.json",
+        "c9da4c72302f7be3e8314d4aaa01fd5a94d9fd414ba08ebc0c3e0cccfc76011d", 3,
+        ("r3-relative-period-support",)),
+    "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1": (
+        HERE.parent / "r3-s4-discounted-completion-20261210/ROOTS.json",
+        "01a3a87713fd3c3695a6756ddf0adfa6c555648c57ce55ebe85e0ed4a37a06da", 1,
+        ("r3-s4-discounted-completion",)),
+    ALTERNATIVE_GWIN_SCHEMA: (
+        HERE.parent / "r3-gwin-alternative-20261210/ROOTS.json",
+        "5cdddbff6d6acfd0a1d36bf5b8667d511264e7275c47e7752f12031d349a643b", 3,
+        ("r3-08-alternative-gwin-prime-power",)),
+}
+ACTIVATION = HERE / "ROUND3_ACTIVE_SCOPES.json"
+ACTIVATION_SCHEMA = "STEP4_R3_SUPPLEMENTAL_CAMPAIGN_V1"
+R2_ACTIVATION_SCHEMA = "STEP4_R2_SUCCESSOR_SUPPLEMENTAL_CAMPAIGN_V1"
+R2_SUCCESSOR = HERE / "R2_SUCCESSOR_SOURCE_BINDING.json"
+R2_SUCCESSOR_SCHEMA = "STEP4_R2_SUCCESSOR_SOURCE_BINDINGS_V1"
+R2_SUCCESSOR_SHA256 = "2ae3bfb7e724ab2f720819746ce479a6c7b7bb845c2303cdfd5bd7acdd52b5e2"
+COMMIT = re.compile(r"[0-9a-f]{40}")
 LANE_COUNTS = {"R3-01": 7, "R3-02": 12, "R3-03": 16, "R3-04": 15,
                "R3-05": 17, "R3-06": 9, "R3-07": 8, "R3-08": 6}
 
 sys.path.insert(0, str(R2))
 import generate_probes as probes
+R2_VALIDATE = probes.validate_registry
 
 
 def validated_registry(record, repo, *, check_files=True):
+    if record.get("schema") == R2_SUCCESSOR_SCHEMA:
+        exact = r2_successor_registry(repo, check_files=check_files)
+        probes.require(record == exact, "Round 2 successor registry differs from its reviewed source binding")
+        return record
+    if record.get("schema") in CENTRAL:
+        _, exact = central_registry(record["schema"], repo, check_files=check_files)
+        probes.require(record == exact, "central scope registry differs from its reviewed source")
+        return record
     probes.require(record.get("schema") == REGISTRY_SCHEMA, "unexpected Round 3 registry schema")
     raw = json.dumps(record, indent=2, ensure_ascii=False).encode() + b"\n"
     probes.require(hashlib.sha256(raw).hexdigest() == REGISTRY_SHA256,
@@ -58,18 +108,228 @@ def validated_registry(record, repo, *, check_files=True):
     return record
 
 
-def registry(repo, scope):
+def authenticate_relative_period_freeze(record, repo):
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", "-C", repo, *args])
+
+    freeze = record["fixture_freeze"]
+    probes.require(freeze == RELATIVE_PERIOD_FREEZE
+                   and {row["fixture"] for row in record["roots"]} == {RELATIVE_PERIOD_FIXTURE}
+                   and {row["source"] for row in record["roots"]} == {RELATIVE_PERIOD_SOURCE},
+                   "relative-period original frozen inputs differ")
+    git("merge-base", "--is-ancestor", freeze, "HEAD")
+    frozen = git("rev-parse", freeze + ":" + RELATIVE_PERIOD_FIXTURE).decode().strip()
+    probes.require(frozen == RELATIVE_PERIOD_FIXTURE_BLOB
+                   and not git("ls-tree", freeze, "--", RELATIVE_PERIOD_SOURCE)
+                   and git("show", freeze + ":" + RELATIVE_PERIOD_FIXTURE) == (repo / RELATIVE_PERIOD_FIXTURE).read_bytes(),
+                   "relative-period fixture did not precede the exact source")
+
+
+def authenticate_alternative_gwin_source(record, repo):
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", repo, *args],
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+
+    freeze, donor = record["fixture_freeze"], record["checked_donor_commit"]
+    rows = record["roots"]
+    fixture_paths = {row["fixture"] for row in rows} | {record["fixture_provenance_path"]}
+    paths = record["allowed_project_source_paths"]
+    modules = [path.removesuffix(".lean").replace("/", ".") for path in paths]
+    git("merge-base", "--is-ancestor", donor, "HEAD")
+    probes.require(git("rev-parse", freeze + "^").decode().strip() == record["original_assignment_base"]
+                   and git("rev-parse", donor + "^").decode().strip() == freeze
+                   and git("rev-parse", donor + "^{tree}").decode().strip() == record["checked_donor_tree"]
+                   and set(git("diff-tree", "--no-commit-id", "--name-status", "-r", freeze)
+                           .decode().splitlines()) == {"A\t" + path for path in fixture_paths}
+                   and not git("ls-tree", freeze, "--", *(row["source"] for row in rows)),
+                   "alternative GWIN original donor tree or independent freeze differs")
+    files = record["donor_source_bindings"]
+    probes.require(set(files) == fixture_paths | set(paths) | {record["original_proposal_path"]},
+                   "alternative GWIN donor binding census differs")
+    source = {}
+    for path, binding in files.items():
+        source[path] = probes.validate_binding(repo, path, binding["sha256"], binding["blob"])
+        for revision in ([freeze, donor, "HEAD"] if path in fixture_paths else [donor, "HEAD"]):
+            probes.require(git("rev-parse", revision + ":" + path).decode().strip() == binding["blob"],
+                           "alternative GWIN history differs at " + path)
+    proposal = json.loads(source[record["original_proposal_path"]])
+    original_roots = [(row["id"], row["root"], row["expected"]) for row in proposal["roots"]]
+    required = set().union(*(row["dependency_policy"]["required_actual_inputs"] for row in rows))
+    canonical_ids = {row["id"] for row in json.loads(REGISTRY.read_bytes())["roots"]}
+    probes.require(proposal["schema"] == "PROPOSED_R3_GWIN_ROOTS_V1"
+                   and proposal["fixture_freeze"] == freeze and proposal["allowed_project_modules"] == modules
+                   and proposal["proposal_only"] is True and proposal["independent_supplier_admitted"] is False
+                   and record["independent_supplier_admitted"] is False
+                   and original_roots == [(row["archived_proposal_id"], row["root"], row["expected"])
+                                         for row in rows]
+                   and not canonical_ids.intersection(row["id"] for row in rows)
+                   and all(row["source"] == proposal["candidate_module"].replace(".", "/") + ".lean"
+                           and row["fixture_module"] == proposal["fixture_module"]
+                           and row["dependency_policy"]["allowed_project_modules"] == modules for row in rows)
+                   and set(proposal["required_actual_inputs"]) <= required,
+                   "alternative GWIN archived policy or effective comparison IDs differ")
+
+
+def authenticate_selected_origins(record, repo, catalog_digest, *, check_files):
+    raw = SELECTED_ORIGIN_LOCK.read_bytes()
+    probes.require(hashlib.sha256(raw).hexdigest() == SELECTED_ORIGIN_LOCK_SHA256,
+                   "selected completion required-origin lock differs")
+    lock = json.loads(raw)
+    by_root = lock["by_root"]
+    definitions = lock["definitions"]
+    probes.require(lock["schema"] == "STEP4_R3_SELECTED_REQUIRED_ORIGINS_V1"
+                   and lock["catalog_sha256"] == catalog_digest and lock["proof_acceptance"] is False
+                   and set(record["scopes"]) == {lock["scope"]}
+                   and set(by_root) == {row["id"] for row in record["roots"]}
+                   and set(definitions) == set().union(*(set(row) for row in by_root.values())),
+                   "selected completion required-origin scope differs")
+    for row in record["roots"]:
+        policy = row["dependency_policy"]
+        origins = by_root[row["id"]]
+        probes.require(len(origins) == 32 and set(origins) == set(policy["required_actual_inputs"])
+                       and all(origins[name] == module for name, module in policy["required_origins"].items())
+                       and all(definitions[name]["module"] == module for name, module in origins.items()),
+                       "selected completion required declaration origins differ: " + row["id"])
+        policy["required_origins"] = origins
+    sources = {}
+    for definition in definitions.values():
+        path = definition["path"]
+        binding = {key: definition[key] for key in ("blob", "sha256")}
+        probes.require(path == definition["module"].replace(".", "/") + ".lean"
+                       and sources.setdefault(path, binding) == binding,
+                       "selected completion origin module/source identity differs")
+    if check_files:
+        relative = SELECTED_ORIGIN_LOCK.relative_to(repo).as_posix()
+        entries = subprocess.check_output(["git", "--no-replace-objects", "-C", repo, "ls-tree", "-r", "-z",
+                                           "HEAD", "--", relative, *sorted(sources)]).split(b"\0")
+        expected = {f"100644 blob {item['blob']}\t{path}".encode() for path, item in sources.items()}
+        expected.add(f"100644 blob {probes.blob(raw)}\t{relative}".encode())
+        probes.require(set(entries) == expected | {b""}, "selected completion origin Git tree differs")
+        texts = {path: probes.validate_binding(repo, path, item["sha256"], item["blob"]).decode().splitlines()
+                 for path, item in sources.items()}
+        for definition in definitions.values():
+            lines = texts[definition["path"]]
+            line = definition["line"]
+            probes.require(0 < line <= len(lines) and lines[line - 1].strip() == definition["signature_start"],
+                           "selected completion exact source declaration differs: " + definition["path"])
+    record["selected_origin_source_bindings"] = sources
+
+
+def central_registry(schema, repo, *, check_files=True):
+    path, digest, count, scope_names = CENTRAL[schema]
+    raw = path.read_bytes()
+    probes.require(hashlib.sha256(raw).hexdigest() == digest, "central registry file bytes differ")
+    record = json.loads(raw)
+    roots = record["roots"]
+    probes.require(record["schema"] == schema
+                   and record["root_count"] == len(roots) == len({row["id"] for row in roots})
+                   == len({row["root"] for row in roots}) == count,
+                   "central comparison census differs")
+    if "fixtures" not in record:
+        fixtures = {}
+        for row in roots:
+            binding = {"path": row["fixture"], "module": row["fixture_module"],
+                       "sha256": row["fixture_sha256"], "blob": row["fixture_blob"]}
+            probes.require(fixtures.setdefault(binding["path"], binding) == binding,
+                           "central literal fixture binding differs by root")
+        record["fixtures"] = list(fixtures.values())
+        donor = json.loads(REGISTRY.read_bytes())
+        record["compiler"] = donor["compiler"]
+        record["allowed_axioms"] = donor["allowed_axioms"]
+        record["scopes"] = {scope: {"epoch": "compact", "execution_path": "EXISTING_SUPPLEMENTAL_DRIVER",
+            "root_ids": [row["id"] for row in roots if row["scope"] == scope]} for scope in scope_names}
+    probes.require(set(record["scopes"]) == set(scope_names) == {row["scope"] for row in roots},
+                   "central scope census differs")
+    fixtures = {item["path"]: item for item in record["fixtures"]}
+    probes.require(set(fixtures) == {row["fixture"] for row in roots}
+                   and len(fixtures) == len({item["module"] for item in fixtures.values()}),
+                   "central independent fixture census differs")
+    for row in roots:
+        probes.require(row["source"] == row["module"].replace(".", "/") + ".lean"
+                       and row["fixture_module"] == fixtures[row["fixture"]]["module"]
+                       and row["proof_acceptance"] is False and row["original_unit_discharge"] == [],
+                       "central source, fixture or scientific disposition differs")
+        if check_files:
+            probes.validate_binding(repo, row["source"], row["source_sha256"], row["source_blob"])
+    if check_files:
+        for item in fixtures.values():
+            probes.validate_binding(repo, item["path"], item["sha256"], item["blob"])
+        if schema == RELATIVE_PERIOD_SCHEMA:
+            authenticate_relative_period_freeze(record, repo)
+        if schema == ALTERNATIVE_GWIN_SCHEMA:
+            authenticate_alternative_gwin_source(record, repo)
+        if schema == "STEP4_R3_S4_DISCOUNTED_COMPLETION_ROOTS_V1":
+            row, = roots
+            freeze = record["fixture_freeze"]
+
+            def git(*args):
+                return subprocess.check_output(["git", "--no-replace-objects", "-C", repo, *args])
+
+            git("merge-base", "--is-ancestor", freeze, "HEAD")
+            probes.require(
+                git("diff-tree", "--no-commit-id", "--name-status", "-r", freeze).decode().splitlines()
+                == ["A\t" + row["fixture"]] and not git("ls-tree", freeze, "--", row["source"])
+                and git("rev-parse", freeze + ":" + row["fixture"]).decode().strip() == row["fixture_blob"],
+                "discounted S4 fixture was not frozen before candidate integration")
+    if schema == SELECTED_ENDPOINT_SCHEMA:
+        authenticate_selected_origins(record, repo, digest, check_files=check_files)
+    return path, record
+
+
+def donor_registry(repo):
     raw = REGISTRY.read_bytes()
     probes.require(hashlib.sha256(raw).hexdigest() == REGISTRY_SHA256,
                    "Round 3 registry file bytes differ")
-    record = validated_registry(json.loads(raw), repo)
+    return validated_registry(json.loads(raw), repo)
+
+
+def r2_successor_registry(repo, *, check_files=True):
+    raw = R2_SUCCESSOR.read_bytes()
+    probes.require(hashlib.sha256(raw).hexdigest() == R2_SUCCESSOR_SHA256,
+                   "Round 2 successor source binding differs")
+    review = json.loads(raw)
+    frozen = (R2 / "SUPPLEMENTAL_ROOTS.json").read_bytes()
+    probes.require(review["schema"] == R2_SUCCESSOR_SCHEMA and review["proof_acceptance"] is False
+                   and hashlib.sha256(frozen).hexdigest() == review["frozen_registry_sha256"],
+                   "Round 2 frozen registry or successor disposition differs")
+    record = json.loads(frozen)
+    source = review["source"]
+    rows = [row for row in record["roots"] if row["source"] == source["path"]]
+    probes.require([row["id"] for row in rows] == source["root_ids"]
+                   and all((row["scope"], row["source_blob"], row["source_sha256"]) ==
+                           (source["scope"], source["preimage_git_blob"], source["preimage_sha256"]) for row in rows),
+                   "Round 2 successor source preimage differs")
+    head = subprocess.check_output(["git", "-C", repo, "rev-parse", "HEAD"], text=True).strip()
+    if check_files:
+        committed = subprocess.check_output(["git", "-C", repo, "rev-parse", head + ":" + source["path"]],
+                                            text=True).strip()
+        probes.require(committed == source["postimage_git_blob"], "Round 2 successor source differs from HEAD")
+    for row in rows:
+        row["source_commit"] = head
+        row["source_blob"] = source["postimage_git_blob"]
+        row["source_sha256"] = source["postimage_sha256"]
+    R2_VALIDATE(record, repo, check_files=check_files)
+    record["schema"] = R2_SUCCESSOR_SCHEMA
+    return record
+
+
+def registry(repo, scope):
+    path = REGISTRY
+    central = next((schema for schema, (_, _, _, names) in CENTRAL.items() if scope in names), None)
+    if central:
+        path, record = central_registry(central, repo)
+    elif scope in probes.SCOPE_COUNTS:
+        path, record = R2_SUCCESSOR, r2_successor_registry(repo)
+    else:
+        record = donor_registry(repo)
     if scope is None:
-        return REGISTRY, record, record["roots"]
+        return path, record, record["roots"]
     probes.require(scope in record["scopes"], "unknown Round 3 scope")
     rows = [row for row in record["roots"] if row["scope"] == scope]
     probes.require([row["id"] for row in rows] == record["scopes"][scope]["root_ids"],
                    "Round 3 scope routing differs")
-    return REGISTRY, record, rows
+    return path, record, rows
 
 
 def load(name, path):
@@ -97,11 +357,12 @@ def per_root_policy(q, graph, rows):
                 record["module"], set().union(*(record[channel] for channel in q.CHANNELS)))
     results = {}
     for row in rows:
-        policy = row["dependency_policy"]
+        policy = row.get("dependency_policy", {})
         forbidden = set(policy.get("forbidden_exact_additions", []))
         if policy.get("use_existing_analytic_exclusions"):
             forbidden |= q.checks.FORBIDDEN
         forbidden_origins = set(policy.get("forbidden_origins", []))
+        allowed_project_modules = policy.get("allowed_project_modules")
         required = set(policy.get("required_actual_inputs", []))
         origins = policy.get("required_origins", {})
         seen, pending = set(), [row["root"]]
@@ -112,6 +373,9 @@ def per_root_policy(q, graph, rows):
             origin, dependencies = nodes[current]
             probes.require(current not in forbidden and origin not in forbidden_origins,
                            f"{row['id']} reaches forbidden declaration or origin: {current} ({origin})")
+            if allowed_project_modules is not None:
+                probes.require(origin.split(".", 1)[0] in q.STANDARD or origin in allowed_project_modules,
+                               f"{row['id']} has unregistered project origin: {current} ({origin})")
             if current in origins:
                 probes.require(origin == origins[current], f"{row['id']} has wrong origin: {current}")
             seen.add(current)
@@ -123,19 +387,45 @@ def per_root_policy(q, graph, rows):
             "checked_origins": origins, "forbidden_inputs": sorted(forbidden),
             "forbidden_origins": sorted(forbidden_origins),
         }
+        if allowed_project_modules is not None:
+            results[row["id"]]["allowed_project_modules"] = allowed_project_modules
     return results
 
 
 def verify_policy(q, args, evidence, *, stage=None):
-    stock, _, rows = q.verify_closure(args.repo, args.head, args.scope, evidence, stage)
+    stock, record, rows = q.verify_closure(args.repo, args.head, args.scope, evidence, stage)
+    from compact_dependency_rebuild import NAME, verify_reuse
+    directory = evidence / "dependency-rebuild"
+    rebuild = verify_reuse(stock["head"], stock["tree"], directory, stock["runtime"])
+    probes.require(rebuild["compiler_sha256"] == stock["environment"]["compiler_file"]["sha256"]
+                   and rebuild["source_pins"] == stock["environment"]["packages"],
+                   "Round 3 proofs and independent dependency rebuild did not share runtime and package pins")
     graph = evidence / "closure.jsonl"
-    return {
+    result = {
         "schema": "PR333_R3_PER_ROOT_CLOSURE_POLICY_V1", "head": stock["head"], "tree": stock["tree"],
-        "registry_sha256": REGISTRY_SHA256, "router_sha256": q.sha(Path(__file__)),
+        "registry_sha256": stock["registry_sha256"], "router_sha256": q.sha(Path(__file__)),
+        "clean_dependency_rebuild_sha256": q.sha(directory / NAME),
+        "compact_dependency_reuse_sha256": q.sha(directory / "compact-dependency-reuse.json"),
         "graph_sha256": q.sha(graph), "stock_sha256": q.sha(evidence / "stock.json"),
         "closure_sha256": q.sha(evidence / "closure.json"),
         "roots": per_root_policy(q, graph, rows), "proof_acceptance": False,
     }
+    if record["schema"] == SELECTED_ENDPOINT_SCHEMA:
+        check_selected_stage_bindings(record, stock)
+        result["exact_selected_origin_lock_sha256"] = SELECTED_ORIGIN_LOCK_SHA256
+    if record["schema"] == ALTERNATIVE_GWIN_SCHEMA:
+        for path in record["allowed_project_source_paths"]:
+            probes.require(stock["project_source_sha256"].get("project-sources/" + path)
+                           == record["donor_source_bindings"][path]["sha256"],
+                           "alternative GWIN proof used a different required origin source: " + path)
+    return result
+
+
+def check_selected_stage_bindings(record, stock):
+    for path, source in record["selected_origin_source_bindings"].items():
+        retained = "project-sources/" + path
+        probes.require(stock["project_source_sha256"].get(retained) == source["sha256"],
+                       "selected completion proof used a different required origin source: " + path)
 
 
 def check_policy_receipt(q, args, evidence, *, stage=None):
@@ -194,9 +484,111 @@ def source_packets(args):
     probes.require(generated["root_count"] == 90, "generated comparison census")
 
 
+def central_packets(args):
+    args.out.mkdir()
+    for schema, (_, _, count, names) in CENTRAL.items():
+        path, record = central_registry(schema, args.repo)
+        generated = probes.generate(record, path, args.repo, args.out / names[0], list(names))
+        probes.require(generated["root_count"] == count, "generated central comparison census")
+
+
+def r2_successor_packets(args):
+    record = r2_successor_registry(args.repo)
+    generated = probes.generate(record, R2_SUCCESSOR, args.repo, args.out, sorted(record["scopes"]))
+    probes.require(generated["root_count"] == 61, "generated Round 2 successor comparison census")
+
+
+def activation_scopes(record, scopes, predecessor, *, schema=ACTIVATION_SCHEMA, digest=REGISTRY_SHA256):
+    probes.require(type(record) is dict and set(record) == {
+        "schema", "registry_sha256", "reviewed_predecessor", "scopes"},
+        "unexpected Round 3 campaign activation fields")
+    probes.require(record["schema"] == schema
+                   and record["registry_sha256"] == digest
+                   and record["reviewed_predecessor"] == predecessor,
+                   "Round 3 campaign is not bound to the reviewed predecessor and registry")
+    requested = record["scopes"]
+    probes.require(type(requested) is list and requested and all(type(name) is str for name in requested)
+                   and len(requested) == len(set(requested)) and set(requested) <= set(scopes),
+                   "Round 3 campaign requires distinct exact registered scope names")
+    return requested
+
+
+def pull_request_plan(args, scopes):
+    """Activate only a new campaign marker on the exact PR synchronization."""
+    probes.require(COMMIT.fullmatch(args.head or "") and COMMIT.fullmatch(args.previous_head),
+                   "invalid current or previous pull request head")
+    q = route_driver()
+    ident = q.identity(args.repo, args.head)
+    path = ACTIVATION.relative_to(args.repo).as_posix()
+    if not ACTIVATION.is_file():
+        return [], None
+    previous = q.git(args.repo, "rev-parse", args.previous_head + "^{commit}").decode().strip()
+    probes.require(previous == args.previous_head and previous != ident["head"],
+                   "campaign requires the previous and current pull request commits")
+    changed = q.git(args.repo, "diff", "--name-only", "--no-renames", "-z", previous, ident["head"], "--", path)
+    if not changed:
+        return [], None
+    probes.require(changed == path.encode() + b"\x00", "unexpected campaign marker source change")
+    marker = ACTIVATION.read_bytes()
+    probes.require(q.git(args.repo, "show", ident["head"] + ":" + path) == marker,
+                   "campaign marker must be committed on the exact requested source")
+    probes.require(q.git(args.repo, "merge-base", previous, ident["head"]).decode().strip() == previous,
+                   "campaign requires a reviewed ancestor of the current pull request head")
+    record = json.loads(marker)
+    is_r2 = isinstance(record, dict) and record.get("schema") == R2_ACTIVATION_SCHEMA
+    if is_r2:
+        r2 = r2_successor_registry(args.repo)
+        selected = activation_scopes(record, r2["scopes"], previous, schema=R2_ACTIVATION_SCHEMA,
+                                     digest=R2_SUCCESSOR_SHA256)
+    else:
+        selected = activation_scopes(record, scopes, previous)
+    return selected, {
+        "head": ident["head"], "tree": ident["tree"], "reviewed_predecessor": previous,
+        "marker": path, "marker_sha256": hashlib.sha256(marker).hexdigest(),
+        "campaign": "r2-successor" if is_r2 else "r3",
+    }
+
+
+def matrix_plan(args):
+    _, record, _ = registry(args.repo, None)
+    scopes = dict(record["scopes"])
+    digests = dict.fromkeys(scopes, REGISTRY_SHA256)
+    for schema, (path, digest, _, _) in CENTRAL.items():
+        if path.is_file():
+            _, central = central_registry(schema, args.repo)
+            probes.require(not scopes.keys() & central["scopes"].keys(), "central scope overlaps donor scopes")
+            scopes.update(central["scopes"])
+            digests.update(dict.fromkeys(central["scopes"], digest))
+    activation = None
+    if args.previous_head is not None:
+        probes.require(args.scope is None, "explicit scope cannot override a pull request activation")
+        requested, activation = pull_request_plan(args, scopes)
+    elif args.scope in probes.SCOPE_COUNTS:
+        requested = [args.scope]
+    elif args.scope and args.scope != "all":
+        probes.require(args.scope in scopes, "unknown requested Round 3 proof scope")
+        requested = [args.scope]
+    else:
+        requested = sorted(scopes)
+    campaign = activation["campaign"] if activation else ("r3" if requested else "source-only")
+    if requested and set(requested) <= probes.SCOPE_COUNTS.keys():
+        campaign = "r2-successor"
+        scopes = {name: {"execution_path": "EXISTING_SUPPLEMENTAL_DRIVER"} for name in requested}
+        digests = dict.fromkeys(requested, R2_SUCCESSOR_SHA256)
+    args.out.write_bytes((json.dumps({
+        "registry_sha256": R2_SUCCESSOR_SHA256 if campaign == "r2-successor" else REGISTRY_SHA256,
+        "registry_sha256_by_scope": {name: digests[name] for name in requested},
+        "scopes": requested,
+        "activation": activation,
+        "campaign": campaign,
+        "execution_routes": {name: scopes[name]["execution_path"] for name in requested},
+        "proof_acceptance": False,
+    }, indent=2, sort_keys=True) + "\n").encode())
+
+
 def run_phase(args):
     _, record, _ = registry(args.repo, args.scope)
-    route = record["scopes"][args.scope]["execution_path"]
+    route = record["scopes"][args.scope].get("execution_path", "EXISTING_SUPPLEMENTAL_DRIVER")
     probes.require(route == "EXISTING_SUPPLEMENTAL_DRIVER",
                    "the seven S3 roots require the delivered actual7 and kernel qualifier")
     q = route_driver()
@@ -207,6 +599,17 @@ def run_phase(args):
             fresh_replay(q, args, evidence)
         args.require_alternate = True
         q.compare(args)
+        from compact_dependency_rebuild import NAME
+        comparison = json.loads(args.out.read_bytes())
+        builds = [q.sha(evidence / "dependency-rebuild" / NAME) for evidence in (args.first, args.second)]
+        probes.require(builds[0] == builds[1], "Round 3 repeats use different clean compact preparations")
+        q.save(args.out.with_name("r3-dependency-repeat.json"), {
+            "schema": "PR333_R3_COMPACT_CLEAN_DEPENDENCY_REPEAT_V1",
+            "head": comparison["head"], "tree": comparison["tree"], "scope": args.scope,
+            "both_repeats_reuse_authenticated_clean_compact_preparation": True,
+            "clean_rebuild_sha256": builds[0],
+            "supplemental_repeat_sha256": q.sha(args.out), "proof_acceptance": False,
+        })
     elif args.phase == "stock":
         probes.require(args.stage and args.source_receipt and args.runtime_receipt and args.repeat,
                        "stock inputs missing")
@@ -226,10 +629,11 @@ def run_phase(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("generate", "stock", "closure", "fresh", "alternate", "compare"))
+    parser.add_argument("phase", choices=("generate", "generate-central", "generate-r2-successor", "matrix", "stock", "closure", "fresh", "alternate", "compare"))
     parser.add_argument("--repo", type=Path, default=REPO)
     parser.add_argument("--head")
     parser.add_argument("--scope")
+    parser.add_argument("--previous-head")
     parser.add_argument("--stage", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--source-receipt", type=Path)
@@ -242,11 +646,15 @@ def main(argv=None):
         if getattr(args, key) is not None:
             setattr(args, key, getattr(args, key).resolve())
     probes.require(args.repo == REPO, "run from the authenticated source checkout")
-    if args.phase == "generate":
+    if args.phase == "matrix":
+        matrix_plan(args)
+    elif args.phase in ("generate", "generate-central", "generate-r2-successor"):
         original = probes.validate_registry
         probes.validate_registry = validated_registry
         try:
-            source_packets(args)
+            generators = {"generate": source_packets, "generate-central": central_packets,
+                          "generate-r2-successor": r2_successor_packets}
+            generators[args.phase](args)
         finally:
             probes.validate_registry = original
     else:
