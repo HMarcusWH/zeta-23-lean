@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Real.Basic
@@ -14,7 +15,7 @@ infinite-sum interchange, or intersection of merely cofinal events is used.
 
 noncomputable section
 open Filter Set Finset
-open scoped BigOperators Topology
+open scoped BigOperators
 
 namespace Zeta23.Step4Compression.Common
 
