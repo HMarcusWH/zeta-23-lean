@@ -1,4 +1,4 @@
-name: Seal and transfer the reviewed PR 333 follow-through
+name: Seal and transfer the complete PR 333 follow-through
 
 on:
   push:
@@ -16,11 +16,11 @@ jobs:
     env:
       ORIGINAL: fcb5e2c969438028371679b9f441eeba872383f3
       PREVIOUS: 9930b7f0acbd075434cc1aabf07018962e98061e
-      AUTHORED: 39d3132d9f85703a1aa19103911ca5ffc000351c
+      AUTHORED: 07d2e51f27a1eb6db6a5bb0aea2ef399242425b6
       MAIN: f6471f0e2027e2aaaca1315e0768826ee01e5840
       ORIGINAL_REF: refs/heads/research/step4-pr333-sealed-import-20261210
       PR_REF: refs/heads/research/step4-closure-routes-20261201
-      TARGET_REF: refs/heads/research/step4-pr333-followthrough-import-20261210
+      TARGET_REF: refs/heads/research/step4-pr333-followthrough-complete-20261210
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -31,8 +31,8 @@ jobs:
         run: |
           set -euo pipefail
           export GIT_NO_REPLACE_OBJECTS=1
-          bundle="$GITHUB_WORKSPACE/transport/PR333_R3_followthrough_activation_authored.bundle"
-          review="$GITHUB_WORKSPACE/transport/followthrough-activation-authored-review.json"
+          bundle="$GITHUB_WORKSPACE/transport/PR333_R3_followthrough_complete_authored.bundle"
+          review="$GITHUB_WORKSPACE/transport/followthrough-complete-authored-review.json"
           stage="$RUNNER_TEMP/followthrough-stage"
           receipts="$RUNNER_TEMP/followthrough-receipts"
           prefix=research/RHRC/integration/documentation_combined
@@ -47,16 +47,16 @@ jobs:
           read -ra original_parents <<< "$(git show -s --format=%P "$ORIGINAL")"
           test "${#original_parents[@]}" -eq 17
           test "${original_parents[0]}" = 3dc7023b9ba36c191204914470ff7b6e2a8484ba
-          test "$(wc -c < "$bundle")" -eq 250020
-          test "$(wc -c < "$review")" -eq 74960
+          test "$(wc -c < "$bundle")" -eq 306408
+          test "$(wc -c < "$review")" -eq 79792
           printf '%s  %s\n' \
-            b0575e39d2c00932ad34cd1f8c18979c6deadc1cf8a8ffd3ad1543e57fb75212 "$bundle" \
-            e6b69c1ac8304a9b6041ec2b11b12908e1cdf4c75ab10248c6b10fcb0f19db90 "$review" | sha256sum --check
-          test "$(git bundle list-heads "$bundle")" = "$AUTHORED refs/heads/r3-followthrough-activation-authored"
+            d45df3a008a9597a2c3fe8c5ae2c3b3554219f5c5f886e8cef9b19aca3fbe01c "$bundle" \
+            9a404c0c2e5b4f3c3768b372ffcea19ec238229dfb4ca652d5aef1ccb064a9aa "$review" | sha256sum --check
+          test "$(git bundle list-heads "$bundle")" = "$AUTHORED refs/heads/r3-followthrough-complete-authored"
           git bundle verify "$bundle"
           git bundle unbundle "$bundle"
-          test "$(git rev-parse "$AUTHORED^{tree}")" = 49bbbae21fbc4a0f05334dd48ced32aa01a115c6
-          test "$(git show -s --format=%P "$AUTHORED")" = "$ORIGINAL 1f96cfd3b19e34b07c9c955f59a877a13cf4c5e6 4623494e0e76bd83e7029578eb87752ba7153e5f"
+          test "$(git rev-parse "$AUTHORED^{tree}")" = b08656ccec33149cf1815d2f8c3e77d204087d55
+          test "$(git show -s --format=%P "$AUTHORED")" = "$ORIGINAL 80523563a6607891747eb3ebaeb0bd510824bfb3"
           git merge-base --is-ancestor "$PREVIOUS" "$AUTHORED"
           git worktree add --detach "$stage" "$AUTHORED"
           cd "$stage"
@@ -98,13 +98,15 @@ jobs:
               --check > "$receipts/source-$mode.json"
             python3 "${options[@]}" -m research.RHRC.integration.documentation_combined.merge_all_scope \
               --check-classification > "$receipts/classification-$mode.json"
+            python3 "${options[@]}" -m research.RHRC.integration.documentation_combined.check_publication \
+              --fetch-pins > "$receipts/publication-$mode.json"
             python3 "${options[@]}" "$driver/supplemental.py" matrix \
               --head "$sealed" --previous-head "$PREVIOUS" --out "$receipts/matrix-$mode.json"
             for test_file in test_supplemental.py test_compact_dependency_transfer.py test_campaign_activation.py; do
               python3 "${options[@]}" "$driver/$test_file" 2>&1 | tee "$receipts/${test_file%.py}-$mode.log"
             done
           done
-          for name in source classification matrix; do
+          for name in source classification matrix publication; do
             cmp "$receipts/$name-ordinary.json" "$receipts/$name-optimized.json"
           done
           python3 -B - "$receipts" <<'PY'
@@ -142,6 +144,7 @@ jobs:
               "source_scope": source["path_policy"],
               "source_gates": ["ordinary", "optimized"],
               "classification_gates": ["ordinary", "optimized"],
+              "publication_gates": ["ordinary", "optimized"],
               "proof_acceptance": False,
               "run_id": os.environ["GITHUB_RUN_ID"],
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
@@ -155,7 +158,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: pr333-followthrough-source-${{ github.run_id }}-${{ github.run_attempt }}
+          name: pr333-complete-followthrough-source-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/followthrough-receipts
           if-no-files-found: warn
 
