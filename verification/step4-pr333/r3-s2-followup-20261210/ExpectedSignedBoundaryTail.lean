@@ -1,6 +1,5 @@
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.CharacterZeroBandCount
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-! Literal actual-source tail expectation. Frozen before the candidate. This
 has no nonvanishing, twist-avoidance, unspecified count-constant, or supplied
