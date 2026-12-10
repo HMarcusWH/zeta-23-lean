@@ -1,0 +1,25 @@
+{
+  "schema": "ZETA23_PR333_PAPER_LONG_ADJOINT_FAILURE_V1",
+  "workflow": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581",
+  "job": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581/job/148820239155",
+  "artifact": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581/artifacts/16434096298",
+  "advertised_artifact_sha256": "26e5de7ff3d31e1b6594fa6f128505ab0a1a8e6e627439223abe4fd1faeff015",
+  "hosted_source": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+  "hosted_compiler": {"lean": "4.35.0", "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"},
+  "source": "Zeta23Arithmetic/Research/Step4Compression/S3/ComparisonFormsOfRowPos.lean",
+  "location": "23:69",
+  "observed": "The first terminal project-module error is an application type mismatch at adjoint A, with unresolved scalar and codomain metavariables in the expected linear map type.",
+  "preimage_git_blob": "56c1e28f36beed5138eecccd4524f1b6cddde167",
+  "postimage_git_blob": "7beac2367a95a9b5b31ce80577bc97f637e71eec",
+  "patch_sha256": "c983ac64b4d46d0f15d3273ab434c351807f4bd8fea363bb47f8e2a843b30189",
+  "candidate_change": "Supply the existing scalar ℂ and codomain D.goodForms (D.spaceW j) as named implicit arguments to LinearMap.adjoint. The single expression is the only source edit. The proof body is byte-identical.",
+  "forward_and_reverse_patch_checks": "PASS",
+  "native_diagnostic": {
+    "source": "../AdjointApiProbe.lean",
+    "receipt": "AdjointApiProbe.native.log",
+    "lean": "4.33.0-rc2",
+    "result": "PASS for the named API arguments and definitional equality of the two quantified forms in the comparable PiLp-to-submodule example"
+  },
+  "exact_compact_replay": "NOT_RUN",
+  "proof_acceptance": false
+}

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import direct4_qualify as driver
 
@@ -25,6 +26,47 @@ class Direct4Controls(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="s3-direct4-source-controls-")
         self.addCleanup(self.temp.cleanup)
         self.directory = Path(self.temp.name)
+
+    def replay_helper_view(self, payload):
+        path = self.directory / driver.REPLAY_HELPER
+        path.parent.mkdir(parents=True)
+        path.write_bytes(payload)
+
+    def test_exact_historical_replay_helper_remains_supported(self):
+        git = driver.narrow.git
+        frozen = git(REPO, "show", driver.narrow.BASE + ":" + driver.REPLAY_HELPER)
+        self.replay_helper_view(frozen)
+
+        def historical_view(repo, *args):
+            self.assertEqual(repo, self.directory)
+            return git(REPO, *(arg.replace("HEAD:", driver.narrow.BASE + ":") for arg in args))
+
+        with mock.patch.object(driver.narrow, "git", side_effect=historical_view):
+            driver.authenticate_replay_helper(self.directory)
+
+    def test_uncommitted_replay_helper_is_rejected_before_driver_import(self):
+        self.replay_helper_view((REPO / driver.REPLAY_HELPER).read_bytes() + b"\n")
+        git = driver.narrow.git
+        with mock.patch.object(driver.narrow, "git", side_effect=lambda _, *args: git(REPO, *args)):
+            with mock.patch.object(driver.narrow, "load_existing_gate") as load:
+                with self.assertRaisesRegex(ValueError, "replay helper differs from committed source"):
+                    driver.load_tools(self.directory)
+                load.assert_not_called()
+
+    def test_arbitrary_committed_replay_helper_is_rejected(self):
+        payload = (REPO / driver.REPLAY_HELPER).read_bytes() + b"\n"
+        self.replay_helper_view(payload)
+        git = driver.narrow.git
+
+        def unreviewed_view(repo, *args):
+            self.assertEqual(repo, self.directory)
+            if args[-1] == "HEAD:" + driver.REPLAY_HELPER:
+                return payload
+            return git(REPO, *args)
+
+        with mock.patch.object(driver.narrow, "git", side_effect=unreviewed_view):
+            with self.assertRaisesRegex(ValueError, "replay helper is outside the reviewed M50 transition"):
+                driver.authenticate_replay_helper(self.directory)
 
     def small_source_stage(self):
         sources = {
