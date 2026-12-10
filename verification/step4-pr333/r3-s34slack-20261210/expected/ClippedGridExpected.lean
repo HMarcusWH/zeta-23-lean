@@ -1,7 +1,10 @@
 import Zeta23Arithmetic.Research.Step4Compression.Continuation.FixedPrimeBalancedSelector
 
 /-! Independent literal expectations for the R3 actual prime-error mesh reduction.
-Written before the corresponding candidate. No candidate module is imported. -/
+Original version preceded the candidate. The three equivalence parentheses were
+corrected after the source draft and before any compilation; this correction is
+retrospective. The original bytes are preserved in evidence. No candidate module
+is imported. -/
 noncomputable section
 open Real Set Filter
 open Zeta23.OPICATerminal.Weighted
@@ -25,7 +28,7 @@ def PowerMesh : Prop :=
 
 def WindowGridEquivalence : Prop :=
   ∀ (s : ℝ) (d : Nat.Primes), 0 < s → s ≤ 1 / 2 →
-    (AllowedPrime d ∧ ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∃ Y : ℝ,
+    ((AllowedPrime d ∧ ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∃ Y : ℝ,
       max B 2 ≤ Y ∧ ∀ x ∈ Icc Y (Y ^ (3 / 2 : ℝ)),
         primeError (d : ℕ) 18480 x ≤ C * x ^ (-1 / 2 + s)) ↔
     (AllowedPrime d ∧ ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∃ Y : ℝ,
@@ -34,23 +37,23 @@ def WindowGridEquivalence : Prop :=
         primeError (d : ℕ) 18480
             (min (Y + (j : ℝ) * Y ^ (1 / 2 + s)) (Y ^ (3 / 2 : ℝ))) ≤
           C * (min (Y + (j : ℝ) * Y ^ (1 / 2 + s))
-            (Y ^ (3 / 2 : ℝ))) ^ (-1 / 2 + s))
+            (Y ^ (3 / 2 : ℝ))) ^ (-1 / 2 + s)))
 
 def BalancedGridEquivalence : Prop :=
   ∀ (s : ℝ) (d : Nat.Primes), 0 < s → s ≤ 1 / 2 →
     EighthPowerTail (primeError (d : ℕ) 18480) →
-    balancedGood s d ↔
+    (balancedGood s d ↔
     (AllowedPrime d ∧ ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∃ Y : ℝ,
       max B 2 ≤ Y ∧ ∀ j : ℕ,
         j ≤ Nat.ceil ((Y ^ (3 / 2 : ℝ) - Y) / Y ^ (1 / 2 + s)) →
         primeError (d : ℕ) 18480
             (min (Y + (j : ℝ) * Y ^ (1 / 2 + s)) (Y ^ (3 / 2 : ℝ))) ≤
           C * (min (Y + (j : ℝ) * Y ^ (1 / 2 + s))
-            (Y ^ (3 / 2 : ℝ))) ^ (-1 / 2 + s))
+            (Y ^ (3 / 2 : ℝ))) ^ (-1 / 2 + s)))
 
 def SmallGridSupplier : Prop :=
   (∀ d : Nat.Primes, AllowedPrime d → EighthPowerTail (primeError (d : ℕ) 18480)) →
-    independent_slack_or_balanced_supplier_balanced_windows_target ↔
+    (independent_slack_or_balanced_supplier_balanced_windows_target ↔
     ∀ s : ℝ, 0 < s → s < 3 / 8 →
       CountRich {d : Nat.Primes | AllowedPrime d ∧
         ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, ∃ Y : ℝ, max B 2 ≤ Y ∧
@@ -59,6 +62,6 @@ def SmallGridSupplier : Prop :=
             primeError (d : ℕ) 18480
                 (min (Y + (j : ℝ) * Y ^ (1 / 2 + s)) (Y ^ (3 / 2 : ℝ))) ≤
               C * (min (Y + (j : ℝ) * Y ^ (1 / 2 + s))
-                (Y ^ (3 / 2 : ℝ))) ^ (-1 / 2 + s)}
+                (Y ^ (3 / 2 : ℝ))) ^ (-1 / 2 + s)})
 
 end S34SlackR3MeshExpected
