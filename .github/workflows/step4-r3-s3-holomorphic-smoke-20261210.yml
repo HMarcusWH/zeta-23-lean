@@ -1,0 +1,184 @@
+# Prerequisite smoke ONLY; exact source restored, candidate applied in disposable stage.
+# No direct4, actual7, M47 rerun, independent rebuild, or qualification claim.
+name: R3 S3 isolated HolomorphicIntegral prerequisite smoke only
+
+on:
+  push:
+    branches: [research/step4-r3-s3-holomorphic-smoke-20261210]
+    paths: [.github/workflows/step4-r3-s3-holomorphic-smoke-20261210.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r3-s3-holomorphic-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # This is the final proof/tooling commit, not necessarily the later workflow commit.
+  SOURCE_SHA: f5ac334fa0abf6cc567cb8df5ff13cf487718799
+  STEP4_SOURCE_SHA: f5ac334fa0abf6cc567cb8df5ff13cf487718799
+  # Empty means the exact source and fixture ancestors already exist remotely.
+  SOURCE_TREE: 5aa7ddaf8f4c6c945aedc62c17f75c464014812d
+  HISTORY_BUNDLE_PATH: verification/step4-pr333/r3-s3-hosted-20261210/R3_S3_exact_source.bundle
+  HISTORY_BUNDLE_SHA256: 40c18361fb9b7c991cb1f85629d6b4e69887509e0ff41ef35a8cb14c7635d92c
+  ORCHESTRATION_PATH: verification/step4-pr333/r3-s3-hosted-20261210/hosted_twopass.py
+  ORCHESTRATION_SHA256: 3c14f1777dfdd1f3af83084de2c21fd289993de65f32652ae56c55b008f55bc4
+  CANDIDATE_PATH: verification/step4-pr333/r3-s3-holomorphic-smoke-20261210/HolomorphicIntegral.candidate.lean
+  CANDIDATE_BLOB: 9f888c21ede37b6cef0a0f989f36767ba07bece3
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://lakecache.blob.core.windows.net/mathlib4-master
+
+jobs:
+  holomorphic-smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate immutable source and optional fixture-history bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/s3-hosted-source"
+          git rev-parse HEAD > "$RUNNER_TEMP/s3-hosted-source/workflow-commit.txt"
+          cp .github/workflows/step4-r3-s3-holomorphic-smoke-20261210.yml "$RUNNER_TEMP/s3-hosted-source/workflow.yml"
+          cp "$ORCHESTRATION_PATH" "$RUNNER_TEMP/s3-hosted-source/hosted_twopass.py"
+          cp "$CANDIDATE_PATH" "$RUNNER_TEMP/s3-hosted-source/HolomorphicIntegral.candidate.lean"
+          test "$(git hash-object "$RUNNER_TEMP/s3-hosted-source/HolomorphicIntegral.candidate.lean")" = "$CANDIDATE_BLOB"
+          python3 - "$RUNNER_TEMP/s3-hosted-source/hosted_twopass.py" "$ORCHESTRATION_SHA256" <<'PY'
+          import hashlib, pathlib, sys
+          if hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2]:
+              raise SystemExit('workflow-bound orchestration digest differs')
+          PY
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$STEP4_SOURCE_SHA" = "$SOURCE_SHA"
+          if [[ -n "$HISTORY_BUNDLE_PATH" ]]; then
+            [[ "$HISTORY_BUNDLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            python3 - "$HISTORY_BUNDLE_PATH" "$HISTORY_BUNDLE_SHA256" <<'PY'
+          import hashlib, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          if p.is_absolute() or '..' in p.parts or p.is_symlink():
+              raise SystemExit('invalid exact history bundle path')
+          with p.open('rb') as stream:
+              if hashlib.file_digest(stream, 'sha256').hexdigest() != sys.argv[2]:
+                  raise SystemExit('history bundle digest differs')
+          PY
+            git bundle verify "$HISTORY_BUNDLE_PATH" 2>&1 | tee "$RUNNER_TEMP/s3-hosted-source/bundle-verify.log"
+            git bundle unbundle "$HISTORY_BUNDLE_PATH" > "$RUNNER_TEMP/s3-hosted-source/bundle-refs.txt"
+          else
+            test -z "$HISTORY_BUNDLE_SHA256"
+          fi
+          git cat-file -e "$SOURCE_SHA^{commit}"
+          git checkout --detach "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}' > "$RUNNER_TEMP/s3-hosted-source/qualified-source.txt"
+      - name: Install unchanged runtime and sandbox prerequisites
+        run: |
+          set -euo pipefail
+          python3 -m pip install zstandard==0.25.0
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          test -x /usr/bin/bwrap
+          bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh compact "$RUNNER_TEMP/s3-runtime" "$RUNNER_TEMP/s3-runtime-evidence"
+      - name: Prepare authenticated compact sources and pinned packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/integration-20261209
+          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-preparation" "$RUNNER_TEMP/s3-historical-checkouts"
+          python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-packages"
+          python3 -B "$root/analytic/compatibility/apply.py" "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-preparation/s3-source.json" "$RUNNER_TEMP/s3-compatibility"
+      - name: Authenticate one disposable proof-body replacement
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/s3-stage"
+          evidence="$RUNNER_TEMP/s3-holomorphic-smoke"
+          mkdir -p "$evidence"
+          relative=Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral.lean
+          test "$(git hash-object "$relative")" = 67c59c35901208f330210ab2eaa305ecf16e9372
+          test "$(git hash-object "$stage/$relative")" = 67c59c35901208f330210ab2eaa305ecf16e9372
+          test "$(sha256sum "$stage/$relative" | cut -d' ' -f1)" = 0c695e19bb17285c7d733706466a3462918646fb2c7d717a21e7dd9063e85857
+          test "$(git hash-object "$RUNNER_TEMP/s3-hosted-source/HolomorphicIntegral.candidate.lean")" = "$CANDIDATE_BLOB"
+          cp "$stage/$relative" "$evidence/HolomorphicIntegral.original.lean"
+          cp "$RUNNER_TEMP/s3-hosted-source/HolomorphicIntegral.candidate.lean" "$stage/$relative"
+          cp "$stage/$relative" "$evidence/HolomorphicIntegral.candidate.lean"
+          diff -u "$evidence/HolomorphicIntegral.original.lean" "$evidence/HolomorphicIntegral.candidate.lean" > "$evidence/proof-body.patch" || test "$?" = 1
+          sha256sum "$evidence/"*.lean > "$evidence/source-sha256.txt"
+          python3 - "$evidence" "$SOURCE_SHA" "$SOURCE_TREE" "$CANDIDATE_BLOB" <<'PY'
+          import hashlib, json, pathlib, sys
+          e = pathlib.Path(sys.argv[1])
+          before = (e/'HolomorphicIntegral.original.lean').read_text()
+          after = (e/'HolomorphicIntegral.candidate.lean').read_text()
+          prefix = '@[fun_prop] lemma hasFDerivAt_mvPolynomial_eval'
+          suffix = '\nvariable {E F : _} {X}'
+          a, b = before.split(prefix, 1)
+          c, d = after.split(prefix, 1)
+          if a != c or b.split(suffix,1)[1] != d.split(suffix,1)[1]:
+              raise SystemExit('replacement outside exact lemma')
+          if b.split('x := by',1)[0] != d.split('x := by',1)[0]:
+              raise SystemExit('literal theorem header changed')
+          if any(x in d.split(suffix,1)[0] for x in ('sorry', 'admit', 'axiom')):
+              raise SystemExit('prohibited proof placeholder')
+          rec = {'schema':'R3_HOLOMORPHIC_PREREQUISITE_SMOKE_V1','head':sys.argv[2],'tree':sys.argv[3],'candidate_git_blob':sys.argv[4],
+                 'original_sha256':hashlib.sha256((e/'HolomorphicIntegral.original.lean').read_bytes()).hexdigest(),
+                 'candidate_sha256':hashlib.sha256((e/'HolomorphicIntegral.candidate.lean').read_bytes()).hexdigest(),
+                 'literal_header_unchanged':True,'scope':'ONLY_THREE_MODULE_STOCK_SMOKE','full_qualification':False,
+                 'proof_acceptance':False,'original_unit_discharge':[],'independent_dependency_rebuild':'NOT_PERFORMED'}
+          (e/'source-binding.json').write_text(json.dumps(rec,indent=2)+'\n')
+          PY
+      - name: Compile only the actual import cone of the failed prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/s3-stage"
+          evidence="$RUNNER_TEMP/s3-holomorphic-smoke"
+          cd "$stage"
+          test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
+          lake env lean --version | tee "$evidence/compiler.log"
+          for module in \
+            Zeta23Arithmetic/Lib/General/LinearAlgebra/Base \
+            Zeta23Arithmetic/Lib/General/Analysis/OstrowskiTaussky \
+            Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral; do
+            output=".lake/build/lib/lean/$module.olean"
+            mkdir -p "$(dirname "$output")"
+            name="$(basename "$module")"
+            printf '%s\n' "lake env lean --tstack=400000 -DmaxHeartbeats=4000000 -o $output $module.lean" > "$evidence/$name.command.txt"
+            set +e
+            lake env lean --tstack=400000 -DmaxHeartbeats=4000000 -o "$output" "$module.lean" > "$evidence/$name.log" 2>&1
+            status=$?
+            set -e
+            echo "$status" > "$evidence/$name.exit.txt"
+            cat "$evidence/$name.log"
+            test "$status" = 0
+            sha256sum "$module.lean" "$output" > "$evidence/$name.sha256"
+          done
+          printf '%s\n' 'PREREQUISITE_SMOKE_PASS_ONLY; no proof admission or qualification' > "$evidence/disposition.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r3-s3-holomorphic-smoke-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: |
+            ${{ runner.temp }}/s3-hosted-source
+            ${{ runner.temp }}/s3-preparation
+            ${{ runner.temp }}/s3-compatibility
+            ${{ runner.temp }}/s3-runtime-evidence
+            ${{ runner.temp }}/s3-packages
+            ${{ runner.temp }}/s3-holomorphic-smoke
+            ${{ runner.temp }}/s3-stage/.lake/build
+          if-no-files-found: warn
+          compression-level: 6
+          overwrite: false
