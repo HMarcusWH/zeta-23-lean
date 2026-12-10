@@ -12,28 +12,32 @@ open Zeta23Arithmetic.Research.Step4Compression.Continuation
 namespace Data
 variable {P} (D : Data P)
 
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Exact frozen isotypic certificate from genuine physical eigencopies
 and the new actual lifted energy. The weighted tail and partial traces
 are conclusions, not premises of this receiver. -/
 lemma m35_isotypic_of_physical_blocks (h : D.M35LiftedEnergyReceipt)
     (B : D.M35PhysicalBlocks) : SourceIsotypicCertificate D := by
   classical
+  letI : FiniteDimensional ℂ D.m35LiftedRows := D.m35LiftEquiv.finiteDimensional
   obtain ⟨hd,hc,hb,H,hH,henergy⟩ := h
   let a : ℝ := (finrank ℂ D.Column:ℝ)/D.rowDim
   let mu : ℝ := a/4
   let hi : ℝ := (99/200:ℝ)*a
   let f (z : D.m35LiftedRows) : ℝ :=
-    (∑ s : D.G,‖(((D.projectedPoincare s).range).map D.m35LiftMap).starProjection z‖^2)/(Fintype.card D.G:ℝ)
+    (∑ s : D.G,‖(((D.projectedPoincare s).range).map D.m35LiftMap).starProjection (𝕜 := ℂ) z‖^2)/
+      (Fintype.card D.G:ℝ)
   have ha : 0<a := by dsimp [a]; positivity
   have hgap : mu<hi := by dsimp [mu,hi]; linarith
   have hhigh (z : D.m35LiftedRows) (hz : z∈H) : hi*‖z‖^2≤f z := by
     have hh := henergy z
     rw [Submodule.starProjection_eq_self_iff.mpr hz] at hh
-    exact hh
+    simpa only [f, hi, a] using hh
   have hlift : finrank ℂ D.m35LiftedRows = D.rowDim :=
     D.m35LiftEquiv.finrank_eq.symm
   have hcount := m35_diagonal_tail D.rowDim B.coord hlift
-    (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2) f H mu hi hgap B.norm_eq B.energy_diagonal hhigh
+    (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2) f H mu hi hgap B.norm_eq
+    (by intro z; simpa only [f] using B.energy_diagonal z) hhigh
   have hcount' : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2 < mu)).card:ℝ)+
       (finrank ℂ H:ℝ)≤D.rowDim := by exact_mod_cast hcount
   have hquart : ((Finset.univ.filter (fun j=>B.theta (B.idx.symm j).1 (B.idx.symm j).2.2 < mu)).card:ℝ)≤
@@ -62,7 +66,13 @@ lemma m35_isotypic_of_physical_blocks (h : D.M35LiftedEnergyReceipt)
     exact B.inner_eq (D.m35LiftMap x) (D.m35LiftMap y)
   · intro b i
     push_cast
-    exact (m35_copy_trace B.idx B.Q B.U B.theta B.covariance B.diagonal b i (B.copy_invariant b i)).symm
+    have htrace := m35_copy_trace B.idx B.Q B.U B.theta B.covariance (by
+      intro a b
+      by_cases hab : a = b
+      · subst b
+        simpa only [if_pos rfl] using B.diagonal a a
+      · simpa only [if_neg hab] using B.diagonal a b) b i (B.copy_invariant b i)
+    exact htrace.symm
   · intro x y
     rw [B.diagonal]
     by_cases hxy : x=y

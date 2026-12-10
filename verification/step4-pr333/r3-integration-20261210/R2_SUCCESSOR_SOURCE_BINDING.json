@@ -1,0 +1,18 @@
+{
+  "frozen_registry_sha256": "303b28af4e7a2ac7c73e65d7880e98439e3d8ee1f68f2e2baa138c5d3c35c223",
+  "predecessor": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+  "proof_acceptance": false,
+  "schema": "STEP4_R2_SUCCESSOR_SOURCE_BINDINGS_V1",
+  "source": {
+    "path": "Zeta23/Step4Compression/Weighted/S2/EndpointResidueControl.lean",
+    "postimage_git_blob": "e54677225c355ad818e276b52ce5ac10ff78a382",
+    "postimage_sha256": "dd8f193c818e80622329a285ad396dd9c176d4458afa24f543db1af9c848b8c9",
+    "preimage_git_blob": "30b7413cae4e5fdfd1bbac0ac9a6a5e631468765",
+    "preimage_sha256": "9ad1aadeb469de3eca50ec0005b12ae4f64ba9123886dd643e805efdbe690ef7",
+    "root_ids": [
+      "R2-07.01",
+      "R2-07.02"
+    ],
+    "scope": "s2-endpoint-generic"
+  }
+}
