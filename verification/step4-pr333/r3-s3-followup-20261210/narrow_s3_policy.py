@@ -38,13 +38,22 @@ SOURCE_MATCH_REPAIR = {
     "bytes": 4329,
 }
 M35_RECEIVER = "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35IsotypicReceiver"
-M35_RECEIVER_REPAIR = {
+M35_PAPER_REPAIR = {
     "module": M35_RECEIVER,
     "path": M35_RECEIVER.replace(".", "/") + ".lean",
     "assigned_blob": "1543892fce242578f2d010c118678ba981c52baa",
     "blob": "e23fc4e6908fb880172ae89679060c1645908721",
     "sha256": "480f719ab6b7698f0fb70fc455e7050a01eb52c7025352239423edba51b0c6bc",
     "bytes": 4174,
+}
+M35_PAPER_COMMIT = "092375a6c10a3b65375bf109c62b4daa282418ff"
+M35_TRACE_PARENT = "99868b101f229caae4bf362667a40818163ebdc4"
+M35_TRACE_COMMIT = "fb063317f24ed9e21a477970c681210d6463cc63"
+M35_RECEIVER_REPAIR = {
+    **M35_PAPER_REPAIR,
+    "blob": "b5333b788fee7e4d6a39840da844dd1f23261dad",
+    "sha256": "58867e6d81e35a90e01bc532e51792e0a9cce0e62d4367ff385c203eacd046fe",
+    "bytes": 4220,
 }
 M35_REVIEW = "verification/step4-pr333/r3-successor-source/PAPER_FAILURE_EVIDENCE.json"
 M35_REVIEW_BLOB = "b7ade8467cd62e49fa207b00ee8e2d0b156980cc"
@@ -161,15 +170,33 @@ def reviewed_receiver_revision(repo, source_head):
     require(sha_bytes(raw) == M35_REVIEW_SHA256 and not review_file.is_symlink() and review_file.read_bytes() == raw,
             "S3_NARROW_M35_REVIEW: wrong repair evidence bytes")
     record = json.loads(raw, object_pairs_hook=unique_object)
-    repair = M35_RECEIVER_REPAIR
+    repair = M35_PAPER_REPAIR
     matches = [row for row in record["failures"] if row["source_path"] == repair["path"]]
     require(record["schema"] == "ZETA23_PR333_PAPER_EXACT_SOURCE_FAILURES_V1"
             and record["proof_acceptance"] is False and len(matches) == 1
             and matches[0]["published_preimage_git_blob"] == repair["assigned_blob"]
             and matches[0]["candidate_postimage_git_blob"] == repair["blob"],
             "S3_NARROW_M35_REVIEW: repair evidence is outside the reviewed transition")
-    revision = {**repair, "source_commit": source_head}
+    # The original paper receipt ends at the first repair. Authenticate the
+    # trace normalization separately, including the exact failed source.
+    def read(*args):
+        return git(repo, "--no-replace-objects", *args).decode().strip()
+
+    path = repair["path"]
+    require(read("rev-parse", M35_PAPER_COMMIT + "^1:" + path) == repair["assigned_blob"]
+            and read("rev-parse", M35_PAPER_COMMIT + ":" + path) == repair["blob"]
+            and read("merge-base", M35_PAPER_COMMIT, M35_TRACE_PARENT) == M35_PAPER_COMMIT
+            and read("rev-parse", M35_TRACE_PARENT + ":" + path) == repair["blob"]
+            and read("show", "-s", "--format=%P", M35_TRACE_COMMIT) == M35_TRACE_PARENT
+            and read("diff", "--name-only", M35_TRACE_PARENT, M35_TRACE_COMMIT) == path
+            and read("rev-parse", M35_TRACE_COMMIT + ":" + path) == M35_RECEIVER_REPAIR["blob"]
+            and read("merge-base", M35_TRACE_COMMIT, source_head) == M35_TRACE_COMMIT,
+            "S3_NARROW_M35_REVIEW: trace normalization lacks reviewed history")
+    revision = {**M35_RECEIVER_REPAIR, "source_commit": source_head}
     evidence = {"path": M35_REVIEW, "blob": M35_REVIEW_BLOB, "sha256": M35_REVIEW_SHA256,
+                "paper_commit": M35_PAPER_COMMIT, "paper_postimage": repair["blob"],
+                "trace_parent": M35_TRACE_PARENT, "trace_commit": M35_TRACE_COMMIT,
+                "trace_postimage": revision["blob"],
                 "proof_acceptance": False}
     return revision, evidence
 

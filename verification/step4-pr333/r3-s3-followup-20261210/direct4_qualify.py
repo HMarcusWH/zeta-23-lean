@@ -30,6 +30,8 @@ REPLAY_HELPER_REVIEW = "940b401df536d043f72e344081a5e367f2e09b4e"
 REPLAY_HELPER_REVIEW_SHA256 = "85695f5eba72226b11b1ac6fb6af2ff5334a09ccb9277eb1cf0577ac390d33e4"
 M22_REPLAY_REVIEW = "a532b26ab866acb7b32b97c3fb4e4dcc2c60c522"
 M22_REPLAY_SHA256 = "5f4c1b1b335f8358fd12d98e8460b8de105b1e408fa925610840a677d813ff61"
+INTAKE_REVIEW = "92184219d5cf5c6bf3aeff638456cdf4fea6329f"
+INTAKE_SHA256 = "b09c4897378f6356e8f013f273baa78919b3a9b4e6833a2754580536b82715ab"
 SCOPE = "s3-original-direct4"
 CONSUMER = "R3DirectProbe.Check"
 AUDIT_CORE = "Zeta23.OPICANativeTerminal.AuditCore"
@@ -75,10 +77,21 @@ def authenticate_replay_helper(repo):
     require(data == git("show", "HEAD:" + REPLAY_HELPER), "replay helper differs from committed source")
     if data == git("show", narrow.BASE + ":" + REPLAY_HELPER):
         return
+    # Authenticate this extension back through the M22 and M50 helper
+    # reviews. A hash match alone cannot authorize an unrelated history.
+    m22_source = "HEAD"
+    if narrow.sha_bytes(data) == INTAKE_SHA256:
+        require(data == git("show", INTAKE_REVIEW + ":" + REPLAY_HELPER)
+                and git("merge-base", INTAKE_REVIEW, "HEAD").decode().strip() == INTAKE_REVIEW,
+                "replay helper lacks its reviewed intake ancestry")
+        m22_source = INTAKE_REVIEW + "^"
+        data = git("show", m22_source + ":" + REPLAY_HELPER)
+        require(narrow.sha_bytes(data) == M22_REPLAY_SHA256,
+                "intake repair requires its reviewed M22 predecessor")
     m50_source = "HEAD"
     if narrow.sha_bytes(data) == M22_REPLAY_SHA256:
         require(data == git("show", M22_REPLAY_REVIEW + ":" + REPLAY_HELPER)
-                and git("merge-base", M22_REPLAY_REVIEW, "HEAD").decode().strip() == M22_REPLAY_REVIEW,
+                and git("merge-base", M22_REPLAY_REVIEW, m22_source).decode().strip() == M22_REPLAY_REVIEW,
                 "replay helper lacks its reviewed M22 ancestry")
         # The M22 budget change must start from the exact M50 transport revision.
         m50_source = M22_REPLAY_REVIEW + "^"

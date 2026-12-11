@@ -46,7 +46,7 @@ class Direct4Controls(unittest.TestCase):
 
     def test_reviewed_m50_and_m22_replay_helpers(self):
         git = driver.narrow.git
-        for revision in (driver.REPLAY_HELPER_REVIEW, driver.M22_REPLAY_REVIEW):
+        for revision in (driver.REPLAY_HELPER_REVIEW, driver.M22_REPLAY_REVIEW, driver.INTAKE_REVIEW):
             with self.subTest(revision=revision):
                 self.replay_helper_view(git(REPO, "show", revision + ":" + driver.REPLAY_HELPER))
 
@@ -75,6 +75,23 @@ class Direct4Controls(unittest.TestCase):
 
             with self.subTest(command=command), mock.patch.object(driver.narrow, "git", side_effect=altered_view):
                 with self.assertRaisesRegex(ValueError, message):
+                    driver.authenticate_replay_helper(self.directory)
+
+    def test_intake_repair_requires_reviewed_ancestry_and_exact_m22_parent(self):
+        git = driver.narrow.git
+        review = driver.INTAKE_REVIEW
+        self.replay_helper_view(git(REPO, "show", review + ":" + driver.REPLAY_HELPER))
+        for command, error in (
+            (("merge-base", review, "HEAD"), "lacks its reviewed intake ancestry"),
+            (("show", review + "^:" + driver.REPLAY_HELPER), "requires its reviewed M22 predecessor"),
+            (("merge-base", driver.M22_REPLAY_REVIEW, review + "^"), "lacks its reviewed M22 ancestry"),
+        ):
+            def altered_view(repo, *args):
+                if args == ("--no-replace-objects", *command):
+                    return b"0" * 40
+                return git(REPO, *(arg.replace("HEAD", review) for arg in args))
+            with self.subTest(command=command), mock.patch.object(driver.narrow, "git", side_effect=altered_view):
+                with self.assertRaisesRegex(ValueError, error):
                     driver.authenticate_replay_helper(self.directory)
 
     def test_uncommitted_replay_helper_is_rejected_before_driver_import(self):

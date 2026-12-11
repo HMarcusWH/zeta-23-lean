@@ -236,12 +236,28 @@ class NarrowS3Controls(unittest.TestCase):
         self.assertEqual(source["source_commit"], self.head)
         review = self.auth["reviewed_m35_successor_evidence"]
         self.assertEqual(review["blob"], adapter.M35_REVIEW_BLOB)
+        self.assertEqual(review["paper_postimage"], adapter.M35_PAPER_REPAIR["blob"])
+        self.assertEqual(review["trace_postimage"], source["blob"])
         self.assertFalse(review["proof_acceptance"])
         view = self.private_source_view()
         path = view / adapter.M35_REVIEW
         path.write_bytes(path.read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, "S3_NARROW_M35_REVIEW: wrong repair evidence bytes"):
             adapter.authenticate_policy_sources(view, self.head, self.policy, HERE / "SOURCE_REVISIONS.json")
+
+    def test_m35_rejects_a_changed_bridge_or_missing_ancestor(self):
+        git = adapter.git
+        path = adapter.M35_PAPER_REPAIR["path"]
+        for command in (("rev-parse", adapter.M35_TRACE_PARENT + ":" + path),
+                        ("show", "-s", "--format=%P", adapter.M35_TRACE_COMMIT),
+                        ("merge-base", adapter.M35_TRACE_COMMIT, self.head)):
+            def changed(repo, *args):
+                if args == ("--no-replace-objects", *command):
+                    return b"0" * 40
+                return git(repo, *args)
+            with self.subTest(command=command), mock.patch.object(adapter, "git", side_effect=changed):
+                with self.assertRaisesRegex(ValueError, "trace normalization lacks reviewed history"):
+                    adapter.reviewed_receiver_revision(REPO, self.head)
 
     def test_policy_file_change_is_rejected(self):
         path = self.directory / "changed-policy.json"
