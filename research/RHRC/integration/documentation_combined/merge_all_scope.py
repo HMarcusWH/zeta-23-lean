@@ -239,6 +239,13 @@ def inspect_committed_tree(repo=combined.REPO):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    r3_anchor = "fcb5e2c969438028371679b9f441eeba872383f3"
+    r3_policy = combined.PREFIX + "STEP4_R3_SUCCESSOR_SCOPE.json"
+    if composition_ancestor(r3_anchor):
+        from . import step4_r3_scope
+        return step4_r3_scope.inspect(repo, head)
+    require(r3_policy not in tree(repo, head), "Unreviewed Round 3 successor marker")
+
     composed_policy = combined.PREFIX + "STEP4_PUBLICATION_SCOPE.json"
     if (composition_ancestor("c96129d922b43a20e2a7bc4d795bb03dc84347e3")
             and composition_ancestor("1da0bcb38aad454cb84682053bccc2118dcfe065")):

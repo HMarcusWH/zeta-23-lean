@@ -45,6 +45,28 @@ class CompactRepeatControls(unittest.TestCase):
         self.assertIn("closure", result["missing_full_qualification_gates"])
         self.assertIn("alternate", result["missing_full_qualification_gates"])
 
+    def test_original_fixtures_bind_the_replayed_provenance(self):
+        driver = gate.load("test_provenance", gate.VERIFY / "r3-integration-20261210/gwin_original.py")
+        scopes = json.loads((HERE / "analytic/scopes.json").read_bytes())["scopes"]
+        for scope, count in (("s1-original", 1), ("s2-original", 1), ("gwin-original", 4)):
+            with self.subTest(scope=scope), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                prefix = "gamma" if scope == "gwin-original" else "weighted"
+                receipt = root / f"proof/{prefix}-original-successor-provenance.json"
+                driver.main(["authenticate", "--scope", scope, "--out", str(receipt)])
+                record = json.loads(receipt.read_bytes())
+                ident = {k: record[k] for k in ("head", "tree")}
+                c = gate.Context(gate.REPO, root, scope, stage=root, capture=True, ident=ident)
+                revisions = gate.adopted_fixture_revisions(c, scopes[scope])
+                self.assertEqual(len(revisions), count)
+                for row in scopes[scope]["fixtures"]:
+                    c.source(row["path"], row["sha256"], revisions.get(row["path"], row["freeze"]))
+                if scope == "gwin-original":
+                    record["provenance"]["successor_provenance"][0]["repairs"].pop()
+                    receipt.write_text(json.dumps(record))
+                    with self.assertRaisesRegex(ValueError, "provenance differs"):
+                        gate.adopted_fixture_revisions(c, scopes[scope])
+
     def test_source_tree_or_head_drift_rejected(self):
         for key in ("head", "tree", "scope"):
             a, b = self.record(), self.record("/private/b")
@@ -91,7 +113,8 @@ class CompactRepeatControls(unittest.TestCase):
             gate.check_axioms(good, ["Actual.root"], {"Actual.root": ["propext"]})
 
     def test_unsafe_paths_rejected(self):
-        for name in ("../secret", "/absolute", "", ".", "logs/../../outside"):
+        for name in ("../secret", "/absolute", "", ".", "logs/../../outside", "C:outside",
+                     r"C:\outside", r"logs\..\outside", r"\outside"):
             with self.assertRaises(ValueError):
                 gate.safe_relative(name)
 

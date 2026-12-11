@@ -14,8 +14,10 @@ from pathlib import Path
 import sys
 
 TOOLING = 'verification/step4-pr333/r3-s3-followup-20261210/'
-DIRECT_COMMIT = '95ce9fd77b902fa0ad53393f87acb36ee4a7547c'
-DIRECT_SHA256 = '29325502eff40a9b2d5f9078a15ca17d3100de6ea2d7c26c22ba3be20e23ad60'
+DIRECT_REVISIONS = {
+    '29325502eff40a9b2d5f9078a15ca17d3100de6ea2d7c26c22ba3be20e23ad60': '95ce9fd77b902fa0ad53393f87acb36ee4a7547c',
+    '54dea61c405d88e2c24bed57d11c26acea2f96be1aa3d7812969524effea82e1': 'bc4ec62371deb217349ba5e956f78557e8cf88d7',
+}
 EXTRA = [
     'Zeta23Arithmetic.Research.Step4Compression.S3.ConditionalClosure',
     'Zeta23Arithmetic.Research.Step4Compression.S3.SpectralClosure',
@@ -28,16 +30,22 @@ def require(ok, message):
 
 
 def load_tools(repo):
-    path = repo / (TOOLING + 'direct4_qualify.py')
-    require(hashlib.sha256(path.read_bytes()).hexdigest() == DIRECT_SHA256,
-            'reviewed direct4 verifier changed')
+    relative = TOOLING + 'direct4_qualify.py'
+    path = repo / relative
+    require(path.is_file() and not path.is_symlink(), 'missing regular direct4 verifier')
+    data = path.read_bytes()
+    revision = DIRECT_REVISIONS.get(hashlib.sha256(data).hexdigest())
+    require(revision is not None, 'unreviewed direct4 verifier bytes')
     sys.path.insert(0, str(path.parent))
     spec = importlib.util.spec_from_file_location('r3_origin87_direct4', path)
     direct = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(direct)
     q, _, _ = direct.load_tools(repo)
-    require(path.read_bytes() == q.git(repo, 'show', DIRECT_COMMIT + ':' + TOOLING + 'direct4_qualify.py'),
-            'direct4 verifier differs from its reviewed commit')
+    require(data == q.git(repo, '--no-replace-objects', 'show', 'HEAD:' + relative)
+            == q.git(repo, '--no-replace-objects', 'show', revision + ':' + relative),
+            'direct4 verifier differs from exact committed source')
+    require(q.git(repo, '--no-replace-objects', 'merge-base', revision, 'HEAD').decode().strip() == revision,
+            'direct4 verifier revision is not an ancestor')
     return q, direct
 
 
@@ -69,7 +77,7 @@ def context(repo, head, stage, direct_out):
     result = {'head': head, 'tree': donor['tree'], 'bindings': bindings, 'modules': modules,
               'additional_modules': additional, 'additional_source_sha256': extra_source,
               'source_authentication': auth, 'driver_sha256': direct.narrow.sha(this),
-              'direct_out': str(direct_out), 'direct_driver_sha256': DIRECT_SHA256,
+              'direct_out': str(direct_out), 'direct_driver_sha256': direct.narrow.sha(Path(direct.__file__)),
               'direct_stock_sha256': direct.narrow.sha(direct_out / 'direct4-stock.json'),
               'direct_closure_sha256': direct.narrow.sha(direct_out / 'direct4-closure.json'),
               'direct_context_sha256': direct.narrow.sha(direct_out / 'context.json')}

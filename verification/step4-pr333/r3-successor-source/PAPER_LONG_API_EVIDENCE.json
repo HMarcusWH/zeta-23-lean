@@ -1,0 +1,16 @@
+{
+  "mathlib_commit_from_hosted_checkout": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_source": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L544-L553",
+  "mathlib_source_git_blob": "2995bf49eda5fd6260b55c717ab3b384f665d0e8",
+  "api_check": "The variable declaration at line 55 names the implicit scalar `𝕜` and codomain `F`. At line 550, `LinearMap.adjoint` takes a linear map from E to F and returns a linear map from F to E through its semilinear equivalence. The patched expression supplies the same implicit values determined by A's existing type, namely ℂ and D.goodForms (D.spaceW j). The function, its argument, the proposition, and its proof body are preserved.",
+  "native_comparison": "AdjointApiProbe.lean compiles the corresponding quantified PiLp-to-submodule propositions with `Iff.rfl` when given the inferred and explicit forms. This validates definitional equality of the spelling on cached native Lean 4.33.0-rc2. Hosted Lean 4.35.0 replay of the actual project theorem is unrun.",
+  "frozen_fixture": {
+    "candidate": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.long_forms_independent",
+    "generated_name": "Step4PaperExpected.long_forms_independent",
+    "expected_proposition": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.long_forms_independent_target",
+    "source": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean",
+    "source_git_blob_at_published_and_composed_revision": "febe9a39c30e702b45bbc16fb1a55324b6580a6d",
+    "generator": "verification/step4-pr333/qualify_paper.py",
+    "result": "The generator's long-lane comparison still points to the exact same target. The adjoint patch touches neither fixture nor generator. The job exited in upstream compilation before producing the frozen endpoint comparison."
+  }
+}
