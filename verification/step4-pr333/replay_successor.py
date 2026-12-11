@@ -8,7 +8,7 @@ import pathlib
 import re
 import subprocess
 
-from intake_gate import permitted as intake_permitted
+from intake_gate import OLD_ATTR as M22_ATTRIBUTED_SOURCE, permitted as intake_permitted
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from m37_policy import check_lexical
@@ -3812,6 +3812,38 @@ def direct_elaboration_args(path, profile):
     return profile["arithmetic"] if arithmetic else profile["package"]
 
 
+# Run 48449061559 exhausted the arithmetic default at M22:54. Keep the
+# M15–M22 intake bytes unchanged and use the finite PeriodTraceWitness
+# budget only for this exact attributed source in its four permitted lanes.
+M22_ATTRIBUTED_SHA256 = "52d37bed6543b3f7d9fbc7774da8f99250e9b6145466b9800da9a7430f80041d"
+M22_ATTRIBUTED_SCOPES = {
+    "continuation-attributed", "continuation-intake-attributed",
+    "continuation-m49-attributed-handoff-source", "continuation-m50-attributed-handoff-source",
+}
+
+
+def replay_elaboration_profile(epoch, scope, lakefile):
+    profile = direct_elaboration_profile(epoch, lakefile)
+    if epoch == "compact" and scope in M22_ATTRIBUTED_SCOPES:
+        profile["attributed_m22"] = {
+            "path": M22_ATTRIBUTED_SOURCE, "sha256": M22_ATTRIBUTED_SHA256,
+            "args": ["--tstack=400000", "-DmaxHeartbeats=16000000"],
+        }
+    return profile
+
+
+def replay_module_args(path, profile, stage):
+    if path != M22_ATTRIBUTED_SOURCE or "attributed_m22" not in profile:
+        return direct_elaboration_args(path, profile)
+    override = profile["attributed_m22"]
+    require(profile["lakefile_sha256"] == REPLAY_LAKEFILE_SHA256["compact"]
+            and override["path"] == path and override["sha256"] == M22_ATTRIBUTED_SHA256
+            and hashlib.sha256((stage / path).read_bytes()).hexdigest() == M22_ATTRIBUTED_SHA256
+            and override["args"] == ["--tstack=400000", "-DmaxHeartbeats=16000000"],
+            "attributed M22 replay resource or source identity differs")
+    return override["args"]
+
+
 def tracked_inventory(stage):
     return {
         p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -3966,7 +3998,7 @@ def main():
         shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
     retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
-    elaboration = direct_elaboration_profile(epoch, (stage / "lakefile.toml").read_bytes())
+    elaboration = replay_elaboration_profile(epoch, scope, (stage / "lakefile.toml").read_bytes())
     context = {
         "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
         "expected_source_freeze": freeze,
@@ -4050,7 +4082,7 @@ def main():
                 return False
         obj = stage / ".lake/build/lib/lean" / pathlib.Path(path).with_suffix(".olean")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        args = direct_elaboration_args(path, elaboration)
+        args = replay_module_args(path, elaboration, stage)
         finished[path] = logrun(["lake", "env", "lean", *args, "-o", str(obj), path], "module-" + module(path))
         return finished[path]
 

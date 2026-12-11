@@ -747,6 +747,48 @@ def test_round20_literal_preimage(directory):
     return 3
 
 
+def test_attributed_m22_budget(directory):
+    import tempfile
+    repo = directory.resolve().parents[1]
+    path = replay.M22_ATTRIBUTED_SOURCE
+    original = (repo / path).read_bytes()
+    intake = json.loads((directory / "M15_M22_INTAKE.json").read_bytes())
+    require(hashlib.sha1(f"blob {len(original)}\0".encode() + original).hexdigest() ==
+            intake["file_blobs"][path], "M22 source differs from the intake")
+    compact = (directory / "s4q-review-20261209/evidence/source-stage/lakefile.toml").read_bytes()
+    host = (repo / "lakefile.toml").read_bytes()
+    scopes = {"continuation-attributed", "continuation-intake-attributed",
+              "continuation-m49-attributed-handoff-source", "continuation-m50-attributed-handoff-source"}
+    require(scopes == replay.M22_ATTRIBUTED_SCOPES, "unexpected M22 scopes")
+    for scope in sorted(scopes):
+        profile = replay.replay_elaboration_profile("compact", scope, compact)
+        require(replay.replay_module_args(path, profile, repo) ==
+                ["--tstack=400000", "-DmaxHeartbeats=16000000"], "M22 finite module budget")
+    for epoch, scope, lake in (("compact", "original", compact), ("compact", "continuation", compact),
+                               ("calibration", "original", compact), ("native", "original", host),
+                               ("generic", "original", host)):
+        require(replay.replay_elaboration_profile(epoch, scope, lake) ==
+                replay.direct_elaboration_profile(epoch, lake), "unrelated scope resource drift")
+    require(replay.replay_module_args(path.replace("M22AttributedGeneratorRefactor", "M22DefectCompletionCandidate"),
+                                      profile, repo) == ["--tstack=400000", "-DmaxHeartbeats=4000000"],
+            "M22 override escaped the intended module")
+    require(replay.replay_module_args("Step4PR333Expected/ContinuationCompletionExpected.lean", profile, repo) ==
+            ["--tstack=400000", "-DmaxHeartbeats=800000"], "fixture resource drift")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = pathlib.Path(tmp)
+        (stage / path).parent.mkdir(parents=True)
+        (stage / path).write_bytes(original + b"\n")
+        altered = {**profile, "attributed_m22": {**profile["attributed_m22"], "args": ["-DmaxHeartbeats=0"]}}
+        for bad_profile, root in ((profile, stage), (altered, repo)):
+            try:
+                replay.replay_module_args(path, bad_profile, root)
+            except ValueError as err:
+                require("attributed M22" in str(err), str(err))
+            else:
+                raise ValueError("accepted altered M22 source or resource setting")
+    return 15
+
+
 def test_stock_lean(lean):
     accepted = (
         (ROOT, "ReplayFixture.expected", []),
@@ -793,6 +835,7 @@ if __name__ == "__main__":
         "m49_inner_product_scope_checks": test_m49_inner_product_scope(),
         "round19_repair_binding_checks": test_round19_repair_bindings(args.registry_dir),
         "round20_literal_preimage_checks": test_round20_literal_preimage(args.registry_dir),
+        "attributed_m22_budget_checks": test_attributed_m22_budget(args.registry_dir),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),
