@@ -6,6 +6,7 @@ import json
 import pathlib
 import subprocess
 
+import replay_successor as replay
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
 from replay_successor import LITERAL_PREIMAGE_SOURCE, LITERAL_PREIMAGE_BLOB, REPAIR_PREFLIGHTS, RESEARCH_INTAKES, matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
@@ -685,8 +686,10 @@ def test_round19_repair_bindings(directory):
     }
     repo = directory.resolve().parent.parent
 
-    def blob(path):
-        data = (repo / path).read_bytes()
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", "-C", repo, *args])
+
+    def blob(data):
         return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
     for name, (digest, count) in expected.items():
@@ -698,9 +701,18 @@ def test_round19_repair_bindings(directory):
             if path in record.get(key, {})
         ]
         require(bindings == [digest] * count, f"Round 19 exact active binding differs: {name}")
-        require(blob(path) == digest, f"Round 19 reviewed source differs: {name}")
+        data = (repo / path).read_bytes()
+        if name == "M50Population.lean":
+            head = git("rev-parse", "HEAD").decode().strip()
+            transition = replay.authenticate_intake_source(head, path, digest, "M50-POPULATION")
+            if transition is not None:
+                original = git("show", f"{transition['predecessor']}:{path}")
+                require(blob(original) == digest, "Round 19 historical M50 population bytes differ")
+                require(blob(data) == transition["effective_blob"], "Reviewed R3 M50 population bytes differ")
+                continue
+        require(blob(data) == digest, f"Round 19 reviewed source differs: {name}")
     fixture = "verification/step4-pr333/expected/M49FixedHeightExpected.lean"
-    require(blob(fixture) == "7b3e8413383be1972218c881845a1cdb2cd62750",
+    require(blob((repo / fixture).read_bytes()) == "7b3e8413383be1972218c881845a1cdb2cd62750",
             "Round 19 must retain the independent M49 fixture")
     require(RESEARCH_INTAKES["continuation-m49-fixed-height"]["expected_notation_scope_repair"]["freeze"]
             == "985644eaa40452f62d7bfdb056057c1baa328309", "M49 fixture provenance differs")
@@ -733,6 +745,48 @@ def test_round20_literal_preimage(directory):
     require("Continuation/M24LiteralDataPreimage.lean" in REPAIR_PREFLIGHTS["continuation-intake-core"],
             "Round 20 literal preimage preflight missing")
     return 3
+
+
+def test_attributed_m22_budget(directory):
+    import tempfile
+    repo = directory.resolve().parents[1]
+    path = replay.M22_ATTRIBUTED_SOURCE
+    original = (repo / path).read_bytes()
+    intake = json.loads((directory / "M15_M22_INTAKE.json").read_bytes())
+    require(hashlib.sha1(f"blob {len(original)}\0".encode() + original).hexdigest() ==
+            intake["file_blobs"][path], "M22 source differs from the intake")
+    compact = (directory / "s4q-review-20261209/evidence/source-stage/lakefile.toml").read_bytes()
+    host = (repo / "lakefile.toml").read_bytes()
+    scopes = {"continuation-attributed", "continuation-intake-attributed",
+              "continuation-m49-attributed-handoff-source", "continuation-m50-attributed-handoff-source"}
+    require(scopes == replay.M22_ATTRIBUTED_SCOPES, "unexpected M22 scopes")
+    for scope in sorted(scopes):
+        profile = replay.replay_elaboration_profile("compact", scope, compact)
+        require(replay.replay_module_args(path, profile, repo) ==
+                ["--tstack=400000", "-DmaxHeartbeats=16000000"], "M22 finite module budget")
+    for epoch, scope, lake in (("compact", "original", compact), ("compact", "continuation", compact),
+                               ("calibration", "original", compact), ("native", "original", host),
+                               ("generic", "original", host)):
+        require(replay.replay_elaboration_profile(epoch, scope, lake) ==
+                replay.direct_elaboration_profile(epoch, lake), "unrelated scope resource drift")
+    require(replay.replay_module_args(path.replace("M22AttributedGeneratorRefactor", "M22DefectCompletionCandidate"),
+                                      profile, repo) == ["--tstack=400000", "-DmaxHeartbeats=4000000"],
+            "M22 override escaped the intended module")
+    require(replay.replay_module_args("Step4PR333Expected/ContinuationCompletionExpected.lean", profile, repo) ==
+            ["--tstack=400000", "-DmaxHeartbeats=800000"], "fixture resource drift")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = pathlib.Path(tmp)
+        (stage / path).parent.mkdir(parents=True)
+        (stage / path).write_bytes(original + b"\n")
+        altered = {**profile, "attributed_m22": {**profile["attributed_m22"], "args": ["-DmaxHeartbeats=0"]}}
+        for bad_profile, root in ((profile, stage), (altered, repo)):
+            try:
+                replay.replay_module_args(path, bad_profile, root)
+            except ValueError as err:
+                require("attributed M22" in str(err), str(err))
+            else:
+                raise ValueError("accepted altered M22 source or resource setting")
+    return 15
 
 
 def test_stock_lean(lean):
@@ -781,6 +835,7 @@ if __name__ == "__main__":
         "m49_inner_product_scope_checks": test_m49_inner_product_scope(),
         "round19_repair_binding_checks": test_round19_repair_bindings(args.registry_dir),
         "round20_literal_preimage_checks": test_round20_literal_preimage(args.registry_dir),
+        "attributed_m22_budget_checks": test_attributed_m22_budget(args.registry_dir),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),

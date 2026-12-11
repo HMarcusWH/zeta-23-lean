@@ -26,8 +26,11 @@ TOOLING = "verification/step4-pr333/r3-s3-followup-20261210/"
 MAPPING_FILE = "RankPhysicalRoots.json"
 MAPPING_SHA256 = "ab2ab35fdd73c8b26db6d4ca9d3b6e00149e0b7057bb5c918c0b0bb9b59f11a2"
 MAPPING_RECORD_SHA256 = "65ccba48fb6e6dc191b7ea361d2f4d5bae145d9517db2c5b5430f563b389f191"
-DIRECT_COMMIT = "95ce9fd77b902fa0ad53393f87acb36ee4a7547c"
-DIRECT_SHA256 = "29325502eff40a9b2d5f9078a15ca17d3100de6ea2d7c26c22ba3be20e23ad60"
+DIRECT_REVISIONS = {
+    "29325502eff40a9b2d5f9078a15ca17d3100de6ea2d7c26c22ba3be20e23ad60": "95ce9fd77b902fa0ad53393f87acb36ee4a7547c",
+    "54dea61c405d88e2c24bed57d11c26acea2f96be1aa3d7812969524effea82e1": "bc4ec62371deb217349ba5e956f78557e8cf88d7",
+    "a4748c5358202eb27f3f086141b69ff75fba3305b9148d70b2ea8af0055aa57d": "a10c4c7da56781dac570005c34cd68e4671dfaf9",
+}
 CHANNELS = ("type_refs", "value_refs", "structural_refs", "instance_refs")
 
 
@@ -68,10 +71,17 @@ def git(repo, *args):
 
 
 def load_tools(repo):
-    path = repo / (TOOLING + "direct4_qualify.py")
-    require(sha(path) == DIRECT_SHA256 and path.read_bytes() ==
-            git(repo, "show", DIRECT_COMMIT + ":" + TOOLING + "direct4_qualify.py"),
-            "reviewed original direct4 verifier changed")
+    relative = TOOLING + "direct4_qualify.py"
+    path = repo / relative
+    require(path.is_file() and not path.is_symlink(), "missing regular direct4 verifier")
+    data = path.read_bytes()
+    revision = DIRECT_REVISIONS.get(sha_bytes(data))
+    require(revision is not None, "unreviewed direct4 verifier bytes")
+    require(data == git(repo, "--no-replace-objects", "show", "HEAD:" + relative)
+            == git(repo, "--no-replace-objects", "show", revision + ":" + relative),
+            "direct4 verifier differs from exact committed source")
+    require(git(repo, "--no-replace-objects", "merge-base", revision, "HEAD").decode().strip() == revision,
+            "direct4 verifier revision is not an ancestor")
     sys.path.insert(0, str(path.parent))
     spec = importlib.util.spec_from_file_location("r3_actual7_original_direct4", path)
     direct = importlib.util.module_from_spec(spec)
@@ -178,7 +188,7 @@ def authoritative_context(repo, head, stage, direct_out):
     context = {"head": head, "tree": donor_context["tree"], "scope": SCOPE,
                "roots": mapping["roots"], "fixtures": fixtures, "plan": plan,
                "candidate_sources": identities, "mapping_sha256": MAPPING_SHA256,
-               "driver_sha256": sha(driver), "direct_driver_sha256": DIRECT_SHA256,
+              "driver_sha256": sha(driver), "direct_driver_sha256": sha(Path(direct.__file__)),
                "direct_prerequisite": prerequisite}
     return q, direct, context, sources, rejections, donor_stock, mapping
 

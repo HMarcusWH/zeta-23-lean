@@ -31,7 +31,10 @@ def finitePrimeLabels (X : ℕ) : Finset Nat.Primes := by
 @[simp] theorem mem_finitePrimeLabels (d : Nat.Primes) (X : ℕ) :
     d ∈ finitePrimeLabels X ↔ (d : ℕ) ≤ X := by
   classical
-  simp [finitePrimeLabels, Nat.lt_succ_iff]
+  unfold finitePrimeLabels
+  exact (Finset.mem_preimage (s := Finset.range (X + 1))
+    (f := fun p : Nat.Primes => p.val) (x := d)
+    (hf := Subtype.val_injective.injOn)).trans (Finset.mem_range.trans Nat.lt_succ_iff)
 
 /-- The energy and cutoff in a snapshot are shared by all prime labels.
 The positive amplitude A d is fixed per prime before the snapshot index.
@@ -90,7 +93,11 @@ theorem summable_not_good_of_bounded_energy_snapshots
   have hs := summable_indicator_of_bounded_persistent_snapshots w hw
     {d | AllowedPrime d ∧ ¬ Good κ d}
     (fun n => energyBadSnapshot κ A (X n) (Y n)) K hbound hpersist
-  simpa only [MassWeight, Set.indicator, Set.mem_setOf_eq, w] using hs
+  refine hs.congr ?_
+  intro d
+  by_cases hd : d ∈ {p : Nat.Primes | AllowedPrime p ∧ ¬ Good κ p}
+  · simp only [Set.indicator_of_mem hd, MassWeight, if_pos hd, w]
+  · simp only [Set.indicator_of_notMem hd, MassWeight, if_neg hd]
 
 /-- The actual allowed prime class has divergent log-weighted mass.  A
 summable exceptional subset therefore leaves divergent mass of good primes. -/

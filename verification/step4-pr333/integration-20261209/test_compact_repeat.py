@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -13,6 +14,48 @@ import compare_compact as gate
 
 
 class CompactRepeatControls(unittest.TestCase):
+    def test_selected_interface_reconstructs_exact_change(self):
+        driver = gate.load("selected_binding", gate.VERIFY / "qualify_selected_index.py")
+        head = gate.git(gate.REPO, "rev-parse", "HEAD").decode().strip()
+        binding = driver.interface_binding(head)
+        prefix = gate.module_path(driver.PREFIX, ".lean")
+        displacement = gate.module_path(driver.DISPLACEMENT, ".lean")
+        self.assertEqual(set(binding["files"]), {prefix, displacement})
+        self.assertEqual(binding["files"][prefix], {
+            "original_sha256": "466bc7f7be6bcba8264b2de042a1ff1e5f0e008321931b04d94ce013b7d69ed1",
+            "effective_sha256": "e557d1a339cf14efea876128dfa6e50439d3f9e7775cc31c8110d955a7e7b0c4"})
+        self.assertEqual(binding["files"][displacement]["original_sha256"],
+                         binding["files"][displacement]["effective_sha256"])
+        original_git = driver.git
+        for path in (prefix, displacement):
+            def changed(*args):
+                raw = original_git(*args)
+                return raw + b"\n" if args[-1] == head + ":" + path else raw
+            with self.subTest(path=path), patch.object(driver, "git", changed):
+                with self.assertRaisesRegex(ValueError, "interface drift"):
+                    driver.interface_binding(head)
+
+    def test_selected_interface_readback_rejects_forged_history(self):
+        driver = gate.load("selected_readback", gate.VERIFY / "qualify_selected_index.py")
+        head = gate.git(gate.REPO, "rev-parse", "HEAD").decode().strip()
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        c = gate.Context(gate.REPO, Path(work.name), "selected-index", stage=Path(work.name),
+                         capture=True, ident={"head": head})
+        binding = driver.interface_binding(head)
+        stock = {"baseline": driver.CARRIER_REVISION}
+        receipt = {"interface_source_baseline": driver.BASE, "interface_binding": binding}
+        source = {"sources": {p: row["effective_sha256"] for p, row in binding["files"].items()}}
+        gate.check_selected_interface(c, driver, source, receipt, stock)
+        prefix = gate.module_path(driver.PREFIX, ".lean")
+        for target, key, value in ((stock, "baseline", driver.BASE),
+                                   (receipt, "interface_source_baseline", driver.CARRIER_REVISION),
+                                   (binding["files"][prefix], "original_sha256", "0" * 64),
+                                   (source["sources"], prefix, "0" * 64)):
+            with self.subTest(key=key), patch.dict(target, {key: value}):
+                with self.assertRaisesRegex(ValueError, "interface"):
+                    gate.check_selected_interface(c, driver, source, receipt, stock)
+
     def record(self, stage="/private/a", *, closure="PASS_COMPLETE_FOUR_CHANNELS", alternate=None):
         normalized = {"head": "a" * 40, "tree": "b" * 40, "scope": "s34", "roots": [["Actual.root", "Actual", "Expected"]],
                       "object_hashes": {"candidate/Actual": "c" * 64}, "exact_types": "PASS", "binders": "PASS",
@@ -44,6 +87,28 @@ class CompactRepeatControls(unittest.TestCase):
         result = gate.compare_records(a, b)
         self.assertIn("closure", result["missing_full_qualification_gates"])
         self.assertIn("alternate", result["missing_full_qualification_gates"])
+
+    def test_original_fixtures_bind_the_replayed_provenance(self):
+        driver = gate.load("test_provenance", gate.VERIFY / "r3-integration-20261210/gwin_original.py")
+        scopes = json.loads((HERE / "analytic/scopes.json").read_bytes())["scopes"]
+        for scope, count in (("s1-original", 1), ("s2-original", 1), ("gwin-original", 4)):
+            with self.subTest(scope=scope), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                prefix = "gamma" if scope == "gwin-original" else "weighted"
+                receipt = root / f"proof/{prefix}-original-successor-provenance.json"
+                driver.main(["authenticate", "--scope", scope, "--out", str(receipt)])
+                record = json.loads(receipt.read_bytes())
+                ident = {k: record[k] for k in ("head", "tree")}
+                c = gate.Context(gate.REPO, root, scope, stage=root, capture=True, ident=ident)
+                revisions = gate.adopted_fixture_revisions(c, scopes[scope])
+                self.assertEqual(len(revisions), count)
+                for row in scopes[scope]["fixtures"]:
+                    c.source(row["path"], row["sha256"], revisions.get(row["path"], row["freeze"]))
+                if scope == "gwin-original":
+                    record["provenance"]["successor_provenance"][0]["repairs"].pop()
+                    receipt.write_text(json.dumps(record))
+                    with self.assertRaisesRegex(ValueError, "provenance differs"):
+                        gate.adopted_fixture_revisions(c, scopes[scope])
 
     def test_source_tree_or_head_drift_rejected(self):
         for key in ("head", "tree", "scope"):
@@ -91,7 +156,8 @@ class CompactRepeatControls(unittest.TestCase):
             gate.check_axioms(good, ["Actual.root"], {"Actual.root": ["propext"]})
 
     def test_unsafe_paths_rejected(self):
-        for name in ("../secret", "/absolute", "", ".", "logs/../../outside"):
+        for name in ("../secret", "/absolute", "", ".", "logs/../../outside", "C:outside",
+                     r"C:\outside", r"logs\..\outside", r"\outside"):
             with self.assertRaises(ValueError):
                 gate.safe_relative(name)
 

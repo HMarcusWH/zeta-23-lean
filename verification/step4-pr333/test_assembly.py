@@ -1,5 +1,7 @@
 """Fast source and diagnostic checks for the Step 4 assembly matrix."""
 import re
+import runpy
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,24 @@ from s3_direct import build_module, git
 
 
 class AssemblyChecks(unittest.TestCase):
+    def test_paper_matrix_cli_resolves_filesystem_arguments(self):
+        # Exercise the workflow entry point, including the weighted overlay.
+        script = Path(__file__).with_name("qualify_assembly.py")
+        for group in sorted(GROUPS):
+            with self.subTest(group=group):
+                argv = [str(script), group, "stage", "receipts/" + group]
+                receipt = None
+                if group == "weighted":
+                    receipt = Path("receipts/paper-compatibility/source-effective.json")
+                    argv.extend(["--source-receipt", str(receipt)])
+                with patch.object(sys, "argv", argv), patch("qualify_paper.qualify") as qualify:
+                    runpy.run_path(str(script), run_name="__main__")
+                qualify.assert_called_once()
+                self.assertEqual(qualify.call_args.args,
+                                 (group, Path("stage").resolve(), (Path("receipts") / group).resolve()))
+                self.assertEqual(qualify.call_args.kwargs["source_receipt"],
+                                 receipt.resolve() if receipt else None)
+
 
     def test_spectral_terminal_spread_cut_and_retained_short_boundary(self):
         from qualify_assembly import ARITH, CONT, DIRECT_COVERAGE, ISOTYPIC, OLD, S3

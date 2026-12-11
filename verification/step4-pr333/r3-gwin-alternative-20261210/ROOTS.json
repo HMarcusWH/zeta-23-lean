@@ -1,0 +1,195 @@
+{
+  "schema": "STEP4_R3_ALTERNATIVE_GWIN_ROOTS_V1",
+  "scope_boundary": "Three additive comparisons from the alternative GWIN donor. Archived proposal IDs and original bytes are preserved. No canonical Round 3 or original GWIN unit is counted here.",
+  "original_assignment_base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "fixture_freeze": "a2e7b4014ce77954071eeb564199c851e6e34153",
+  "fixture_provenance_path": "verification/step4-pr333/r3-gwin-20261210/fixture_provenance.json",
+  "original_proposal_path": "verification/step4-pr333/r3-gwin-20261210/PROPOSED_SUPPLEMENTAL_ROOTS.json",
+  "checked_donor_commit": "7e376f7e334b10fb12cf159e96b9a23bd8af9fb6",
+  "checked_donor_tree": "006302af3e7aded1f94a087426901db7e50f1c42",
+  "historically_published_copy": "bd979d45d5fa19747ee43ecaf3194d845619a4f5",
+  "donor_source_bindings": {
+    "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean": {
+      "blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+      "sha256": "cbae5683e2f0928ec452fac0eec4840283543e7943bb41884d225a44e9033468"
+    },
+    "Zeta23/Step4Compression/Analytic/GWIN/FixedModulusDecay.lean": {
+      "blob": "0e46bbdcc78cfa1d2e4db8196d2d79b3e3fb79c4",
+      "sha256": "0f01a7ef1bc323b4543bdb9217353736bdb821f206358ed037467f6e17c2dd7a"
+    },
+    "verification/step4-pr333/r3-gwin-20261210/PrimePowerExpected.lean": {
+      "blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+      "sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7"
+    },
+    "verification/step4-pr333/r3-gwin-20261210/fixture_provenance.json": {
+      "blob": "d7feed48d873326c3c3c6a50af4f33de844ed844",
+      "sha256": "720015f13661cd0bcb37231d17a9cf4cc6e018666c1812532321bc10c341d598"
+    },
+    "verification/step4-pr333/r3-gwin-20261210/PROPOSED_SUPPLEMENTAL_ROOTS.json": {
+      "blob": "745bf708da3d34b4dcd4d4ab47d01afa146c9093",
+      "sha256": "d61b724169796edc12c95c21d21a6eb01418fc1f4bedb4173fe8556cb2ab3c7b"
+    }
+  },
+  "allowed_project_source_paths": [
+    "Zeta23/Step4Compression/Analytic/GWIN/FixedModulusDecay.lean",
+    "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean"
+  ],
+  "historical_evidence": {
+    "scope": "Narrow cached compact diagnostic on checked donor revision only",
+    "exact_type_binders_universes_axioms_and_four_channel_closure": "PASS_ON_CHECKED_DONOR",
+    "combined_five_root_closure_sha256": "389f0d20b3f66769dbad22d007a0888cc5eb61976577f08c96df8f46698afab6",
+    "fresh_project_repeat": "INCOMPLETE: second exact-consumer timeout and candidate private/server sidecar differences",
+    "independent_clean_dependencies": "NOT_RUN",
+    "alternate_checker": "NOT_RUN: historical sandbox preflight failed",
+    "donor_specific_negative_controls": "Wrong sign and x > 0 domain-extension controls passed with intended mismatches on the checked donor. Existing common comparator controls are regenerated on the successor."
+  },
+  "root_count": 3,
+  "roots": [
+    {
+      "id": "R3-08-ALT.01",
+      "archived_proposal_id": "R3-08.01",
+      "lane": "R3-08-ALTERNATIVE",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_eq",
+      "scope": "r3-08-alternative-gwin-prime-power",
+      "source": "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+      "source_commit": null,
+      "source_blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+      "source_sha256": "cbae5683e2f0928ec452fac0eec4840283543e7943bb41884d225a44e9033468",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/PrimePowerExpected.lean",
+      "fixture_module": "R3PrimePowerExpected",
+      "fixture_blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+      "fixture_sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+      "expected": "R3PrimePowerExpected.gap_eq",
+      "kind": "alternative_donor_theorem_comparison",
+      "donor_status": "NARROW_COMPILED_AND_AUDITED_AT_CHECKED_DONOR",
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "allowed_project_modules": [
+          "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+          "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions"
+        ],
+        "required_actual_inputs": [
+          "ArithmeticFunction.vonMangoldt_apply_prime"
+        ],
+        "required_origins": {
+          "ArithmeticFunction.vonMangoldt_apply_prime": "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt"
+        },
+        "use_existing_analytic_exclusions": true,
+        "forbidden_exact_additions": [
+          "sorryAx",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler"
+        ]
+      }
+    },
+    {
+      "id": "R3-08-ALT.02",
+      "archived_proposal_id": "R3-08.02",
+      "lane": "R3-08-ALTERNATIVE",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_bounds",
+      "scope": "r3-08-alternative-gwin-prime-power",
+      "source": "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+      "source_commit": null,
+      "source_blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+      "source_sha256": "cbae5683e2f0928ec452fac0eec4840283543e7943bb41884d225a44e9033468",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/PrimePowerExpected.lean",
+      "fixture_module": "R3PrimePowerExpected",
+      "fixture_blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+      "fixture_sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+      "expected": "R3PrimePowerExpected.bounds",
+      "kind": "alternative_donor_theorem_comparison",
+      "donor_status": "NARROW_COMPILED_AND_AUDITED_AT_CHECKED_DONOR",
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "allowed_project_modules": [
+          "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+          "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions"
+        ],
+        "required_actual_inputs": [
+          "ArithmeticFunction.vonMangoldt_apply_prime",
+          "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_eq",
+          "ArithmeticFunction.vonMangoldt_nonneg",
+          "Chebyshev.psi_sub_theta_eq_sum_not_prime",
+          "Chebyshev.psi_sub_theta_le"
+        ],
+        "required_origins": {
+          "ArithmeticFunction.vonMangoldt_apply_prime": "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+          "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_eq": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+          "ArithmeticFunction.vonMangoldt_nonneg": "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+          "Chebyshev.psi_sub_theta_eq_sum_not_prime": "Mathlib.NumberTheory.Chebyshev",
+          "Chebyshev.psi_sub_theta_le": "Mathlib.NumberTheory.Chebyshev"
+        },
+        "use_existing_analytic_exclusions": true,
+        "forbidden_exact_additions": [
+          "sorryAx",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler"
+        ]
+      }
+    },
+    {
+      "id": "R3-08-ALT.03",
+      "archived_proposal_id": "R3-08.03",
+      "lane": "R3-08-ALTERNATIVE",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_vk",
+      "scope": "r3-08-alternative-gwin-prime-power",
+      "source": "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+      "source_commit": null,
+      "source_blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+      "source_sha256": "cbae5683e2f0928ec452fac0eec4840283543e7943bb41884d225a44e9033468",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/PrimePowerExpected.lean",
+      "fixture_module": "R3PrimePowerExpected",
+      "fixture_blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+      "fixture_sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+      "expected": "R3PrimePowerExpected.vk_absorption",
+      "kind": "alternative_donor_theorem_comparison",
+      "donor_status": "NARROW_COMPILED_AND_AUDITED_AT_CHECKED_DONOR",
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "allowed_project_modules": [
+          "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+          "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions"
+        ],
+        "required_actual_inputs": [
+          "ArithmeticFunction.vonMangoldt_apply_prime",
+          "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_eq",
+          "ArithmeticFunction.vonMangoldt_nonneg",
+          "Chebyshev.psi_sub_theta_eq_sum_not_prime",
+          "Chebyshev.psi_sub_theta_le",
+          "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_bounds",
+          "Zeta23.Step4Compression.Analytic.GWIN.fixed_power_log_absorption"
+        ],
+        "required_origins": {
+          "ArithmeticFunction.vonMangoldt_apply_prime": "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+          "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_eq": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+          "ArithmeticFunction.vonMangoldt_nonneg": "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+          "Chebyshev.psi_sub_theta_eq_sum_not_prime": "Mathlib.NumberTheory.Chebyshev",
+          "Chebyshev.psi_sub_theta_le": "Mathlib.NumberTheory.Chebyshev",
+          "Zeta23.Step4Compression.Analytic.GWIN.progression_primePower_gap_bounds": "Zeta23.Step4Compression.Analytic.GWIN.PrimePowerProgressions",
+          "Zeta23.Step4Compression.Analytic.GWIN.fixed_power_log_absorption": "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay"
+        },
+        "use_existing_analytic_exclusions": true,
+        "forbidden_exact_additions": [
+          "sorryAx",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler"
+        ]
+      }
+    }
+  ],
+  "independent_supplier_admitted": false,
+  "claim_flags": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ]
+}

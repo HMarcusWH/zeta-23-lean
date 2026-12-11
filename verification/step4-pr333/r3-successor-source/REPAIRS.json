@@ -1,0 +1,419 @@
+{
+  "schema": "PR333_R3_REVIEWED_COMPATIBILITY_TRANSITIONS_V1",
+  "seal_ancestor": "fcb5e2c969438028371679b9f441eeba872383f3",
+  "compact_changes": [
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/FixedConductorCentering.lean",
+      "preimage_git_blob": "c45b4ae8bf29dae3f7a8cf57ebe83b088397c003",
+      "postimage_git_blob": "84608148de903af6c9ef60186d6fe2a86d40bfcb",
+      "preimage_sha256": "c7422b2607108fedda393a5d4f84729d178925f3d6833b437de06d2fa09ac60d",
+      "postimage_sha256": "0f9001eef3b06e3c21a6683db29d1c16f1a7024ddd9a75ac2672a9ccbd83223e",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Explicitly compare real rpow to exponent one and keep the original decay statement."
+    },
+    {
+      "path": "Zeta23Arithmetic/Lib/DiscreteSeries/CuspKernel/CircleMean.lean",
+      "preimage_git_blob": "30b79de591523da1347fc87c59d9b73ff86f32b8",
+      "postimage_git_blob": "e8160567f87791bf404e746bcc4eaafbe4de6587",
+      "preimage_sha256": "918ed9d75829168ef4d7ec1936a2fdcd6ad1c35289c488b42b91a85935507001",
+      "postimage_sha256": "40acc1e74a8b3cce89e042c2f21bcea512ba153daf84379688c4aea4d56c05c4",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Use explicit semiconjugation and circle-radius norm cancellation. Supply T f as the subtype value before its idempotence and invariance proofs."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean",
+      "preimage_git_blob": "8411be2f325e4d66eb58cca85a29821786c5639c",
+      "postimage_git_blob": "596c73a843edd797c7b4732820fb5423bc47d428",
+      "preimage_sha256": "958a11e7a011c04d46c23117cbc9dbd454090a92b2d610c96b719fcc3cb83d39",
+      "postimage_sha256": "3648c8c8bc2452e006fc8fbbeedfed08f9467161ef32002e9f9536b9cf3e608a",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Name the primality instance, align local option scope and use explicit price and off-support zero arithmetic."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean",
+      "preimage_git_blob": "739da316cfad247c785018c9bb8e16fac9daf2f2",
+      "postimage_git_blob": "c548f4db290421831295bc14b7b32828a45192b5",
+      "preimage_sha256": "32c6c8ea05086aefdf7bfe7796d4827e6a76834d8be7556bd4c0c128d4875825",
+      "postimage_sha256": "6be7bb4458132bbe683493a19a0eb11f5ee5a59e8fba3bb944bb1e1de68df985",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Transport the exact real value of 10^6 explicitly across the numeral encodings."
+    },
+    {
+      "path": "Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral.lean",
+      "preimage_git_blob": "67c59c35901208f330210ab2eaa305ecf16e9372",
+      "postimage_git_blob": "fd808b29e42ae13fcfb88334473e500d6e5d2fdc",
+      "literal_headers_unchanged": true,
+      "literal_statement_sha256": "fcba0381d0c83144c276fad1b672224d66e9ab6c8ed9bf136a1904d64708e4f4",
+      "reason": "Replace failing automated polynomial differentiation with explicit induction and product-rule proof.",
+      "native_diagnostic": "EXTRACTED_PROOF_PASS_4.33.0-rc2",
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "prior_smoke_run": 48572598676,
+      "prior_smoke_candidate_blob": "9f888c21ede37b6cef0a0f989f36767ba07bece3"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Weighted/S1/FiniteHorizonExceptions.lean",
+      "preimage_git_blob": "42ba9dc3f87702fc7cf6a5bbba5da229614f5185",
+      "postimage_git_blob": "7c0dd1eaa4b1846662b1adfd51ba46c375699c23",
+      "preimage_sha256": "bd06790c2bcc2774db9c5f690cb4bb576a738b6fd3bc0c195d650f8b2dbb7963",
+      "postimage_sha256": "33737ce702596b7d78974b8682bf4cbf5db23276fcbaa50a31421a6e5a190f0e",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Instantiate prime-label membership and compare the indicator with MassWeight pointwise."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalClearanceSharpness.lean",
+      "preimage_git_blob": "855661e74155bda077702fa9a124fbe6a0fbd4a3",
+      "postimage_git_blob": "0966c040ad8a0e25b608fe1b6594494692ab89fc",
+      "preimage_sha256": "9a6b2489148ba1326f4f9ad4ee8d99fbd9980be4893d3d8e676784e385fb3cfd",
+      "postimage_sha256": "ee87a158a3dccffdf495165f406e939ef82f999754480e2508c988cf3554d33b",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Pass the chosen factor matrix explicitly to the determinant identity."
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/CompleteWindowCountermodel.lean",
+      "preimage_git_blob": "00c83eab226edb1e58e9b78e836e68482cecbed7",
+      "postimage_git_blob": "9a69f28838a4716da72f541f09f923b8817b6272",
+      "preimage_sha256": "bc5ab2f8b4e80a1359de72bfdae18a4b866740802165b1a5acb117262e45f4ea",
+      "postimage_sha256": "9c745c5450bd0a85ca7acb5de4034048f8bd3c33ca24b9707e09aeeeced190fa",
+      "literal_headers_unchanged": true,
+      "pinned_compact_lean_4_35_0": "NOT_RUN",
+      "reason": "Use the root namespace for the pinned positive real power limit."
+    }
+  ],
+  "native_invalid_export": {
+    "path": "verification/step4-pr333/integration-20261209/native/checks.py",
+    "preimage_git_blob": "1a69d6b445c0ca4fd67239567e5c54986e3d1c88",
+    "postimage_git_blob": "3877db9096385bb6d1db07965457f71886702cdd",
+    "mathematical_replay_main": "BYTE_IDENTICAL",
+    "diagnostic_receipt_sha256": "0d9efadbf5f8b3cbe77f378d956954a930027040a2a9f26dd5acf13464eda38f",
+    "local_strict_controls": "VALID_AND_EXACT_REJECTION_PASS_FALSIFICATIONS_FAIL_CLOSED",
+    "required_hosted_replay": "NOT_RUN"
+  },
+  "weighted_and_family003": {
+    "stage_only_policy": "BIND_ORIGINAL_AND_EFFECTIVE_SOURCE_INVENTORIES",
+    "source_compatibility_tests_normal_optimized": "PASS",
+    "required_hosted_replay": "NOT_RUN"
+  },
+  "m47_retained_evidence": {
+    "run": 48467595049,
+    "proof_source": "f5ac334fa0abf6cc567cb8df5ff13cf487718799",
+    "whole_repeat": "INCOMPLETE"
+  },
+  "proof_acceptance": false,
+  "verification_repairs": {
+    "preimage_revision": "92441c4ce47df241e1ed4d67695b23803c820868",
+    "changes": [
+      {
+        "path": ".github/workflows/step4-pr333-orchestrate.yml",
+        "reason": "Bind the M28 replay cut to both exact M25 successor histories and all five active staged inputs.",
+        "preimage_git_blob": "b16000251dba9024f2a59ba4ba966b51911d911d",
+        "postimage_git_blob": "bbbfe3e08e931c51e4efb8363797598391460fcc",
+        "preimage_sha256": "e106f75814809b3d4fa028726f06501974732e41d673afe9bf13975ac3e00c71",
+        "postimage_sha256": "4d45049f95b7a82c500f10b07ae190d04c012099221dbdcbf6a95a18d6ed883f",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      },
+      {
+        "path": "verification/step4-pr333/integration-20261209/compare_compact.py",
+        "reason": "Check safe paths and authenticate weighted, Gamma and selected-index interface history in both compact repeats. Reconstruct both compatibility changes and the complete Rellich source inventory before comparing repeats.",
+        "preimage_git_blob": "1c499a5e2ea07c92b1e35e1889749418a5a25126",
+        "postimage_git_blob": "43b1938aa2187bdc64258d518581e58c805d084c",
+        "preimage_sha256": "a14f4ba00e8e4f26060230db98385d9be25e5bc5681bcf9070450c2917086b12",
+        "postimage_sha256": "c7c14e059fe6561d823d6b3f75c01c1e0e594e84e58980490cd3505b88b5076d",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      },
+      {
+        "path": "verification/step4-pr333/integration-20261209/test_compact_repeat.py",
+        "reason": "Reject unsafe paths, altered fixture histories, source mutations and forged selected-index receipts.",
+        "preimage_git_blob": "305ec2f641284f1d30a8fc20089ea63977881cc0",
+        "postimage_git_blob": "3dc5b19b93b82cc4fbc34eef25692959c76ec812",
+        "preimage_sha256": "840c05bf6c9aa31197d202f35e84fbd23a17a6378fc354ac88ef8ad4aa7d5bb0",
+        "postimage_sha256": "6694c7905ddbe4cf3ee204e30c58b9704ea5ad6ae4e42cb4d12bf50819805c7f",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      },
+      {
+        "path": "verification/step4-pr333/qualify_assembly.py",
+        "reason": "Use PurePosixPath for frozen Git modules and Path for the five assembly CLI routes.",
+        "preimage_git_blob": "c418cc4e0e81d0a025244d34edafb3a3e0d5f33f",
+        "postimage_git_blob": "c3eeba85d1f0c8fe48917c10dbae2112531d28a4",
+        "preimage_sha256": "b3babac894070f612a585637e14b82d95b2c111578207209aa9d859f1e44fcf3",
+        "postimage_sha256": "0ce28caad92d933141754fa2b2dd88727e10d99913c655952268ceb9b149e67e",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      },
+      {
+        "path": "verification/step4-pr333/replay_successor.py",
+        "reason": "Authenticate the exact M50 numeral-transport change while retaining the historical source receipt and fixture binding. Allow the larger finite budget only on the exact M22 attributed source in its four compact scopes.",
+        "preimage_git_blob": "db41964eb64d947e78a639194f8174366a6f2df0",
+        "postimage_git_blob": "efec78067792ac3104dd2d22b3c83fb7c7f224c8",
+        "preimage_sha256": "291a10bca0a21e6480d8cf968d7cfa55582adc024785f67e1c0c030385252cbf",
+        "postimage_sha256": "5f4c1b1b335f8358fd12d98e8460b8de105b1e408fa925610840a677d813ff61",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      },
+      {
+        "path": "verification/step4-pr333/test_replay_checks.py",
+        "reason": "Replay the historical digest guard and exercise the separate M50 successor transition. Reject altered M22 bytes, scope, resources and stage profile.",
+        "preimage_git_blob": "3882cfdf4d6d0e16fbe515f51723cfbe9c0124e1",
+        "postimage_git_blob": "15db0ef4621151f4f1d44ad1d52c4ddf4251ff9a",
+        "preimage_sha256": "57c40ba3078e425b6f34f47a85455fd6b95d04d7397f851e3091f2ea33883ff0",
+        "postimage_sha256": "6722fbb1646fbb7a5be5470f51e07c434111792a65098151abc17c1c6b725e1b",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      },
+      {
+        "path": "verification/step4-pr333/qualify_selected_index.py",
+        "preimage_git_blob": "6102da3d2fc242694684f20633ac350cfb0a8092",
+        "preimage_sha256": "b26133076941226458fa59a782d463229bdcab14d4aa47451c31400116701099",
+        "reason": "Reconstruct the exact explicit twist binder after the original selected-index supply. Pin both imports for the comparator challenge and solution.",
+        "postimage_git_blob": "c092ce1c5435d52f02369bd65fc733f318858e9c",
+        "postimage_sha256": "71954d61c4e8861c981f4aff97c2b2703309383c3d3a198d7f9abe9d98dd384c",
+        "mathematical_statements_changed": false,
+        "ordinary_python_source_controls": "PASS",
+        "optimized_python_source_controls": "PASS",
+        "proof_qualification": "PENDING"
+      }
+    ]
+  },
+  "ci_diagnostics_20261211": {
+    "reviewed_predecessor": "8520e38e1e4c19d49004a21af24accb00456ba6a",
+    "proof_acceptance": false,
+    "shared_family": {
+      "run": 48680331072,
+      "circle_mean_artifacts": [
+        16476591520,
+        16476069820,
+        16475493371,
+        16477960525,
+        16474199785
+      ]
+    },
+    "direct_s3": {
+      "run": 48680331098,
+      "receipt_artifact": 16473751972,
+      "repair": "Retain exact identity and inventory. Bind both receipts in a separate stage record."
+    },
+    "paper": {
+      "run": 48680331057,
+      "cli_jobs": [
+        149629181868,
+        149629181937,
+        149629182021,
+        149629181972,
+        149629182023
+      ],
+      "circle_mean_artifacts": [
+        16474683095,
+        16474859859
+      ],
+      "family003": {
+        "job": 149629182086,
+        "artifact": 16481957519,
+        "artifact_sha256": "ac654379e5ceb93b52cd24d757591f1e232ada11cc988358b49f810d83b21d49",
+        "repair": "Pass hKm.nullMeasurableSet in Smoothing.lean at the two failing measure restrictions. Retain the earlier Restrict.lean compatibility repair.",
+        "proof_acceptance": false
+      }
+    },
+    "r2_supplemental": {
+      "head": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "run": 48449061624,
+      "artifacts": {
+        "Zeta23/Step4Compression/Weighted/S1/FiniteHorizonExceptions.lean": [
+          16472307424,
+          16471488968
+        ],
+        "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalClearanceSharpness.lean": [
+          16460518616,
+          16467277858
+        ],
+        "Zeta23Arithmetic/Research/Step4Compression/S34Slack/CompleteWindowCountermodel.lean": [
+          16471997390,
+          16471231627
+        ]
+      }
+    },
+    "fixture_history": "Original weighted scopes and Gamma retain their original expected types and authenticated repair transitions.",
+    "selected_index": {
+      "run": 48449062039,
+      "attempt": 1,
+      "job": 149220603179,
+      "artifact": 16477834225,
+      "artifact_sha256": "a45d197203abacb9eca05eef73832866086a69d05cba413a1dad63e5d01db024",
+      "source_head": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "baseline": "35de178dbbca5700ec884f368ec7849075a296fe",
+      "effective_revision": "87d30e9c530301f491de678e0ff41a104a3f3998",
+      "carrier_before": "e64ec4db83e1f8083287da0960b3ba881267d1fe",
+      "carrier_after": "6d591cd3a37e0e7090622fc725b97ff0cf18b88a",
+      "proof_acceptance": false
+    },
+    "attributed_m22": {
+      "run": 48449061559,
+      "job": 149222087582,
+      "artifact": 16481489530,
+      "artifact_sha256": "a40bf08dd28168c358f565f150bfd3da7dea43221a66c78d5d4661ba6183af61",
+      "repair": "Bounded module-specific elaboration profile for the original M22 source. All provenance checks remain active.",
+      "proof_acceptance": false
+    },
+    "scope_activation": {
+      "predecessor": "8520e38e1e4c19d49004a21af24accb00456ba6a",
+      "scopes": 59,
+      "comparisons": 174,
+      "proof_acceptance": false
+    }
+  },
+  "supplemental_native_recovery": {
+    "source_only": true,
+    "archived_public_theorems": 42,
+    "new_join": "Zeta23.Step4Compression.Native.RoughSurvivor.roughMobius_eq_smooth_divisor_sum",
+    "host_lean": "leanprover/lean4:v4.33.0-rc2",
+    "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+    "scopes": {
+      "local-filters": 30,
+      "signed-comparison": 2,
+      "gevrey-strip": 11
+    },
+    "modules": [
+      {
+        "path": "Zeta23/Step4Compression/Native/RoughSurvivor/ConditionedProduct.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "23957c79fe2926ef979bf439a1d47169e7477849b14706c0162926a02017d20c",
+        "postimage_sha256": "23957c79fe2926ef979bf439a1d47169e7477849b14706c0162926a02017d20c",
+        "archive_sha256": "c4a756686ed9e2cfdc0841d6ca0d0da19576aa02d90b2d70ca41985c73679904",
+        "archived_receipt": "step4-conditioned-product-lean-2026-11-20/verified/VERIFICATION.json",
+        "archived_receipt_sha256": "3b46621d6493f8c52d99df5b4f7a8635a05e02a9030389e9dd2c2c7b4dfce04a",
+        "historical_status": "LOCAL_KERNEL_PASS"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/Gevrey/GevreyFactorial.lean",
+        "source_change": "Qualify the sibling import.",
+        "original_sha256": "646eb1caf79122dad9a21baacabb80c2b19389edc6911b7f9ad96a6ee41244d7",
+        "postimage_sha256": "15774eaab16d745b52a6283d731283a1859a79a2e6932b772418b76449d67182",
+        "archive_sha256": "dae40b33dd8a98a177e47d76488a0c2797072e2fbd51716b6d00febc21f20241",
+        "archived_receipt": "lean/VERIFICATION.json",
+        "archived_receipt_sha256": "6bd8dfdfa03f0db50871808e4c4bf43dcd1654a5992bb0144f94078846ed96f5",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/Gevrey/GevreyStrip.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "d975c1dab9cd0dad3c4ab856440d50fb33d7d45cce0b964b03c9b516d9737799",
+        "postimage_sha256": "d975c1dab9cd0dad3c4ab856440d50fb33d7d45cce0b964b03c9b516d9737799",
+        "archive_sha256": "dae40b33dd8a98a177e47d76488a0c2797072e2fbd51716b6d00febc21f20241",
+        "archived_receipt": "lean/VERIFICATION.json",
+        "archived_receipt_sha256": "6bd8dfdfa03f0db50871808e4c4bf43dcd1654a5992bb0144f94078846ed96f5",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/RoughSurvivor/NativeConditioned.lean",
+        "source_change": "Qualify the sibling import.",
+        "original_sha256": "416e6b8e1c9e62656745afd2535d22160c6484cc921ce7369ea0286a17b51fff",
+        "postimage_sha256": "c4333466fc9be382cd94891ba1f22d17c0c60826aa6bd6106993c173897aff59",
+        "archive_sha256": "c4a756686ed9e2cfdc0841d6ca0d0da19576aa02d90b2d70ca41985c73679904",
+        "archived_receipt": "step4-conditioned-product-lean-2026-11-20/verified/VERIFICATION.json",
+        "archived_receipt_sha256": "3b46621d6493f8c52d99df5b4f7a8635a05e02a9030389e9dd2c2c7b4dfce04a",
+        "historical_status": "LOCAL_KERNEL_PASS"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/S5/NativeSignedComparison.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "7ad4464957b6f51f0a888c8d1a7f6ee5709bc8a2643769940f25ac7fa69d4742",
+        "postimage_sha256": "7ad4464957b6f51f0a888c8d1a7f6ee5709bc8a2643769940f25ac7fa69d4742",
+        "archive_sha256": "2994efc5df12c4d71bf07420df2f76aabb1fb6400c602175dbd0c18b9b66319f",
+        "archived_receipt": "step4-correlation-2026-11-19/lean/VERIFICATION.json",
+        "archived_receipt_sha256": "61ea0d3c0aa96e99022f3c9241e6375952052ee0370a0a15c57c04d72f478030",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/SignedPair/PrimeRatioSeparation.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "b7ad56ad2f6e93028cd180660b2e58829e21ed8bf712bdd01832c3259dcbf746",
+        "postimage_sha256": "b7ad56ad2f6e93028cd180660b2e58829e21ed8bf712bdd01832c3259dcbf746",
+        "archive_sha256": "dae40b33dd8a98a177e47d76488a0c2797072e2fbd51716b6d00febc21f20241",
+        "archived_receipt": "lean/PRIME_RATIO_VERIFICATION.json",
+        "archived_receipt_sha256": "63900fb1fa319d32c5aa8d51d733a9ccba72e7963e1a43a91adc573a72083991",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/RoughSurvivor/RoughMoebiusConvolution.lean",
+        "source_change": "Import MaskDefinitions and join the exact cutoff identity to the native real roughMobius.",
+        "original_sha256": "2738b5d92f90bbcd2ae3bd33b30463a6a2442b3d5d67b713bde9b42617072ec0",
+        "postimage_sha256": "83cf2d8b1c2e42b8a9bd5261e2deedb667ca3b05dfbe7165362082608d16d6a4",
+        "archive_sha256": "2994efc5df12c4d71bf07420df2f76aabb1fb6400c602175dbd0c18b9b66319f",
+        "archived_receipt": "step4-strip-2026-11-19/lean/VERIFICATION.json",
+        "archived_receipt_sha256": "093828330f15edb5afc44893c3c5ec6f98fef14ab74dc96b532e52533f14b29d",
+        "historical_status": "LOCAL_PINNED_LEAN_PASS"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/RoughSurvivor/RoughSquarefree.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "f8132cfccc6f1988cd2c28bb069e92a2b9392ca74803a30f66fe68424eb34ac7",
+        "postimage_sha256": "f8132cfccc6f1988cd2c28bb069e92a2b9392ca74803a30f66fe68424eb34ac7",
+        "archive_sha256": "091d4a2743fc4ae814bae2e1e8973371734cb35618352f55b7500f7dbfd85bbf",
+        "archived_receipt": "lean/VERIFICATION.json",
+        "archived_receipt_sha256": "8b33d0214a72c7e853f402aec5cc30390f4f70e38f986a6f41d4806fb17af151",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/SignedPair/SignedLocalFilter.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "fa001638051477173432f10c58f60c4f38ccb6485ff83ac7af589bd748624cdb",
+        "postimage_sha256": "fa001638051477173432f10c58f60c4f38ccb6485ff83ac7af589bd748624cdb",
+        "archive_sha256": "96c3ad5630a2caf3eb4e6878fe0a5e4cd67d531f6715df132726720e12c0990c",
+        "archived_receipt": "step4-area-runs-2026-11-19/lean/VERIFICATION.json",
+        "archived_receipt_sha256": "1ec5c3a0304eb2788cb7dc9e83c1f06ac52221a7cfe7d85e67943028d0d93803",
+        "historical_status": "LOCAL_PINNED_LEAN_PASS"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/SignedPair/SparseInteraction.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "631c1005269914bb19532e5a09dae0115a299b7c9a094ab6181e0c5fc03df618",
+        "postimage_sha256": "631c1005269914bb19532e5a09dae0115a299b7c9a094ab6181e0c5fc03df618",
+        "archive_sha256": "dae40b33dd8a98a177e47d76488a0c2797072e2fbd51716b6d00febc21f20241",
+        "archived_receipt": "lean/SPARSE_INTERACTION_VERIFICATION.json",
+        "archived_receipt_sha256": "beb8f8b6c9b863552bae0b9a7160d4759a84a5fbb4dad0e4647c2309ef3bdcad",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/RoughSurvivor/SquareDivisorMask.lean",
+        "source_change": "Unchanged.",
+        "original_sha256": "97530426b2ab36d72de15661a83ab79a3b8a9480756212e51a31d090c638a062",
+        "postimage_sha256": "97530426b2ab36d72de15661a83ab79a3b8a9480756212e51a31d090c638a062",
+        "archive_sha256": "091d4a2743fc4ae814bae2e1e8973371734cb35618352f55b7500f7dbfd85bbf",
+        "archived_receipt": "lean/VERIFICATION.json",
+        "archived_receipt_sha256": "8b33d0214a72c7e853f402aec5cc30390f4f70e38f986a6f41d4806fb17af151",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      },
+      {
+        "path": "Zeta23/Step4Compression/Native/RoughSurvivor/WeightedPrimeBalance.lean",
+        "source_change": "Qualify the sibling import.",
+        "original_sha256": "2551c5ba7d1a71610c20f7da17dac63a52f213d5cad7915df509160f5cd3e33f",
+        "postimage_sha256": "88afb12e084314643cdb5a391f2a9ce488150bfe53c02f85ade211e07ddbe51b",
+        "archive_sha256": "091d4a2743fc4ae814bae2e1e8973371734cb35618352f55b7500f7dbfd85bbf",
+        "archived_receipt": "lean/VERIFICATION.json",
+        "archived_receipt_sha256": "8b33d0214a72c7e853f402aec5cc30390f4f70e38f986a6f41d4806fb17af151",
+        "historical_status": "LOCAL_LEAN_VERIFIED"
+      }
+    ],
+    "proof_acceptance": false,
+    "supplier_promotions": 0
+  }
+}

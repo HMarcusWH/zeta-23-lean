@@ -189,6 +189,39 @@ class EvidenceControls(unittest.TestCase):
         self.assertEqual(record["supplier_promotions"], 0)
 
 
+class OriginalFixtureControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(checks.VERIFY / "r3-integration-20261210"))
+        import gwin_original as driver
+        cls.driver = driver
+        cls.central = driver.load("weighted_control", driver.ANALYTIC)
+        validator = driver.load("weighted_validator", driver.VALIDATOR)
+        cls.proof = driver.checked_provenance(cls.central, validator)
+
+    def test_weighted_scopes_preserve_registry_and_freezes(self):
+        original = copy.deepcopy(self.central.SCOPES)
+        for name, count in (("s1-original", 8), ("s2-original", 2)):
+            scope = self.driver.weighted_scope(self.central, self.proof, name)
+            self.assertEqual(scope, original["scopes"][name])
+            self.assertEqual(len(scope["roots"]), count)
+        self.assertEqual(self.central.SCOPES, original)
+
+    def test_rejects_wrong_scope_or_unreviewed_weighted_transition(self):
+        for name in ("gwin-original", "s1"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "unexpected weighted scope"):
+                self.driver.weighted_scope(self.central, self.proof, name)
+        for key in ("freeze", "sha256"):
+            proof = copy.deepcopy(self.proof)
+            proof["scope_snapshot"]["fixtures"][0][key] = "unreviewed"
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "weighted fixture"):
+                self.driver.weighted_scope(self.central, proof, "s1-original")
+        proof = copy.deepcopy(self.proof)
+        proof["successor_provenance"][0]["repairs"].pop()
+        with self.assertRaisesRegex(ValueError, "fixture freeze differs"):
+            self.driver.weighted_scope(self.central, proof, "s2-original")
+
+
 class CompatibilityControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -262,7 +295,7 @@ class RellichCompatibilityControls(unittest.TestCase):
         import re
         self.assertEqual(self.manifest["original_patched_tree"], self.port.BEFORE_TREE)
         self.assertEqual(self.manifest["effective_tree"], self.port.AFTER_TREE)
-        self.assertEqual(len(self.manifest["rows"]), 1)
+        self.assertEqual(len(self.manifest["rows"]), 2)
         self.assertEqual(self.manifest["rows"][0]["replacement"]["count"], 3)
         self.assertEqual(self.manifest["rows"][0]["public_declaration_headers_unchanged"], 5)
         original = (Path(__file__).parent / "compatibility/evidence/rellich-restrict-preimage.lean.txt").read_bytes()
@@ -275,6 +308,38 @@ class RellichCompatibilityControls(unittest.TestCase):
             self.port.transform(b"unreviewed upstream source", self.manifest)
         with self.assertRaisesRegex(ValueError, "wrong Rellich source preimage"):
             self.port.transform(changed, self.manifest)
+
+    def test_smoothing_change_stays_separate_from_historical_compilation(self):
+        row = self.manifest["rows"][1]
+        self.assertEqual(row["module"], self.port.SMOOTHING)
+        self.assertEqual(row["replacement"], {
+            "before": "(s := K) (f := fun x : E => u x) hKm).2 hu",
+            "after": "(s := K) (f := fun x : E => u x) hKm.nullMeasurableSet).2 hu", "count": 2})
+        self.assertEqual(self.manifest["restrict_only_tree"], "a780227cda98b7cd9fd3cde2ae50677014700aab")
+        self.assertNotEqual(self.port.RESTRICT_TREE, self.port.AFTER_TREE)
+        self.assertEqual(self.manifest["status"], "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING")
+        with self.assertRaisesRegex(ValueError, "wrong Rellich source preimage"):
+            self.port.transform(b"unreviewed smoothing source", self.manifest, 1)
+
+    def test_rellich_inventory_rejects_missing_replaced_and_repeated_sources(self):
+        rows = self.manifest["rows"]
+        original = {row["module"]: row["before_sha256"] for row in rows}
+        original["unrelated"] = "a" * 64
+        dependency = {"revision": self.port.REVISION, "patched_tree": self.port.BEFORE_TREE,
+                      "patch_sha256": self.manifest["original_patch_sha256"]}
+        record = {"dependencies": {"rellich-kondrachov": dependency}, "source_sha256": dict(original)}
+        result = self.port.effective_inventory(record, self.manifest)
+        self.assertEqual(record["source_sha256"], original)
+        self.assertEqual(result, {**original, **{row["module"]: row["after_sha256"] for row in rows}})
+        for row in rows:
+            for mutation in [None, "b" * 64, row["after_sha256"]]:
+                source = dict(original)
+                if mutation is None:
+                    del source[row["module"]]
+                else:
+                    source[row["module"]] = mutation
+                with self.assertRaisesRegex(ValueError, "preimage missing"):
+                    self.port.effective_inventory({**record, "source_sha256": source}, self.manifest)
 
     def test_rellich_configuration_changes_only_effective_library(self):
         with tempfile.TemporaryDirectory() as temp:
