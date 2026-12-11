@@ -14,7 +14,7 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import socket
@@ -80,7 +80,9 @@ def module_path(name, extension=".olean"):
 
 def safe_relative(path):
     p = Path(path)
-    require(not p.is_absolute() and ".." not in p.parts and str(p) not in {"", "."}, "unsafe artifact path")
+    windows_path = PureWindowsPath(path)
+    require(not p.anchor and not windows_path.anchor and ".." not in p.parts
+            and ".." not in windows_path.parts and str(p) not in {"", "."}, "unsafe artifact path")
     return p
 
 
@@ -230,6 +232,60 @@ class Context:
         return self.manifest
 
 
+def adopted_fixture_revisions(c, spec):
+    """Reauthenticate original and published fixture bytes on capture and readback."""
+    if c.scope not in {"s1-original", "s2-original", "gwin-original"}:
+        return {}
+    path = "verification/step4-pr333/r3-integration-20261210/gwin_original.py"
+    c.source(path)
+    driver = load("compact_original_provenance", c.repo / path)
+    prefix = "gamma" if c.scope == "gwin-original" else "weighted"
+    actual = c.record(f"proof/{prefix}-original-successor-provenance.json")
+    with tempfile.TemporaryDirectory() as work:
+        receipt = Path(work) / "authenticated.json"
+        driver.main(["authenticate", "--scope", c.scope, "--out", str(receipt)])
+        expected = json.loads(receipt.read_bytes())
+    check_identity(expected, c.ident)
+    # The aggregation runner may have a different absolute checkout path.
+    proof = expected["provenance"]
+    original = actual["provenance"]["source"]["path"]
+    require(Path(original).is_absolute(), "invalid original checkout path")
+    local = proof["source"]["path"]
+    proof["source"]["path"] = proof["fixture_root"] = original
+    proof["object_counts_by_repository"] = {original: proof["object_counts_by_repository"][local]}
+    require(actual == expected and spec == expected.get("scope_snapshot", proof["scope_snapshot"]),
+            "original fixture provenance differs from fresh authentication")
+    revisions = {}
+    for row in proof["successor_provenance"]:
+        if row["repairs"] and any(f["path"] == row["path"] for f in spec["fixtures"]):
+            revisions[row["path"]] = row["repairs"][-1]["published_commit"]
+    return revisions
+
+
+def check_analytic_overlay(c, receipt_sha256):
+    """Authenticate both compact proof changes on the build and comparison hosts."""
+    prefix = "verification/step4-pr333/integration-20261209/analytic/compatibility/"
+    c.source(prefix + "apply.py")
+    overlay = load("compact_analytic_overlay", c.repo / prefix / "apply.py")
+    c.source(prefix + "manifest.json", overlay.MANIFEST_SHA256)
+    _, manifest = overlay.manifest_bytes()
+    for name, expected in manifest["patches"].items():
+        c.source(prefix + name, expected)
+    predecessor = c.file("weighted-compatibility/source-before.json")
+    c.file("preparation/s3-source.json", digest(predecessor))
+    source = c.record("weighted-compatibility/source-effective.json", receipt_sha256)
+    check_identity(source, c.ident)
+    overlay.validate_link(source, predecessor)
+    for row in manifest["rows"]:
+        path = row["path"]
+        raw = c.source(path, row["before_sha256"])
+        effective = overlay.transform(raw, manifest, path)
+        require(sha(effective) == source["sources"][path], "effective analytic source differs")
+        if c.capture:
+            require((c.stage / path).read_bytes() == effective, "live analytic source differs")
+    return source
+
+
 def analytic(c):
     specs = json.loads(c.source("verification/step4-pr333/integration-20261209/analytic/scopes.json"))
     spec = specs["scopes"][c.scope]
@@ -243,8 +299,7 @@ def analytic(c):
     for key, path in (("scopes_sha256", "analytic/scopes.json"), ("checks_sha256", "analytic/checks.py"),
                       ("qualifier_sha256", "analytic/qualify.py")):
         c.source("verification/step4-pr333/integration-20261209/" + path, r[key])
-    source = c.record("weighted-compatibility/source-effective.json", r["source_receipt_sha256"])
-    check_identity(source, c.ident)
+    source = check_analytic_overlay(c, r["source_receipt_sha256"])
     roots = [row["root"] for row in spec["roots"]]
     log = c.file("proof/exact-types-binders-axioms.log", r["log_sha256"]).read_text()
     require(checker.check_stock_log(log, roots) == r["axioms"], "analytic actual root reports differ")
@@ -268,8 +323,9 @@ def analytic(c):
     for tag, diagnostic in (("negative-wrong", checker.TYPE_FAILURE), ("negative-extra", checker.TYPE_FAILURE),
                             ("negative-implicit", checker.BINDER_FAILURE)):
         checker.check_negative(command_rows[tag]["exit"], c.file("proof/" + tag + ".log").read_text(), diagnostic)
+    adopted = adopted_fixture_revisions(c, spec)
     for fixture in spec["fixtures"]:
-        c.source(fixture["path"], fixture["sha256"], fixture["freeze"])
+        c.source(fixture["path"], fixture["sha256"], adopted.get(fixture["path"], fixture["freeze"]))
         c.file("proof/objects/" + module_path(fixture["module"], ".lean"), fixture["sha256"])
         c.local_object("fixture/" + fixture["module"], r["fixture_object_sha256"][fixture["module"]],
                        "proof/objects/" + module_path(fixture["module"]))
@@ -290,12 +346,27 @@ def analytic(c):
                     analytic=True, external=c.scope == "family003")
     external_sources = None
     if c.scope == "family003":
-        c.record("proof/upstream.json", r["upstream_receipt_sha256"])
+        upstream = c.record("proof/upstream.json", r["upstream_receipt_sha256"])
         external = c.record("proof/external-compatibility.json", r["external_compatibility_sha256"])
         check_identity(external, c.ident)
         c.source("verification/step4-pr333/integration-20261209/analytic/compatibility/rellich.py",
                  r["external_compatibility_verifier_sha256"])
-        external_sources = external["effective_source_sha256"]
+        port = load("compact_rellich", HERE / "analytic/compatibility/rellich.py")
+        c.source("verification/step4-pr333/integration-20261209/analytic/compatibility/rellich-manifest.json",
+                 external["manifest_sha256"])
+        c.source("verification/step4-pr333/integration-20261209/analytic/compatibility/" + port.FREQUENCY_MANIFEST,
+                 external["frequency_manifest_sha256"])
+        expected = port.external_receipt(upstream, c.ident)
+        require(external == expected and r["upstream_receipt_sha256"] == expected["original_upstream_receipt_sha256"]
+                and r["external_compatibility_sha256"] == sha(port.record_bytes(expected)),
+                "Family003 effective source history differs")
+        external_sources = expected["effective_source_sha256"]
+        c.file("proof/family003-original.toml", expected["original_config_sha256"])
+        c.file("proof/family003-effective.toml", expected["effective_config_sha256"])
+        row = command_rows["external-nonvanishing"]
+        require(row["exit"] == 0 and row["cwd"] == r["stage"] and row["argv"] ==
+                ["lake", "--file", "family003-integration.toml", "--fail-fast", "build", "+" + family.PROOF_MODULE + ":olean"],
+                "wrong Family003 external build command")
     alt = c.record("proof/alternate.json")
     check_identity(alt, c.ident)
     require(alt["schema"] == "STEP4_ANALYTIC_ALTERNATE_V1" and alt["scope"] == c.scope and
@@ -483,6 +554,18 @@ def generic(c):
             "closure": "PASS_COMPLETE_FOUR_CHANNELS", "alternate": geometry_alternate(c, r, rows)}
 
 
+def check_selected_interface(c, driver, source, receipt, stock):
+    binding = driver.interface_binding(c.ident["head"])
+    require(receipt["interface_source_baseline"] == driver.BASE and
+            receipt["interface_binding"] == binding and stock["baseline"] == driver.CARRIER_REVISION,
+            "selected-index interface history differs")
+    for module, revision in ((driver.PREFIX, driver.CARRIER_REVISION), (driver.DISPLACEMENT, driver.BASE)):
+        path = module_path(module, ".lean")
+        expected = binding["files"][path]["effective_sha256"]
+        require(source["sources"][path] == expected, "selected-index staged interface differs")
+        c.source(path, expected, revision)
+
+
 def historical(c):
     source = c.record("preparation/s3-source.json")
     check_identity(source, c.ident)
@@ -537,6 +620,7 @@ def historical(c):
             alt["group"] == "selected-index" and alt["stock_sha256"] == digest(c.root / folder / "stock.json"),
             "selected-index conditional scope/admission drift")
     require(COMPILER in stock["compiler"], "selected-index compiler epoch differs")
+    check_selected_interface(c, driver, source, r, stock)
     supply = driver.statement()
     fixture = c.source("verification/step4-pr333/expected/SelectedIndexSupplyExpected.lean")
     require(driver.EXPECTED_BLOB == r["expected_fixture_blob"], "selected-index fixture differs")

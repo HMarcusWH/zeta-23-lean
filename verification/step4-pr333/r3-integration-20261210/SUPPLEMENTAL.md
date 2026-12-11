@@ -26,6 +26,8 @@ Generate and test the source packets before attempting proof execution. Set
 driver=verification/step4-pr333/r3-integration-20261210
 python3 -B "$driver/test_supplemental.py"
 python3 -O -B "$driver/test_supplemental.py"
+python3 -B "$driver/test_campaign_activation.py"
+python3 -O -B "$driver/test_campaign_activation.py"
 python3 -B "$driver/supplemental.py" generate --out "$RUNNER_TEMP/r3-probes"
 ```
 
@@ -37,8 +39,72 @@ endpoint roots require the original intermediate family matrix. Fresh replay
 uses the delivered checker command/verifier, and the final comparison
 requires both named repeats, both fresh receipts and both alternate receipts.
 
-`gwin_original.py` runs the exact delivered Gamma successor-provenance
-validator before invoking the unchanged analytic qualification phases for
-`gwin-original`. It keeps all original freeze labels and bytes. Git 2.56 or
-later and all authenticated history objects are required by the delivered
-validator. The full provenance receipt is carried with the proof output.
+To run reviewed Round 2 and Round 3 compact scopes on one source head, commit a
+new `ROUND3_ACTIVE_SCOPES.json` marker with the reviewed successor. Replace
+`<previous-pr-head>` with the full Git SHA of PR #333 immediately before
+publication. The normal PR synchronization authenticates the changed marker,
+previous-head ancestry, clean current checkout and both exact registries.
+
+```json
+{
+  "schema": "STEP4_R2_R3_SUCCESSOR_SUPPLEMENTAL_CAMPAIGN_V1",
+  "registry_sha256": {
+    "r2-successor": "0fc3ba56b233af80dce4334cf8e38495ede81b3d5322965e3a0ccb730c3cd229",
+    "r3": "861cb5ff451f2ef0f5df5b28302223740080d56e3d47b9ecd5e6b67cc7414b3e"
+  },
+  "reviewed_predecessor": "<previous-pr-head>",
+  "scopes": ["s2-endpoint-generic", "r3-02-actual-intermediate-family-matrix", "r3-03-selected-endpoint-supply"]
+}
+```
+
+List distinct registered scopes, including at least one from each round in a
+mixed marker. Include only scopes that need execution on this head. The
+composition workflow runs one authenticated clean compact
+dependency build for the campaign. Each selected scope retains its registry
+digest, qualification route, two fresh runs and receipt comparison on the
+same successor head. An unchanged marker starts no proof matrix.
+
+### CI repairs for the 11 December successor
+
+The [activation marker](ROUND3_ACTIVE_SCOPES.json) for reviewed predecessor
+`99868b101f229caae4bf362667a40818163ebdc4` requests all 59 compact scopes.
+The [campaign regression](test_campaign_activation.py) compares that selection
+with the authenticated registries and checks each scope's comparison IDs.
+
+| Registry | Scopes | Comparisons |
+| --- | ---: | ---: |
+| [Round 2 successor](R2_SUCCESSOR_SOURCE_BINDING.json) | 15 | 61 |
+| [Round 3 donors](SUPPLEMENTAL_ROOTS.json) | 35 | 90 |
+| [Round 3 central registries](supplemental.py) | 9 | 23 |
+| **Total** | **59** | **174** |
+
+The central scopes include the selected endpoint and discounted S4
+whole-source terminals. The seven comparisons in `r3-s3-actual7` still use
+the dedicated S3 adapter. The counts describe requested checks only.
+Proof acceptance remains false. Later campaigns with a different reviewed
+predecessor may select a subset.
+
+The selected endpoint completion and terminal retain their original declaration
+lock. For M48 the router checks the locked predecessor file, reproduces the
+single off-support rewrite in `hybrid_short_index`, and checks the resulting
+file against the committed tree and compiler inputs. Both closure receipts
+record the original lock digest and the M48 transition. The projected-index
+declaration, independent fixtures and required origin lists remain unchanged.
+
+The compact stage records its exact source map in `s3-source.json`.
+`s3-source-r3-support-repairs.json` binds both that file and its predecessor
+to the reviewed CircleMean and HolomorphicIntegral transformations. The direct
+S3 and source-join checks still compare the entire source map and run identity.
+
+The version 2 Round 2 binding checks three source transitions against the
+frozen register and both Git trees. They cover the two endpoint comparisons,
+three clearance comparisons and six window comparisons. The S1 snapshot
+repair affects an imported dependency of the obstruction scope. No original
+fixture, expected type, root or dependency policy changes.
+
+`gwin_original.py` authenticates the Gamma fixture history and the shared
+WeightedExpected transitions for `gwin-original`, `s1-original` and
+`s2-original`. The original freeze labels stay in the stock receipts.
+Capture and repeat comparison independently verify the transition chain
+and the published bytes. The validator requires Git 2.56 or later and the
+authenticated history objects. Proof qualification remains separate.

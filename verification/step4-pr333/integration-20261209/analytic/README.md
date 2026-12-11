@@ -167,13 +167,19 @@ full dependency closure or alternate kernel was accepted by this check.
 The full `family003` stock command first reconstructs and authenticates the
 original revision `70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23`, original Lean-4.34.1
 patch, and patched tree `bfcc493ea4ec5071682badfba06ea30c0f40c2eb`. It preserves
-that checkout, its original upstream receipt and `family003.toml`. It then
-archives that exact tree into a separate source directory, applies the three
-arguments at the one authenticated path, and requires effective tree
-`a780227cda98b7cd9fd3cde2ae50677014700aab`. The separate
-`family003-integration.toml` changes only that library's source-directory mapping.
-`external-compatibility.json` binds original and effective identities and the
-complete effective module inventory. Every later phase verifies both source
-trees and the exact configuration delta. No additional workflow command is
-needed; the stock runner owns this transition. Any further external compiler
-failure remains a failed qualification, with no claim promotion.
+that checkout, its original upstream receipt and `family003.toml`. It applies
+the three changes to a separate archive and checks the resulting tree
+`a780227cda98b7cd9fd3cde2ae50677014700aab`.
+
+[Paper job 149629182086](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48680331057/job/149629182086)
+then failed in `L2Compactness/Smoothing.lean` at lines 105 and 168.
+Both applications of `memLp_indicator_iff_restrict` now pass
+`hKm.nullMeasurableSet`. The manifest pins the exact two replacements and
+the final tree `95addedbe836dd5acd91e12237a295417a72db78`. The earlier
+compiler receipt covers only `Restrict`. Compilation of `Smoothing` and
+qualification of all six analytic roots remain pending.
+
+The separate `family003-integration.toml` changes only the source directory
+for this library. The stock runner records both transitions and the complete
+effective module inventory in `external-compatibility.json`. Each later
+phase rechecks the two source changes and the original upstream identity.

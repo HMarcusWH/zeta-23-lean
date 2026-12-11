@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import direct4_qualify as driver
 
@@ -25,6 +26,97 @@ class Direct4Controls(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="s3-direct4-source-controls-")
         self.addCleanup(self.temp.cleanup)
         self.directory = Path(self.temp.name)
+
+    def replay_helper_view(self, payload):
+        path = self.directory / driver.REPLAY_HELPER
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+
+    def test_exact_historical_replay_helper_remains_supported(self):
+        git = driver.narrow.git
+        frozen = git(REPO, "show", driver.narrow.BASE + ":" + driver.REPLAY_HELPER)
+        self.replay_helper_view(frozen)
+
+        def historical_view(repo, *args):
+            self.assertEqual(repo, self.directory)
+            return git(REPO, *(arg.replace("HEAD:", driver.narrow.BASE + ":") for arg in args))
+
+        with mock.patch.object(driver.narrow, "git", side_effect=historical_view):
+            driver.authenticate_replay_helper(self.directory)
+
+    def test_reviewed_m50_and_m22_replay_helpers(self):
+        git = driver.narrow.git
+        for revision in (driver.REPLAY_HELPER_REVIEW, driver.M22_REPLAY_REVIEW, driver.INTAKE_REVIEW):
+            with self.subTest(revision=revision):
+                self.replay_helper_view(git(REPO, "show", revision + ":" + driver.REPLAY_HELPER))
+
+                def reviewed_view(repo, *args):
+                    self.assertEqual(repo, self.directory)
+                    return git(REPO, *(arg.replace("HEAD", revision) for arg in args))
+
+                with mock.patch.object(driver.narrow, "git", side_effect=reviewed_view):
+                    driver.authenticate_replay_helper(self.directory)
+
+    def test_m22_requires_reviewed_ancestry_and_exact_m50_parent(self):
+        git = driver.narrow.git
+        review = driver.M22_REPLAY_REVIEW
+        self.replay_helper_view(git(REPO, "show", review + ":" + driver.REPLAY_HELPER))
+        cases = (
+            (("merge-base", review, "HEAD"), "lacks its reviewed M22 ancestry"),
+            (("show", review + "^:" + driver.REPLAY_HELPER), "outside the reviewed M50 transition"),
+            (("merge-base", driver.REPLAY_HELPER_REVIEW, review + "^"), "lacks its reviewed M50 ancestry"),
+        )
+        for command, message in cases:
+            def altered_view(repo, *args):
+                self.assertEqual(repo, self.directory)
+                if args == ("--no-replace-objects", *command):
+                    return b"0" * 40
+                return git(REPO, *(arg.replace("HEAD", review) for arg in args))
+
+            with self.subTest(command=command), mock.patch.object(driver.narrow, "git", side_effect=altered_view):
+                with self.assertRaisesRegex(ValueError, message):
+                    driver.authenticate_replay_helper(self.directory)
+
+    def test_intake_repair_requires_reviewed_ancestry_and_exact_m22_parent(self):
+        git = driver.narrow.git
+        review = driver.INTAKE_REVIEW
+        self.replay_helper_view(git(REPO, "show", review + ":" + driver.REPLAY_HELPER))
+        for command, error in (
+            (("merge-base", review, "HEAD"), "lacks its reviewed intake ancestry"),
+            (("show", review + "^:" + driver.REPLAY_HELPER), "requires its reviewed M22 predecessor"),
+            (("merge-base", driver.M22_REPLAY_REVIEW, review + "^"), "lacks its reviewed M22 ancestry"),
+        ):
+            def altered_view(repo, *args):
+                if args == ("--no-replace-objects", *command):
+                    return b"0" * 40
+                return git(REPO, *(arg.replace("HEAD", review) for arg in args))
+            with self.subTest(command=command), mock.patch.object(driver.narrow, "git", side_effect=altered_view):
+                with self.assertRaisesRegex(ValueError, error):
+                    driver.authenticate_replay_helper(self.directory)
+
+    def test_uncommitted_replay_helper_is_rejected_before_driver_import(self):
+        self.replay_helper_view((REPO / driver.REPLAY_HELPER).read_bytes() + b"\n")
+        git = driver.narrow.git
+        with mock.patch.object(driver.narrow, "git", side_effect=lambda _, *args: git(REPO, *args)):
+            with mock.patch.object(driver.narrow, "load_existing_gate") as load:
+                with self.assertRaisesRegex(ValueError, "replay helper differs from committed source"):
+                    driver.load_tools(self.directory)
+                load.assert_not_called()
+
+    def test_arbitrary_committed_replay_helper_is_rejected(self):
+        payload = (REPO / driver.REPLAY_HELPER).read_bytes() + b"\n"
+        self.replay_helper_view(payload)
+        git = driver.narrow.git
+
+        def unreviewed_view(repo, *args):
+            self.assertEqual(repo, self.directory)
+            if args[-1] == "HEAD:" + driver.REPLAY_HELPER:
+                return payload
+            return git(REPO, *args)
+
+        with mock.patch.object(driver.narrow, "git", side_effect=unreviewed_view):
+            with self.assertRaisesRegex(ValueError, "replay helper is outside the reviewed M50 transition"):
+                driver.authenticate_replay_helper(self.directory)
 
     def small_source_stage(self):
         sources = {

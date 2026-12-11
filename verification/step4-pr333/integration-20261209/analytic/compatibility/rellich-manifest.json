@@ -1,6 +1,6 @@
 {
   "compiler": "leanprover/lean4:v4.35.0",
-  "effective_tree": "a780227cda98b7cd9fd3cde2ae50677014700aab",
+  "effective_tree": "95addedbe836dd5acd91e12237a295417a72db78",
   "historical_evidence": {
     "artifact_id": 16290548682,
     "artifact_sha256": "d5fe1d5c8c9bf2e284900771bea2bdaa098a1bcfa0d46ffff0928ed1310339ab",
@@ -16,7 +16,9 @@
   "original_upstream_manifest_changed": false,
   "patch_sha256": "0e8844323f239d6ad7c7e893934186fac575cc24256d75d3e887785650e6bf67",
   "proof_acceptance": false,
-  "reason": "Three pinned Mathlib indicator lemmas now consume NullMeasurableSet. Apply MeasurableSet.nullMeasurableSet to existing hs. Retain all original statements and hypotheses; later 31 declaration/instance errors are observed after the first invalid definition. Full Family003 acceptance still requires its six-root gates.",
+  "reason": "The pinned Mathlib indicator lemmas require NullMeasurableSet. Pass hs.nullMeasurableSet in Restrict and hKm.nullMeasurableSet in Smoothing. Retain every original statement and hypothesis. Only the earlier Restrict module has narrow stock compilation evidence.",
+  "restrict_only_status": "NARROW_STOCK_COMPILE_PASS_REUSED_DEPENDENCIES",
+  "restrict_only_tree": "a780227cda98b7cd9fd3cde2ae50677014700aab",
   "rows": [
     {
       "after_git_blob": "e52ca377ed6b7e5eee69f597e13e8bf3956573ac",
@@ -32,8 +34,37 @@
         "before": "(f := fun x : \u03b1 => f x) hs)",
         "count": 3
       }
+    },
+    {
+      "after_git_blob": "868bd5830dca19d903f4563bcd8fb980f5d8a62c",
+      "after_sha256": "dc9abf7073cebd7c004b2f8ccc5f1859fb1c29eaee0f0bab9c7196772b3a58b6",
+      "before_git_blob": "8d6b0bb20c99c5e7bfc444128b6c38638ec9c2b4",
+      "before_sha256": "7a4539df7c96315d597940be033af0823c62be1f5c28cbff3d5ded047f1106e7",
+      "module": "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing",
+      "path": "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/Smoothing.lean",
+      "private_declaration_headers_unchanged": 2,
+      "public_declaration_headers_unchanged": 12,
+      "replacement": {
+        "after": "(s := K) (f := fun x : E => u x) hKm.nullMeasurableSet).2 hu",
+        "before": "(s := K) (f := fun x : E => u x) hKm).2 hu",
+        "count": 2
+      }
     }
   ],
-  "schema": "STEP4_RELLICH_COMPACT_COMPATIBILITY_V1",
-  "status": "NARROW_STOCK_COMPILE_PASS_REUSED_DEPENDENCIES"
+  "schema": "STEP4_RELLICH_COMPACT_COMPATIBILITY_V2",
+  "smoothing_diagnostic": {
+    "artifact_id": 16481957519,
+    "artifact_sha256": "ac654379e5ceb93b52cd24d757591f1e232ada11cc988358b49f810d83b21d49",
+    "attempt": 1,
+    "head": "8520e38e1e4c19d49004a21af24accb00456ba6a",
+    "job_id": 149629182086,
+    "locations": [
+      "105:43",
+      "168:43"
+    ],
+    "log_sha256": "0790b34a095e7ef31ffe84c487a9f3ed5c101e3b7a5d3796a16e6268ed008e21",
+    "run_id": 48680331057,
+    "source_errors": 2
+  },
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
 }

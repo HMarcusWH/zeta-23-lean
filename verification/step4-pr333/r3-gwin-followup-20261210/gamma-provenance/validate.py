@@ -21,6 +21,19 @@ COUNTS = {"s1": 25, "s2": 10, "gwin": 4, "family003-receiver": 1,
           "family003": 6, "s1-original": 8, "s2-original": 2, "gwin-original": 7}
 VERIFY = "verification/step4-pr333/"
 
+# The full-history view of the actual composition retains these merge seals
+# for named paths that are byte-identical to their exact first parents. No
+# fixture repair is added to the original freeze-to-base history.
+R2_BINDING_SEAL = "832323de1f765f7a8f703ef5ff3e74a9a7a162e9"
+PUBLICATION_SEAL = "3dc7023b9ba36c191204914470ff7b6e2a8484ba"
+ROUND3_DONOR_SEAL = "fcb5e2c969438028371679b9f441eeba872383f3"
+INTEGRATION_SEALS = {
+    R2_BINDING_SEAL: ("c2da0d5d0e81178f605d14a6c48650e41af0ddff",
+                     "9f62bf89b4e86adcdfea155c2322859bed000bdd", 2),
+    PUBLICATION_SEAL: ("c202f2b899d2bdff8096aa8169a6f816583a35b8", R2_BINDING_SEAL, 2),
+    ROUND3_DONOR_SEAL: ("73903c6d38c0bdeadc2e69a5542a7f80a1a3a77e", PUBLICATION_SEAL, 17),
+}
+
 
 class ProvenanceError(ValueError):
     pass
@@ -207,6 +220,26 @@ def require_history(actual, approved, label):
     require(actual == approved, "extra/unapproved or reordered repair history: " + label)
 
 
+def reviewed_source_history(git, start, head, path, expected, *, fixture=False):
+    observed = git.path_history(start, head, path)
+    if not observed:
+        return []
+    reviewed = ([R2_BINDING_SEAL, PUBLICATION_SEAL] if fixture
+                else [PUBLICATION_SEAL, ROUND3_DONOR_SEAL])
+    require_history(observed, reviewed, path)
+    git.ancestor(ROUND3_DONOR_SEAL, head)
+    for oid in observed:
+        tree, inherited_parent, parent_count = INTEGRATION_SEALS[oid]
+        commit = git.commit(oid)
+        require(commit["tree"] == tree and len(commit["parents"]) == parent_count
+                and commit["parents"][0] == inherited_parent,
+                "integration seal identity differs: " + oid)
+        before = git.file(inherited_parent, path)
+        check_identity(before, expected, "integration first-parent preimage " + path)
+        require(git.file(oid, path) == before, "integration merge changed protected bytes: " + path)
+    return observed
+
+
 def apply_exact(data, operations, approved_operations_sha256):
     require(sha256(canonical(operations)) == approved_operations_sha256,
             "unknown or reordered repair operations")
@@ -287,7 +320,7 @@ def validate(source_repo, fixture_root, *, history_repo=None, proposal_root=HERE
         git.commit(oid, metadata)
     git.ancestor(base, snapshot)
     git.ancestor(snapshot, head)
-    live, contents, materialized = {}, {}, []
+    live, contents, materialized, composition_history = {}, {}, [], {}
 
     def live_file(path, expected):
         data = read_regular(fixture_root, path)
@@ -308,7 +341,8 @@ def validate(source_repo, fixture_root, *, history_repo=None, proposal_root=HERE
         require(row["baseline"] == row["source_snapshot"], "central policy/candidate was changed")
         check_identity(git.file(head, path), row["source_snapshot"], "current committed policy/source " + path)
         contents[path] = live_file(path, row["source_snapshot"])
-        require_history(git.path_history(snapshot, head, path), [], path)
+        composition_history[path] = reviewed_source_history(
+            git, snapshot, head, path, row["source_snapshot"])
     s = scope_structure(json.loads(contents[m["scope_registry_path"]]),
                         json.loads(contents[VERIFY + "CANDIDATES.json"]),
                         json.loads(contents[VERIFY + "CONTRACTS.json"]), m)
@@ -323,7 +357,8 @@ def validate(source_repo, fixture_root, *, history_repo=None, proposal_root=HERE
         require([r["published_commit"] for r in f["repairs"]] == f["expected_path_history"],
                 "repair chain order differs")
         require_history(git.path_history(freeze, base, path), f["expected_path_history"], path)
-        require_history(git.path_history(base, head, path), [], path)
+        composition_history[path] = reviewed_source_history(
+            git, base, head, path, f["current"], fixture=True)
         for step in f["repairs"]:
             git.ancestor(previous_commit, step["published_commit"])
             git.ancestor(step["published_commit"], base)
@@ -364,6 +399,7 @@ def validate(source_repo, fixture_root, *, history_repo=None, proposal_root=HERE
         "policy_inputs": copy.deepcopy(m["policy_inputs"]),
         "candidate_sources": copy.deepcopy(m["candidate_sources"]),
         "successor_provenance": copy.deepcopy(m["fixtures"]),
+        "validated_integration_merge_history": composition_history,
         "authenticated_commits": copy.deepcopy(m["commits"]),
         "source_materialized_inputs": sorted(materialized),
         "object_counts_by_repository": {str(repo): sum(v == str(repo) for v in git.object_sources.values())

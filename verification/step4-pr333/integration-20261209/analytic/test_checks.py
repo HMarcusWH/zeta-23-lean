@@ -189,6 +189,39 @@ class EvidenceControls(unittest.TestCase):
         self.assertEqual(record["supplier_promotions"], 0)
 
 
+class OriginalFixtureControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(checks.VERIFY / "r3-integration-20261210"))
+        import gwin_original as driver
+        cls.driver = driver
+        cls.central = driver.load("weighted_control", driver.ANALYTIC)
+        validator = driver.load("weighted_validator", driver.VALIDATOR)
+        cls.proof = driver.checked_provenance(cls.central, validator)
+
+    def test_weighted_scopes_preserve_registry_and_freezes(self):
+        original = copy.deepcopy(self.central.SCOPES)
+        for name, count in (("s1-original", 8), ("s2-original", 2)):
+            scope = self.driver.weighted_scope(self.central, self.proof, name)
+            self.assertEqual(scope, original["scopes"][name])
+            self.assertEqual(len(scope["roots"]), count)
+        self.assertEqual(self.central.SCOPES, original)
+
+    def test_rejects_wrong_scope_or_unreviewed_weighted_transition(self):
+        for name in ("gwin-original", "s1"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "unexpected weighted scope"):
+                self.driver.weighted_scope(self.central, self.proof, name)
+        for key in ("freeze", "sha256"):
+            proof = copy.deepcopy(self.proof)
+            proof["scope_snapshot"]["fixtures"][0][key] = "unreviewed"
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "weighted fixture"):
+                self.driver.weighted_scope(self.central, proof, "s1-original")
+        proof = copy.deepcopy(self.proof)
+        proof["successor_provenance"][0]["repairs"].pop()
+        with self.assertRaisesRegex(ValueError, "fixture freeze differs"):
+            self.driver.weighted_scope(self.central, proof, "s2-original")
+
+
 class CompatibilityControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -198,47 +231,59 @@ class CompatibilityControls(unittest.TestCase):
         cls.overlay = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.overlay)
         cls.manifest_bytes, cls.manifest = cls.overlay.manifest_bytes()
-        cls.original = subprocess.check_output(["git", "-C", cls.overlay.REPO, "show", "HEAD:" + cls.overlay.PATH])
+        cls.original = {path: subprocess.check_output(["git", "-C", cls.overlay.REPO, "show", "HEAD:" + path])
+                        for path in cls.overlay.EDITS}
 
     def test_exact_preimage_postimage_and_headers(self):
         import re
-        modified = self.overlay.transform(self.original, self.manifest)
-        self.assertEqual(self.overlay.blob(modified), self.overlay.AFTER)
         pattern = r"^(?:(?:private|protected)\s+)?(?:lemma|theorem)\s+.*?(?=\s*:=)"
-        before = re.findall(pattern, self.original.decode(), re.M | re.S)
-        after = re.findall(pattern, modified.decode(), re.M | re.S)
-        self.assertEqual(len(before), 18)
-        self.assertEqual(before, after)
+        for path, count in ((self.overlay.PATH, 18), (self.overlay.GAMMA, 7)):
+            with self.subTest(path=path):
+                modified = self.overlay.transform(self.original[path], self.manifest, path)
+                self.assertEqual(self.overlay.blob(modified), self.overlay.EDITS[path][1])
+                before = re.findall(pattern, self.original[path].decode(), re.M | re.S)
+                after = re.findall(pattern, modified.decode(), re.M | re.S)
+                self.assertEqual(len(before), count)
+                self.assertEqual(before, after)
 
     def test_overlay_rejects_wrong_preimage_or_repeat(self):
-        changed = self.overlay.transform(self.original, self.manifest)
-        for data in (self.original + b"\n", changed):
-            with self.subTest(data=data[:30]), self.assertRaises(ValueError):
-                self.overlay.transform(data, self.manifest)
+        for path, original in self.original.items():
+            changed = self.overlay.transform(original, self.manifest, path)
+            for data in (original + b"\n", changed):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    self.overlay.transform(data, self.manifest, path)
 
     def test_overlay_rejects_widened_manifest(self):
-        for field, value in (("path", "Other.lean"), ("after_git_blob", "0" * 40)):
+        for index, path in enumerate(self.original):
+            for field, value in (("path", "Other.lean"), ("after_git_blob", "0" * 40),
+                                 ("replacements", []), ("after_sha256", "f" * 64)):
+                record = copy.deepcopy(self.manifest)
+                record["rows"][index][field] = value
+                with self.subTest(path=path, field=field), self.assertRaises(ValueError):
+                    self.overlay.transform(self.original[path], record, path)
+        for field, value in (("compiler", "wrong"), ("mathlib_commit", "0" * 40),
+                             ("proof_acceptance", True), ("rows", self.manifest["rows"][:1])):
             record = copy.deepcopy(self.manifest)
-            record["rows"][0][field] = value
+            record[field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
-                self.overlay.transform(self.original, record)
+                self.overlay.transform(self.original[self.overlay.PATH], record)
 
     def test_effective_receipt_requires_exact_predecessor_delta(self):
         with tempfile.TemporaryDirectory() as temp:
-            old = {"head": "testhead", "sources": {self.overlay.PATH: self.manifest["rows"][0]["before_sha256"],
-                                                  "Untouched.lean": "same"}}
+            old = {"head": "testhead", "sources": {p: self.overlay.digest(v) for p, v in self.original.items()}}
+            old["sources"]["Untouched.lean"] = "same"
             path = Path(temp) / "old.json"
             data = json.dumps(old).encode()
             path.write_bytes(data)
-            effective = copy.deepcopy(old)
-            effective["sources"][self.overlay.PATH] = self.manifest["rows"][0]["after_sha256"]
-            effective["integration_compatibility"] = {
-                "schema": "STEP4_ANALYTIC_STAGE_COMPATIBILITY_LINK_V1",
-                "manifest_sha256": self.overlay.digest(self.manifest_bytes),
-                "predecessor_receipt": str(path), "predecessor_receipt_sha256": self.overlay.digest(data),
-                "path": self.overlay.PATH, "before_git_blob": self.overlay.BEFORE,
-                "after_git_blob": self.overlay.AFTER, "proof_acceptance": False}
+            effective = self.overlay.effective_receipt(data, path, self.manifest)
             self.overlay.validate_link(effective)
+            self.assertEqual({p for p in old["sources"] if old["sources"][p] != effective["sources"][p]},
+                             {self.overlay.PATH, self.overlay.GAMMA})
+            for item in ("manifest_sha256", "changes", "proof_acceptance"):
+                bad = copy.deepcopy(effective)
+                bad["integration_compatibility"][item] = True
+                with self.subTest(field=item), self.assertRaises(ValueError):
+                    self.overlay.validate_link(bad)
             bad = copy.deepcopy(effective)
             bad["sources"]["Untouched.lean"] = "silently changed"
             with self.assertRaises(ValueError):
@@ -258,11 +303,93 @@ class RellichCompatibilityControls(unittest.TestCase):
         spec.loader.exec_module(cls.port)
         cls.manifest_data, cls.manifest = cls.port.manifest()
 
+    def test_family003_inventory_reconstructed_from_original_review(self):
+        port = self.port
+        row = port.frequency_manifest()
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = row["original_config_sha256"]
+        before = copy.deepcopy(upstream)
+        receipt = port.external_receipt(upstream, {"head": "test", "tree": "fixture"})
+        self.assertEqual(upstream, before)
+        self.assertFalse(receipt["proof_acceptance"])
+        self.assertFalse(receipt["canonical_admission"])
+        self.assertEqual(receipt["source_change_count"], 3)
+        sources = receipt["effective_source_sha256"]
+        self.assertEqual(len(sources), 2943)
+        self.assertEqual({m for m, sha in sources.items() if upstream["source_sha256"][m] != sha},
+                         {port.MODULE, port.SMOOTHING, port.FREQUENCY})
+        self.assertEqual(sources[port.FREQUENCY], row["after_sha256"])
+        for field in ("module", "revision", "lakefile_sha256", "source_modules", "source_sha256"):
+            bad = copy.deepcopy(upstream)
+            if field == "source_modules":
+                bad[field].pop()
+            elif field == "source_sha256":
+                bad[field]["PrimeNumberTheoremAnd.Fourier"] = "a" * 64
+            else:
+                bad[field] = "other"
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "upstream inventory"):
+                port.external_receipt(bad, {})
+
+    def test_oai_singleton_transform_and_staging_are_exact(self):
+        port = self.port
+        row = port.frequency_manifest()
+        before = ("Ideal.span {" + row["product"] + "}").encode()
+        after = ("Ideal.span (Singleton.singleton (" + row["product"] + ") : Set O)").encode()
+        with self.assertRaisesRegex(ValueError, "preimage"):
+            port.frequency_transform(before, row)  # A fragment is never the full upstream file.
+        sample = dict(row, before_git_blob=port.blob(before), before_sha256=port.digest(before),
+                      after_git_blob=port.blob(after), after_sha256=port.digest(after))
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            original, effective = base / "source", base / "overlay"
+            path = original / row["path"]
+            path.parent.mkdir(parents=True)
+            path.write_bytes(before)
+            port.stage_oai(original, effective, {"source_sha256": {port.FREQUENCY: port.digest(before)}}, sample)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual((effective / row["path"]).read_bytes(), after)
+            expected = {port.FREQUENCY: port.digest(after)}
+            port.verify_oai(effective, expected)
+            with self.assertRaisesRegex(ValueError, "preimage"):
+                port.frequency_transform(after, sample)
+            with self.assertRaisesRegex(ValueError, "postimage"):
+                port.frequency_transform(before, dict(sample, after_sha256="f" * 64))
+            extra = effective / "Unreviewed.lean"
+            extra.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "unexpected OAI"):
+                port.verify_oai(effective, expected)
+            extra.unlink()
+            (effective / row["path"]).write_bytes(before)
+            with self.assertRaisesRegex(ValueError, "effective OAI sources changed"):
+                port.verify_oai(effective, expected)
+
+    def test_oai_and_rellich_lake_mappings_use_only_the_reviewed_paths(self):
+        from unittest.mock import patch
+        import qualify  # install the verification package path
+        import qualify_family003 as family
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp)
+            lakefile = checks.VERIFY / "s4q-review-20261209/evidence/source-stage/lakefile.toml"
+            (stage / "lakefile.toml").write_bytes(lakefile.read_bytes())
+            work = stage / ".family003"
+            libraries = {"OAI": work / "upstream/lean", **{root: work / pkg for pkg, root in family.PACKAGES.items()}}
+            with patch.object(family, "fetch_upstream", return_value=(libraries, {})):
+                config, _, _ = family.replay_config(stage, stage)
+            row = self.port.frequency_manifest()
+            effective = self.port.external_configuration(config, stage, work / "rellich-lean435", row)
+            self.assertEqual(effective, config.read_bytes().replace(b".family003/upstream/lean", b".family003/oai-lean435")
+                             .replace(b".family003/rellich-kondrachov", b".family003/rellich-lean435"))
+            with self.assertRaisesRegex(ValueError, "effective Family003 Lake config"):
+                self.port.external_configuration(config, stage, work / "different", row)
+            config.write_bytes(config.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "original Family003 Lake config"):
+                self.port.external_configuration(config, stage, work / "rellich-lean435", row)
+
     def test_rellich_known_tree_and_exact_delta(self):
         import re
         self.assertEqual(self.manifest["original_patched_tree"], self.port.BEFORE_TREE)
         self.assertEqual(self.manifest["effective_tree"], self.port.AFTER_TREE)
-        self.assertEqual(len(self.manifest["rows"]), 1)
+        self.assertEqual(len(self.manifest["rows"]), 2)
         self.assertEqual(self.manifest["rows"][0]["replacement"]["count"], 3)
         self.assertEqual(self.manifest["rows"][0]["public_declaration_headers_unchanged"], 5)
         original = (Path(__file__).parent / "compatibility/evidence/rellich-restrict-preimage.lean.txt").read_bytes()
@@ -275,6 +402,38 @@ class RellichCompatibilityControls(unittest.TestCase):
             self.port.transform(b"unreviewed upstream source", self.manifest)
         with self.assertRaisesRegex(ValueError, "wrong Rellich source preimage"):
             self.port.transform(changed, self.manifest)
+
+    def test_smoothing_change_stays_separate_from_historical_compilation(self):
+        row = self.manifest["rows"][1]
+        self.assertEqual(row["module"], self.port.SMOOTHING)
+        self.assertEqual(row["replacement"], {
+            "before": "(s := K) (f := fun x : E => u x) hKm).2 hu",
+            "after": "(s := K) (f := fun x : E => u x) hKm.nullMeasurableSet).2 hu", "count": 2})
+        self.assertEqual(self.manifest["restrict_only_tree"], "a780227cda98b7cd9fd3cde2ae50677014700aab")
+        self.assertNotEqual(self.port.RESTRICT_TREE, self.port.AFTER_TREE)
+        self.assertEqual(self.manifest["status"], "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING")
+        with self.assertRaisesRegex(ValueError, "wrong Rellich source preimage"):
+            self.port.transform(b"unreviewed smoothing source", self.manifest, 1)
+
+    def test_rellich_inventory_rejects_missing_replaced_and_repeated_sources(self):
+        rows = self.manifest["rows"]
+        original = {row["module"]: row["before_sha256"] for row in rows}
+        original["unrelated"] = "a" * 64
+        dependency = {"revision": self.port.REVISION, "patched_tree": self.port.BEFORE_TREE,
+                      "patch_sha256": self.manifest["original_patch_sha256"]}
+        record = {"dependencies": {"rellich-kondrachov": dependency}, "source_sha256": dict(original)}
+        result = self.port.effective_inventory(record, self.manifest)
+        self.assertEqual(record["source_sha256"], original)
+        self.assertEqual(result, {**original, **{row["module"]: row["after_sha256"] for row in rows}})
+        for row in rows:
+            for mutation in [None, "b" * 64, row["after_sha256"]]:
+                source = dict(original)
+                if mutation is None:
+                    del source[row["module"]]
+                else:
+                    source[row["module"]] = mutation
+                with self.assertRaisesRegex(ValueError, "preimage missing"):
+                    self.port.effective_inventory({**record, "source_sha256": source}, self.manifest)
 
     def test_rellich_configuration_changes_only_effective_library(self):
         with tempfile.TemporaryDirectory() as temp:

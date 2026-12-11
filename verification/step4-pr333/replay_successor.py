@@ -8,7 +8,7 @@ import pathlib
 import re
 import subprocess
 
-from intake_gate import permitted as intake_permitted
+from intake_gate import OLD_ATTR as M22_ATTRIBUTED_SOURCE, permitted as intake_permitted
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from m37_policy import check_lexical
@@ -88,6 +88,27 @@ SLACK_SOURCE_BLOB = "aefb82ae18d5029a88c520a98fe2c89100c63d53"
 SLACK_EXPECTED = "Step4PR333Expected.Generic.S34S01"
 SLACK_EXPECTED_ORIGIN = "119d2c12183e7950321e66ae37509a5cae0fa236"
 SLACK_EXPECTED_BLOB = "d63725a1a10837e135730afea8114617d4bb8767"
+M50_POPULATION_SOURCE = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean"
+M50_POPULATION_R19_BLOB = "739da316cfad247c785018c9bb8e16fac9daf2f2"
+M50_POPULATION_R3_BLOB = "c548f4db290421831295bc14b7b32828a45192b5"
+M50_POPULATION_R3_REPAIR = "092375a6c10a3b65375bf109c62b4daa282418ff"
+CONTINUATION = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
+M35_RECEIVER = CONTINUATION + "M35IsotypicReceiver.lean"
+M35_RECEIVER_ORIGINAL = "1543892fce242578f2d010c118678ba981c52baa"
+M35_RECEIVER_R3 = "e23fc4e6908fb880172ae89679060c1645908721"
+M35_RECEIVER_CAST = "b5333b788fee7e4d6a39840da844dd1f23261dad"
+M35_CAST_PARENT = "99868b101f229caae4bf362667a40818163ebdc4"
+M35_CAST_REPAIR = "fb063317f24ed9e21a477970c681210d6463cc63"
+M55_FULL_SCOPE = "continuation-m55-full-actual-attributed"
+M55_INVARIANTS = CONTINUATION + "M55ActualInvariants.lean"
+M55_INVARIANTS_ORIGINAL = "c91ec5c8bcbe38f254370fb0c3cc6edb953a7d20"
+M55_INVARIANTS_EXPLICIT = "b7a4027e04f6371dcfbd36799e4e96f1b45273ec"
+M55_INTEGRATION = "b21b8cde412e787c92906a5da743b1ebe46bbad8"
+M55_DONOR = "76711b31b39578219718234b49ad35cf1a6fdf35"
+M55_CLEARING = {
+    CONTINUATION + "M55ClearingArithmetic.lean": "249e93938c9c04c7777fad23e0958d32100beb77",
+    CONTINUATION + "M55ExplicitClearing.lean": "c25d1b17544a9de6de117145eb999ba6a8521c18",
+}
 CALIBRATION_FILE = "Zeta23/Step4Compression/Weighted/S2/Calibration.lean"
 COMPACT_EPOCHS = {"compact", "calibration"}
 REPLAY_LAKEFILE_SHA256 = {
@@ -3124,7 +3145,7 @@ DEFINITION_COUNTS = {("native", "original"): 5, ("compact", "original"): 22}
 
 
 def git(*args):
-    return subprocess.check_output(["git", "-C", str(REPO), *args])
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(REPO), *args])
 
 
 def revision(ref):
@@ -3390,7 +3411,98 @@ def matches_m34_namespace_qualification(original, repaired):
     return original.count(before) == 1 and repaired == original.replace(before, after, 1)
 
 
-def authenticate_research_intake(head, record):
+def authenticate_m35_receiver(head, active_blob):
+    # The first receiver change and the M50 scale transport were integrated together.
+    first = M50_POPULATION_R3_REPAIR
+    if git("merge-base", first, head).decode().strip() != first:
+        require(active_blob == M35_RECEIVER_ORIGINAL, "M35 receiver lacks its Round 3 ancestry")
+        return None
+    predecessor = revision(first + "^1")
+    require(revision(f"{predecessor}:{M35_RECEIVER}") == M35_RECEIVER_ORIGINAL
+            and revision(f"{first}:{M35_RECEIVER}") == M35_RECEIVER_R3,
+            "M35 receiver Round 3 binding differs")
+    result = {"predecessor": predecessor, "historical_blob": M35_RECEIVER_ORIGINAL,
+              "repair": first, "effective_blob": M35_RECEIVER_R3}
+    if git("merge-base", M35_CAST_REPAIR, head).decode().strip() != M35_CAST_REPAIR:
+        require(active_blob == M35_RECEIVER_R3, "M35 receiver lacks its cast repair ancestry")
+        return result
+    require(revision(M35_CAST_REPAIR + "^1") == M35_CAST_PARENT
+            and git("merge-base", first, M35_CAST_PARENT).decode().strip() == first
+            and git("diff", "--name-status", "--no-renames", M35_CAST_PARENT, M35_CAST_REPAIR)
+            .decode().splitlines() == [f"M\t{M35_RECEIVER}"]
+            and revision(f"{M35_CAST_PARENT}:{M35_RECEIVER}") == M35_RECEIVER_R3
+            and revision(f"{M35_CAST_REPAIR}:{M35_RECEIVER}") == active_blob == M35_RECEIVER_CAST,
+            "M35 receiver cast repair binding differs")
+    before = git("show", f"{M35_CAST_PARENT}:{M35_RECEIVER}")
+    push = b"    push_cast\n"
+    exact = b"    exact htrace.symm\n"
+    normalized = b"    simpa only [ls, Complex.ofReal_mul, Complex.ofReal_natCast] using htrace.symm\n"
+    require(before.count(push) == before.count(exact) == 1
+            and git("show", f"{head}:{M35_RECEIVER}") == before.replace(push, b"").replace(exact, normalized),
+            "M35 receiver changed beyond normalization of the copy trace")
+    return {**result, "intermediate_repair": first, "intermediate_blob": M35_RECEIVER_R3,
+            "cast_parent": M35_CAST_PARENT, "repair": M35_CAST_REPAIR, "effective_blob": active_blob}
+
+
+def authenticate_m55_invariants(head, active_blob):
+    if git("merge-base", M55_INTEGRATION, head).decode().strip() != M55_INTEGRATION:
+        require(active_blob == M55_INVARIANTS_ORIGINAL, "M55 explicit clearing lacks integration ancestry")
+        return None
+    predecessor = revision(M55_INTEGRATION + "^1")
+    inputs = "integration-20261209/INPUTS.json"
+    require(revision(f"{predecessor}:{M55_INVARIANTS}") == M55_INVARIANTS_ORIGINAL
+            and active_blob == M55_INVARIANTS_EXPLICIT
+            and git("merge-base", M55_DONOR, head).decode().strip() == M55_DONOR
+            and revision(f"{M55_INTEGRATION}:{PREFIX}{inputs}") == revision(f"{head}:{PREFIX}{inputs}"),
+            "M55 explicit clearing ancestry or inventory differs")
+    inventory = frozen_json(M55_INTEGRATION, inputs)
+    for path, blob in {**M55_CLEARING, M55_INVARIANTS: active_blob}.items():
+        rows = [row for row in inventory["paths"] if row["path"] == path]
+        require(rows == [{"path": path, "mode": "100644", "donor": M55_DONOR, "donor_blob": blob,
+                          "accepted_blob": blob, "resolution": "exact_donor_postimage"}]
+                and revision(f"{M55_DONOR}:{path}") == revision(f"{M55_INTEGRATION}:{path}")
+                == revision(f"{head}:{path}") == blob, f"M55 exact clearing donor differs: {path}")
+    return {"predecessor": predecessor, "historical_blob": M55_INVARIANTS_ORIGINAL,
+            "repair": M55_INTEGRATION, "effective_blob": active_blob, "donor": M55_DONOR,
+            "helper_blobs": dict(M55_CLEARING)}
+
+
+def authenticate_intake_source(head, source, frozen_blob, owner):
+    active_blob = revision(f"{head}:{source}")
+    if source == M35_RECEIVER:
+        require((owner, frozen_blob) == ("M35-PHYSICAL-BLOCKS-RECEIVER", M35_RECEIVER_ORIGINAL),
+                "M35 receiver owner or original freeze differs")
+        return authenticate_m35_receiver(head, active_blob)
+    if source == M55_INVARIANTS:
+        require((owner, frozen_blob) == ("M55", M55_INVARIANTS_ORIGINAL),
+                "M55 invariant owner or original freeze differs")
+        return authenticate_m55_invariants(head, active_blob)
+    if (owner, source, frozen_blob) != ("M50-POPULATION", M50_POPULATION_SOURCE, M50_POPULATION_R19_BLOB):
+        require(active_blob == frozen_blob, f"{owner} candidate source differs: {source}")
+        return None
+    require(active_blob in (frozen_blob, M50_POPULATION_R3_BLOB), f"{owner} candidate source differs: {source}")
+    repair = M50_POPULATION_R3_REPAIR
+    repaired_ancestry = git("merge-base", repair, head).decode().strip() == repair
+    if active_blob == frozen_blob:
+        require(not repaired_ancestry, "M50 historical source cannot replace the reviewed successor")
+        return None
+    predecessor = revision(f"{repair}^1")
+    require(repaired_ancestry
+            and revision(f"{predecessor}:{source}") == frozen_blob
+            and revision(f"{repair}:{source}") == active_blob,
+            "M50 population repair ancestry or source identity differs")
+    before = git("show", f"{predecessor}:{source}")
+    after = git("show", f"{repair}:{source}")
+    anchor = "  obtain ⟨hx2,hsq,A,ha0,ha1,hae,hall⟩ := hx\n".encode("utf-8")
+    insertion = "  have hscale : (1e6 : ℝ) = (10 : ℝ) ^ 6 := by norm_num\n".encode("utf-8")
+    insertion += b"  simp only [hscale] at hsq hae hall\n"
+    require(before.count(anchor) == 1 and after == before.replace(anchor, anchor + insertion, 1),
+            "M50 population repair changed more than the reviewed scale transport")
+    return {"predecessor": predecessor, "repair": repair,
+            "historical_blob": frozen_blob, "effective_blob": active_blob}
+
+
+def authenticate_research_intake(head, record, source_transitions=None):
     freeze = record["expected_freeze"]
     parent = record["expected_parent"]
     path = expected_repo_path(record["expected_file"])
@@ -3556,7 +3668,9 @@ def authenticate_research_intake(head, record):
     else:
         require(revision(f"{head}:{path}") == record["expected_blob"], f"{owner} expected-source blob differs")
     for source, blob in record["source_blobs"].items():
-        require(revision(f"{head}:{source}") == blob, f"{owner} candidate source differs: {source}")
+        transition = authenticate_intake_source(head, source, blob, owner)
+        if transition is not None and source_transitions is not None:
+            source_transitions[source] = transition
     if owner == "M34-LOCAL-LETTERS":
         original_file = "verification/step4-pr333/expected/M34LocalLettersExpected.lean"
         original_freeze = "c78b85b6e4642e192d43c82f312214e6ebcbb771"
@@ -3762,7 +3876,7 @@ def select_scope(candidates, extension, intake, registry, epoch, scope):
 
 
 def direct_elaboration_profile(epoch, lakefile):
-    """Apply the finite resource settings from the exact Lake configuration."""
+    """Bind the direct compiler options to the exact Lake configuration."""
     require(epoch in COMPACT_EPOCHS or epoch in {"generic", "native"}, "unknown compiler epoch")
     profile = "compact" if epoch in COMPACT_EPOCHS else "host"
     digest = hashlib.sha256(lakefile).hexdigest()
@@ -3770,13 +3884,58 @@ def direct_elaboration_profile(epoch, lakefile):
     stack = ["--tstack=400000"] if profile == "compact" else []
     package = [*stack, "-DmaxHeartbeats=800000"]
     arithmetic = [*stack, "-DmaxHeartbeats=4000000"] if profile == "compact" else package
-    return {"lakefile_sha256": digest, "package": package, "arithmetic": arithmetic}
+    options = {"lakefile_sha256": digest, "package": package, "arithmetic": arithmetic}
+    if epoch == "compact":
+        # The direct compiler does not inherit lean_lib options from Lake.
+        # Use the same settings as lake build for retained prerequisites
+        # (including RightDerivatives), without changing Step 4 candidates.
+        options["arithmetic_prerequisites"] = [
+            *arithmetic, "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+            "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true",
+        ]
+    return options
 
 
 def direct_elaboration_args(path, profile):
+    if ("arithmetic_prerequisites" in profile
+            and (path.startswith(("Zeta23Arithmetic/Lib/", "Zeta23Arithmetic/New/"))
+                 or path in {"Zeta23Arithmetic.lean", "Zeta23Arithmetic/NativePrincipal.lean"})):
+        return profile["arithmetic_prerequisites"]
     # Standalone expected fixtures receive the package budget.
     arithmetic = path == "Zeta23Arithmetic.lean" or path.startswith("Zeta23Arithmetic/")
     return profile["arithmetic"] if arithmetic else profile["package"]
+
+
+# Run 48449061559 exhausted the arithmetic default at M22:54. Keep the
+# M15–M22 intake bytes unchanged and use the finite PeriodTraceWitness
+# budget only for this exact attributed source in its four permitted lanes.
+M22_ATTRIBUTED_SHA256 = "52d37bed6543b3f7d9fbc7774da8f99250e9b6145466b9800da9a7430f80041d"
+M22_ATTRIBUTED_SCOPES = {
+    "continuation-attributed", "continuation-intake-attributed",
+    "continuation-m49-attributed-handoff-source", "continuation-m50-attributed-handoff-source",
+}
+
+
+def replay_elaboration_profile(epoch, scope, lakefile):
+    profile = direct_elaboration_profile(epoch, lakefile)
+    if epoch == "compact" and scope in M22_ATTRIBUTED_SCOPES:
+        profile["attributed_m22"] = {
+            "path": M22_ATTRIBUTED_SOURCE, "sha256": M22_ATTRIBUTED_SHA256,
+            "args": ["--tstack=400000", "-DmaxHeartbeats=16000000"],
+        }
+    return profile
+
+
+def replay_module_args(path, profile, stage):
+    if path != M22_ATTRIBUTED_SOURCE or "attributed_m22" not in profile:
+        return direct_elaboration_args(path, profile)
+    override = profile["attributed_m22"]
+    require(profile["lakefile_sha256"] == REPLAY_LAKEFILE_SHA256["compact"]
+            and override["path"] == path and override["sha256"] == M22_ATTRIBUTED_SHA256
+            and hashlib.sha256((stage / path).read_bytes()).hexdigest() == M22_ATTRIBUTED_SHA256
+            and override["args"] == ["--tstack=400000", "-DmaxHeartbeats=16000000"],
+            "attributed M22 replay resource or source identity differs")
+    return override["args"]
 
 
 def tracked_inventory(stage):
@@ -3788,6 +3947,8 @@ def tracked_inventory(stage):
 
 
 def permitted_source(path, epoch, scope, staged_intake, retained_core=()):
+    if path in M55_CLEARING and (epoch, scope) != ("compact", M55_FULL_SCOPE):
+        return False
     retained = (epoch == "compact" and path in retained_core
                 and path in RESEARCH_INTAKES.get(scope, {}).get("retained_core_blobs", {})
                 and (path not in staged_intake["attributed_modules"]
@@ -3833,6 +3994,19 @@ def materialize(source, destination):
     require(not destination.exists(), f"overwrites staged source: {destination}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(source)
+
+
+def verify_transition_stage(head, stage, transitions):
+    paths = set(transitions)
+    if M55_INVARIANTS in transitions:
+        require(transitions[M55_INVARIANTS]["helper_blobs"] == M55_CLEARING,
+                "M55 clearing dependencies differ")
+        paths.update(M55_CLEARING)
+    for path in sorted(paths):
+        staged = stage / path
+        require(staged.is_file() and not staged.is_symlink()
+                and staged.read_bytes() == git("show", f"{head}:{path}"),
+                f"stage differs from the exact reviewed successor source: {path}")
 
 
 def module(path):
@@ -3922,17 +4096,18 @@ def main():
                 and revision(f"{historical_freeze}:{expected_repo_path(legacy['expected_file'])}") ==
                 legacy["expected_blob"], "S5.04d historical expected source differs")
         expected_sources[contract_successor["expected_file"]] = authenticate_research_intake(head, contract_successor)
+    source_transitions = {}
     if scope in RESEARCH_INTAKES:
         record = RESEARCH_INTAKES[scope]
-        expected_sources[record["expected_file"]] = authenticate_research_intake(head, record)
+        expected_sources[record["expected_file"]] = authenticate_research_intake(head, record, source_transitions)
     shared_sources = {}
     for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
         provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
-        authenticate_research_intake(head, provider)
-        shared_sources[path] = provider["source_blobs"][path]
+        authenticate_research_intake(head, provider, source_transitions)
+        shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
     retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
-    elaboration = direct_elaboration_profile(epoch, (stage / "lakefile.toml").read_bytes())
+    elaboration = replay_elaboration_profile(epoch, scope, (stage / "lakefile.toml").read_bytes())
     context = {
         "head": head, "tree": tree, "epoch": epoch, "scope": scope, "purpose": purpose,
         "expected_source_freeze": freeze,
@@ -3945,6 +4120,11 @@ def main():
         context["shared_source_blobs"] = shared_sources
     if retained_core:
         context["retained_core_source_blobs"] = retained_core
+    if source_transitions:
+        context["reviewed_source_transitions"] = source_transitions
+    if M55_INVARIANTS in source_transitions:
+        require((epoch, scope) == ("compact", M55_FULL_SCOPE), "M55 clearing outside the actual trace")
+        all_new.update(M55_CLEARING)
     out.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "prepare":
@@ -3962,6 +4142,7 @@ def main():
         manifest = json.loads((stage / "lake-manifest.json").read_text(encoding="utf-8"))
         require([p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"] == [compiler["mathlib"]],
                 "mathlib epoch")
+        verify_transition_stage(head, stage, source_transitions)
         write_json(out / "successor-inputs.json", context)
         write_json(out / "stage-inventory.json", tracked_inventory(stage))
         return
@@ -3970,6 +4151,7 @@ def main():
             "replay inputs changed after preparation")
     inventory = json.loads((out / "stage-inventory.json").read_text(encoding="utf-8"))
     require(tracked_inventory(stage) == inventory, "stage mutated before compile")
+    verify_transition_stage(head, stage, source_transitions)
 
     def logrun(command, name):
         path = out / f"{name}.log"
@@ -4011,7 +4193,7 @@ def main():
                 return False
         obj = stage / ".lake/build/lib/lean" / pathlib.Path(path).with_suffix(".olean")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        args = direct_elaboration_args(path, elaboration)
+        args = replay_module_args(path, elaboration, stage)
         finished[path] = logrun(["lake", "env", "lean", *args, "-o", str(obj), path], "module-" + module(path))
         return finished[path]
 

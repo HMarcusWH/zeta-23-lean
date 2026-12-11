@@ -1,8 +1,8 @@
-"""Authenticated Lean-4.35 transport for the external Rellich restriction API.
+"""Authenticated Lean-4.35 transport for the Family003 external sources.
 
 Retain the upstream checkout, its original patch/index tree, configuration and
-receipt. Compile a separate, fully enumerated tree with exactly one changed
-source. No dependency pin or theorem statement is changed.
+receipt. Compile separate trees for two Rellich API edits and one explicit
+OAI singleton. The arithmetic hypotheses and dependency pins are unchanged.
 """
 import copy
 import hashlib
@@ -18,10 +18,17 @@ MODULE = "RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict"
 SOURCE = "RellichKondrachov/MeasureTheory/Function/LpSpace/Restrict.lean"
 REVISION = "70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23"
 BEFORE_TREE = "bfcc493ea4ec5071682badfba06ea30c0f40c2eb"
-AFTER_TREE = "a780227cda98b7cd9fd3cde2ae50677014700aab"
+RESTRICT_TREE = "a780227cda98b7cd9fd3cde2ae50677014700aab"
+AFTER_TREE = "95addedbe836dd5acd91e12237a295417a72db78"
+SMOOTHING = "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing"
+MANIFEST_SHA256 = "1d183b2cda533d312da16a64a9816ce0c59e6c5bb841a13fbc9ec50c9dc723b3"
 BEFORE_BLOB = "5d1561eda43a34a2e94485162972c0ad6a92a0c1"
 AFTER_BLOB = "e52ca377ed6b7e5eee69f597e13e8bf3956573ac"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+FREQUENCY = "OAI.NumberTheory.DirichletL.CubicSieve.FrequencyBlocks"
+FREQUENCY_MANIFEST = "frequency-blocks-manifest.json"
+FREQUENCY_SHA256 = "61086023970dc148d982ee266614cf8c489837e7fcffc923f31d87e1fc106a57"
+OAI_STAGE = ".family003/oai-lean435"
 
 
 def require(condition, message):
@@ -44,7 +51,8 @@ def git(directory, *args):
 def manifest():
     data = (HERE / "rellich-manifest.json").read_bytes()
     value = json.loads(data)
-    require(value["schema"] == "STEP4_RELLICH_COMPACT_COMPATIBILITY_V1"
+    require(digest(data) == MANIFEST_SHA256 and value["schema"] == "STEP4_RELLICH_COMPACT_COMPATIBILITY_V2"
+            and value["restrict_only_tree"] == RESTRICT_TREE
             and value["original_revision"] == REVISION
             and value["original_patched_tree"] == BEFORE_TREE and value["effective_tree"] == AFTER_TREE
             and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
@@ -52,7 +60,9 @@ def manifest():
             and value["original_upstream_manifest_changed"] is False
             and value["proof_acceptance"] is False, "Rellich compatibility scope/epoch changed")
     require(digest((HERE / "RellichRestrict.patch").read_bytes()) == value["patch_sha256"], "Rellich patch changed")
-    require(len(value["rows"]) == 1, "Rellich compatibility population changed")
+    require([(r["module"], r["path"], r["replacement"]["count"]) for r in value["rows"]] ==
+            [(MODULE, SOURCE, 3), (SMOOTHING, SMOOTHING.replace(".", "/") + ".lean", 2)],
+            "Rellich compatibility population changed")
     row = value["rows"][0]
     require(row["path"] == SOURCE and row["module"] == MODULE
             and row["before_git_blob"] == BEFORE_BLOB and row["after_git_blob"] == AFTER_BLOB,
@@ -60,26 +70,35 @@ def manifest():
     return data, value
 
 
-def transform(data, value):
-    row = value["rows"][0]
-    require(blob(data) == BEFORE_BLOB and digest(data) == row["before_sha256"], "wrong Rellich source preimage")
+def transform(data, value, index=0):
+    row = value["rows"][index]
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"], "wrong Rellich source preimage")
     replacement = row["replacement"]
-    require(replacement["count"] == 3 and data.decode().count(replacement["before"]) == 3,
+    require(data.decode().count(replacement["before"]) == replacement["count"],
             "Rellich API application count differs")
     after = data.decode().replace(replacement["before"], replacement["after"]).encode()
-    require(blob(after) == AFTER_BLOB and digest(after) == row["after_sha256"], "wrong Rellich source postimage")
+    require(blob(after) == row["after_git_blob"] and digest(after) == row["after_sha256"], "wrong Rellich source postimage")
     return after
 
 
-def original(root, record, value):
+def effective_inventory(record, value):
     dependency = record["dependencies"]["rellich-kondrachov"]
     require(dependency["revision"] == REVISION and dependency["patched_tree"] == BEFORE_TREE
             and dependency["patch_sha256"] == value["original_patch_sha256"], "wrong original upstream receipt")
+    sources = copy.deepcopy(record["source_sha256"])
+    for row in value["rows"]:
+        require(sources.get(row["module"]) == row["before_sha256"], "Rellich preimage missing from inventory")
+        sources[row["module"]] = row["after_sha256"]
+    return sources
+
+
+def original(root, value):
     require(git(root, "rev-parse", "HEAD").decode().strip() == REVISION
             and git(root, "write-tree").decode().strip() == BEFORE_TREE, "original upstream identity changed")
     # Check every tracked file, including those outside the imported 15-module cone.
     subprocess.run(["git", "-C", str(root), "diff-files", "--quiet"], check=True)
-    require(digest((root / SOURCE).read_bytes()) == value["rows"][0]["before_sha256"], "original upstream source changed")
+    for row in value["rows"]:
+        require(digest((root / row["path"]).read_bytes()) == row["before_sha256"], "original upstream source changed")
 
 
 def effective_configuration(config, stage, effective):
@@ -90,12 +109,112 @@ def effective_configuration(config, stage, effective):
     return text.replace(old, new).encode()
 
 
+def frequency_manifest():
+    data = (HERE / FREQUENCY_MANIFEST).read_bytes()
+    value = json.loads(data)
+    require(digest(data) == FREQUENCY_SHA256 and value["schema"] == "STEP4_FREQUENCY_BLOCKS_COMPATIBILITY_V1"
+            and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
+            and value["module"] == FREQUENCY and value["path"] == FREQUENCY.replace(".", "/") + ".lean"
+            and value["original_sources_changed"] is False and value["proof_acceptance"] is False,
+            "FrequencyBlocks compatibility manifest changed")
+    return value
+
+
+def frequency_transform(data, row):
+    # Lean's singleton syntax expands to this same application. Avoid the
+    # competing set-builder parse without changing the product or the proof.
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
+            "wrong FrequencyBlocks source preimage")
+    product = row["product"].encode()
+    before = b"Ideal.span {" + product + b"}"
+    after = b"Ideal.span (Singleton.singleton (" + product + b") : Set O)"
+    require(data.count(before) == 1, "FrequencyBlocks singleton count differs")
+    result = data.replace(before, after)
+    require(blob(result) == row["after_git_blob"] and digest(result) == row["after_sha256"],
+            "wrong FrequencyBlocks source postimage")
+    return result
+
+
+def record_bytes(record):
+    return (json.dumps(record, indent=2, sort_keys=True) + "\n").encode()
+
+
+def external_receipt(record, source_identity):
+    """Reconstruct all three edits independently of the actual stage or supplied result."""
+    row = frequency_manifest()
+    require(digest(record_bytes(record)) == row["original_upstream_receipt_sha256"]
+            and record["revision"] == row["original_revision"] and record["tree"] == row["original_tree"]
+            and record["lakefile_sha256"] == row["original_config_sha256"]
+            and record["source_modules"] == sorted(record["source_sha256"])
+            and record["source_count"] == len(record["source_modules"]) == 2943
+            and record["source_counts_by_library"] == {"OAI": 2924, "PrimeNumberTheoremAnd": 4, "RellichKondrachov": 15},
+            "Family003 upstream inventory differs from reviewed release")
+    _, value = manifest()
+    sources = effective_inventory(record, value)
+    require(sources[FREQUENCY] == row["before_sha256"], "FrequencyBlocks source differs")
+    sources[FREQUENCY] = row["after_sha256"]
+    require(digest(record_bytes(sources)) == row["effective_inventory_sha256"],
+            "Family003 effective inventory differs")
+    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V3",
+            "status": "APPLIED_SOURCE_ONLY", "manifest_sha256": MANIFEST_SHA256,
+            "frequency_manifest_sha256": FREQUENCY_SHA256, "oai_revision": row["original_revision"],
+            "original_upstream_receipt_sha256": row["original_upstream_receipt_sha256"],
+            "original_config_sha256": row["original_config_sha256"],
+            "effective_config_sha256": row["effective_config_sha256"],
+            "original_revision": REVISION, "original_patched_tree": BEFORE_TREE, "effective_tree": AFTER_TREE,
+            "effective_source_sha256": sources, "source_change_count": 3, "restrict_only_tree": RESTRICT_TREE,
+            "proof_acceptance": False, "canonical_admission": False}
+
+
+def external_configuration(config, stage, effective, row):
+    require(digest(config.read_bytes()) == row["original_config_sha256"], "wrong original Family003 Lake config")
+    text = effective_configuration(config, stage, effective)
+    old = b'srcDir = ".family003/upstream/lean"'
+    require(text.count(old) == 1, "original OAI Lake mapping missing or repeated")
+    result = text.replace(old, f'srcDir = "{OAI_STAGE}"'.encode())
+    require(digest(result) == row["effective_config_sha256"], "wrong effective Family003 Lake config")
+    return result
+
+
+def stage_oai(root, destination, record, row):
+    # The complete upstream record is checked before any module becomes a
+    # path. Copy only source files from its import closure, never cached objects.
+    destination.mkdir()
+    for module, expected in record["source_sha256"].items():
+        if not module.startswith("OAI."):
+            continue
+        relative = Path(*module.split(".")).with_suffix(".lean")
+        source = root / relative
+        data = source.read_bytes()
+        require(source.resolve() == source and digest(data) == expected, "original OAI source changed: " + module)
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(frequency_transform(data, row) if module == FREQUENCY else data)
+
+
+def verify_oai(root, sources):
+    expected = {Path(*m.split(".")).with_suffix(".lean"): sha for m, sha in sources.items() if m.startswith("OAI.")}
+    require(root.is_dir() and not root.is_symlink(), "invalid OAI source directory")
+    found = {}
+    for path in root.rglob("*"):
+        require(not path.is_symlink(), "symlink in OAI overlay")
+        if not path.is_dir():
+            relative = path.relative_to(root)
+            require(path.is_file() and relative in expected, "unexpected OAI overlay file")
+            found[relative] = digest(path.read_bytes())
+    require(found == expected, "effective OAI sources changed")
+
+
 def prepare(stage, out, config, libraries, record, source_identity):
     data, value = manifest()
     relative = (HERE / "rellich-manifest.json").relative_to(REPO).as_posix()
     require(git(REPO, "show", "HEAD:" + relative) == data, "Rellich manifest not sealed")
     root = libraries["RellichKondrachov"]
-    original(root, record, value)
+    original(root, value)
+    frequency = frequency_manifest()
+    require(git(REPO, "show", "HEAD:" + (HERE / FREQUENCY_MANIFEST).relative_to(REPO).as_posix()) ==
+            (HERE / FREQUENCY_MANIFEST).read_bytes(), "FrequencyBlocks manifest not sealed")
+    result = external_receipt(record, source_identity)
     effective = stage / ".family003/rellich-lean435"
     new_config = stage / "family003-integration.toml"
     receipt = out / "external-compatibility.json"
@@ -118,42 +237,37 @@ def prepare(stage, out, config, libraries, record, source_identity):
     subprocess.run(["git", "init", "-q", str(effective)], check=True)
     subprocess.run(["git", "-C", str(effective), "add", "."], check=True)
     require(git(effective, "write-tree").decode().strip() == BEFORE_TREE, "external preimage tree mismatch")
-    source = effective / SOURCE
-    source.write_bytes(transform(source.read_bytes(), value))
-    subprocess.run(["git", "-C", str(effective), "add", SOURCE], check=True)
-    require(git(effective, "write-tree").decode().strip() == AFTER_TREE, "external postimage tree mismatch")
-    new_config.write_bytes(effective_configuration(config, stage, effective))
-    effective_sources = copy.deepcopy(record["source_sha256"])
-    effective_sources[MODULE] = value["rows"][0]["after_sha256"]
-    result = {**source_identity, "schema": "STEP4_RELLICH_EFFECTIVE_SOURCE_V1",
-        "status": "APPLIED_SOURCE_ONLY", "manifest_sha256": digest(data),
-        "original_upstream_receipt_sha256": digest((out / "upstream.json").read_bytes()),
-        "original_config_sha256": digest(config.read_bytes()), "effective_config_sha256": digest(new_config.read_bytes()),
-        "original_revision": REVISION, "original_patched_tree": BEFORE_TREE, "effective_tree": AFTER_TREE,
-        "effective_source_sha256": effective_sources, "source_change_count": 1,
-        "proof_acceptance": False, "canonical_admission": False}
-    receipt.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    for index, (row, tree) in enumerate(zip(value["rows"], (RESTRICT_TREE, AFTER_TREE), strict=True)):
+        source = effective / row["path"]
+        source.write_bytes(transform(source.read_bytes(), value, index))
+        subprocess.run(["git", "-C", str(effective), "add", "--", row["path"]], check=True)
+        require(git(effective, "write-tree").decode().strip() == tree, "external postimage tree mismatch")
+    stage_oai(libraries["OAI"], stage / OAI_STAGE, record, frequency)
+    new_config.write_bytes(external_configuration(config, stage, effective, frequency))
+    with (out / "family003-original.toml").open("xb") as stream:
+        stream.write(config.read_bytes())
+    with (out / "family003-effective.toml").open("xb") as stream:
+        stream.write(new_config.read_bytes())
+    receipt.write_bytes(record_bytes(result))
     verify(stage, out, config, libraries, record, source_identity)
     return new_config
 
 
 def verify(stage, out, config, libraries, record, source_identity):
-    data, value = manifest()
-    original(libraries["RellichKondrachov"], record, value)
+    _, value = manifest()
+    original(libraries["RellichKondrachov"], value)
     effective = stage / ".family003/rellich-lean435"
     new_config = stage / "family003-integration.toml"
-    receipt = json.loads((out / "external-compatibility.json").read_text())
-    expected_sources = copy.deepcopy(record["source_sha256"])
-    expected_sources[MODULE] = value["rows"][0]["after_sha256"]
-    expected = {**source_identity, "schema": "STEP4_RELLICH_EFFECTIVE_SOURCE_V1",
-        "status": "APPLIED_SOURCE_ONLY", "manifest_sha256": digest(data),
-        "original_upstream_receipt_sha256": digest((out / "upstream.json").read_bytes()),
-        "original_config_sha256": digest(config.read_bytes()), "effective_config_sha256": digest(new_config.read_bytes()),
-        "original_revision": REVISION, "original_patched_tree": BEFORE_TREE, "effective_tree": AFTER_TREE,
-        "effective_source_sha256": expected_sources, "source_change_count": 1,
-        "proof_acceptance": False, "canonical_admission": False}
-    require(receipt == expected, "external effective-source receipt mismatch")
-    require(new_config.read_bytes() == effective_configuration(config, stage, effective), "unreviewed external Lake changes")
+    receipt = external_receipt(record, source_identity)
+    require((out / "upstream.json").read_bytes() == record_bytes(record)
+            and (out / "external-compatibility.json").read_bytes() == record_bytes(receipt),
+            "external effective-source receipt mismatch")
+    expected_sources = receipt["effective_source_sha256"]
+    verify_oai(stage / OAI_STAGE, expected_sources)
+    require((out / "family003-original.toml").read_bytes() == config.read_bytes()
+            and (out / "family003-effective.toml").read_bytes() == new_config.read_bytes()
+            == external_configuration(config, stage, effective, frequency_manifest()),
+            "unreviewed external Lake changes")
     require(git(effective, "write-tree").decode().strip() == AFTER_TREE, "external effective tree changed")
     subprocess.run(["git", "-C", str(effective), "diff-files", "--quiet"], check=True)
     require(not git(effective, "ls-files", "--others", "--exclude-standard"), "untracked external source appeared")

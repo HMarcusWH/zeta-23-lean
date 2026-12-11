@@ -38,7 +38,12 @@ lemma exists_hybrid_rational_scale : ∃ q > (0 : ℚ),
     log q + log P.d ≤ ∑ l ∈ D.nonsplitPrimes ∪ {D.N}, (D.retainedScaleExponent l : ℝ) * log l ∧
     ∀ l [Fact l.Prime], ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.hybridScaleExponent l := by
   obtain ⟨q, hq, eqlog, hv⟩ := exists_rat_log_eq_and_padic_norm_eq
-    (D.nonsplitPrimes ∪ {D.N}) D.hybridScaleExponent (by grind [N_prime, nonsplitPrimes]) (by
+    (D.nonsplitPrimes ∪ {D.N}) D.hybridScaleExponent (by
+      intro p hp
+      rcases Finset.mem_union.mp hp with hp | hp
+      · exact (Finset.mem_filter.mp hp).2.1
+      · rcases Finset.mem_singleton.mp hp with rfl
+        exact D.N_prime) (by
       intro p hp
       have hs : p ∉ D.nonsplitPrimes := fun h => hp (Finset.mem_union.mpr (Or.inl h))
       have hn : p ≠ D.N := by intro h; subst p; simp at hp
@@ -81,10 +86,10 @@ lemma hybrid_short_norm (q : ℚ) (q0 : 0 < q)
         simp [sub_mul, -mem_filter, -union_singleton]
         grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)
 
-/-- The arithmetic column bound transports to the projected rows by the
-seesaw and the finite sum of translated column lattices. -/
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
+/-- The arithmetic column bound transports to the projected rows by the
+seesaw and the finite sum of translated column lattices. -/
 private lemma m48_projected_index_of_column_bound {l : ℕ} [Fact l.Prime] (ι : PadicPlace l)
     {q : ℚ} (v : ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.retainedScaleExponent l)
     (ϑ : D.MFoldTwist) (c : l.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
@@ -138,10 +143,10 @@ private lemma m48_projected_index_of_column_bound {l : ℕ} [Fact l.Prime] (ι :
 lemma m48_level_not_nonsplit : D.N ∉ D.nonsplitPrimes := fun h =>
   (Finset.mem_filter.mp h).2.2 (P.chiK_eq_one_of_modEq_one D.N_modEq_one)
 
-/-- The level Fourier preimage has logarithmic cost at most
-`|t| · dim(Column) · 4mfb · log N` on these very rows. -/
 set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 200000 in
+/-- The level Fourier preimage has logarithmic cost at most
+`|t| · dim(Column) · 4mfb · log N` on these very rows. -/
 lemma m48_level_projected_index (ι : PadicPlace D.N) {q : ℚ}
     (v : ‖(q : ℂ_[D.N])‖ = ‖(D.N : ℂ_[D.N])‖ ^ D.hybridScaleExponent D.N)
     (ϑ : D.MFoldTwist) (c : D.N.Coprime ϑ.levelNorm) (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)
@@ -154,14 +159,19 @@ lemma m48_level_projected_index (ι : PadicPlace D.N) {q : ℚ}
   apply D.m48_projected_index_of_column_bound ι
     (by simpa only [hybridScaleExponent, ite_eq_right hu] using v) ϑ c t y h
   intro β hc
-  simp only [allowedLoss, ite_eq_right hs, ite_eq_left rfl, zero_sub] at hc ⊢
+  have hNprice : D.allowedLoss D.N = 4 * (D.m : ℝ) * (D.f : ℝ) * D.b := by
+    unfold allowedLoss
+    rw [if_neg hs, if_pos rfl]
+  simp only [hNprice, if_neg hs, zero_sub] at hc ⊢
   have hf : 1 ≤ D.m * D.f * D.b := D.le_of_hasLogBound
-  have k {ϑ Ψ φ} {a : ℝ} (hg : GaugeLe 1 (D.N ^ a) (D.Bμ ϑ Ψ φ)) (e : a ≤ -β := by linarith) :
+  have hβ : 3 * (D.m : ℝ) * (D.f : ℝ) * D.b ≤ -(β : ℝ) := by
+    linarith only [hc, hf]
+  have k {ϑ Ψ φ} {a : ℝ} (hg : GaugeLe 1 (D.N ^ a) (D.Bμ ϑ Ψ φ)) (e : a ≤ -β) :
       (D.N : ℂ)^(-β) • Bμ ϑ Ψ φ ∈ integralFormsAt ⊤ 1 := ⟨⟨⟩, fun g ↦ by
     erw [weylGauge_smul]; grw [hg g, e] <;> simp [norm_p_eq_inv, rpow_neg, NeZero.one_le, NeZero.ne]⟩
   obtain ⟨e, he, hF⟩ := D.exists_indexDvd_fourierOp_pow
   exact ⟨e, he, _, hF.comap _ le_rfl fun _ _ ↦ mem_comap.2,
-    fun _ _ G _ _ hK r ↦ k (D.gaugeLe_Bmu_at_N _ G r hK)⟩
+    fun _ _ G _ _ hK r ↦ k (D.gaugeLe_Bmu_at_N _ G r hK) hβ⟩
 
 /-- Pay only the primes outside the entire unmarked class. -/
 lemma hybrid_short_index {q : ℚ}
@@ -192,16 +202,21 @@ lemma hybrid_short_index {q : ℚ}
       · simpa only [if_neg hl] using D.m48_projected_index_of_column_bound ι
           (by simpa [hybridScaleExponent, hl] using v l) ϑ hQ t y h
           (fun {_} hc => exists_indexDvd_Bmu_divisible (D := D) (p := l) hc)
-      · have hN := fun (e : l = D.N) => hard (Or.inl e)
-        have hout := fun (e : l ∈ D.nonsplitPrimes) => hard (Or.inr e)
+      · have hN : l ≠ D.N := fun e => hard (Or.inl e)
+        have hout : l ∉ D.nonsplitPrimes := fun e => hard (Or.inr e)
         have hd : l ≠ P.d := fun e => hout (e.symm ▸ D.ramified_mem_nonsplit_scale)
+        have hprice : D.allowedLoss l = 0 := by
+          unfold allowedLoss
+          rw [if_neg hout, if_neg hN]
+        have hret : D.retainedScaleExponent l = 0 := by
+          rw [retainedScaleExponent, hprice, ite_eq_right hout, sub_zero, Int.floor_zero]
         have hq : ‖(q : ℂ_[l])‖ = 1 := by
-          simpa [hybridScaleExponent, hl, retainedScaleExponent, allowedLoss, hout, hN] using v l
+          rw [v l, hybridScaleExponent, if_neg hl, hret, zpow_zero]
         obtain ⟨u, hdet, hu⟩ := D.unit_index_of_integral_family ι ϑ y (fun i => by
           obtain ⟨s, _, φ, hφ, he⟩ := h i
           rw [← he]
           exact D.projected_integral_of_unit_scale ι hN hd hq ϑ hQ s hφ)
-        exact ⟨u, by simp [hl, allowedLoss, hout, hN, hdet], hu⟩
+        exact ⟨u, by simp [if_neg hl, hprice, hdet], hu⟩
 
 end Data
 
