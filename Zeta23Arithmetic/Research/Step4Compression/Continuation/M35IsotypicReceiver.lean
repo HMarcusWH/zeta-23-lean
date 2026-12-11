@@ -65,14 +65,13 @@ lemma m35_isotypic_of_physical_blocks (h : D.M35LiftedEnergyReceipt)
   · intro x y
     exact B.inner_eq (D.m35LiftMap x) (D.m35LiftMap y)
   · intro b i
-    push_cast
     have htrace := m35_copy_trace B.idx B.Q B.U B.theta B.covariance (by
       intro a b
       by_cases hab : a = b
       · subst b
         simpa only [if_pos rfl] using B.diagonal a a
       · simpa only [if_neg hab] using B.diagonal a b) b i (B.copy_invariant b i)
-    exact htrace.symm
+    simpa only [ls, Complex.ofReal_mul, Complex.ofReal_natCast] using htrace.symm
   · intro x y
     rw [B.diagonal]
     by_cases hxy : x=y
