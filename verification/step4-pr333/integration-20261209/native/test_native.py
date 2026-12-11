@@ -75,6 +75,59 @@ class NativeControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'historical disposition'):
             self.selection(real=real)
 
+    def test_exact_checkout_bindings(self):
+        for name, count in (("mandatory", 48), ("cofactor", 3), ("s1-generic", 1),
+                            ("local-filters", 30), ("signed-comparison", 2), ("gevrey-strip", 11)):
+            with self.subTest(scope=name):
+                binding = qualify.bind_repo(REPO, name)
+                self.assertEqual(binding["root_denominator"], count)
+                self.assertFalse(binding["proof_acceptance"])
+                self.assertEqual(binding["supplier_promotions"], 0)
+                self.assertEqual(set(binding["fixtures"]), {r["expected_file"] for r in binding["rows"]})
+
+    def test_recovered_fixture_requires_ancestry(self):
+        real_git = qualify.git
+
+        def missing_ancestor(repo, *args):
+            if args[0] == "merge-base" and args[1] == scope.ARITHMETIC_AND_GEVREY_FREEZE:
+                return b"0" * 40
+            return real_git(repo, *args)
+
+        with patch.object(qualify, "git", side_effect=missing_ancestor):
+            with self.assertRaisesRegex(ValueError, "supplemental expectation or ancestry differs"):
+                qualify.bind_repo(REPO, "gevrey-strip")
+
+    def test_recovered_supplements(self):
+        counts = {"local-filters": (30, 9), "signed-comparison": (2, 1), "gevrey-strip": (11, 2)}
+        self.assertEqual(set(counts), set(scope.RECOVERED_ROOTS))
+        seen = {r["root"] for r in self.rows}
+        for route, (n, modules) in counts.items():
+            rows, _ = qualify.rows_for(REPO, route)
+            self.assertEqual(len(rows), n)
+            self.assertEqual(len({r["file"] for r in rows}), modules)
+            for r in rows:
+                self.assertNotIn(r["root"], seen)
+                seen.add(r["root"])
+                self.assertIsNone(r["unit_id"])
+                self.assertIs(r["proof_authority"], False)
+                self.assertEqual(r["role"], "CONDITIONAL_PROOF" if route == "signed-comparison"
+                                 else "SUPPLEMENTAL_SUPPORT")
+                name = r["root"].rsplit(".", 1)[-1]
+                target = r["expected_file"]
+                self.assertEqual(r["expected"], target + "." + name)
+                raw = (HERE / (target + ".lean")).read_bytes()
+                self.assertEqual(scope.blob(raw), scope.RECOVERED_FIXTURES[target][1])
+                self.assertNotIn(b"import Zeta23.Step4Compression.Native.", raw.replace(
+                    b"import Zeta23.Step4Compression.Native.RoughSurvivor.MaskDefinitions", b""))
+                self.assertIn("def " + name + " : Prop", raw.decode())
+                self.assertIn("theorem " + name, (REPO / r["file"]).read_text())
+
+    def test_signed_comparison_remains_conditional(self):
+        raw = (HERE / "SignedComparisonExpected.lean").read_text()
+        self.assertEqual(raw.count("Tendsto ("), 2)
+        self.assertEqual(raw.count("∀ R : ℝ, ∃ T"), 2)
+        self.assertEqual(raw.count("- (E T : ℝ) ≤ 0"), 2)
+
     def test_scoped_supplement(self):
         rows = scope.supplemental()
         self.assertEqual(len(rows), 3)

@@ -1,5 +1,7 @@
 """Fast source and diagnostic checks for the Step 4 assembly matrix."""
 import re
+import runpy
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,24 @@ from s3_direct import build_module, git
 
 
 class AssemblyChecks(unittest.TestCase):
+    def test_paper_matrix_cli_resolves_filesystem_arguments(self):
+        # Exercise the workflow entry point, including the weighted overlay.
+        script = Path(__file__).with_name("qualify_assembly.py")
+        for group in sorted(GROUPS):
+            with self.subTest(group=group):
+                argv = [str(script), group, "stage", "receipts/" + group]
+                receipt = None
+                if group == "weighted":
+                    receipt = Path("receipts/paper-compatibility/source-effective.json")
+                    argv.extend(["--source-receipt", str(receipt)])
+                with patch.object(sys, "argv", argv), patch("qualify_paper.qualify") as qualify:
+                    runpy.run_path(str(script), run_name="__main__")
+                qualify.assert_called_once()
+                self.assertEqual(qualify.call_args.args,
+                                 (group, Path("stage").resolve(), (Path("receipts") / group).resolve()))
+                self.assertEqual(qualify.call_args.kwargs["source_receipt"],
+                                 receipt.resolve() if receipt else None)
+
 
     def test_spectral_terminal_spread_cut_and_retained_short_boundary(self):
         from qualify_assembly import ARITH, CONT, DIRECT_COVERAGE, ISOTYPIC, OLD, S3
@@ -177,6 +197,58 @@ class AssemblyChecks(unittest.TestCase):
             self.assertEqual([c.args[2] for c in run.call_args_list],
                              ["retained-" + retained, "module-" + common, "module-" + root, "module-" + target])
             self.assertEqual(run.call_args_list[1].args[3][:3], ["lake", "env", "lean"])
+
+    def test_long_batches_the_exact_retained_cone_and_preserves_direct_commands(self):
+        import qualify_paper as paper
+
+        target, = paper.MODULES["long"]
+        with tempfile.TemporaryDirectory() as directory:
+            stage = Path(directory)
+            compact = Path(__file__).parent / "s4q-review-20261209/evidence/source-stage/lakefile.toml"
+            (stage / "lakefile.toml").write_bytes(compact.read_bytes())
+            for root in ("Zeta23", "Zeta23Arithmetic"):
+                (stage / root).symlink_to(paper.REPO / root, target_is_directory=True)
+            with patch("s3_direct.run") as original:
+                build_module(stage, stage, target)
+            commands = [call.args[3] for call in original.call_args_list]
+            retained = [cmd[2] for cmd in commands if cmd[:2] == ["lake", "build"]]
+            direct = [cmd for cmd in commands if cmd[:3] == ["lake", "env", "lean"]]
+            self.assertIn("Zeta23Arithmetic.New.Filling.FillingTheorem", retained)
+            self.assertIn("Zeta23Arithmetic.New.Endgame.LongForms", retained)
+            self.assertEqual(len(commands), len(retained) + len(direct))
+            with patch("qualify_paper.run") as missing:
+                with self.assertRaisesRegex(ValueError, "missing Lake object"):
+                    paper.build_long(stage, stage, target)
+                self.assertEqual(missing.call_count, 1)
+
+            def record_object(_stage, _out, name, command):
+                paths = ([stage / ".lake/build/lib/lean" / paper.source(m).with_suffix(".olean")
+                          for m in command[2:]] if name == "retained-long" else [Path(command[-2])])
+                for path in paths:
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.touch()
+
+            with patch("qualify_paper.run", side_effect=record_object) as batched:
+                paper.build_long(stage, stage, target)
+            self.assertEqual([call.args[3] for call in batched.call_args_list],
+                             [["lake", "build", *retained], *direct])
+
+    def test_long_preserves_archived_dependencies_and_rejects_cycles(self):
+        import qualify_paper as paper
+
+        target = paper.CONT + "Example"
+        archive, dep = "Zeta23.ThmE.LocalCountChi", "Zeta23.ThmE.LGrowth"
+        retained = "Zeta23Arithmetic.New.Endgame.PrimeError"
+        with tempfile.TemporaryDirectory() as directory:
+            stage = Path(directory)
+            for name, imports in ((target, [retained, archive]), (archive, [dep, dep]), (dep, [])):
+                path = stage / paper.source(name)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("".join(f"public import {module}\n" for module in imports))
+            self.assertEqual(paper.long_build_plan(stage, target), ([retained], [dep, archive, target]))
+            (stage / paper.source(dep)).write_text("private import " + target + "\n")
+            with self.assertRaisesRegex(ValueError, "cyclic paper import"):
+                paper.long_build_plan(stage, target)
 
     def test_selected_index_guard_names_match_historical_declarations(self):
         # The proof traversal compares exact Lean names. A typo in an exclusion

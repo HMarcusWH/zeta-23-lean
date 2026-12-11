@@ -6,6 +6,7 @@ import json
 import pathlib
 import subprocess
 
+import replay_successor as replay
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
 from replay_successor import LITERAL_PREIMAGE_SOURCE, LITERAL_PREIMAGE_BLOB, REPAIR_PREFLIGHTS, RESEARCH_INTAKES, matches_m34_namespace_qualification, matches_reviewed_fixture_notation, permitted_source, select_real_exponent_successor, select_scope
@@ -685,8 +686,10 @@ def test_round19_repair_bindings(directory):
     }
     repo = directory.resolve().parent.parent
 
-    def blob(path):
-        data = (repo / path).read_bytes()
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", "-C", repo, *args])
+
+    def blob(data):
         return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
     for name, (digest, count) in expected.items():
@@ -698,9 +701,18 @@ def test_round19_repair_bindings(directory):
             if path in record.get(key, {})
         ]
         require(bindings == [digest] * count, f"Round 19 exact active binding differs: {name}")
-        require(blob(path) == digest, f"Round 19 reviewed source differs: {name}")
+        data = (repo / path).read_bytes()
+        if name == "M50Population.lean":
+            head = git("rev-parse", "HEAD").decode().strip()
+            transition = replay.authenticate_intake_source(head, path, digest, "M50-POPULATION")
+            if transition is not None:
+                original = git("show", f"{transition['predecessor']}:{path}")
+                require(blob(original) == digest, "Round 19 historical M50 population bytes differ")
+                require(blob(data) == transition["effective_blob"], "Reviewed R3 M50 population bytes differ")
+                continue
+        require(blob(data) == digest, f"Round 19 reviewed source differs: {name}")
     fixture = "verification/step4-pr333/expected/M49FixedHeightExpected.lean"
-    require(blob(fixture) == "7b3e8413383be1972218c881845a1cdb2cd62750",
+    require(blob((repo / fixture).read_bytes()) == "7b3e8413383be1972218c881845a1cdb2cd62750",
             "Round 19 must retain the independent M49 fixture")
     require(RESEARCH_INTAKES["continuation-m49-fixed-height"]["expected_notation_scope_repair"]["freeze"]
             == "985644eaa40452f62d7bfdb056057c1baa328309", "M49 fixture provenance differs")
@@ -722,6 +734,66 @@ def test_round19_repair_bindings(directory):
     return 2 * len(expected) + 2 + 11
 
 
+def test_receiver_and_clearing_intakes(directory):
+    import tempfile
+    from unittest.mock import patch
+
+    def rejects(message, check, *args):
+        try:
+            check(*args)
+        except ValueError as err:
+            require(message in str(err), str(err))
+        else:
+            raise ValueError("mutation accepted: " + message)
+
+    head = replay.revision("HEAD")
+    receiver = replay.M35_RECEIVER
+    owner = replay.RESEARCH_SOURCE_SCOPES[receiver]
+    shared = "continuation-m43-actual-isotypic-attributed"
+    require(receiver in replay.RESEARCH_SHARED_SOURCES[shared]
+            and owner == "continuation-m35-physical-blocks-receiver-attributed", "M43 receiver provider")
+    m35 = RESEARCH_INTAKES[owner]
+    m55 = RESEARCH_INTAKES[replay.M55_FULL_SCOPE]
+    transitions = {}
+    for record, count in ((m35, 1), (m55, 17)):
+        require(len(record["roots"]) == count and replay.authenticate_research_intake(
+            head, record, transitions) == record["expected_freeze"], "changed research denominator or fixture")
+        rejects("original expected-source blob differs", replay.authenticate_research_intake, head,
+                {**record, "expected_blob": "0" * 40})
+    require(transitions[receiver]["historical_blob"] == replay.M35_RECEIVER_ORIGINAL
+            and transitions[receiver]["intermediate_blob"] == replay.M35_RECEIVER_R3
+            and transitions[receiver]["effective_blob"] == replay.M35_RECEIVER_CAST, "M35 cast history")
+    require(transitions[replay.M55_INVARIANTS]["helper_blobs"] == replay.M55_CLEARING
+            and len(replay.M55_CLEARING) == 2, "clearing helper inventory")
+    rejects("cast repair ancestry", replay.authenticate_m35_receiver, replay.M35_CAST_PARENT,
+            replay.M35_RECEIVER_CAST)
+    rejects("cast repair binding", replay.authenticate_m35_receiver, head, replay.M35_RECEIVER_R3)
+    rejects("inventory differs", replay.authenticate_m55_invariants, head, replay.M55_INVARIANTS_ORIGINAL)
+    with patch.object(replay, "M55_DONOR", replay.M55_INTEGRATION):
+        rejects("exact clearing donor differs", replay.authenticate_m55_invariants, head,
+                replay.M55_INVARIANTS_EXPLICIT)
+    intake = json.loads((directory / "M24_M26_INTAKE.json").read_bytes())
+    for path in replay.M55_CLEARING:
+        admitted = {key for key in replay.ROOT_COUNTS if permitted_source(path, *key, intake)}
+        require(admitted == {("compact", replay.M55_FULL_SCOPE)}, "clearing helper scope leak")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = pathlib.Path(tmp)
+        files = [receiver, *replay.M55_CLEARING, replay.M55_INVARIANTS]
+        for path in files:
+            replay.materialize(replay.git("show", f"{head}:{path}"), stage / path)
+        replay.verify_transition_stage(head, stage, transitions)
+        for path in files:
+            original = (stage / path).read_bytes()
+            if path == replay.M55_INVARIANTS:
+                altered = original.replace(b".M55ExplicitClearing\n", b".M55ClearingArithmetic\n")
+            else:
+                altered = original + b"\n"
+            (stage / path).write_bytes(altered)
+            rejects("source: " + path, replay.verify_transition_stage, head, stage, transitions)
+            (stage / path).write_bytes(original)
+    return 18
+
+
 def test_round20_literal_preimage(directory):
     repo = directory.resolve().parent.parent
     path = "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24LiteralDataPreimage.lean"
@@ -733,6 +805,87 @@ def test_round20_literal_preimage(directory):
     require("Continuation/M24LiteralDataPreimage.lean" in REPAIR_PREFLIGHTS["continuation-intake-core"],
             "Round 20 literal preimage preflight missing")
     return 3
+
+
+def test_compact_arithmetic_prerequisites(directory):
+    import tomllib
+    compact = (directory / "s4q-review-20261209/evidence/source-stage/lakefile.toml").read_bytes()
+    host = (directory.resolve().parents[1] / "lakefile.toml").read_bytes()
+    lake = tomllib.loads(compact.decode())
+    library, = [lib for lib in lake["lean_lib"] if lib["name"] == "Zeta23Arithmetic"]
+    require(library["leanOptions"] == {
+        "autoImplicit": False, "relaxedAutoImplicit": False, "maxSynthPendingDepth": 3,
+        "maxHeartbeats": 4000000, "pp": {"unicode": {"fun": True}},
+    } and lake["moreLeanArgs"] == ["--tstack=400000"], "compact arithmetic Lake options")
+    profile = replay.direct_elaboration_profile("compact", compact)
+    base = ["--tstack=400000", "-DmaxHeartbeats=4000000"]
+    retained = [*base, "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+                "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true"]
+    package = ["--tstack=400000", "-DmaxHeartbeats=800000"]
+    right = "Zeta23Arithmetic/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean"
+    cases = (
+        (right, retained), ("Zeta23Arithmetic/New/Exchange/CrudeRows.lean", retained),
+        ("Zeta23Arithmetic/NativePrincipal.lean", retained), ("Zeta23Arithmetic.lean", retained),
+        ("Zeta23Arithmetic/Research/Step4Compression/S3/ComparisonFormsOfRowPos.lean", base),
+        ("Zeta23Arithmetic/Library/Unrelated.lean", base),
+        ("Zeta23/Step4Compression/Weighted/S2/PowerControls.lean", package),
+        ("R3DirectExpected/RowPositive.lean", package),
+    )
+    for path, expected in cases:
+        require(replay.direct_elaboration_args(path, profile) == expected, "direct options differ for " + path)
+    for epoch, raw, expected in (("calibration", compact, base), ("native", host, ["-DmaxHeartbeats=800000"]),
+                                 ("generic", host, ["-DmaxHeartbeats=800000"])):
+        other = replay.direct_elaboration_profile(epoch, raw)
+        require(replay.direct_elaboration_args(right, other) == expected, "options escaped into " + epoch)
+    try:
+        replay.direct_elaboration_profile("compact", compact.replace(b"maxSynthPendingDepth = 3", b"maxSynthPendingDepth = 4"))
+    except ValueError as err:
+        require("unexpected replay Lake configuration" in str(err), str(err))
+    else:
+        raise ValueError("accepted changed arithmetic Lake configuration")
+    return len(cases) + 5
+
+
+def test_attributed_m22_budget(directory):
+    import tempfile
+    repo = directory.resolve().parents[1]
+    path = replay.M22_ATTRIBUTED_SOURCE
+    original = (repo / path).read_bytes()
+    intake = json.loads((directory / "M15_M22_INTAKE.json").read_bytes())
+    require(hashlib.sha1(f"blob {len(original)}\0".encode() + original).hexdigest() ==
+            intake["file_blobs"][path], "M22 source differs from the intake")
+    compact = (directory / "s4q-review-20261209/evidence/source-stage/lakefile.toml").read_bytes()
+    host = (repo / "lakefile.toml").read_bytes()
+    scopes = {"continuation-attributed", "continuation-intake-attributed",
+              "continuation-m49-attributed-handoff-source", "continuation-m50-attributed-handoff-source"}
+    require(scopes == replay.M22_ATTRIBUTED_SCOPES, "unexpected M22 scopes")
+    for scope in sorted(scopes):
+        profile = replay.replay_elaboration_profile("compact", scope, compact)
+        require(replay.replay_module_args(path, profile, repo) ==
+                ["--tstack=400000", "-DmaxHeartbeats=16000000"], "M22 finite module budget")
+    for epoch, scope, lake in (("compact", "original", compact), ("compact", "continuation", compact),
+                               ("calibration", "original", compact), ("native", "original", host),
+                               ("generic", "original", host)):
+        require(replay.replay_elaboration_profile(epoch, scope, lake) ==
+                replay.direct_elaboration_profile(epoch, lake), "unrelated scope resource drift")
+    require(replay.replay_module_args(path.replace("M22AttributedGeneratorRefactor", "M22DefectCompletionCandidate"),
+                                      profile, repo) == ["--tstack=400000", "-DmaxHeartbeats=4000000"],
+            "M22 override escaped the intended module")
+    require(replay.replay_module_args("Step4PR333Expected/ContinuationCompletionExpected.lean", profile, repo) ==
+            ["--tstack=400000", "-DmaxHeartbeats=800000"], "fixture resource drift")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = pathlib.Path(tmp)
+        (stage / path).parent.mkdir(parents=True)
+        (stage / path).write_bytes(original + b"\n")
+        altered = {**profile, "attributed_m22": {**profile["attributed_m22"], "args": ["-DmaxHeartbeats=0"]}}
+        for bad_profile, root in ((profile, stage), (altered, repo)):
+            try:
+                replay.replay_module_args(path, bad_profile, root)
+            except ValueError as err:
+                require("attributed M22" in str(err), str(err))
+            else:
+                raise ValueError("accepted altered M22 source or resource setting")
+    return 15
 
 
 def test_stock_lean(lean):
@@ -780,7 +933,10 @@ if __name__ == "__main__":
         "m34_namespace_checks": test_m34_namespace_qualification(),
         "m49_inner_product_scope_checks": test_m49_inner_product_scope(),
         "round19_repair_binding_checks": test_round19_repair_bindings(args.registry_dir),
+        "receiver_and_clearing_checks": test_receiver_and_clearing_intakes(args.registry_dir),
         "round20_literal_preimage_checks": test_round20_literal_preimage(args.registry_dir),
+        "compact_arithmetic_prerequisite_checks": test_compact_arithmetic_prerequisites(args.registry_dir),
+        "attributed_m22_budget_checks": test_attributed_m22_budget(args.registry_dir),
         "scope_checks": test_scope_denominators(args.registry_dir),
         "research_scope_import_checks": test_research_scope_imports(args.registry_dir),
         "versioned_contract_checks": test_versioned_contract_selection(args.registry_dir),

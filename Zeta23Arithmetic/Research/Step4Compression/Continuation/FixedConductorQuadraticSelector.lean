@@ -61,9 +61,18 @@ including prime powers divisible by d. -/
 theorem fixed_conductor_prime_count_of_ap (d M : ℕ) [Fact d.Prime] [NeZero M]
     (hd : d % 8 = 7) (hc : M.Coprime d) (ap : FixedModulusAPVK (M*d)) :
     FixedConductorPrimeCount d M := by
-  have hw := weighted_ap_count_of_vk d M (by omega) hc ap
-  simpa only [FixedConductorPrimeCount,lambdaClass,chiK,ArithmeticFunction.vonMangoldt.residueClass,
-    Set.indicator,Set.mem_ofPred_eq] using hw
+  have hcount : (fun x : ℝ => ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, lambdaClass d M k) =
+      (fun x : ℝ => ∑ k ∈ Finset.Icc 1 ⌊x⌋₊,
+        (if (k : ZMod M) = 1 then ArithmeticFunction.vonMangoldt k else 0) *
+          (1 - (quadraticChar (ZMod d) (k : ZMod d) : ℝ))) := by
+    funext x
+    apply Finset.sum_congr rfl
+    intro k _
+    by_cases hk : (k : ZMod M) = 1 <;>
+      simp [lambdaClass, chiK, ArithmeticFunction.vonMangoldt.residueClass, Set.indicator,
+        Set.mem_ofPred_eq, hk]
+  rw [FixedConductorPrimeCount, hcount]
+  exact weighted_ap_count_of_vk d M (by omega) hc ap
 
 /-- The diagonal signed-window theorem fixes the exact constant in primeError.
 Only the supplied weighted Chebyshev estimate is needed for the rate. -/

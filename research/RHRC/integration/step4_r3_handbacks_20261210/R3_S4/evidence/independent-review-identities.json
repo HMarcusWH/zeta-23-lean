@@ -1,0 +1,30 @@
+{
+  "scope": "INDEPENDENT_SOURCE_REVIEW_ONLY_NOT_ELABORATION",
+  "observed_utc": "2026-12-10T00:49:54.661975+00:00",
+  "files": {
+    "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean": {
+      "bytes": 8974,
+      "sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "git_blob": "53909caf620e50f153c81e1d9a89db6551f4909c"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean": {
+      "bytes": 10463,
+      "sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "git_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4"
+    },
+    "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean": {
+      "bytes": 3893,
+      "sha256": "777a392b659a0d47f8cc092de5190575470fc07e13cfe8f44d276e1113404eca",
+      "git_blob": "b0d5b16c4157bc0460a98a907ef5f4725dbb347b",
+      "freeze_commit": "d5d0f7e17647278ed8bb3dbdf95ddfe5a73a14a4",
+      "identical_to_freeze": true
+    },
+    "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean": {
+      "bytes": 2805,
+      "sha256": "f1a91a201c71c6db01bcb16bb074264c6a599043ea4ffacfae97a03e64a6dd60",
+      "git_blob": "5160577bf9a8fd3f4bf8e805df61366a9cf436c4",
+      "freeze_commit": "6bff0f673b8444035bbde51d4a2e942b9af5f254",
+      "identical_to_freeze": true
+    }
+  }
+}

@@ -99,3 +99,123 @@ def s1_generic(data):
     row["role"] = unit[0]["role"]
     row["expected_file"] = replay.expected_name(row)
     return rows
+
+
+# Reconstructed targets were committed separately before the candidates
+# entered this branch. They have no standing in the original frozen registry.
+RECOVERED_DIR = "verification/step4-pr333/integration-20261209/native/"
+ARITHMETIC_AND_GEVREY_FREEZE = "efc2f694adbbf5ed6642710d295d9e7fa46f5c98"
+RECOVERED_FIXTURES = {
+    "LocalFiltersExpected": ("a532b26ab866acb7b32b97c3fb4e4dcc2c60c522",
+                              "7399392e93b9e0ba1ca81ce6f48503503abab77f"),
+    "RoughSquarefreeExpected": (ARITHMETIC_AND_GEVREY_FREEZE,
+                                 "cabbf137a6a1e357efc56768191772540caac368"),
+    "SeparationExpected": (ARITHMETIC_AND_GEVREY_FREEZE,
+                            "2a3d17f20471a15d7f17e112839298a9ecee1d98"),
+    "ConditionedExpected": (ARITHMETIC_AND_GEVREY_FREEZE,
+                             "9bbc86b8f9a74eacd8b7aa1b0df11d03e733d9af"),
+    "GevreyExpected": (ARITHMETIC_AND_GEVREY_FREEZE,
+                        "7077519b1482cb1849f9a971c2f18be742f708f8"),
+    "SignedComparisonExpected": ("a10c4c7da56781dac570005c34cd68e4671dfaf9",
+                                  "2468bbfe231dcbaeeb2c53052d5b31654a72b367"),
+}
+
+RECOVERED_ROOTS = {
+    "local-filters": (
+        ("LocalFiltersExpected", "RoughSurvivor/RoughMoebiusConvolution.lean",
+         "Step4.RoughMoebius", (
+             "smooth_mul_moebius",
+             "cutoff_divisor_identity",
+         )),
+        ("LocalFiltersExpected", "RoughSurvivor/RoughMoebiusConvolution.lean",
+         "Zeta23.Step4Compression.Native.RoughSurvivor", (
+             "roughMobius_eq_smooth_divisor_sum",
+         )),
+        ("LocalFiltersExpected", "SignedPair/SignedLocalFilter.lean",
+         "Step4.SignedLocalFilter", (
+             "chebyshev_abs_le_one",
+             "three_moment_bound",
+             "second_moment_cost",
+             "sharp_three_nodes",
+         )),
+        ("RoughSquarefreeExpected", "RoughSurvivor/RoughSquarefree.lean",
+         "Step4.RoughSquarefree", (
+             "short_add_long",
+             "short_eq_log_of_rough",
+             "long_eq_neg_log_of_rough_squarefree_composite",
+             "long_eq_zero_of_rough_prime",
+             "weighted_long_decomposition",
+         )),
+        ("RoughSquarefreeExpected", "RoughSurvivor/SquareDivisorMask.lean",
+         "Step4.RoughSquarefree", (
+             "square_divisor_moebius_mask",
+             "squarefree_product_moebius_mask",
+         )),
+        ("RoughSquarefreeExpected", "RoughSurvivor/WeightedPrimeBalance.lean",
+         "Step4.RoughSquarefree", (
+             "weighted_vonMangoldt_prime_and_proper_powers",
+             "weighted_prime_rough_balance",
+         )),
+        ("SeparationExpected", "SignedPair/PrimeRatioSeparation.lean",
+         "Step4.PrimeRatioSeparation", (
+             "prime_pair_unique",
+             "fraction_gap",
+             "fraction_gap_of_denominators_le",
+             "distinct_prime_pairs_gap",
+         )),
+        ("SeparationExpected", "SignedPair/SparseInteraction.lean",
+         "Step4.SparseInteraction", (
+             "sum_abs_products_le_degree_energy",
+             "abs_masked_sum_le_degree_energy",
+             "abs_weighted_masks_le_degree_energy",
+         )),
+        ("ConditionedExpected", "RoughSurvivor/ConditionedProduct.lean",
+         "OPICA.Step4.ConditionedProduct", (
+             "atom_mul_label",
+             "atom_eq_baseMass_div_label",
+             "family_reweight",
+             "primes_recovered",
+             "squarefree_rows_reweight",
+         )),
+        ("ConditionedExpected", "RoughSurvivor/NativeConditioned.lean",
+         "OPICA.Step4.ConditionedProduct", (
+             "native_rows",
+             "native_survivor_charge",
+         )),
+    ),
+    "gevrey-strip": (
+        ("GevreyExpected", "Gevrey/GevreyStrip.lean",
+         "Step4.GevreyStrip", (
+             "norm_sin_le_exp_abs_im",
+             "norm_cos_le_exp_abs_im",
+             "norm_sinc_le_exp_abs_im",
+             "norm_sinc_le_strip_min",
+             "norm_scaled_sinc_le",
+             "norm_scaled_sinc_le_strip_min",
+             "norm_prefix_le",
+             "norm_product_le_strip_half_pow",
+             "norm_product_le_gevrey",
+             "norm_densityTransform_le_gevrey",
+         )),
+        ("GevreyExpected", "Gevrey/GevreyFactorial.lean",
+         "Step4.GevreyStrip", (
+             "norm_densityTransform_le_factorial",
+         )),
+    ),
+    "signed-comparison": (
+        ("SignedComparisonExpected", "S5/NativeSignedComparison.lean",
+         "Step4.NativeSignedComparison", (
+             "displacement_eq_zero_of_cofinal_nonpositive",
+             "no_right_zero_of_cofinal_nonpositive",
+         )),
+    ),
+}
+
+
+def recovered(scope):
+    role = "CONDITIONAL_PROOF" if scope == "signed-comparison" else "SUPPLEMENTAL_SUPPORT"
+    return [{"unit_id": None, "owner": scope, "epoch": "native", "role": role,
+             "proof_authority": False, "file": "Zeta23/Step4Compression/Native/" + path,
+             "root": namespace + "." + name, "expected": fixture + "." + name,
+             "expected_file": fixture}
+            for fixture, path, namespace, names in RECOVERED_ROOTS[scope] for name in names]

@@ -17,7 +17,8 @@ theorem eventual_power_coefficient_one_iff (C a : ℝ) :
   · intro h
     obtain ⟨x, hx, hx0⟩ := (h.and (eventually_gt_atTop (0 : ℝ))).exists
     have hpos : 0 < x ^ a := Real.rpow_pos_of_pos hx0 a
-    exact (mul_le_mul_right hpos).mp (by simpa only [one_mul] using hx)
+    have hmul : C * x ^ a ≤ 1 * x ^ a := by simpa only [one_mul] using hx
+    exact le_of_mul_le_mul_right hmul hpos
   · intro h
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
     simpa only [one_mul] using
