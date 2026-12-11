@@ -1,0 +1,33 @@
+{
+  "source_base": "fd74c56f6ba3dc0b8279d1cf2ad1465ebcf3015a",
+  "dependency_union_head": "40b7ecf1fb6d68b73aa62d07f8209ad5d70ac10c",
+  "dependency_union_tree": "ef9d90ab455441d4be13275f0f0bc84ef43abfb9",
+  "peer_dependencies": [
+    {
+      "lane": "R3-04",
+      "repo": "/workspace/scratch/f681b5158220/repo",
+      "head": "9f3451e5a729c85b3550183ef269ab6a4d1befab",
+      "tree": "dccf2bce4b8d4e50c1f1629c0ed4b20cd79be422",
+      "handback": "R3_S4_handback_2026-12-10.md",
+      "handback_sha256": "74f6c8c6d063bf35f92d52d3ee59487249f2b1f0e81111f45aa049504c8fbd35"
+    },
+    {
+      "lane": "R3-01",
+      "repo": "/workspace/scratch/a579a155ea87/zeta-23-lean",
+      "head": "1c8600954b9caafc8dd8864cf4609f6249a87ad5",
+      "tree": "21e82e54edf36c370c38b15149c550524324f765",
+      "handback": "R3_S3_handback_2026-12-10.md",
+      "handback_sha256": "71579ea45daea4c9343b9e21632ef25e56c5dc0723cecfbfab517cad66567da7"
+    },
+    {
+      "lane": "R3-02",
+      "repo": "/workspace/scratch/8b10e0060ffd/repo",
+      "head": "44964256cab43caaa705f900a0ddccfbbb4cb162",
+      "tree": "e968157a3b511dbddf66b42d7417970ad39f7dda",
+      "handback": "R3_B051_B052_handback_2026-12-10.md",
+      "handback_sha256": "b168bc363db743f03f0bf3099260f9fb41680e89999d9cf98f0a36965aa454af"
+    }
+  ],
+  "not_central_composition": true,
+  "proof_acceptance": false
+}

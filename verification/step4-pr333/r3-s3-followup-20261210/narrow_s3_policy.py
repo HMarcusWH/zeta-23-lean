@@ -37,6 +37,18 @@ SOURCE_MATCH_REPAIR = {
     "sha256": "910bac06a8d6a65105671dd0a95dbbe864d0e3666c9c7acbc9a482881121c473",
     "bytes": 4329,
 }
+M35_RECEIVER = "Zeta23Arithmetic.Research.Step4Compression.Continuation.M35IsotypicReceiver"
+M35_RECEIVER_REPAIR = {
+    "module": M35_RECEIVER,
+    "path": M35_RECEIVER.replace(".", "/") + ".lean",
+    "assigned_blob": "1543892fce242578f2d010c118678ba981c52baa",
+    "blob": "e23fc4e6908fb880172ae89679060c1645908721",
+    "sha256": "480f719ab6b7698f0fb70fc455e7050a01eb52c7025352239423edba51b0c6bc",
+    "bytes": 4174,
+}
+M35_REVIEW = "verification/step4-pr333/r3-successor-source/PAPER_FAILURE_EVIDENCE.json"
+M35_REVIEW_BLOB = "b7ade8467cd62e49fa207b00ee8e2d0b156980cc"
+M35_REVIEW_SHA256 = "914f7a11fa365d69a1357894a922cac202d05afe1b4dba35d73b7547ea591c39"
 
 
 def require(ok, message):
@@ -139,6 +151,29 @@ def source_revisions(path):
     return {entry["module"]: entry for entry in document["revisions"]}, sha(path)
 
 
+def reviewed_receiver_revision(repo, source_head):
+    """Bind the fixed paper repair through the exact review in the requested Git tree."""
+    entry = f"100644 blob {M35_REVIEW_BLOB}\t{M35_REVIEW}\n".encode()
+    require(git(repo, "ls-tree", source_head, "--", M35_REVIEW) == entry,
+            "S3_NARROW_M35_REVIEW: exact committed repair evidence required")
+    raw = git(repo, "show", source_head + ":" + M35_REVIEW)
+    review_file = repo / M35_REVIEW
+    require(sha_bytes(raw) == M35_REVIEW_SHA256 and not review_file.is_symlink() and review_file.read_bytes() == raw,
+            "S3_NARROW_M35_REVIEW: wrong repair evidence bytes")
+    record = json.loads(raw, object_pairs_hook=unique_object)
+    repair = M35_RECEIVER_REPAIR
+    matches = [row for row in record["failures"] if row["source_path"] == repair["path"]]
+    require(record["schema"] == "ZETA23_PR333_PAPER_EXACT_SOURCE_FAILURES_V1"
+            and record["proof_acceptance"] is False and len(matches) == 1
+            and matches[0]["published_preimage_git_blob"] == repair["assigned_blob"]
+            and matches[0]["candidate_postimage_git_blob"] == repair["blob"],
+            "S3_NARROW_M35_REVIEW: repair evidence is outside the reviewed transition")
+    revision = {**repair, "source_commit": source_head}
+    evidence = {"path": M35_REVIEW, "blob": M35_REVIEW_BLOB, "sha256": M35_REVIEW_SHA256,
+                "proof_acceptance": False}
+    return revision, evidence
+
+
 def authenticate_policy_sources(repo, source_head, policy, revisions_path=None):
     """Authenticate all 87 bindings, regardless of the graph's selected roots.
 
@@ -156,6 +191,7 @@ also match the requested HEAD; stock/stage/object authentication stays with q.
                               capture_output=True)
     require(ancestry.returncode == 0, "S3_NARROW_SOURCE_ANCESTRY: assigned base is not an ancestor")
     revisions, revisions_sha = source_revisions(revisions_path)
+    receiver_review = None
     modules, records, used_revisions = {}, {}, set()
     require(len(policy["origin_bindings"]) == 87, "S3_NARROW_BINDING_CENSUS: authenticate all 87 bindings")
     for name, binding in sorted(policy["origin_bindings"].items()):
@@ -169,6 +205,9 @@ also match the requested HEAD; stock/stage/object authentication stays with q.
             current_blob = git(repo, "rev-parse", source_head + ":" + path).decode().strip()
             current_source_commit = BASE
             if current != assigned:
+                if module == M35_RECEIVER:
+                    require(current_blob == M35_RECEIVER_REPAIR["blob"], "S3_NARROW_SOURCE_REVISION_BYTES: " + module)
+                    revisions[module], receiver_review = reviewed_receiver_revision(repo, source_head)
                 require(module in revisions, "S3_NARROW_UNREVIEWED_SOURCE_CHANGE: " + module)
                 revision = revisions[module]
                 require(revision["assigned_blob"] == assigned_blob,
@@ -199,13 +238,16 @@ also match the requested HEAD; stock/stage/object authentication stays with q.
             "S3_NARROW_SOURCE_CENSUS: expected all 87 declarations in 45 modules")
     require(git(repo, "rev-parse", "HEAD").decode().strip() == source_head,
             "S3_NARROW_SOURCE_HEAD: source head changed during authentication")
-    return {
+    result = {
         "schema": "S3_NARROW_SOURCE_AUTH_V1", "status": "PASS_ALL_87_SOURCE_BINDINGS",
         "policy_sha256": POLICY_SHA256, "assigned_source_commit": BASE,
         "source_head": source_head, "source_tree": git(repo, "rev-parse", source_head + "^{tree}").decode().strip(),
         "source_revisions_sha256": revisions_sha, "binding_count": 87, "module_count": 45,
         "bindings": records, "modules": modules, "proof_acceptance": False,
     }
+    if receiver_review is not None:
+        result["reviewed_m35_successor_evidence"] = receiver_review
+    return result
 
 
 def profiles_for_roots(policy, roots):

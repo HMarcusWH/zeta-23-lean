@@ -189,6 +189,39 @@ class EvidenceControls(unittest.TestCase):
         self.assertEqual(record["supplier_promotions"], 0)
 
 
+class OriginalFixtureControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(checks.VERIFY / "r3-integration-20261210"))
+        import gwin_original as driver
+        cls.driver = driver
+        cls.central = driver.load("weighted_control", driver.ANALYTIC)
+        validator = driver.load("weighted_validator", driver.VALIDATOR)
+        cls.proof = driver.checked_provenance(cls.central, validator)
+
+    def test_weighted_scopes_preserve_registry_and_freezes(self):
+        original = copy.deepcopy(self.central.SCOPES)
+        for name, count in (("s1-original", 8), ("s2-original", 2)):
+            scope = self.driver.weighted_scope(self.central, self.proof, name)
+            self.assertEqual(scope, original["scopes"][name])
+            self.assertEqual(len(scope["roots"]), count)
+        self.assertEqual(self.central.SCOPES, original)
+
+    def test_rejects_wrong_scope_or_unreviewed_weighted_transition(self):
+        for name in ("gwin-original", "s1"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "unexpected weighted scope"):
+                self.driver.weighted_scope(self.central, self.proof, name)
+        for key in ("freeze", "sha256"):
+            proof = copy.deepcopy(self.proof)
+            proof["scope_snapshot"]["fixtures"][0][key] = "unreviewed"
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "weighted fixture"):
+                self.driver.weighted_scope(self.central, proof, "s1-original")
+        proof = copy.deepcopy(self.proof)
+        proof["successor_provenance"][0]["repairs"].pop()
+        with self.assertRaisesRegex(ValueError, "fixture freeze differs"):
+            self.driver.weighted_scope(self.central, proof, "s2-original")
+
+
 class CompatibilityControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

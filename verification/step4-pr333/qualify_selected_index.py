@@ -1,7 +1,8 @@
 """Qualify the conditional selected-index terminal against a literal fixture.
 
 The assembly freeze d9113866 predates its witness carrier. This separate
-clean-stage gate preserves that freeze and pins the carrier to 35de178d.
+clean-stage gate preserves that freeze and authenticates the carrier against
+35de178d plus one explicit binder in a subsequent, unrelated definition.
 A pass establishes a conditional terminal only, never its open supplier.
 """
 
@@ -15,14 +16,41 @@ from qualify_paper import qualify
 from s3_direct import git, identity, run, save
 
 BASE = "35de178dbbca5700ec884f368ec7849075a296fe"
+CARRIER_REVISION = "87d30e9c530301f491de678e0ff41a104a3f3998"
 CONT = "Zeta23Arithmetic.Research.Step4Compression.Continuation."
 S34P = "Zeta23Arithmetic.Research.Step4Compression.S34Plus."
 ROOT = S34P + "riemannHypothesis_s34plus_joint_covolume_of_selected_index"
 PREFIX = CONT + "M48SelectedPrefix"
+DISPLACEMENT = "Zeta23.Step4Compression.Common.Displacement"
 EXPECTED = Path(__file__).resolve().parent / "expected/SelectedIndexSupplyExpected.lean"
 EXPECTED_BLOB = "6e8176fbc4e7321550fadfe83b3bea56b3b00e58"
 MARKER = "S34_SELECTED_INDEX_NEGATIVE_REJECTED "
 HYPOTHESIS = "S34_SELECTED_INDEX_HYPOTHESIS_EXACT"
+
+
+def interface_binding(head):
+    """Reconstruct the only permitted edit after the literal supply definition."""
+    git("--no-replace-objects", "merge-base", "--is-ancestor", BASE, CARRIER_REVISION)
+    git("--no-replace-objects", "merge-base", "--is-ancestor", CARRIER_REVISION, head)
+    before = "  ∀ p [Fact p.Prime], p ∈ places → ∀ (ι : PadicPlace p) ϑ,\n".encode()
+    after = before.replace(" ϑ,".encode(), " (ϑ : D.MFoldTwist),".encode())
+    files = {}
+    for module in (PREFIX, DISPLACEMENT):
+        path = module.replace(".", "/") + ".lean"
+        original, reviewed, current = (
+            git("--no-replace-objects", "show", rev + ":" + path)
+            for rev in (BASE, CARRIER_REVISION, head))
+        expected = original
+        if module == PREFIX:
+            require(original.count(before) == 1 and
+                    0 <= original.find(b"def M48SelectedIndexSupply : Prop") <
+                    original.find(b"def M48ExceptionalMatricesOn ") < original.index(before),
+                    "selected-index binder location differs")
+            expected = original.replace(before, after)
+        require(reviewed == current == expected, "selected-index interface drift: " + module)
+        files[path] = {"original_sha256": hashlib.sha256(original).hexdigest(),
+                       "effective_sha256": hashlib.sha256(expected).hexdigest()}
+    return {"baseline": BASE, "effective_revision": CARRIER_REVISION, "files": files}
 
 
 def statement():
@@ -95,8 +123,9 @@ def main(stage, out):
     required = [CONT + "m48_exact_short_of_selected_index", S34P + "long_forms_independent",
                 CONT + "trace_common_period", "Data.s3_heightLe_volume_ratio_sq_of_row_pos"]
     endpoints = [("selected_index_conditional", ROOT, "(" + supply + ") → RiemannHypothesis",
-                  [PREFIX, "Zeta23.Step4Compression.Common.Displacement"])]
-    qualify("selected-index", stage, out, base=BASE, modules={S34P + "Terminal": [ROOT]},
+                  [PREFIX, DISPLACEMENT])]
+    binding = interface_binding(identity()["head"])
+    qualify("selected-index", stage, out, base=CARRIER_REVISION, modules={S34P + "Terminal": [ROOT]},
             endpoints=endpoints, dependencies=[(ROOT, required, forbidden)])
     probe = out / "SelectedIndexControls.lean"
     probe.write_text(controls(supply), encoding="utf-8")
@@ -108,7 +137,7 @@ def main(stage, out):
             "missing or duplicate exact hypothesis comparison")
     save(out / "selected-index.json", {
         **identity(), "scope": "CONDITIONAL_SELECTED_INDEX_TERMINAL_ONLY",
-        "interface_source_baseline": BASE, "fixture_freeze": None,
+        "interface_source_baseline": BASE, "interface_binding": binding, "fixture_freeze": None,
         "expected_statement_provenance": "INDEPENDENT_LITERAL_ASSIGNMENT_RECONSTRUCTION",
         "expected_statement_predates_candidate": False, "expected_fixture_blob": EXPECTED_BLOB,
         "exact_hypothesis_checked": True, "negative_controls": list(negative_types(supply)),

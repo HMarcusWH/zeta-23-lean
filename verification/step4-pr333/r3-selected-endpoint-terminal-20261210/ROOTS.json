@@ -1,0 +1,124 @@
+{
+  "schema": "STEP4_R3_SELECTED_ENDPOINT_TERMINAL_ROOTS_V1",
+  "authored_against": "39d3132d9f85703a1aa19103911ca5ffc000351c",
+  "fixture_freeze": "9f9110cf14d404e5ca3464fe701ede94a735163c",
+  "inherited_origin_root": "R3-SELECTED-COMPLETION.02",
+  "scope_boundary": "One additive selected-family terminal candidate. The original 90 donor comparisons and prior central scopes retain their exact counts and policies.",
+  "qualification_status": "Source-only candidate. Requires the complete compact proof phases and the independent absence-of-pre-existing-RH cut. Scientific admission and independent specialist reconstruction remain open.",
+  "root_count": 1,
+  "terminal_origin_sources": {
+    "Zeta23/Step4Compression/Analytic/GWIN/M51PolarWindow.lean": {
+      "blob": "d1e2dbec6a94f9a41631a21de43517b826def0ce",
+      "sha256": "0450dddd0118ccf8316f9d1cefd62bd7716f4380cb706d30871601661bcdb658"
+    },
+    "Zeta23/Step4Compression/Weighted/CompleteWindow.lean": {
+      "blob": "6c5f91814857fc67559d5e7537b5af30463ecf7d",
+      "sha256": "184e4e7256d7d342a6409752559656d4e552b3e137dcc3457b1b5a748f4bb7f3"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Common/EndgameReceivers.lean": {
+      "blob": "402b156c8c542dc59066181ca9497f28049863b9",
+      "sha256": "5ade7ff909e2b47ccdd16118e03289eb6b2707ac8b14b39fffa46e1c0d90ff9f"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48MarkedIntermediate.lean": {
+      "blob": "6629664cbe57fd4d04342bf10f8a4e65e29ece99",
+      "sha256": "28c6166c544a5f304b0e29373cc0bcad20c2005cc1051edae56985fd12d0b120"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M51M50Handoff.lean": {
+      "blob": "f076ce61e19f8442c77a36081e8b87ffa9e2c1f1",
+      "sha256": "3c1bdfc7cebfc146b1557c9a09290e2934b4cc5d28b5b0756e9281319bdf51bf"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/SelectedEndpointCompletion.lean": {
+      "blob": "b945ff5efde865ae55b2dd09675da0dc236636eb",
+      "sha256": "e91c15c3566f92055f9f3995ed4a9f8a410be8274220b63f8825f82fe146f6cd"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34/JointCompletion.lean": {
+      "blob": "e737e6e4b33426ce65230bd6ffd2a80ccf174008",
+      "sha256": "0e99d400b301b4efd751f12b05a0c3ac773a96caba311ab59f7f4357a39d68b8"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/MarkedEndpointPrice.lean": {
+      "blob": "36ead14d0cc444c89e0f7dee9b061b7a9d28cfd3",
+      "sha256": "b22052756d07c130037ae06d3002ebee051b818037fd4c433f908dbde1e264b9"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/OriginalTargetPrefix.lean": {
+      "blob": "8c95f86bf20e5aad022022c1ceb36d7e32d2f311",
+      "sha256": "46991acdb181e5dddd688ae904c186f6a02a6b4cf6b047f7302c0175160cb62b"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedEndpointSupply.lean": {
+      "blob": "ebac09f46fb6e9299d604ddd4ccdd0fbec284ab2",
+      "sha256": "88d72017c1f2f766b973995170b247a64e5b24c8becc3c89c71b3d99b7bdad31"
+    }
+  },
+  "roots": [
+    {
+      "id": "R3-SELECTED-TERMINAL.01",
+      "lane": "R3-CENTRAL-SELECTED-TERMINAL",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_selected_endpoint",
+      "scope": "r3-actual-selected-endpoint-terminal",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedEndpointTerminal.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedEndpointTerminal",
+      "source_commit": null,
+      "source_blob": "6c1b199a8b0e3c6d8bcac49470f3b4eaf57e1953",
+      "source_sha256": "58132fd629c00ed1692a0efc0971c309f24b79b6e7ea08496cbf6e9300cb77ed",
+      "fixture": "verification/step4-pr333/r3-selected-endpoint-terminal-20261210/SelectedEndpointTerminalExpected.lean",
+      "fixture_module": "R3SelectedEndpointTerminalExpected.SelectedEndpointTerminalExpected",
+      "fixture_blob": "6041d8e4b1ea01f5d265d7a0a2f4d6ca5c838ba7",
+      "fixture_sha256": "e1a897ce14114b3a7fbc2c8788b3fe2679de1554ef895818189a824e97a58476",
+      "fixture_provenance": "Independent literal fixture is a one-path commit before the proof body.",
+      "expected": "R3SelectedEndpointTerminalExpected.Terminal",
+      "kind": "new_central_selected_endpoint_terminal_candidate",
+      "donor_status": "NOT_A_DONOR_ROOT",
+      "composed_status": "NOT_COMPILED_OR_QUALIFIED",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "dependency_policy": {
+        "required_actual_inputs": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.selected_endpoint_full_aggregate_supplier",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_endpoint_target",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.original_target_prefix_exists",
+          "Data.m48_marked_endpoint_raw_cost_le",
+          "Data.m48_marked_intermediate_physical",
+          "Zeta23Arithmetic.Research.Step4Compression.S34.aggregate_supplier_of_full_receipts",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.star_of_aggregate_receipt",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.parameter_upper_of_star",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m51_signed_selector_candidate",
+          "Zeta23.Step4Compression.Analytic.GWIN.m51_original_signed_window",
+          "Zeta23.Step4Compression.Weighted.principal_upper_family_of_parameter_upper",
+          "Zeta23.Step4Compression.Weighted.rh_of_principal_upper_family"
+        ],
+        "required_origins": {
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.selected_endpoint_full_aggregate_supplier": "Zeta23Arithmetic.Research.Step4Compression.Continuation.SelectedEndpointCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.selected_endpoint_target": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedEndpointSupply",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.original_target_prefix_exists": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.OriginalTargetPrefix",
+          "Data.m48_marked_endpoint_raw_cost_le": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.MarkedEndpointPrice",
+          "Data.m48_marked_intermediate_physical": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48MarkedIntermediate",
+          "Zeta23Arithmetic.Research.Step4Compression.S34.aggregate_supplier_of_full_receipts": "Zeta23Arithmetic.Research.Step4Compression.S34.JointCompletion",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.star_of_aggregate_receipt": "Zeta23Arithmetic.Research.Step4Compression.Common.EndgameReceivers",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.parameter_upper_of_star": "Zeta23Arithmetic.Research.Step4Compression.Common.EndgameReceivers",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m51_signed_selector_candidate": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M51M50Handoff",
+          "Zeta23.Step4Compression.Analytic.GWIN.m51_original_signed_window": "Zeta23.Step4Compression.Analytic.GWIN.M51PolarWindow",
+          "Zeta23.Step4Compression.Weighted.principal_upper_family_of_parameter_upper": "Zeta23.Step4Compression.Weighted.CompleteWindow",
+          "Zeta23.Step4Compression.Weighted.rh_of_principal_upper_family": "Zeta23.Step4Compression.Weighted.CompleteWindow"
+        },
+        "forbidden_exact_additions": [
+          "IsPolar.exists_window_sub_mul_le",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.retained_selector",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.rh_of_star_supply",
+          "Zeta23Arithmetic.Research.Step4Compression.Common.star_of_exact_covolume",
+          "Zeta23Arithmetic.Research.Step4Compression.S34.riemannHypothesis_s34_joint_compression",
+          "Zeta23Arithmetic.Research.Step4Compression.S34.riemannHypothesis_s34_joint_compression_defect",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier_full",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.long_forms_independent",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.prime_error_via_joint_covolume_aggregate",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_joint_covolume_aggregate",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_joint_covolume_of_selected_index",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.riemannHypothesis_s34plus_joint_covolume_of_normalization"
+        ],
+        "forbidden_origins": [
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.Terminal",
+          "Zeta23Arithmetic.Research.Step4Compression.S34Plus.FullClosure"
+        ]
+      }
+    }
+  ]
+}

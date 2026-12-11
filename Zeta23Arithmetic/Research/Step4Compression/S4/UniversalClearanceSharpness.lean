@@ -37,8 +37,8 @@ theorem column_factors_dvd_det {O I : Type*} [CommRing O] [Fintype I] [Decidable
   have hA : A = Matrix.of (fun i j => b j * C i j) := by
     ext i j
     exact hC i j
-  rw [hA, Matrix.det_mul_row]
-  exact ⟨Matrix.det C, rfl⟩
+  rw [hA]
+  exact ⟨(Matrix.of C).det, Matrix.det_mul_row b (Matrix.of C)⟩
 
 /-- The exact best logarithmic price for coordinate clearance depths.
 The forward direction applies to every clearing matrix. The reverse

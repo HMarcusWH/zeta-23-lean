@@ -155,7 +155,7 @@ theorem eventual_complete_window_failure (s C : ℝ) (hs : 0 < s)
     ∀ᶠ Y : ℝ in atTop, ∃ x ∈ Icc Y (Y ^ (3 / 2 : ℝ)),
       ¬ balancedResidualAt counterError (fun _ : ℝ => 0) C s x := by
   have hgrow : Tendsto (fun Y : ℝ => Y ^ (3 / 8 - s)) atTop atTop :=
-    Real.tendsto_rpow_atTop (by linarith)
+    tendsto_rpow_atTop (by linarith : 0 < 3 / 8 - s)
   filter_upwards [eventually_ge_atTop (Real.exp 2),
     hgrow.eventually (eventually_gt_atTop C)] with Y hY hbudget
   exact complete_window_failure s C Y hs hslt hC hY hbudget

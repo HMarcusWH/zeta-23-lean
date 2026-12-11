@@ -14,7 +14,7 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import socket
@@ -80,7 +80,9 @@ def module_path(name, extension=".olean"):
 
 def safe_relative(path):
     p = Path(path)
-    require(not p.is_absolute() and ".." not in p.parts and str(p) not in {"", "."}, "unsafe artifact path")
+    windows_path = PureWindowsPath(path)
+    require(not p.anchor and not windows_path.anchor and ".." not in p.parts
+            and ".." not in windows_path.parts and str(p) not in {"", "."}, "unsafe artifact path")
     return p
 
 
@@ -230,6 +232,36 @@ class Context:
         return self.manifest
 
 
+def adopted_fixture_revisions(c, spec):
+    """Reauthenticate original and published fixture bytes on capture and readback."""
+    if c.scope not in {"s1-original", "s2-original", "gwin-original"}:
+        return {}
+    path = "verification/step4-pr333/r3-integration-20261210/gwin_original.py"
+    c.source(path)
+    driver = load("compact_original_provenance", c.repo / path)
+    prefix = "gamma" if c.scope == "gwin-original" else "weighted"
+    actual = c.record(f"proof/{prefix}-original-successor-provenance.json")
+    with tempfile.TemporaryDirectory() as work:
+        receipt = Path(work) / "authenticated.json"
+        driver.main(["authenticate", "--scope", c.scope, "--out", str(receipt)])
+        expected = json.loads(receipt.read_bytes())
+    check_identity(expected, c.ident)
+    # The aggregation runner may have a different absolute checkout path.
+    proof = expected["provenance"]
+    original = actual["provenance"]["source"]["path"]
+    require(Path(original).is_absolute(), "invalid original checkout path")
+    local = proof["source"]["path"]
+    proof["source"]["path"] = proof["fixture_root"] = original
+    proof["object_counts_by_repository"] = {original: proof["object_counts_by_repository"][local]}
+    require(actual == expected and spec == expected.get("scope_snapshot", proof["scope_snapshot"]),
+            "original fixture provenance differs from fresh authentication")
+    revisions = {}
+    for row in proof["successor_provenance"]:
+        if row["repairs"] and any(f["path"] == row["path"] for f in spec["fixtures"]):
+            revisions[row["path"]] = row["repairs"][-1]["published_commit"]
+    return revisions
+
+
 def analytic(c):
     specs = json.loads(c.source("verification/step4-pr333/integration-20261209/analytic/scopes.json"))
     spec = specs["scopes"][c.scope]
@@ -268,8 +300,9 @@ def analytic(c):
     for tag, diagnostic in (("negative-wrong", checker.TYPE_FAILURE), ("negative-extra", checker.TYPE_FAILURE),
                             ("negative-implicit", checker.BINDER_FAILURE)):
         checker.check_negative(command_rows[tag]["exit"], c.file("proof/" + tag + ".log").read_text(), diagnostic)
+    adopted = adopted_fixture_revisions(c, spec)
     for fixture in spec["fixtures"]:
-        c.source(fixture["path"], fixture["sha256"], fixture["freeze"])
+        c.source(fixture["path"], fixture["sha256"], adopted.get(fixture["path"], fixture["freeze"]))
         c.file("proof/objects/" + module_path(fixture["module"], ".lean"), fixture["sha256"])
         c.local_object("fixture/" + fixture["module"], r["fixture_object_sha256"][fixture["module"]],
                        "proof/objects/" + module_path(fixture["module"]))
@@ -483,6 +516,18 @@ def generic(c):
             "closure": "PASS_COMPLETE_FOUR_CHANNELS", "alternate": geometry_alternate(c, r, rows)}
 
 
+def check_selected_interface(c, driver, source, receipt, stock):
+    binding = driver.interface_binding(c.ident["head"])
+    require(receipt["interface_source_baseline"] == driver.BASE and
+            receipt["interface_binding"] == binding and stock["baseline"] == driver.CARRIER_REVISION,
+            "selected-index interface history differs")
+    for module, revision in ((driver.PREFIX, driver.CARRIER_REVISION), (driver.DISPLACEMENT, driver.BASE)):
+        path = module_path(module, ".lean")
+        expected = binding["files"][path]["effective_sha256"]
+        require(source["sources"][path] == expected, "selected-index staged interface differs")
+        c.source(path, expected, revision)
+
+
 def historical(c):
     source = c.record("preparation/s3-source.json")
     check_identity(source, c.ident)
@@ -537,6 +582,7 @@ def historical(c):
             alt["group"] == "selected-index" and alt["stock_sha256"] == digest(c.root / folder / "stock.json"),
             "selected-index conditional scope/admission drift")
     require(COMPILER in stock["compiler"], "selected-index compiler epoch differs")
+    check_selected_interface(c, driver, source, r, stock)
     supply = driver.statement()
     fixture = c.source("verification/step4-pr333/expected/SelectedIndexSupplyExpected.lean")
     require(driver.EXPECTED_BLOB == r["expected_fixture_blob"], "selected-index fixture differs")
