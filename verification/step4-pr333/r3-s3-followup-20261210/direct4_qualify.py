@@ -28,6 +28,8 @@ VERIFY_REL = "verification/step4-pr333/"
 REPLAY_HELPER = VERIFY_REL + "replay_successor.py"
 REPLAY_HELPER_REVIEW = "940b401df536d043f72e344081a5e367f2e09b4e"
 REPLAY_HELPER_REVIEW_SHA256 = "85695f5eba72226b11b1ac6fb6af2ff5334a09ccb9277eb1cf0577ac390d33e4"
+M22_REPLAY_REVIEW = "a532b26ab866acb7b32b97c3fb4e4dcc2c60c522"
+M22_REPLAY_SHA256 = "5f4c1b1b335f8358fd12d98e8460b8de105b1e408fa925610840a677d813ff61"
 SCOPE = "s3-original-direct4"
 CONSUMER = "R3DirectProbe.Check"
 AUDIT_CORE = "Zeta23.OPICANativeTerminal.AuditCore"
@@ -62,8 +64,7 @@ def save(path, record):
 
 
 def authenticate_replay_helper(repo):
-    # This is the single reviewed M50 transport change to the shared replay helper.
-    # Check its exact bytes before either reused driver imports it.
+    # Authenticate the frozen helper or an exact reviewed successor before import.
     path = repo / REPLAY_HELPER
     require(path.is_file() and not path.is_symlink(), "missing regular replay helper")
     data = path.read_bytes()
@@ -74,10 +75,18 @@ def authenticate_replay_helper(repo):
     require(data == git("show", "HEAD:" + REPLAY_HELPER), "replay helper differs from committed source")
     if data == git("show", narrow.BASE + ":" + REPLAY_HELPER):
         return
+    m50_source = "HEAD"
+    if narrow.sha_bytes(data) == M22_REPLAY_SHA256:
+        require(data == git("show", M22_REPLAY_REVIEW + ":" + REPLAY_HELPER)
+                and git("merge-base", M22_REPLAY_REVIEW, "HEAD").decode().strip() == M22_REPLAY_REVIEW,
+                "replay helper lacks its reviewed M22 ancestry")
+        # The M22 budget change must start from the exact M50 transport revision.
+        m50_source = M22_REPLAY_REVIEW + "^"
+        data = git("show", m50_source + ":" + REPLAY_HELPER)
     require(narrow.sha_bytes(data) == REPLAY_HELPER_REVIEW_SHA256,
             "replay helper is outside the reviewed M50 transition")
     require(data == git("show", REPLAY_HELPER_REVIEW + ":" + REPLAY_HELPER)
-            and git("merge-base", REPLAY_HELPER_REVIEW, "HEAD").decode().strip() == REPLAY_HELPER_REVIEW,
+            and git("merge-base", REPLAY_HELPER_REVIEW, m50_source).decode().strip() == REPLAY_HELPER_REVIEW,
             "replay helper lacks its reviewed M50 ancestry")
 
 

@@ -29,7 +29,7 @@ class Direct4Controls(unittest.TestCase):
 
     def replay_helper_view(self, payload):
         path = self.directory / driver.REPLAY_HELPER
-        path.parent.mkdir(parents=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(payload)
 
     def test_exact_historical_replay_helper_remains_supported(self):
@@ -43,6 +43,39 @@ class Direct4Controls(unittest.TestCase):
 
         with mock.patch.object(driver.narrow, "git", side_effect=historical_view):
             driver.authenticate_replay_helper(self.directory)
+
+    def test_reviewed_m50_and_m22_replay_helpers(self):
+        git = driver.narrow.git
+        for revision in (driver.REPLAY_HELPER_REVIEW, driver.M22_REPLAY_REVIEW):
+            with self.subTest(revision=revision):
+                self.replay_helper_view(git(REPO, "show", revision + ":" + driver.REPLAY_HELPER))
+
+                def reviewed_view(repo, *args):
+                    self.assertEqual(repo, self.directory)
+                    return git(REPO, *(arg.replace("HEAD", revision) for arg in args))
+
+                with mock.patch.object(driver.narrow, "git", side_effect=reviewed_view):
+                    driver.authenticate_replay_helper(self.directory)
+
+    def test_m22_requires_reviewed_ancestry_and_exact_m50_parent(self):
+        git = driver.narrow.git
+        review = driver.M22_REPLAY_REVIEW
+        self.replay_helper_view(git(REPO, "show", review + ":" + driver.REPLAY_HELPER))
+        cases = (
+            (("merge-base", review, "HEAD"), "lacks its reviewed M22 ancestry"),
+            (("show", review + "^:" + driver.REPLAY_HELPER), "outside the reviewed M50 transition"),
+            (("merge-base", driver.REPLAY_HELPER_REVIEW, review + "^"), "lacks its reviewed M50 ancestry"),
+        )
+        for command, message in cases:
+            def altered_view(repo, *args):
+                self.assertEqual(repo, self.directory)
+                if args == ("--no-replace-objects", *command):
+                    return b"0" * 40
+                return git(REPO, *(arg.replace("HEAD", review) for arg in args))
+
+            with self.subTest(command=command), mock.patch.object(driver.narrow, "git", side_effect=altered_view):
+                with self.assertRaisesRegex(ValueError, message):
+                    driver.authenticate_replay_helper(self.directory)
 
     def test_uncommitted_replay_helper_is_rejected_before_driver_import(self):
         self.replay_helper_view((REPO / driver.REPLAY_HELPER).read_bytes() + b"\n")
