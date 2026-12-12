@@ -1,4 +1,4 @@
-"""Authenticate the five December 12 research deltas and their standalone supporting Lean sources."""
+"""Authenticate the six December 12 research deltas and their standalone supporting Lean sources."""
 
 from hashlib import sha1, sha256
 import json
@@ -30,7 +30,7 @@ BLOCK_FILES = frozenset(PAYLOAD + "blocks/" + name for name in (
 SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
 REGULAR = ("100644", "blob")
 UNSEALED = "0" * 64
-POLICY_SHA256 = "4ab3762ca1fdcfdd067140728b55bfd2c7a9b0d5aeed354b514a3ccc951f2b9c"
+POLICY_SHA256 = "53cc2203c9eeed551fc98e795b6f6c6901a5064d2dcecbb1875b93daabed1365"
 
 
 def require(condition, message):
@@ -246,6 +246,24 @@ def check_origin_delta(fourth, fifth):
             "Unexpected change to block research source")
 
 
+FIFTH = "5dc6dad4bce4b1fe1da777c2675132d31b324e95"
+FIFTH_TREE = "55e14bf97ed8ecb88f8fc1c18505185664c19d2c"
+FIFTH_POLICY = "4ab3762ca1fdcfdd067140728b55bfd2c7a9b0d5aeed354b514a3ccc951f2b9c"
+ENCABULATOR_ADDED = frozenset(PAYLOAD + "encabulator/" + name for name in (
+    "README.md", "filter/Filter.md", "filter/run.py", "products/Products.md",
+    "products/checks.mjs", "ramp/Oscillation.md", "ramp/checks.py",
+    "weil/Stencil.md", "weil/verify_stencil.py",
+))
+ENCABULATOR_EDITS = frozenset({GRAPH, POLICY, SELF, TEST, PAYLOAD + "README.md", PAYLOAD + "SHA256SUMS"})
+
+
+def check_encabulator_delta(fifth, sixth):
+    require(fifth.keys() <= sixth.keys() and sixth.keys() - fifth.keys() == ENCABULATOR_ADDED,
+            "Unexpected Encabulator research paths")
+    require({p for p in fifth if fifth[p] != sixth[p]} == ENCABULATOR_EDITS,
+            "Unexpected change to origin research source")
+
+
 def inspect(repo, head):
     from . import step4_r3_scope as r3
     from ..documentation_2026_11_26.archive_scope import git, tree
@@ -265,11 +283,11 @@ def inspect(repo, head):
     frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
     mutable = active - shards - frozen
 
-    # Authenticate the four sealed predecessors and their direct origin successor.
+    # Authenticate the five sealed predecessors and their direct Encabulator successor.
     # A later canonical materialization may change only the permitted products.
     lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
                   BASE + ".." + head).decode("ascii").splitlines()
-    require(len(lineage) >= 5 and lineage[:4] == [FIRST, SECOND, THIRD, FOURTH]
+    require(len(lineage) >= 6 and lineage[:5] == [FIRST, SECOND, THIRD, FOURTH, FIFTH]
             and r3.value(repo, "show", "-s", "--format=%P", FIRST) == BASE
             and r3.value(repo, "rev-parse", FIRST + "^{tree}") == FIRST_TREE
             and r3.value(repo, "show", "-s", "--format=%P", SECOND) == FIRST
@@ -278,8 +296,10 @@ def inspect(repo, head):
             and r3.value(repo, "rev-parse", THIRD + "^{tree}") == THIRD_TREE
             and r3.value(repo, "show", "-s", "--format=%P", FOURTH) == THIRD
             and r3.value(repo, "rev-parse", FOURTH + "^{tree}") == FOURTH_TREE
-            and r3.value(repo, "show", "-s", "--format=%P", lineage[4]) == FOURTH,
-            "Expected the original, moving, transfer, block and direct origin research sources")
+            and r3.value(repo, "show", "-s", "--format=%P", FIFTH) == FOURTH
+            and r3.value(repo, "rev-parse", FIFTH + "^{tree}") == FIFTH_TREE
+            and r3.value(repo, "show", "-s", "--format=%P", lineage[5]) == FIFTH,
+            "Expected original, moving, transfer, block, origin and direct Encabulator sources")
     before = tree(repo, BASE)
     first = tree(repo, FIRST)
     verify_delta(before, first, set(), lambda p: r3.blob(repo, before, p),
@@ -296,11 +316,15 @@ def inspect(repo, head):
     check_block_delta(third, fourth)
     verify_delta(before, fourth, set(), lambda p: r3.blob(repo, before, p),
                  lambda p: r3.blob(repo, fourth, p), FOURTH_POLICY)
-    sealed = tree(repo, lineage[4])
-    check_origin_delta(fourth, sealed)
+    fifth = tree(repo, FIFTH)
+    check_origin_delta(fourth, fifth)
+    verify_delta(before, fifth, set(), lambda p: r3.blob(repo, before, p),
+                 lambda p: r3.blob(repo, fifth, p), FIFTH_POLICY)
+    sealed = tree(repo, lineage[5])
+    check_encabulator_delta(fifth, sealed)
     added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
                          lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
-    current = sealed if head == lineage[4] else tree(repo, head)
+    current = sealed if head == lineage[5] else tree(repo, head)
     if current is not sealed:
         verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
                      lambda p: r3.blob(repo, current, p), POLICY_SHA256)
@@ -316,6 +340,8 @@ def inspect(repo, head):
                   block_predecessor_path_policy=THIRD_POLICY, block_authored=lineage[3],
                   origin_predecessor=FOURTH, origin_predecessor_tree=FOURTH_TREE,
                   origin_predecessor_path_policy=FOURTH_POLICY, origin_authored=lineage[4],
+                  encabulator_predecessor=FIFTH, encabulator_predecessor_tree=FIFTH_TREE,
+                  encabulator_predecessor_path_policy=FIFTH_POLICY, encabulator_authored=lineage[5],
                   local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
                   generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],

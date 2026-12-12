@@ -6,6 +6,10 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ## What changes mathematically
 
+### Encabulator experiments
+
+[The four new studies and their replay instructions](encabulator/README.md) use the pinned Encabulator PR 20 checkout. The [compact filter](encabulator/filter/Filter.md) proves a positive floor on every interval of length at most $5.87$ with no mode cutoff. Additional bounds cover up to 1,000,001 modes through length 16 and up to 33 modes through length 40. The [nine-index test](encabulator/weil/Stencil.md) reaches 620 in one direction per admissible stride. The [sign-count criterion](encabulator/ramp/Oscillation.md) and [integer factorial reduction](encabulator/products/Products.md) still require independent estimates at arbitrarily late indices.
+
 ### What one interval of Weil positivity would imply
 
 [Endpoint §§8–9](origin/endpoint.md) uses the original compact Weil form with support length $R$ and $X=e^R$. For each fixed $\epsilon>0$ sufficiently small, positivity at a large $R$ would force
@@ -103,7 +107,7 @@ The [Cayley prediction path](local/proofs/Prediction.md) uses positive ordinary 
 
 ## Source collections and verification
 
-The eight collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md), [the transfer](transfer/Bridge.md), [reciprocal sections](blocks/Uniform.md) and [the local Weil spectrum](origin/endpoint.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
+The nine collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md), [the transfer](transfer/Bridge.md), [reciprocal sections](blocks/Uniform.md), [the local Weil spectrum](origin/endpoint.md) and [the new Encabulator tests](encabulator/README.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
 
 The arithmetic development is credited to Levent Alpöge, Claude and Anthropic. See the [port notice](../../Zeta23Arithmetic/PORT_NOTICE.md) and [upstream revision](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). The prior [formal verification state](../../docs/CURRENT_STATE.md) and [PR 333 contracts](../../verification/step4-pr333/README.md) remain separate.
 
@@ -121,4 +125,4 @@ python3 -B -m unittest research.RHRC.integration.documentation_combined.test_ste
 python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
 ~~~
 
-There are 54 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
+The parent runner executes 54 finite programs. Four additional programs using the pinned Encabulator checkout run separately as described above. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.

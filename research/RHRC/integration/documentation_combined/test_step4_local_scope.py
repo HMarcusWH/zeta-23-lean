@@ -352,5 +352,67 @@ class LocalSuccessorTest(unittest.TestCase):
                     self.check(files, modes={path: mode}, digest=digest)
 
 
+    def test_exact_encabulator_delta_and_frozen_runner(self):
+        self.assertEqual(scope.FIFTH, "5dc6dad4bce4b1fe1da777c2675132d31b324e95")
+        self.assertEqual(scope.FIFTH_TREE, "55e14bf97ed8ecb88f8fc1c18505185664c19d2c")
+        self.assertEqual(scope.FIFTH_POLICY,
+                         "4ab3762ca1fdcfdd067140728b55bfd2c7a9b0d5aeed354b514a3ccc951f2b9c")
+        prefix = scope.PAYLOAD + "encabulator/"
+        additions = {prefix + name for name in (
+            "README.md", "filter/Filter.md", "filter/run.py", "products/Products.md",
+            "products/checks.mjs", "ramp/Oscillation.md", "ramp/checks.py",
+            "weil/Stencil.md", "weil/verify_stencil.py",
+        )}
+        edits = {scope.GRAPH, scope.POLICY, scope.SELF, scope.TEST, scope.PAYLOAD + "README.md",
+                 scope.PAYLOAD + "SHA256SUMS"}
+        self.assertEqual(scope.ENCABULATOR_ADDED, additions)
+        self.assertEqual(scope.ENCABULATOR_EDITS, edits)
+        kept = scope.MOVING_ADDED | scope.TRANSFER_ADDED | scope.BLOCK_ADDED | scope.ORIGIN_ADDED | {
+            scope.PAYLOAD + "check.py", scope.LEAN, OLD, DOC, scope.SEMANTICS, scope.DISPATCHER, PRODUCT,
+        }
+        fifth = {p: "before" for p in edits | kept}
+        sixth = {**fifth, **{p: "after" for p in additions | edits}}
+        scope.check_encabulator_delta(fifth, sixth)
+        for p in kept | {TOOL, prefix + "ramp/results.json", "Zeta23/Unexpected.lean"}:
+            with self.subTest(path=p), self.assertRaises(ValueError):
+                scope.check_encabulator_delta(fifth, {**sixth, p: "different"})
+        for p in sixth:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                scope.check_encabulator_delta(fifth, {k: v for k, v in sixth.items() if k != p})
+        for p in edits:
+            with self.subTest(unchanged=p), self.assertRaises(ValueError):
+                scope.check_encabulator_delta(fifth, {**sixth, p: fifth[p]})
+
+    def test_encabulator_seal_and_audit_only_classification(self):
+        payload = scope.BLOCK_ADDED | scope.ORIGIN_ADDED | scope.ENCABULATOR_ADDED
+        files = {**self.files, **{p: p.encode() for p in payload}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        files[scope.SEMANTICS] = scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        rules = json.loads(files[scope.GRAPH])["rules"]
+        policy = json.loads(files[scope.POLICY])
+        self.assertIs(policy["canonical_admission"], False)
+        self.assertIs(policy["proof_acceptance"], False)
+        self.assertEqual(policy["standalone_module_roles"],
+                         {scope.MODULE: scope.ROLE, scope.BLOCK_MODULE: scope.ROLE})
+        with self.assertRaises(ValueError):
+            self.check(files, digest=scope.FIFTH_POLICY)
+        for path in scope.ENCABULATOR_ADDED:
+            matches = [(r["file_class"], r["trust_zone"]) for r in rules if re.search(r["pattern"], path)]
+            kind = "DOCUMENTATION" if path.endswith(".md") else "RESEARCH_EXECUTABLE"
+            self.assertEqual(matches, [(kind, "AUDIT_ONLY")])
+            with self.subTest(changed=path), self.assertRaises(ValueError):
+                self.check({**files, path: b"different"}, digest=digest)
+            for mode in ("100755", "120000", "160000"):
+                with self.subTest(mode=mode, path=path), self.assertRaises(ValueError):
+                    self.check(files, modes={path: mode}, digest=digest)
+
+
 if __name__ == "__main__":
     unittest.main()
