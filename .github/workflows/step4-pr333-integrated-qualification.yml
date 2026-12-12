@@ -1,0 +1,129 @@
+name: Step 4 integrated research qualification
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  STEP4_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+
+jobs:
+  source-controls:
+    outputs:
+      compact: '["generic", "scalar", "s34", "m55", "common-prefix", "m55-core", "selected-budget", "s1", "s1-original", "s2", "s2-original", "gwin", "gwin-original", "family003-receiver", "family003", "s3-covariance", "s3-families", "selected-index"]'
+      native: '["mandatory", "cofactor", "s1-generic", "local-filters", "signed-comparison", "gevrey-strip"]'
+    if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Verify the composed tree, ancestry, frozen inventory and rejection controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/integration-20261209
+          r3_anchor=fcb5e2c969438028371679b9f441eeba872383f3
+          if git --no-replace-objects merge-base --is-ancestor "$r3_anchor" "$SOURCE_SHA"; then
+            python3 -B verification/step4-pr333/r3-successor-source/verify_predecessor.py \
+              --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/r3-source-gates"
+            python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_r3_scope
+            python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_step4_r3_scope
+          else
+            python3 -B "$root/check_integration.py" --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/composition.json"
+            python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
+          fi
+          mkdir "$RUNNER_TEMP/finite-controls"
+          node --version > "$RUNNER_TEMP/finite-controls/node-version.txt"
+          node verification/s4-m48-generic/controls.mjs > "$RUNNER_TEMP/finite-controls/s4-rational.json"
+          node research/step4-s34plus-20261209/selected_index_controls.js > "$RUNNER_TEMP/finite-controls/s34plus-selected-index.json"
+          for mode in normal optimized; do
+            args=(-B)
+            if [ "$mode" = optimized ]; then args=(-O -B); fi
+            python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_scope research.RHRC.integration.documentation_combined.test_step4_publication_scope
+            python3 "${args[@]}" "$root/test_integration.py"
+            python3 "${args[@]}" "$root/test_compact_repeat.py"
+            python3 "${args[@]}" "$root/analytic/test_checks.py"
+            python3 "${args[@]}" "$root/geometry/test_qualify.py"
+            python3 "${args[@]}" "$root/native/test_native.py"
+            python3 "${args[@]}" "$root/native/test_local_filters.py"
+            python3 "${args[@]}" verification/step4-pr333/test_assembly.py
+            python3 "${args[@]}" verification/step4-pr333/test_family003.py
+            python3 "${args[@]}" verification/step4-pr333/test_selected_index.py
+            python3 "${args[@]}" verification/step4-pr333/test_replay_checks.py
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: integrated-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/composition.json
+            ${{ runner.temp }}/r3-source-gates
+            ${{ runner.temp }}/finite-controls
+          if-no-files-found: warn
+
+  compact:
+    needs: source-controls
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scope: ${{ fromJSON(needs.source-controls.outputs.compact) }}
+    uses: ./.github/workflows/step4-pr333-integrated-pair.yml
+    with:
+      lane: compact
+      scope: ${{ matrix.scope }}
+  native:
+    needs: source-controls
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scope: ${{ fromJSON(needs.source-controls.outputs.native) }}
+    uses: ./.github/workflows/step4-pr333-integrated-pair.yml
+    with:
+      lane: native
+      scope: ${{ matrix.scope }}
+
+  integrated-comparison:
+    needs: [source-controls, compact, native]
+    if: ${{ !cancelled() && needs.source-controls.result == 'success' }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: integrated-compact-repeat-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pair-reports
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: integrated-native-full-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pair-reports
+      - name: Require every current-attempt comparison
+        env:
+          NATIVE_SCOPES: ${{ needs.source-controls.outputs.native }}
+          COMPACT_SCOPES: ${{ needs.source-controls.outputs.compact }}
+          PAIR_JOBS: ${{ needs.native.result == 'success' && needs.compact.result == 'success' && 'success' || 'failure' }}
+        run: python3 -B .github/scripts/check_step4_pairs.py

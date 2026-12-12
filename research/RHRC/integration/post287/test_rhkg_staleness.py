@@ -24,11 +24,13 @@ def corrupt_and_reject(path: Path, suffix: bytes, target: str):
         raise AssertionError('restoration failed: '+str(path))
 
 first=run()
-assert first.returncode==0,first.stdout[-3000:]
+if first.returncode:
+    raise AssertionError(first.stdout[-3000:])
 corrupt_and_reject(ROOT/'research/RHRC/graph/generated/lean_modules.jsonl',
                    b'\n', 'lean_modules.jsonl')
 corrupt_and_reject(ROOT/'Zeta23/CCM.lean',
                    b'\n-- rhkg source-blob mutation control\n','repository_files.jsonl')
 final=run()
-assert final.returncode==0,final.stdout[-3000:]
+if final.returncode:
+    raise AssertionError(final.stdout[-3000:])
 print('RHKG COMMITTED-STATE MUTATIONS: PASS (2 rejections; initial/final clean)')

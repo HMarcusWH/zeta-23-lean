@@ -12,12 +12,30 @@ concurrency:
 jobs:
   python-rhrc:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Observe build dependencies
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 -B verification/step4-pr333/ci/test_ci.py
+          python3 -O -B verification/step4-pr333/ci/test_ci.py
+          python3 -B verification/step4-pr333/ci/build_plan.py --base "$BASE_SHA" --head "$HEAD_SHA" > "$RUNNER_TEMP/build-plan.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        with:
+          name: build-observation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build-plan.json
+          if-no-files-found: warn
       - name: Authenticate current Round4 child before historical diagnostic replay
         id: round4-parent-scope
         if: ${{ hashFiles('research/RHRC/integration/opica_round4/BUILD_MANIFEST.json') != '' }}
@@ -84,10 +102,24 @@ jobs:
 
   rhkg-compiler-receipt:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
+          persist-credentials: false
+      - name: Record the canonical checkout and its trigger
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          TRIGGER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PR_HEAD"
+          printf 'head=%s\ntree=%s\nbase=%s\ntrigger_sha=%s\n' \
+            "$PR_HEAD" "$(git rev-parse 'HEAD^{tree}')" "$PR_BASE" "$TRIGGER_SHA" \
+            | tee "$RUNNER_TEMP/rhkg-checkout.txt"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -99,6 +131,7 @@ jobs:
           build: false
           test: false
           lint: false
+          use-github-cache: false
           use-mathlib-cache: true
       - name: Build registered and derived-state Lean exporters
         run: |
@@ -135,6 +168,7 @@ jobs:
         with:
           name: rhkg-derived-state
           path: |
+            ${{ runner.temp }}/rhkg-checkout.txt
             research/RHRC/graph/compiler/REGISTERED_DECLARATION_DEPENDENCIES.jsonl
             research/RHRC/graph/compiler/registered_dependencies/REGISTERED_DECLARATION_DEPENDENCIES-0.jsonl
             research/RHRC/graph/compiler/registered_dependencies/REGISTERED_DECLARATION_DEPENDENCIES-1.jsonl
@@ -160,6 +194,7 @@ jobs:
 
   r003-normalization-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -409,8 +444,23 @@ jobs:
 
   lean:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inventory Lean build coverage
+        run: |
+          set -euo pipefail
+          python3 -B -m research.RHRC.tools.build_coverage --output "$RUNNER_TEMP/lean-build-coverage.json"
+          python3 -B research/RHRC/tools/check_lean_aggregate_imports.py
+          python3 -B -m unittest research.RHRC.tools.test_build_optimization
+          printf 'Merge or dispatch checkout %s (%s)\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-build-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lean-build-coverage.json
+          if-no-files-found: error
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
@@ -418,10 +468,15 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-      - name: Build CCM formalization
-        run: lake build Zeta23.CCM
-      - name: Build promoted ClaimBindings authority surface
-        run: lake build Zeta23.CCM.ClaimBindings
+      - name: Build the root library, CCM and promoted claim bindings
+        run: lake build Zeta23 Zeta23.CCM Zeta23.CCM.ClaimBindings
+      - name: Check the headline comparator solution surfaces
+        run: |
+          set -euo pipefail
+          lake build Solution Solution.XiPrime
+          python3 -B research/RHRC/tools/axiom_audit.py \
+            comparator/PrintAxioms.lean comparator/PrintAxioms/XiPrime.lean \
+            comparator/PrintAxioms/PairCeiling.lean
       - name: Validate promoted R003 theorem bindings
         run: python3 research/RHRC/tools/promoted_binding_lint.py
       - name: Build complete registered theorem authority surface

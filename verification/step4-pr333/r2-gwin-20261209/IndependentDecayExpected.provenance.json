@@ -1,0 +1,14 @@
+{
+  "file": "/tmp/r2-gamma-audit/IndependentDecayExpected.lean",
+  "sha256": "ac7e3f7e31ef5524d79d581813c1ebc792d0c8faeabddf4a55bba0bea68d0100",
+  "size": 1108,
+  "created_utc": "2026-12-09T22:09:18.718304+00:00",
+  "provenance": "INDEPENDENT_AFTER_CANDIDATE_BEFORE_COMPILATION",
+  "candidate_proof_read_before_authorship": false,
+  "candidate_alias_imported": false,
+  "historical_fixture_freeze": false,
+  "expected_roots": [
+    "R2GWINIndependentExpected.FixedPowerLogAbsorption",
+    "R2GWINIndependentExpected.LinearErrorNotAbsorbed"
+  ]
+}

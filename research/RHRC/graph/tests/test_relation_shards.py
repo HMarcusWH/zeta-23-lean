@@ -1,14 +1,20 @@
 from __future__ import annotations
 
+import json
 import random
+import subprocess
+import tempfile
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 GRAPH = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(GRAPH))
+sys.path.insert(0, str(GRAPH.parent / "tools"))
 
 import build  # noqa: E402
+import materialize_derived_state as materialize  # noqa: E402
 import validate  # noqa: E402
 
 
@@ -80,6 +86,71 @@ class RelationShardLayoutTests(unittest.TestCase):
         self.assertTrue(
             any("not strictly increasing" in e for e in validate.relation_shard_row_errors(shards))
         )
+
+
+class GraphPipelineTests(unittest.TestCase):
+    def test_batch_hash_preserves_order_filters_and_unstaged_changes(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(build, "REPO", Path(d)):
+            repo = Path(d)
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=repo).decode().strip()
+
+            git("init", "--quiet")
+            git("config", "filter.test.clean", "sed s/local/canonical/g")
+            (repo / ".gitattributes").write_text("*.filtered filter=test\n")
+            paths = ["space sign", "-dash", "a\tb", "line\nbreak", "a.filtered"]
+            for path in paths:
+                (repo / path).write_text("local" + path)
+            git("add", "--", *paths)
+            expected = {p: git("hash-object", "--", p) for p in paths}
+            self.assertNotEqual(expected["a.filtered"], git("hash-object", "--no-filters", "a.filtered"))
+            self.assertEqual(build.worktree_blobs(paths), expected)
+            (repo / paths[0]).write_text("unstaged")
+            self.assertNotEqual(build.worktree_blobs(paths)[paths[0]], expected[paths[0]])
+            (repo / paths[0]).unlink()
+            with self.assertRaises(subprocess.CalledProcessError):
+                build.worktree_blobs(paths)
+
+    def test_schema_dispatch_matches_exhaustive_on_malformed_and_ambiguous_tags(self):
+        schema = json.loads(validate.GRAPH_SCHEMA.read_text())
+        relation = synthetic_relations(1)[0]
+        for test_schema in (schema, {**schema, "oneOf": schema["oneOf"] * 2}):
+            dispatch = validate.schema_validator(test_schema)
+            for value in (relation, {}, None, {"type": []}, {"type": "future"},
+                          {**relation, "source": 13}, {"type": "Relation", "id": None}):
+                self.assertEqual(dispatch(value), validate.validate_schema_value(value, test_schema, test_schema))
+
+    def test_transaction_restores_all_targets_and_auxiliary_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            targets = [root / name / "generated" for name in ("graph", "ool", "extra")]
+            for target in targets[:2]:
+                target.mkdir(parents=True)
+                (target / "active").write_bytes(b"old")
+                (target / "history").write_bytes(b"history")
+
+            def interrupted():
+                for target in targets[:2]:
+                    self.assertFalse((target / "active").exists())
+                    self.assertEqual((target / "history").read_bytes(), b"history")
+                    (target / "active").write_bytes(b"partial")
+                    (target / "history").write_bytes(b"damaged")
+                targets[2].mkdir(parents=True)
+                raise RuntimeError("injected generator failure")
+
+            with patch.object(materialize, "ROOT", root), patch.object(
+                materialize, "GENERATED_TARGETS", targets
+            ), patch.object(
+                materialize, "_generated_products", return_value={t / "active" for t in targets}
+            ), patch.object(materialize, "_materialize_impl", interrupted):
+                with self.assertRaisesRegex(RuntimeError, "injected generator failure"):
+                    materialize.materialize()
+            self.assertFalse(targets[2].exists())
+            self.assertFalse((root / ".rhrc-materialization").exists())
+            for target in targets[:2]:
+                self.assertEqual((target / "active").read_bytes(), b"old")
+                self.assertEqual((target / "history").read_bytes(), b"history")
 
 
 if __name__ == "__main__":

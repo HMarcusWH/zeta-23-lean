@@ -1,0 +1,202 @@
+{
+  "alternate_kernel": "PENDING",
+  "builds": [
+    {
+      "closure": {
+        "closure_sha256": "dc5084449bae29472dbcadf726b681e082f1b5abdb270a9a36c587cbc37d394f",
+        "declarations": 271,
+        "edges": {
+          "instance_refs": 371,
+          "structural_refs": 121,
+          "type_refs": 969,
+          "value_refs": 1519
+        },
+        "project_declarations": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+        ],
+        "roots": [
+          {
+            "declarations": 179,
+            "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+            "name": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero"
+          },
+          {
+            "declarations": 223,
+            "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+            "name": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+          }
+        ]
+      },
+      "closure_origins": [
+        "Init.Core",
+        "Init.Data.Nat.Basic",
+        "Init.Data.Nat.Div.Basic",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Lemmas",
+        "Init.Prelude",
+        "Init.PropLemmas",
+        "Init.SimpLemmas",
+        "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic"
+      ],
+      "fixture_before_candidate": true,
+      "forbidden_axiom_parser_control_rejected": true,
+      "logs": {
+        "logs/candidate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/closure-extractor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/exact-type-axioms-Divides.log": "20d5863f1a540769048c5cdaaa9612cc469d78b00988bd71c47aaaf745484278",
+        "logs/exact-type-axioms-Nonzero.log": "aa19c2221f9f155bbd130a921e3a99e0e5eb1de5405d88ae073af191798ec350",
+        "logs/four-channel-closure.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/frozen-expected.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/negative-exact-type.log": "2f52e25637eb10c9974d1fc0b0b345febbefce1e616de8edb2802a654b829007"
+      },
+      "negative_exact_type_rejected": true,
+      "objects": {
+        "Step4Closure.olean": "6675cb29e6888eeea808e248489ef19bde8b7d360567c29d47323c8e688bcb7b",
+        "Step4PR333Expected/M55ClearingArithmeticExpected.olean": "1632a49104fd8779c3e73b55e1b2d17dda25024a90520fe1931755c7412175eb",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ClearingArithmetic.olean": "79ee8be6a817e78d9ce9142d35593f8503f248701b2479e7a69feb70e0f7d545"
+      },
+      "pass": "first",
+      "preexisting_project_objects": 0,
+      "roots": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "expected": "Step4PR333Expected.M55ClearingArithmetic.Nonzero",
+          "rigid_exact_type_passed": true,
+          "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "expected": "Step4PR333Expected.M55ClearingArithmetic.Divides",
+          "rigid_exact_type_passed": true,
+          "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+        }
+      ]
+    },
+    {
+      "closure": {
+        "closure_sha256": "dc5084449bae29472dbcadf726b681e082f1b5abdb270a9a36c587cbc37d394f",
+        "declarations": 271,
+        "edges": {
+          "instance_refs": 371,
+          "structural_refs": 121,
+          "type_refs": 969,
+          "value_refs": 1519
+        },
+        "project_declarations": [
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero",
+          "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+        ],
+        "roots": [
+          {
+            "declarations": 179,
+            "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+            "name": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero"
+          },
+          {
+            "declarations": 223,
+            "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic",
+            "name": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+          }
+        ]
+      },
+      "closure_origins": [
+        "Init.Core",
+        "Init.Data.Nat.Basic",
+        "Init.Data.Nat.Div.Basic",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Lemmas",
+        "Init.Prelude",
+        "Init.PropLemmas",
+        "Init.SimpLemmas",
+        "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic"
+      ],
+      "fixture_before_candidate": true,
+      "forbidden_axiom_parser_control_rejected": true,
+      "logs": {
+        "logs/candidate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/closure-extractor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/exact-type-axioms-Divides.log": "20d5863f1a540769048c5cdaaa9612cc469d78b00988bd71c47aaaf745484278",
+        "logs/exact-type-axioms-Nonzero.log": "aa19c2221f9f155bbd130a921e3a99e0e5eb1de5405d88ae073af191798ec350",
+        "logs/four-channel-closure.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/frozen-expected.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "logs/negative-exact-type.log": "8901bd7c4235523e078901d629ccebd3823f707cef81f7894d8bdddacb9ea655"
+      },
+      "negative_exact_type_rejected": true,
+      "objects": {
+        "Step4Closure.olean": "6675cb29e6888eeea808e248489ef19bde8b7d360567c29d47323c8e688bcb7b",
+        "Step4PR333Expected/M55ClearingArithmeticExpected.olean": "1632a49104fd8779c3e73b55e1b2d17dda25024a90520fe1931755c7412175eb",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ClearingArithmetic.olean": "79ee8be6a817e78d9ce9142d35593f8503f248701b2479e7a69feb70e0f7d545"
+      },
+      "pass": "repeat",
+      "preexisting_project_objects": 0,
+      "roots": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "expected": "Step4PR333Expected.M55ClearingArithmetic.Nonzero",
+          "rigid_exact_type_passed": true,
+          "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_clearing_product_ne_zero"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "expected": "Step4PR333Expected.M55ClearingArithmetic.Divides",
+          "rigid_exact_type_passed": true,
+          "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m55_step_product_dvd"
+        }
+      ]
+    }
+  ],
+  "canonical_admission": false,
+  "closure_audits": 2,
+  "commit": "c8b7a08c8320fda12c91a262bd2f1590dd147f8e",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "exact_type_checks": 4,
+  "fixture_blob": "4b8c3cade4b388e44e5fea71bd96d1d994ddc963",
+  "fixture_freeze": "13be9218945a27c878ad46d288a9e788db0885f7",
+  "fixture_sha256": "329f0c0d8bd37435263e036a8456edb2c7ce17a344d6997482017521995d4a89",
+  "fresh_builds": 2,
+  "full_m55_context_qualified": false,
+  "init_object_sha256": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "mathlib_imported": false,
+  "original_eleven_units_promoted": 0,
+  "original_helper_sha256": {
+    "verification/step4-pr333/Step4Closure.lean": "fbd22f2bf1ba2296071e85705846e1b64c07622125b296ea14513b5e605b0e23",
+    "verification/step4-pr333/closure_successor.py": "de9831ea66c96485b39fbeaefe3709780d0812b0de689af8a9683bc97bdddd1a",
+    "verification/step4-pr333/intake_gate.py": "ccd05b971a4935fbd8ffc276bdf5c401d3f51e34a501d483217430c262730846",
+    "verification/step4-pr333/intake_successor.py": "4b705ce394b0dd55040bd6f0bd87799ab9ca5cd4862ad019e3a3bb4ad1f77fd6",
+    "verification/step4-pr333/m36_policy.py": "d7a775691fba87456e392f0af8e1864cb93036f786f081df0d43207436adf9dd",
+    "verification/step4-pr333/m37_policy.py": "1dc421e680e5a723946abb851368f235df28f6c7b2138a74bb6b0d87691304e9",
+    "verification/step4-pr333/replay_successor.py": "e877bc1697d0fcc2cfc00fbed73ac98c924afabf4e49c4afcdd53cd26e220949"
+  },
+  "profile": {
+    "arithmetic": [
+      "--tstack=400000",
+      "-DmaxHeartbeats=4000000"
+    ],
+    "lakefile_sha256": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
+    "package": [
+      "--tstack=400000",
+      "-DmaxHeartbeats=800000"
+    ]
+  },
+  "proof_scope": "Two general natural-number clearing lemmas, not the actual Data wrapper",
+  "root_count": 2,
+  "runner_sha256": "6f4415e60f0714aba4ddd546a9221c1eb2a82c4dc51ce17961186072962f8523",
+  "scientific_admission": false,
+  "scope": "M55 finite clearing arithmetic only",
+  "source_blob": "249e93938c9c04c7777fad23e0958d32100beb77",
+  "source_sha256": "6af32952305a2490ce84d0126399b077d394d38c16aded86a520fb5937768d91",
+  "status": "TWO_FRESH_STOCK_TYPE_AXIOM_CLOSURE_PASSES",
+  "supplier_qualification": false,
+  "tree": "08096815180dc973b8eef41116eea08036f3bd7e"
+}

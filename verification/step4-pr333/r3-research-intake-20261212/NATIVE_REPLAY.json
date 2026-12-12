@@ -1,0 +1,57 @@
+{
+  "schema": "STEP4_R3_20261212_NARROW_NATIVE_REPLAY_V1",
+  "dependency_checkout": "0ef9bda1fd0ea8c3793f1f35e28b36e6dab517ee",
+  "dependency_tree": "cfb923a8022f8e431847b40680c3d144db2b9b97",
+  "lean": "leanprover/lean4:v4.33.0-rc2",
+  "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "lean_release_archive_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+  "status": "PASS_NARROW_NATIVE_REPLAY",
+  "s5": {
+    "source_sha256": {
+      "Zeta23/Step4Compression/Common/Definitions.lean": "8c0005c59068b4bc82ecfb1bb2a4dda8807eb4c1c60828cfb3ba5fdf2b3640d9",
+      "Zeta23/Defs.lean": "216b34de76394522aea610c57d342f3dfe8aa1c3d9d6b2ec11509de92f1c6bb0",
+      "Zeta23/Hypotheses.lean": "b64911caaf69328e0ca4fced1fd1f80fdca02d57bce390db34843b9849ccb4e2",
+      "Zeta23/Defs/Counting.lean": "0d403d6d4d3f4cdfa370b374376dede2d56fa79e1b0146d48ce8c4321496ee0d",
+      "Zeta23/Statement.lean": "3458af8531decf948319517543f731dcdc2c5a7de47e9339f9a443530e60d205",
+      "Zeta23/Statement/Seam.lean": "d16cbfbbfff2cfe3d4df0425957ae20fd1828d8faf39e70f11a2acd85b45c7e3",
+      "Zeta23/ZetaReflect.lean": "a26102a11755034d1a84c7e76cc7c827924e6c2962fcf91dab754041153b435e",
+      "Zeta23/Statement/SeamClosed.lean": "b2b03190fb3cf4520d273f8bdb9fc7a89939381c8aaff360e5845108b4d8b88d",
+      "Zeta23/Statement/DisplacementBasics.lean": "9d14b1ec6ae49cbdebb3f7266244805d454ec7f3b75f1cb878dd1b365a5ab8ee",
+      "Zeta23/OPICATerminal/DisplacementCore.lean": "590038de4828d9d709138bc0c29b4acd6098817ee9b4f888cf53da5c6487a712",
+      "Zeta23/Step4Compression/Native/S5/Targets.lean": "f190b7b6dc8847422d5c5782f94dc48e5778ded31e73641f26ec18b2b303705d",
+      "Zeta23/Step4Compression/Native/S5Prefix/Targets.lean": "3d98917dd3c2f1f2907aabcf5d3d4a5c1d6d005e4291f6c860a6b14069b79058",
+      "Zeta23/Step4Compression/Native/S5Prefix/MertensBound.lean": "06300a5315ece06d61074eab986faffe38cfebeb16c6ecd05fba97384ee7d1fa",
+      "Zeta23/Step4Compression/Native/S5Prefix/Obstruction/Finite.lean": "a447d8f661f78a0414cdd1742221fbd29bacaa190f731e88235a3f87417a98e6",
+      "Zeta23/Step4Compression/Native/S5Prefix/Obstruction/LowerRate.lean": "466d0e6eae719d477ebcaf6af6964b75ce257ea9ce756b4580d6af96c05289cb",
+      "Zeta23/Step4Compression/Native/S5Prefix/Obstruction/Excursion.lean": "97e182c00ce83d2d4dae05b8c3d389e19cfff0e250155cc7f1ae99e43afe2e60",
+      "Zeta23/Step4Compression/Native/S5Prefix/Obstruction/Pinned.lean": "fdb8fa8c5912fe431fa86892df4216dadd7b78b663d9469b3a33572daaecd9f2",
+      "Zeta23/Step4Compression/Native/S5Prefix/Obstruction/Abel.lean": "1aa7c4fcbfb62b3b05118ed00fd45d678fa0db120eb9f6e8cb1cf6a6fdb13ce6",
+      "Zeta23/Step4Compression/Native/S5/SamplingDefinitions.lean": "bf9b024bf79a86b26af0f62ea59c7489af995ad69fbcd2d443f004afa672d30c",
+      "Zeta23/Step4Compression/Native/S5/QuotientL1.lean": "21fb0fc07e3ad1715c39566f47a642aa0cacb5c6c43253adf56c7af518311edd",
+      "Zeta23/Step4Compression/Native/S5/SignedWindow.lean": "c5fdda8a3801b2f0977f2e40ddb22fca84aaee562c44673f5f389ec3cdd8c79b",
+      "Zeta23/Step4Compression/Native/S5Prefix/QuadObstruction.lean": "b366565102d97a9a57651f8d43f18faad9d2204117250452ae6315ca33db6d21"
+    },
+    "mathlib_environment": "Pinned cached Mathlib modules with an import-only local umbrella. All checked project modules compiled from their exact source bytes.",
+    "mathlib_umbrella_sha256": "2e6abee75944fb9d77ad6e0b905c148038752d630cf9ac272a30698ceac7474a",
+    "authenticated_mathlib_cache_archives": 3567,
+    "audit_source_sha256": "69b6a8e3856737f03e57260cf45a54e58b0d1c36f0f72362ed1eac6ba8111a33",
+    "audit_log_sha256": "ff14679ce43106f424aeb5b47856c330e617793bca4911ad6d0255e4b00be4f6",
+    "standard_axiom_checks": 13,
+    "analytic_fixed_test_and_retained_saving": "OPEN"
+  },
+  "m48": {
+    "source": "Zeta23/Step4Compression/Common/SelectedBlockDeterminant.lean",
+    "source_sha256": "247e9344acfcb62b8d15c5b32f6cdbca8e83674df75b8fbb19153f6102cb075e",
+    "consumer_source_sha256": "d4a0aadf1c3690d3c0f962c71559b3ac9ff97e67810ab8298eb8d7d8c9c32934",
+    "audit_log_sha256": "09fbbdab354c890bc84e733a87610cbca0409b7fa970bd9b4c883d2be149c6f8",
+    "standard_axiom_checks": 2,
+    "actual_product_certificate": "OPEN"
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_project_qualification": "PENDING",
+  "proof_acceptance": false
+}

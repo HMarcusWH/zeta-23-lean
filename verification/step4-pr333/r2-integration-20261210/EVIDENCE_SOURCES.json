@@ -1,0 +1,402 @@
+{
+  "catalog_date": "2026-12-10",
+  "composed_head_qualification": "NOT_EVALUATED",
+  "independent_supplier_admitted": false,
+  "interpretation": "Historical evidence retains its original source. Checksums and archive CRCs authenticate bytes, not mathematical acceptance. New execution receipts remain outside the governed source tree. No donor acceptance is transferred to the composed head.",
+  "lanes": [
+    {
+      "archive_status": "PRESERVED_EXTERNAL_ARCHIVE",
+      "artifacts": [
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 3181,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "108pxI1etvySLxx834zf3jpp2xE8AIQz-",
+          "file_name": "R2_S3_2026-12-09.patch",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "9c6c26c5296ac1475525ce8bee40f9531ecec662a0e1437f9cb93f61b9ae6586",
+          "url": "https://drive.google.com/file/d/108pxI1etvySLxx834zf3jpp2xE8AIQz-/view?usp=drivesdk"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 6015,
+          "file_name": "R2_S3_2026-12-09_delivery_receipt.json",
+          "sha256": "29130605a3c3486c6a90c4564d1457d9524dac1fd1da50c5f44d47014243f0df"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 1439261,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1TMM7OTC_mEg6fRuFWg1LRDuViADVxnG-",
+          "file_name": "R2_S3_2026-12-09_evidence.zip",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "75193a9f5b296161934422e328512861d4851a1d0b981d7b7b1e2966631b4d96",
+          "url": "https://drive.google.com/file/d/1TMM7OTC_mEg6fRuFWg1LRDuViADVxnG-/view?usp=drivesdk",
+          "zip_crc": "PASS",
+          "zip_entries": 123
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 39871,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1FQ8xsvvDl_vanjlfB-hQYtM1D1JcOpVE",
+          "file_name": "R2_S3_2026-12-09_handback.md",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "d829647d18c7b2cada77bd4962abeef2fa022186d8dc2a5d8ca68f2bda89e39c",
+          "url": "https://docs.google.com/document/d/1FQ8xsvvDl_vanjlfB-hQYtM1D1JcOpVE/edit?usp=drivesdk&ouid=105003904372857237992&rtpof=true&sd=true"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 45635,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1cY8eYPxJlPXdu2PgGzd9ylsaWwL1SPNn",
+          "file_name": "R2_S3_2026-12-09_manifest.json",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "2baf2af214909237b82a2d4c75018cae783061d3d5b8b6e56547031b00e68ec6",
+          "url": "https://drive.google.com/file/d/1cY8eYPxJlPXdu2PgGzd9ylsaWwL1SPNn/view?usp=drivesdk"
+        }
+      ],
+      "handback_url": "https://drive.google.com/file/d/1FQ8xsvvDl_vanjlfB-hQYtM1D1JcOpVE/view",
+      "lane": "R2-01",
+      "proof_acceptance_transferred": false,
+      "source_commit": "b3ecadd1e20fe65a4b166869eae2575611ef01a9",
+      "source_tree": "042c4c4de5ac3bd58918096221085b64458e0dcb"
+    },
+    {
+      "archive_status": "PRESERVED_EXTERNAL_ARCHIVE",
+      "artifacts": [
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 66303,
+          "file_name": "R2_02_B051_B052.patch",
+          "sha256": "e7299bd40831326c0d6d800cd5f1942909be6bfaabb2e831c9989db191e2fee2"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 945708,
+          "file_name": "R2_02_B051_B052_evidence.zip",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "66b3a57d0499b32b62a5ae87bd0553b526bfeb6dcdaa926f1b344ef1f2ab4e42",
+          "zip_crc": "PASS",
+          "zip_entries": 39
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 27321,
+          "file_name": "R2_02_B051_B052_handback.md",
+          "sha256": "b00938e3c8f93115e51b453748fa13d52115ca803bd3a2e169decb9d62c09053",
+          "url": "https://drive.google.com/file/d/1nWW9dPVL3KohC6pcCFGhwu7QOPrLCNnd/view"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 21254,
+          "file_name": "R2_02_B051_B052_manifest.json",
+          "sha256": "c29082b416917b9f6fec347483457407603da93f7fdaed8cea68d6083d95877f"
+        }
+      ],
+      "handback_url": "https://drive.google.com/file/d/1nWW9dPVL3KohC6pcCFGhwu7QOPrLCNnd/view",
+      "lane": "R2-02",
+      "proof_acceptance_transferred": false,
+      "source_commit": "2103ea9f22b455a2950ddaef22398a0066af734f",
+      "source_tree": "15aa77d5f7b19f091d2d6debf53455e126631748"
+    },
+    {
+      "archive_status": "PRESERVED_EXTERNAL_ARCHIVE",
+      "artifacts": [
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 2279782,
+          "file_name": "R2_S34plus_evidence_2026-12-09.zip",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "0e062731690357ef4b524f1d453783d0014bf7adad21406d712ddf5075cb1347",
+          "zip_crc": "PASS",
+          "zip_entries": 147
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 24276,
+          "file_name": "R2_S34plus_handback_2026-12-09.md",
+          "sha256": "70a7767cd7a1d076688485f588cf2f316b12859434bb94df69c1d274953a2071",
+          "url": "https://drive.google.com/file/d/1QUwraVg2Bm2tgGN75PrQqmew65qF_CiD/view"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 86537,
+          "file_name": "R2_S34plus_manifest_2026-12-09.json",
+          "sha256": "4ff25d171474cda42e2c543825a77bb0ed41e99418481d55544c38fe56bff047"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 83956,
+          "file_name": "R2_S34plus_source_2026-12-09.patch",
+          "sha256": "3c793ca29171839d5182f5c19b4bcaa2dd8cb8d7e8020abcc0e1cb4ec8c95738"
+        }
+      ],
+      "handback_url": "https://drive.google.com/file/d/1QUwraVg2Bm2tgGN75PrQqmew65qF_CiD/view",
+      "lane": "R2-03",
+      "proof_acceptance_transferred": false,
+      "source_commit": "74d3b799f15f339cff337794e9a50b1a0dbc80e0",
+      "source_tree": "3576de57db377186df61840e4f623ed3d041b1fe"
+    },
+    {
+      "archive_status": "NATIVE_HANDBACK_WITH_PATCH_AND_MANIFEST_APPENDICES; STANDALONE_RAW_LOG_ARCHIVE_NOT_DELIVERED",
+      "artifacts": [],
+      "handback_url": "https://docs.google.com/document/d/1NABoXyqLqvNSxkvpgD1FHYzOo04_u_Xdkxq5y9r368g/edit",
+      "lane": "R2-04",
+      "note": "The native handback contains the complete report, source patch and manifest. No standalone evidence ZIP is claimed. The exact three source postimages are independently bound by INPUTS.json.",
+      "proof_acceptance_transferred": false,
+      "source_commit": "ff60096024524d4025421bf0d8e4e92deddb4214",
+      "source_tree": "e6b4d9692118165eebc494e97d605d2759ee774b"
+    },
+    {
+      "archive_status": "PRESERVED_EXTERNAL_ARCHIVE",
+      "artifacts": [
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 81253,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1QdYkkJjSD3JuiZjTJQWGSk-C4yCnd5Yg",
+          "file_name": "R2_S34plus_S_2026-12-09.patch",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "f0c355006222d24822b259c25e74ccf8d7d2a9e29563938b62c3fbb0fa713272",
+          "url": "https://drive.google.com/file/d/1QdYkkJjSD3JuiZjTJQWGSk-C4yCnd5Yg/view?usp=drivesdk"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 6947,
+          "file_name": "R2_S34plus_S_delivery_receipt.json",
+          "sha256": "b0ab53a35504a3c2429ad9d126f9b2caa8c137f67ef5df346cc4651386042c17"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 1456870,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1P8dR4OTOgSpm2Qba4CzUphDi44-ohXFR",
+          "file_name": "R2_S34plus_S_evidence_2026-12-09.zip",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "f4b3106fb384c3a38792d3cb8307379cbad38c12c39ca864e8e41e963e633587",
+          "url": "https://drive.google.com/file/d/1P8dR4OTOgSpm2Qba4CzUphDi44-ohXFR/view?usp=drivesdk",
+          "zip_crc": "PASS",
+          "zip_entries": 60
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 25655,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1rEpc3vtRxn7ecAExY0zL0FV3zmjjEnUQ",
+          "file_name": "R2_S34plus_S_handback_2026-12-09.md",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "fc0be1ac5b676ab7e5ffc8d0071081957c03b148e9eedc40c30b46fedb09bf0e",
+          "url": "https://docs.google.com/document/d/1rEpc3vtRxn7ecAExY0zL0FV3zmjjEnUQ/edit?usp=drivesdk&ouid=105003904372857237992&rtpof=true&sd=true"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 228748,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1KDio4oKhZbI8zzW2ToOzRX7GGVEYLAHf",
+          "file_name": "R2_S34plus_S_manifest.json",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "261a4310bbdbe7c36ac63fd62bcdd3b08e1c1904cacfef98612b046dac1ceebb",
+          "url": "https://drive.google.com/file/d/1KDio4oKhZbI8zzW2ToOzRX7GGVEYLAHf/view?usp=drivesdk"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 30459,
+          "file_name": "R2_S34plus_S_original_history.bundle",
+          "sha256": "1a8dd6b8a412494f452087ecf48a0e7edacffd031b5015052da1cb630e80d784"
+        }
+      ],
+      "handback_url": "https://drive.google.com/file/d/1rEpc3vtRxn7ecAExY0zL0FV3zmjjEnUQ/view",
+      "lane": "R2-05",
+      "proof_acceptance_transferred": false,
+      "source_commit": "b18b3f36621c408fad0c6c5c50f64047c75487a2",
+      "source_tree": "ef502c378423a907d0a638223e3974e0697a4ec0"
+    },
+    {
+      "archive_status": "PRESERVED_PINNED_GITHUB_DELIVERY; NO_DRIVE_DELIVERY_CLAIMED",
+      "artifacts": [
+        {
+          "authentication": "PINNED_GITHUB_CONTENTS_LIST_AND_PUBLISHED_SHA256SUMS_READ_2026_12_10",
+          "bytes": 36023,
+          "file_name": "R2_S1-N2_2026-12-09.patch",
+          "git_blob": "cd2ad6312538aa193c64e6bf2e5230302147ffcb",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "371f39966e4fd47feb5844fde8742e61ad7f119eb265d51d66fc7eda67c4a8da",
+          "url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_2026-12-09.patch"
+        },
+        {
+          "authentication": "PINNED_GITHUB_CONTENTS_LIST_AND_PUBLISHED_SHA256SUMS_READ_2026_12_10",
+          "bytes": 476,
+          "file_name": "R2_S1-N2_SHA256SUMS.txt",
+          "git_blob": "585bf933756ecd9e460f40720bf6636142bc6f50",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_SHA256SUMS.txt"
+        },
+        {
+          "authentication": "PINNED_GITHUB_CONTENTS_LIST_AND_PUBLISHED_SHA256SUMS_READ_2026_12_10",
+          "bytes": 17265,
+          "file_name": "R2_S1-N2_archive_integrity.json",
+          "git_blob": "6ec17b8775f694bfddfb573f94383d4359c84649",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "e7ddc8044254115c85f4ad0b758caa995720227ff4690ee25cc8f12a385e683b",
+          "url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_archive_integrity.json"
+        },
+        {
+          "authentication": "PINNED_GITHUB_CONTENTS_LIST_AND_PUBLISHED_SHA256SUMS_READ_2026_12_10",
+          "bytes": 471321,
+          "file_name": "R2_S1-N2_evidence_2026-12-09.zip",
+          "git_blob": "432b6a9903e6a5ecefc8348f51076d7feff285a0",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "1ce624188eb637fe756e0fccc7a22ed8d42ba8b10084231fb4b090f51168e6a2",
+          "url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_evidence_2026-12-09.zip"
+        },
+        {
+          "authentication": "PINNED_GITHUB_CONTENTS_LIST_AND_PUBLISHED_SHA256SUMS_READ_2026_12_10",
+          "bytes": 38816,
+          "file_name": "R2_S1-N2_handback_2026-12-09.md",
+          "git_blob": "e97638ddbb5208288564b33087c3b14171e13869",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "09f799d0fa6e8c260cc98e20caf951e179132209c10b4df20e8e4278eceaa10c",
+          "url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_handback_2026-12-09.md"
+        },
+        {
+          "authentication": "PINNED_GITHUB_CONTENTS_LIST_AND_PUBLISHED_SHA256SUMS_READ_2026_12_10",
+          "bytes": 78020,
+          "file_name": "R2_S1-N2_manifest.json",
+          "git_blob": "df4ac24267bd7367bcd507d416722d5caf2c32b7",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "sha256": "af6deaf3747441f9b5c8fe113c1ede46e0f0729f412a4fcd599d6531187ff420",
+          "url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_manifest.json"
+        }
+      ],
+      "delivery_commit": "3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace",
+      "handback_url": "https://github.com/HMarcusWH/zeta-23-lean/blob/3c54ddbeb4c1ebbd5e9a6ad8e127f3a0eeaa1ace/verification/step4-pr333/r2-s1-n2-20261209/delivery/R2_S1-N2_handback_2026-12-09.md",
+      "lane": "R2-06",
+      "proof_acceptance_transferred": false,
+      "source_commit": "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+      "source_tree": "971b9d23a08d83ec7bfea309935bb13f813f3766"
+    },
+    {
+      "archive_status": "PRESERVED_EXTERNAL_ARCHIVE",
+      "artifacts": [
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 29017,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1Bsq2Ie4AX_JTZiU_DegvkEnw4E-SDMYg",
+          "file_name": "R2_S2_2026-12-09.patch",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "2aa88f3e7cf8339a635e2f2957338fc9c6231bcb4247ab843575f44c45349eb2",
+          "url": "https://drive.google.com/file/d/1Bsq2Ie4AX_JTZiU_DegvkEnw4E-SDMYg/view?usp=drivesdk"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 7796,
+          "file_name": "R2_S2_delivery_receipt.json",
+          "sha256": "6c13ed9438cc5eff9619bef83f684667d31b753c0434e22a0d9eb14b364bcbe5"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 1053746,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1A1_2ndgkPDX9XN2El_u3MlXj67VajcQK",
+          "file_name": "R2_S2_evidence_2026-12-09.zip",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "81627a7f80883d72d5b2b3c2011573b3ed097224c9c57331a8400522db4f8066",
+          "url": "https://drive.google.com/file/d/1A1_2ndgkPDX9XN2El_u3MlXj67VajcQK/view?usp=drivesdk",
+          "zip_crc": "PASS",
+          "zip_entries": 94
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 25630,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "18__7SaUPcmxYPnf74Gl_bYkbUeXAQPMG",
+          "file_name": "R2_S2_handback_2026-12-09.md",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "8b4ca5ae14bbc492c8050e57cef05af1822a637f58545b1f723e022483ce25eb",
+          "url": "https://docs.google.com/document/d/18__7SaUPcmxYPnf74Gl_bYkbUeXAQPMG/edit?usp=drivesdk&ouid=105003904372857237992&rtpof=true&sd=true"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 37787,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1KmAqtFvVGjyceplBYFVDT65z59AVfGLN",
+          "file_name": "R2_S2_manifest.json",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "30ddb8b2a3c55c097ceabe9f76f9cd51cddcd53c4a911f0fccbe6c264ad1e86a",
+          "url": "https://drive.google.com/file/d/1KmAqtFvVGjyceplBYFVDT65z59AVfGLN/view?usp=drivesdk"
+        }
+      ],
+      "handback_url": "https://drive.google.com/file/d/18__7SaUPcmxYPnf74Gl_bYkbUeXAQPMG/view",
+      "lane": "R2-07",
+      "proof_acceptance_transferred": false,
+      "source_commit": "f0139079794441e5a5df73794e0dde5a50ae238b",
+      "source_tree": "8567d3b89659c7211de28eec95efde6738747c7a"
+    },
+    {
+      "archive_status": "PRESERVED_EXTERNAL_ARCHIVE",
+      "artifacts": [
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 8395,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1ETaNonWR7Axe4OzIilkWPgmJTSBPIc5j",
+          "file_name": "R2_GWIN_2026-12-09.patch",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "014bb4adcedd0b4019fc49603b1a68645872b0a1c2ac5df082fc7ddaa1e321a0",
+          "url": "https://drive.google.com/file/d/1ETaNonWR7Axe4OzIilkWPgmJTSBPIc5j/view?usp=drivesdk"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 3879,
+          "file_name": "R2_GWIN_delivery_receipt.json",
+          "sha256": "12b32af32fcdf05f88ae8f999e57e59ca6506ffca6b01fab5558228d7cc20722"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 7488204,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1j7q8qT3LPChr9cZuRHSvH0FChLI3jDlZ",
+          "file_name": "R2_GWIN_evidence_2026-12-09.zip",
+          "proof_replay": "NOT_PERFORMED_BY_CATALOG_BUILD",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "a1e91a97263872e456331996c03fe1dc5930544192b8297d6590bb72a1bb338a",
+          "url": "https://drive.google.com/file/d/1j7q8qT3LPChr9cZuRHSvH0FChLI3jDlZ/view?usp=drivesdk",
+          "zip_crc": "PASS",
+          "zip_entries": 298
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 25434,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1UoFTRZo6Yyv0ooCku8wWhEkDzEE4XRkX",
+          "file_name": "R2_GWIN_handback_2026-12-09.md",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "d7fb747506aad3c870fd2d84dbcf77c053e372fbffa3c313f61ca619c33c4420",
+          "url": "https://docs.google.com/document/d/1UoFTRZo6Yyv0ooCku8wWhEkDzEE4XRkX/edit?usp=drivesdk&ouid=105003904372857237992&rtpof=true&sd=true"
+        },
+        {
+          "authentication": "LOCAL_BYTES_REHASHED_2026_12_10",
+          "bytes": 67567,
+          "donor_receipt_sha256_match": true,
+          "drive_file_id": "1BfEWHEuleSX_ansbv94unrB2eRbo6Saj",
+          "file_name": "R2_GWIN_manifest.json",
+          "remote_check": "IDENTITY_FROM_DONOR_DELIVERY_RECEIPT; NOT_REQUERIED_BY_CATALOG_BUILD",
+          "sha256": "8827f9c29c74b0a99e7608f5ab12242939bfde0ad22f6e0904a898d2fd70fb2c",
+          "url": "https://drive.google.com/file/d/1BfEWHEuleSX_ansbv94unrB2eRbo6Saj/view?usp=drivesdk"
+        }
+      ],
+      "handback_url": "https://drive.google.com/file/d/1UoFTRZo6Yyv0ooCku8wWhEkDzEE4XRkX/view",
+      "lane": "R2-08",
+      "proof_acceptance_transferred": false,
+      "source_commit": "4e630d40a2e04853333edddf08c04ae3e0e036f3",
+      "source_tree": "e79950a64c7b47c46bdcbd3412a57e399dde4bc2"
+    }
+  ],
+  "proof_acceptance": false,
+  "schema": "PR333_R2_EVIDENCE_SOURCES_V1"
+}

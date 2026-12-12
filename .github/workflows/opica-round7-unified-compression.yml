@@ -1017,6 +1017,7 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         target: [weighted-upper, generalized-upper, shared-supplier, literal-transfer, regional, arithmetic-upper-interface, direct-weighted-confinement, growth-invariant, historical-cofinal-energy, regional-envelope, fixed-twist-cofinal, generic-envelope, principal-upper, weighted-upper-at, prime-error-upper, star-lower, star-upper, short-covolume, long-covolume, height-per-row, polar-window, one-sided-criterion, r001-bounded-profile, r002-transverse, r003-native-floor, path-b-window, path-c-descent, round6-native-transfer, r001-growth, path-b-damping, native-literal-subpower, native-weighted-cut, proof-iv, path-d-schur, round6-growing-energy, r002-bulk-bridge]
     steps:
@@ -2029,7 +2030,7 @@ jobs:
           lint: false
           use-github-cache: false
           use-mathlib-cache: true
-      - name: Run the frozen cold/warm measurement partition
+      - name: Preflight the frozen cold/warm measurement partition
         run: |
           set -euo pipefail
           if ! test -x /usr/bin/bwrap || ! test -x /usr/bin/prlimit; then
@@ -2040,6 +2041,13 @@ jobs:
           export PATH="$(cd "$stage" && lean --print-prefix)/bin:$PATH"
           export COMPARATOR_BWRAP=/usr/bin/bwrap
           (cd "$stage"; bash "$RUNNER_TEMP/strict-r7-checkout/verification/opica-native-terminal/checker-preflight.sh" "$RUNNER_TEMP/r7-checker")
+      - name: Measure benchmark without runner setup or checker preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/native_epoch"
+          export PATH="$(cd "$stage" && lean --print-prefix)/bin:$PATH"
+          export COMPARATOR_BWRAP=/usr/bin/bwrap
           python -B -m research.RHRC.integration.opica_round7_minimum_sufficient.benchmark "$RUNNER_TEMP/native_epoch" "$RUNNER_TEMP/result" "$RUNNER_TEMP/msm-shared" "$RUNNER_TEMP/msm-output" ${{ matrix.index }} --system ${{ matrix.system }} --rep ${{ matrix.rep }}
           python -B -m research.RHRC.integration.opica_round7_unified_compression.stage_overlay verify "$stage" "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

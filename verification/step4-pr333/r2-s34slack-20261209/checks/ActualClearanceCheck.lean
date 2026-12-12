@@ -1,0 +1,26 @@
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClearanceObstruction
+import ActualClearanceExpected
+import ActualPivotDensityExpected
+
+open Zeta23Arithmetic.Research.Step4Compression.S34Slack
+
+example : R2S34SlackActualClearanceExpected.ScaledLower := served_clearance_scaled_lower
+example : R2S34SlackActualClearanceExpected.FinitePowerObstruction := served_clearance_over_power_allowance
+example : R2S34SlackActualClearanceExpected.EventualPowerObstruction :=
+  eventual_served_clearance_over_power_allowance
+example : R2S34SlackActualClearanceExpected.RebasedUniformPriceObstruction :=
+  eventual_rebased_uniform_logprice_over_power_allowance
+example : R2S34SlackActualClearanceExpected.NoNonnegativeAllocation :=
+  eventual_no_nonnegative_uniform_price_allocation
+example : R2S34SlackActualPivotDensityExpected.ScaleAbsorption := served_clearance_scale_absorption
+example : R2S34SlackActualPivotDensityExpected.FinitePivotBudget := served_uniform_pivot_budget_bound
+example : R2S34SlackActualPivotDensityExpected.ActualPowerPivotDensity := served_uniform_pivot_density_at_scale
+
+#print axioms served_clearance_scaled_lower
+#print axioms served_clearance_over_power_allowance
+#print axioms eventual_served_clearance_over_power_allowance
+#print axioms eventual_rebased_uniform_logprice_over_power_allowance
+#print axioms eventual_no_nonnegative_uniform_price_allocation
+#print axioms served_clearance_scale_absorption
+#print axioms served_uniform_pivot_budget_bound
+#print axioms served_uniform_pivot_density_at_scale

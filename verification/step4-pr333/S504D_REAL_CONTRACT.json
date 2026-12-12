@@ -1,0 +1,26 @@
+{
+  "schema": "STEP4_CONTRACT_SUCCESSOR_V1",
+  "claim": "RH_OPEN",
+  "contract_version": "S5.04d::fixed-j-subpower@v2-real",
+  "unit_id": "S5.04d::fixed-j-subpower",
+  "owner": "s5",
+  "root": "Zeta23.Step4Compression.Native.S5.rh_iff_local_quotient_cofinal_subpower_real",
+  "expected": "Step4PR333Expected.LocalPrimitiveReal.S504dReal",
+  "expected_file": "LocalPrimitiveRealExpected",
+  "expected_parent": "d997117612f736002f55e243b0dfedec5313d9ec",
+  "expected_freeze": "d6a408be396ec8fad5e74812c747f083576392f8",
+  "expected_blob": "c943a3b0ce04bd0ee4863711b87785b1503ba39e",
+  "source_blobs": {
+    "Zeta23/Step4Compression/Native/S5/LocalConditional.lean": "ff1e4092961e205481b1352c5ec1d3f34bccca4f"
+  },
+  "legacy": {
+    "status": "BLOCKED_NATURAL_EXPONENT",
+    "root": "Zeta23.Step4Compression.Native.S5.rh_iff_local_quotient_cofinal_subpower",
+    "expected": "Step4PR333Expected.LocalPrimitive.S504d",
+    "expected_file": "LocalPrimitiveExpected",
+    "expected_source": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+    "expected_blob": "c638c7fe1a38f4e587d99d861d03ca130d27c8bc",
+    "planned_file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
+    "reason": "The frozen exponent elaborates to Nat. The local exact log rate and the half-displacement bound already imply cofinal bounds for all positive natural powers. The real-exponent condition requires bounds for arbitrarily small positive powers."
+  }
+}

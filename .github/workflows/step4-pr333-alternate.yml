@@ -1,0 +1,122 @@
+name: Step 4 alternate kernel replay
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [research/step4-pr333-integration-20261203]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-alternate-${{ github.event_name == 'push' && github.ref || github.event.pull_request.head.sha }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+env:
+  STEP4_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+  STEP4_REPLAY_PURPOSE: independent-repeat
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  alternate:
+    if: >-
+      github.repository == 'HMarcusWH/zeta-23-lean' &&
+      ((github.event_name == 'pull_request' && github.event.pull_request.number == 333 &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.head.ref == 'research/step4-closure-routes-20261201') ||
+       (github.event_name == 'push' &&
+        github.ref == 'refs/heads/research/step4-pr333-integration-20261203'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - unit: GWIN.02
+            epoch: compact
+            scope: gwin02-root-qualification
+            runner: ubuntu-22.04
+            script: qualify_gwin02_compact.sh
+          - unit: S34S.01
+            epoch: generic
+            scope: s34slack-root-qualification
+            runner: ubuntu-24.04
+            script: qualify_s34slack_host.sh
+    name: Alternate kernel / ${{ matrix.unit }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 360
+    env:
+      STEP4_REPLAY_EPOCH: ${{ matrix.epoch }}
+      STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
+      STEP4_ALTERNATE_SCRIPT: ${{ matrix.script }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.STEP4_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Configure the pinned compact execution
+        if: matrix.epoch == 'compact'
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'LEAN_ABORT_ON_PANIC=1' 'LEAN_NUM_THREADS=2' 'LAKE_ARTIFACT_CACHE=false' \
+            'MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4' >> "$GITHUB_ENV"
+      - name: Authenticate the sealed source and its frozen roots
+        run: bash "verification/step4-pr333/$STEP4_ALTERNATE_SCRIPT" prepare "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify and recover the pinned Mathlib import
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1 || tail -30 "$receipt/mathlib-cache-$attempt.log"
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1
+      - name: Challenge the pinned stock checker
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 -B "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Check the rigid type, stock axioms, and compiler dependency closure
+        run: python3 -B verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Install the real sandbox
+        if: matrix.epoch == 'compact'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+      - name: Check the same proof with the pinned alternate kernel
+        run: bash "verification/step4-pr333/$STEP4_ALTERNATE_SCRIPT" alternate "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Preserve the exact-head receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-alternate-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,573 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "allowed_project_modules": [
+    "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+    "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower"
+  ],
+  "archive": {
+    "checksum_location": "delivery_receipt",
+    "filename": "R3_GWIN_evidence_2026-12-10.zip",
+    "member_index": "EVIDENCE_INDEX.json"
+  },
+  "assignment": "R3-08 GWIN",
+  "claim_flags": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ],
+  "concurrent_variant": {
+    "accounting": {
+      "distinct_mathematical_contributions_across_variants": 1,
+      "local_root_declarations": 4,
+      "original_gwin_units": 7,
+      "original_units": 186,
+      "original_units_discharged": 0,
+      "r2_absorption_roots_recounted": false,
+      "remote_root_declarations": 3
+    },
+    "actions": {
+      "frozen_fixtures_changed": false,
+      "git_refs_changed": false,
+      "publication_attempted": false,
+      "read_only_github": true,
+      "repository_source_changed": false
+    },
+    "base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "comparison": "SEMANTIC_DUPLICATE_SOURCE_REVIEW_ONLY",
+    "correspondence": [
+      {
+        "local": [
+          "residue_psi_sub_theta_eq_sum_nonprime"
+        ],
+        "relationship": "Equivalent after unfolding and conjunction commutation; all q,a,x.",
+        "remote": [
+          "progression_primePower_gap_eq"
+        ]
+      },
+      {
+        "local": [
+          "residue_psi_sub_theta_nonneg",
+          "residue_psi_sub_theta_le"
+        ],
+        "relationship": "Same nonnegative upper bound on x>=1; local nonneg separately covers all x.",
+        "remote": [
+          "progression_primePower_gap_bounds"
+        ]
+      },
+      {
+        "local": [
+          "residue_prime_power_absorption"
+        ],
+        "relationship": "Same VK rate and c/x/q/a binder order after unfolding and conjunction commutation.",
+        "remote": [
+          "progression_primePower_gap_vk"
+        ]
+      }
+    ],
+    "differences": [
+      "Different module, definition, theorem and fixture names.",
+      "Theta and nonprime indicators reverse conjunction operand order.",
+      "Four separate local declarations versus three remote declarations with bounds packed in conjunction.",
+      "Local standalone nonnegativity is for all real x; remote combined bounds require x>=1.",
+      "Remote fixture directly imports Pow.Asymptotics and uses expose attributes."
+    ],
+    "fixture_provenance": {
+      "local_ancestry_read": true,
+      "local_fixture_commit": "82c516d17d5cb4c5f27787761d86d1ab9b8d7c35",
+      "publication_alone_preserves_prior_fixture_ancestry": false,
+      "remote_claimed_fixture_freeze": "a2e7b4014ce77954071eeb564199c851e6e34153",
+      "remote_claimed_local_source": "7e376f7e334b10fb12cf159e96b9a23bd8af9fb6",
+      "remote_claims_independently_authenticated": false,
+      "remote_provenance_author_string_not_authenticated": true
+    },
+    "id_collisions": [
+      {
+        "id": "R3-08.02",
+        "local": "nonnegativity",
+        "remote": "nonnegativity and upper bound"
+      },
+      {
+        "id": "R3-08.03",
+        "local": "upper bound",
+        "remote": "VK absorption"
+      }
+    ],
+    "independent_supplier_admitted": false,
+    "local_files": [
+      {
+        "bytes": 4400,
+        "committed_at_source_head": true,
+        "git_blob": "04ed23bba4941b7521b8eb62fcc6b3a91b0bb834",
+        "path": "Zeta23/Step4Compression/Analytic/GWIN/ResidueClassPrimePower.lean",
+        "sha256": "50e252bd31e1079a6ae70ce3d5fe04e191f1f5e09d75b9ef0aabeb090b45d8dd",
+        "source_commit_blob": "04ed23bba4941b7521b8eb62fcc6b3a91b0bb834"
+      },
+      {
+        "bytes": 1952,
+        "committed_at_source_head": true,
+        "git_blob": "22eae713e66e721cbe6cfb177941352a1ddd1fb7",
+        "path": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+        "sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+        "source_commit_blob": "22eae713e66e721cbe6cfb177941352a1ddd1fb7"
+      },
+      {
+        "bytes": 3687,
+        "committed_at_source_head": true,
+        "git_blob": "efbc45d3f6bfd7c60dca0578f04882ecddf361a7",
+        "path": "verification/step4-pr333/r3-gwin-20261210/PROPOSED_ROOTS.json",
+        "sha256": "d124c6b754d1c956c30f63d0ee02207d2845848b43b16517545f1b3b5b052df6",
+        "source_commit_blob": "efbc45d3f6bfd7c60dca0578f04882ecddf361a7"
+      },
+      {
+        "bytes": 1085,
+        "committed_at_source_head": true,
+        "git_blob": "5637a25ba7a8beef279cf310dd43a09c22e28b22",
+        "path": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.provenance.json",
+        "sha256": "4e473721a50440d6d6c674ac641e1d7f191033c16ff7f7bcfaae6dc0c097d11d",
+        "source_commit_blob": "5637a25ba7a8beef279cf310dd43a09c22e28b22"
+      }
+    ],
+    "local_head": "95054745f3f510d528bde777fab0f15ddb7103bc",
+    "proof_acceptance": false,
+    "qualification": {
+      "evidence_transfer_between_variants_permitted": false,
+      "literal_kernel_comparison": "NOT_RUN",
+      "mathematical_correspondence_review": "PASS_SOURCE_REVIEW",
+      "remote_checks_inferred_from_commit_message": false,
+      "remote_compile_receipts": "NOT_REVIEWED"
+    },
+    "remote_files": [
+      {
+        "bytes": 4390,
+        "git_blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+        "github_blob_match": true,
+        "github_reported_blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+        "path": "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean",
+        "sha256": "cbae5683e2f0928ec452fac0eec4840283543e7943bb41884d225a44e9033468",
+        "workspace_snapshot": "/workspace/scratch/db99f545cc66/work/concurrent_remote/PrimePowerProgressions.lean"
+      },
+      {
+        "bytes": 2101,
+        "git_blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+        "github_blob_match": true,
+        "github_reported_blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+        "path": "verification/step4-pr333/r3-gwin-20261210/PrimePowerExpected.lean",
+        "sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+        "workspace_snapshot": "/workspace/scratch/db99f545cc66/work/concurrent_remote/PrimePowerExpected.lean"
+      },
+      {
+        "bytes": 2306,
+        "git_blob": "745bf708da3d34b4dcd4d4ab47d01afa146c9093",
+        "github_blob_match": true,
+        "github_reported_blob": "745bf708da3d34b4dcd4d4ab47d01afa146c9093",
+        "path": "verification/step4-pr333/r3-gwin-20261210/PROPOSED_SUPPLEMENTAL_ROOTS.json",
+        "sha256": "d61b724169796edc12c95c21d21a6eb01418fc1f4bedb4173fe8556cb2ab3c7b",
+        "workspace_snapshot": "/workspace/scratch/db99f545cc66/work/concurrent_remote/PROPOSED_SUPPLEMENTAL_ROOTS.json"
+      },
+      {
+        "bytes": 549,
+        "git_blob": "d7feed48d873326c3c3c6a50af4f33de844ed844",
+        "github_blob_match": true,
+        "github_reported_blob": "d7feed48d873326c3c3c6a50af4f33de844ed844",
+        "path": "verification/step4-pr333/r3-gwin-20261210/fixture_provenance.json",
+        "sha256": "720015f13661cd0bcb37231d17a9cf4cc6e018666c1812532321bc10c341d598",
+        "workspace_snapshot": "/workspace/scratch/db99f545cc66/work/concurrent_remote/fixture_provenance.json"
+      }
+    ],
+    "remote_head": "bd979d45d5fa19747ee43ecaf3194d845619a4f5",
+    "remote_parent": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "remote_tree": "006302af3e7aded1f94a087426901db7e50f1c42",
+    "schema": "R3_GWIN_CONCURRENT_SOURCE_REVIEW_V1"
+  },
+  "delivery": {
+    "actual_receipts_separate": true,
+    "requested_parent_id": "1sF66eM15qDermQzDx2ShGodTjz24G0E5"
+  },
+  "dependency_acquisition": {
+    "archive_count": 2847,
+    "independent_source_rebuild": false,
+    "object_count": 37011,
+    "owned_bytes": 1393951965,
+    "proof_acceptance": false,
+    "reused_objects": 12870,
+    "seconds": 43.00249006500053,
+    "status": "PINNED_CACHE_ACQUIRED_AND_BYTE_AUTHENTICATED"
+  },
+  "distinct_arithmetic_ingredients": 1,
+  "existing_r2_comparisons": [
+    {
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "donor_status": "DONOR_STOCK_TYPE_AXIOM_CLOSURE_REPEAT_PASS_CAMPAIGN_OPEN",
+      "expected": "R2GWINIndependentExpected.FixedPowerLogAbsorption",
+      "fixture": "verification/step4-pr333/r2-gwin-20261209/IndependentDecayExpected.lean",
+      "fixture_module": "R2Expected.F003",
+      "fixture_provenance": "INDEPENDENT_AFTER_CANDIDATE_BEFORE_COMPILATION; not historical fixture freeze",
+      "id": "R2-08.01",
+      "kind": "new_theorem_candidate",
+      "lane": "R2-08",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+      "original_unit_discharge": [],
+      "proof_acceptance": false,
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.fixed_power_log_absorption",
+      "scope": "gwin-decay",
+      "source": "Zeta23/Step4Compression/Analytic/GWIN/FixedModulusDecay.lean",
+      "source_blob": "0e46bbdcc78cfa1d2e4db8196d2d79b3e3fb79c4",
+      "source_commit": "4e630d40a2e04853333edddf08c04ae3e0e036f3",
+      "source_sha256": "0f01a7ef1bc323b4543bdb9217353736bdb821f206358ed037467f6e17c2dd7a"
+    },
+    {
+      "composed_status": "NOT_RUN_ON_COMPOSED_HEAD",
+      "donor_status": "DONOR_STOCK_TYPE_AXIOM_CLOSURE_REPEAT_PASS_CAMPAIGN_OPEN",
+      "expected": "R2GWINIndependentExpected.LinearErrorNotAbsorbed",
+      "fixture": "verification/step4-pr333/r2-gwin-20261209/IndependentDecayExpected.lean",
+      "fixture_module": "R2Expected.F003",
+      "fixture_provenance": "INDEPENDENT_AFTER_CANDIDATE_BEFORE_COMPILATION; not historical fixture freeze",
+      "id": "R2-08.02",
+      "kind": "new_theorem_candidate",
+      "lane": "R2-08",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+      "original_unit_discharge": [],
+      "proof_acceptance": false,
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.linear_error_not_absorbed",
+      "scope": "gwin-decay",
+      "source": "Zeta23/Step4Compression/Analytic/GWIN/FixedModulusDecay.lean",
+      "source_blob": "0e46bbdcc78cfa1d2e4db8196d2d79b3e3fb79c4",
+      "source_commit": "4e630d40a2e04853333edddf08c04ae3e0e036f3",
+      "source_sha256": "0f01a7ef1bc323b4543bdb9217353736bdb821f206358ed037467f6e17c2dd7a"
+    }
+  ],
+  "family003": {
+    "alternate_blocker": "bwrap NETLINK_ROUTE operation not permitted",
+    "authenticated_source_modules": 2943,
+    "blocker": "missing GaussSum.olean at first-source probe",
+    "new_target_qualification": 0,
+    "oai": 2924,
+    "pnt": 4,
+    "rellich": 15,
+    "report": "family003/R3_GWIN_family003_and_gamma_audit_2026-12-10.md",
+    "unique_target_roots": 6
+  },
+  "final_closure": {
+    "allowed_project_modules": [
+      "Zeta23.Step4Compression.Analytic.GWIN.FixedModulusDecay",
+      "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower"
+    ],
+    "declarations": 18698,
+    "edges": {
+      "instance_refs": 124680,
+      "structural_refs": 2646,
+      "type_refs": 161216,
+      "value_refs": 287278
+    },
+    "forbidden": [
+      "Data.enough_forms",
+      "Data.exists_indexDvd_Bmu_divisible",
+      "Data.hybrid_short_index",
+      "Data.integral_forms_long",
+      "Data.short_forms",
+      "IsPolar.exists_window_sub_mul_le",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Zeta23.Step4Compression.Weighted.S2.selected_prime_historical_calibration",
+      "Zeta23Arithmetic.Principal.principal_weighted_upper",
+      "eventually_primeError_le_rpow",
+      "sorryAx",
+      "star_inequality"
+    ],
+    "required_actual_inputs": [
+      "ArithmeticFunction.vonMangoldt_apply_prime",
+      "Chebyshev.psi_sub_theta_eq_sum_not_prime",
+      "Chebyshev.psi_sub_theta_le",
+      "Zeta23.Step4Compression.Analytic.GWIN.fixed_power_log_absorption"
+    ],
+    "roots": {
+      "Zeta23.Step4Compression.Analytic.GWIN.residue_prime_power_absorption": 18698,
+      "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_eq_sum_nonprime": 16709,
+      "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_le": 18308,
+      "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_nonneg": 16727
+    },
+    "sha256": "924db5c92bb9be27a3ba8172b3db2a675b511c7de1fa39f8146713df92a34ced"
+  },
+  "fixture_provenance": {
+    "authorship": "Parent authored literal expanded propositions without candidate import; separate candidate agent wrote proof after freeze acknowledgement.",
+    "base_commit": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "candidate_original_sha256": "50e252bd31e1079a6ae70ce3d5fe04e191f1f5e09d75b9ef0aabeb090b45d8dd",
+    "candidate_repaired": false,
+    "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+    "fixture_bytes": 1952,
+    "fixture_commit": "82c516d17d5cb4c5f27787761d86d1ab9b8d7c35",
+    "fixture_git_blob": "22eae713e66e721cbe6cfb177941352a1ddd1fb7",
+    "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+    "independent_supplier_admitted": false,
+    "proof_acceptance": false,
+    "publication_note": "One unreferenced cloud tree e447bd581e1664afbee1cb90bde977ed9e5862aa was created during outage; no cloud commit or branch resulted. Actual source lineage is local fixture commit followed by candidate commit.",
+    "schema": "R3_GWIN_LITERAL_FIXTURE_PROVENANCE_V1",
+    "status": "FROZEN_BEFORE_CANDIDATE"
+  },
+  "forbidden_dependencies": [
+    "Data.enough_forms",
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.hybrid_short_index",
+    "Data.integral_forms_long",
+    "Data.short_forms",
+    "IsPolar.exists_window_sub_mul_le",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "Zeta23.Step4Compression.Weighted.S2.selected_prime_historical_calibration",
+    "Zeta23Arithmetic.Principal.principal_weighted_upper",
+    "eventually_primeError_le_rpow",
+    "sorryAx",
+    "star_inequality"
+  ],
+  "handback": {
+    "bytes": 28363,
+    "filename": "R3_GWIN_handback_2026-12-10.md",
+    "md5": "99b064147fa9d14d2b1d5dc064b45477",
+    "sha256": "e3be23b13ae9d423369639dcc9ad8bc665ad4da435f44b05ec6e7886f55428b6"
+  },
+  "incremental_distinct_ingredients_beyond_concurrent_equivalent_variant": 0,
+  "independent_supplier_admitted": false,
+  "literal_expected_source": "module\n\npublic import Mathlib.NumberTheory.Chebyshev\npublic import Mathlib.Data.ZMod.Basic\n\n/-! Independent literal expectations for the R3 GWIN residue-class prime-power\ncorrection. Authored and frozen before the candidate proof. No project imports\nor candidate definitions are used. These are propositions, not proof claims. -/\n\npublic section\nnoncomputable section\nopen Finset Real Filter\n\nnamespace R3GWINExpected\n\ndef correctionIdentity : Prop :=\n  \u2200 (q : \u2115) (a : ZMod q) (x : \u211d),\n    (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if (n : ZMod q) = a then ArithmeticFunction.vonMangoldt n else 0) -\n    (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if n.Prime \u2227 (n : ZMod q) = a then Real.log n else 0) =\n    \u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if \u00acn.Prime \u2227 (n : ZMod q) = a then ArithmeticFunction.vonMangoldt n else 0\n\ndef correctionNonnegative : Prop :=\n  \u2200 (q : \u2115) (a : ZMod q) (x : \u211d),\n    0 \u2264 (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if (n : ZMod q) = a then ArithmeticFunction.vonMangoldt n else 0) -\n    (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if n.Prime \u2227 (n : ZMod q) = a then Real.log n else 0)\n\ndef correctionBound : Prop :=\n  \u2200 (q : \u2115) (a : ZMod q) {x : \u211d}, 1 \u2264 x \u2192\n    (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if (n : ZMod q) = a then ArithmeticFunction.vonMangoldt n else 0) -\n    (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n      if n.Prime \u2227 (n : ZMod q) = a then Real.log n else 0) \u2264\n      2 * Real.sqrt x * Real.log x\n\ndef correctionAbsorption : Prop :=\n  \u2200 {c : \u211d}, 0 < c \u2192 \u2200\u1da0 x : \u211d in atTop,\n    \u2200 (q : \u2115) (a : ZMod q),\n      |(\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n        if (n : ZMod q) = a then ArithmeticFunction.vonMangoldt n else 0) -\n      (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a,\n        if n.Prime \u2227 (n : ZMod q) = a then Real.log n else 0)| \u2264\n        x * Real.exp (-c * ((Real.log x) ^ (3 / 5 : \u211d) /\n          (Real.log (Real.log x)) ^ (1 / 5 : \u211d)))\n\nend R3GWINExpected\n",
+  "mathematical_supplier": {
+    "FixedModulusAPVK": "OPEN_MATHEMATICS",
+    "discharged_link": "actual classwise higher-prime-power correction with exact VK absorption",
+    "remaining_link": "quantitative rough-character/higher-log-derivative estimate or genuine prime-only APVK theorem",
+    "two_moduli": [
+      "P.N\u2080*P.d",
+      "P.d"
+    ]
+  },
+  "minimal_next_tasks": [
+    "Select canonical equivalent implementation and reconcile colliding proposed root IDs.",
+    "Authenticate original GWIN fixture successor transformations and rerun scope.",
+    "Reproduce source in approved composed stage with independent dependency and alternate gates.",
+    "Acquire full Family003 dependency cone and compile six exact targets.",
+    "Formalize quantitative arithmetic estimate before using APVK selector unconditionally."
+  ],
+  "new_declarations": 4,
+  "original_gwin": {
+    "blocker": "fixture freeze differs",
+    "dispositions_changed": false,
+    "new_target_qualification": 0,
+    "owned_units": 7,
+    "receipt": "family003/gwin-original-scope-validation.json"
+  },
+  "owner": "isolated GWIN research handback",
+  "patch": {
+    "bytes": 12909,
+    "filename": "R3_GWIN_2026-12-10.patch",
+    "md5": "94e5e6b06fadda6bdd9cfee5dfd8d29e",
+    "sha256": "0710d403b680a28e24d75f0efb2885e21aa6c720e6eb877908d7afeafa8a4e03"
+  },
+  "phase_receipts": {
+    "exploratory": "qualification-exploratory/attempt-01/result.json",
+    "first": "qualification-final/fourA/result.json",
+    "repeat": "qualification-final/fourA-fourB-repeat.json",
+    "second": "qualification-final/fourB/result.json"
+  },
+  "prepared_at_stockholm": "2026-12-10T02:16:18.536038+01:00",
+  "prepared_at_utc": "2026-12-10T01:16:18.535897+00:00",
+  "proof_acceptance": false,
+  "proposed_new_roots": [
+    {
+      "expected": "R3GWINExpected.correctionIdentity",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "id": "R3-08.01",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "requires": [],
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_eq_sum_nonprime",
+      "scope": "gwin-residue-prime-power"
+    },
+    {
+      "expected": "R3GWINExpected.correctionNonnegative",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "id": "R3-08.02",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "requires": [],
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_nonneg",
+      "scope": "gwin-residue-prime-power"
+    },
+    {
+      "expected": "R3GWINExpected.correctionBound",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "id": "R3-08.03",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "requires": [
+        "1 <= x"
+      ],
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_le",
+      "scope": "gwin-residue-prime-power"
+    },
+    {
+      "expected": "R3GWINExpected.correctionAbsorption",
+      "fixture": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+      "fixture_sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba",
+      "id": "R3-08.04",
+      "module": "Zeta23.Step4Compression.Analytic.GWIN.ResidueClassPrimePower",
+      "proof_kind": "UNCONDITIONAL_SUPPORT_THEOREM",
+      "requires": [
+        "c > 0"
+      ],
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.residue_prime_power_absorption",
+      "scope": "gwin-residue-prime-power"
+    }
+  ],
+  "publication": {
+    "github_push": "AUTO_REVIEW_REJECTED",
+    "local_branch_only": true,
+    "pr333_or_main_changed": false,
+    "reason": "Reviewer did not recognize authorization to share this payload with the GitHub destination.",
+    "retried_via_alternate_route": false
+  },
+  "qualification": {
+    "alternate": "BLOCKED_ENVIRONMENT_PREFLIGHT",
+    "first": {
+      "closure": "CLOSURE_PASS",
+      "error": null,
+      "fresh_stock_kernel": "NARROW_EXPORT_FRESH_STOCK_PASS",
+      "roots": [
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_eq_sum_nonprime",
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_nonneg",
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_le",
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_prime_power_absorption"
+      ],
+      "status": "STOCK_EXACT_CLOSURE_NARROW_FRESH_KERNEL_PASS",
+      "stock": "STOCK_EXACT_PASS"
+    },
+    "first_tag": "fourA",
+    "independent_dependency_rebuild": "NOT_RUN",
+    "independent_supplier_admitted": false,
+    "production_composed_stage": "NOT_RUN",
+    "proof_acceptance": false,
+    "repeat": "REPEAT_PASS",
+    "second": {
+      "closure": "CLOSURE_PASS",
+      "error": null,
+      "fresh_stock_kernel": "NARROW_EXPORT_FRESH_STOCK_PASS",
+      "roots": [
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_eq_sum_nonprime",
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_nonneg",
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_psi_sub_theta_le",
+        "Zeta23.Step4Compression.Analytic.GWIN.residue_prime_power_absorption"
+      ],
+      "status": "STOCK_EXACT_CLOSURE_NARROW_FRESH_KERNEL_PASS",
+      "stock": "STOCK_EXACT_PASS"
+    },
+    "second_tag": "fourB"
+  },
+  "r2_fresh_scope_status": "BLOCKED_RECEIPT_ENOSPC_EXIT_UNRECORDED",
+  "receiving_scope": {
+    "S1": [
+      "kappa>=19/16",
+      "kappa>=9/8"
+    ],
+    "S2": [
+      "43/48<beta<1",
+      "7/8<beta<1"
+    ],
+    "centering_M": 18480,
+    "centering_requirements": [
+      "AllowedPrime d",
+      "x>=1",
+      "signed centering and all residuals"
+    ],
+    "contour_line": "43/48",
+    "full_small_tolerance_supplier": false,
+    "linear_clock": "24*T",
+    "quadratic_rebase": "T'=T^2/24, T>=24",
+    "tail": "5/48"
+  },
+  "required_actual_inputs": [
+    "ArithmeticFunction.vonMangoldt_apply_prime",
+    "Chebyshev.psi_sub_theta_eq_sum_not_prime",
+    "Chebyshev.psi_sub_theta_le",
+    "Zeta23.Step4Compression.Analytic.GWIN.fixed_power_log_absorption"
+  ],
+  "runtime": {
+    "checked_members": 12770,
+    "errors": [],
+    "installed_root": "/workspace/scratch/ea6e8b13419d/runtime/lean-4.35.0-linux",
+    "members_sha256": "08f277d8cba2984ccc3575d200fdea26276b241461574234362aecb1ae1c7806",
+    "proof_acceptance": false,
+    "schema": "R2_GWIN_AUTHENTICATED_ARCHIVE_MANIFEST_RECHECK_V1",
+    "source_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "source_comparison_not_reclassified": true,
+    "source_comparison_status": "PASS",
+    "source_manifest_sha256": "6189149fcdc75936e1374af4d88b384b4ec1e69d8d17a9a53cfcd5f8fa259520",
+    "status": "PASS",
+    "time_utc": "2026-12-10T00:51:47.387943+00:00",
+    "verifier_sha256": "5830474d503ac7570c45f36a7400c8e164c5edbe8ae37eee16ea222b2edcc30d"
+  },
+  "schema": "R3_GWIN_SOURCE_AND_PHASE_MANIFEST_V1",
+  "source": {
+    "base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "base_tree": "5065d9c3573765299fa37fc03ae72edc8f6b9a4d",
+    "branch": "research/step4-r3-gwin-residue-20261210",
+    "changed_paths": [
+      {
+        "path": "Zeta23/Step4Compression/Analytic/GWIN/ResidueClassPrimePower.lean",
+        "postimage": {
+          "bytes": 4400,
+          "git_blob": "04ed23bba4941b7521b8eb62fcc6b3a91b0bb834",
+          "sha256": "50e252bd31e1079a6ae70ce3d5fe04e191f1f5e09d75b9ef0aabeb090b45d8dd"
+        },
+        "preimage": null
+      },
+      {
+        "path": "verification/step4-pr333/r3-gwin-20261210/PROPOSED_ROOTS.json",
+        "postimage": {
+          "bytes": 3687,
+          "git_blob": "efbc45d3f6bfd7c60dca0578f04882ecddf361a7",
+          "sha256": "d124c6b754d1c956c30f63d0ee02207d2845848b43b16517545f1b3b5b052df6"
+        },
+        "preimage": null
+      },
+      {
+        "path": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.lean",
+        "postimage": {
+          "bytes": 1952,
+          "git_blob": "22eae713e66e721cbe6cfb177941352a1ddd1fb7",
+          "sha256": "eb33b3ecffe1985381ec86f2dacfeee4eb28e49a112c4b47f57cbcc06e4cabba"
+        },
+        "preimage": null
+      },
+      {
+        "path": "verification/step4-pr333/r3-gwin-20261210/ResidueClassPrimePowerExpected.provenance.json",
+        "postimage": {
+          "bytes": 1085,
+          "git_blob": "5637a25ba7a8beef279cf310dd43a09c22e28b22",
+          "sha256": "4e473721a50440d6d6c674ac641e1d7f191033c16ff7f7bcfaae6dc0c097d11d"
+        },
+        "preimage": null
+      }
+    ],
+    "fixture_freeze": "82c516d17d5cb4c5f27787761d86d1ab9b8d7c35",
+    "freeze_parent": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "head": "95054745f3f510d528bde777fab0f15ddb7103bc",
+    "original_denominators": {
+      "gwin": 7,
+      "units": 186
+    },
+    "proof_acceptance": false,
+    "source_parent": "82c516d17d5cb4c5f27787761d86d1ab9b8d7c35",
+    "status": "",
+    "tree": "44e6764aed1714e6679ba40aa0c998f19e922715"
+  },
+  "source_bundle": {
+    "bytes": 5567,
+    "filename": "R3_GWIN_source_2026-12-10.bundle",
+    "md5": "40cd2c90e3ce0846c97b14da50d049eb",
+    "sha256": "e0fbc731cd40115560ad1acec7f864dc9fc795a114db61dc85470570afd87c83"
+  },
+  "source_bundle_prerequisite": "9f62bf89b4e86adcdfea155c2322859bed000bdd"
+}

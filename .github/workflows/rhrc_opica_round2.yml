@@ -45,8 +45,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -125,8 +124,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -199,7 +197,7 @@ jobs:
         - gram
         - structural
     needs: contract
-    if: ${{ always() && !cancelled() }}
+    if: ${{ success() }}
   controls:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -224,8 +222,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -372,8 +369,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -480,8 +476,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -593,7 +588,7 @@ jobs:
     - formal
     - controls
     - ancestry
-    if: ${{ always() && !cancelled() }}
+    if: ${{ success() }}
   generated:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -618,8 +613,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -784,7 +778,7 @@ jobs:
     env:
       OPICA2_TYPED_CONTROL_OUTPUT: /tmp/opica2-evidence/typed-native-pairs
     needs: aggregate
-    if: ${{ always() && !cancelled() }}
+    if: ${{ success() }}
   harvest:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -809,8 +803,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -919,8 +912,7 @@ jobs:
         if [ -f research/RHRC/integration/opica_round4/BUILD_MANIFEST.json ]; then
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$OPICA2_OUTPUT_DIR/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
           git checkout --detach fe16565b2a31fb8b68bef916ae8f04d535880e7a
@@ -958,6 +950,17 @@ jobs:
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
+    - name: Require all historical prerequisites before independent acceptance
+      env:
+        PARENT_RESULTS: ${{ toJSON(needs) }}
+      run: |
+        python3 -B - <<'PY'
+        import json, os
+        parents = json.loads(os.environ["PARENT_RESULTS"])
+        failed = {k: v["result"] for k, v in parents.items() if v["result"] != "success"}
+        if failed:
+            raise SystemExit(f"Historical acceptance blocked by {failed}")
+        PY
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
         auto-config: false

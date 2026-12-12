@@ -1,0 +1,88 @@
+name: Step 4 direct S3 family and terminal
+on:
+  push:
+    branches:
+      - research/step4-pr333-s3-direct-20261208
+      - research/step4-pr333-s3-direct-20261208-*
+    paths:
+      - .github/workflows/step4-pr333-s3-direct.yml
+      - verification/step4-pr333/s3_direct.py
+      - verification/step4-pr333/qualify_s3_direct.sh
+      - Zeta23Arithmetic/Research/Step4Compression/S3/IndependentSupplier.lean
+      - Zeta23Arithmetic/Research/Step4Compression/S3/Terminal.lean
+      - Zeta23Arithmetic/Research/Step4Compression/S3/*OfRowPos.lean
+      - Zeta23Arithmetic/Research/Step4Compression/Continuation/RelativePeriodCompletion.lean
+      - verification/step4-pr333/expected/RelativePeriodCompletionExpected.lean
+      - verification/step4-pr333/qualify_relative_period.py
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  direct-s3:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Stage frozen compact epoch and current sources
+        run: bash verification/step4-pr333/integration-20261209/prepare_compact.sh "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt" "$RUNNER_TEMP/s3-historical-checkouts"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - id: stock
+        name: Compile three exact declarations and compare independent types and axioms
+        run: bash verification/step4-pr333/qualify_s3_direct.sh stock "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt"
+      - name: Provision alternate-kernel sandbox and check executables
+        run: |
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          test -x /usr/bin/bwrap
+          cd "$RUNNER_TEMP/stage"
+          prefix="$(lean --print-prefix)"
+          for tool in lean leanchecker leanexport; do
+            test -x "$prefix/bin/$tool" || { echo "Missing Lean executable: $prefix/bin/$tool"; exit 1; }
+          done
+      - name: Replay exported proof with Nanoda and stock kernel
+        run: bash verification/step4-pr333/qualify_s3_direct.sh alternate "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt"
+      - name: Export and audit the actual transitive dependencies
+        if: '!cancelled() && steps.stock.outcome == ''success'''
+        run: |
+          test -s "$RUNNER_TEMP/s3-receipt/s3-stock.json"
+          bash verification/step4-pr333/qualify_s3_direct.sh closure "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt"
+      - name: Check the shared-family construction after S3 qualifies
+        if: success()
+        run: python3 -B verification/step4-pr333/qualify_relative_period.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/s3-receipt/relative-period"
+      - name: Preserve S3 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s3-direct-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/s3-receipt
+            !${{ runner.temp }}/s3-receipt/*.ndjson
+            !${{ runner.temp }}/s3-receipt/objects
+          if-no-files-found: warn

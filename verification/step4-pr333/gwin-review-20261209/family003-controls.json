@@ -1,0 +1,56 @@
+{
+  "alternate_kernel_checks": 0,
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "verification/step4-pr333/test_assembly.py"
+      ],
+      "exit_code": 0,
+      "log": "test_assembly-normal.log",
+      "log_sha256": "6eba0a5c83602d55308e0b4469c1e49d94ba4c0d7cfb7d2011ba0e14b9e8e3c9"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "verification/step4-pr333/test_family003.py"
+      ],
+      "exit_code": 0,
+      "log": "test_family003-normal.log",
+      "log_sha256": "042964724e97c829972afe2ead45cd91039a6d62735a46ea8a80ae4523d61be4"
+    },
+    {
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "verification/step4-pr333/test_assembly.py"
+      ],
+      "exit_code": 0,
+      "log": "test_assembly-optimized.log",
+      "log_sha256": "760e14cf45dcb68e425b6aeefa5986937a783dc1fcdcc2fdb4c8b52287edac02"
+    },
+    {
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "verification/step4-pr333/test_family003.py"
+      ],
+      "exit_code": 0,
+      "log": "test_family003-optimized.log",
+      "log_sha256": "c57e833f026773c218c965cc8726b7bfb3b9b889adb427cb6bf285f303c799de"
+    }
+  ],
+  "proof_acceptance": false,
+  "source_files_sha256": {
+    "verification/step4-pr333/expected/Family003Expected.lean": "0991f74490e9f007be50b02cbb5ee4c5f8df93d7710c7fe4150839ab51b44b33",
+    "verification/step4-pr333/qualify_family003.py": "33c1cf1057329916992dc64b205edf725382c2ed56ea050acf8f0826af7007b8",
+    "verification/step4-pr333/test_family003.py": "4c93f092c022c1b6fbae0df1e8bbcd7570d3f5c606b8b4b169e7d0173d07f5ba"
+  },
+  "source_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "status": "PASS_SOURCE_POLICY_CONTROLS",
+  "stock_lean_checks": 0
+}

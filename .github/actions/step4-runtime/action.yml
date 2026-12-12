@@ -1,0 +1,55 @@
+name: Authenticated Step 4 runtime
+description: Cache public release bytes only and authenticate every private installation
+inputs:
+  epoch:
+    required: true
+    description: compact or host
+  runtime:
+    required: false
+    description: Fresh runtime directory
+  evidence:
+    required: false
+    description: Fresh runtime evidence directory
+runs:
+  using: composite
+  steps:
+    - id: pins
+      shell: bash
+      env:
+        EPOCH: ${{ inputs.epoch }}
+      run: |
+        set -euo pipefail
+        python3 -c 'import sys; sys.exit(sys.implementation.cache_tag != "cpython-313")'
+        test "$(uname -sm)" = "Linux x86_64"
+        bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh "$EPOCH" --pins >> "$GITHUB_OUTPUT"
+        echo 'wheel=8e735494da3db08694d26480f1493ad2cf86e99bdd53e8e9771b2752a5c0246a' >> "$GITHUB_OUTPUT"
+    - id: public
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ runner.temp }}/step4-public
+        key: step4-public-v1-${{ runner.os }}-${{ runner.arch }}-cp313-${{ steps.pins.outputs.archive }}-${{ steps.pins.outputs.wheel }}
+    - shell: bash
+      env:
+        EPOCH: ${{ inputs.epoch }}
+        RUNTIME: ${{ inputs.runtime }}
+        EVIDENCE: ${{ inputs.evidence }}
+        WHEEL_SHA: ${{ steps.pins.outputs.wheel }}
+        STEP4_RELEASE_DIR: ${{ runner.temp }}/step4-public
+      run: |
+        set -euo pipefail
+        mkdir -p "$STEP4_RELEASE_DIR"
+        wheel="$STEP4_RELEASE_DIR/zstandard-0.25.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        if ! test -f "$wheel"; then
+          python3 -m pip download --only-binary=:all: --platform manylinux2014_x86_64 --no-deps \
+            --dest "$STEP4_RELEASE_DIR" zstandard==0.25.0
+        fi
+        test ! -L "$wheel"
+        printf '%s  %s\n' "$WHEEL_SHA" "$wheel" | sha256sum --check
+        python3 -m pip install --no-deps --force-reinstall --no-index "$wheel"
+        bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh "$EPOCH" \
+          "${RUNTIME:-$RUNNER_TEMP/runtime}" "${EVIDENCE:-$RUNNER_TEMP/runtime-evidence}"
+    - if: steps.public.outputs.cache-hit != 'true'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ runner.temp }}/step4-public
+        key: ${{ steps.public.outputs.cache-primary-key }}

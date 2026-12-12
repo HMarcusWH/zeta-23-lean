@@ -44,8 +44,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -136,8 +135,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -480,8 +478,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -586,8 +583,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -667,15 +663,7 @@ jobs:
         env:
           COMPONENTS: ${{ toJson(needs) }}
         run: |
-          if [ -n "${OPICA_ANCESTOR_PROJECTION:-}" ]; then
-            set -euo pipefail
-            if [ -d "$OPICA_CURRENT_SOURCE_ROOT/.lake/packages" ] && [ ! -e "$OPICA_ANCESTOR_PROJECTION/.lake/packages" ]; then
-              mkdir -p "$OPICA_ANCESTOR_PROJECTION/.lake"
-              ln -s "$OPICA_CURRENT_SOURCE_ROOT/.lake/packages" "$OPICA_ANCESTOR_PROJECTION/.lake/packages"
-            fi
-            cd "$OPICA_ANCESTOR_PROJECTION"
-            export REQUESTED_HEAD="$(git rev-parse HEAD)"
-          fi
+          # This job only reads needs. Its four producers verify their own checkouts.
           python - <<'PY'
           import json, os
           results = json.loads(os.environ['COMPONENTS'])
@@ -684,17 +672,3 @@ jobs:
               raise SystemExit('An OPICA component is failed, pending, cancelled, or skipped')
           print('All OPICA components passed. Repository-wide checks and mathematical review are separate requirements.')
           PY
-      - name: Verify unchanged descendant source and exact baseline projection
-        if: ${{ always() && steps.round2-ancestor.outcome == 'success' }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$OPICA_CURRENT_SOURCE_ROOT"
-          python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$RUNNER_TEMP/opica2-baseline-scope/descendant-source-before.json"
-          python -B research/RHRC/integration/opica_round2/ancestor_projection.py verify --repo "$GITHUB_WORKSPACE" --destination "$OPICA_ANCESTOR_PROJECTION" > "$RUNNER_TEMP/opica2-baseline-scope/projection-after.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ always() && hashFiles('research/RHRC/integration/opica_round2/DESCENDANT_EXTENSION.json') != '' }}
-        with:
-          name: opica-baseline-source-scope-${{ github.job }}-${{ strategy.job-index || 0 }}
-          path: ${{ runner.temp }}/opica2-baseline-scope
-          if-no-files-found: error

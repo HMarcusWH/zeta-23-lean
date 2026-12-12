@@ -1,6 +1,8 @@
 """Authenticate the exact source union of the direct and native proof stacks."""
 
 import argparse
+from contextvars import ContextVar
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -100,12 +102,31 @@ def merge_parents(common, direct, native, active):
     return result
 
 
+_baseline_cache = ContextVar("integrated_baseline_cache", default=None)
+
+
 def baseline(repo):
-    for commit, expected_tree in ((COMMON, COMMON_TREE), (DIRECT, DIRECT_TREE), (BASE, BASE_TREE)):
+    parents = ((COMMON, COMMON_TREE), (DIRECT, DIRECT_TREE), (BASE, BASE_TREE))
+    for commit, expected_tree in parents:
         require(combined.value(repo, "rev-parse", commit + "^{tree}") == expected_tree,
                 "An authenticated input proof tree differs: " + commit)
     require(combined.value(repo, "merge-base", DIRECT, BASE) == COMMON,
             "Pinned proof stacks do not share the reviewed fork")
+    cache = _baseline_cache.get()
+    if cache is None:
+        return _build_baseline(repo)
+    # Reauthenticate the one disk input even on hits. Only the immutable
+    # archive and pinned parent union are shared across Round 7 validators.
+    policy = combined.read_policy()
+    key = (Path(repo).resolve(), parents, POLICY_SHA256, compact.BASE, compact.BASE_TREE,
+           compact.strict_scope.POLICY_SHA256, sha256(json.dumps(policy, sort_keys=True).encode()).digest())
+    if key not in cache:
+        cache[key] = _build_baseline(repo)
+    merged, active, archive = cache[key]
+    return merged.copy(), active.copy(), deepcopy(archive)
+
+
+def _build_baseline(repo):
     _strict_tree, active, archive = compact.baseline(repo)
     return merge_parents(tree(repo, COMMON), tree(repo, DIRECT), tree(repo, BASE), active), active, archive
 
@@ -217,12 +238,67 @@ def _inspect_integrated_tree(repo, head):
 
 
 def inspect_committed_tree(repo=combined.REPO):
+    # Never cache worktree, child, ancestry or classification decisions.
+    token = _baseline_cache.set({})
+    try:
+        return _inspect_committed_tree(repo)
+    finally:
+        _baseline_cache.reset(token)
+
+
+def _inspect_committed_tree(repo):
     repo = combined.unlinked(repo).resolve()
     head = combined.value(repo, "rev-parse", "HEAD")
     # Dispatch by authenticated ancestry, not a mutable policy marker. A
     # descendant cannot regain the historical scope by removing its new seal.
     import subprocess
     from . import maintenance_scope
+    # Both immutable ancestries require a separately sealed composition.
+    # Neither a removable marker nor either single-parent policy can admit it.
+    def composition_ancestor(anchor):
+        found = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "-e", anchor + "^{commit}"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        if found.returncode != 0:
+            return False
+        ancestor = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor", anchor, head],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
+        return ancestor.returncode == 0
+
+    r3_anchor = "fcb5e2c969438028371679b9f441eeba872383f3"
+    r3_policy = combined.PREFIX + "STEP4_R3_SUCCESSOR_SCOPE.json"
+    if composition_ancestor(r3_anchor):
+        from . import step4_r3_scope
+        return step4_r3_scope.inspect(repo, head)
+    require(r3_policy not in tree(repo, head), "Unreviewed Round 3 successor marker")
+
+    composed_policy = combined.PREFIX + "STEP4_PUBLICATION_SCOPE.json"
+    if (composition_ancestor("c96129d922b43a20e2a7bc4d795bb03dc84347e3")
+            and composition_ancestor("1da0bcb38aad454cb84682053bccc2118dcfe065")):
+        require(composed_policy in tree(repo, head), "Missing Step 4/publication composition seal")
+        from . import step4_publication_scope
+        return step4_publication_scope.inspect(repo, head)
+    require(composed_policy not in tree(repo, head), "Unreviewed composition marker")
+    step4_anchor = "c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+    step4_policy = combined.PREFIX + "STEP4_SUCCESSOR_SCOPE.json"
+    present = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "-e", step4_anchor + "^{commit}"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if present.returncode == 0:
+        ancestry = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor", step4_anchor, head]
+        )
+        require(ancestry.returncode in (0, 1), "Cannot authenticate Step 4 ancestry")
+        if ancestry.returncode == 0:
+            require(step4_policy in tree(repo, head), "Missing reviewed Step 4 successor seal")
+            from . import step4_scope
+            return step4_scope.inspect(repo, head)
+    require(step4_policy not in tree(repo, head), "Unreviewed Step 4 successor marker")
     from . import december_publication_scope as december
     publication_available = subprocess.run(
         ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "-e", december.PUBLICATION + "^{commit}"],

@@ -1,0 +1,31 @@
+{"LEAN_NUM_THREADS": "2", "RAYON_NUM_THREADS": "1", "command": ["lake", "build", "GenericSupportChecks"], "cpus": [5, 6, 7, 8], "cwd": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage", "event": "start", "limit_seconds": 600, "source_sha256": {"GenericSupportChecks.lean": "594006bb05b02655f8b0f61d291526c409c54ab72d116a205224ddcc1a4d44b7", "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd", "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0", "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"}, "started_utc": "2026-12-09T15:38:23.075719+00:00"}
+⚠ [1681/1710] Replayed Zeta23.Step4Compression.Common.ValuationPivotMatrix
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.LinearAlgebra.Dimension.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.Algebra.Module.Submodule.RestrictScalars` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+{"available_mib": 2605.3, "elapsed_seconds": 34.204, "event": "monitor"}
+{"available_mib": 2679.4, "elapsed_seconds": 64.245, "event": "monitor"}
+{"available_mib": 2669.9, "elapsed_seconds": 94.288, "event": "monitor"}
+{"available_mib": 2600.5, "elapsed_seconds": 124.328, "event": "monitor"}
+{"available_mib": 2466.4, "elapsed_seconds": 154.408, "event": "monitor"}
+{"available_mib": 2290.0, "elapsed_seconds": 184.444, "event": "monitor"}
+{"available_mib": 2181.6, "elapsed_seconds": 214.502, "event": "monitor"}
+{"available_mib": 2686.2, "elapsed_seconds": 244.53, "event": "monitor"}
+{"available_mib": 2702.2, "elapsed_seconds": 274.615, "event": "monitor"}
+{"available_mib": 2680.3, "elapsed_seconds": 304.653, "event": "monitor"}
+{"available_mib": 2692.9, "elapsed_seconds": 334.702, "event": "monitor"}
+{"available_mib": 2685.4, "elapsed_seconds": 364.732, "event": "monitor"}
+{"available_mib": 2675.1, "elapsed_seconds": 394.775, "event": "monitor"}
+{"available_mib": 2663.6, "elapsed_seconds": 424.824, "event": "monitor"}
+{"available_mib": 2669.7, "elapsed_seconds": 454.859, "event": "monitor"}
+{"available_mib": 2589.3, "elapsed_seconds": 484.898, "event": "monitor"}
+⚠ [1957/1959] Built Zeta23.Step4Compression.Common.PivotDeterminantPrice (493s)
+warning: Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean: imports `Mathlib.Analysis.Complex.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean: imports `Mathlib.Analysis.Normed.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+{"available_mib": 2738.1, "elapsed_seconds": 518.321, "event": "monitor"}
+{"available_mib": 2703.4, "elapsed_seconds": 548.377, "event": "monitor"}
+{"available_mib": 2661.7, "elapsed_seconds": 578.417, "event": "monitor"}
+{"available_mib": 2676.5, "elapsed_seconds": 603.468, "event": "stopping", "reason": "timeout"}
+{"elapsed_seconds": 603.541, "event": "finish", "forced_stop": "timeout", "maxrss_kib": 943632, "metadata": {"LEAN_NUM_THREADS": "2", "RAYON_NUM_THREADS": "1", "command": ["lake", "build", "GenericSupportChecks"], "cpus": [5, 6, 7, 8], "cwd": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage", "event": "start", "limit_seconds": 600, "source_sha256": {"GenericSupportChecks.lean": "594006bb05b02655f8b0f61d291526c409c54ab72d116a205224ddcc1a4d44b7", "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd", "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0", "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef"}, "started_utc": "2026-12-09T15:38:23.075719+00:00"}, "process_exit_code": -15, "return_code": 124, "system_seconds": 173.429057, "user_seconds": 27.488091}

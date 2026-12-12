@@ -1,0 +1,344 @@
+{
+  "schema": "STEP4_R3_S1_N2_SELECTED_SUPPLEMENTAL_PROPOSAL_V1",
+  "status": "PROPOSED_CENTRAL_REGISTRATION_REQUIRED",
+  "owner": "R3-06 S1-N2 selected-prime follow-up",
+  "assignment_base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "followup_context_base": "5adaf8ab001e84cfbb58b57dc46fcbcdbf47bb04",
+  "root_count": 3,
+  "scope_count": 1,
+  "original_contract_units": 186,
+  "owned_original_units": 15,
+  "original_expected_files": 136,
+  "original_registries": 5,
+  "changes_existing_registry": false,
+  "changes_existing_61_root_15_scope_gate": false,
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "full_qualification": false,
+  "original_contract_discharge": [],
+  "claim_status": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ],
+  "source_identity": {
+    "local_fixture_freeze_commit": "61f70a556ee3117abb901f43ffe89a22eb7d71a7",
+    "published_fixture_freeze_commit": "34dcbe4c78f44c97eb3a7c867b7c2fc76094a761",
+    "fixture_tree": "f8aa8e078d489a7ad2069bc59f80ee726417020b",
+    "local_candidate_commit": "494f0ff5f31d2a2fc7041dc9ce25a96e70c28b94",
+    "published_candidate_commit": "f5f935b4bb8f775dab15148e1909fd39af22128d",
+    "candidate_tree": "0afa554e4b56e7fd79a659541397d0da12aa13a6",
+    "published_branch": "research/step4-r3-s1-n2-selected-20261210",
+    "publication_binding": "Parent publication receipt reports exact local/mirror tree equality for fixture and candidate. Different commit metadata does not create compiler evidence.",
+    "fixture_provenance": "Authored during the selected-prime investigation and frozen before the candidate; not a historical pre-investigation specification.",
+    "read_only_receipt_context": "The import profile records local HEAD 61f70a55 and candidate working bytes before candidate commit 494f0ff5. Its source hash equals the later committed candidate. No compiler run occurred in either context.",
+    "metadata_commit_binding": "Final metadata commit and tree are recorded in the external delivery manifest and receipt; this source file cannot contain its own final commit ID."
+  },
+  "compiler": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "compiler_profile": {
+    "epoch": "compact",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "runtime_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "elaboration_profile_provider": "verification/step4-pr333/replay_successor.py:direct_elaboration_profile",
+    "elaboration_arguments_provider": "verification/step4-pr333/replay_successor.py:direct_elaboration_args",
+    "root_project_pin_is_unchanged": true,
+    "root_project_lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "root_project_mathlib_commit": "51e6992efd06126df61a496bebf8f49482a4e129",
+    "note": "The 4.35/56a005 epoch belongs to the existing isolated compact verification profile, not to an edit or reinterpretation of the root-project pins. Authenticate its effective source, configuration, packages and runtime separately."
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "fixtures": [
+    {
+      "path": "verification/step4-pr333/r3-s1-n2-selected-20261210/ExpectedSelectedPrimePowers.lean",
+      "module": "R3SelectedExpected.ExpectedSelectedPrimePowers",
+      "identity": {
+        "bytes": 2112,
+        "sha256": "f43da723f70dc0e0959ef75acb5923475332cd3e56622cf77d9cc3163fd85b79",
+        "git_blob": "35067875ccb58134ed0f1ea9e1ccd9d4bd304262"
+      },
+      "historical_original_registry_fixture": false,
+      "candidate_imported": false,
+      "copy_policy": "Copy exact bytes under this separate temporary module alias; preserve its internal namespace and declaration bodies."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R3-06.SELECTED.01",
+      "lane": "R3-06",
+      "scope": "s1-r3-selected-prime-powers",
+      "kind": "new_theorem_candidate",
+      "root": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimePowerArithmetic.lambdaClass_unramified_even_power",
+      "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimePowerArithmetic",
+      "source": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimePowerArithmetic.lean",
+      "source_identity": {
+        "bytes": 4750,
+        "sha256": "9b2da69033a24834d26e5941d33e16abd929e79289c586a8b69a2c073a312f86",
+        "git_blob": "06590c91655ea2ec34a1fc1fa10e6c43eff47171"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-selected-20261210/ExpectedSelectedPrimePowers.lean",
+      "fixture_module": "R3SelectedExpected.ExpectedSelectedPrimePowers",
+      "expected": "Verification.Step4.R3S1N2ExpectedSelectedPrimePowers.UnramifiedEvenPowers",
+      "exact_type_export": "Verification.Step4.R3S1N2SelectedChecked.unramifiedEvenPowers",
+      "description": "Every unramified even prime power has zero actual lambdaClass weight, including exponent zero and prime d=2.",
+      "expected_actual_closure_inputs": [
+        "lambdaClass",
+        "chiK_cases"
+      ],
+      "status": "CANDIDATE_UNCOMPILED",
+      "qualification_status": "BLOCKED_ACTUAL_IMPORT_PREREQUISITE",
+      "proof_acceptance": false,
+      "independent_supplier": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-06.SELECTED.02",
+      "lane": "R3-06",
+      "scope": "s1-r3-selected-prime-powers",
+      "kind": "new_theorem_candidate",
+      "root": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimePowerArithmetic.lambdaClass_ramified_allowed_power",
+      "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimePowerArithmetic",
+      "source": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimePowerArithmetic.lean",
+      "source_identity": {
+        "bytes": 4750,
+        "sha256": "9b2da69033a24834d26e5941d33e16abd929e79289c586a8b69a2c073a312f86",
+        "git_blob": "06590c91655ea2ec34a1fc1fa10e6c43eff47171"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-selected-20261210/ExpectedSelectedPrimePowers.lean",
+      "fixture_module": "R3SelectedExpected.ExpectedSelectedPrimePowers",
+      "expected": "Verification.Step4.R3S1N2ExpectedSelectedPrimePowers.RamifiedAllowedPowers",
+      "exact_type_export": "Verification.Step4.R3S1N2SelectedChecked.ramifiedAllowedPowers",
+      "description": "For allowed d and positive k, the actual ramified weight is log d for even k and zero for odd k.",
+      "expected_actual_closure_inputs": [
+        "lambdaClass",
+        "chiK_cases",
+        "ArithmeticFunction.vonMangoldt_apply_pow",
+        "ArithmeticFunction.vonMangoldt_apply_prime"
+      ],
+      "status": "CANDIDATE_UNCOMPILED",
+      "qualification_status": "BLOCKED_ACTUAL_IMPORT_PREREQUISITE",
+      "proof_acceptance": false,
+      "independent_supplier": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-06.SELECTED.03",
+      "lane": "R3-06",
+      "scope": "s1-r3-selected-prime-powers",
+      "kind": "new_theorem_candidate",
+      "root": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimePowerArithmetic.lambdaClass_allowed_prime_eq",
+      "module": "Zeta23.Step4Compression.Weighted.S1.SelectedPrimePowerArithmetic",
+      "source": "Zeta23/Step4Compression/Weighted/S1/SelectedPrimePowerArithmetic.lean",
+      "source_identity": {
+        "bytes": 4750,
+        "sha256": "9b2da69033a24834d26e5941d33e16abd929e79289c586a8b69a2c073a312f86",
+        "git_blob": "06590c91655ea2ec34a1fc1fa10e6c43eff47171"
+      },
+      "fixture": "verification/step4-pr333/r3-s1-n2-selected-20261210/ExpectedSelectedPrimePowers.lean",
+      "fixture_module": "R3SelectedExpected.ExpectedSelectedPrimePowers",
+      "expected": "Verification.Step4.R3S1N2ExpectedSelectedPrimePowers.ActualPrimeTerm",
+      "exact_type_export": "Verification.Step4.R3S1N2SelectedChecked.actualPrimeTerm",
+      "description": "On prime inputs, the actual weight is exactly 2 log p in residue class one with Legendre symbol minus one, and zero otherwise.",
+      "expected_actual_closure_inputs": [
+        "lambdaClass",
+        "chiK_cases",
+        "chiK_eq_legendreSym",
+        "ArithmeticFunction.vonMangoldt_apply_prime"
+      ],
+      "status": "CANDIDATE_UNCOMPILED",
+      "qualification_status": "BLOCKED_ACTUAL_IMPORT_PREREQUISITE",
+      "proof_acceptance": false,
+      "independent_supplier": false,
+      "original_unit_discharge": []
+    }
+  ],
+  "scopes": {
+    "s1-r3-selected-prime-powers": {
+      "epoch": "compact",
+      "execution_class": "COMPACT_ACTUAL_ARITHMETIC",
+      "root_ids": [
+        "R3-06.SELECTED.01",
+        "R3-06.SELECTED.02",
+        "R3-06.SELECTED.03"
+      ],
+      "direct_imports": [
+        "Zeta23Arithmetic.New.Endgame.PrimeError"
+      ],
+      "actual_import_chain": [
+        "Zeta23Arithmetic.New.Endgame.PrimeError",
+        "Zeta23Arithmetic.Lib.Analytic.Landau.PolarLandau",
+        "Zeta23Arithmetic.Lib.General.NumberTheory.QuadFieldSplitting",
+        "Zeta23Arithmetic.Lib.General.NumberTheory.QuadField"
+      ],
+      "source_referenced_actual_symbols": [
+        "lambdaClass",
+        "chiK",
+        "chiK_cases",
+        "chiK_eq_legendreSym",
+        "ArithmeticFunction.vonMangoldt.residueClass",
+        "ArithmeticFunction.vonMangoldt",
+        "ArithmeticFunction.vonMangoldt_apply_pow",
+        "ArithmeticFunction.vonMangoldt_apply_prime"
+      ],
+      "source_referenced_library_symbols": [
+        "Nat.Primes",
+        "Nat.Prime",
+        "ZMod",
+        "legendreSym",
+        "Real.log",
+        "map_pow",
+        "Even",
+        "even_iff_exists_two_mul",
+        "Nat.not_even_iff_odd",
+        "Set.indicator"
+      ],
+      "dependency_policy": {
+        "audit_channels": [
+          "type_refs",
+          "value_refs",
+          "structural_refs",
+          "instance_refs"
+        ],
+        "inherited_policy_source": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+        "forbidden_exact_inherited": [
+          "Data.enough_forms",
+          "Data.exists_indexDvd_Bmu_divisible",
+          "Data.hybrid_short_index",
+          "Data.integral_forms_long",
+          "Data.short_forms",
+          "IsPolar.exists_window_sub_mul_le",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Zeta23.Step4Compression.Weighted.S2.selected_prime_historical_calibration",
+          "Zeta23Arithmetic.Principal.principal_weighted_upper",
+          "eventually_primeError_le_rpow",
+          "sorryAx",
+          "star_inequality"
+        ],
+        "forbidden_exact_additions": [
+          "Zeta23.Step4Compression.Weighted.fixed_prime_tolerance_via_m48_hybrid",
+          "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier",
+          "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence",
+          "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier",
+          "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent",
+          "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_countRich_independent_null_sequence",
+          "Zeta23.Step4Compression.Weighted.S1.riemannHypothesis_s1_selected_prime_cofinal"
+        ],
+        "forbidden_origins": [
+          "Zeta23.RHReference.*"
+        ],
+        "allowed_project_origin_rule": "The exact candidate module and the finite, authenticated, actually compiled transitive import cone of the existing PrimeError source. A namespace prefix alone is not permission. Preserve every historical-stage overlay receipt; never relabel it as verbatim current-head source.",
+        "reject_unresolved_edges": true,
+        "require_exact_root_origin_and_kind": true,
+        "require_requested_roots_only": true,
+        "require_instance_channel_accounted_for": true,
+        "require_no_fresh_project_axioms": true,
+        "require_no_extra_analytic_hypotheses": true,
+        "fixture_independence": "The literal fixture imports PrimeError only; neither the candidate module nor any result of the three roots may be a fixture prerequisite.",
+        "graph_status": "NOT_RUN",
+        "actual_dependency_exclusion_certified": false,
+        "note": "Imports and static reference review do not certify proof closure. Apply inherited and added forbidden-symbol rules to every transitive channel, including erased or structural dependencies."
+      }
+    }
+  },
+  "reused_helpers": [
+    {
+      "path": "verification/step4-pr333/r2-integration-20261210/generate_probes.py",
+      "bytes": 19341,
+      "sha256": "67541d51e3f94a30a980fee916d628f374e9fa92a7294ba45552954902c9a1e9",
+      "git_blob": "a80d0f8ab8faf3ec96b33913436bc7ba94c510a5"
+    },
+    {
+      "path": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+      "bytes": 8240,
+      "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0",
+      "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8"
+    },
+    {
+      "path": "verification/step4-pr333/intake_successor.py",
+      "bytes": 491,
+      "sha256": "4b705ce394b0dd55040bd6f0bd87799ab9ca5cd4862ad019e3a3bb4ad1f77fd6",
+      "git_blob": "8ea706a61322051ea0aed725df20e862716cda11"
+    },
+    {
+      "path": "verification/step4-pr333/intake_gate.py",
+      "bytes": 7589,
+      "sha256": "ccd05b971a4935fbd8ffc276bdf5c401d3f51e34a501d483217430c262730846",
+      "git_blob": "e738732a20f9ed531155f09082520ddc26e30fe2"
+    },
+    {
+      "path": "verification/step4-pr333/replay_successor.py",
+      "bytes": 295401,
+      "sha256": "291a10bca0a21e6480d8cf968d7cfa55582adc024785f67e1c0c030385252cbf",
+      "git_blob": "db41964eb64d947e78a639194f8174366a6f2df0"
+    },
+    {
+      "path": "verification/step4-pr333/closure_successor.py",
+      "bytes": 7243,
+      "sha256": "de9831ea66c96485b39fbeaefe3709780d0812b0de689af8a9683bc97bdddd1a",
+      "git_blob": "660fdd83f6673883c2fc8c7831f2084ad2bbd853"
+    }
+  ],
+  "central_registration_note": "This separate three-root proposal is not an input accepted by the unchanged R2 registry validator. Its denominator remains 61 roots and 15 scopes. Do not edit that validator or any existing registry to run this proposal. Reuse consumer, comparator, control and closure primitives in a separately labelled temporary check; central reviewed registration is a later action.",
+  "fresh_evidence": {
+    "read_only_source_binding": "PASS_SOURCE_BYTES_ONLY",
+    "independent_static_review": "COMPLETED_NO_VISIBLE_MISMATCH",
+    "lean_version_probe": "PASS_VERSION_ONLY",
+    "actual_import_prerequisite": "BLOCKED_DEPENDENCY_OBJECT",
+    "missing_project_objects": [
+      "PrimeError.olean",
+      "PolarLandau.olean",
+      "QuadFieldSplitting.olean"
+    ],
+    "fixture_compile": "NOT_RUN",
+    "candidate_compile": "NOT_RUN",
+    "named_exact_type_exports": "NOT_RUN",
+    "exact_type_universe_binder_comparator": "NOT_RUN",
+    "positive_comparator_control": "NOT_RUN",
+    "wrong_proposition_control": "NOT_RUN",
+    "extra_hypothesis_control": "NOT_RUN",
+    "implicit_binder_control": "NOT_RUN",
+    "universe_arity_control": "NOT_RUN",
+    "transitive_axiom_audit": "NOT_RUN",
+    "four_channel_closure": "NOT_RUN",
+    "repeat": "NOT_RUN",
+    "alternate": "NOT_RUN",
+    "independent_dependency_rebuild": "NOT_RUN",
+    "no_new_build_or_cache_mutation": true,
+    "receipts": [
+      {
+        "path": "followup/qualification/selected-prime-import-profile.json",
+        "sha256": "f2cd3ef48cfefcf53163d094d8138eb1c14e6def809a08465c7b72f965ebbbb0",
+        "location": "external handback evidence; outside governed source"
+      },
+      {
+        "path": "followup/qualification/selected-prime-static-review.json",
+        "sha256": "a6db1a9e9aa6dbe9c73543b03b567ba8fd8ecf2dad6abd093419caabe976df36",
+        "location": "external handback evidence; outside governed source"
+      }
+    ],
+    "historical_receipts_not_transferred": [
+      "R2 seven-root s1-obstructions",
+      "R3 finite-recurrence fixture timeout",
+      "R3 GWIN canonical or alternative source/qualification receipts",
+      "Family003 source or conditional contour receipts"
+    ]
+  },
+  "not_claimed": [
+    "finite higher-prime-power decomposition formally checked",
+    "factor-one cubic counting bound formally checked",
+    "centered tail identity or energy bound formally checked",
+    "APVK proved",
+    "SevenEighthsNonvanishing proved",
+    "selected-prime supplier proved",
+    "any original root or host S1.03 discharged"
+  ],
+  "handoff": "QUALIFICATION.md"
+}

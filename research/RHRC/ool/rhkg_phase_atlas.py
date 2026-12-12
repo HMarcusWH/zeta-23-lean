@@ -81,42 +81,39 @@ def index_receipt(rows: list[dict]) -> dict[str, dict]:
     return out
 
 
+def dependency_adjacency(index: dict[str, dict], projection: str) -> dict[str, tuple[str, ...]]:
+    if projection not in {"ANY", PROJECTION}:
+        raise ValueError(f"unsupported projection: {projection}")
+    return {
+        name: tuple(
+            dep["constant"] for dep in row.get("dependencies", [])
+            if dep.get("used_in_type") or dep.get("used_in_structure") or (
+                (projection == "ANY" or row.get("declaration_kind") != "THEOREM")
+                and dep.get("used_in_value")
+            )
+        )
+        for name, row in index.items()
+    }
+
+
+def reachable(adjacency: dict[str, tuple[str, ...]], roots) -> set[str]:
+    pending = list(roots)
+    seen = set()
+    while pending:
+        name = pending.pop()
+        if name in seen or name not in adjacency:
+            continue
+        seen.add(name)
+        pending.extend(dep for dep in adjacency[name] if dep not in seen)
+    return seen
+
+
 def dependency_closure(
     index: dict[str, dict],
     roots: list[str] | tuple[str, ...],
     projection: str,
 ) -> set[str]:
-    if projection not in {"ANY", PROJECTION}:
-        raise ValueError(f"unsupported projection: {projection}")
-    pending = list(roots)
-    seen: set[str] = set()
-    while pending:
-        name = pending.pop()
-        if name in seen:
-            continue
-        row = index.get(name)
-        if row is None:
-            continue
-        seen.add(name)
-        for dep in row.get("dependencies", []):
-            if projection == "ANY":
-                allowed = (
-                    dep.get("used_in_type")
-                    or dep.get("used_in_value")
-                    or dep.get("used_in_structure")
-                )
-            else:
-                allowed = (
-                    dep.get("used_in_type")
-                    or dep.get("used_in_structure")
-                    or (
-                        row.get("declaration_kind") != "THEOREM"
-                        and dep.get("used_in_value")
-                    )
-                )
-            if allowed and dep["constant"] not in seen:
-                pending.append(dep["constant"])
-    return seen
+    return reachable(dependency_adjacency(index, projection), roots)
 
 
 def local_only(index: dict[str, dict], names: set[str]) -> set[str]:
@@ -222,17 +219,12 @@ def build() -> tuple[list[dict], dict]:
     if ffbbp["reductions"][ffbbp["selected_reduction"]]["assurance_gate"]["passed"] is not True:
         fail("FFBBP selected reduction is not assured")
 
-    candidate_dep_rows = SOURCE_ONLY_SHARDS.load_rows()
-    candidate_index = index_receipt(candidate_dep_rows)
-    root_rows = [row for row in candidate_dep_rows if row.get("graph_role") == "SOURCE_ONLY_ROOT"]
-    if len(root_rows) != len(candidates):
-        fail("source-only dependency-root count drift")
-    root_names = {row["declaration"] for row in root_rows}
-    if root_names != set(by_candidate_name):
-        fail("source-only dependency roots do not match exactified candidate identities")
-
+    # Complete registered support before loading the independent candidate
+    # receipt. Avoid holding both large compiler dependency lists at once.
     registered_rows = REGISTERED_SHARDS.load_rows(REPO)
     registered_index = index_receipt(registered_rows)
+    registered_digest = REGISTERED_SHARDS.logical_digest(registered_rows)[0]
+    registered_adjacency = dependency_adjacency(registered_index, PROJECTION)
     bindings = json.loads(REGISTERED_BINDINGS.read_text(encoding="utf-8"))["bindings"]
     theorem_by_claim = {row["id"]: row["theorem"] for row in bindings}
     missing_claims = sorted(set(claim_ids) - set(theorem_by_claim))
@@ -242,10 +234,23 @@ def build() -> tuple[list[dict], dict]:
     family_supports: dict[str, set[str]] = {}
     for family in families:
         roots = [theorem_by_claim[cid] for cid in family["claim_ids"]]
-        closure = dependency_closure(registered_index, roots, PROJECTION)
+        closure = reachable(registered_adjacency, roots)
         family_supports[family["id"]] = local_only(registered_index, closure)
     distinctive = distinctive_supports(family_supports)
 
+    del registered_rows, registered_index, registered_adjacency
+
+    candidate_dep_rows = SOURCE_ONLY_SHARDS.load_rows()
+    candidate_index = index_receipt(candidate_dep_rows)
+    root_rows = [row for row in candidate_dep_rows if row.get("graph_role") == "SOURCE_ONLY_ROOT"]
+    if len(root_rows) != len(candidates):
+        fail("source-only dependency-root count drift")
+    root_names = {row["declaration"] for row in root_rows}
+    if root_names != set(by_candidate_name):
+        fail("source-only dependency roots do not match exactified candidate identities")
+
+    projected_adjacency = dependency_adjacency(candidate_index, PROJECTION)
+    all_adjacency = dependency_adjacency(candidate_index, "ANY")
     frontier_data = json.loads(FRONTIERS.read_text(encoding="utf-8"))
     frontier_declarations, frontier_probe = find_frontier_probe(frontier_data, config)
 
@@ -258,11 +263,11 @@ def build() -> tuple[list[dict], dict]:
         candidate = by_candidate_name[declaration]
         projected = local_only(
             candidate_index,
-            dependency_closure(candidate_index, [declaration], PROJECTION),
+            reachable(projected_adjacency, [declaration]),
         )
         any_support = local_only(
             candidate_index,
-            dependency_closure(candidate_index, [declaration], "ANY"),
+            reachable(all_adjacency, [declaration]),
         )
 
         projected_contacts = {
@@ -337,7 +342,7 @@ def build() -> tuple[list[dict], dict]:
             "ffbbp_source_only_module_cohort_count": ffbbp["source_only_module_cohort_count"],
             "source_only_candidate_sha256": digest_path(SOURCE_ONLY),
             "source_only_dependency_sha256": SOURCE_ONLY_SHARDS.logical_sha256(),
-            "registered_dependency_sha256": REGISTERED_SHARDS.logical_digest(registered_rows)[0],
+            "registered_dependency_sha256": registered_digest,
             "ffbbp_assurance_sha256": digest_path(FFBBP),
             "ool_reference_sha256": digest_path(REFERENCE),
             "projection_frontiers_sha256": digest_path(FRONTIERS),

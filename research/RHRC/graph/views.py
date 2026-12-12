@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import hashlib
-from collections import Counter, deque
+from collections import Counter, OrderedDict, deque
+from types import MappingProxyType
 from itertools import combinations
 
 
@@ -842,62 +843,86 @@ def dependency_edge_allowed(source_row: dict, dep: dict, projection: str) -> boo
     )
 
 
+class ProjectionIndex:
+    """One compiler receipt, with no sharing across build or validation runs."""
+
+    def __init__(self, rows: list[dict]):
+        self.rows = tuple(rows)
+        self.by_name = MappingProxyType({r["declaration"]: r for r in self.rows})
+        self._neighbors = {}
+        self._closures = OrderedDict()
+
+    def __iter__(self):
+        return iter(self.rows)
+
+    def neighbors(self, source: str, projection: str):
+        key = (source, projection)
+        if key not in self._neighbors:
+            row = self.by_name[source]
+            local, external = [], []
+            for dep in row["dependencies"]:
+                if dependency_edge_allowed(row, dep, projection):
+                    target = dep["constant"]
+                    if self.by_name[target]["repository_scope"] == "LOCAL":
+                        local.append(target)
+                    else:
+                        external.append(target)
+            self._neighbors[key] = (tuple(local), tuple(external))
+        return self._neighbors[key]
+
+    def entry(self, root: str, projection: str) -> dict:
+        if root not in self.by_name:
+            raise ValueError(f"unknown dependency root: {root}")
+        if self.by_name[root]["repository_scope"] != "LOCAL":
+            raise ValueError(f"dependency root is not project-local: {root}")
+        if projection not in DEPENDENCY_PROJECTIONS:
+            raise ValueError(f"unknown dependency projection: {projection}")
+        key = (root, projection)
+        if key not in self._closures:
+            depths = {root: 0}
+            external = set()
+            queue = deque([root])
+            while queue:
+                current = queue.popleft()
+                local, boundary = self.neighbors(current, projection)
+                external.update(boundary)
+                for target in local:
+                    if target not in depths:
+                        depths[target] = depths[current] + 1
+                        queue.append(target)
+            del depths[root]
+            # Bound per-process reuse, preserving exact BFS minimum depths.
+            if len(self._closures) >= 1536:
+                self._closures.popitem(last=False)
+            ordered = {name: depths[name] for name in sorted(depths)}
+            self._closures[key] = (ordered, tuple(sorted(external)))
+        self._closures.move_to_end(key)
+        depths, external = self._closures[key]
+        direct, boundary = self.neighbors(root, projection)
+        # Each binding gets its own mutable containers, including claim_id.
+        return {
+            "root_theorem": root,
+            "projection": projection,
+            "direct_local_dependencies": sorted(set(direct)),
+            "transitive_local_dependencies": list(depths),
+            "direct_external_boundaries": sorted(set(boundary)),
+            "transitive_external_boundaries": list(external),
+            "minimum_local_depth": depths.copy(),
+        }
+
+
 def dependency_projection_closure_entry(
-    compiler_receipt: list[dict],
+    compiler_receipt: list[dict] | ProjectionIndex,
     root: str,
     projection: str,
 ) -> dict:
-    row_by_name = {row["declaration"]: row for row in compiler_receipt}
-    if root not in row_by_name:
-        raise ValueError(f"unknown dependency root: {root}")
-    if row_by_name[root]["repository_scope"] != "LOCAL":
-        raise ValueError(f"dependency root is not project-local: {root}")
-
-    direct_local: list[str] = []
-    direct_external: list[str] = []
-    for dep in row_by_name[root]["dependencies"]:
-        if not dependency_edge_allowed(row_by_name[root], dep, projection):
-            continue
-        target = dep["constant"]
-        if row_by_name[target]["repository_scope"] == "LOCAL":
-            direct_local.append(target)
-        else:
-            direct_external.append(target)
-
-    depths: dict[str, int] = {root: 0}
-    external: set[str] = set(direct_external)
-    queue: deque[str] = deque([root])
-    while queue:
-        current = queue.popleft()
-        current_row = row_by_name[current]
-        depth = depths[current]
-        for dep in current_row["dependencies"]:
-            if not dependency_edge_allowed(current_row, dep, projection):
-                continue
-            target = dep["constant"]
-            target_row = row_by_name[target]
-            if target_row["repository_scope"] == "EXTERNAL":
-                external.add(target)
-                continue
-            if target not in depths:
-                depths[target] = depth + 1
-                queue.append(target)
-
-    return {
-        "root_theorem": root,
-        "projection": projection,
-        "direct_local_dependencies": sorted(set(direct_local)),
-        "transitive_local_dependencies": sorted(name for name in depths if name != root),
-        "direct_external_boundaries": sorted(set(direct_external)),
-        "transitive_external_boundaries": sorted(external),
-        "minimum_local_depth": {
-            name: depths[name] for name in sorted(depths) if name != root
-        },
-    }
+    if not isinstance(compiler_receipt, ProjectionIndex):
+        compiler_receipt = ProjectionIndex(compiler_receipt)
+    return compiler_receipt.entry(root, projection)
 
 
 def dependency_projection_closure_view(
-    compiler_receipt: list[dict],
+    compiler_receipt: list[dict] | ProjectionIndex,
     binding_data: dict,
     projection: str,
 ) -> dict:
@@ -927,7 +952,7 @@ def _set_relation(left: set[str], right: set[str]) -> str:
 
 
 def dependency_projection_summary_view(
-    compiler_receipt: list[dict],
+    compiler_receipt: list[dict] | ProjectionIndex,
     binding_data: dict,
     cohorts: list[dict],
 ) -> dict:
@@ -1077,7 +1102,7 @@ def _projection_atoms(
 
 
 def dependency_projection_quotients_view(
-    compiler_receipt: list[dict],
+    compiler_receipt: list[dict] | ProjectionIndex,
     lean_declarations: list[dict],
     binding_data: dict,
     quotient: dict,
@@ -1121,11 +1146,12 @@ def dependency_projection_quotients_view(
 
 
 def _cross_atom_edges(
-    compiler_receipt: list[dict],
+    compiler_receipt: list[dict] | ProjectionIndex,
     declaration_atom: dict[str, str],
     projection: str = "ANY",
 ) -> list[dict]:
-    row_by_name = {row["declaration"]: row for row in compiler_receipt}
+    row_by_name = (compiler_receipt.by_name if isinstance(compiler_receipt, ProjectionIndex)
+                   else {row["declaration"]: row for row in compiler_receipt})
     edges: list[dict] = []
     for source_row in compiler_receipt:
         source = source_row["declaration"]
@@ -1200,7 +1226,7 @@ def _transition_frontier_rows(edges: list[dict]) -> list[dict]:
 
 
 def dependency_projection_frontiers_view(
-    compiler_receipt: list[dict],
+    compiler_receipt: list[dict] | ProjectionIndex,
     binding_data: dict,
     quotient: dict,
     projection_quotients: dict,

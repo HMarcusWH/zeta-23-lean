@@ -1,0 +1,65 @@
+{
+  "source_hashes": [
+    {
+      "path": "/workspace/scratch/7c9eaea640b5/zeta-23-lean/Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
+      "bytes": 13842,
+      "sha256": "8407b970556ab2f3270c33039611c35a9ab7489e564f5e8e621a6fe2795058f1"
+    },
+    {
+      "path": "/workspace/scratch/7c9eaea640b5/zeta-23-lean/Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
+      "bytes": 10706,
+      "sha256": "17b34f70866604666fd551c671cae83f37a2d0570f844ae6b1d1fa19a435c8a7"
+    },
+    {
+      "path": "/workspace/scratch/7c9eaea640b5/zeta-23-lean/Zeta23/Step4Compression/Analytic/GWIN/M51GammaCore.lean",
+      "bytes": 8289,
+      "sha256": "11095579217895aaf8d74a7f644c80ec80f45bc8566ca24425548b172964f2b3"
+    },
+    {
+      "path": "/workspace/scratch/7c9eaea640b5/work/signed-window/GammaRawProbe.lean",
+      "bytes": 1665,
+      "sha256": "3272492c02885882bb8dd52a163badcd67f254c17f269b9a22ed71e2c3624e1f"
+    },
+    {
+      "path": "/workspace/scratch/7c9eaea640b5/work/signed-window/GammaMeanExpected.lean",
+      "bytes": 1426,
+      "sha256": "9ab09eca7964bff7312e5019a1758c8033acfe10c156e664b6f4700825cfb32e"
+    }
+  ],
+  "import_objects": [
+    {
+      "module": "Mathlib/Analysis/SpecialFunctions/Gamma/Basic.olean",
+      "present": false
+    },
+    {
+      "module": "Mathlib/Tactic/FieldSimp.olean",
+      "present": true
+    },
+    {
+      "module": "Mathlib/Tactic/Linarith.olean",
+      "present": true
+    },
+    {
+      "module": "Mathlib/Tactic/NormNum.olean",
+      "present": false
+    },
+    {
+      "module": "Mathlib/Tactic/Positivity.olean",
+      "present": false
+    },
+    {
+      "module": "Mathlib/Tactic/Ring.olean",
+      "present": false
+    }
+  ],
+  "first_blocker": "Mathlib.Analysis.SpecialFunctions.Gamma.Basic: exact pinned compiled import object absent",
+  "proof_compilations": 0,
+  "stock_proof_acceptance": false,
+  "axiom_checks": 0,
+  "closure_checks": 0,
+  "alternate_kernel_checks": 0,
+  "further_build_attempts": false,
+  "probe_layout_note": "The local work/signed-window/GammaMeanExpected.lean is the archival combined probe. The published review branch preserves it as GammaMeanCombinedProbe.lean and uses the separately uploaded Mathlib-only GammaMeanExpected.lean plus GammaMeanCheck.lean.",
+  "published_split_fixture_blob": "07896a141adc6551acbbbb007dc7c594400f8afa",
+  "published_split_consumer_blob": "1353abad33d10286163a51df59b37acb3aa25f8f"
+}

@@ -1,0 +1,284 @@
+{
+  "schema": "STEP4_R3_S4_PROPOSED_SUPPLEMENTAL_MAP_V1",
+  "status": "PROPOSED_FOR_CENTRAL_REVIEW_NOT_FROZEN_REGISTRY",
+  "base_commit": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "base_tree": "5065d9c3573765299fa37fc03ae72edc8f6b9a4d",
+  "original_contract_units": 186,
+  "original_expected_files": 136,
+  "original_registries": 5,
+  "assigned_original_units": 11,
+  "new_candidate_roots": 9,
+  "original_contract_discharge": [],
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "compiler": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_proof_inputs": [
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.hybrid_short_index",
+    "Data.short_forms",
+    "Data.enough_forms",
+    "Data.integral_forms_long",
+    "star_inequality",
+    "eventually_primeError_le_rpow",
+    "Zeta23Arithmetic.Principal.principal_weighted_upper"
+  ],
+  "attribution": "Levent Alpöge / Claude / Anthropic; lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207; Apache-2.0",
+  "scope_boundary": "Actual source-filtration reduction and construction-specific scale-price obstruction. No uniform actual determinant-depth cap or independent normalization. Local marked depths still depend on place and mark. Full transitive dependency cuts unverified.",
+  "fixture_history_note": "Local freeze commits preceded candidate authorship. Cloud recovery publications occurred after authorship; both recovered trees match the local frozen trees exactly. They are not represented as new pre-authorship freezes.",
+  "fixtures": [
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean",
+      "blob": "b0d5b16c4157bc0460a98a907ef5f4725dbb347b",
+      "sha256": "777a392b659a0d47f8cc092de5190575470fc07e13cfe8f44d276e1113404eca",
+      "size": 3893,
+      "module": "R3Expected.UniversalSourceDepth",
+      "local_pre_candidate_commit": "d5d0f7e17647278ed8bb3dbdf95ddfe5a73a14a4",
+      "recovery_publication_commit": "e38bacdbccc3f9ab66acf05bc127f416e6f04f79"
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "blob": "5160577bf9a8fd3f4bf8e805df61366a9cf436c4",
+      "sha256": "f1a91a201c71c6db01bcb16bb074264c6a599043ea4ffacfae97a03e64a6dd60",
+      "size": 2805,
+      "module": "R3Expected.CommonScaleBudget",
+      "local_pre_candidate_commit": "6bff0f673b8444035bbde51d4a2e942b9af5f254",
+      "recovery_publication_commit": "b7b09b0a9e18c9aee00769aa46260645e642e4f2"
+    }
+  ],
+  "roots": [
+    {
+      "id": "R3-04.01",
+      "root": "Data.m48_scaled_projected_kernel_eq",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalSourceDepth",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean",
+      "source_blob": "53909caf620e50f153c81e1d9a89db6551f4909c",
+      "source_sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean",
+      "fixture_module": "R3Expected.UniversalSourceDepth",
+      "expected": "R3S4UniversalSourceDepthExpected.scaledProjectedKernelEq",
+      "literal_expected_definition": "def scaledProjectedKernelEq : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime]\n    (ι : PadicPlace p) (q : ℚ) (s : D.G),\n    (((q : ℂ) • D.projectedPoincare s).restrictScalars embValRing).ker =\n      (((q : ℂ) • D.projectedPoincare 1).restrictScalars embValRing).ker",
+      "scope": "universal-source-filtration",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m47_actual_orbit_maps"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.02",
+      "root": "Data.m48_physical_source_preimage_eq",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalSourceDepth",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean",
+      "source_blob": "53909caf620e50f153c81e1d9a89db6551f4909c",
+      "source_sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean",
+      "fixture_module": "R3Expected.UniversalSourceDepth",
+      "expected": "R3S4UniversalSourceDepthExpected.physicalSourcePreimageEq",
+      "literal_expected_definition": "def physicalSourcePreimageEq : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime]\n    (ι : PadicPlace p) (q : ℚ) (ϑ : D.MFoldTwist) (s : D.G),\n    ((integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)).comap\n        (((q : ℂ) • D.projectedPoincare s).restrictScalars embValRing) =\n      ((integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)).comap\n        (((q : ℂ) • D.projectedPoincare 1).restrictScalars embValRing)",
+      "scope": "universal-source-filtration",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m47_actual_orbit_maps",
+        "Data.iota_principalRep",
+        "weylGauge_mul",
+        "Kf_le_localLevel"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.03",
+      "root": "Data.m48_marked_universal_source_depth",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalSourceDepth",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean",
+      "source_blob": "53909caf620e50f153c81e1d9a89db6551f4909c",
+      "source_sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean",
+      "fixture_module": "R3Expected.UniversalSourceDepth",
+      "expected": "R3S4UniversalSourceDepthExpected.markedUniversalSourceDepth",
+      "literal_expected_definition": "def markedUniversalSourceDepth : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)\n    (hp : p ∈ D.nonsplitPrimes) {Λ : Finset (FinPlace D.E)} (hΛ : D.IsFullMark Λ)\n    {q : ℚ}\n    (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.retainedScaleExponent p)\n    (φ : D.ramifiedColumns)\n    (hφ : (φ : D.Column) ∈ (Data.integralColumns (D := D) :\n      Submodule embValRing D.Column)),\n    let S : Submodule embValRing D.Column :=\n      Data.integralColumns.map ((Λ.attach.toList.map hΛ.1.markOperator).prod ^ D.m) ⊔\n        (p : embValRing)^D.jetCeil p • Data.integralColumns\n    let K := S.comap (D.ramifiedColumns.subtype.restrictScalars embValRing)\n    let f := (((q : ℂ) • D.projectedPoincare 1).restrictScalars embValRing)\n    ∃ e : ℕ, e ≤ D.jetCeil p ∧ (p : embValRing)^e • φ ∈ K ⊔ f.ker ∧\n      (∀ j < e, (p : embValRing)^j • φ ∉ K ⊔ f.ker) ∧\n      ∀ (s : D.G) (ϑ : D.MFoldTwist), p.Coprime ϑ.levelNorm →\n        D.Θ ϑ ((p : embValRing)^e • (((q : ℂ) • D.projectedPoincare s) φ))\n          ∈ integralForms ι",
+      "scope": "universal-source-filtration",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m48_marked_physical_depth",
+        "Data.m48_physical_source_preimage_eq"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.04",
+      "root": "Data.m48_marked_sum_filtration_le",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalSourceDepth",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean",
+      "source_blob": "53909caf620e50f153c81e1d9a89db6551f4909c",
+      "source_sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean",
+      "fixture_module": "R3Expected.UniversalSourceDepth",
+      "expected": "R3S4UniversalSourceDepthExpected.markedSumFiltrationLe",
+      "literal_expected_definition": "def markedSumFiltrationLe : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)\n    (hp : p ∈ D.nonsplitPrimes) {Λ : Finset (FinPlace D.E)} (hΛ : D.IsFullMark Λ)\n    {q : ℚ}\n    (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.retainedScaleExponent p)\n    (t : Finset D.G),\n    let S : Submodule embValRing D.Column :=\n      Data.integralColumns.map ((Λ.attach.toList.map hΛ.1.markOperator).prod ^ D.m) ⊔\n        (p : embValRing)^D.jetCeil p • Data.integralColumns\n    let K := S.comap (D.ramifiedColumns.subtype.restrictScalars embValRing)\n    let F : (t → D.ramifiedColumns) →ₗ[embValRing] D.rows :=\n      ∑ s : t, (((q : ℂ) • D.projectedPoincare s).restrictScalars embValRing).comp\n        (LinearMap.proj s)\n    let Ksum : Submodule embValRing (t → D.ramifiedColumns) :=\n      Submodule.pi Set.univ (fun _ : t => K)\n    ∀ (e : ℕ) (x : t → D.ramifiedColumns),\n      (p : embValRing)^e • x ∈ Ksum ⊔ F.ker →\n      ∀ (ϑ : D.MFoldTwist), p.Coprime ϑ.levelNorm →\n        D.Θ ϑ ((p : embValRing)^e • F x) ∈ integralForms ι",
+      "scope": "universal-source-filtration",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m48_marked_physical_integral"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.05",
+      "root": "Data.hybrid_short_norm_with_credit",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.CommonScaleBudget",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean",
+      "source_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4",
+      "source_sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "fixture_module": "R3Expected.CommonScaleBudget",
+      "expected": "R3S4CommonScaleExpected.archimedean_credit",
+      "literal_expected_definition": "def archimedean_credit : Prop :=\n  ∀ {P : Parameters} (D : Data P) (q : ℚ), 0 < q → ∀ C : ℝ,\n    log q + C ≤ ∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n      (D.retainedScaleExponent l : ℝ) * log l →\n    ∃ S ⊆ D.integralRamified, span ℂ S = ⊤ ∧\n      ∀ φ ∈ S, ∀ s (σ : ℂ ≃+* ℂ),\n        (D.Θ 1 (((q : ℂ) • D.projectedPoincare s) φ)).normSqAt σ ≤\n          exp (D.mainHeight - D.m * D.remainder + D.logB * D.budget - 2 * C)",
+      "scope": "common-scale-budget",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.seesaw",
+        "Data.span_short_ramifiedColumns",
+        "normSqAt_goodProjTranslate_le",
+        "weylNormSq_Bmu_le",
+        "Data.sum_allowedLoss_mul_log_le"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.06",
+      "root": "Data.exists_hybrid_rational_scale_exact",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.CommonScaleBudget",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean",
+      "source_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4",
+      "source_sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "fixture_module": "R3Expected.CommonScaleBudget",
+      "expected": "R3S4CommonScaleExpected.exact_hybrid_scale",
+      "literal_expected_definition": "def exact_hybrid_scale : Prop :=\n  ∀ {P : Parameters} (D : Data P),\n    ∃ q > (0 : ℚ),\n      log q = ∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n        (D.hybridScaleExponent l : ℝ) * log l ∧\n      ∀ l [Fact l.Prime],\n        ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.hybridScaleExponent l",
+      "scope": "common-scale-budget",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "exists_rat_log_eq_and_padic_norm_eq"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.07",
+      "root": "Data.m48_hybrid_scale_credit_bounds",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.CommonScaleBudget",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean",
+      "source_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4",
+      "source_sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "fixture_module": "R3Expected.CommonScaleBudget",
+      "expected": "R3S4CommonScaleExpected.hybrid_credit_bounds",
+      "literal_expected_definition": "def hybrid_credit_bounds : Prop :=\n  ∀ {P : Parameters} (D : Data P),\n    0 ≤ ∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n      ((D.retainedScaleExponent l : ℝ) - D.hybridScaleExponent l) * log l ∧\n    log P.d ≤ ∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n      ((D.retainedScaleExponent l : ℝ) - D.hybridScaleExponent l) * log l ∧\n    (∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n      ((D.retainedScaleExponent l : ℝ) - D.hybridScaleExponent l) * log l) ≤\n        (2 / 3 : ℝ) * D.budget",
+      "scope": "common-scale-budget",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.hybridScaleExponent_le",
+        "Data.hybridScaleExponent_ramified_add_one_le",
+        "Data.sum_allowedLoss_mul_log_le"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.08",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_served_affordable_rescaling_clearance",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.CommonScaleBudget",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean",
+      "source_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4",
+      "source_sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "fixture_module": "R3Expected.CommonScaleBudget",
+      "expected": "R3S4CommonScaleExpected.served_residual_clearance",
+      "literal_expected_definition": "def served_residual_clearance : Prop :=\n  ∀ (D : Data m48ServedParameters) (u : ℕ),\n    (u : ℝ) * log (535919 : ℝ) ≤\n      ∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n        ((D.retainedScaleExponent l : ℝ) - D.hybridScaleExponent l) * log l →\n    (D.logB ^ 41 - (5 / 3 : ℝ)) * D.budget <\n      ((D.m48ProjectedClearance 535919 - u : ℕ) : ℝ) * log (535919 : ℝ)",
+      "scope": "common-scale-budget",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m48_hybrid_scale_credit_bounds",
+        "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_served_clearance_lower"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.09",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_served_integer_rescaling_clearance",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.CommonScaleBudget",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean",
+      "source_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4",
+      "source_sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "fixture": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "fixture_module": "R3Expected.CommonScaleBudget",
+      "expected": "R3S4CommonScaleExpected.served_integer_rescaling",
+      "literal_expected_definition": "def served_integer_rescaling : Prop :=\n  ∀ (D : Data m48ServedParameters) (c u : ℕ),\n    0 < c → 535919 ^ u ∣ c →\n    log (c : ℝ) ≤ ∑ l ∈ D.nonsplitPrimes ∪ {D.N},\n      ((D.retainedScaleExponent l : ℝ) - D.hybridScaleExponent l) * log l →\n    (D.logB ^ 41 - (5 / 3 : ℝ)) * D.budget <\n      ((D.m48ProjectedClearance 535919 - u : ℕ) : ℝ) * log (535919 : ℝ)",
+      "scope": "common-scale-budget",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Zeta23Arithmetic.Research.Step4Compression.Continuation.m48_served_affordable_rescaling_clearance",
+        "Nat.le_of_dvd",
+        "Real.log_le_log"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    }
+  ],
+  "required_phases": [
+    "independent_fixture",
+    "candidate_compile",
+    "literal_type_universe_binder",
+    "axioms",
+    "four_channel_closure",
+    "fresh_stock_kernel",
+    "fresh_repeat",
+    "independent_dependencies",
+    "alternate",
+    "intended_controls"
+  ],
+  "phase_status": {
+    "independent_fixture": "NOT_RUN_NEW_ROOTS",
+    "candidate_compile": "NOT_RUN_NEW_ROOTS",
+    "literal_type_universe_binder": "NOT_RUN_NEW_ROOTS",
+    "axioms": "NOT_RUN_NEW_ROOTS",
+    "four_channel_closure": "NOT_RUN_NEW_ROOTS",
+    "fresh_stock_kernel": "NOT_RUN_NEW_ROOTS",
+    "fresh_repeat": "NOT_RUN_NEW_ROOTS",
+    "independent_dependencies": "NOT_RUN_NEW_ROOTS",
+    "alternate": "NOT_RUN_NEW_ROOTS",
+    "intended_controls": "NOT_RUN_NEW_ROOTS"
+  },
+  "claim_status": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ]
+}

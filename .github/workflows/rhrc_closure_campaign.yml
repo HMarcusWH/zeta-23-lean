@@ -4,6 +4,12 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/scripts/**'
+      - 'research/RHRC/tools/axiom_audit.py'
+      - 'research/RHRC/closure_batch/check_lean_proof_escapes.py'
       - 'Zeta23/CCM/**'
       - 'Zeta23/ExceptionalZero/**'
       - 'Zeta23/RHRC/**'
@@ -325,6 +331,7 @@ jobs:
             Zeta23/ExceptionalZero/CanonicalFirstCrossingConditionalRH.lean
 
   campaign-complete:
+    timeout-minutes: 10
     needs: [fast-integrity, lean-a, lean-b, lean-c, lean-d-bindings, lean-strength-audit, lean-contact, lean-first-crossing]
     runs-on: ubuntu-latest
     steps:

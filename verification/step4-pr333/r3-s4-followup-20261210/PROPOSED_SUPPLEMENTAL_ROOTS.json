@@ -1,0 +1,371 @@
+{
+  "schema": "STEP4_R3_S4_FOLLOWUP_PROPOSED_SUPPLEMENTAL_MAP_V1",
+  "status": "PROPOSED_FOR_CENTRAL_REVIEW_NOT_FROZEN_REGISTRY",
+  "base_commit": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "base_tree": "5065d9c3573765299fa37fc03ae72edc8f6b9a4d",
+  "followup_base_source_commit": "9f3451e5a729c85b3550183ef269ab6a4d1befab",
+  "source_binding_note": "Working candidate bytes are bound below. Fixture commits predate candidate bodies. This map is a proposal and is not accepted by the unchanged R2 registry validator.",
+  "original_contract_units": 186,
+  "original_expected_files": 136,
+  "original_registries": 5,
+  "assigned_original_units": 11,
+  "new_candidate_roots": 6,
+  "original_contract_discharge": [],
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "compiler": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_proof_inputs": [
+    "Data.IsMarked.hasType_prod_markOperator_pow",
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "Data.exists_indexDvd_Bmu_divisible",
+    "Data.hybrid_short_index",
+    "Data.short_forms",
+    "Data.enough_forms",
+    "Data.integral_forms_long",
+    "star_inequality",
+    "eventually_primeError_le_rpow",
+    "Zeta23Arithmetic.Principal.principal_weighted_upper"
+  ],
+  "attribution": "Levent Alpöge / Claude / Anthropic; lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207; Apache-2.0",
+  "scope_boundary": "Actual raw marked-product cost and all-place arbitrary-family IndexLe composition, preserving the existing rational scale, original norm, finite caller families, and one level charge. Retained B051/B052 specialist arithmetic, marked gauges, physical transfer and level Fourier inputs remain separately open; no independent supplier or original S4 unit is admitted. No optimum physical quotient index is asserted.",
+  "fixture_history_note": "Three literal fixture files are byte-identical to their local pre-candidate commits. The WholeSourceIndex fixture imports the earlier UniversalSourceDepth support candidate, not either new candidate; that support remains separately uncompiled/unqualified.",
+  "fixtures": [
+    {
+      "path": "verification/step4-pr333/r3-s4-followup-20261210/MarkedSourceCostExpected.lean",
+      "blob": "9175113345dfa1557423845f4f3e134dbf7932a0",
+      "sha256": "210907319c16f793e3afcb647770c63108ec707d4b7295b313209be503508ce7",
+      "size": 1828,
+      "module": "R3Expected.MarkedSourceCost",
+      "local_pre_candidate_commit": "5bdf13d6e00af3718f0606117cad90ab8db8758b",
+      "bytes_identical_to_freeze": true,
+      "historical_original_registry_fixture": false,
+      "qualification_status": "NOT_RUN"
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-followup-20261210/SourcePriceExpected.lean",
+      "blob": "a8d06e3748b3cc35a2e3541a0bcb76dcb9258af5",
+      "sha256": "f858aa72b5f92ddf757980bbfb27de5d7d13cf237c4ca4935c1e9b8652e140e9",
+      "size": 593,
+      "module": "R3Expected.SourcePrice",
+      "local_pre_candidate_commit": "8c8debd9b1ab913b72bce6d4dea2c6fb11318b5d",
+      "bytes_identical_to_freeze": true,
+      "historical_original_registry_fixture": false,
+      "qualification_status": "NOT_RUN"
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-followup-20261210/WholeSourceIndexExpected.lean",
+      "blob": "9646bc5134a5db91ec71caba81621f253e624da0",
+      "sha256": "684d3999670a13855d5c9b69010fcf0d5b7c130203ab9ae0cf94551abda5f9a8",
+      "size": 2191,
+      "module": "R3Expected.WholeSourceIndex",
+      "local_pre_candidate_commit": "5bdf13d6e00af3718f0606117cad90ab8db8758b",
+      "bytes_identical_to_freeze": true,
+      "historical_original_registry_fixture": false,
+      "qualification_status": "NOT_RUN"
+    }
+  ],
+  "roots": [
+    {
+      "id": "R3-04.10",
+      "lane": "R3-04",
+      "kind": "new_theorem_candidate",
+      "root": "Data.m48_raw_marked_cost_le",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.MarkedSourceCost",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/MarkedSourceCost.lean",
+      "source_blob": "740e30e600e8b9083226599485f3023e7a9f3fbb",
+      "source_sha256": "e1f66372ee40438430026f9aafbb6f938b751c9a532e3d162bdbc5d8c48a2675",
+      "source_size": 11472,
+      "fixture": "verification/step4-pr333/r3-s4-followup-20261210/MarkedSourceCostExpected.lean",
+      "fixture_module": "R3Expected.MarkedSourceCost",
+      "expected": "R3S4FollowupMarkedCostExpected.rawProductCostCap",
+      "literal_expected_definition": "def rawProductCostCap : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime] [PadicPlace p]\n    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ),\n    ((List.replicate D.m Λ.attach.toList).flatten.map fun u =>\n      (128 * (D.markExponent u.1 : ℝ) *\n          (D.logB / ((D.m : ℝ) * (p : ℝ))) +\n        1 / D.x ^ 14 * (D.jetCeil p : ℝ) + D.x ^ 40) *\n          (finrank ℂ D.Column : ℝ)).sum ≤\n      ((128 * D.logB + 1) * (D.f : ℝ) * (D.a : ℝ) / (p : ℝ)) *\n        (finrank ℂ D.Column : ℝ)",
+      "scope": "marked-source-cost",
+      "scope_registration": "PROPOSED_UNREGISTERED",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.le_of_hasLogBound",
+        "Data.IsMarked.card_le",
+        "Finset.sum_card_fiberwise_eq_card_filter"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.11",
+      "lane": "R3-04",
+      "kind": "new_theorem_candidate",
+      "root": "Data.IsMarked.m48_sharpened_hasType",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.MarkedSourceCost",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/MarkedSourceCost.lean",
+      "source_blob": "740e30e600e8b9083226599485f3023e7a9f3fbb",
+      "source_sha256": "e1f66372ee40438430026f9aafbb6f938b751c9a532e3d162bdbc5d8c48a2675",
+      "source_size": 11472,
+      "fixture": "verification/step4-pr333/r3-s4-followup-20261210/MarkedSourceCostExpected.lean",
+      "fixture_module": "R3Expected.MarkedSourceCost",
+      "expected": "R3S4FollowupMarkedCostExpected.sharpenedMarkedHasType",
+      "literal_expected_definition": "def sharpenedMarkedHasType : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime] [PadicPlace p]\n    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ),\n    HasType (p : embValRing) (Data.integralColumns (D := D)) (D.jetCeil p)\n      ((Λ.attach.toList.map hΛ.markOperator).prod ^ D.m)\n      (((128 * D.logB + 1) * (D.f : ℝ) * (D.a : ℝ) / (p : ℝ)) *\n        (finrank ℂ D.Column : ℝ))",
+      "scope": "marked-source-cost",
+      "scope_registration": "PROPOSED_UNREGISTERED",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m48_raw_marked_cost_le",
+        "Data.IsMarked.hasType_markOperator",
+        "HasType.prod"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.12",
+      "lane": "R3-04",
+      "kind": "new_theorem_candidate",
+      "root": "Data.m48_level_price_le",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.MarkedSourceCost",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/MarkedSourceCost.lean",
+      "source_blob": "740e30e600e8b9083226599485f3023e7a9f3fbb",
+      "source_sha256": "e1f66372ee40438430026f9aafbb6f938b751c9a532e3d162bdbc5d8c48a2675",
+      "source_size": 11472,
+      "fixture": "verification/step4-pr333/r3-s4-followup-20261210/SourcePriceExpected.lean",
+      "fixture_module": "R3Expected.SourcePrice",
+      "expected": "R3S4FollowupSourcePriceExpected.levelPrice",
+      "literal_expected_definition": "def levelPrice : Prop :=\n  ∀ {P : Parameters} (D : Data P),\n    D.allowedLoss D.N * Real.log (D.N : ℝ) ≤\n      (480 / D.logB ^ 2) * D.budget",
+      "scope": "source-price-budget",
+      "scope_registration": "PROPOSED_UNREGISTERED",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.log_N_mem_Icc",
+        "Data.m_mem",
+        "Data.roundUp_mem_Icc",
+        "Data.allowedLoss",
+        "Parameters.chiK_eq_one_of_modEq_one"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.13",
+      "lane": "R3-04",
+      "kind": "new_theorem_candidate",
+      "root": "Data.m48_cost_ratio_affordable",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.MarkedSourceCost",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/MarkedSourceCost.lean",
+      "source_blob": "740e30e600e8b9083226599485f3023e7a9f3fbb",
+      "source_sha256": "e1f66372ee40438430026f9aafbb6f938b751c9a532e3d162bdbc5d8c48a2675",
+      "source_size": 11472,
+      "fixture": "verification/step4-pr333/r3-s4-followup-20261210/SourcePriceExpected.lean",
+      "fixture_module": "R3Expected.SourcePrice",
+      "expected": "R3S4FollowupSourcePriceExpected.costRatioAffordable",
+      "literal_expected_definition": "def costRatioAffordable : Prop :=\n  ∀ {P : Parameters} (D : Data P),\n    128 / (3 * D.logB) + 1441 / (3 * D.logB ^ 2) ≤ 1",
+      "scope": "source-price-budget",
+      "scope_registration": "PROPOSED_UNREGISTERED",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.le_of_hasLogBound"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.14",
+      "lane": "R3-04",
+      "kind": "new_theorem_candidate",
+      "root": "Data.m48_whole_source_index",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceIndex",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/WholeSourceIndex.lean",
+      "source_blob": "caf5df78a5b23d2eaaf371c2f4bbe4045a26aebd",
+      "source_sha256": "370a2da60824f220efcb00ca3c201d770ade98944406209ccbd016bb6145296f",
+      "source_size": 12428,
+      "fixture": "verification/step4-pr333/r3-s4-followup-20261210/WholeSourceIndexExpected.lean",
+      "fixture_module": "R3Expected.WholeSourceIndex",
+      "expected": "R3S4FollowupWholeSourceIndexExpected.wholeSourceIndex",
+      "literal_expected_definition": "def wholeSourceIndex : Prop :=\n  ∀ {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)\n    (hp : p ∈ D.nonsplitPrimes) {Λ : Finset (FinPlace D.E)} (hΛ : D.IsFullMark Λ)\n    {q : ℚ}\n    (vq : ‖(q : ℂ_[p])‖ = ‖(p : ℂ_[p])‖ ^ D.retainedScaleExponent p),\n    let M : Submodule embValRing D.ramifiedColumns :=\n      Data.integralColumns.comap (D.ramifiedColumns.subtype.restrictScalars embValRing)\n    let N : Submodule embValRing D.rows :=\n      ⨅ (ϑ : D.MFoldTwist) (_ : p.Coprime ϑ.levelNorm),\n        (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)\n    ∃ r : ℕ,\n      (r : ℝ) ≤ ((128 * D.logB + 1) * (D.f : ℝ) * (D.a : ℝ) / (p : ℝ)) *\n        (finrank ℂ D.Column : ℝ) ∧\n      IndexDvd M (N.comap\n        (((q : ℂ) • D.projectedPoincare 1).restrictScalars embValRing))\n        ((p : embValRing)^r)",
+      "scope": "whole-source-index",
+      "scope_registration": "PROPOSED_UNREGISTERED",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.IsMarked.m48_sharpened_hasType",
+        "IndexDvd.comap",
+        "Data.m48_marked_physical_integral"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-04.15",
+      "lane": "R3-04",
+      "kind": "new_theorem_candidate",
+      "root": "Data.m48_whole_source_family_index",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceIndex",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S4/WholeSourceIndex.lean",
+      "source_blob": "caf5df78a5b23d2eaaf371c2f4bbe4045a26aebd",
+      "source_sha256": "370a2da60824f220efcb00ca3c201d770ade98944406209ccbd016bb6145296f",
+      "source_size": 12428,
+      "fixture": "verification/step4-pr333/r3-s4-followup-20261210/WholeSourceIndexExpected.lean",
+      "fixture_module": "R3Expected.WholeSourceIndex",
+      "expected": "R3S4FollowupWholeSourceIndexExpected.arbitraryFamilyIndex",
+      "literal_expected_definition": "def arbitraryFamilyIndex : Prop :=\n  ∀ {P : Parameters} (D : Data P) {q : ℚ}\n    (v : ∀ l [Fact l.Prime],\n      ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ D.hybridScaleExponent l)\n    (t : Finset D.G) {n : ℕ} (y : Fin n → D.rows)\n    (hy : ∀ i, y i ∈ Set.image2\n      (fun s φ => ((q : ℂ) • D.projectedPoincare s) φ)\n      (↑t : Set D.G) D.integralRamified),\n    D.IndexLe y\n      ((128 / (3 * D.logB) + 1441 / (3 * D.logB^2)) *\n        t.card * finrank ℂ D.Column * D.budget)",
+      "scope": "whole-source-index",
+      "scope_registration": "PROPOSED_UNREGISTERED",
+      "status": "CANDIDATE_UNCOMPILED",
+      "intended_required_dependencies": [
+        "Data.m48_whole_source_index",
+        "Data.m48_physical_source_preimage_eq",
+        "IndexDvd.sup",
+        "Data.exists_isMarked",
+        "Data.zero_index_of_unmarked_scale",
+        "Data.m48_level_projected_index",
+        "Data.projected_integral_of_unit_scale",
+        "Data.unit_index_of_integral_family",
+        "Data.sum_allowedLoss_mul_log_le",
+        "Data.m48_level_price_le"
+      ],
+      "dependency_inventory_status": "SOURCE_REVIEW_ONLY_NOT_TRANSITIVE_CLOSURE",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    }
+  ],
+  "scopes": {
+    "marked-source-cost": {
+      "root_ids": [
+        "R3-04.10",
+        "R3-04.11"
+      ],
+      "root_count": 2,
+      "epoch": "compact",
+      "execution_class": "COMPACT_ACTUAL_ARITHMETIC",
+      "registration": "PROPOSED_UNREGISTERED",
+      "status": "NOT_RUN"
+    },
+    "source-price-budget": {
+      "root_ids": [
+        "R3-04.12",
+        "R3-04.13"
+      ],
+      "root_count": 2,
+      "epoch": "compact",
+      "execution_class": "COMPACT_ACTUAL_ARITHMETIC",
+      "registration": "PROPOSED_UNREGISTERED",
+      "status": "NOT_RUN"
+    },
+    "whole-source-index": {
+      "root_ids": [
+        "R3-04.14",
+        "R3-04.15"
+      ],
+      "root_count": 2,
+      "epoch": "compact",
+      "execution_class": "COMPACT_ACTUAL_ARITHMETIC",
+      "registration": "PROPOSED_UNREGISTERED",
+      "status": "NOT_RUN"
+    }
+  },
+  "support_sources": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean",
+      "blob": "53909caf620e50f153c81e1d9a89db6551f4909c",
+      "sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "size": 8974,
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S4.UniversalSourceDepth",
+      "role": "PREEXISTING_FIXTURE_PREREQUISITE",
+      "status": "CANDIDATE_UNCOMPILED_NOT_PROMOTED"
+    }
+  ],
+  "retained_specialist_inputs": [
+    "Data.IsMarked.hasType_markOperator",
+    "Data.IsGoodDatum.gaugeLe_Bmu_of_isMarked",
+    "Data.IsGoodDatum.gaugeLe_pow_jetCeil_smul",
+    "Data.m48_marked_physical_integral",
+    "Data.m48_level_projected_index"
+  ],
+  "source_helpers": [
+    {
+      "path": "verification/step4-pr333/r2-integration-20261210/generate_probes.py",
+      "blob": "a80d0f8ab8faf3ec96b33913436bc7ba94c510a5",
+      "sha256": "67541d51e3f94a30a980fee916d628f374e9fa92a7294ba45552954902c9a1e9",
+      "size": 19341
+    },
+    {
+      "path": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+      "blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+      "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0",
+      "size": 8240
+    },
+    {
+      "path": "verification/step4-pr333/intake_successor.py",
+      "blob": "8ea706a61322051ea0aed725df20e862716cda11",
+      "sha256": "4b705ce394b0dd55040bd6f0bd87799ab9ca5cd4862ad019e3a3bb4ad1f77fd6",
+      "size": 491
+    },
+    {
+      "path": "verification/step4-pr333/intake_gate.py",
+      "blob": "e738732a20f9ed531155f09082520ddc26e30fe2",
+      "sha256": "ccd05b971a4935fbd8ffc276bdf5c401d3f51e34a501d483217430c262730846",
+      "size": 7589
+    },
+    {
+      "path": "verification/step4-pr333/closure_successor.py",
+      "blob": "660fdd83f6673883c2fc8c7831f2084ad2bbd853",
+      "sha256": "de9831ea66c96485b39fbeaefe3709780d0812b0de689af8a9683bc97bdddd1a",
+      "size": 7243
+    },
+    {
+      "path": "verification/step4-pr333/m36_policy.py",
+      "blob": "b64ded2ba1b3d9295cef33c1347ba12256b1f3e5",
+      "sha256": "d7a775691fba87456e392f0af8e1864cb93036f786f081df0d43207436adf9dd",
+      "size": 5053
+    }
+  ],
+  "original_r2_registry": {
+    "path": "verification/step4-pr333/r2-integration-20261210/SUPPLEMENTAL_ROOTS.json",
+    "blob": "e06d9e6ed50c0e5128d2977628bf3e455ea714fb",
+    "sha256": "303b28af4e7a2ac7c73e65d7880e98439e3d8ee1f68f2e2baa138c5d3c35c223",
+    "size": 88370
+  },
+  "comparison_generator": "verification/step4-pr333/r3-s4-followup-20261210/generate_proposed_consumers.py",
+  "comparison_extraction": "Existing unchanged consumer/load_comparator/control_sources functions only; no adaptation of original registry/count guards or qualification eligibility.",
+  "required_phases": [
+    "independent_fixture",
+    "candidate_compile",
+    "literal_type_universe_binder",
+    "axioms",
+    "four_channel_closure",
+    "fresh_stock_kernel",
+    "fresh_repeat",
+    "independent_dependencies",
+    "alternate",
+    "intended_controls"
+  ],
+  "phase_status": {
+    "independent_fixture": "NOT_RUN",
+    "candidate_compile": "NOT_RUN",
+    "literal_type_universe_binder": "NOT_RUN",
+    "axioms": "NOT_RUN",
+    "four_channel_closure": "NOT_RUN",
+    "fresh_stock_kernel": "NOT_RUN",
+    "fresh_repeat": "NOT_RUN",
+    "independent_dependencies": "NOT_RUN",
+    "alternate": "NOT_RUN",
+    "intended_controls": "NOT_RUN"
+  },
+  "claim_status": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ]
+}

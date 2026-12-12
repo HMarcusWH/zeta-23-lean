@@ -40,16 +40,28 @@ def parse_jsonl(text: str, origin: str) -> list[dict]:
     return rows
 
 
-def read_relation_shards(errors: list[str]) -> list[tuple[str, list[dict]]]:
-    """Read the fixed relation shards in key order as one logical dataset."""
-    shards: list[tuple[str, list[dict]]] = []
-    for path in graph_build.RELATION_SHARD_PATHS:
+def iter_relation_shards(errors: list[str], validate_row):
+    """Check shard order and schema as rows arrive, without retaining whole shards."""
+    for path, key in zip(graph_build.RELATION_SHARD_PATHS, graph_build.RELATION_SHARD_KEYS, strict=True):
         if not (REPO / path).is_file():
             errors.append(f"missing relation shard: {path}")
-            shards.append((path, []))
             continue
-        shards.append((path, read_jsonl_path(REPO / path)))
-    return shards
+        with (REPO / path).open(encoding="utf-8") as stream:
+            previous = None
+            for number, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"{path}:{number}: invalid JSON: {exc}") from exc
+                for error in validate_row(row):
+                    errors.append(f"{path}:{number}: schema validation failed: {error}")
+                if not isinstance(row, dict) or row.get("type") != "Relation":
+                    errors.append(f"{path}:{number}: expected Relation")
+                    continue
+                previous = check_relation_id(row, previous, key, path, number, errors)
+                yield row
 
 
 def relation_shard_file_errors() -> list[str]:
@@ -92,18 +104,23 @@ def relation_shard_row_errors(shards: list[tuple[str, list[dict]]]) -> list[str]
     for (path, rows), key in zip(shards, graph_build.RELATION_SHARD_KEYS):
         previous = None
         for index, row in enumerate(rows, start=1):
-            rid = row.get("id")
-            try:
-                row_key = graph_build.relation_shard_key(rid) if isinstance(rid, str) else None
-            except RuntimeError:
-                row_key = None
-            if row_key != key:
-                errors.append(f"{path}:{index}: relation id {rid!r} does not belong to shard {key}")
-                continue
-            if previous is not None and rid <= previous:
-                errors.append(f"{path}:{index}: relation ids not strictly increasing")
-            previous = rid
+            previous = check_relation_id(row, previous, key, path, index, errors)
     return errors
+
+
+def check_relation_id(row, previous, key, path, index, errors):
+    rid = row.get("id")
+    try:
+        row_key = graph_build.relation_shard_key(rid) if isinstance(rid, str) else None
+    except RuntimeError:
+        row_key = None
+    if row_key != key:
+        errors.append(f"{path}:{index}: relation id {rid!r} does not belong to shard {key}")
+        return previous
+    if previous is not None and rid <= previous:
+        errors.append(f"{path}:{index}: relation ids not strictly increasing")
+    return rid
+
 
 
 SUPPORTED_SCHEMA_KEYS = {
@@ -235,6 +252,40 @@ def validate_schema_value(
     return errors
 
 
+def schema_validator(schema: dict):
+    """Specialize only the disjoint, required type tags of the graph schema."""
+    def exhaustive(value):
+        return validate_schema_value(value, schema, schema)
+
+    # The base requires the tag and the second allOf clause fixes its value.
+    # A missing premise (including a future schema change) disables dispatch.
+    base = schema.get("$defs", {}).get("base", {})
+    if ("$ref" in base or base.get("type") != "object" or
+            "type" not in base.get("required", []) or "$ref" in schema):
+        return exhaustive
+    by_tag = {}
+    for branch in schema.get("oneOf", []):
+        if set(branch) != {"$ref"}:
+            return exhaustive
+        resolved = _resolve_ref(branch["$ref"], schema)
+        parts = resolved.get("allOf", [])
+        if ("$ref" in resolved or len(parts) != 2 or parts[0] != {"$ref": "#/$defs/base"}
+                or "$ref" in parts[1]):
+            return exhaustive
+        rule = parts[1].get("properties", {}).get("type", {})
+        tag = rule.get("const")
+        if "$ref" in rule or not isinstance(tag, str) or tag in by_tag:
+            return exhaustive
+        by_tag[tag] = {**schema, "oneOf": [branch]}
+
+    def validate(value):
+        tag = value.get("type") if isinstance(value, dict) else None
+        selected = by_tag.get(tag, schema) if isinstance(tag, str) else schema
+        return validate_schema_value(value, selected, schema)
+
+    return validate
+
+
 def report_failure(errors: list[str]) -> int:
     print("RHKG VALIDATION: FAIL")
     for error in errors:
@@ -250,36 +301,35 @@ def main() -> int:
     lean_declarations = read_jsonl("lean_declarations.jsonl")
     lean_source_declarations = read_jsonl("lean_source_declarations.jsonl")
     registry_nodes = read_jsonl("registry_nodes.jsonl")
-    relation_shards = read_relation_shards(errors)
-    relations = [row for _, rows in relation_shards for row in rows]
     errors.extend(relation_shard_file_errors())
     errors.extend(graph_build.SOURCE_ONLY_SHARDS.shard_file_errors())
     errors.extend(graph_build.REGISTERED_SHARDS.shard_file_errors(REPO))
-    errors.extend(relation_shard_row_errors(relation_shards))
 
     schema = json.loads(GRAPH_SCHEMA.read_text(encoding="utf-8"))
     for error in schema_definition_errors(schema):
         errors.append(f"GRAPH_SCHEMA invalid: {error}")
-    if not errors:
-        for collection_name, rows in (
-            ("repository_files.jsonl", repo_files),
-            ("lean_modules.jsonl", lean_modules),
-            ("lean_declarations.jsonl", lean_declarations),
-            ("lean_source_declarations.jsonl", lean_source_declarations),
-            ("registry_nodes.jsonl", registry_nodes),
-            *relation_shards,
-        ):
-            for index, row in enumerate(rows, start=1):
-                for error in validate_schema_value(row, schema, schema):
-                    errors.append(
-                        f"{collection_name}:{index}: schema validation failed: {error}"
-                    )
+    if errors:
+        return report_failure(errors)
+    validate_row = schema_validator(schema)
+    for collection_name, rows in (
+        ("repository_files.jsonl", repo_files),
+        ("lean_modules.jsonl", lean_modules),
+        ("lean_declarations.jsonl", lean_declarations),
+        ("lean_source_declarations.jsonl", lean_source_declarations),
+        ("registry_nodes.jsonl", registry_nodes),
+    ):
+        for index, row in enumerate(rows, start=1):
+            for error in validate_row(row):
+                errors.append(
+                    f"{collection_name}:{index}: schema validation failed: {error}"
+                )
+
 
     all_nodes = repo_files + lean_modules + lean_declarations + lean_source_declarations + registry_nodes
     node_ids: set[str] = set()
     all_ids: set[str] = set()
     duplicates: set[str] = set()
-    for row in all_nodes + relations:
+    for row in all_nodes:
         rid = row.get("id")
         if not rid:
             errors.append(f"node missing id: {row}")
@@ -316,18 +366,6 @@ def main() -> int:
             f"extra={sorted(actual_generated - declared_generated)}"
         )
 
-    generated_by_pairs = {
-        (rel["source"], rel["target"])
-        for rel in relations
-        if rel.get("kind") == "GENERATED_BY"
-    }
-    for path, producer in graph_build.GENERATED_PRODUCT_PRODUCER.items():
-        expected = (graph_build.file_id(path), graph_build.file_id(producer))
-        if expected not in generated_by_pairs:
-            errors.append(
-                f"generated product producer mismatch: {path} expected producer {producer}"
-            )
-
     for row in repo_files:
         if not (REPO / row["path"]).exists():
             errors.append(f"missing source path: {row['path']}")
@@ -361,10 +399,29 @@ def main() -> int:
     claim_node_ids = {
         n["id"] for n in registry_nodes if n["type"] == "RegisteredClaim"
     }
-    for rel in relations:
+    # Strictly increasing IDs and disjoint shard prefixes check relation duplicates.
+    # Only node collisions and the projections used below need to survive this pass.
+    relation_count = 0
+    actual_uses = {}
+    actual_proves = set()
+    actual_declares = set()
+    generated_by_pairs = set()
+    source_decl_relation_targets = set()
+    for rel in iter_relation_shards(errors, validate_row):
+        relation_count += 1
+        if rel.get("id") in all_ids:
+            errors.append(f"duplicate graph ID: {rel['id']}")
         kind = rel.get("kind")
         source = rel.get("source")
         target = rel.get("target")
+        if kind == "GENERATED_BY":
+            generated_by_pairs.add((source, target))
+        elif kind == "SOURCE_DECLARES":
+            source_decl_relation_targets.add(target)
+        elif kind == "DECLARES":
+            actual_declares.add((source, target))
+        elif kind == "PROVES":
+            actual_proves.add((source, target))
         if all(isinstance(value, str) for value in (kind, source, target)):
             expected_relation_id = "rh:rel:" + hashlib.sha256(
                 f"{kind}|{source}|{target}".encode("utf-8")
@@ -436,7 +493,18 @@ def main() -> int:
             ]
             if not all(isinstance(flag, bool) for flag in flags) or not any(flags):
                 errors.append(f"USES_CONSTANT channel metadata invalid: {rel}")
+            else:
+                # Reuse declaration ID strings across the million-edge projection.
+                if source in declaration_by_id and target in declaration_by_id:
+                    pair = (declaration_by_id[source]["id"], declaration_by_id[target]["id"])
+                    actual_uses[pair] = tuple(flags)
 
+    for path, producer in graph_build.GENERATED_PRODUCT_PRODUCER.items():
+        expected = (graph_build.file_id(path), graph_build.file_id(producer))
+        if expected not in generated_by_pairs:
+            errors.append(
+                f"generated product producer mismatch: {path} expected producer {producer}"
+            )
 
     expected_artifact_classes = {
         "ControlObject": {"CONTROL_STATE"},
@@ -481,9 +549,6 @@ def main() -> int:
         if not isinstance(source_decl.get("ordinal"), int) or source_decl["ordinal"] < 1:
             errors.append(f"source declaration has invalid ordinal: {source_decl}")
 
-    source_decl_relation_targets = {
-        rel["target"] for rel in relations if rel.get("kind") == "SOURCE_DECLARES"
-    }
     if source_decl_relation_targets != source_declaration_ids:
         errors.append(
             "SOURCE_DECLARES coverage mismatch: "
@@ -683,7 +748,7 @@ def main() -> int:
 
     expected_declares: set[tuple[str, str]] = set()
     expected_proves: set[tuple[str, str]] = set()
-    expected_uses: dict[tuple[str, str], tuple[bool, bool, bool]] = {}
+    uses_match = True
     binding_by_theorem = {row["theorem"]: row for row in registered_bindings["bindings"]}
 
     receipt_root_names = {
@@ -778,31 +843,13 @@ def main() -> int:
 
         for dep in compiler_row["dependencies"]:
             key = (decl_id, graph_build.declaration_id(dep["constant"]))
-            expected_uses[key] = (
+            if actual_uses.pop(key, None) != (
                 dep["used_in_type"],
                 dep["used_in_value"],
                 dep["used_in_structure"],
-            )
+            ):
+                uses_match = False
 
-    actual_declares = {
-        (rel["source"], rel["target"])
-        for rel in relations
-        if rel.get("kind") == "DECLARES"
-    }
-    actual_proves = {
-        (rel["source"], rel["target"])
-        for rel in relations
-        if rel.get("kind") == "PROVES"
-    }
-    actual_uses = {
-        (rel["source"], rel["target"]): (
-            rel.get("used_in_type"),
-            rel.get("used_in_value"),
-            rel.get("used_in_structure"),
-        )
-        for rel in relations
-        if rel.get("kind") == "USES_CONSTANT"
-    }
     if actual_declares != expected_declares:
         errors.append(
             "DECLARES relation projection mismatch: "
@@ -815,11 +862,12 @@ def main() -> int:
             f"missing={sorted(expected_proves - actual_proves)} "
             f"extra={sorted(actual_proves - expected_proves)}"
         )
-    if actual_uses != expected_uses:
+    if actual_uses or not uses_match:
         errors.append(
             "USES_CONSTANT relation projection does not exactly match compiler receipt"
         )
 
+    del actual_uses
     theorem_claim_map = json.loads(
         (GENERATED / "THEOREM_CLAIM_MAP.json").read_text(encoding="utf-8")
     )
@@ -1051,19 +1099,20 @@ def main() -> int:
             if product.get("graph_theorem_promotion") is not False:
                 errors.append(f"{name} permits graph theorem promotion")
 
+        projections = graph_build.ProjectionIndex(compiler_receipt)
         expected_projection_summary = graph_build.dependency_projection_summary_view(
-            compiler_receipt,
+            projections,
             registered_bindings,
             resolved_cohorts,
         )
         expected_projection_quotients = graph_build.dependency_projection_quotients_view(
-            compiler_receipt,
+            projections,
             lean_declarations,
             registered_bindings,
             resolved_quotient,
         )
         expected_projection_frontiers = graph_build.dependency_projection_frontiers_view(
-            compiler_receipt,
+            projections,
             registered_bindings,
             resolved_quotient,
             expected_projection_quotients,
@@ -1107,7 +1156,7 @@ def main() -> int:
         for binding in registered_bindings["bindings"]:
             root = binding["theorem"]
             any_entry = graph_build.dependency_projection_closure_entry(
-                compiler_receipt, root, "ANY"
+                projections, root, "ANY"
             )
             if set(any_entry["transitive_local_dependencies"]) != set(
                 old_by_claim[binding["id"]]["transitive_local_dependencies"]
@@ -1123,7 +1172,7 @@ def main() -> int:
             ):
                 projected = set(
                     graph_build.dependency_projection_closure_entry(
-                        compiler_receipt, root, projection
+                        projections, root, projection
                     )["transitive_local_dependencies"]
                 )
                 if not projected <= any_local:
@@ -1415,7 +1464,7 @@ def main() -> int:
         f"{sum(d.get('graph_role') == 'LOCAL_DEPENDENCY' for d in lean_declarations)} local dependencies; "
         f"{sum(d.get('graph_role') == 'EXTERNAL_BOUNDARY' for d in lean_declarations)} external boundaries; "
         f"{len(claim_nodes)} claim mirrors; {len(route_nodes)} route mirrors; "
-        f"{len(relations)} relations; terminal claim RH_OPEN)"
+        f"{relation_count} relations; terminal claim RH_OPEN)"
     )
     return 0
 

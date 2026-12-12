@@ -1,0 +1,1130 @@
+name: Step4 successor - contract replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/scripts/build_telemetry.py'
+      - 'Zeta23/Step4Compression/**'
+      - 'Zeta23Arithmetic/Research/Step4Compression/**'
+      - 'verification/step4-pr333/**'
+      - 'research/RHRC/integration/documentation_combined/**'
+      - '.github/workflows/step4-pr333-orchestrate.yml'
+  push:
+    branches: [research/step4-pr333-integration-20261203]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: step4-successor-v2-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STEP4_SUCCESSOR_EXPECTED_FREEZE: ac1f14e833d7067f0b1ebb78a238163023cd94d4
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate candidate tree and replay frozen source controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-source"
+          mkdir -p "$out"
+          python3 -B -c 'import json; from pathlib import Path; from research.RHRC.integration.documentation_combined.merge_all_scope import check_classification; print(json.dumps(check_classification(Path.cwd()), sort_keys=True))' > "$out/current-classification.json"
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0
+          python3 -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy.json"
+          python3 -O -B verification/step4-pr333/test_replay_checks.py > "$out/replay-policy-optimized.json"
+          cmp "$out/replay-policy.json" "$out/replay-policy-optimized.json"
+          bash verification/step4-pr333/audit_historical_successor.sh "$out"
+      - name: Preserve source evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-successor-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-source
+          if-no-files-found: warn
+
+  replay:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - epoch: generic
+            scope: original
+            purpose: stock
+          - epoch: generic
+            scope: original
+            purpose: independent-repeat
+          - epoch: native
+            scope: original
+            purpose: stock
+          - epoch: native
+            scope: original
+            purpose: independent-repeat
+          - epoch: native
+            scope: source-joins
+            purpose: independent-repeat
+          - epoch: compact
+            scope: original
+            purpose: stock
+          - epoch: compact
+            scope: original
+            purpose: independent-repeat
+          - epoch: calibration
+            scope: original
+            purpose: stock
+          - epoch: calibration
+            scope: original
+            purpose: independent-repeat
+          - epoch: generic
+            scope: continuation-m42-frame
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m42-frame
+            purpose: independent-repeat
+          - epoch: generic
+            scope: continuation-m49
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m49
+            purpose: independent-repeat
+          - epoch: generic
+            scope: continuation-m51-gamma
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m51-gamma
+            purpose: independent-repeat
+          - epoch: generic
+            scope: continuation
+            purpose: stock
+          - epoch: generic
+            scope: continuation
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation
+            purpose: stock
+          - epoch: compact
+            scope: continuation
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-attributed
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-intake-population
+            purpose: stock
+          - epoch: compact
+            scope: continuation-intake-population
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-intake-core
+            purpose: stock
+          - epoch: compact
+            scope: continuation-intake-core
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-intake-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-intake-attributed
+            purpose: independent-repeat
+          - epoch: compact
+            scope: continuation-m42-spectral-trace
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m42-m47-trace
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m55-finite-class-count
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m42-normalized-trace-attributed
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m47-frame
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m48-tagged
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m50-scalar
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m53-m54-core
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m55-finite
+            purpose: stock
+          - epoch: generic
+            scope: continuation-st27-retained
+            purpose: stock
+          - epoch: native
+            scope: continuation-st2-st3-sawtooth
+            purpose: stock
+          - epoch: native
+            scope: continuation-st2-st3-floor
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m30-metric
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m31-occupation
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m32-vacuum
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m47-coordinates
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m33-m35-core
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m33-m34-words
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m35-invariant
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m33-ordered-triangle-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m34-local-letters-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-metric-core-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m42-actual-trace-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m42-m35-petersson-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m42-m47-actual-frame-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m42-m47-direct-s3-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m48-actual-prefix
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m48-m49-tagged-handoff
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m49-fixed-height
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m53-actual-completion
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m53-tagged-handoff
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m54-actual-scales
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m54-sharp-handoff
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m54-sharp-period
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m55-end-period-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m55-full-actual-attributed
+            purpose: stock
+          - epoch: generic
+            scope: continuation-rh2-continuum-center
+            purpose: stock
+          - epoch: generic
+            scope: continuation-rh2-rational-centering
+            purpose: stock
+          - epoch: generic
+            scope: continuation-st28-height-root
+            purpose: stock
+          - epoch: generic
+            scope: continuation-st31-weyl-denominator
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m34-smith-word-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-block-trace
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-basis-evaluation
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-common-basis
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-eigencopy-grouping
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-finite-coordinates
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m50-population-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m50-tagged-selector-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m50-wide-rebase-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m51-polar-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m51-m50-handoff-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m33-vacuum-source-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m33-actual-chain-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-st28-actual-height-attributed
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m34-word-assembly
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m35-finite-orbit-average
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m34-saturation-core
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m48-retained-short-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m48-attributed-short-source
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m48-fixed-prefix-bridge
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m49-remaining-receivers-attributed
+            purpose: stock
+          - epoch: generic
+            scope: continuation-m28-scalar
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m28-paid-source-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m47-physical-covariance-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m49-attributed-handoff-source
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m50-attributed-handoff-source
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m34-actual-archive-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-actual-physical-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-orbit-matrix
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-actual-orbit-average-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m35-physical-blocks-receiver-attributed
+            purpose: stock
+          - epoch: compact
+            scope: continuation-m43-actual-isotypic-attributed
+            purpose: stock
+    name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
+    env:
+      STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
+      STEP4_REPLAY_PURPOSE: ${{ matrix.purpose }}
+      STEP4_REPLAY_EPOCH: ${{ matrix.epoch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Materialize isolated epoch
+        run: python3 -B .github/scripts/build_telemetry.py phase prepare -- bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - name: Authenticate the M51 handoff source cut and frozen GWIN.06
+        if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
+        env:
+          STEP4_CONTRACT_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STEP4_CONTRACT_SOURCE"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          test "$(jq -er .head "$receipt/successor-inputs.json")" = "$STEP4_CONTRACT_SOURCE"
+          python3 -B verification/step4-pr333/m51_handoff_cut.py source "$RUNNER_TEMP/step4-stage" "$receipt"
+      - name: Authenticate the exact repaired covolume source
+        if: matrix.scope == 'continuation-m50-population-attributed' || matrix.scope == 'continuation-m50-tagged-selector-attributed' || matrix.scope == 'continuation-m50-wide-rebase-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          repair=7f00e3e603a566df402907703fed8e225d101f46
+          path=Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
+          before=12a435f636b59836f4902efef63a2482d1d40033
+          after=39ec3422ad7052bba1fa0732234aeb4ef16b909f
+          git merge-base --is-ancestor "$repair" HEAD
+          test "$(git diff --name-only "$repair^1" "$repair")" = "$path"
+          test "$(git rev-parse "$repair^1:$path")" = "$before"
+          test "$(git rev-parse "$repair:$path")" = "$after"
+          test "$(git rev-parse "HEAD:$path")" = "$after"
+          test "$(git hash-object "$RUNNER_TEMP/step4-stage/$path")" = "$after"
+          printf '%s %s %s %s\n' "$repair" "$before" "$after" "$path" > "$RUNNER_TEMP/step4-receipt/m50-covolume-repair.txt"
+      - name: Authenticate the retained polar inputs and exact GWIN.06 proposition
+        if: matrix.scope == 'continuation-m51-polar-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          stage, receipt = map(Path, sys.argv[1:])
+          files = """
+          af2f813ce164db98a00572627a1dd1e38012b641 Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean
+          ae717c0423f3f471a41a84dd03fb963c1e9e3ca8 Zeta23Arithmetic/Lib/General/Analysis/ZpowSum.lean
+          81c8a3a94ee331e06d678752334e455240b86efc Zeta23Arithmetic/Lib/Adelic/Adeles/CoprimeValuation.lean
+          02560517d4e7fd71f97802909af637cccdb07bfc Zeta23Arithmetic/Lib/General/NumberTheory/Embeddings.lean
+          31786a062fcb43efb553baab5597e1851f4ebd81 Zeta23Arithmetic/Lib/General/NumberTheory/QuadField.lean
+          85994e8cb491dbfbf5a0ac42a685d9dd3e4047f4 Zeta23Arithmetic/Lib/General/NumberTheory/QuadFieldSplitting.lean
+          3a3dd67c9096903bed403af4587c895a56faeb2b Zeta23Arithmetic/Lib/Analytic/Landau/PolarLandau.lean
+          5e8bde763d99ce9f4f53bd7c68ef0f616e5782f8 Zeta23Arithmetic/New/Endgame/PrimeError.lean
+          70eea8c4316fa6b1ad3237e43a149432b91f2195 Zeta23Arithmetic/Lib/General/Analysis/OstrowskiTaussky.lean
+          375e3e864555662dcaee8366004ddb55cebb182b Zeta23Arithmetic/Lib/General/NumberTheory/ProcyclicImage.lean
+          04e787c902b64ae788a13d409938b540f56da754 Zeta23Arithmetic/Lib/General/NumberTheory/ClassNumberBound.lean
+          56d1add85acb2fa3d551b2cdd3eafae98c4d6f64 Zeta23Arithmetic/Lib/General/Algebra/SumOverUnits.lean
+          f875e81ba816ca83ce2f45b9e1e667452c903c23 Zeta23Arithmetic/Lib/General/NumberTheory/ZeroSymmetry.lean
+          ba3e88a238a051089c2c6fe7910016962774206f Zeta23Arithmetic/Lib/Analytic/PolyaVinogradov/PolyaVinogradov.lean
+          777d6db415d596cde4a836b115c15a6eadbe04e3 Zeta23Arithmetic/Lib/Analytic/DirichletTheta/MellinTheta.lean
+          518127d04837aab9cc80e077b18f5258cc8d1a0b Zeta23Arithmetic/Lib/Analytic/Primes/AuxiliaryPrimes.lean
+          14d9a7e7c8afed0a7c728b82141494c9d7ae5238 Zeta23Arithmetic/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean
+          8d21c0a7c867065272d7d13d33027b426ddeaacc Zeta23Arithmetic/New/Endgame/OneSidedCriterion.lean
+          """
+          inputs = {}
+          for row in files.strip().splitlines():
+              wanted, name = row.split()
+              got = subprocess.check_output(
+                  ["git", "hash-object", str(stage / name)], text=True).strip()
+              if got != wanted:
+                  raise ValueError(f"Retained polar source changed: {name}")
+              inputs[name] = got
+          old_file = "verification/step4-pr333/expected/GammaSuccessorExpected.lean"
+          old_commit = "6b2e219f8984022e64e4c7126b36cc64a80ae158"
+          old_blob = "79d73cab66d5a5f34c3f4d8d7c5da3a50a8bb12c"
+          old_lookup = f"{old_commit}:{old_file}"
+          if subprocess.check_output(["git", "rev-parse", old_lookup], text=True).strip() != old_blob:
+              raise ValueError("Unexpected inherited GWIN.06 fixture")
+          old = subprocess.check_output(["git", "show", old_lookup])
+          new = (stage / "Step4PR333Expected/M51PolarExpected.lean").read_bytes()
+          old_body = old.split(b"def GWIN06 : Prop :=", 1)[1].split(b"\nend ", 1)[0]
+          new_body = new.split(b"def GWIN06 : Prop :=", 1)[1].split(b"\nend ", 1)[0]
+          if old_body != new_body:
+              raise ValueError("M51 candidate must preserve the exact GWIN.06 proposition")
+          (receipt / "m51-retained-inputs.json").write_text(json.dumps({
+              "retained_input_blobs": inputs, "original_gwin06_fixture_commit": old_commit,
+              "original_gwin06_fixture_blob": old_blob, "proof_authority": False,
+          }, sort_keys=True, indent=2) + "\n")
+          PY
+      - name: Authenticate exact retained M25 source
+        if: matrix.scope == 'continuation-m28-paid-source-attributed'
+        env:
+          STEP4_CONTRACT_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          stage, receipt = map(Path, sys.argv[1:])
+          inputs = json.loads((receipt / "successor-inputs.json").read_bytes())
+          if (inputs["head"], inputs["epoch"], inputs["scope"], inputs["purpose"]) != (
+                  os.environ["STEP4_CONTRACT_SOURCE"], "compact", "continuation-m28-paid-source-attributed", "stock"):
+              raise ValueError("Unexpected exact compact M28 source identity")
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+
+          prefix = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
+          aggregate = prefix + "M25AggregateComposition.lean"
+          completion = prefix + "M25CommonCompletion.lean"
+          source_history = {
+              aggregate: (
+                  ("d7056b3251f9213b8e58dcf501d41e31eb792f5b", "003022220e7aa737b804e41c3ab075db1a2b44a0"),
+                  ("80194c7046b3d5b7527552b855440a9f5331b061", "7c444ca75ccfe13f4e4b942a0616a3a4c6706a70"),
+                  ("8ede24cccb32bc34523981fe5b446d49d3e82af5", "6ce0bbe0591e195b73a9750201231e66035833ec"),
+              ),
+              completion: (
+                  ("d7056b3251f9213b8e58dcf501d41e31eb792f5b", "beade4cd856d705ec158e43d8d31a5b55bc84a98"),
+                  ("891092b14b122b6dcb7844fdea01b6c546ee2c14", "3397a7912ff8aff8b9267defd2ed07c73bad3f04"),
+              ),
+          }
+          head = inputs["head"]
+          for path, history in source_history.items():
+              commits = [commit for commit, _ in history] + [head]
+              for old, new in zip(commits, commits[1:]):
+                  if git("merge-base", old, new) != old:
+                      raise ValueError(f"M25 historical repair is outside successor ancestry: {old}")
+              for commit, blob in history + ((head, history[-1][1]),):
+                  if git("rev-parse", f"{commit}:{path}") != blob:
+                      raise ValueError(f"M25 repair source differs: {commit}:{path}")
+
+          paths = {
+              aggregate: source_history[aggregate][-1][1],
+              completion: source_history[completion][-1][1],
+              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean": "d6e05f828f656af0ea70252506d78ba7fd46695c",
+              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean": "466114461408e166953083b13767ae9bef76114e",
+              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean": "346e08780b5a7e386b53969be7ed290bc814fea4",
+          }
+          pins = inputs["retained_core_source_blobs"]
+          if set(paths) != set(pins):
+              raise ValueError("Unexpected M28 retained core source cut")
+          archived = {aggregate: "bd34fe89fead685b338b12d246a582cc120baed2",
+                      completion: "af468d160ba4903548a59286a5ee9a056fbe62d1"}
+          for path, wanted in archived.items():
+              if pins[path]["archived_blob"] != wanted:
+                  raise ValueError(f"M25 original retained source differs: {path}")
+          for path, wanted in paths.items():
+              if (git("hash-object", str(stage / path)), pins[path]["source_blob"]) != (wanted, wanted):
+                  raise ValueError(f"Retained M25 source changed: {path}")
+          (receipt / "m28-retained-compact-inputs.json").write_text(json.dumps({
+              "path_blobs": paths, "source_history": source_history, "proof_authority": False,
+          }, sort_keys=True, indent=2) + "\n")
+          PY
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Verify the pinned Mathlib import and recover incomplete caches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          probe="$receipt/check-mathlib-import.lean"
+          printf '%s\n' 'import Mathlib' > "$probe"
+          if lake env lean "$probe" > "$receipt/mathlib-import.log" 2>&1; then
+            exit 0
+          fi
+          for attempt in 1 2; do
+            echo "Restoring pinned Mathlib cache, attempt $attempt"
+            if ! lake exe cache get Mathlib > "$receipt/mathlib-cache-$attempt.log" 2>&1; then
+              tail -30 "$receipt/mathlib-cache-$attempt.log"
+            fi
+            if lake env lean "$probe" > "$receipt/mathlib-import-$attempt.log" 2>&1; then
+              exit 0
+            fi
+          done
+          echo 'Building missing dependencies from the pinned sources.'
+          lake build +Mathlib > "$receipt/mathlib-build.log" 2>&1 || { tail -100 "$receipt/mathlib-build.log"; exit 1; }
+          lake env lean "$probe" > "$receipt/mathlib-import-rebuilt.log" 2>&1 || { cat "$receipt/mathlib-import-rebuilt.log"; exit 1; }
+      - name: Verify the retained M33 source formulas and Mathlib epoch
+        if: matrix.scope == 'continuation-m33-vacuum-source-attributed' || matrix.scope == 'continuation-m33-actual-chain-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/st28-actual-height-retained-pins.txt" <<'PINS'
+          111794a6c0995e4a5e8214be3f209d81ea77cb6b 111794a6c0995e4a5e8214be3f209d81ea77cb6b Zeta23Arithmetic/New/Exchange/ChainNorms.lean
+          75432d0038ef20405911b42e3a9fd4a6bd1dc6d7 75432d0038ef20405911b42e3a9fd4a6bd1dc6d7 Zeta23Arithmetic/Lib/Adelic/Unitary/CongruenceLevel.lean
+          1e69e9ff8f0386c287e3b1ee1ad50eefa436b8fe 1e69e9ff8f0386c287e3b1ee1ad50eefa436b8fe Zeta23Arithmetic/Lib/SiegelWeil/RallisInner/SharpData.lean
+          092165ce6cd4ec980354af854618e75fc2df16f0 092165ce6cd4ec980354af854618e75fc2df16f0 Zeta23Arithmetic/Lib/Weil/Construction/FiniteMultiplier.lean
+          e694679aa6da91209074b80d2aab3a2b4c1e9242 e694679aa6da91209074b80d2aab3a2b4c1e9242 Zeta23Arithmetic/New/Exchange/TriangleNorms.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify the retained height sources and Mathlib epoch
+        if: matrix.scope == 'continuation-st28-actual-height-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="699ae49d3838f555eeb4f687d1e083fa3cd5208c"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/st28-actual-height-retained-pins.txt" <<'PINS'
+          52ae844223f2e70baab5bddce5b5466cd504975b 52ae844223f2e70baab5bddce5b5466cd504975b Zeta23Arithmetic/New/Heights/Heights.lean
+          c4a5ade947438ec2b18fb0de800f08af1ab280a1 c4a5ade947438ec2b18fb0de800f08af1ab280a1 Zeta23Arithmetic/Lib/CM/Genus/QuadraticZeta.lean
+          31786a062fcb43efb553baab5597e1851f4ebd81 31786a062fcb43efb553baab5597e1851f4ebd81 Zeta23Arithmetic/Lib/General/NumberTheory/QuadField.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify exact archived and repaired donor sources
+        if: matrix.scope == 'continuation-m48-m49-tagged-handoff'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old active path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$active"
+            printf "%s %s %s\n" "$old" "$active" "$path"
+          done >"$out/m48-m49-retained-donor-pins.txt" <<'PINS'
+          aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 Zeta23Arithmetic/Lib/Adelic/CuspForms/LevelForms.lean
+          6a50a8625395accdb37ea57a49296ee8c326fb1b 6a50a8625395accdb37ea57a49296ee8c326fb1b Zeta23Arithmetic/New/Columns/LocalStatement.lean
+          a496a09556c5c51eb339c80cae73a6d849b2d8db a496a09556c5c51eb339c80cae73a6d849b2d8db Zeta23Arithmetic/New/Data/AdmissibleData.lean
+          9a8c3b05eb87494a8a9d653730955e853207216d 9a8c3b05eb87494a8a9d653730955e853207216d Zeta23Arithmetic/New/Data/Magnitudes.lean
+          1fe24a3d367415cc8704518285e1b1b6ab95e3be 1fe24a3d367415cc8704518285e1b1b6ab95e3be Zeta23Arithmetic/New/Endgame/LongForms.lean
+          0602da58bc2b0949aa79da5727f2bf55824c3cdf 0602da58bc2b0949aa79da5727f2bf55824c3cdf Zeta23Arithmetic/New/Endgame/ShortAndEnough.lean
+          9138ae3d87526029c252da02c377f4909f4e9b0c 9138ae3d87526029c252da02c377f4909f4e9b0c Zeta23Arithmetic/New/Exchange/CrudeRows.lean
+          52ae844223f2e70baab5bddce5b5466cd504975b 52ae844223f2e70baab5bddce5b5466cd504975b Zeta23Arithmetic/New/Heights/Heights.lean
+          1e7f66924221e48aea3cfc453000999507c474dc 1e7f66924221e48aea3cfc453000999507c474dc Zeta23Arithmetic/New/Heights/OneDeterminant.lean
+          6c9dd86e6cad9dd1330d370b9f3492794bb97b0f 6c9dd86e6cad9dd1330d370b9f3492794bb97b0f Zeta23Arithmetic/New/Rows/MonomialCoefficientVector.lean
+          7e62fae3b6f877e6abfd3ee43452803e4274d42c 7e62fae3b6f877e6abfd3ee43452803e4274d42c Zeta23Arithmetic/New/Rows/RowVolume.lean
+          6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
+          9c927f9c06669fbf129206334c616d82bf94c163 402b156c8c542dc59066181ca9497f28049863b9 Zeta23Arithmetic/Research/Step4Compression/Common/EndgameReceivers.lean
+          65758448c18fcfd2c5f42dc6c2a521851590c43c 65758448c18fcfd2c5f42dc6c2a521851590c43c Zeta23Arithmetic/Research/Step4Compression/Continuation/M17SourceJoinCandidates.lean
+          23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 23a0faab97a6f94d0e035c9ebf4882e6b61c1eb9 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22AttributedGeneratorRefactor.lean
+          66f290bfe0f67f1f78f3ad31aab75f4730ae9d99 9a83e98d9e21c1a3b6753fd1e867564d1e7e9b95 Zeta23Arithmetic/Research/Step4Compression/Continuation/M22DefectCompletionCandidate.lean
+          bbfca56e140cfe521e2e45c759c4e0a34db48f1b a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean
+          bd34fe89fead685b338b12d246a582cc120baed2 003022220e7aa737b804e41c3ab075db1a2b44a0 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean
+          cee476a90d7c3b5c9b874e64ac1f6e19876817d6 cee476a90d7c3b5c9b874e64ac1f6e19876817d6 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AttributedComposition.lean
+          af468d160ba4903548a59286a5ee9a056fbe62d1 beade4cd856d705ec158e43d8d31a5b55bc84a98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean
+          d6e05f828f656af0ea70252506d78ba7fd46695c d6e05f828f656af0ea70252506d78ba7fd46695c Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean
+          21148bf755a225abe9098e31a7430d99bad98e7f 466114461408e166953083b13767ae9bef76114e Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean
+          bdb1e434214378551e92e81654637edffbc90778 346e08780b5a7e386b53969be7ed290bc814fea4 Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean
+          a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
+          fea4d799b1d4f5fbca945b667803f7fd898baeb2 fea4d799b1d4f5fbca945b667803f7fd898baeb2 Zeta23Arithmetic/Research/Step4Compression/S34/DefectCompletion.lean
+          09dea541cefc1ca83d96fcc5fb29c38120df660a 09dea541cefc1ca83d96fcc5fb29c38120df660a Zeta23Arithmetic/Research/Step4Compression/S34/DefectDefinitions.lean
+          e737e6e4b33426ce65230bd6ffd2a80ccf174008 e737e6e4b33426ce65230bd6ffd2a80ccf174008 Zeta23Arithmetic/Research/Step4Compression/S34/JointCompletion.lean
+          d7b679def98121e7851d55e34403e6fbd6ce2739 d7b679def98121e7851d55e34403e6fbd6ce2739 Zeta23Arithmetic/Research/Step4Compression/S34/JointDefinitions.lean
+          d0687add006948aac5fbd1ac69924394d6e61c9b d0687add006948aac5fbd1ac69924394d6e61c9b Zeta23Arithmetic/Research/Step4Compression/S34Plus/AggregateCovolume.lean
+          febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
+          328308be9aa2ba6b0c0f37e0374926a153447956 328308be9aa2ba6b0c0f37e0374926a153447956 Zeta23Arithmetic/Research/Step4Compression/S4/HeightCancellation.lean
+          a533826814f5f8717c52b574ad2115058cea9eeb 39ec3422ad7052bba1fa0732234aeb4ef16b909f Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean
+          7bf7c7ea125e25e1f5b03d30d70d24caca4495c6 4138f89d90c54da6ff9bebd46cf36b4815912b34 Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
+          35e3a76164f898cb8fac8183827d52e953d46e92 35e3a76164f898cb8fac8183827d52e953d46e92 verification/step4-pr333/CONTRACTS.json
+          PINS
+      - name: Verify retained M53 donor pins and exact stage sources
+        if: matrix.scope == 'continuation-m53-actual-completion' || matrix.scope == 'continuation-m53-tagged-handoff'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            active="$(git rev-parse "HEAD:$path")"
+            if [[ "$path" != "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean" ]]; then
+              test "$active" = "$old"
+            fi
+            test "$(git hash-object "$stage/$path")" = "$active"
+            printf '%s %s %s\n' "$old" "$active" "$path"
+          done >"$out/m53-retained-donor-pins.txt" <<'PINS'
+          85fa8366b63ac2933798e0f2b3368e2697d65f7d Zeta23Arithmetic/Lib/Adelic/CuspForms/AlgebraicForms.lean
+          fb4b77a1fbde8c0b86aca2b00e58b1a45a903663 Zeta23Arithmetic/Lib/Adelic/CuspForms/DeltaForms.lean
+          aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 Zeta23Arithmetic/Lib/Adelic/CuspForms/LevelForms.lean
+          870f0b7203fd3393d4a40f1727ccb046ec3e177b Zeta23Arithmetic/Lib/GLn/Dual/DualWeights.lean
+          9f0803ea0636a2fede1c0827b1d56aeaf815c84b Zeta23Arithmetic/Lib/GLn/SchurModule/Hook.lean
+          c2e9f08a8d106d76f448865e91d98c2406046e20 Zeta23Arithmetic/Lib/GLn/SchurModule/WeightRepBasic.lean
+          a496a09556c5c51eb339c80cae73a6d849b2d8db Zeta23Arithmetic/New/Data/AdmissibleData.lean
+          9a8c3b05eb87494a8a9d653730955e853207216d Zeta23Arithmetic/New/Data/Magnitudes.lean
+          111794a6c0995e4a5e8214be3f209d81ea77cb6b Zeta23Arithmetic/New/Exchange/ChainNorms.lean
+          25f4f969275a8973f9f7021fe53f5d438e18e4ff Zeta23Arithmetic/New/Exchange/CostOfSquares.lean
+          9138ae3d87526029c252da02c377f4909f4e9b0c Zeta23Arithmetic/New/Exchange/CrudeRows.lean
+          6b6ee0097669777289ce6d55633f88291429624d Zeta23Arithmetic/New/Exchange/GridFirstColumns.lean
+          04e101a78c37c66977352473eb3609628d1caafe Zeta23Arithmetic/New/Exchange/GridMove.lean
+          a2ad1e7a40689add45f6ce81cd2513483824d917 Zeta23Arithmetic/New/Exchange/RowsReached.lean
+          6c9dd86e6cad9dd1330d370b9f3492794bb97b0f Zeta23Arithmetic/New/Rows/MonomialCoefficientVector.lean
+          949cbc1689194120dd050f1236790ab259b2d268 Zeta23Arithmetic/New/Seesaw/GradingsOfY.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          21148bf755a225abe9098e31a7430d99bad98e7f Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean
+          PINS
+      - name: Verify the retained M54 donor and Mathlib API pins
+        if: matrix.scope == 'continuation-m54-actual-scales' || matrix.scope == 'continuation-m54-sharp-handoff' || matrix.scope == 'continuation-m54-sharp-period'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r blob path; do
+            test "$(git rev-parse "$archived:$path")" = "$blob"
+            test "$(git rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$stage/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/m54-retained-donor-pins.txt" <<'PINS'
+          85fa8366b63ac2933798e0f2b3368e2697d65f7d Zeta23Arithmetic/Lib/Adelic/CuspForms/AlgebraicForms.lean
+          fb4b77a1fbde8c0b86aca2b00e58b1a45a903663 Zeta23Arithmetic/Lib/Adelic/CuspForms/DeltaForms.lean
+          6a7e3371f55d3794656565940b0804288cd9d6bd Zeta23Arithmetic/Lib/Adelic/Hecke/ClassMean.lean
+          dfada6ce32d2bdf8c93c689c0a843812c5804df1 Zeta23Arithmetic/Lib/GLn/Dual/ClassSum.lean
+          870f0b7203fd3393d4a40f1727ccb046ec3e177b Zeta23Arithmetic/Lib/GLn/Dual/DualWeights.lean
+          9f0803ea0636a2fede1c0827b1d56aeaf815c84b Zeta23Arithmetic/Lib/GLn/SchurModule/Hook.lean
+          a496a09556c5c51eb339c80cae73a6d849b2d8db Zeta23Arithmetic/New/Data/AdmissibleData.lean
+          9a8c3b05eb87494a8a9d653730955e853207216d Zeta23Arithmetic/New/Data/Magnitudes.lean
+          9138ae3d87526029c252da02c377f4909f4e9b0c Zeta23Arithmetic/New/Exchange/CrudeRows.lean
+          04e101a78c37c66977352473eb3609628d1caafe Zeta23Arithmetic/New/Exchange/GridMove.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r blob path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$mathlib/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/m54-mathlib-api-pins.txt" <<'PINS'
+          9a898d89a28728272efb973f9636ed1470f251c6 Mathlib/Analysis/SpecialFunctions/Exp.lean
+          67716c52d3de8a9c4cbbc8560fcfd369f3c80cf4 Mathlib/Analysis/SpecialFunctions/Log/Basic.lean
+          2d32031c862123b2f5dc70d2a30fd0952650c2bc Mathlib/Data/Matrix/Mul.lean
+          PINS
+      - name: Authenticate retained M55 arithmetic inputs
+        if: matrix.scope == 'continuation-m55-end-period-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          donor="$stage/Zeta23Arithmetic/New/Exchange"
+          test "$(git hash-object "$donor/GridFirstColumns.lean")" = 6b6ee0097669777289ce6d55633f88291429624d
+          test "$(git hash-object "$donor/GridMove.lean")" = 04e101a78c37c66977352473eb3609628d1caafe
+      - name: Authenticate retained M55 arithmetic inputs
+        if: matrix.scope == 'continuation-m55-full-actual-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          donor="$stage/Zeta23Arithmetic/New/Exchange"
+          test "$(git hash-object "$donor/GridFirstColumns.lean")" = 6b6ee0097669777289ce6d55633f88291429624d
+          test "$(git hash-object "$donor/GridMove.lean")" = 04e101a78c37c66977352473eb3609628d1caafe
+          test "$(git hash-object "$donor/CrudeRows.lean")" = 9138ae3d87526029c252da02c377f4909f4e9b0c
+      - name: Verify retained actual-frame donor and Mathlib API pins
+        if: matrix.scope == 'continuation-m42-m47-actual-frame-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/actual-frame-retained-pins.txt" <<'PINS'
+          af2f813ce164db98a00572627a1dd1e38012b641 af2f813ce164db98a00572627a1dd1e38012b641 Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean
+          0602da58bc2b0949aa79da5727f2bf55824c3cdf 0602da58bc2b0949aa79da5727f2bf55824c3cdf Zeta23Arithmetic/New/Endgame/ShortAndEnough.lean
+          111794a6c0995e4a5e8214be3f209d81ea77cb6b 111794a6c0995e4a5e8214be3f209d81ea77cb6b Zeta23Arithmetic/New/Exchange/ChainNorms.lean
+          5626bb92b5d24091fa6fac84a868af97bc986db7 5626bb92b5d24091fa6fac84a868af97bc986db7 Zeta23Arithmetic/New/Filling/FillingTheorem.lean
+          b2516eb0e8a6ddd499ce2ec9a0f631aea492adad b2516eb0e8a6ddd499ce2ec9a0f631aea492adad Zeta23Arithmetic/New/Filling/Moments.lean
+          3e3af503669a9714200c2e151390ba546f37569d 3e3af503669a9714200c2e151390ba546f37569d Zeta23Arithmetic/New/Filling/RowDimension.lean
+          b99a15058e2d2cabd077f2f285a12cf336cb3247 b99a15058e2d2cabd077f2f285a12cf336cb3247 Zeta23Arithmetic/New/Filling/Setup.lean
+          1e7f66924221e48aea3cfc453000999507c474dc 1e7f66924221e48aea3cfc453000999507c474dc Zeta23Arithmetic/New/Heights/OneDeterminant.lean
+          7e62fae3b6f877e6abfd3ee43452803e4274d42c 7e62fae3b6f877e6abfd3ee43452803e4274d42c Zeta23Arithmetic/New/Rows/RowVolume.lean
+          949cbc1689194120dd050f1236790ab259b2d268 949cbc1689194120dd050f1236790ab259b2d268 Zeta23Arithmetic/New/Seesaw/GradingsOfY.lean
+          b3c3dbccd528209cf089fbba549ed721d111d125 b3c3dbccd528209cf089fbba549ed721d111d125 Zeta23Arithmetic/New/Seesaw/IndexTypes.lean
+          af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 Zeta23Arithmetic/New/Trace/BadShare.lean
+          d1a917f6820f1a785887fb1348dd711bb8ba8a23 d1a917f6820f1a785887fb1348dd711bb8ba8a23 Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
+          2751c2bf9c14848731255d6af2236049b7f4d4c7 2751c2bf9c14848731255d6af2236049b7f4d4c7 Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean
+          a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
+          d7b679def98121e7851d55e34403e6fbd6ce2739 d7b679def98121e7851d55e34403e6fbd6ce2739 Zeta23Arithmetic/Research/Step4Compression/S34/JointDefinitions.lean
+          febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r blob path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$mathlib/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/actual-frame-mathlib-api-pins.txt" <<'PINS'
+          43dc270e625bde3b2fccdeef0277dfd2e287cd11 Mathlib/Analysis/Complex/Order.lean
+          2995bf49eda5fd6260b55c717ab3b384f665d0e8 Mathlib/Analysis/InnerProductSpace/Adjoint.lean
+          09d06e9147bd79a1edd6ee7cfc2b8a6ef9a68770 Mathlib/Analysis/InnerProductSpace/Basic.lean
+          48279d93f303ec50f88d434946d25f0f905135de Mathlib/Analysis/InnerProductSpace/Orthonormal.lean
+          faca794e57c6dbf186f94af4036b58d449d0d0d9 Mathlib/Analysis/InnerProductSpace/PiL2.lean
+          1f9a1368d958f5ce489b4434bf195531bd516f36 Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean
+          7c3af8f7d146c991417bc871e7a2abb2c4d27f59 Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean
+          3de95dfee9010afd978090e6872edd6789314f0b Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean
+          acf84fb7f90e87b774504d4afd3727255db42fdc Mathlib/Analysis/InnerProductSpace/Spectrum.lean
+          6ee00ba8605ced9c5ea570c8ed5054b88e5808be Mathlib/LinearAlgebra/Dimension/Constructions.lean
+          df7fee03d9459669352f630d7631741e9f96314c Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean
+          df3c9c8ad64214f55da4cbd0b757c6454ead918b Mathlib/LinearAlgebra/Matrix/Hermitian.lean
+          72af1f78fb2cc314b755a46b755c5cbbb51b294a Mathlib/LinearAlgebra/Matrix/PosDef.lean
+          fc44d74e5cb3b081d54914397ea74ea4fe9bfecc Mathlib/LinearAlgebra/Matrix/ToLin.lean
+          7d0783793896526cc392c50c756a58895f3c469f Mathlib/LinearAlgebra/Trace.lean
+          PINS
+      - name: Verify retained direct-s3 donor and Mathlib API pins
+        if: matrix.scope == 'continuation-m42-actual-trace-attributed' || matrix.scope == 'continuation-m42-m47-direct-s3-attributed' || matrix.scope == 'continuation-m48-actual-prefix'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/direct-s3-retained-pins.txt" <<'PINS'
+          af2f813ce164db98a00572627a1dd1e38012b641 af2f813ce164db98a00572627a1dd1e38012b641 Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean
+          0602da58bc2b0949aa79da5727f2bf55824c3cdf 0602da58bc2b0949aa79da5727f2bf55824c3cdf Zeta23Arithmetic/New/Endgame/ShortAndEnough.lean
+          111794a6c0995e4a5e8214be3f209d81ea77cb6b 111794a6c0995e4a5e8214be3f209d81ea77cb6b Zeta23Arithmetic/New/Exchange/ChainNorms.lean
+          5626bb92b5d24091fa6fac84a868af97bc986db7 5626bb92b5d24091fa6fac84a868af97bc986db7 Zeta23Arithmetic/New/Filling/FillingTheorem.lean
+          b2516eb0e8a6ddd499ce2ec9a0f631aea492adad b2516eb0e8a6ddd499ce2ec9a0f631aea492adad Zeta23Arithmetic/New/Filling/Moments.lean
+          3e3af503669a9714200c2e151390ba546f37569d 3e3af503669a9714200c2e151390ba546f37569d Zeta23Arithmetic/New/Filling/RowDimension.lean
+          b99a15058e2d2cabd077f2f285a12cf336cb3247 b99a15058e2d2cabd077f2f285a12cf336cb3247 Zeta23Arithmetic/New/Filling/Setup.lean
+          1e7f66924221e48aea3cfc453000999507c474dc 1e7f66924221e48aea3cfc453000999507c474dc Zeta23Arithmetic/New/Heights/OneDeterminant.lean
+          7e62fae3b6f877e6abfd3ee43452803e4274d42c 7e62fae3b6f877e6abfd3ee43452803e4274d42c Zeta23Arithmetic/New/Rows/RowVolume.lean
+          949cbc1689194120dd050f1236790ab259b2d268 949cbc1689194120dd050f1236790ab259b2d268 Zeta23Arithmetic/New/Seesaw/GradingsOfY.lean
+          b3c3dbccd528209cf089fbba549ed721d111d125 b3c3dbccd528209cf089fbba549ed721d111d125 Zeta23Arithmetic/New/Seesaw/IndexTypes.lean
+          af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 Zeta23Arithmetic/New/Trace/BadShare.lean
+          d1a917f6820f1a785887fb1348dd711bb8ba8a23 d1a917f6820f1a785887fb1348dd711bb8ba8a23 Zeta23Arithmetic/New/Trace/GoodFormTransfer.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          6985707712ce0f32bbd1e7b49bd0594f21c3526c 6985707712ce0f32bbd1e7b49bd0594f21c3526c Zeta23Arithmetic/Research/Step4Compression/Common/EndgameDefinitions.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          09525e0773b9c35b344ce53a062f57d5261012d2 09525e0773b9c35b344ce53a062f57d5261012d2 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23ActualRankReceiver.lean
+          2c59aef9dd6fab9168df2686ca2a8de4f5316a18 2c59aef9dd6fab9168df2686ca2a8de4f5316a18 Zeta23Arithmetic/Research/Step4Compression/Continuation/M23RankBudget.lean
+          16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
+          5497cc6f03343e6948601482f9d095ee41d5e72b 36fa26f6271aea064edee01e3794a302eea87137 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
+          2751c2bf9c14848731255d6af2236049b7f4d4c7 2751c2bf9c14848731255d6af2236049b7f4d4c7 Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean
+          a87ad4bcae7510e8324994170617462fa8e1cb19 a87ad4bcae7510e8324994170617462fa8e1cb19 Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean
+          d7b679def98121e7851d55e34403e6fbd6ce2739 d7b679def98121e7851d55e34403e6fbd6ce2739 Zeta23Arithmetic/Research/Step4Compression/S34/JointDefinitions.lean
+          febe9a39c30e702b45bbc16fb1a55324b6580a6d febe9a39c30e702b45bbc16fb1a55324b6580a6d Zeta23Arithmetic/Research/Step4Compression/S34Plus/Targets.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r blob path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$mathlib/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/direct-s3-mathlib-api-pins.txt" <<'PINS'
+          43dc270e625bde3b2fccdeef0277dfd2e287cd11 Mathlib/Analysis/Complex/Order.lean
+          2995bf49eda5fd6260b55c717ab3b384f665d0e8 Mathlib/Analysis/InnerProductSpace/Adjoint.lean
+          09d06e9147bd79a1edd6ee7cfc2b8a6ef9a68770 Mathlib/Analysis/InnerProductSpace/Basic.lean
+          48279d93f303ec50f88d434946d25f0f905135de Mathlib/Analysis/InnerProductSpace/Orthonormal.lean
+          faca794e57c6dbf186f94af4036b58d449d0d0d9 Mathlib/Analysis/InnerProductSpace/PiL2.lean
+          1f9a1368d958f5ce489b4434bf195531bd516f36 Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean
+          7c3af8f7d146c991417bc871e7a2abb2c4d27f59 Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean
+          3de95dfee9010afd978090e6872edd6789314f0b Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean
+          acf84fb7f90e87b774504d4afd3727255db42fdc Mathlib/Analysis/InnerProductSpace/Spectrum.lean
+          6ee00ba8605ced9c5ea570c8ed5054b88e5808be Mathlib/LinearAlgebra/Dimension/Constructions.lean
+          df7fee03d9459669352f630d7631741e9f96314c Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean
+          df3c9c8ad64214f55da4cbd0b757c6454ead918b Mathlib/LinearAlgebra/Matrix/Hermitian.lean
+          72af1f78fb2cc314b755a46b755c5cbbb51b294a Mathlib/LinearAlgebra/Matrix/PosDef.lean
+          fc44d74e5cb3b081d54914397ea74ea4fe9bfecc Mathlib/LinearAlgebra/Matrix/ToLin.lean
+          7d0783793896526cc392c50c756a58895f3c469f Mathlib/LinearAlgebra/Trace.lean
+          PINS
+      - name: Verify retained Petersson donor and Mathlib API pins
+        if: matrix.scope == 'continuation-m42-m35-petersson-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/Petersson-retained-pins.txt" <<'PINS'
+          af2f813ce164db98a00572627a1dd1e38012b641 af2f813ce164db98a00572627a1dd1e38012b641 Zeta23Arithmetic/Lib/General/LinearAlgebra/Base.lean
+          0602da58bc2b0949aa79da5727f2bf55824c3cdf 0602da58bc2b0949aa79da5727f2bf55824c3cdf Zeta23Arithmetic/New/Endgame/ShortAndEnough.lean
+          5626bb92b5d24091fa6fac84a868af97bc986db7 5626bb92b5d24091fa6fac84a868af97bc986db7 Zeta23Arithmetic/New/Filling/FillingTheorem.lean
+          b2516eb0e8a6ddd499ce2ec9a0f631aea492adad b2516eb0e8a6ddd499ce2ec9a0f631aea492adad Zeta23Arithmetic/New/Filling/Moments.lean
+          3e3af503669a9714200c2e151390ba546f37569d 3e3af503669a9714200c2e151390ba546f37569d Zeta23Arithmetic/New/Filling/RowDimension.lean
+          b99a15058e2d2cabd077f2f285a12cf336cb3247 b99a15058e2d2cabd077f2f285a12cf336cb3247 Zeta23Arithmetic/New/Filling/Setup.lean
+          1e7f66924221e48aea3cfc453000999507c474dc 1e7f66924221e48aea3cfc453000999507c474dc Zeta23Arithmetic/New/Heights/OneDeterminant.lean
+          b3c3dbccd528209cf089fbba549ed721d111d125 b3c3dbccd528209cf089fbba549ed721d111d125 Zeta23Arithmetic/New/Seesaw/IndexTypes.lean
+          af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 af1cf84cbfc90e006e95f5c9d19d98f48cf7b605 Zeta23Arithmetic/New/Trace/BadShare.lean
+          96bbec7436416d61eab11ed60aff8cb0fc8b96fa 96bbec7436416d61eab11ed60aff8cb0fc8b96fa Zeta23Arithmetic/New/Trace/GoodIdempotent.lean
+          05797c980d58ccb04d8cc1e4eb24d50544a3b7d1 5e254c366913c217e4d9d6b9c316ea7b9620cf98 Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean
+          16d64290f51ac1661474bbaa8a6f31266e71d30e d47d87c2fa9939da9add0058929d169e86240fa1 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24DyadGeometry.lean
+          5497cc6f03343e6948601482f9d095ee41d5e72b 36fa26f6271aea064edee01e3794a302eea87137 Zeta23Arithmetic/Research/Step4Compression/Continuation/M24SourceRankTransport.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r blob path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$mathlib/$path")" = "$blob"
+            printf '%s %s\n' "$blob" "$path"
+          done >"$out/Petersson-mathlib-api-pins.txt" <<'PINS'
+          2995bf49eda5fd6260b55c717ab3b384f665d0e8 Mathlib/Analysis/InnerProductSpace/Adjoint.lean
+          48279d93f303ec50f88d434946d25f0f905135de Mathlib/Analysis/InnerProductSpace/Orthonormal.lean
+          faca794e57c6dbf186f94af4036b58d449d0d0d9 Mathlib/Analysis/InnerProductSpace/PiL2.lean
+          1f9a1368d958f5ce489b4434bf195531bd516f36 Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean
+          7c3af8f7d146c991417bc871e7a2abb2c4d27f59 Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean
+          3de95dfee9010afd978090e6872edd6789314f0b Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean
+          acf84fb7f90e87b774504d4afd3727255db42fdc Mathlib/Analysis/InnerProductSpace/Spectrum.lean
+          6ee00ba8605ced9c5ea570c8ed5054b88e5808be Mathlib/LinearAlgebra/Dimension/Constructions.lean
+          7d0783793896526cc392c50c756a58895f3c469f Mathlib/LinearAlgebra/Trace.lean
+          PINS
+      - name: Verify the exact retained triangle source and Mathlib epoch
+        if: matrix.scope == 'continuation-m33-ordered-triangle-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="6ff8b966d0d70eafafb96b50bb2279916cace267"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/ordered-triangle-retained-pins.txt" <<'PINS'
+          e694679aa6da91209074b80d2aab3a2b4c1e9242 e694679aa6da91209074b80d2aab3a2b4c1e9242 Zeta23Arithmetic/New/Exchange/TriangleNorms.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify the exact retained triangle source and Mathlib epoch
+        if: matrix.scope == 'continuation-m35-metric-core-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="6ff8b966d0d70eafafb96b50bb2279916cace267"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/metric-core-retained-pins.txt" <<'PINS'
+          e694679aa6da91209074b80d2aab3a2b4c1e9242 e694679aa6da91209074b80d2aab3a2b4c1e9242 Zeta23Arithmetic/New/Exchange/TriangleNorms.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify the exact retained local lattice, double cosets and Mathlib epoch
+        if: matrix.scope == 'continuation-m34-local-letters-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="6ff8b966d0d70eafafb96b50bb2279916cace267"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/local-letters-retained-pins.txt" <<'PINS'
+          eba3d08dc60162d8995ec57b3113d89253d35464 eba3d08dc60162d8995ec57b3113d89253d35464 Zeta23Arithmetic/Lib/General/LinearAlgebra/ColumnLattices.lean
+          282ae581b7323f4b240af0746b4c0fb5c9e42231 282ae581b7323f4b240af0746b4c0fb5c9e42231 Zeta23Arithmetic/Lib/Weil/Unramified/HeckeGL.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Verify the exact retained local lattice, double cosets and Mathlib epoch
+        if: matrix.scope == 'continuation-m34-smith-word-attributed'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/step4-receipt"
+          stage="$RUNNER_TEMP/step4-stage"
+          archived="6ff8b966d0d70eafafb96b50bb2279916cace267"
+          while read -r old current path; do
+            test "$(git rev-parse "$archived:$path")" = "$old"
+            test "$(git rev-parse "HEAD:$path")" = "$current"
+            test "$(git hash-object "$stage/$path")" = "$current"
+            printf '%s %s %s\n' "$old" "$current" "$path"
+          done >"$out/smith-word-retained-pins.txt" <<'PINS'
+          eba3d08dc60162d8995ec57b3113d89253d35464 eba3d08dc60162d8995ec57b3113d89253d35464 Zeta23Arithmetic/Lib/General/LinearAlgebra/ColumnLattices.lean
+          282ae581b7323f4b240af0746b4c0fb5c9e42231 282ae581b7323f4b240af0746b4c0fb5c9e42231 Zeta23Arithmetic/Lib/Weil/Unramified/HeckeGL.lean
+          PINS
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      - name: Authenticate the retained inputs and pinned Mathlib APIs
+        if: matrix.scope == 'continuation-m35-block-trace' || matrix.scope == 'continuation-m43-basis-evaluation' || matrix.scope == 'continuation-m43-common-basis' || matrix.scope == 'continuation-m43-eigencopy-grouping' || matrix.scope == 'continuation-m43-finite-coordinates'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/step4-stage"
+          out="$RUNNER_TEMP/step4-receipt"
+          invariant="Zeta23Arithmetic/Research/Step4Compression/Continuation/M35InvariantSplit.lean"
+          projection="Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionDefinitions.lean"
+          isotypic="Zeta23Arithmetic/Research/Step4Compression/S3/IsotypicDefinitions.lean"
+          eigencopy="Zeta23Arithmetic/Research/Step4Compression/Continuation/M43EigenCopies.lean"
+
+          check_source() {
+            local path="$1" expected="$2"
+            test "$(git rev-parse "HEAD:$path")" = "$expected"
+            test "$(git hash-object "$stage/$path")" = "$expected"
+            printf '%s %s\n' "$expected" "$path"
+          }
+
+          {
+            case "$STEP4_REPLAY_SCOPE" in
+              continuation-m43-eigencopy-grouping)
+                test "$(git rev-parse "f81ccf92b96c30ed2e0e21a7772a6aadd20c77f8:$eigencopy")" = "d3dc603ec80bdc260372add441a044b100e5499b"
+                check_source "$eigencopy" c2db097224b50ae4695931a7c710e2c1897202b0
+                check_source "$invariant" 9d61a068fd1b366bab16c5019a24e6251df434bf
+                ;;
+              continuation-m43-finite-coordinates)
+                check_source "$invariant" 9d61a068fd1b366bab16c5019a24e6251df434bf
+                check_source "$projection" 2751c2bf9c14848731255d6af2236049b7f4d4c7
+                check_source "$isotypic" f45c27ccd0664c0fface961af3e8c9a2476df4b2
+                ;;
+              continuation-m43-common-basis|continuation-m43-basis-evaluation)
+                check_source "$invariant" 9d61a068fd1b366bab16c5019a24e6251df434bf
+                ;;
+              continuation-m35-block-trace)
+                check_source "$projection" 2751c2bf9c14848731255d6af2236049b7f4d4c7
+                ;;
+              *) exit 1 ;;
+            esac
+          } > "$out/retained-project-blobs.txt"
+
+          mathlib="$stage/.lake/packages/mathlib"
+          test "$(git -C "$mathlib" rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          while read -r expected path; do
+            test "$(git -C "$mathlib" rev-parse "HEAD:$path")" = "$expected"
+            test "$(git -C "$mathlib" hash-object "$path")" = "$expected"
+            printf '%s %s\n' "$expected" "$path"
+          done > "$out/mathlib-api-blobs.txt" <<'PINS'
+          0e2b6317a777c4d168a9098fb17ad33323efd4c3 Mathlib/Analysis/Complex/Norm.lean
+          09d06e9147bd79a1edd6ee7cfc2b8a6ef9a68770 Mathlib/Analysis/InnerProductSpace/Basic.lean
+          9e464cfcd28bd0ac75d7d79f814305a6c88a4a28 Mathlib/Analysis/InnerProductSpace/LinearMap.lean
+          9c0e1935f7d2c3b11bec0ecee72e3624a61841ea Mathlib/Analysis/InnerProductSpace/Orthogonal.lean
+          faca794e57c6dbf186f94af4036b58d449d0d0d9 Mathlib/Analysis/InnerProductSpace/PiL2.lean
+          acf84fb7f90e87b774504d4afd3727255db42fdc Mathlib/Analysis/InnerProductSpace/Spectrum.lean
+          f4eeff5cc601fac4658a864034be2e71d4429d2b Mathlib/Analysis/Normed/Operator/LinearIsometry.lean
+          80c4fd3f66ca34b754a300f1ac79312e7fcd920f Mathlib/Data/Fintype/EquivFin.lean
+          d7ac1a0148f95c952a7d7022efc6ef05f5d84fc7 Mathlib/Data/Fintype/OfMap.lean
+          d24dbb806f8d5b9a25fea4b8d28b07ac4b055894 Mathlib/LinearAlgebra/Dimension/Finite.lean
+          fc44d74e5cb3b081d54914397ea74ea4fe9bfecc Mathlib/LinearAlgebra/Matrix/ToLin.lean
+          e300fb9e2467dee217df8d1452840f75b3ec3116 Mathlib/Logic/Equiv/Defs.lean
+          PINS
+      - name: Challenge the checker in the actual compiler epoch
+        run: |
+          cd "$RUNNER_TEMP/step4-stage"
+          python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
+      - name: Replay frozen expected statements and stock axioms
+        run: python3 -B .github/scripts/build_telemetry.py phase proof -- python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Check all three same-head M51 handoff proof values
+        if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
+        env:
+          STEP4_CONTRACT_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STEP4_CONTRACT_SOURCE"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          test "$(jq -er .head "$receipt/successor-inputs.json")" = "$STEP4_CONTRACT_SOURCE"
+          python3 -B verification/step4-pr333/m51_handoff_cut.py proof "$RUNNER_TEMP/step4-stage" "$receipt"
+      - name: Replay the scoped host roots through fresh Lean4Lean kernels
+        if: (matrix.scope == 'continuation-m49' || matrix.scope == 'source-joins') && matrix.purpose == 'independent-repeat'
+        shell: bash
+        run: |
+          set -euo pipefail
+          checker="$RUNNER_TEMP/step4-lean4lean"
+          stage="$RUNNER_TEMP/step4-stage"
+          receipt="$RUNNER_TEMP/step4-receipt"
+          pin=5518bf83860bab48e8d53f1f447cdd6c50c30c3f
+          tree=f6dc8afe8c916c03f89fe94a4ae7150da28f9e37
+          batteries=76e1c118b0700b4ceafe99532e887d6431625e1a
+          git init -q "$checker"
+          git -C "$checker" fetch --depth=1 https://github.com/digama0/lean4lean.git "$pin"
+          git -C "$checker" checkout --detach FETCH_HEAD
+          test "$(git -C "$checker" rev-parse HEAD)" = "$pin"
+          test "$(git -C "$checker" rev-parse 'HEAD^{tree}')" = "$tree"
+          cmp "$checker/lean-toolchain" "$stage/lean-toolchain"
+          python3 -B - "$batteries" "$checker/lake-manifest.json" "$stage/lake-manifest.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          for path in sys.argv[2:]:
+              manifest = json.loads(Path(path).read_bytes())
+              pins = [p["rev"] for p in manifest["packages"] if p["name"] == "batteries"]
+              if pins != [sys.argv[1]]:
+                  raise SystemExit(f"Pinned Batteries identity differs in {path}")
+          PY
+          (
+            cd "$checker"
+            lake build +Lean4Lean.Replay
+          ) > "$receipt/lean4lean-build.log" 2>&1 || { tail -100 "$receipt/lean4lean-build.log"; exit 1; }
+          cd "$stage"
+          case "$STEP4_REPLAY_SCOPE" in
+            continuation-m49)
+              module_path=Zeta23Arithmetic/Research/Step4Compression/Continuation/M49Budget
+              module_blob=ffd2e77b6b82e5e786a9cd06aaca3765eff89acf
+              driver=m49_alternate.lean
+              log=lean4lean-m49-budget.log
+              markers=(M49_FRESH_ALTERNATE_PASS M49_CANCEL_FRESH_ALTERNATE_PASS)
+              ;;
+            source-joins)
+              module_path=Zeta23/Step4Compression/Native/S5/SourceIdentity
+              module_blob=7f90ae60c80dba1d35a45aafa67d8c663dc05046
+              driver=native_source_join_alternate.lean
+              log=lean4lean-native-source-joins.log
+              markers=(S500A_FRESH_ALTERNATE_PASS S500B_FRESH_ALTERNATE_PASS)
+              ;;
+            *) exit 2 ;;
+          esac
+          test "$(git hash-object "$module_path.lean")" = "$module_blob"
+          printf '%s\n' "$pin" "$tree" "$batteries" > "$receipt/lean4lean-pins.txt"
+          sha256sum "$module_path.lean" ".lake/build/lib/lean/$module_path.olean" > "$receipt/lean4lean-inputs.sha256"
+          lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean --run "$2"' _ \
+            "$checker/.lake/build/lib/lean" "$GITHUB_WORKSPACE/verification/step4-pr333/$driver" \
+            | tee "$receipt/$log"
+          for marker in "${markers[@]}"; do
+            test "$(grep -c "^$marker [1-9][0-9]* replayed declarations$" "$receipt/$log")" = 1
+          done
+      - name: Collect provisional evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-successor-${{ matrix.epoch }}-${{ matrix.scope }}-${{ matrix.purpose }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn

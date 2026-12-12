@@ -1,0 +1,108 @@
+{
+  "schema": "r2-b051-b052-supplemental-roots-v1",
+  "classification": "SUPPLEMENTAL_PROPOSAL_NOT_CENTRAL_REGISTRY",
+  "baseline": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+  "proof_source_commit": "31de9523a43d2cabe44766b3549164923c253f27",
+  "independent_fixture_commit": "e9e4290c044443c8b952083a29051fd008216c4d",
+  "original_contract_units": 186,
+  "original_expected_files": 136,
+  "original_units_owned_by_this_lane": 0,
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "roots": [
+    {
+      "declaration": "Data.m48_marked_physical_integral",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalIndexTransfer.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48PhysicalIndexTransfer",
+      "expected_definition": "R2B051B052Expected.markedPhysicalIntegral",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalTransferExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Data.m48_marked_physical_depth",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalIndexTransfer.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48PhysicalIndexTransfer",
+      "expected_definition": "R2B051B052Expected.markedPhysicalDepth",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalTransferExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Data.m48_marked_family_pivot_matrix",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalIndexTransfer.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48PhysicalIndexTransfer",
+      "expected_definition": "R2B051B052Expected.markedFamilyPivotMatrix",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalTransferExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Data.m48_selected_marked_pivot_matrix",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalIndexExamples.lean",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M48PhysicalIndexExamples",
+      "expected_definition": "R2B051B052Expected.selectedMarkedPivotMatrix",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalTransferExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction.indexDvd_one_iff",
+      "path": "Zeta23/Step4Compression/Common/PhysicalIndexObstruction.lean",
+      "module": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction",
+      "expected_definition": "Zeta23.Step4Compression.Common.PhysicalIndexObstructionExpected.indexDvd_one_iff",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalIndexObstructionExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction.indexDvd_map_one_iff",
+      "path": "Zeta23/Step4Compression/Common/PhysicalIndexObstruction.lean",
+      "module": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction",
+      "expected_definition": "Zeta23.Step4Compression.Common.PhysicalIndexObstructionExpected.indexDvd_map_one_iff",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalIndexObstructionExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction.identity_type_nonintegral_image",
+      "path": "Zeta23/Step4Compression/Common/PhysicalIndexObstruction.lean",
+      "module": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction",
+      "expected_definition": "Zeta23.Step4Compression.Common.PhysicalIndexObstructionExpected.identity_type_nonintegral_image",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalIndexObstructionExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    },
+    {
+      "declaration": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction.rational_half_scale_counterexample",
+      "path": "Zeta23/Step4Compression/Common/PhysicalIndexObstruction.lean",
+      "module": "Zeta23.Step4Compression.Common.PhysicalIndexObstruction",
+      "expected_definition": "Zeta23.Step4Compression.Common.PhysicalIndexObstructionExpected.rational_half_scale_counterexample",
+      "expected_path": "verification/step4-pr333/r2-b051-b052/expected/PhysicalIndexObstructionExpected.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "frozen_original_unit": null,
+      "independent_supplier": false
+    }
+  ],
+  "gates": {
+    "compile": "NOT_RUN",
+    "exact_type": "NOT_RUN",
+    "axioms": "NOT_RUN",
+    "transitive_dependency_closure": "NOT_RUN",
+    "repeat": "NOT_RUN",
+    "alternate_checker": "NOT_RUN"
+  },
+  "gate_requirements": [
+    "Use literal expected definitions; preserve universe and binder information in the exact-type comparison.",
+    "Authenticate the pinned Lean and Mathlib stage and derive transitive closure from compiled proof terms.",
+    "Central adoption must extend and reseal supplemental scope explicitly; this file is not an accepted registry.",
+    "Keep RH_OPEN / C1_OPEN / STEP4_INDEPENDENT_SUPPLIER_OPEN."
+  ]
+}

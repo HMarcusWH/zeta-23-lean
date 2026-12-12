@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-09T15:50:58.531887+00:00",
+  "stage": "/tmp/s4q-stage-v6",
+  "candidate_head": "dc0846a2a4743f69b3ac1bfb9a1c0ed316692ce0",
+  "candidate_tree": "b3397f61e3e763574fbc348f933e46006707ea61",
+  "prepared_stage_record": "/workspace/scratch/a57114a0f8e5/evidence/qualification-v6/receipts/prepared-stage.json",
+  "prepared_stage_sha256": "3dfa5f8faf555d4a44131082614dc95c87bc94998abe0d3d7006ee78755aacdf",
+  "lakefile_sha256": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
+  "lake_manifest_sha256": "df11d74a0233c7f14b55b57c4369c6d9adfff1b3cee1d2b6c196be28b7e713ba",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "project_olean_count": 0,
+  "review_sources": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean",
+      "git_blob": "d18f14f93b4cbc35df767428d08f2b11cd4a665b",
+      "sha256": "5b0e69df2ebabf8b3c84272d679b509f04274a6f3e87f2ad13c5ccbfd31429a3",
+      "bytes": 1423
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientReceipt.lean",
+      "git_blob": "552f47318f0ca0973562081c4cf482c25ebc79c2",
+      "sha256": "9e873c545432cd360555353eee2b4ac369f8099f448c6615186ee0bb8c70543e",
+      "bytes": 7153
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/TraceCommonPrefixQuotientReceipt.lean",
+      "git_blob": "b5dc5a11ff7a96c45b51a59c40befde4deb116c4",
+      "sha256": "cd0cbca7f654aa106f0ca2fbc84f2e44de6e11652a407122ac3974364c752626",
+      "bytes": 1632
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ExplicitClearing.lean",
+      "git_blob": "d74e9835959ce180b5cec359d2264886e1730e04",
+      "sha256": "242d007faa01bb555f2769e9d7e63d00ff3be3e315ea2b27911a9417b3e5e66c",
+      "bytes": 1921
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean",
+      "git_blob": "b7a4027e04f6371dcfbd36799e4e96f1b45273ec",
+      "sha256": "b254c44e2a8f3e728901723d4738726bf9b6fa6921aa8e472ec9e77ac23e4aaf",
+      "bytes": 7445
+    }
+  ],
+  "new_expected_fixture_already_staged": false,
+  "lean_build_run": false,
+  "proof_acceptance": false
+}

@@ -1,0 +1,14 @@
+import Zeta23Arithmetic.Research.Step4Compression.S34Slack.BalancedTolerance
+import BalancedToleranceExpected
+
+open Zeta23Arithmetic.Research.Step4Compression.S34Slack
+
+example : S34SlackR2Expected.ResidualMonotone := balanced_residual_mono_tolerance
+example : S34SlackR2Expected.GoodMonotone := balancedGood_mono_tolerance
+example : S34SlackR2Expected.PopulationMonotone := countRich_balancedGood_mono_tolerance
+example : S34SlackR2Expected.FullSmallEquivalence := balanced_supplier_iff_small_tolerance
+
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_residual_mono_tolerance
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.balancedGood_mono_tolerance
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.countRich_balancedGood_mono_tolerance
+#print axioms Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_supplier_iff_small_tolerance

@@ -1,0 +1,17 @@
+{
+  "status": "PASS_INTEGER_METADATA_ONLY",
+  "checks": 6,
+  "d": "9239",
+  "p": "535919",
+  "N0": "18480",
+  "assertions": {
+    "d_is_prime": true,
+    "p_is_prime": true,
+    "N0_eq_2_times_d_plus_1": true,
+    "p_eq_29N0_minus_1": true,
+    "minus_p_mod_N0_eq_1": true,
+    "p_is_quadratic_nonresidue_mod_d": true
+  },
+  "actual_row_index_tested": false,
+  "actual_multifold_twist_tested": false
+}

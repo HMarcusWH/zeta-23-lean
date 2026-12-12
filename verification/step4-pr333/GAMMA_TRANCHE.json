@@ -1,0 +1,39 @@
+{
+  "expected_source_commit": "c3102a679e95b86591791a583947d233afebeaec",
+  "units": [
+    {
+      "unit_id": "GWIN.03",
+      "owner": "gwin",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_signed_mean_uniform",
+      "expected": "Step4PR333Expected.GammaSuccessor.GammaSignedMean",
+      "file": "Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "GWIN.06",
+      "owner": "gwin",
+      "epoch": "compact",
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.exists_window_sub_mul_le_gamma",
+      "expected": "Step4PR333Expected.GammaSuccessor.GWIN06",
+      "file": "Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    }
+  ],
+  "alternative_helpers": [
+    {
+      "root": "Zeta23.Step4Compression.Analytic.GWIN.gamma_tilt_budgets",
+      "expected": "Step4PR333Expected.GammaSuccessor.GammaTiltBounds",
+      "covers": [
+        "GWIN.04",
+        "GWIN.05"
+      ],
+      "status": "ALTERNATIVE_TAIL_BOUND_PENDING_REVIEW"
+    }
+  ],
+  "notes": [
+    "Left and right tail majorants use fixed Laplace tilts 6 and 1 and growth exp(3t+v), instead of the factorial estimate in the original v1.1 plan. Exact signed-window theorem type unchanged. The original GWIN.04/.05 exact intermediate scalar bounds remain tracked separately until proof or reviewed replacement."
+  ]
+}

@@ -1,0 +1,21 @@
+✔ [26/41] Built Cache.Query:c.o (748ms)
+✔ [27/41] Built Cache.Upload.Rclone:c.o (360ms)
+✔ [31/41] Built Cache.Upload.Curl:c.o (265ms)
+✔ [32/41] Built Cache.Warning:c.o (380ms)
+✔ [33/41] Built Cache.Upload.S3:c.o (367ms)
+✔ [35/41] Built Cache.Upload.Azure:c.o (205ms)
+✔ [37/41] Built Cache.Upload.Defs:c.o (218ms)
+✔ [39/41] Built Cache.Upload:c.o (337ms)
+✔ [40/41] Built Cache.Main:c.o (1.7s)
+Some required targets logged failures:
+- Cache.Cli:c.o
+- Cache.Lean:c.o
+- Batteries.Tactic.OpenPrivate:c.o
+- Cache.IO:c.o
+- Cache.Hashing:c.o
+- Cache.Env:c.o
+- Cache.Infra:c.o
+- Cache.Location:c.o
+- Cache.Requests:c.o
+- Cache.Marker:c.o
+error: build failed

@@ -1,0 +1,13 @@
+--- a/Zeta23/ThmE/GammaSideChi.lean
++++ b/Zeta23/ThmE/GammaSideChi.lean
+@@ -96,7 +96,9 @@
+     have hcomp : DifferentiableAt ℂ (Complex.Gammaℝ ∘ fun z : ℂ => z + (κ:ℂ)) s :=
+       DifferentiableAt.comp s hG haff
+     exact hcomp
+-  rw [e, logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))
++  rw [e]
++  change logDeriv ((fun s : ℂ => (q : ℂ) ^ (s / 2)) * (fun s : ℂ => Complex.Gammaℝ (s + κ))) s = _
++  rw [logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))
+     (g := fun s : ℂ => Complex.Gammaℝ (s + κ)) s hf hg hdf hdg]
+   have h1 : logDeriv (fun s : ℂ => (q : ℂ) ^ (s / 2)) s = (Real.log q : ℂ) / 2 := by
+     have hder : HasDerivAt (fun s : ℂ => (q : ℂ) ^ (s / 2))

@@ -1,0 +1,18 @@
+fatal: bad object c96129d922b43a20e2a7bc4d795bb03dc84347e3:Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean
+Traceback (most recent call last):
+  File "/tmp/s4q-historical-v2/r23/verification/step4-pr333/replay_successor.py", line 4160, in <module>
+    main()
+  File "/tmp/s4q-historical-v2/r23/verification/step4-pr333/replay_successor.py", line 3882, in main
+    authenticate_actual_height_adapter(head)
+  File "/tmp/s4q-historical-v2/r23/verification/step4-pr333/replay_successor.py", line 3637, in authenticate_actual_height_adapter
+    archive = git("show", f"{M39_HEAD}:{path}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/s4q-historical-v2/r23/verification/step4-pr333/replay_successor.py", line 3127, in git
+    return subprocess.check_output(["git", "-C", str(REPO), *args])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/tmp/s4q-historical-v2/r23', 'show', 'c96129d922b43a20e2a7bc4d795bb03dc84347e3:Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean']' returned non-zero exit status 128.
