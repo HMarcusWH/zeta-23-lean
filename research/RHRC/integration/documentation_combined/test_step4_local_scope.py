@@ -294,5 +294,63 @@ class LocalSuccessorTest(unittest.TestCase):
                 self.check({**files, scope.SEMANTICS: scope.encode(changed)}, digest=digest)
 
 
+    def test_exact_origin_research_delta(self):
+        self.assertEqual(scope.FOURTH, "35137e965b8f463304a1c39f150bc6beeb76ab4a")
+        self.assertEqual(scope.FOURTH_TREE, "4bf9446cb1cb924c2c7a5fc2b766db6e55b2fd4f")
+        self.assertEqual(scope.FOURTH_POLICY,
+                         "aff9867d494ca9bd60667adefc50c37faa89fc8ddc61db0f8f602da9af27d259")
+        expected = {scope.PAYLOAD + "origin/" + name for name in (
+            "Integer.md", "entropy.md", "endpoint.md", "replace.md", "Band.md", "checks.py", "lattice.md",
+        )}
+        edits = {scope.GRAPH, scope.POLICY, scope.SELF, scope.TEST, scope.PAYLOAD + "README.md",
+                 scope.PAYLOAD + "SHA256SUMS", scope.PAYLOAD + "check.py"}
+        self.assertEqual(scope.ORIGIN_ADDED, expected)
+        self.assertEqual(scope.ORIGIN_EDITS, edits)
+        kept = scope.MOVING_ADDED | scope.TRANSFER_ADDED | scope.BLOCK_ADDED | {
+            scope.LEAN, OLD, DOC, scope.SEMANTICS, scope.DISPATCHER, PRODUCT,
+        }
+        fourth = {p: "before" for p in edits | kept}
+        fifth = {**fourth, **{p: "after" for p in expected | edits}}
+        scope.check_origin_delta(fourth, fifth)
+        for p in kept | {TOOL, scope.PAYLOAD + "origin/Other.md", "Zeta23/Unexpected.lean"}:
+            with self.subTest(path=p), self.assertRaises(ValueError):
+                scope.check_origin_delta(fourth, {**fifth, p: "different"})
+        for p in fifth:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                scope.check_origin_delta(fourth, {k: v for k, v in fifth.items() if k != p})
+        for p in edits:
+            with self.subTest(unchanged=p), self.assertRaises(ValueError):
+                scope.check_origin_delta(fourth, {**fifth, p: fourth[p]})
+
+    def test_origin_seal_and_audit_only_classification(self):
+        files = {**self.files, **{p: p.encode() for p in scope.BLOCK_ADDED | scope.ORIGIN_ADDED}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        files[scope.SEMANTICS] = scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        rules = json.loads(files[scope.GRAPH])["rules"]
+        policy = json.loads(files[scope.POLICY])
+        self.assertIs(policy["canonical_admission"], False)
+        self.assertIs(policy["proof_acceptance"], False)
+        self.assertEqual(policy["standalone_module_roles"],
+                         {scope.MODULE: scope.ROLE, scope.BLOCK_MODULE: scope.ROLE})
+        with self.assertRaises(ValueError):
+            self.check(files, digest=scope.FOURTH_POLICY)
+        for path in scope.ORIGIN_ADDED:
+            matches = [(r["file_class"], r["trust_zone"]) for r in rules if re.search(r["pattern"], path)]
+            kind = "RESEARCH_EXECUTABLE" if path.endswith(".py") else "DOCUMENTATION"
+            self.assertEqual(matches, [(kind, "AUDIT_ONLY")])
+            with self.subTest(changed=path), self.assertRaises(ValueError):
+                self.check({**files, path: b"different"}, digest=digest)
+            for mode in ("100755", "120000", "160000"):
+                with self.subTest(mode=mode, path=path), self.assertRaises(ValueError):
+                    self.check(files, modes={path: mode}, digest=digest)
+
+
 if __name__ == "__main__":
     unittest.main()

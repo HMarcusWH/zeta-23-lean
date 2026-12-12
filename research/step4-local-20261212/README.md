@@ -6,6 +6,22 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ## What changes mathematically
 
+### What one interval of Weil positivity would imply
+
+[Endpoint §§8–9](origin/endpoint.md) uses the original compact Weil form with support length $R$ and $X=e^R$. For each fixed $\epsilon>0$ sufficiently small, positivity at a large $R$ would force
+$$
+ |\Re\rho-1/2|\le\exp(-c_\epsilon X\log R/R)
+ \qquad (|\Im\rho|\le(4\pi-\epsilon)X).
+$$
+A product using the true low divisor and a chosen density above it handles arbitrary multiplicities and clusters. Even without positivity at least $c_\epsilon X$ eigenvalues lie within $\exp(-(2\pi-\epsilon)X)$ of zero in absolute value. At a hypothetical first singular length the positive extension of the restricted distribution is unique and must acquire a logarithmic Fourier amplitude at the endpoint. Excluding that singularity, or proving nonnegativity on unbounded lengths directly, remains open.
+
+[The band-limited test](origin/Band.md) gives exact best uniform bounds on the line. It produces a modified residual below $10^{-650\,000\,000\,000}$, paying the same exponential factor in its sensitivity to displacement. [The integer boundary calculation](origin/lattice.md) computes a signed tail of mass tending to $1/8$ and gives a finite necessary inequality at a putative reflected pair. The opposite estimate for the actual pair is missing.
+
+### Positive integer comparisons
+
+[The least common multiple recurrence](origin/Integer.md) gives one comparison of two positive integers at each index $m$. Holding on any unbounded sequence is equivalent to holding everywhere and to $D=0$. [The periodic sieve](origin/entropy.md) has a unit shift mean but needs a bound near its origin. Smooth perturbations can preserve this mean while failing at every large cutoff. [The classification of polynomial lattices](origin/replace.md) bounds what substitutions for the finite places of the Dedekind argument can achieve. These are paper results with [finite controls](origin/checks.py).
+
+
 ### What is settled for the reciprocal approximation
 
 Use the fixed input $s=1/2+10(1+z)/(1-z)$, $F=(s-1)\zeta(s)/s$ and $1/F=\sum g_jz^j$ near zero. [Blocks](blocks/Blocks.tex) reduces the independent upper to $C_{n+k}\le2C_n$ at some $n\ge1$ for unbounded lengths $k$, where $C_n=\sum_{j<n}|g_j|^2$. A verified zero height supplies this for $k\le3\cdot10^{23}$. The standalone [Lean block proof](../../Zeta23/Step4Compression/Native/ReciprocalBlocks.lean) treats the discrete implications and the finite constants. The analytic estimates and the actual unbounded supply of good blocks are external obligations.
@@ -87,7 +103,7 @@ The [Cayley prediction path](local/proofs/Prediction.md) uses positive ordinary 
 
 ## Source collections and verification
 
-The seven collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md), [the transfer](transfer/Bridge.md) and [reciprocal sections](blocks/Uniform.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
+The eight collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md), [the transfer](transfer/Bridge.md), [reciprocal sections](blocks/Uniform.md) and [the local Weil spectrum](origin/endpoint.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
 
 The arithmetic development is credited to Levent Alpöge, Claude and Anthropic. See the [port notice](../../Zeta23Arithmetic/PORT_NOTICE.md) and [upstream revision](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). The prior [formal verification state](../../docs/CURRENT_STATE.md) and [PR 333 contracts](../../verification/step4-pr333/README.md) remain separate.
 
@@ -98,10 +114,11 @@ python3 -IB research/step4-local-20261212/check.py
 python3 -IB research/step4-local-20261212/check.py --group local
 python3 -IB research/step4-local-20261212/check.py --group transfer
 python3 -IB research/step4-local-20261212/check.py --group blocks
+python3 -IB research/step4-local-20261212/check.py --group origin
 lake build Zeta23.Step4Compression.Native.LocalScale
 lake build Zeta23.Step4Compression.Native.ReciprocalBlocks
 python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_local_scope
 python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
 ~~~
 
-There are 53 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
+There are 54 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
