@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006458}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{blue}{HTML}{15578D}
+\definecolor{amber}{HTML}{90450E}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Zeta-23 | A two-vector test for the canonical Weil form}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} ZETA--23 \quad / \quad STEP 4}
+\fancyhead[R]{\small\sffamily\color{ink} NATIVE SPECTRAL ROUTE \quad / \quad 12 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} CANONICAL WEIL FORMS \quad / \quad RESEARCH NOTE}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\newcommand{\bighead}[1]{\par{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\idx}{\mathcal P}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ds}{\displaystyle}
+\linespread{1.105}\setlength{\parskip}{6.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\bighead{A two-vector test for the canonical Weil form}
+The full parity test in Chapter 27 uses a growing space at degree \(\lceil cL/\log L\rceil\). Here the tested space has dimension two, at the higher degree \(k\sim L/j\) for each fixed \(j\). A small change to the cutoff separates tied exponential rates, and the determinant removes the leading oscillation. The argument gives a paper reduction. The independent lower bound remains open.
+
+\subh{The test uses three real quadratic values}
+Write \(D=d/dt\). For an integer \(j\ge 1\) and aperture \(L>0\), put
+\[
+ k=\left\lceil L/j+L^{3/4}\right\rceil,\qquad
+ s_k(t)=\sin^{2k}(\pi t/L),\qquad
+ g=(D^2-\tfrac14)s_k\quad(0\le t\le L).
+\]
+Use the canonical physical Weil pairing \(W_L\) on page 2 and \(Q(f)=W_L(f,f)\).
+All derivatives below are in \(t\), with \(k,L\) fixed. Set
+\[
+ B_j(L)=
+ \begin{pmatrix}Q(g)&-Q(Dg)\\-Q(Dg)&Q(D^2g)\end{pmatrix},
+ \qquad
+ \Delta_j(L)=Q(g)Q(D^2g)-Q(Dg)^2.
+\]
+This is the matrix on the ordered pair \(g,D^2g\). Both vectors are even under reflection about the midpoint. The odd vector \(Dg\) supplies the cross term. Use these exact scales, with no division by the norms of the individual vectors.
+
+\panel{\textbf{Rate theorem.} Write \(\Theta=\sup_\rho|\re\rho-1/2|\) over the nontrivial zeta zeros, and \([x]_+=\max(x,0)\). For every sufficiently large fixed \(j\) the inner limit exists, and
+\[
+ \boxed{\quad\lim_{j\to\infty}\ \lim_{L\to\infty}
+ \frac{\log(1+[-\Delta_j(L)]_+)}{2L}=\Theta.\quad}
+\]
+First send \(L\) to infinity at fixed \(j\). The conclusion also holds with positive integer apertures.}
+
+\subh{The exact open inequality}
+Under the canonical dictionary, RH is equivalent to the following statement.
+\[
+ \boxed{\quad\forall J\in\mathbb N\ \ \exists j\ge\max(1,J)\
+ \ \forall T>0\ \ \exists L\ge T\qquad \Delta_j(L)\ge-1.\quad} \tag{1}
+\]
+Indeed, under RH the matrix is positive semidefinite. Conversely, (1) gives a zero inner rate for unbounded \(j\), forcing \(\Theta=0\). One successful aperture per increasing \(j\) does not give (1). The test vectors depend only on \(j,L\).
+
+\subh{What this changes}
+The earlier one-dimensional fixed slices use a limsup and require an eventual estimate. Here three quadratic values at the same aperture give a cofinal test. No separate prime-error or M\"obius estimate occurs in (1). The entries are signed. Separate upper estimates for the two diagonal values alone give no control of their product minus the squared cross term.
+\newpage
+\bighead{The physical form and a finite set of competitors}
+For each distinct centered zero \(w=\rho-\tfrac12\) use its multiplicity \(m_w\). We use the Chapter 27 inputs of symmetry under conjugation and negation with equal multiplicity, no real centered zeros, \(d_0=\inf|w|>0\), \(|\re w|\le1/2\), and \(S=\sum_w m_w|w|^{-2}<\infty\). The physical pairing in the negative Laplace convention is
+\[
+ F_f(w)=\int_0^L f(t)e^{-wt}\,dt,\qquad
+ W_L(f,h)=\sum_w m_w F_f(w)\overline{F_h(-\bar w)} .
+\]
+Changing the sign convention reindexes the sum by \(w\mapsto-w\). On the critical line every summand of the quadratic form is nonnegative.
+
+\subh{Exact realization on the two vectors}
+The zero of order \(2k\) of \(s_k\) at each endpoint gives all required boundary jets for large \(k\). The vectors have frequencies \(|n|\le k\). Integration by parts gives
+\(F_{D^r g}(w)=w^r(w^2-1/4)F_{s_k}(w)\) for \(r=0,1,2\), hence both pole conditions and \(W_L(g,D^2g)=-Q(Dg)\). The constant and first Fourier modes already show that \(g,D^2g\) are independent.
+
+Writing \(N_k=(2k)!(\pi/L)^{2k}\), one obtains
+\[
+ F_g(w)=(1-e^{-wL})A(w),\qquad
+ A(w)=\frac{(w^2-1/4)N_k}
+ {w\prod_{\ell=1}^k\left(w^2+(2\pi\ell/L)^2\right)}. \tag{2}
+\]
+Indeed \((D^2+(2\pi k/L)^2)s_k=2k(2k-1)(\pi/L)^2s_{k-1}\).
+Iterate from \(F_{s_0}(w)=(1-e^{-wL})/w\). We take \(j\) sufficiently large and then \(L\) large so that \(u=k/L\) satisfies \(2\pi u<d_0/2\) and \(8\pi^2u^2\le\min(1,d_0^2)\). Thus no denominator in (2) vanishes on the zero set.
+
+For a direct construction in the orthonormal modes \(L^{-1/2}e^{2\pi i nt/L}\), the coefficients of \(D^r g\), with \(\omega_n=2\pi n/L\), are
+\[
+ \sqrt L\,(-1)^n4^{-k}\binom{2k}{k+n}
+ (i\omega_n)^r(-\omega_n^2-\tfrac14),\qquad -k\le n\le k .
+\]
+This follows from the binomial theorem and fixes the physical normalization.
+
+\subh{Uniform control of the discarded tail}
+Each quadratic denominator has modulus at least \(|w|^2/2\). Since \(N_k\le(2\pi u)^{2k}\), we have
+\[
+ |A(w)|\le C|w|\left(\frac{8\pi^2u^2}{|w|^2}\right)^k
+ \le C |w|\min(1,|w|^{-2k}).
+\]
+For real tests the transform product uses \(F_f(w)F_h(-w)\). Its exponential factor has modulus at most \(4e^{L/2}\). The two derivative factors together cost at most \(|w|^4\) for \(|w|\ge1\). Hence for \(R\ge1\) the tail in each entry is bounded by
+\[
+ C S e^{L/2} R^{8-4k}.
+\]
+Take \(R=e^j\), fixed before \(L\). The bound is \(O_j(e^{-7L/2})\) since \(k\ge L/j\). Only finitely many sites remain. Those on the critical line contribute \(O_j(1)\) by the first bound for \(A\). The radius is used only in the proof.
+\newpage
+\bighead{Separating equal exponential rates}
+Represent the remaining off-line quadruples by \(p=\delta+i\gamma\) with \(\delta,\gamma>0\) and \(|p|\le e^j\). Denote this finite set by \(\idx_j\). With \(v_p=(1,p^2)^{\mathsf T}\), the matrix of the four terms at \(p,\bar p,-p,-\bar p\) is
+\[
+ B_p=4m_p\,\re\!\left(Z_p v_p v_p^{\mathsf T}\right),\qquad
+ Z_p=(e^{pL}+e^{-pL}-2)A(p)^2. \tag{3}
+\]
+The real part is entrywise and the transpose has no conjugation. This follows from oddness of \(A\) and the factors \(1,w^2\) for the two real vectors.
+
+\subh{A score at the actual cutoff}
+For \(c\) near \(a=1/j\), define
+\[
+ E_p(c)=\delta+4c(\log(2\pi c)-1)
+             -2\int_0^c\log |p^2+(2\pi x)^2|\,dx .
+\]
+Stirling's formula gives \(\log N_k=2k(\log(2\pi u)-1)+O(\log L)\).
+The logarithm of the product of denominator moduli is a Riemann sum equal to \(L\) times the integral at \(u=k/L\), up to \(O_{p,j}(1)\) by bounded first derivative. The exponential factor in (3) has log modulus \(\delta L+O_p(e^{-\delta L})\). Thus
+\[
+ \log |Z_p|=L E_p(u)+O_{p,j}(\log L),\qquad
+ u=a+L^{-1/4}+O(L^{-1}). \tag{4}
+\]
+An unspecified \(o(L)\) error would be too large to resolve ties.
+
+\subh{Two derivatives suffice}
+For distinct \(p,q\) in the first quadrant put \(x=(2\pi c)^2\). Then
+\[
+ (E_p-E_q)'(c)=-\log\frac{|p^2+x|^2}{|q^2+x|^2},\qquad
+ |p^2+x|^2-|q^2+x|^2
+ =|p|^4-|q|^4+2x\re(p^2-q^2).
+\]
+The affine expression cannot vanish identically. Equality of \(|p|\) and \(|q|\), and of \(\re(p^2)\) and \(\re(q^2)\), determines both positive coordinates. Any zero of the derivative difference at \(a>0\) is therefore simple.
+
+If \(\idx_j\ne\varnothing\), the triples \((E_p(a),E'_p(a),E''_p(a))\) are distinct. Take the lexicographically largest, at \(p_*\). For every other \(q\), Taylor expansion to the right of \(a\) gives a positive gap of order \(1\), \(L^{-1/4}\) or \(L^{-1/2}\), according to the first unequal entry. Finiteness and (4) give some \(b_j>0\) with
+\[
+ |Z_q|/|Z_{p_*}|\le e^{-b_j\sqrt L}
+ \qquad(q\ne p_*,\ L\text{ sufficiently large}).
+\]
+More explicitly, when the values and the first derivatives agree, the second derivative of the difference at \(a\) is
+\[
+ -\frac{16\pi^2 a\,\re(p^2-q^2)}{|p^2+(2\pi a)^2|^2}\ne0.
+\]
+This is the smallest separation needed here. Multiplication by \(L\) turns a gap of order \((u-a)^2\) into one of order \(\sqrt L\), which dominates the logarithmic error in (4).
+
+The gap need not be uniform in \(j\). No assumption about attainment of \(\Theta\) enters.
+\newpage
+\bighead{The determinant and the remaining estimate}
+Let \(h_j=\max(\{0\}\cup\{E_p(1/j):p\in\idx_j\})\).
+When \(h_j=0\), (4) and the tail bound give an \(e^{o(L)}\) upper bound on the absolute entries, hence zero rate for the negative determinant part.
+
+\subh{Why the dominant term cannot oscillate away}
+If \(h_j>0\), then \(|Z_{p_*}|=\exp(h_j L+o(L))\). All other terms, including the bounded critical-line part, have entries \(o(|Z_{p_*}|)\). For any complex \(Z,z\),
+\[
+ \re(Z)\re(Zz^2)-\re(Zz)^2=-|Z|^2(\im z)^2.
+\]
+Apply this identity to (3) and expand the determinant with the entrywise error. Writing \(p=p_*\) gives
+\[
+ \Delta_j(L)=-16m_p^2(\im p^2)^2 |Z_p|^2+o(|Z_p|^2).
+\]
+Since \(\im p^2=2\delta\gamma>0\), the determinant is eventually negative with the inner rate \(h_j\). The identity works even along apertures where a single diagonal entry vanishes.
+
+\subh{Letting the slope \(1/j\) tend to zero}
+For small \(c>0\) with \(2\pi c<d_0/2\), the derivative
+\(E'_p(c)=2\log((2\pi c)^2/|p^2+(2\pi c)^2|)\) is negative for every site. Since \(E_p(0+)=\delta\), one has \(0\le h_j\le\Theta\).
+Each fixed off-line representative eventually lies in \(\idx_j\), giving
+\(\liminf_j h_j\ge\delta\). Taking the supremum yields \(h_j\to\Theta\), with the empty case immediate. This proves the rate theorem and (1).
+
+\panel{\textbf{Equivalent target on consecutive powers.} Let \(g_r=(D^2-1/4)s_r\) and \(\alpha_k=2k(2k-1)(\pi/L)^2\). Page 2 gives \(D^2g_k=\alpha_k g_{k-1}-(2\pi k/L)^2g_k\). A basis change gives the exact identity
+\[
+ \Delta_j(L)=\alpha_k^2\big[Q(g_k)Q(g_{k-1})-|W_L(g_k,g_{k-1})|^2\big].
+\]
+The open task is to bound the excess of the squared mixed term over the diagonal product by \(\alpha_k^{-2}\) with the quantifiers in (1). Invoking Cauchy--Schwarz for \(W_L\) would assume the very positivity at issue.}
+
+\subh{Provenance and scope}
+{\small The trial and transform come from Continuation, Chapter 27, \S\S1--3. See also the AF6 fixed-slice proof and the \href{https://github.com/HMarcusWH/zeta-23-lean/blob/d50f2d2131e7ea8579773dffb3b2b1ada46a4101/Zeta23/CCM/CanonicalPhysicalTrialRealization.lean\#L350-L417}{physical synthesis identities}. This note develops a separate two-vector test at asymptotically linear degree. It does not estimate the original C-Schur loss. The proof is on paper, without a new Lean check or an independent proof of (1).}
+\end{document}

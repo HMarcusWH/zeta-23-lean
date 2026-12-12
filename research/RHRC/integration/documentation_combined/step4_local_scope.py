@@ -1,0 +1,210 @@
+"""Authenticate one supporting Lean module and the December 12 research delta over the sealed PR 333 source."""
+
+from hashlib import sha1, sha256
+import json
+from pathlib import PurePosixPath
+import re
+
+
+BASE = "d50f2d2131e7ea8579773dffb3b2b1ada46a4101"
+BASE_TREE = "dcc6826a53ded515ac119e8e3b0c81c348c8fb75"
+BASE_POLICY = "6f7c4556e7ed29c9c3b2cea426723fbbbff242bd049a66e62b08915f5a5cf058"
+PREFIX = "research/RHRC/integration/documentation_combined/"
+SELF = PREFIX + "step4_local_scope.py"
+TEST = PREFIX + "test_step4_local_scope.py"
+POLICY = PREFIX + "STEP4_LOCAL_SCOPE.json"
+DISPATCHER = PREFIX + "merge_all_scope.py"
+GRAPH = "research/RHRC/graph/FILE_CLASSES.json"
+SEMANTICS = "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json"
+LEAN = "Zeta23/Step4Compression/Native/LocalScale.lean"
+MODULE = LEAN.removesuffix(".lean").replace("/", ".")
+ROLE = "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+EDITS = frozenset({GRAPH, SEMANTICS, DISPATCHER})
+PAYLOAD = "research/step4-local-20261212/"
+SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
+REGULAR = ("100644", "blob")
+UNSEALED = "0" * 64
+POLICY_SHA256 = "53b3e9c4fbac6da7655dd5cf560e83657197d715e3967bf8b6786fd2b1702744"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def pin(digest):
+    return f'POLICY_SHA256 = "{digest}"\n'.encode("ascii")
+
+
+def row(raw):
+    # This project uses SHA-1 Git object IDs. Computing a blob ID does not write it.
+    return (*REGULAR, sha1(b"blob %d\0" % len(raw) + raw).hexdigest())
+
+
+def canonical(data):
+    return json.dumps(data, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8") + b"\n"
+
+
+def file_classes(added):
+    require({SELF, POLICY, TEST, LEAN} < set(added), "Missing local support files or research payload")
+    classes = {SELF: "RESEARCH_EXECUTABLE", TEST: "RESEARCH_EXECUTABLE",
+               POLICY: "REGISTRY", LEAN: "LEAN_SOURCE"}
+    seen = {}
+    for path in sorted(set(added) - classes.keys()):
+        require(path.startswith(PAYLOAD), "Addition outside research package: " + path)
+        parts = path.split("/")
+        for i, part in enumerate(parts):
+            require(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part) and not part.endswith("."),
+                    "Invalid research path: " + path)
+            key = "/".join(parts[:i + 1])
+            require(seen.setdefault(key.casefold(), key) == key, "Research path case alias")
+        suffix = PurePosixPath(path).suffix
+        if suffix in (".md", ".txt", ".tex"):
+            kind = "DOCUMENTATION"
+        elif suffix in (".py", ".sh", ".js", ".mjs", ".cpp"):
+            kind = "RESEARCH_EXECUTABLE"
+        elif suffix in (".json", ".csv") or parts[-1] == "SHA256SUMS":
+            kind = "RESEARCH_FIXTURE"
+        else:
+            raise ValueError("Unsupported local file: " + path)
+        classes[path] = kind
+    return classes
+
+
+def dispatcher_postimage(before):
+    marker = b'    r3_anchor = "fcb5e2c969438028371679b9f441eeba872383f3"\n'
+    require(before.count(marker) == 1, "Round 3 dispatcher preimage differs")
+    insert = f'''    local_base = "{BASE}"
+    if head != local_base and composition_ancestor(local_base):
+        from . import step4_local_scope
+        return step4_local_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_LOCAL_SCOPE.json" not in tree(repo, head),
+            "Unreviewed local research successor marker")
+
+'''.encode("ascii")
+    return before.replace(marker, insert + marker)
+
+
+def encode(data):
+    return json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
+
+
+def semantics_postimage(before):
+    semantics = json.loads(before)
+    require(encode(semantics) == before, "Inherited semantics serialization differs")
+    for group in ("standalone_module_roles", "reachable_module_roles"):
+        require(MODULE not in semantics[group], "Local module would replace an inherited role")
+    semantics["standalone_module_roles"][MODULE] = ROLE
+    return encode(semantics)
+
+
+def graph_postimage(before, classes):
+    require(classes == file_classes(classes), "Local graph classes differ")
+    graph = json.loads(before)
+    require(encode(graph) == before, "Inherited graph serialization differs")
+    ids = {rule["id"] for rule in graph["rules"]}
+    rules = []
+    for kind in sorted(set(classes.values())):
+        key = "step4_local_20261212_" + kind.lower()
+        require(kind in graph["classes"] and key not in ids, "Invalid local graph rule")
+        names = sorted(path for path, group in classes.items() if group == kind)
+        rules.append({"file_class": kind, "id": key,
+                      "pattern": r"\A(?:" + "|".join(map(re.escape, names)) + r")\Z",
+                      "trust_zone": "AUXILIARY_FORMALIZATION" if kind == "LEAN_SOURCE" else "AUDIT_ONLY"})
+    graph["rules"] = rules + graph["rules"]
+    return encode(graph)
+
+
+def manifest(added, edits, template):
+    classes = file_classes(added)
+    require(set(edits) == EDITS, "Unexpected local edits")
+    require(template.count(pin(UNSEALED)) == 1, "Malformed local validator template")
+    # The policy hashes the template with a zeroed pin. The installed validator
+    # then pins the canonical policy bytes. Neither object includes its own hash.
+    return canonical({
+        "schema": SCHEMA, "base": BASE, "base_tree": BASE_TREE,
+        "round3_policy_sha256": BASE_POLICY,
+        "validator_template_sha256": sha256(template).hexdigest(),
+        "added": {p: list(added[p]) for p in classes if p not in (SELF, POLICY)},
+        "edited": {p: {"before": list(old), "after": list(new)}
+                   for p, (old, new) in edits.items()},
+        "file_classes": classes, "standalone_module_roles": {MODULE: ROLE},
+        "proof_acceptance": False, "canonical_admission": False,
+    })
+
+
+def verify_delta(before, current, mutable, read_before, read_current, digest):
+    require(before.keys() <= current.keys(), "Deleted historical path")
+    added = {p: current[p] for p in current.keys() - before.keys()}
+    classes = file_classes(added)
+    require(mutable <= before.keys() and not mutable.intersection(EDITS),
+            "Overlapping generated product inventory")
+    changed = {p for p in before if before[p] != current[p]}
+    require(EDITS <= changed <= mutable | EDITS,
+            "Unexpected change to inherited source or protected product")
+    require(all(current[p][:2] == REGULAR for p in changed | added.keys()),
+            "Local changes require regular non-executable Git blobs")
+    require(digest != UNSEALED and re.fullmatch(r"[0-9a-f]{64}", digest),
+            "Unsealed local research validator")
+    raw = read_current(POLICY)
+    require(sha256(raw).hexdigest() == digest, "Local policy digest differs")
+    validator = read_current(SELF)
+    require(validator.count(pin(digest)) == 1, "Local validator pin differs")
+    template = validator.replace(pin(digest), pin(UNSEALED))
+    require(read_current(GRAPH) == graph_postimage(read_before(GRAPH), classes),
+            "Unexpected graph changes")
+    require(read_current(SEMANTICS) == semantics_postimage(read_before(SEMANTICS)),
+            "Unexpected semantic role changes")
+    require(read_current(DISPATCHER) == dispatcher_postimage(read_before(DISPATCHER)),
+            "Unexpected dispatcher changes")
+    edits = {p: (before[p], current[p]) for p in EDITS}
+    require(raw == manifest(added, edits, template), "Local policy inventory or template differs")
+    return set(added)
+
+
+def inspect(repo, head):
+    from . import step4_r3_scope as r3
+    from ..documentation_2026_11_26.archive_scope import git, tree
+
+    require(head != BASE, "Expected a local successor of the preserved base")
+    git(repo, "merge-base", "--is-ancestor", BASE, head)
+    report = r3.inspect(repo, BASE)
+    require(report["checked_commit"] == BASE and report["checked_tree"] == BASE_TREE
+            and report["path_policy"] == BASE_POLICY and report["proof_acceptance"] is False
+            and report["step4_proof_acceptance"] is False and report["canonical_admission"] is False
+            and report["independent_approval"] is False, "Local predecessor identity or authority differs")
+
+    # Reuse the exact Round 3 generated-product restrictions, including the
+    # intersection with protected sources and original anchor changes.
+    anchor, inherited, protected = r3.anchor_state(repo)
+    legacy, active, shards, _ = r3.canonical_context(repo, anchor)
+    frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
+    mutable = active - shards - frozen
+
+    # A direct child contains both the sealed source and its graph entries.
+    # A later canonical materialization may change only the permitted products.
+    lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
+                  BASE + ".." + head).decode("ascii").splitlines()
+    require(lineage and r3.value(repo, "show", "-s", "--format=%P", lineage[0]) == BASE,
+            "Expected one sealed direct child of the reviewed source")
+    before = tree(repo, BASE)
+    sealed = tree(repo, lineage[0])
+    added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
+                         lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
+    current = sealed if head == lineage[0] else tree(repo, head)
+    if current is not sealed:
+        verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
+                     lambda p: r3.blob(repo, current, p), POLICY_SHA256)
+
+    added |= set(report["delta"]["added"])
+    edited = (set(report["delta"]["edited"]) | EDITS) - added
+    report.update(checked_commit=head, checked_tree=r3.value(repo, "rev-parse", head + "^{tree}"),
+                  path_policy=POLICY_SHA256, local_source_epoch=SCHEMA, local_predecessor=BASE,
+                  local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
+                  generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
+                  delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],
+                         "generated": sorted(p for p in active if current[p] != legacy[p])},
+                  proof_acceptance=False, step4_proof_acceptance=False, independent_approval=False,
+                  canonical_admission=False)
+    return report
