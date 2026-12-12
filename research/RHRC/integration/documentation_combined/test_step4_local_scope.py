@@ -496,5 +496,67 @@ class LocalSuccessorTest(unittest.TestCase):
                     self.check(files, modes={path: mode}, digest=digest)
 
 
+    def test_exact_strict_delta_and_frozen_spectral_sources(self):
+        self.assertEqual(scope.SEVENTH, "5774053f87531ae3a71701164fbbfeafbb82bce5")
+        self.assertEqual(scope.SEVENTH_TREE, "b4969158f4ea561fa6fa202064cf39cbb11e243b")
+        self.assertEqual(scope.SEVENTH_POLICY,
+                         "beaa6c4749db507278159cac4a7397cc82f6a51de02a7a5e1c17134e417950fb")
+        prefix = scope.PAYLOAD + "spectral/jet/"
+        additions = {prefix + "Strict.md", prefix + "strict.py"}
+        edits = {scope.GRAPH, scope.POLICY, scope.SELF, scope.TEST, scope.PAYLOAD + "README.md",
+                 scope.PAYLOAD + "SHA256SUMS"}
+        self.assertEqual(scope.STRICT_ADDED, additions)
+        self.assertEqual(scope.STRICT_EDITS, edits)
+        kept = (scope.MOVING_ADDED | scope.TRANSFER_ADDED | scope.BLOCK_ADDED | scope.ORIGIN_ADDED
+                | scope.ENCABULATOR_ADDED | scope.SPECTRAL_ADDED
+                | {scope.PAYLOAD + "check.py", scope.LEAN, OLD, DOC, scope.SEMANTICS,
+                   scope.DISPATCHER, PRODUCT, SHARD})
+        seventh = {p: "before" for p in edits | kept}
+        eighth = {**seventh, **{p: "after" for p in additions | edits}}
+        scope.check_strict_delta(seventh, eighth)
+        for p in kept | {TOOL, prefix + "strict.md", prefix + "extra.py", "Zeta23/Unexpected.lean"}:
+            with self.subTest(path=p), self.assertRaises(ValueError):
+                scope.check_strict_delta(seventh, {**eighth, p: "different"})
+        for p in eighth:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                scope.check_strict_delta(seventh, {k: v for k, v in eighth.items() if k != p})
+        for p in edits:
+            with self.subTest(unchanged=p), self.assertRaises(ValueError):
+                scope.check_strict_delta(seventh, {**eighth, p: seventh[p]})
+
+    def test_strict_seal_and_audit_only_classification(self):
+        payload = (scope.BLOCK_ADDED | scope.ORIGIN_ADDED | scope.ENCABULATOR_ADDED
+                   | scope.SPECTRAL_ADDED | scope.STRICT_ADDED)
+        files = {**self.files, **{p: p.encode() for p in payload}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        files[scope.SEMANTICS] = scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        rules = json.loads(files[scope.GRAPH])["rules"]
+        policy = json.loads(files[scope.POLICY])
+        self.assertIs(policy["canonical_admission"], False)
+        self.assertIs(policy["proof_acceptance"], False)
+        self.assertEqual(policy["standalone_module_roles"],
+                         {scope.MODULE: scope.ROLE, scope.BLOCK_MODULE: scope.ROLE})
+        for wrong in (scope.FIRST_POLICY, scope.SECOND_POLICY, scope.THIRD_POLICY,
+                      scope.FOURTH_POLICY, scope.FIFTH_POLICY, scope.SIXTH_POLICY, scope.SEVENTH_POLICY):
+            with self.subTest(predecessor=wrong), self.assertRaises(ValueError):
+                self.check(files, digest=wrong)
+        for path in scope.STRICT_ADDED:
+            matches = [(r["file_class"], r["trust_zone"]) for r in rules if re.search(r["pattern"], path)]
+            kind = "DOCUMENTATION" if path.endswith(".md") else "RESEARCH_EXECUTABLE"
+            self.assertEqual(matches, [(kind, "AUDIT_ONLY")])
+            with self.subTest(changed=path), self.assertRaises(ValueError):
+                self.check({**files, path: b"different"}, digest=digest)
+            for mode in ("100755", "120000", "160000"):
+                with self.subTest(mode=mode, path=path), self.assertRaises(ValueError):
+                    self.check(files, modes={path: mode}, digest=digest)
+
+
 if __name__ == "__main__":
     unittest.main()

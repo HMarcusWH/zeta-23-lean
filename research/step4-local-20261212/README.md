@@ -8,7 +8,11 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ### Adjacent determinant signs
 
-[Five spectral studies](spectral/README.md) use the same pinned Encabulator and separate the full matrix from the derivative pairs. At $K=\\lfloor L/\\log L\\rfloor$ it suffices to obtain $\\lceil\\sqrt L\\rceil$ determinants at least $-1$ at arbitrarily large lengths. The [new sign count](spectral/jet/Orders.md) includes an analytic bound through log length $10^{116}$ for these selected pairs. A [weighted comparison spectrum](spectral/boot/Barrier.md) shows a limitation of finite-height arguments. The [parity counts](spectral/matrix/Index.md), [boundary pivot](spectral/cayley/Pivot.md) and [short prime observations](spectral/sign/Events.md) leave the independent sign open.
+[Five spectral studies](spectral/README.md) use the same pinned Encabulator and separate the full matrix from the derivative pairs. At $K=\lfloor L/\log L\rfloor$ it suffices to obtain $\lceil\sqrt L\rceil$ determinants at least $-1$ at arbitrarily large lengths. The [new sign count](spectral/jet/Orders.md) includes an analytic bound through log length $10^{116}$ for these selected pairs. A [weighted comparison spectrum](spectral/boot/Barrier.md) shows a limitation of finite-height arguments. The [parity counts](spectral/matrix/Index.md), [boundary pivot](spectral/cayley/Pivot.md) and [short prime observations](spectral/sign/Events.md) leave the independent sign open.
+
+### Strict positivity for derivative pairs
+
+[Three low zeros](spectral/jet/Strict.md) give a strict lower eigenvalue bound on every adjacent pair through $10^{43}$ and the first $\lceil\sqrt L\rceil$ pairs through $10^{88}$ for real log lengths starting at 40. The earlier full matrix result covers smaller lengths for this cutoff. The [additional replay](spectral/jet/strict.py) checks ordinate enclosures, 864 ratio bounds and a two-variable Encabulator certificate. This finite argument leaves the cofinal condition open.
 
 ### Encabulator experiments
 
@@ -129,4 +133,4 @@ python3 -B -m unittest research.RHRC.integration.documentation_combined.test_ste
 python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
 ~~~
 
-The parent runner executes 54 finite programs. Four earlier Encabulator programs and five program files in the latest spectral studies run separately using the pinned checkout and the instructions in the two indexes above. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
+The parent runner executes 54 finite programs. Four earlier Encabulator programs and five program files in the latest spectral studies run separately using the pinned checkout and the instructions in the two indexes above. Run the new strict positivity check separately as described in [Strict §6](spectral/jet/Strict.md). They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
