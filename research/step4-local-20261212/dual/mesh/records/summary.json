@@ -1,0 +1,14 @@
+{
+  "cases": 120,
+  "coarsenings": 1140,
+  "goal_sha256": "f5f20d7a01ffecf99668db608a01070bf9e674dea2308ae74d2e1ad92f0da55f",
+  "inputs": "regenerated",
+  "missing": 60,
+  "node": {
+    "established": 120,
+    "rejected": 140
+  },
+  "proof_sha256": "ecd2285565af7dc1f468ab34fdad92bd5f780518261a03cba8b3a764ff79e179",
+  "records": 360,
+  "revision": "bdcc87bf08c3b0f2e1549ead2be6b9d8256e7884"
+}

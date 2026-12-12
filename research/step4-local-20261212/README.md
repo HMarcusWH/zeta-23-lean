@@ -6,6 +6,10 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ## What changes mathematically
 
+### Signed scalar experiments on 13 December
+
+[The one-sided reduction and the full replay](dual/README.md) replace a determinant test by a sufficient lower bound on individual derivative energies, allowing a small exceptional set. At $L=49/4$ two exact mesh optima fall strictly below the continuous target. [Paired residuals](dual/Transfer.md) control the approximation error for all sufficiently large $L$. [Vertical-line samples](dual/contour/Contour.md) give an alternative finite formula with error tending to zero. The test $u_j\ge-3L/8$ passes on 88 probes at nine square lengths through 400 without a zero table. The signed bound on an unbounded sequence remains open.
+
 ### Adjacent determinant signs
 
 [Five spectral studies](spectral/README.md) use the same pinned Encabulator and separate the full matrix from the derivative pairs. At $K=\lfloor L/\log L\rfloor$ it suffices to obtain $\lceil\sqrt L\rceil$ determinants at least $-1$ at arbitrarily large lengths. The [new sign count](spectral/jet/Orders.md) includes an analytic bound through log length $10^{116}$ for these selected pairs. A [weighted comparison spectrum](spectral/boot/Barrier.md) shows a limitation of finite-height arguments. The [parity counts](spectral/matrix/Index.md), [boundary pivot](spectral/cayley/Pivot.md) and [short prime observations](spectral/sign/Events.md) leave the independent sign open.

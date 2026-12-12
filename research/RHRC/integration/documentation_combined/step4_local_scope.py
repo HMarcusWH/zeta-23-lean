@@ -1,4 +1,4 @@
-"""Authenticate the eight December 12 research deltas and their standalone supporting Lean sources."""
+"""Authenticate the nine December research deltas and their standalone supporting Lean sources."""
 
 from hashlib import sha1, sha256
 import json
@@ -20,6 +20,8 @@ LEAN = "Zeta23/Step4Compression/Native/LocalScale.lean"
 MODULE = LEAN.removesuffix(".lean").replace("/", ".")
 BLOCK_LEAN = "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean"
 BLOCK_MODULE = BLOCK_LEAN.removesuffix(".lean").replace("/", ".")
+DUAL_LEAN = "Zeta23/Step4Compression/Native/ScalarDual.lean"
+DUAL_MODULE = DUAL_LEAN.removesuffix(".lean").replace("/", ".")
 ROLE = "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
 EDITS = frozenset({GRAPH, SEMANTICS, DISPATCHER})
 PAYLOAD = "research/step4-local-20261212/"
@@ -30,7 +32,7 @@ BLOCK_FILES = frozenset(PAYLOAD + "blocks/" + name for name in (
 SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
 REGULAR = ("100644", "blob")
 UNSEALED = "0" * 64
-POLICY_SHA256 = "2fb9927607663546cbe48c425b7f34f2f2e71d38bceea80dfc695b78fd4c6fce"
+POLICY_SHA256 = "da534b84419882682dd3f1c849b3714be693ce23ef3c93ff03c77488a9370162"
 
 
 def require(condition, message):
@@ -61,6 +63,12 @@ def file_classes(added):
         require(blocks == BLOCK_FILES and BLOCK_LEAN in added,
                 "Expected the exact block research files and supporting module")
         classes[BLOCK_LEAN] = "LEAN_SOURCE"
+    dual = {p for p in added if p.startswith(PAYLOAD + "dual/") or p == DUAL_LEAN}
+    if dual:
+        require(dual == DUAL_ADDED and BLOCK_LEAN in added,
+                "Expected the exact dual research inventory and inherited modules")
+        if DUAL_LEAN in DUAL_ADDED:
+            classes[DUAL_LEAN] = "LEAN_SOURCE"
     seen = {}
     for path in sorted(set(added) - classes.keys()):
         require(path.startswith(PAYLOAD), "Addition outside research package: " + path)
@@ -101,17 +109,20 @@ def encode(data):
     return json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
 
 
-def standalone_roles(with_blocks):
+def standalone_roles(with_blocks, *, with_dual=False):
     roles = {MODULE: ROLE}
     if with_blocks:
         roles[BLOCK_MODULE] = ROLE
+    if with_dual:
+        require(with_blocks and DUAL_LEAN in DUAL_ADDED, "Unexpected dual module role")
+        roles[DUAL_MODULE] = ROLE
     return roles
 
 
-def semantics_postimage(before, *, with_blocks=False):
+def semantics_postimage(before, *, with_blocks=False, with_dual=False):
     semantics = json.loads(before)
     require(encode(semantics) == before, "Inherited semantics serialization differs")
-    roles = standalone_roles(with_blocks)
+    roles = standalone_roles(with_blocks, with_dual=with_dual)
     for group in ("standalone_module_roles", "reachable_module_roles"):
         require(roles.keys().isdisjoint(semantics[group]), "Local module would replace an inherited role")
     semantics["standalone_module_roles"].update(roles)
@@ -148,7 +159,9 @@ def manifest(added, edits, template):
         "added": {p: list(added[p]) for p in classes if p not in (SELF, POLICY)},
         "edited": {p: {"before": list(old), "after": list(new)}
                    for p, (old, new) in edits.items()},
-        "file_classes": classes, "standalone_module_roles": standalone_roles(BLOCK_LEAN in classes),
+        "file_classes": classes,
+        "standalone_module_roles": standalone_roles(
+            BLOCK_LEAN in classes, with_dual=DUAL_LEAN in classes),
         "proof_acceptance": False, "canonical_admission": False,
     })
 
@@ -174,7 +187,8 @@ def verify_delta(before, current, mutable, read_before, read_current, digest):
     require(read_current(GRAPH) == graph_postimage(read_before(GRAPH), classes),
             "Unexpected graph changes")
     require(read_current(SEMANTICS) == semantics_postimage(
-                read_before(SEMANTICS), with_blocks=BLOCK_LEAN in classes),
+                read_before(SEMANTICS), with_blocks=BLOCK_LEAN in classes,
+                with_dual=DUAL_LEAN in classes),
             "Unexpected semantic role changes")
     require(read_current(DISPATCHER) == dispatcher_postimage(read_before(DISPATCHER)),
             "Unexpected dispatcher changes")
@@ -305,6 +319,49 @@ def check_strict_delta(seventh, eighth):
             "Unexpected change to spectral research source")
 
 
+EIGHTH = "45fb1d66755958bf5b1eb91840dc40c7f8334e84"
+EIGHTH_TREE = "3af96973b8333f2f5629da6eeab77fe289dfad9b"
+EIGHTH_POLICY = "2fb9927607663546cbe48c425b7f34f2f2e71d38bceea80dfc695b78fd4c6fce"
+DUAL_NAMES = (
+    "README.md",
+    "Scalar.md",
+    "Transfer.md",
+    "analytic/Analysis.md",
+    "audit/Audit.md",
+    "audit/check_quartets.py",
+    "audit/checked.txt",
+    "cone.py",
+    "contour/Contour.md",
+    "contour/sample.py",
+    "contour/samples.txt",
+    "contour/upper.py",
+    "contour/upper.txt",
+    "mesh/Mesh.md",
+    "mesh/oracle.py",
+    "mesh/records/hidden.json",
+    "mesh/records/results.csv",
+    "mesh/records/summary.json",
+    "mesh/replay.mjs",
+    "mesh/run.py",
+    "mesh/source.py",
+    "operator/Native.md",
+    "replay.sh",
+    "source/Source.md",
+    "source/source.py",
+    "source/source.txt",
+)
+DUAL_FILES = frozenset(PAYLOAD + "dual/" + name for name in DUAL_NAMES)
+DUAL_ADDED = DUAL_FILES | {DUAL_LEAN}
+DUAL_EDITS = STRICT_EDITS | {SEMANTICS}
+
+
+def check_dual_delta(eighth, ninth):
+    require(eighth.keys() <= ninth.keys() and ninth.keys() - eighth.keys() == DUAL_ADDED,
+            "Unexpected dual research paths")
+    require({p for p in eighth if eighth[p] != ninth[p]} == DUAL_EDITS,
+            "Unexpected change to strict jet research source")
+
+
 def inspect(repo, head):
     from . import step4_r3_scope as r3
     from ..documentation_2026_11_26.archive_scope import git, tree
@@ -324,11 +381,12 @@ def inspect(repo, head):
     frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
     mutable = active - shards - frozen
 
-    # Authenticate the seven sealed predecessors and their direct strict jet successor.
+    # Authenticate the eight sealed predecessors and their direct dual successor.
     # A later canonical materialization may change only the permitted products.
     lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
                   BASE + ".." + head).decode("ascii").splitlines()
-    require(len(lineage) >= 8 and lineage[:7] == [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH, SEVENTH]
+    expected = [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH, SEVENTH, EIGHTH]
+    require(len(lineage) >= 9 and lineage[:8] == expected
             and r3.value(repo, "show", "-s", "--format=%P", FIRST) == BASE
             and r3.value(repo, "rev-parse", FIRST + "^{tree}") == FIRST_TREE
             and r3.value(repo, "show", "-s", "--format=%P", SECOND) == FIRST
@@ -343,8 +401,10 @@ def inspect(repo, head):
             and r3.value(repo, "rev-parse", SIXTH + "^{tree}") == SIXTH_TREE
             and r3.value(repo, "show", "-s", "--format=%P", SEVENTH) == SIXTH
             and r3.value(repo, "rev-parse", SEVENTH + "^{tree}") == SEVENTH_TREE
-            and r3.value(repo, "show", "-s", "--format=%P", lineage[7]) == SEVENTH,
-            "Expected original, moving, transfer, block, origin, Encabulator, spectral and strict jet sources")
+            and r3.value(repo, "show", "-s", "--format=%P", EIGHTH) == SEVENTH
+            and r3.value(repo, "rev-parse", EIGHTH + "^{tree}") == EIGHTH_TREE
+            and r3.value(repo, "show", "-s", "--format=%P", lineage[8]) == EIGHTH,
+            "Expected the eight preserved research sources and their direct dual successor")
     before = tree(repo, BASE)
     first = tree(repo, FIRST)
     verify_delta(before, first, set(), lambda p: r3.blob(repo, before, p),
@@ -373,11 +433,15 @@ def inspect(repo, head):
     check_spectral_delta(sixth, seventh)
     verify_delta(before, seventh, set(), lambda p: r3.blob(repo, before, p),
                  lambda p: r3.blob(repo, seventh, p), SEVENTH_POLICY)
-    sealed = tree(repo, lineage[7])
-    check_strict_delta(seventh, sealed)
+    eighth = tree(repo, EIGHTH)
+    check_strict_delta(seventh, eighth)
+    verify_delta(before, eighth, set(), lambda p: r3.blob(repo, before, p),
+                 lambda p: r3.blob(repo, eighth, p), EIGHTH_POLICY)
+    sealed = tree(repo, lineage[8])
+    check_dual_delta(eighth, sealed)
     added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
                          lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
-    current = sealed if head == lineage[7] else tree(repo, head)
+    current = sealed if head == lineage[8] else tree(repo, head)
     if current is not sealed:
         verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
                      lambda p: r3.blob(repo, current, p), POLICY_SHA256)
@@ -399,6 +463,8 @@ def inspect(repo, head):
                   spectral_predecessor_path_policy=SIXTH_POLICY, spectral_authored=lineage[6],
                   strict_predecessor=SEVENTH, strict_predecessor_tree=SEVENTH_TREE,
                   strict_predecessor_path_policy=SEVENTH_POLICY, strict_authored=lineage[7],
+                  dual_predecessor=EIGHTH, dual_predecessor_tree=EIGHTH_TREE,
+                  dual_predecessor_path_policy=EIGHTH_POLICY, dual_authored=lineage[8],
                   local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
                   generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],
