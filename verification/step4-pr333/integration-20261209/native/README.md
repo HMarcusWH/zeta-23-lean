@@ -207,3 +207,30 @@ an S5 theorem. A compact-epoch smoke check of the Lean-only comparator code, if
 performed, remains a checker compatibility diagnostic, never host-root proof
 qualification. Actual proof results are emitted only by the concrete phased
 commands above.
+
+## Recovered November research
+
+Three additional scopes exercise 42 archived statements and one new join.
+All use the pinned host, two fresh builds, literal type and binder comparison,
+closure analysis and alternate replay. The 46 mandatory units and 48 mandatory
+roots stay fixed. The expectations were reconstructed after the original
+research. Each expectation file was pinned in a separate ancestor before the
+candidate files entered the branch.
+
+| Scope | Roots | Coverage |
+| --- | ---: | --- |
+| `local-filters` | 30 | Smooth-divisor inversion, rough squarefree balance, conditioned products on native survivor cells, ratio separation, sparse interactions and sharp signed moment cost |
+| `gevrey-strip` | 11 | Complex sinc strip bounds and factorial decay for the original density transform |
+| `signed-comparison` | 2 | Conditional implications from subexponential comparator growth and cofinal nonpositive signed excess on the same windows |
+
+The Möbius join expresses the existing real `roughMobius` as a cast of the
+integer smooth-divisor sum, including at zero. The family reweighting retains
+the label multiplier. The signed comparison supplies neither of its two
+analytic hypotheses. In particular a bounded Chebyshev test on a finite
+collection does not establish a cofinal sign condition on window energies.
+
+The source repair manifest records original and adapted digests. Three sibling
+imports are fully qualified. The Möbius module also imports the existing mask
+definitions and appends the real-valued join. Historical evidence applies
+only to the original bytes. The finite Python tests independently invert the
+divisor sums and check rational moment examples. They cannot admit a proof.

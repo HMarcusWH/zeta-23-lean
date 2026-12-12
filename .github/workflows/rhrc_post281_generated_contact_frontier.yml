@@ -4,6 +4,12 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/scripts/**'
+      - 'research/RHRC/tools/axiom_audit.py'
+      - 'research/RHRC/closure_batch/check_lean_proof_escapes.py'
       - 'Zeta23/CCM/GlobalParityFirstNegativeBoundary.lean'
       - 'Zeta23/CCM/FirstCrossingGlobalAlignment.lean'
       - 'Zeta23/CCM/FirstCrossingProduction*.lean'
@@ -202,6 +208,7 @@ jobs:
           retention-days: 30
 
   generated-contact-complete:
+    timeout-minutes: 10
     needs: [lean-generated-contact, lean-production-contact, research-generated-contact, arb-generated-contact]
     runs-on: ubuntu-latest
     steps:

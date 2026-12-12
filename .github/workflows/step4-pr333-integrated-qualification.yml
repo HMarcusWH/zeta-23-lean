@@ -19,6 +19,9 @@ env:
 
 jobs:
   source-controls:
+    outputs:
+      compact: '["generic", "scalar", "s34", "m55", "common-prefix", "m55-core", "selected-budget", "s1", "s1-original", "s2", "s2-original", "gwin", "gwin-original", "family003-receiver", "family003", "s3-covariance", "s3-families", "selected-index"]'
+      native: '["mandatory", "cofactor", "s1-generic", "local-filters", "signed-comparison", "gevrey-strip"]'
     if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-22.04
     timeout-minutes: 30
@@ -36,8 +39,16 @@ jobs:
         run: |
           set -euo pipefail
           root=verification/step4-pr333/integration-20261209
-          python3 -B "$root/check_integration.py" --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/composition.json"
-          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
+          r3_anchor=fcb5e2c969438028371679b9f441eeba872383f3
+          if git --no-replace-objects merge-base --is-ancestor "$r3_anchor" "$SOURCE_SHA"; then
+            python3 -B verification/step4-pr333/r3-successor-source/verify_predecessor.py \
+              --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/r3-source-gates"
+            python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_r3_scope
+            python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_step4_r3_scope
+          else
+            python3 -B "$root/check_integration.py" --repo . --head "$SOURCE_SHA" --out "$RUNNER_TEMP/composition.json"
+            python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check
+          fi
           mkdir "$RUNNER_TEMP/finite-controls"
           node --version > "$RUNNER_TEMP/finite-controls/node-version.txt"
           node verification/s4-m48-generic/controls.mjs > "$RUNNER_TEMP/finite-controls/s4-rational.json"
@@ -51,6 +62,7 @@ jobs:
             python3 "${args[@]}" "$root/analytic/test_checks.py"
             python3 "${args[@]}" "$root/geometry/test_qualify.py"
             python3 "${args[@]}" "$root/native/test_native.py"
+            python3 "${args[@]}" "$root/native/test_local_filters.py"
             python3 "${args[@]}" verification/step4-pr333/test_assembly.py
             python3 "${args[@]}" verification/step4-pr333/test_family003.py
             python3 "${args[@]}" verification/step4-pr333/test_selected_index.py
@@ -62,228 +74,56 @@ jobs:
           name: integrated-source-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/composition.json
+            ${{ runner.temp }}/r3-source-gates
             ${{ runner.temp }}/finite-controls
           if-no-files-found: warn
 
   compact:
     needs: source-controls
-    # Repeats use separate runners with identical logical compiler paths.
-    # Lean retains diagnostic filenames in object metadata; a/b belong only
-    # in job and artifact identities, never in compiled-source paths.
-    runs-on: ubuntu-22.04
-    timeout-minutes: 360
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
-        scope: [generic, scalar, s34, m55, common-prefix, m55-core, selected-budget, s1, s1-original, s2, s2-original, gwin, gwin-original, family003-receiver, family003, s3-covariance, s3-families, selected-index]
-        repeat: [a, b]
-    env:
-      REPEAT: ${{ matrix.repeat }}
-      QUALIFICATION_SCOPE: ${{ matrix.scope }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.13'
-      - name: Install runtime authentication dependency
-        run: python3 -m pip install zstandard==0.25.0
-      - name: Authenticate private compact runtime
-        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh compact "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/runtime-evidence"
-      - name: Prepare the current compact source and exact dependencies
-        run: |
-          root=verification/step4-pr333/integration-20261209
-          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/preparation" "$RUNNER_TEMP/historical-checkouts"
-          python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/packages"
-      - name: Provision the unchanged comparator sandbox
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y bubblewrap
-          test -x /usr/bin/bwrap
-      - name: Execute the exact requested proof scope
-        shell: bash
-        run: |
-          set -euo pipefail
-          root=verification/step4-pr333/integration-20261209
-          stage="$RUNNER_TEMP/stage"
-          source_receipt="$RUNNER_TEMP/preparation/s3-source.json"
-          out="$RUNNER_TEMP/proof"
-          export COMPARATOR_BWRAP=/usr/bin/bwrap
-          case "$QUALIFICATION_SCOPE" in
-            generic)
-              python3 -B "$root/geometry/qualify.py" generic --repo . --head "$SOURCE_SHA" --lean "$(command -v lean)" --cache "$stage" --work "$RUNNER_TEMP/generic-work" --out "$out"
-              cp verification/step4-pr333/reviews/s34slack_20261209/RelaxedBudgetScalar.lean "$stage/IntegrationSlackScalar.lean"
-              cp verification/step4-pr333/reviews/s34slack_20261209/SignedQuantifierControls.lean "$stage/IntegrationSlackQuantifierControls.lean"
-              (cd "$stage" && lake env lean -o "$out/IntegrationSlackScalar.olean" IntegrationSlackScalar.lean) > "$out/slack-scalar-compiler.log" 2>&1
-              (cd "$stage" && lake env lean -o "$out/IntegrationSlackQuantifierControls.olean" IntegrationSlackQuantifierControls.lean) > "$out/slack-quantifier-compiler.log" 2>&1
-              python3 -B "$root/geometry/qualify.py" alternate --repo . --head "$SOURCE_SHA" --stage "$stage" --stock "$out" --out "$RUNNER_TEMP/alternate"
-              ;;
-            scalar|s34|m55|common-prefix|m55-core|selected-budget)
-              python3 -B "$root/geometry/qualify.py" stock --scope "$QUALIFICATION_SCOPE" --repo . --head "$SOURCE_SHA" --stage "$stage" --source-receipt "$source_receipt" --out "$out"
-              python3 -B "$root/geometry/qualify.py" alternate --repo . --head "$SOURCE_SHA" --stage "$stage" --stock "$out" --out "$RUNNER_TEMP/alternate"
-              ;;
-            gwin-original)
-              python3 -B "$root/analytic/compatibility/apply.py" "$stage" "$source_receipt" "$RUNNER_TEMP/weighted-compatibility"
-              source_receipt="$RUNNER_TEMP/weighted-compatibility/source-effective.json"
-              adopted=verification/step4-pr333/r3-integration-20261210/gwin_original.py
-              python3 -B "$adopted" stock --stage "$stage" --out "$out" --source-receipt "$source_receipt"
-              python3 -B "$adopted" closure --stage "$stage" --out "$out"
-              python3 -B "$adopted" alternate --stage "$stage" --out "$out"
-              ;;
-            s1|s1-original|s2|s2-original|gwin|family003-receiver|family003)
-              python3 -B "$root/analytic/compatibility/apply.py" "$stage" "$source_receipt" "$RUNNER_TEMP/weighted-compatibility"
-              source_receipt="$RUNNER_TEMP/weighted-compatibility/source-effective.json"
-              python3 -B "$root/analytic/qualify.py" stock "$QUALIFICATION_SCOPE" "$stage" "$out" --source-receipt "$source_receipt"
-              python3 -B "$root/analytic/qualify.py" closure "$QUALIFICATION_SCOPE" "$stage" "$out"
-              python3 -B "$root/analytic/qualify.py" alternate "$QUALIFICATION_SCOPE" "$stage" "$out"
-              ;;
-            s3-covariance|s3-families)
-              python3 -B verification/step4-pr333/qualify_s3_source_joins.py "${QUALIFICATION_SCOPE#s3-}" "$stage" "$RUNNER_TEMP/preparation" "$out"
-              ;;
-            selected-index)
-              python3 -B verification/step4-pr333/qualify_selected_index.py selected-index "$stage" "$RUNNER_TEMP/preparation/selected-index"
-              ;;
-            *) exit 2 ;;
-          esac
-          capture_args=(--repo . --scope "$QUALIFICATION_SCOPE" --root "$RUNNER_TEMP" --stage "$stage")
-          if [ "$QUALIFICATION_SCOPE" = generic ]; then
-            capture_args+=(--work "$RUNNER_TEMP/generic-work")
-          fi
-          python3 -B "$root/compare_compact.py" capture "${capture_args[@]}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: integrated-compact-${{ matrix.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/runtime-evidence
-            ${{ runner.temp }}/preparation
-            ${{ runner.temp }}/packages
-            ${{ runner.temp }}/proof
-            ${{ runner.temp }}/alternate
-            ${{ runner.temp }}/weighted-compatibility
-            ${{ runner.temp }}/readback
-          if-no-files-found: warn
-
-  compact-comparison:
-    needs: [source-controls, compact]
-    if: always() && needs.source-controls.result == 'success'
-    runs-on: ubuntu-22.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        scope: [generic, scalar, s34, m55, common-prefix, m55-core, selected-budget, s1, s1-original, s2, s2-original, gwin, gwin-original, family003-receiver, family003, s3-covariance, s3-families, selected-index]
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.13'
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: integrated-compact-${{ matrix.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/repeat-a
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: integrated-compact-${{ matrix.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/repeat-b
-      - name: Compare the actual retained source and proof artifacts
-        run: python3 -B verification/step4-pr333/integration-20261209/compare_compact.py compare --repo . --scope "${{ matrix.scope }}" --first "$RUNNER_TEMP/repeat-a" --second "$RUNNER_TEMP/repeat-b" --out "$RUNNER_TEMP/compact-repeat.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: integrated-compact-repeat-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/compact-repeat.json
-          if-no-files-found: warn
-
+        scope: ${{ fromJSON(needs.source-controls.outputs.compact) }}
+    uses: ./.github/workflows/step4-pr333-integrated-pair.yml
+    with:
+      lane: compact
+      scope: ${{ matrix.scope }}
   native:
     needs: source-controls
-    # These jobs are isolated; stable paths preserve raw object reproducibility.
-    runs-on: ubuntu-22.04
-    timeout-minutes: 360
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
-        scope: [mandatory, cofactor, s1-generic]
-        repeat: [a, b]
-    env:
-      NATIVE_SCOPE: ${{ matrix.scope }}
-      REPEAT: ${{ matrix.repeat }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.13'
-      - run: python3 -m pip install zstandard==0.25.0
-      - name: Authenticate private host runtime
-        run: bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh host "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/runtime-evidence"
-      - name: Build every mandatory root against freshly rebuilt dependencies
-        run: |
-          native=verification/step4-pr333/integration-20261209/native
-          python3 -B "$native/qualify.py" prepare --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof"
-          python3 -B "$native/fetch_dependencies.py" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof/dependency-sources.json"
-          python3 -B "$native/qualify.py" stock --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof" --runtime-receipt "$RUNNER_TEMP/runtime-evidence/authentication/runtime-receipt.json" --rebuild-dependencies
-      - name: Replay every root with the pinned independent checker
-        run: |
-          checker="$RUNNER_TEMP/lean4lean"
-          git init -q "$checker"
-          git -C "$checker" fetch --depth=1 https://github.com/digama0/lean4lean.git 5518bf83860bab48e8d53f1f447cdd6c50c30c3f
-          git -C "$checker" checkout --detach FETCH_HEAD
-          batteries="$checker/.lake/packages/batteries"
-          git init -q "$batteries"
-          git -C "$batteries" fetch --depth=1 https://github.com/leanprover-community/batteries.git 76e1c118b0700b4ceafe99532e887d6431625e1a
-          git -C "$batteries" checkout --detach FETCH_HEAD
-          python3 -B verification/step4-pr333/integration-20261209/native/qualify.py alternate --repo . --scope "$NATIVE_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof" --checker "$checker"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: integrated-native-${{ matrix.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/proof
-            ${{ runner.temp }}/runtime-evidence
-          if-no-files-found: warn
+        scope: ${{ fromJSON(needs.source-controls.outputs.native) }}
+    uses: ./.github/workflows/step4-pr333-integrated-pair.yml
+    with:
+      lane: native
+      scope: ${{ matrix.scope }}
 
-  native-comparison:
-    needs: [source-controls, native]
-    if: always() && needs.source-controls.result == 'success'
+  integrated-comparison:
+    needs: [source-controls, compact, native]
+    if: ${{ !cancelled() && needs.source-controls.result == 'success' }}
     runs-on: ubuntu-22.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        scope: [mandatory, cofactor, s1-generic]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: .github/scripts
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.13'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: integrated-native-${{ matrix.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/repeat-a
+          pattern: integrated-compact-repeat-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pair-reports
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: integrated-native-${{ matrix.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/repeat-b
-      - name: Require both complete source-bound formal support receipts
-        run: python3 -B verification/step4-pr333/integration-20261209/native/qualify.py verify --repo . --out "$RUNNER_TEMP/repeat-a/proof" --second "$RUNNER_TEMP/repeat-b/proof" --stage "$RUNNER_TEMP/native-full-gate.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: integrated-native-full-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/native-full-gate.json
-          if-no-files-found: warn
+          pattern: integrated-native-full-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pair-reports
+      - name: Require every current-attempt comparison
+        env:
+          NATIVE_SCOPES: ${{ needs.source-controls.outputs.native }}
+          COMPACT_SCOPES: ${{ needs.source-controls.outputs.compact }}
+          PAIR_JOBS: ${{ needs.native.result == 'success' && needs.compact.result == 'success' && 'success' || 'failure' }}
+        run: python3 -B .github/scripts/check_step4_pairs.py

@@ -3,11 +3,6 @@
 set -euo pipefail
 epoch=$1
 dest=$2
-out=$3
-repo=$(git rev-parse --show-toplevel)
-test ! -e "$dest"
-test ! -e "$out"
-mkdir -p "$dest" "$out"
 case "$epoch" in
   compact)
     version=4.35.0
@@ -19,9 +14,21 @@ case "$epoch" in
     ;;
   *) exit 2 ;;
 esac
-archive="$dest/lean-$version-linux.tar.zst"
-curl --fail --location --retry 3 --output "$archive" \
-  "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+if [ "$dest" = --pins ]; then
+  printf 'archive=%s\n' "$digest"
+  exit 0
+fi
+out=$3
+repo=$(git rev-parse --show-toplevel)
+test ! -e "$dest"
+test ! -e "$out"
+mkdir -p "$dest" "$out"
+archive="${STEP4_RELEASE_DIR:-$dest}/lean-$version-linux.tar.zst"
+test ! -L "$archive"
+if ! test -f "$archive"; then
+  curl --fail --location --retry 3 --output "$archive" \
+    "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+fi
 printf '%s  %s\n' "$digest" "$archive" | sha256sum --check
 tar --zstd -xf "$archive" -C "$dest"
 runtime="$dest/lean-$version-linux"
@@ -38,4 +45,4 @@ if [ -n "${GITHUB_PATH:-}" ]; then
   printf '%s\n' "$runtime/bin" >> "$GITHUB_PATH"
 fi
 # The authenticated member inventory and archive digest are retained above.
-rm -- "$archive"
+if [ -z "${STEP4_RELEASE_DIR:-}" ]; then rm -- "$archive"; fi

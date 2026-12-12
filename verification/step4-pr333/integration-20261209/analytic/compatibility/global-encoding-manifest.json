@@ -1,0 +1,30 @@
+{
+  "after_git_blob": "fdc9b59a7074935ec515bad20ae79bf55deb58b7",
+  "after_sha256": "0eafc9c60463578006e5fce7fbc9e60db790f603fca516134ad8f02d2556241a",
+  "before_git_blob": "213080d32a46a02fa342809874321eac5b2faff5",
+  "before_sha256": "cf5cf6c8e52b2ff49b42572b50705b7580ed3be6ae647acdfed0dbd7bf6ea5a3",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "diagnostic": {
+    "artifact_id": 16561317481,
+    "artifact_sha256": "9bb9963c0d9af17fb794a49940654cd89482b90177b93ba49aa0dcb7c19bdcda",
+    "attempt": 1,
+    "head": "c5d71d97c666d04e58a57371be2f29f633045434",
+    "job_id": 149995270828,
+    "log_sha256": "8e35ede87efd893c01881861145ff10f5e3cdcea326633783bfbcec57152c098",
+    "parser_error": "503:90",
+    "run_id": 48788579841
+  },
+  "effective_inventory_sha256": "897c29b3d4c0d6238c39571a9e09020b8ea8de9b78b82c675cd4c0e833c3f350",
+  "element": "b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.CubicSieve.GlobalEncoding",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "b8179bcd07f1ee86dc4f527937e4bbeb7f29c6ac72fde90b1946a618ffa60b04",
+  "path": "OAI/NumberTheory/DirichletL/CubicSieve/GlobalEncoding.lean",
+  "proof_acceptance": false,
+  "reason": "Write the singleton in globalSecondFixedTriple explicitly under Lean 4.35.0. Its element and the downstream proof bodies are unchanged.",
+  "schema": "STEP4_GLOBAL_ENCODING_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

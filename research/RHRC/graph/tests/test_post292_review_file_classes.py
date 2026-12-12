@@ -68,7 +68,14 @@ class Post292HistoricalFileClassificationTests(unittest.TestCase):
         rules = self.contract["rules"]
         ids = [rule["id"] for rule in rules]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(set(ids[:5]), set(RULE_SPECS))
+        # Newer packets prepend their own rules. The original review block
+        # must still precede the first legacy rule, without any shadowed path.
+        boundary = ids.index("generated_graph")
+        self.assertEqual(set(ids[boundary - len(RULE_SPECS):boundary]), set(RULE_SPECS))
+        patterns = [re.compile(r["pattern"]) for r in rules if r["id"] in RULE_SPECS]
+        for path in self.tracked:
+            if any(pattern.search(path) for pattern in patterns):
+                self.assertIn(build.classify(path, self.contract)[2], RULE_SPECS, path)
         self.assertEqual(self.contract["unknown_class"], "UNKNOWN_FILE_CLASS")
         self.assertEqual(self.contract["unknown_trust_zone"], "UNKNOWN")
         for rule in rules:

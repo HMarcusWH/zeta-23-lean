@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 
@@ -11,8 +12,8 @@ from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from qualify_shared import CONT, source, toolchain
 from qualify_shared_alternate import check_markers, export_module
-from replay_successor import tracked_inventory
-from s3_direct import REPO, build_module, git, identity, run, save
+from replay_successor import direct_elaboration_args, direct_elaboration_profile, tracked_inventory
+from s3_direct import ARCHIVED_ANALYTIC_ROOTS, DIRS, REPO, build_module, git, identity, run, save
 
 BASE = "50e1693bdd74938fe67e0b6c1bdd3ab36caad7cf"
 S34 = "Zeta23Arithmetic.Research.Step4Compression.S34Plus."
@@ -133,18 +134,79 @@ def check_dependencies(stage, out, cuts, imports):
     return sha256(log)
 
 
-def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, dependencies=None):
+def long_build_plan(stage, target):
+    """Partition the frozen S3 driver's import order without widening Lake's globs."""
+    retained, direct = [], []
+    seen, visiting = set(), set()
+
+    def visit(module, archived_parent=False):
+        if module in seen:
+            return
+        require(module not in visiting, "cyclic paper import: " + module)
+        visiting.add(module)
+        path = source(module)
+        archived = module in ARCHIVED_ANALYTIC_ROOTS or (archived_parent and module.startswith("Zeta23."))
+        if archived or any(path.is_relative_to(directory) for directory in DIRS):
+            body = (stage / path).read_text()
+            for line in re.findall(r"^(?:(?:public|private) )?import\s+([^\n]+)", body, re.M):
+                for dep in line.partition("--")[0].split():
+                    if dep.startswith(("Zeta23.", "Zeta23Arithmetic.", "Zeta23WindowArithmetic.")):
+                        visit(dep, archived)
+            direct.append(module)
+        else:
+            retained.append(module)
+        visiting.remove(module)
+        seen.add(module)
+
+    visit(target)
+    return retained, direct
+
+
+def build_long(stage, out, target):
+    # One Lake graph for all retained imports avoids repeatedly scheduling
+    # the same large dependency cones and replaying their diagnostics.
+    profile = direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
+    retained, direct = long_build_plan(stage, target)
+    require(retained and direct[-1] == target, "incomplete long paper build plan")
+    objects = stage / ".lake/build/lib/lean"
+    batch = ["lake", "build", *retained]
+    save(out / "long-build-plan.json", {"retained_command": batch, "direct_modules": direct,
+                                       "profile": profile})
+    run(stage, out, "retained-long", batch)
+    for module in retained:
+        require((objects / source(module).with_suffix(".olean")).is_file(), "missing Lake object: " + module)
+    for module in direct:
+        path = source(module).as_posix()
+        obj = objects / source(module).with_suffix(".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        run(stage, out, "module-" + module, ["lake", "env", "lean",
+            *direct_elaboration_args(path, profile), "-o", str(obj), path])
+        require(obj.is_file(), "missing direct object: " + module)
+
+
+def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, dependencies=None,
+            source_receipt=None):
     groups = MODULES[group] if modules is None else modules
     frozen = FROZEN[group] if endpoints is None else endpoints
     cuts = CUTS[group] if dependencies is None else dependencies
     out.mkdir(parents=True, exist_ok=True)
     head = identity()
     git("merge-base", "--is-ancestor", base, head["head"])
-    inventory = json.loads((out.parent / "s3-source.json").read_bytes())
+    original_receipt = out.parent / "s3-source.json"
+    if source_receipt is None:
+        inventory = json.loads(original_receipt.read_bytes())
+        overlay_receipt = {}
+    else:
+        require(group == "weighted", "stage-only paper overlay applies only to the weighted scope")
+        from paper_stage_compatibility import exercise
+        inventory, binding = exercise(original_receipt, source_receipt, head)
+        overlay_receipt = {"source_compatibility": binding}
     require(inventory["head"] == head["head"] and inventory["sources"] == tracked_inventory(stage),
             "staged source differs from the recorded head")
     require(not any((stage / ".lake/build").rglob("*.olean")), "inherited project objects")
     compiler = toolchain(stage, out)
+    from retained_stage import restore
+    restore(stage, out, "paper", group)
     for _, _, _, mods in frozen:
         for module in mods:
             path = source(module)
@@ -155,7 +217,12 @@ def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, depen
     require(not driver.exists(), "staging driver already exists")
     driver.write_text("".join(f"import {m}\n" for m in sorted(groups)))
     try:
-        build_module(stage, out, driver_mod)
+        if group == "long":
+            build_long(stage, out, driver_mod)
+        else:
+            from compact_preflight import ROW, SELECTOR
+            early = {"weighted": [ROW], "rebasing": [SELECTOR]}.get(group, ())
+            build_module(stage, out, driver_mod, preflight=early)
     finally:
         driver.unlink()
     roots = []
@@ -176,8 +243,12 @@ def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, depen
     require(log.count(MARKER) == len(frozen) and all(v is not None for v in axioms.values()),
             "missing type comparison or impermissible axiom")
     require(inventory["sources"] == tracked_inventory(stage), "source drift after compilation")
+    if source_receipt is not None:
+        require(exercise(original_receipt, source_receipt, head) == (inventory, binding),
+                "effective weighted paper source receipt changed")
     dependency_digest = check_dependencies(stage, out, cuts, imports)
     save(out / "stock.json", {**head, "compiler":compiler, "baseline":base, "group":group,
+        **overlay_receipt,
         "axioms":axioms, "dependency_cut_sha256":dependency_digest, "objects":{m:sha256(stage/".lake/build/lib/lean"/source(m).with_suffix(".olean"))
                                     for m in groups}})
     if not frozen:
@@ -207,6 +278,7 @@ def qualify(group, stage, out, *, base=BASE, modules=None, endpoints=None, depen
                   "--solution-from-export="+str(work/"PaperSolution.ndjson")])
         check_markers(log.read_text())
     save(out/"alternate.json",{**head,"group":group,"exports":exports,"stock_sha256":sha256(out/"stock.json"),
+                               **overlay_receipt,
                                "nanoda_accepted":True,"lean_kernel_accepted":True})
 
 

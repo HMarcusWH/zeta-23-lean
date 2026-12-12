@@ -3,6 +3,10 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/scripts/build_telemetry.py'
       - 'Zeta23/Step4Compression/**'
       - 'Zeta23Arithmetic/Research/Step4Compression/**'
       - 'verification/step4-pr333/**'
@@ -15,8 +19,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: step4-successor-v2-${{ github.ref }}
-  cancel-in-progress: true
+  group: step4-successor-v2-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
 
 env:
   PYTHONDONTWRITEBYTECODE: '1'
@@ -376,7 +380,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Materialize isolated epoch
-        run: bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+        run: python3 -B .github/scripts/build_telemetry.py phase prepare -- bash verification/step4-pr333/prepare_successor.sh "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
       - name: Authenticate the M51 handoff source cut and frozen GWIN.06
         if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
         env:
@@ -480,9 +484,36 @@ jobs:
           if (inputs["head"], inputs["epoch"], inputs["scope"], inputs["purpose"]) != (
                   os.environ["STEP4_CONTRACT_SOURCE"], "compact", "continuation-m28-paid-source-attributed", "stock"):
               raise ValueError("Unexpected exact compact M28 source identity")
+          def git(*args):
+              return subprocess.check_output(["git", "--no-replace-objects", *args], text=True).strip()
+
+          prefix = "Zeta23Arithmetic/Research/Step4Compression/Continuation/"
+          aggregate = prefix + "M25AggregateComposition.lean"
+          completion = prefix + "M25CommonCompletion.lean"
+          source_history = {
+              aggregate: (
+                  ("d7056b3251f9213b8e58dcf501d41e31eb792f5b", "003022220e7aa737b804e41c3ab075db1a2b44a0"),
+                  ("80194c7046b3d5b7527552b855440a9f5331b061", "7c444ca75ccfe13f4e4b942a0616a3a4c6706a70"),
+                  ("8ede24cccb32bc34523981fe5b446d49d3e82af5", "6ce0bbe0591e195b73a9750201231e66035833ec"),
+              ),
+              completion: (
+                  ("d7056b3251f9213b8e58dcf501d41e31eb792f5b", "beade4cd856d705ec158e43d8d31a5b55bc84a98"),
+                  ("891092b14b122b6dcb7844fdea01b6c546ee2c14", "3397a7912ff8aff8b9267defd2ed07c73bad3f04"),
+              ),
+          }
+          head = inputs["head"]
+          for path, history in source_history.items():
+              commits = [commit for commit, _ in history] + [head]
+              for old, new in zip(commits, commits[1:]):
+                  if git("merge-base", old, new) != old:
+                      raise ValueError(f"M25 historical repair is outside successor ancestry: {old}")
+              for commit, blob in history + ((head, history[-1][1]),):
+                  if git("rev-parse", f"{commit}:{path}") != blob:
+                      raise ValueError(f"M25 repair source differs: {commit}:{path}")
+
           paths = {
-              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean": "003022220e7aa737b804e41c3ab075db1a2b44a0",
-              "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean": "beade4cd856d705ec158e43d8d31a5b55bc84a98",
+              aggregate: source_history[aggregate][-1][1],
+              completion: source_history[completion][-1][1],
               "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CompletionDefinitions.lean": "d6e05f828f656af0ea70252506d78ba7fd46695c",
               "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25ScalePrice.lean": "466114461408e166953083b13767ae9bef76114e",
               "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25SchurPrice.lean": "346e08780b5a7e386b53969be7ed290bc814fea4",
@@ -490,13 +521,16 @@ jobs:
           pins = inputs["retained_core_source_blobs"]
           if set(paths) != set(pins):
               raise ValueError("Unexpected M28 retained core source cut")
+          archived = {aggregate: "bd34fe89fead685b338b12d246a582cc120baed2",
+                      completion: "af468d160ba4903548a59286a5ee9a056fbe62d1"}
+          for path, wanted in archived.items():
+              if pins[path]["archived_blob"] != wanted:
+                  raise ValueError(f"M25 original retained source differs: {path}")
           for path, wanted in paths.items():
-              got = subprocess.check_output(
-                  ["git", "hash-object", str(stage / path)], text=True).strip()
-              if (got, pins[path]["source_blob"]) != (wanted, wanted):
+              if (git("hash-object", str(stage / path)), pins[path]["source_blob"]) != (wanted, wanted):
                   raise ValueError(f"Retained M25 source changed: {path}")
           (receipt / "m28-retained-compact-inputs.json").write_text(json.dumps({
-              "path_blobs": paths, "proof_authority": False,
+              "path_blobs": paths, "source_history": source_history, "proof_authority": False,
           }, sort_keys=True, indent=2) + "\n")
           PY
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
@@ -1018,7 +1052,7 @@ jobs:
           cd "$RUNNER_TEMP/step4-stage"
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
-        run: python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+        run: python3 -B .github/scripts/build_telemetry.py phase proof -- python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
       - name: Check all three same-head M51 handoff proof values
         if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
         env:

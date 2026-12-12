@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from contracts import LeanCandidateReceipt, RepositoryAnchor
@@ -124,7 +125,10 @@ def build_candidate_modules(candidates: list[dict]) -> None:
 
 def run_lean(candidates: list[dict]) -> str:
     validate_candidate_modules(candidates)
+    start = time.monotonic()
     build_candidate_modules(candidates)
+    print(f"candidate_exactify: module build {time.monotonic() - start:.2f}s", flush=True)
+    start = time.monotonic()
     query_path: Path | None = None
     driver_path: Path | None = None
     try:
@@ -154,6 +158,7 @@ def run_lean(candidates: list[dict]) -> str:
         print(proc.stdout, end="")
         print(proc.stderr, end="", file=os.sys.stderr)
         fail(f"Lean candidate resolver failed with exit code {proc.returncode}")
+    print(f"candidate_exactify: Lean resolver {time.monotonic() - start:.2f}s", flush=True)
     return proc.stdout
 
 

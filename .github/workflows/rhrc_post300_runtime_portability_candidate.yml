@@ -375,11 +375,6 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .lake/build
-          key: post290-components-${{ hashFiles('lean-toolchain','lake-manifest.json') }}-${{ github.event.pull_request.head.sha || github.sha }}
-          restore-keys: post290-components-${{ hashFiles('lean-toolchain','lake-manifest.json') }}-
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           auto-config: false

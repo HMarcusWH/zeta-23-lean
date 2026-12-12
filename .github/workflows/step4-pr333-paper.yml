@@ -8,7 +8,14 @@ permissions:
   contents: read
 
 jobs:
+  retained:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
+    uses: ./.github/workflows/step4-pr333-retained.yml
+    with:
+      family: paper
+
   qualify:
+    needs: retained
     if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
     name: Verify ${{ matrix.group }}
     runs-on: ubuntu-22.04
@@ -16,14 +23,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [long, selector, prime, normalization, weighted, spectral, completion, covolume, rebasing, native-prefix, family003]
+        group: [long, selector, prime, normalization, spectral, completion, covolume, rebasing]
     env:
       LEAN_ABORT_ON_PANIC: '1'
       LEAN_NUM_THREADS: '2'
       LAKE_ARTIFACT_CACHE: 'false'
       MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
       GROUP: ${{ matrix.group }}
-    steps:
+      RETAINED_ATTEMPT: ${{ needs.retained.outputs.attempt }}
+      STEP4_RETAINED_MANIFEST: ${{ needs.retained.outputs.manifest }}
+      ROWPOS_RESULT: ${{ needs.retained.outputs.rowpos }}
+    steps: &paper_steps
+      - name: Enforce comparison preflight only for its importers
+        if: env.RETAINED_ATTEMPT != ''
+        run: |
+          case "$GROUP" in
+            long|spectral|completion|covolume|rebasing|coverage|attributed-completion|attributed-population)
+              test "$ROWPOS_RESULT" = success || { echo "ComparisonFormsOfRowPos failed. See retained evidence."; exit 1; } ;;
+          esac
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -36,7 +53,7 @@ jobs:
         if: matrix.group == 'weighted'
         run: python3 -B verification/step4-pr333/test_assembly.py
       - name: Stage the current proofs in the pinned arithmetic build
-        run: bash verification/step4-pr333/qualify_s3_direct.sh prepare "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts"
+        run: bash verification/step4-pr333/integration-20261209/prepare_compact.sh "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts" "$RUNNER_TEMP/paper-historical-checkouts"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ runner.temp }}/stage
@@ -46,6 +63,15 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      - name: Fetch the same-attempt arithmetic prerequisites
+        if: env.RETAINED_ATTEMPT == github.run_attempt && env.STEP4_RETAINED_MANIFEST != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: retained-paper-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retained
+      - name: Enable the authenticated transfer for ordinary stock compilation
+        if: env.RETAINED_ATTEMPT == github.run_attempt && env.STEP4_RETAINED_MANIFEST != ''
+        run: echo "STEP4_RETAINED_DIR=$RUNNER_TEMP/retained" >> "$GITHUB_ENV"
       - name: Provision the sandbox for independent proof replay
         if: matrix.group != 'family003'
         working-directory: ${{ runner.temp }}/stage
@@ -60,14 +86,31 @@ jobs:
             test -x "$prefix/bin/$tool" || { echo "Missing checker executable: $prefix/bin/$tool" >&2; exit 1; }
           done
       - name: Compile the paper proofs and compare frozen endpoints
+        shell: bash
         run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage"
+          receipts="$RUNNER_TEMP/receipts"
+          source_args=()
+          case "$GROUP" in
+            weighted|family003)
+              compact=verification/step4-pr333/integration-20261209
+              if ! test -d "$stage/.lake/packages/mathlib/.git"; then
+                python3 -B "$compact/bootstrap_packages.py" "$stage" "$receipts/paper-compact-packages"
+              fi
+              python3 -B "$compact/analytic/compatibility/apply.py" "$stage" \
+                "$receipts/s3-source.json" "$receipts/paper-compatibility"
+              source_args=(--source-receipt "$receipts/paper-compatibility/source-effective.json")
+              ;;
+          esac
           case "$GROUP" in
             family003)
-              exec timeout --signal=TERM --kill-after=60s 330m python3 -B verification/step4-pr333/qualify_family003.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/family003" ;;
+              exec timeout --signal=TERM --kill-after=60s 330m \
+                python3 -B verification/step4-pr333/qualify_family003.py "$stage" "$receipts/family003" "${source_args[@]}" ;;
             long|selector|prime|normalization|native-prefix) script=qualify_paper.py ;;
             *) script=qualify_assembly.py ;;
           esac
-          python3 -B "verification/step4-pr333/$script" "$GROUP" "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts/$GROUP"
+          python3 -B "verification/step4-pr333/$script" "$GROUP" "$stage" "$receipts/$GROUP" "${source_args[@]}"
       - name: Preserve receipts and diagnostic logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -78,3 +121,21 @@ jobs:
             !${{ runner.temp }}/receipts/*/exporter
             !${{ runner.temp }}/receipts/*/*.jsonl
           if-no-files-found: warn
+
+  # Separate profiles and small jobs must not depend on LongForms or reuse it.
+  isolated:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.number == 333 && github.event.pull_request.head.repo.full_name == github.repository)
+    name: Verify ${{ matrix.group }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [weighted, native-prefix, family003]
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+      GROUP: ${{ matrix.group }}
+    steps: *paper_steps

@@ -1,11 +1,13 @@
 """Qualify the three direct S3 declarations at the compact compiler epoch."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
 from pathlib import Path
 import subprocess
+import time
 
 from closure_successor import CHANNELS, KINDS, AXIOMS, sha256
 from intake_successor import MARKER, challenge
@@ -68,6 +70,18 @@ def save(path, obj):
     path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
 
 
+def read_blob(stream, oid):
+    header = stream.readline(128)
+    match = re.fullmatch(rb"([0-9a-f]{40}) blob (0|[1-9][0-9]*)\n", header)
+    require(match and match[1] == oid, "missing or mismatched staged blob header")
+    size = int(match[2])
+    data = stream.read(size)
+    require(len(data) == size and stream.read(1) == b"\n", "truncated staged blob")
+    actual = hashlib.sha1(b"blob " + match[2] + b"\0" + data).hexdigest().encode()
+    require(actual == oid, "staged blob content differs from tree")
+    return data
+
+
 def prepare(stage, out):
     git("merge-base", "--is-ancestor", R23, FREEZE)
     git("merge-base", "--is-ancestor", FREEZE, "HEAD")
@@ -78,19 +92,27 @@ def prepare(stage, out):
     for _, module, _ in ROOTS:
         path = module.replace(".", "/") + ".lean"
         require(not git("ls-tree", FREEZE, "--", path), f"candidate preceded independent fixture: {path}")
-    for row in git("ls-tree", "-r", "-z", "HEAD", "--", *DIRS).split(b"\0"):
-        if not row:
-            continue
-        header, raw = row.split(b"\t", 1)
-        path = raw.decode()
-        if not path.endswith(".lean"):
-            continue
-        mode, kind, blob = header.split()
-        require((mode, kind) == (b"100644", b"blob"), f"unexpected mode: {path}")
-        data = git("cat-file", "blob", blob.decode())
-        dest = stage / path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
+    rows = git("ls-tree", "-r", "-z", "HEAD", "--", *DIRS).split(b"\0")
+    with subprocess.Popen(["git", "-C", REPO, "cat-file", "--batch"],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
+        for row in rows:
+            if not row:
+                continue
+            header, raw = row.split(b"\t", 1)
+            path = raw.decode()
+            if not path.endswith(".lean"):
+                continue
+            mode, kind, blob = header.split()
+            require((mode, kind) == (b"100644", b"blob"), f"unexpected mode: {path}")
+            require(path.startswith(tuple(d + "/" for d in DIRS)) and ".." not in Path(path).parts,
+                    "invalid staged path")
+            batch.stdin.write(blob + b"\n")
+            batch.stdin.flush()
+            dest = stage / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(read_blob(batch.stdout, blob))
+        batch.stdin.close()
+        require(not batch.stdout.read(1) and batch.wait() == 0, "git cat-file batch failed")
     expected = stage / (FMOD.replace(".", "/") + ".lean")
     expected.parent.mkdir(parents=True, exist_ok=True)
     expected.write_bytes(git("show", f"{FREEZE}:{fixture}"))
@@ -99,18 +121,48 @@ def prepare(stage, out):
     save(out / "s3-source.json", {**identity(), "sources": tracked_inventory(stage)})
 
 
+def diagnostic(text):
+    """Retain the first actionable compiler diagnostic even after a verbose Lake failure."""
+    if len(text) <= 12000:
+        return text
+    match = re.search(r"(?im)^.*?(?:error(?:\[.*?\])?:|failed to synthesize|uncaught exception)", text)
+    if not match or match.start() >= len(text) - 8000:
+        return text[-12000:]
+    return text[max(0, match.start() - 480):match.start() + 7200] + "\n… log tail …\n" + text[-4000:]
+
+
+def timing(out, name, start, rc, **fields):
+    elapsed = round(time.monotonic() - start, 3)
+    with (out / "phase-timings.jsonl.log").open("a") as stream:
+        print(json.dumps({"phase": name, "seconds": elapsed, "exit": rc, **fields}, sort_keys=True), file=stream)
+    print("TIMING", name, elapsed, "s", flush=True)
+
+
 def run(stage, out, name, command):
     log = out / (name + ".log")
+    start = time.monotonic()
     print("START", name, flush=True)
     with log.open("wb") as stream:
-        rc = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT).returncode
+        markers = {}
+        if command[:2] == ["lake", "comparator"]:
+            with subprocess.Popen(command, cwd=stage, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as child:
+                for line in child.stdout:
+                    stream.write(line)
+                    if line.startswith((b"Running ", b"nanoda kernel accepts", b"Lean default kernel accepts")):
+                        markers[line.decode(errors="replace").strip()] = round(time.monotonic() - start, 3)
+                rc = child.wait()
+        else:
+            rc = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT).returncode
+    graph = out / "proof-paths.jsonl"
+    extra = {"export_bytes": graph.stat().st_size} if name == "export-proof-paths" and graph.exists() else {}
+    timing(out, name, start, rc, log_bytes=log.stat().st_size, comparator_marker_seconds=markers, **extra)
     if rc:
-        raise RuntimeError(f"{name} exit {rc}\n" + log.read_text(errors="replace")[-12000:])
+        raise RuntimeError(f"{name} exit {rc}\n" + diagnostic(log.read_text(errors="replace")))
     print("PASS", name, flush=True)
     return log
 
 
-def build_module(stage, out, target):
+def build_module(stage, out, target, *, preflight=()):
     profile = direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
     # Match the successful R23 compact replay's per-module elaboration. The
     # compact Lake file has narrower globs for Zeta23 than the source tree.
@@ -135,11 +187,21 @@ def build_module(stage, out, target):
             run(stage, out, "retained-" + module, ["lake", "build", module])
         built.add(module)
 
+    # The pinned shared verifier generates its private fixture imports between
+    # the clean-stage check and this call. No other driver can opt into this lane.
+    if target == CONT + "QualificationImports" and os.getenv("STEP4_RETAINED_DIR"):
+        from retained_stage import restore
+        restore(stage, out, "shared", out.name)
+    for leaf in preflight:
+        from compact_preflight import check_leaf
+        build(leaf)
+        check_leaf(stage, out, leaf)
     build(target)
 
 
 def compile_and_compare(stage, out):
-    build_module(stage, out, S3 + "Terminal")
+    from compact_preflight import ROW
+    build_module(stage, out, S3 + "Terminal", preflight=[ROW])
     profile = direct_elaboration_profile("compact", (stage / "lakefile.toml").read_bytes())
     path = FMOD.replace(".", "/") + ".lean"
     obj = stage / ".lake/build/lib/lean" / Path(path).with_suffix(".olean")

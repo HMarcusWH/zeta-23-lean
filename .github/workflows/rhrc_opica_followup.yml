@@ -21,6 +21,7 @@ env:
 
 jobs:
   followup-contract:
+    timeout-minutes: 45
     name: followup-contract
     runs-on: ubuntu-24.04
     steps:
@@ -44,8 +45,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -147,8 +147,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -269,7 +268,7 @@ jobs:
     needs: followup-contract
     # Compile actual mathematics even when independent preflight metadata is
     # red. The failed preparation still remains a required failing gate.
-    if: ${{ always() && !cancelled() }}
+    if: ${{ success() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -297,8 +296,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -1014,8 +1012,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -1162,8 +1159,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -1336,8 +1332,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9
@@ -1424,6 +1419,7 @@ jobs:
           if-no-files-found: error
 
   followup-summary:
+    timeout-minutes: 20
     name: followup-summary
     needs: [followup-contract, followup-regression, followup-formal, followup-aggregate, followup-generated, followup-research-delta]
     if: always()
@@ -1449,8 +1445,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           round4_child_head=$(git rev-parse HEAD)
           round4_child_tree=$(git rev-parse 'HEAD^{tree}')
-          python -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$evidence/current-round4-source-scope.json"
-          test "$(git rev-parse HEAD)" = "$round4_child_head"
+          source .github/scripts/opica_inspect.sh "$evidence/current-round4-source-scope.json"
           test -z "$(git status --porcelain --untracked-files=all)"
           git cat-file -e 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{commit}' || git fetch --no-tags origin fe16565b2a31fb8b68bef916ae8f04d535880e7a
           test "$(git rev-parse 'fe16565b2a31fb8b68bef916ae8f04d535880e7a^{tree}')" = 5442650eb749576e4a82e2d57460a4b97e19b5a9

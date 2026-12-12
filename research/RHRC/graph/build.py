@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -16,6 +17,7 @@ from source_surface import (
 )
 from views import (
     DEPENDENCY_PROJECTIONS,
+    ProjectionIndex,
     coverage_view,
     dependency_bridge_frontiers_view,
     dependency_cohort_atoms_view,
@@ -203,8 +205,35 @@ IMPORT_MODULES = LEAN_PARSER.import_modules
 STRIP_LEAN_COMMENTS = LEAN_PARSER.strip_lean_comments
 
 
-def _git(*args: str) -> str:
-    return subprocess.check_output(["git", *args], cwd=REPO, text=True).strip()
+def worktree_blobs(paths: list[str]) -> dict[str, str]:
+    """Hash the working files with Git's clean filters, including unstaged edits."""
+    result = {}
+    batch = []
+    size = 0
+
+    def flush():
+        output = subprocess.check_output(
+            ["git", "hash-object", "--", *batch], cwd=REPO, stderr=subprocess.PIPE
+        )
+        hashes = output.decode("ascii").splitlines()
+        if len(hashes) != len(batch) or any(
+            not re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", h) for h in hashes
+        ):
+            raise RuntimeError("incomplete or malformed git hash-object batch")
+        result.update(zip(batch, hashes, strict=True))
+
+    for path in paths:
+        # Keep argv well below process limits, including pointer overhead.
+        length = len(os.fsencode(path)) + 16
+        if batch and size + length > 16 * 1024:
+            flush()
+            batch.clear()
+            size = 0
+        batch.append(path)
+        size += length
+    if batch:
+        flush()
+    return result
 
 
 def tracked_files() -> list[str]:
@@ -402,16 +431,18 @@ def relation_shard_key(rel_id: str) -> str:
     return digest[0]
 
 
-def render_relation_shards(rows: list[dict]) -> dict[str, bytes]:
+def iter_relation_shards(rows: list[dict]):
     buckets: dict[str, list[dict]] = {key: [] for key in RELATION_SHARD_KEYS}
     for row in rows:
         buckets[relation_shard_key(row["id"])].append(row)
     # Every shard is emitted, even an empty one, so the declared file set is
     # independent of the relation content.
-    return {
-        path: _jsonl(buckets[key])
-        for key, path in zip(RELATION_SHARD_KEYS, RELATION_SHARD_PATHS)
-    }
+    for key, path in zip(RELATION_SHARD_KEYS, RELATION_SHARD_PATHS, strict=True):
+        yield path, _jsonl(buckets.pop(key))
+
+
+def render_relation_shards(rows: list[dict]) -> dict[str, bytes]:
+    return dict(iter_relation_shards(rows))
 
 
 def _pretty(obj: dict) -> bytes:
@@ -430,16 +461,17 @@ def _subject_digest(repo_files: list[dict]) -> str:
     return h.hexdigest()
 
 
-def build_records() -> dict[str, object]:
+def repository_inventory() -> list[dict]:
     contract = load_classification_contract()
     paths = tracked_files()
     generated_set = set(ALL_DECLARED_GENERATED_PRODUCTS)
 
+    blobs = worktree_blobs([path for path in paths if path not in generated_set])
     repo_files: list[dict] = []
     for path in paths:
         cls, trust, rule_id = classify(path, contract)
         generated = path in generated_set
-        blob = None if generated else _git("hash-object", path)
+        blob = None if generated else blobs[path]
         locator = {"repository": REPOSITORY_NAME, "path": path}
         if blob is not None:
             locator["blob_sha"] = blob
@@ -459,6 +491,10 @@ def build_records() -> dict[str, object]:
             }
         )
 
+    return repo_files
+
+
+def source_inventory(repo_files: list[dict]):
     by_path = {row["path"]: row for row in repo_files}
     lean_paths = sorted(
         row["path"]
@@ -476,11 +512,24 @@ def build_records() -> dict[str, object]:
 
     import_map: dict[str, list[str]] = {}
     external_imports: set[str] = set()
+    source_declarations: list[dict] = []
     for name, path in sorted(local_by_module.items()):
         text = (REPO / path).read_text(encoding="utf-8")
         imports = IMPORT_MODULES(text)
         import_map[name] = imports
         external_imports.update(dep for dep in imports if dep not in local_by_module)
+
+        source = by_path[path]
+        source_declarations.extend(
+            scan_named_source_declarations(
+                path=path,
+                module=name,
+                trust_zone=source["trust_zone"],
+                source_locator=source["source_locator"],
+                text=text,
+                strip_comments=STRIP_LEAN_COMMENTS,
+            )
+        )
 
     lean_modules: list[dict] = []
     for name, path in sorted(local_by_module.items()):
@@ -508,25 +557,15 @@ def build_records() -> dict[str, object]:
             }
         )
 
-    # Complete source-navigation surface over every local Lean module.  These
-    # anchors are deliberately weaker than compiler declaration authority: they
-    # ensure forgotten named source commands remain discoverable even when no
-    # registered theorem root currently depends on them.
-    source_declarations: list[dict] = []
-    for name, path in sorted(local_by_module.items()):
-        source = by_path[path]
-        text = (REPO / path).read_text(encoding="utf-8")
-        source_declarations.extend(
-            scan_named_source_declarations(
-                path=path,
-                module=name,
-                trust_zone=source["trust_zone"],
-                source_locator=source["source_locator"],
-                text=text,
-                strip_comments=STRIP_LEAN_COMMENTS,
-            )
-        )
+    return by_path, local_by_module, lean_modules, import_map, external_imports, source_declarations
 
+
+def build_records(repo_files=None, inventory=None) -> dict[str, object]:
+    if repo_files is None:
+        repo_files = repository_inventory()
+    if inventory is None:
+        inventory = source_inventory(repo_files)
+    by_path, local_by_module, lean_modules, import_map, external_imports, source_declarations = inventory
     claims_data = json.loads((REPO / CLAIM_REGISTRY).read_text(encoding="utf-8"))
     routes_data = json.loads((REPO / ROUTE_REGISTRY).read_text(encoding="utf-8"))
     promoted_data = json.loads((REPO / PROMOTED_BINDINGS).read_text(encoding="utf-8"))
@@ -990,19 +1029,20 @@ def build_records() -> dict[str, object]:
         dependency_cohort_atoms,
         dependency_quotient,
     )
+    projections = ProjectionIndex(compiler_receipt)
     dependency_projection_summary = dependency_projection_summary_view(
-        compiler_receipt,
+        projections,
         registered_binding_data,
         dependency_farming_cohorts,
     )
     dependency_projection_quotients = dependency_projection_quotients_view(
-        compiler_receipt,
+        projections,
         lean_declarations,
         registered_binding_data,
         dependency_quotient,
     )
     dependency_projection_frontiers = dependency_projection_frontiers_view(
-        compiler_receipt,
+        projections,
         registered_binding_data,
         dependency_quotient,
         dependency_projection_quotients,
@@ -1061,42 +1101,49 @@ def build_records() -> dict[str, object]:
     }
 
 
+def iter_rendered_outputs(repo_files=None, inventory=None):
+    records = build_records(repo_files, inventory)
+    # Keep only the current serialized shard alive, including in --check.
+    yield from iter_relation_shards(records.pop("relations"))
+    yield "research/RHRC/graph/generated/repository_files.jsonl", _jsonl(records["repo_files"])
+    yield "research/RHRC/graph/generated/lean_modules.jsonl", _jsonl(records["lean_modules"])
+    yield "research/RHRC/graph/generated/lean_declarations.jsonl", _jsonl(records["lean_declarations"])
+    yield "research/RHRC/graph/generated/lean_source_declarations.jsonl", _jsonl(records["lean_source_declarations"])
+    yield "research/RHRC/graph/generated/registry_nodes.jsonl", _jsonl(records["registry_nodes"])
+    yield "research/RHRC/graph/generated/REPOSITORY_COVERAGE.json", _pretty(records["coverage"])
+    yield "research/RHRC/graph/generated/ENTRYPOINT_REACHABILITY.json", _pretty(records["reachability"])
+    yield "research/RHRC/graph/generated/THEOREM_CLAIM_MAP.json", _pretty(records["theorem_claim_map"])
+    yield "research/RHRC/graph/generated/THEOREM_DEPENDENCY_CLOSURE.json", _pretty(records["dependency_closure"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_KERNEL_ATLAS.json", _pretty(records["dependency_kernel_atlas"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_COHORT_OVERLAP.json", _pretty(records["dependency_cohort_overlap"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_SIGNATURE_CLASSES.json", _pretty(records["dependency_signature_classes"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_COHORT_ATOMS.json", _pretty(records["dependency_cohort_atoms"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_KERNEL_QUOTIENT.json", _pretty(records["dependency_kernel_quotient"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_BRIDGE_FRONTIERS.json", _pretty(records["dependency_bridge_frontiers"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_PROJECTION_SUMMARY.json", _pretty(records["dependency_projection_summary"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_PROJECTION_QUOTIENTS.json", _pretty(records["dependency_projection_quotients"])
+    yield "research/RHRC/graph/generated/DEPENDENCY_PROJECTION_FRONTIERS.json", _pretty(records["dependency_projection_frontiers"])
+    yield "research/RHRC/graph/generated/UNRESOLVED_GRAPH_ITEMS.json", _pretty(records["unresolved"])
+    yield "research/RHRC/graph/generated/MODULE_SEMANTIC_CLOSURE.json", _pretty(records["module_semantic_closure"])
+    yield "research/RHRC/graph/generated/DOCUMENT_SEMANTIC_CLOSURE.json", _pretty(records["document_semantic_closure"])
+
+
 def rendered_outputs() -> dict[str, bytes]:
-    records = build_records()
-    outputs = {
-        "research/RHRC/graph/generated/repository_files.jsonl": _jsonl(records["repo_files"]),
-        "research/RHRC/graph/generated/lean_modules.jsonl": _jsonl(records["lean_modules"]),
-        "research/RHRC/graph/generated/lean_declarations.jsonl": _jsonl(records["lean_declarations"]),
-        "research/RHRC/graph/generated/lean_source_declarations.jsonl": _jsonl(records["lean_source_declarations"]),
-        "research/RHRC/graph/generated/registry_nodes.jsonl": _jsonl(records["registry_nodes"]),
-        **render_relation_shards(records["relations"]),
-        "research/RHRC/graph/generated/REPOSITORY_COVERAGE.json": _pretty(records["coverage"]),
-        "research/RHRC/graph/generated/ENTRYPOINT_REACHABILITY.json": _pretty(records["reachability"]),
-        "research/RHRC/graph/generated/THEOREM_CLAIM_MAP.json": _pretty(records["theorem_claim_map"]),
-        "research/RHRC/graph/generated/THEOREM_DEPENDENCY_CLOSURE.json": _pretty(records["dependency_closure"]),
-        "research/RHRC/graph/generated/DEPENDENCY_KERNEL_ATLAS.json": _pretty(records["dependency_kernel_atlas"]),
-        "research/RHRC/graph/generated/DEPENDENCY_COHORT_OVERLAP.json": _pretty(records["dependency_cohort_overlap"]),
-        "research/RHRC/graph/generated/DEPENDENCY_SIGNATURE_CLASSES.json": _pretty(records["dependency_signature_classes"]),
-        "research/RHRC/graph/generated/DEPENDENCY_COHORT_ATOMS.json": _pretty(records["dependency_cohort_atoms"]),
-        "research/RHRC/graph/generated/DEPENDENCY_KERNEL_QUOTIENT.json": _pretty(records["dependency_kernel_quotient"]),
-        "research/RHRC/graph/generated/DEPENDENCY_BRIDGE_FRONTIERS.json": _pretty(records["dependency_bridge_frontiers"]),
-        "research/RHRC/graph/generated/DEPENDENCY_PROJECTION_SUMMARY.json": _pretty(records["dependency_projection_summary"]),
-        "research/RHRC/graph/generated/DEPENDENCY_PROJECTION_QUOTIENTS.json": _pretty(records["dependency_projection_quotients"]),
-        "research/RHRC/graph/generated/DEPENDENCY_PROJECTION_FRONTIERS.json": _pretty(records["dependency_projection_frontiers"]),
-        "research/RHRC/graph/generated/UNRESOLVED_GRAPH_ITEMS.json": _pretty(records["unresolved"]),
-        "research/RHRC/graph/generated/MODULE_SEMANTIC_CLOSURE.json": _pretty(records["module_semantic_closure"]),
-        "research/RHRC/graph/generated/DOCUMENT_SEMANTIC_CLOSURE.json": _pretty(records["document_semantic_closure"]),
-    }
-    if set(outputs) != set(DECLARED_GENERATED_PRODUCTS):
-        raise RuntimeError(
-            "rendered/declared product drift: "
-            f"undeclared={sorted(set(outputs) - set(DECLARED_GENERATED_PRODUCTS))} "
-            f"unrendered={sorted(set(DECLARED_GENERATED_PRODUCTS) - set(outputs))}"
-        )
-    return outputs
+    return dict(iter_rendered_outputs())
 
 
-def write_outputs(outputs: dict[str, bytes]) -> None:
+def checked_items(outputs):
+    seen = set()
+    for path, data in outputs.items() if isinstance(outputs, dict) else outputs:
+        if path not in DECLARED_GENERATED_PRODUCTS or path in seen:
+            raise RuntimeError(f"duplicate or undeclared generated output: {path}")
+        seen.add(path)
+        yield path, data
+    if seen != set(DECLARED_GENERATED_PRODUCTS):
+        raise RuntimeError(f"missing rendered products: {sorted(set(DECLARED_GENERATED_PRODUCTS) - seen)}")
+
+
+def write_outputs(outputs) -> None:
     GENERATED.mkdir(parents=True, exist_ok=True)
     # Shards are fixed by name; drop any stray file in the shard directory and
     # an untracked leftover monolith (tracked_files() already refused a
@@ -1108,13 +1155,13 @@ def write_outputs(outputs: dict[str, bytes]) -> None:
             if stray.is_file() and stray not in declared_shards:
                 stray.unlink()
     (REPO / LEGACY_RELATIONS_PATH).unlink(missing_ok=True)
-    for path, data in outputs.items():
+    for path, data in checked_items(outputs):
         target = REPO / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
 
-def check_outputs(outputs: dict[str, bytes]) -> list[str]:
+def inventory_errors() -> list[str]:
     errors: list[str] = []
     expected_paths = set(
         DECLARED_GENERATED_PRODUCTS + DECLARED_CONTACT_QUOTIENT_GENERATED_PRODUCTS
@@ -1134,14 +1181,45 @@ def check_outputs(outputs: dict[str, bytes]) -> list[str]:
             f"missing={sorted(expected_paths - actual_paths)} "
             f"extra={sorted(actual_paths - expected_paths)}"
         )
-    for path, expected in outputs.items():
-        target = REPO / path
-        if not target.exists():
-            errors.append(f"missing generated output: {path}")
-            continue
-        if target.read_bytes() != expected:
-            errors.append(f"stale generated output: {path}")
     return errors
+
+
+def mismatch(path: str, expected: bytes) -> list[str]:
+    target = REPO / path
+    if not target.is_file():
+        return [f"missing generated output: {path}"]
+    with target.open("rb") as f:
+        for i in range(0, len(expected), 1024 * 1024):
+            chunk = memoryview(expected)[i:i + 1024 * 1024]
+            if f.read(len(chunk)) != chunk:
+                return [f"stale generated output: {path}"]
+        if f.read(1):
+            return [f"stale generated output: {path}"]
+    return []
+
+
+def check_outputs(outputs) -> list[str]:
+    errors = inventory_errors()
+    for path, expected in checked_items(outputs):
+        errors.extend(mismatch(path, expected))
+    return errors
+
+
+def check_inputs():
+    """Only negative results are conclusive. Full checks still recompute every product."""
+    errors = inventory_errors()
+    for path in ALL_DECLARED_GENERATED_PRODUCTS:
+        if not (REPO / path).is_file():
+            errors.append(f"missing generated output: {path}")
+    if errors:
+        return errors, None, None
+    files = repository_inventory()
+    errors.extend(mismatch("research/RHRC/graph/generated/repository_files.jsonl", _jsonl(files)))
+    if errors:
+        return errors, None, None
+    inventory = source_inventory(files)
+    errors.extend(mismatch("research/RHRC/graph/generated/lean_modules.jsonl", _jsonl(inventory[2])))
+    return errors, files, inventory
 
 
 def main() -> int:
@@ -1149,21 +1227,30 @@ def main() -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--write", action="store_true", help="regenerate checked-in products")
     group.add_argument("--check", action="store_true", help="verify checked-in products are byte-current")
+    group.add_argument("--check-inputs", action="store_true", help="reject stale inputs before Lean export")
+    group.add_argument("--list-products", action="store_true", help="list declared paths for transactional staging")
     args = parser.parse_args()
 
-    outputs = rendered_outputs()
+    if args.list_products:
+        print(json.dumps(ALL_DECLARED_GENERATED_PRODUCTS))
+        return 0
     if args.write:
-        write_outputs(outputs)
-        print(f"RHKG BUILD: WROTE {len(outputs)} deterministic products")
+        write_outputs(iter_rendered_outputs())
+        print(f"RHKG BUILD: WROTE {len(DECLARED_GENERATED_PRODUCTS)} deterministic products")
         return 0
 
-    errors = check_outputs(outputs)
+    errors, files, inventory = check_inputs()
+    if not errors and not args.check_inputs:
+        errors = check_outputs(iter_rendered_outputs(files, inventory))
     if errors:
         print("RHKG BUILD CHECK: FAIL")
         for error in errors:
             print(" -", error)
         return 1
-    print(f"RHKG BUILD CHECK: PASS ({len(outputs)} products byte-current)")
+    if args.check_inputs:
+        print("RHKG preflight complete. Full recomputation still required.")
+    else:
+        print(f"RHKG BUILD CHECK: PASS ({len(DECLARED_GENERATED_PRODUCTS)} products byte-current)")
     return 0
 
 

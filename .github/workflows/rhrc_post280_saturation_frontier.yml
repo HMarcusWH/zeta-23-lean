@@ -4,6 +4,12 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/scripts/**'
+      - 'research/RHRC/tools/axiom_audit.py'
+      - 'research/RHRC/closure_batch/check_lean_proof_escapes.py'
       - 'Zeta23/CCM/FirstCrossingProduction*.lean'
       - 'research/RHRC/routes/R003_ccm_bridge/post280_saturation_frontier.py'
       - 'research/RHRC/routes/R003_ccm_bridge/POST280_PRODUCTION_SATURATION_FRONTIER.md'
@@ -34,8 +40,7 @@ jobs:
           use-mathlib-cache: true
       - name: Build production saturation frontier
         run: |
-          lake build Zeta23.CCM.FirstCrossingProductionArithmetic
-          lake build Zeta23.CCM.FirstCrossingProductionSaturation
+          lake build Zeta23.CCM.FirstCrossingProductionArithmetic Zeta23.CCM.FirstCrossingProductionSaturation
       - name: Audit production saturation frontier axioms
         run: |
           python research/RHRC/tools/axiom_audit.py \

@@ -21,6 +21,7 @@ permissions:
   contents: read
 jobs:
   registration-only:
+    timeout-minutes: 10
     runs-on: ubuntu-24.04
     steps:
       - name: Refuse execution of registration stub

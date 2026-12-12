@@ -1,0 +1,43 @@
+{
+  "after_git_blob": "6b6ac2bce8d83f8e75132353ec969b6f889b4af7",
+  "after_sha256": "2c429ab7b6a09718e8f624dfbae72727c480c25be727e3e29cb36d8e3c86368e",
+  "before_git_blob": "ad015cabb098f02b0630bb739b4bea6c0ec12af6",
+  "before_sha256": "1ffb8b680360de85a1d968c7147aed82866a5f2547d375429f41c47a8eefd707",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "diagnostic": {
+    "artifact_id": 16587125341,
+    "artifact_sha256": "4e524016ec8ab3545b81b06eee0761daedb3d80424d0b864d0224227c906ae24",
+    "attempt": 1,
+    "head": "0ef9bda1fd0ea8c3793f1f35e28b36e6dab517ee",
+    "job_id": 150280174930,
+    "lines": [
+      474,
+      475,
+      487,
+      502
+    ],
+    "run_id": 48869028936
+  },
+  "effective_inventory_sha256": "8aeed60fcf52a08a62f8bfabbabbd27c5f28c3b349a640eff990ecbd234753cf",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.CubicSieve.RowCaps",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "897c29b3d4c0d6238c39571a9e09020b8ea8de9b78b82c675cd4c0e833c3f350",
+  "path": "OAI/NumberTheory/DirichletL/CubicSieve/RowCaps.lean",
+  "proof_acceptance": false,
+  "reason": "SpatialCoordinates is Fin 3 \u2192 \u211d in QuadraticSieve/SpatialDerivatives.lean. Give contDiff_apply its constant dependent family so the four coordinate literals elaborate at Fin 3.",
+  "replacement": {
+    "after": "contDiff_apply \u211d (fun _ : Fin 3 => \u211d) ",
+    "before": "contDiff_apply \u211d \u211d ",
+    "indices": [
+      0,
+      1,
+      2,
+      2
+    ]
+  },
+  "schema": "STEP4_ROW_CAPS_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

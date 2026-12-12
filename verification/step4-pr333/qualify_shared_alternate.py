@@ -7,13 +7,14 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 import tempfile
 
 from closure_successor import AXIOMS, sha256
 from m36_policy import require
 from qualify_shared import COMPILER, FREEZE, GROUPS, MATHLIB, fixture, roots, source, verify_inputs
 from replay_successor import tracked_inventory
-from s3_direct import REPO, git, run, save
+from s3_direct import REPO, git, run, save, timing
 
 
 # leanexport needs the same built-in constants as the direct S3 comparator.
@@ -75,10 +76,13 @@ def export_module(stage, out, work, module, imports, declarations, names):
     run(stage, out, module + "-build", ["lake", "env", "lean", "-j1", "--root=" + str(out),
                                        "-o", str(obj), str(wrapper)])
     target = work / (module + ".ndjson")
+    start = time.monotonic()
     with target.open("wb") as stream, (out / (module + "-export.log")).open("wb") as log:
         result = subprocess.run(["lake", "env", "bash", "-c",
             'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec leanexport "$@"', "_", str(work),
             module, "--", *names, *PRIMITIVES], cwd=stage, stdout=stream, stderr=log)
+    timing(out, module + "-export", start, result.returncode, export_bytes=target.stat().st_size,
+           roots=names, primitives=len(PRIMITIVES))
     require(result.returncode == 0 and target.stat().st_size > 0, "kernel export failed: " + module)
     return {"source_sha256": sha256(wrapper), "olean_sha256": sha256(obj),
             "export_sha256": sha256(target), "export_bytes": target.stat().st_size}
