@@ -24,7 +24,7 @@ PAYLOAD = "research/step4-local-20261212/"
 SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
 REGULAR = ("100644", "blob")
 UNSEALED = "0" * 64
-POLICY_SHA256 = "8e47beb838d972db116db49ff146f2ed91091c392527830fe66c0c177cb85a06"
+POLICY_SHA256 = "df1af4269743450f80b78d1bbe9f01be2361749a21699c409a6139635c746b6a"
 
 
 def require(condition, message):
@@ -180,6 +180,22 @@ def check_moving_delta(first, second):
             "Unexpected change to first research source")
 
 
+SECOND = "80c96ca966840a52b69e89ea35f5ffe238b97a6a"
+SECOND_TREE = "4fd88c0db91c803d99d3410a14ad9520032d8ba1"
+SECOND_POLICY = "8e47beb838d972db116db49ff146f2ed91091c392527830fe66c0c177cb85a06"
+TRANSFER_ADDED = frozenset(PAYLOAD + "transfer/" + name for name in (
+    "Bridge.md", "Leakage.md", "Matrix.md", "Radical.md", "verify_bridge.py", "leakage_checks.py",
+))
+TRANSFER_EDITS = frozenset(MOVING_EDITS)
+
+
+def check_transfer_delta(second, third):
+    require(second.keys() <= third.keys() and third.keys() - second.keys() == TRANSFER_ADDED,
+            "Unexpected transfer research paths")
+    require({p for p in second if second[p] != third[p]} == TRANSFER_EDITS,
+            "Unexpected change to moving research source")
+
+
 def inspect(repo, head):
     from . import step4_r3_scope as r3
     from ..documentation_2026_11_26.archive_scope import git, tree
@@ -199,24 +215,30 @@ def inspect(repo, head):
     frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
     mutable = active - shards - frozen
 
-    # Authenticate the published direct child and exactly one further research delta.
+    # Authenticate both sealed predecessors and their direct transfer successor.
     # A later canonical materialization may change only the permitted products.
     lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
                   BASE + ".." + head).decode("ascii").splitlines()
-    require(len(lineage) >= 2 and lineage[0] == FIRST
+    require(len(lineage) >= 3 and lineage[:2] == [FIRST, SECOND]
             and r3.value(repo, "show", "-s", "--format=%P", FIRST) == BASE
             and r3.value(repo, "rev-parse", FIRST + "^{tree}") == FIRST_TREE
-            and r3.value(repo, "show", "-s", "--format=%P", lineage[1]) == FIRST,
-            "Expected the original Step 4 research source and its direct moving successor")
+            and r3.value(repo, "show", "-s", "--format=%P", SECOND) == FIRST
+            and r3.value(repo, "rev-parse", SECOND + "^{tree}") == SECOND_TREE
+            and r3.value(repo, "show", "-s", "--format=%P", lineage[2]) == SECOND,
+            "Expected the original, moving and direct transfer research sources")
     before = tree(repo, BASE)
     first = tree(repo, FIRST)
     verify_delta(before, first, set(), lambda p: r3.blob(repo, before, p),
                  lambda p: r3.blob(repo, first, p), FIRST_POLICY)
-    sealed = tree(repo, lineage[1])
-    check_moving_delta(first, sealed)
+    second = tree(repo, SECOND)
+    check_moving_delta(first, second)
+    verify_delta(before, second, set(), lambda p: r3.blob(repo, before, p),
+                 lambda p: r3.blob(repo, second, p), SECOND_POLICY)
+    sealed = tree(repo, lineage[2])
+    check_transfer_delta(second, sealed)
     added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
                          lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
-    current = sealed if head == lineage[1] else tree(repo, head)
+    current = sealed if head == lineage[2] else tree(repo, head)
     if current is not sealed:
         verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
                      lambda p: r3.blob(repo, current, p), POLICY_SHA256)
@@ -226,6 +248,8 @@ def inspect(repo, head):
     report.update(checked_commit=head, checked_tree=r3.value(repo, "rev-parse", head + "^{tree}"),
                   path_policy=POLICY_SHA256, local_source_epoch=SCHEMA, local_predecessor=BASE,
                   moving_predecessor=FIRST, moving_predecessor_path_policy=FIRST_POLICY,
+                  transfer_predecessor=SECOND, transfer_predecessor_tree=SECOND_TREE,
+                  transfer_predecessor_path_policy=SECOND_POLICY, transfer_authored=lineage[2],
                   local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
                   generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],

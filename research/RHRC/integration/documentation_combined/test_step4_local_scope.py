@@ -151,5 +151,54 @@ class LocalSuccessorTest(unittest.TestCase):
                 scope.check_moving_delta(old, {**new, k: "before"})
 
 
+    def test_exact_transfer_research_delta(self):
+        expected = {scope.PAYLOAD + "transfer/" + name for name in (
+            "Bridge.md", "Leakage.md", "Matrix.md", "Radical.md",
+            "verify_bridge.py", "leakage_checks.py",
+        )}
+        edits = {scope.GRAPH, scope.POLICY, scope.SELF, scope.TEST, scope.PAYLOAD + "README.md",
+                 scope.PAYLOAD + "SHA256SUMS", scope.PAYLOAD + "check.py"}
+        self.assertEqual(scope.TRANSFER_ADDED, expected)
+        self.assertEqual(scope.TRANSFER_EDITS, edits)
+        self.assertEqual(scope.TRANSFER_EDITS, scope.MOVING_EDITS)
+        kept = scope.MOVING_ADDED | {scope.LEAN, OLD, DOC, scope.SEMANTICS, scope.DISPATCHER, PRODUCT}
+        second = {path: "before" for path in edits | kept}
+        third = {**second, **{path: "after" for path in expected | edits}}
+        scope.check_transfer_delta(second, third)
+        for k in kept | {TOOL, scope.PAYLOAD + "transfer/Extra.md", "Zeta23/Unexpected.lean"}:
+            with self.subTest(path=k), self.assertRaises(ValueError):
+                scope.check_transfer_delta(second, {**third, k: "different"})
+        for k in third:
+            with self.subTest(missing=k), self.assertRaises(ValueError):
+                scope.check_transfer_delta(second, {p: v for p, v in third.items() if p != k})
+        for k in edits:
+            with self.subTest(unchanged=k), self.assertRaises(ValueError):
+                scope.check_transfer_delta(second, {**third, k: second[k]})
+
+    def test_transfer_seal_binds_files_and_predecessor(self):
+        self.assertEqual(scope.SECOND, "80c96ca966840a52b69e89ea35f5ffe238b97a6a")
+        self.assertEqual(scope.SECOND_TREE, "4fd88c0db91c803d99d3410a14ad9520032d8ba1")
+        self.assertEqual(scope.SECOND_POLICY,
+                         "8e47beb838d972db116db49ff146f2ed91091c392527830fe66c0c177cb85a06")
+        files = {**self.files, **{k: k.encode() for k in scope.TRANSFER_ADDED}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        for wrong in (scope.FIRST_POLICY, scope.SECOND_POLICY):
+            with self.assertRaises(ValueError):
+                self.check(files, digest=wrong)
+        for k in scope.TRANSFER_ADDED:
+            self.assertEqual(classes[k], "DOCUMENTATION" if k.endswith(".md") else "RESEARCH_EXECUTABLE")
+            with self.subTest(changed=k), self.assertRaises(ValueError):
+                self.check({**files, k: b"different"}, digest=digest)
+            with self.subTest(mode=k), self.assertRaises(ValueError):
+                self.check(files, modes={k: "100755"}, digest=digest)
+
+
 if __name__ == "__main__":
     unittest.main()

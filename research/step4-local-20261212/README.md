@@ -6,6 +6,18 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ## What changes mathematically
 
+### A second arithmetic route and a spectral sign test
+
+[The theta transfer](transfer/Bridge.md) establishes the exact spectral growth rate of a distance from a convex hull. A violation produces a single prime-counting set valid at all required dilations. Over the rationals the resulting contradiction uses Theorem 4.2, Lemma 4.3 and Theorems 5.5–5.6 of the [December 11 Dedekind preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex). This paper implication bypasses the earlier arithmetic comparison. It retains a different arithmetic upper. The external proof and this transfer have no new Lean admission here.
+
+[The singular value estimates](transfer/Matrix.md) recover all ordered disk displacements with uniform error $O(\log^2 N/N)$ and give a faster scalar bound. [The determinant derivative](transfer/Leakage.md) converges to the number of right zeros with multiplicity. For a finite count it approaches the integer from above eventually. In particular $B_N\le2$ at arbitrarily large indices suffices.
+
+There is also a sign test using just the first $N$ Taylor coefficients of the function in Prediction. With $A$ the corresponding triangular convolution, $d=\max(41,\lceil\log_2(N+1)\rceil)$ and $e_0$ the first coordinate vector, the remaining target can be written
+$$
+ \forall M\ \exists N\ge M\qquad \det(AA^*-2^{-d^3}e_0 e_0^*)\ge0.
+$$
+[Leakage §7](transfer/Leakage.md) proves positivity for $1\le N<2^{97}$ from the previously verified height. Extending the sign to arbitrarily large indices by spectral estimates alone remains open. [Fixed affine radical tests](transfer/Radical.md) give signed bounds for a restricted family and an obstruction to controlling the absolute error of prime replacements. The abc height conclusions are not assumed.
+
 ### Fewer translated families and one final local test
 
 For the aggregate comparison stop the greedy range construction at $q/D\le 1/(b x_1^2)$. Here $q$ is missing rank, $D$ is row dimension and $C$ is column dimension. The resulting bound is
@@ -57,7 +69,7 @@ The [Cayley prediction path](local/proofs/Prediction.md) uses positive ordinary 
 
 ## Source collections and verification
 
-The five collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md) and [local results](local/proofs/Overview.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
+The six collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md) and [the transfer](transfer/Bridge.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
 
 The arithmetic development is credited to Levent Alpöge, Claude and Anthropic. See the [port notice](../../Zeta23Arithmetic/PORT_NOTICE.md) and [upstream revision](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). The prior [formal verification state](../../docs/CURRENT_STATE.md) and [PR 333 contracts](../../verification/step4-pr333/README.md) remain separate.
 
@@ -66,9 +78,10 @@ From the repository root, use Python 3.11 or later with SymPy 1.14, mpmath 1.3 a
 ~~~sh
 python3 -IB research/step4-local-20261212/check.py
 python3 -IB research/step4-local-20261212/check.py --group local
+python3 -IB research/step4-local-20261212/check.py --group transfer
 lake build Zeta23.Step4Compression.Native.LocalScale
 python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_local_scope
 python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
 ~~~
 
-There are 50 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
+There are 52 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.

@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-GROUPS = {"advances": 23, "sources": 1, "research": 12, "linkup": 6, "local": 8}
+GROUPS = {"advances": 23, "sources": 1, "research": 12, "linkup": 6, "local": 8, "transfer": 2}
 WINDOW = "advances/study/continuation/Window_checks.py"
 WINDOW_CONSUMER = "advances/proofs/WeilWindow_checks.py"
 BRACKETS_SHA256 = "85d7b6ecbd12e5ad0e0ac09ee5415dbab719a44d67d80d66b44f48ccd77c5d5c"
