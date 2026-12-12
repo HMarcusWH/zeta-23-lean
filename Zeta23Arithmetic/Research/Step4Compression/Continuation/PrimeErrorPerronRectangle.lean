@@ -75,9 +75,12 @@ theorem primeErrorPerron_sub_double_residue_bigO {x : ℝ} (hx : 0 < x) :
     filter_upwards [hTaylor.filter_mono nhdsWithin_le_nhds, h0, eventually_mem_nhdsWithin] with s hT hs0 hs1
     have hs : s-1 ≠ 0 := sub_ne_zero.mpr (show s ≠ 1 from hs1)
     rw [hv, (primeErrorPerronNumerator_deriv d M hx).deriv, ← hscaled hs0 hs1] at hT
-    apply mul_right_cancel₀ (pow_ne_zero 2 hs)
-    field_simp [hs]
-    linear_combination hT
+    have hdouble (c : ℂ) : (s-1)^2 * (c / (s-1)^2) = c := by
+      rw [mul_comm, div_mul_cancel₀ _ (pow_ne_zero 2 hs)]
+    have hsingle (c : ℂ) : (s-1)^2 * (c / (s-1)) = c * (s-1) := by
+      rw [mul_comm, sq, ← mul_assoc, div_mul_cancel₀ _ hs]
+    apply mul_left_cancel₀ (pow_ne_zero 2 hs)
+    simpa only [mul_sub, hdouble, hsingle] using hT
   exact (hg.continuousAt.isBigO.mono nhdsWithin_le_nhds).congr' hEq.symm EventuallyEq.rfl
 
 /-- A rectangle containing one and lying inside a zero-free half-plane has

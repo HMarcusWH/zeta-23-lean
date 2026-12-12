@@ -25,6 +25,13 @@ import narrow_s3_policy as narrow
 
 S3 = "Zeta23Arithmetic.Research.Step4Compression.S3."
 VERIFY_REL = "verification/step4-pr333/"
+REPLAY_HELPER = VERIFY_REL + "replay_successor.py"
+REPLAY_HELPER_REVIEW = "940b401df536d043f72e344081a5e367f2e09b4e"
+REPLAY_HELPER_REVIEW_SHA256 = "85695f5eba72226b11b1ac6fb6af2ff5334a09ccb9277eb1cf0577ac390d33e4"
+M22_REPLAY_REVIEW = "a532b26ab866acb7b32b97c3fb4e4dcc2c60c522"
+M22_REPLAY_SHA256 = "5f4c1b1b335f8358fd12d98e8460b8de105b1e408fa925610840a677d813ff61"
+INTAKE_REVIEW = "92184219d5cf5c6bf3aeff638456cdf4fea6329f"
+INTAKE_SHA256 = "b09c4897378f6356e8f013f273baa78919b3a9b4e6833a2754580536b82715ab"
 SCOPE = "s3-original-direct4"
 CONSUMER = "R3DirectProbe.Check"
 AUDIT_CORE = "Zeta23.OPICANativeTerminal.AuditCore"
@@ -58,19 +65,59 @@ def save(path, record):
     narrow.save_new(path, record)
 
 
+def authenticate_replay_helper(repo):
+    # Authenticate the frozen helper or an exact reviewed successor before import.
+    path = repo / REPLAY_HELPER
+    require(path.is_file() and not path.is_symlink(), "missing regular replay helper")
+    data = path.read_bytes()
+
+    def git(*args):
+        return narrow.git(repo, "--no-replace-objects", *args)
+
+    require(data == git("show", "HEAD:" + REPLAY_HELPER), "replay helper differs from committed source")
+    if data == git("show", narrow.BASE + ":" + REPLAY_HELPER):
+        return
+    # Authenticate this extension back through the M22 and M50 helper
+    # reviews. A hash match alone cannot authorize an unrelated history.
+    m22_source = "HEAD"
+    if narrow.sha_bytes(data) == INTAKE_SHA256:
+        require(data == git("show", INTAKE_REVIEW + ":" + REPLAY_HELPER)
+                and git("merge-base", INTAKE_REVIEW, "HEAD").decode().strip() == INTAKE_REVIEW,
+                "replay helper lacks its reviewed intake ancestry")
+        m22_source = INTAKE_REVIEW + "^"
+        data = git("show", m22_source + ":" + REPLAY_HELPER)
+        require(narrow.sha_bytes(data) == M22_REPLAY_SHA256,
+                "intake repair requires its reviewed M22 predecessor")
+    m50_source = "HEAD"
+    if narrow.sha_bytes(data) == M22_REPLAY_SHA256:
+        require(data == git("show", M22_REPLAY_REVIEW + ":" + REPLAY_HELPER)
+                and git("merge-base", M22_REPLAY_REVIEW, m22_source).decode().strip() == M22_REPLAY_REVIEW,
+                "replay helper lacks its reviewed M22 ancestry")
+        # The M22 budget change must start from the exact M50 transport revision.
+        m50_source = M22_REPLAY_REVIEW + "^"
+        data = git("show", m50_source + ":" + REPLAY_HELPER)
+    require(narrow.sha_bytes(data) == REPLAY_HELPER_REVIEW_SHA256,
+            "replay helper is outside the reviewed M50 transition")
+    require(data == git("show", REPLAY_HELPER_REVIEW + ":" + REPLAY_HELPER)
+            and git("merge-base", REPLAY_HELPER_REVIEW, m50_source).decode().strip() == REPLAY_HELPER_REVIEW,
+            "replay helper lacks its reviewed M50 ancestry")
+
+
 def load_tools(repo):
+    authenticate_replay_helper(repo)
     q = narrow.load_existing_gate(repo)
     old_path = repo / (VERIFY_REL + "s3_direct.py")
     require(old_path.read_bytes() == q.git(repo, "show", narrow.BASE + ":" + VERIFY_REL + "s3_direct.py"),
             "existing direct driver changed")
     old = q.load("s3_direct4_unchanged_original_driver", old_path)
     paths = [Path(q.__file__), Path(q.probes.__file__), Path(q.checks.__file__),
-             repo / narrow.CLOSURE_REL, old_path, repo / (VERIFY_REL + "replay_successor.py")]
+             repo / narrow.CLOSURE_REL, old_path]
     for path in paths:
         relative = path.resolve().relative_to(repo.resolve()).as_posix()
         require(path.read_bytes() == q.git(repo, "show", narrow.BASE + ":" + relative),
                 "unchanged helper source differs: " + relative)
-    identities = {p.resolve().relative_to(repo.resolve()).as_posix(): narrow.sha(p) for p in paths}
+    identities = {p.resolve().relative_to(repo.resolve()).as_posix(): narrow.sha(p)
+                  for p in [*paths, repo / REPLAY_HELPER]}
     identities.update({"adapter": narrow.sha(HERE / "narrow_s3_policy.py"), "driver": narrow.sha(Path(__file__))})
     return q, old, identities
 

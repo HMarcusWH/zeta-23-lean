@@ -12,6 +12,7 @@ REPO = HERE.parents[2]
 ANALYTIC = HERE.parent / "integration-20261209/analytic/qualify.py"
 VALIDATOR = HERE.parent / "r3-gwin-followup-20261210/gamma-provenance/validate.py"
 SCOPE = "gwin-original"
+WEIGHTED_SCOPES = ("s1-original", "s2-original")
 
 
 def load(name, path):
@@ -36,6 +37,26 @@ def checked_provenance(central, validator):
     return proof
 
 
+def weighted_scope(central, proof, name):
+    """Apply the authenticated WeightedExpected chain only to its shared consumers."""
+    central.require(name in WEIGHTED_SCOPES, "unexpected weighted scope")
+    snapshot = central.SCOPES["scopes"][name]
+    fixture = proof["scope_snapshot"]["fixtures"][0]
+    chain = proof["successor_provenance"][0]
+    central.require(fixture["module"] == "Step4PR333Expected.WeightedExpected"
+                    and snapshot["fixtures"][0] == fixture
+                    and (chain["path"], chain["original_freeze"], chain["current"]["sha256"]) ==
+                        (fixture["path"], fixture["freeze"], fixture["sha256"]),
+                    "weighted fixture does not match the authenticated transition")
+    # Run the original registry, ancestry and byte checks in a private module.
+    # Only the byte comparison for this fixture uses its reviewed final revision.
+    check = load("r3_weighted_original_analytic", ANALYTIC)
+    central.require(check.SCOPES == central.SCOPES, "analytic registry changed")
+    check.SCOPES["scopes"][name]["fixtures"][0]["freeze"] = chain["repairs"][-1]["published_commit"]
+    check.scope(name)
+    return snapshot
+
+
 def run(args, central, validator):
     proof = checked_provenance(central, validator)
     adoption = {
@@ -45,29 +66,37 @@ def run(args, central, validator):
         "provenance": proof,
         "proof_acceptance": False, "independent_supplier_admitted": False,
     }
+    name = args.scope
+    snapshot = proof["scope_snapshot"]
+    receipt_name = "gamma-original-successor-provenance.json"
+    if name != SCOPE:
+        snapshot = weighted_scope(central, proof, name)
+        adoption.update(schema="PR333_WEIGHTED_ORIGINAL_SUCCESSOR_BINDING_V1",
+                        scope_name=name, scope_snapshot=snapshot)
+        receipt_name = "weighted-original-successor-provenance.json"
     if args.phase == "authenticate":
         args.out.parent.mkdir(parents=True, exist_ok=True)
         central.save(args.out, adoption)
         return
-    receipt = args.out / "gamma-original-successor-provenance.json"
+    receipt = args.out / receipt_name
     if args.phase != "stock":
         central.require(json.loads(receipt.read_bytes()) == adoption,
-                        "Gamma stock provenance receipt differs from live authentication")
+                        "Original stock provenance receipt differs from live authentication")
     original_scope = central.scope
 
-    def adopted_scope(name):
-        if name == SCOPE:
-            return proof["scope_snapshot"]
-        return original_scope(name)
+    def adopted_scope(requested):
+        if requested == name:
+            return snapshot
+        return original_scope(requested)
 
     central.scope = adopted_scope
     try:
         if args.phase == "stock":
             central.require(args.source_receipt is not None, "stock requires the ordinary stage receipt")
-            central.stock(args.stage, args.out, args.source_receipt, SCOPE)
+            central.stock(args.stage, args.out, args.source_receipt, name)
             central.save(receipt, adoption)
         else:
-            getattr(central, args.phase)(args.stage, args.out, SCOPE)
+            getattr(central, args.phase)(args.stage, args.out, name)
     finally:
         central.scope = original_scope
 
@@ -75,6 +104,7 @@ def run(args, central, validator):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("authenticate", "stock", "closure", "alternate"))
+    parser.add_argument("--scope", choices=(SCOPE, *WEIGHTED_SCOPES), default=SCOPE)
     parser.add_argument("--stage", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--source-receipt", type=Path)

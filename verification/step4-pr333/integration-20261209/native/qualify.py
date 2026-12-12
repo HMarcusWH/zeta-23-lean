@@ -26,7 +26,8 @@ REPO = VERIFY.parents[1]
 sys.path[:0] = [str(HERE), str(VERIFY), str(REPO)]
 import replay_successor as inherited
 from scope import (load, supplemental, s1_generic, blob, require, SUPPLEMENTAL_COMMIT,
-                   SUPPLEMENTAL_FILE, SUPPLEMENTAL_FIXTURE)
+                   SUPPLEMENTAL_FILE, SUPPLEMENTAL_FIXTURE, recovered, RECOVERED_DIR,
+                   RECOVERED_FIXTURES, RECOVERED_ROOTS)
 from checks import (BINDERS, rigid, positive_reports, negative_probes,
                     audit_graph, alternate_source, alternate_reports, negative_result)
 
@@ -63,8 +64,11 @@ def module(path):
 
 def rows_for(repo, scope):
     mandatory, data = load(repo)
-    require(scope in {"mandatory", "cofactor", "s1-generic"}, "unsupported host scope")
-    rows = mandatory if scope == "mandatory" else s1_generic(data) if scope == "s1-generic" else supplemental()
+    if scope in RECOVERED_ROOTS:
+        rows = recovered(scope)
+    else:
+        require(scope in {"mandatory", "cofactor", "s1-generic"}, "unsupported host scope")
+        rows = mandatory if scope == "mandatory" else s1_generic(data) if scope == "s1-generic" else supplemental()
     return sorted(rows, key=lambda r: r["root"]), data
 
 
@@ -150,7 +154,20 @@ def bind_repo(repo, scope):
     real = data["S504D_REAL_CONTRACT"]
     expected_sources[real["expected_file"]] = inherited.authenticate_research_intake(head, real)
     fixtures = {}
-    if scope != "cofactor":
+    if scope in RECOVERED_ROOTS:
+        for name in sorted({r["expected_file"] for r in rows}):
+            freeze, expected_blob = RECOVERED_FIXTURES[name]
+            path = RECOVERED_DIR + name + ".lean"
+            raw = (repo / path).read_bytes()
+            require(blob(raw) == expected_blob and
+                    git(repo, "merge-base", freeze, head).decode().strip() == freeze and
+                    raw == git(repo, "show", f"{freeze}:{path}") == git(repo, "show", f"{head}:{path}"),
+                    "supplemental expectation or ancestry differs: " + name)
+            fixtures[name] = {
+                "path": path, "stage_path": name + ".lean", "commit": freeze,
+                "blob": blob(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                "provenance": "SUPPLEMENTAL_LITERAL_RECONSTRUCTION_AFTER_ORIGINALS"}
+    elif scope != "cofactor":
         for name in sorted({r["expected_file"] for r in rows}):
             path = inherited.expected_repo_path(name)
             freeze = expected_sources[name]
@@ -579,7 +596,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("inventory", "prepare", "stock", "alternate", "compare", "verify"))
     parser.add_argument("--repo", type=Path, default=REPO)
-    parser.add_argument("--scope", choices=("mandatory", "cofactor", "s1-generic"), default="mandatory")
+    parser.add_argument("--scope", choices=("mandatory", "cofactor", "s1-generic", *RECOVERED_ROOTS), default="mandatory")
     parser.add_argument("--stage", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--second", type=Path)
