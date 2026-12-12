@@ -1,0 +1,5 @@
+filter Rust accepted 13 and rejected 13
+moments Rust accepted 8 and rejected 8
+multi Rust accepted 32 and rejected 32
+Optimized Python accepted 32 and rejected 32 coupled goals.
+Proof concatenation SHA256 f7a0c3d1947591e190e4a46510e1403b11b9fbf6a0e92ac0478dbf20f6eb4c16

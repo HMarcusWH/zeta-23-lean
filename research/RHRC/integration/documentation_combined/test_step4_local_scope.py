@@ -64,6 +64,42 @@ DUAL_NAMES = (
 EXPECT_SCALAR_DUAL = True
 
 
+DESCENT_NAMES = (
+    "README.md",
+    "average/Average.md",
+    "average/interpolate.py",
+    "average/record.json",
+    "filter/Filter.md",
+    "filter/Slopes.md",
+    "filter/records/intervals.json",
+    "filter/results.txt",
+    "filter/test.py",
+    "moments/Moments.md",
+    "moments/moments.py",
+    "moments/moments.txt",
+    "multi/History.md",
+    "multi/records/bounds.json",
+    "multi/records/summary.json",
+    "multi/replay.mjs",
+    "multi/replay.py",
+    "multi/results.txt",
+    "native.py",
+    "native.txt",
+    "replay.sh",
+    "scattering/Scattering.md",
+    "scattering/checks.py",
+    "scattering/checks.txt",
+    "tilt/Descent.md",
+    "tilt/Theta.md",
+    "xi/Xi.md",
+    "xi/fixed.json",
+    "xi/replay.py",
+    "xi/replay.txt",
+    "xi/xi.json",
+    "xi/xi.py",
+)
+
+
 class LocalSuccessorTest(unittest.TestCase):
     def setUp(self):
         graph = {"classes": ["RESEARCH_EXECUTABLE", "DOCUMENTATION", "REGISTRY",
@@ -704,6 +740,103 @@ class LocalSuccessorTest(unittest.TestCase):
         if not EXPECT_SCALAR_DUAL:
             with self.assertRaises(ValueError):
                 scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True, with_dual=True)
+
+
+    def test_exact_descent_delta_and_frozen_dual_sources(self):
+        self.assertEqual(scope.NINTH, "6a447779cdcfbeb2d7513f2f4e2993065aeb4244")
+        self.assertEqual(scope.NINTH_TREE, "1d592bc82dec55c0855d8347b6f98a1942bee133")
+        self.assertEqual(scope.NINTH_POLICY,
+                         "da534b84419882682dd3f1c849b3714be693ce23ef3c93ff03c77488a9370162")
+        self.assertIs(EXPECT_SCALAR_DUAL, True)
+        self.assertIsInstance(DESCENT_NAMES, tuple)
+        self.assertTrue(DESCENT_NAMES)
+        self.assertEqual(scope.DESCENT_NAMES, DESCENT_NAMES)
+        prefix = scope.PAYLOAD + "descent/"
+        additions = {prefix + name for name in DESCENT_NAMES}
+        self.assertEqual(len(additions), len(DESCENT_NAMES))
+        self.assertEqual(scope.DESCENT_ADDED, additions)
+        edits = {scope.GRAPH, scope.POLICY, scope.SELF, scope.TEST,
+                 scope.PAYLOAD + "README.md", scope.PAYLOAD + "SHA256SUMS"}
+        self.assertEqual(scope.DESCENT_EDITS, edits)
+        kept = (scope.MOVING_ADDED | scope.TRANSFER_ADDED | scope.BLOCK_ADDED | scope.ORIGIN_ADDED
+                | scope.ENCABULATOR_ADDED | scope.SPECTRAL_ADDED | scope.STRICT_ADDED
+                | scope.DUAL_ADDED | {scope.PAYLOAD + "check.py", scope.LEAN, OLD, DOC,
+                                     scope.DISPATCHER, scope.SEMANTICS, PRODUCT, SHARD})
+        ninth = {p: "before" for p in edits | kept}
+        tenth = {**ninth, **{p: "after" for p in additions | edits}}
+        scope.check_descent_delta(ninth, tenth)
+        other = {TOOL, prefix + "unreviewed.md", prefix + "escape.lean", "Zeta23/Unexpected.lean"}
+        for p in kept | other:
+            with self.subTest(path=p), self.assertRaises(ValueError):
+                scope.check_descent_delta(ninth, {**tenth, p: "different"})
+        for p in tenth:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                scope.check_descent_delta(ninth, {k: v for k, v in tenth.items() if k != p})
+        for p in edits:
+            with self.subTest(unchanged=p), self.assertRaises(ValueError):
+                scope.check_descent_delta(ninth, {**tenth, p: ninth[p]})
+
+    def test_descent_seal_and_unchanged_lean_roles(self):
+        payload = (scope.BLOCK_ADDED | scope.ORIGIN_ADDED | scope.ENCABULATOR_ADDED
+                   | scope.SPECTRAL_ADDED | scope.STRICT_ADDED | scope.DUAL_ADDED
+                   | scope.DESCENT_ADDED)
+        files = {**self.files, **{p: p.encode() for p in payload}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        files[scope.SEMANTICS] = scope.semantics_postimage(
+            self.base[scope.SEMANTICS], with_blocks=True, with_dual=True)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        rules = json.loads(files[scope.GRAPH])["rules"]
+        policy = json.loads(files[scope.POLICY])
+        self.assertIs(policy["canonical_admission"], False)
+        self.assertIs(policy["proof_acceptance"], False)
+        roles = {"Zeta23.Step4Compression.Native." + name: "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+                 for name in ("LocalScale", "ReciprocalBlocks", "ScalarDual")}
+        expected = json.loads(self.base[scope.SEMANTICS])
+        expected["standalone_module_roles"].update(roles)
+        self.assertEqual(json.loads(files[scope.SEMANTICS]), expected)
+        self.assertEqual(policy["standalone_module_roles"], roles)
+        lean = {name.replace(".", "/") + ".lean" for name in roles}
+        self.assertEqual({p for p, k in classes.items() if k == "LEAN_SOURCE"}, lean)
+        for wrong in (scope.FIRST_POLICY, scope.SECOND_POLICY, scope.THIRD_POLICY,
+                      scope.FOURTH_POLICY, scope.FIFTH_POLICY, scope.SIXTH_POLICY,
+                      scope.SEVENTH_POLICY, scope.EIGHTH_POLICY, scope.NINTH_POLICY):
+            with self.subTest(predecessor=wrong), self.assertRaises(ValueError):
+                self.check(files, digest=wrong)
+        for path in scope.DESCENT_ADDED | lean:
+            matches = [(r["file_class"], r["trust_zone"]) for r in rules if re.search(r["pattern"], path)]
+            if path in lean:
+                self.assertEqual(matches, [("LEAN_SOURCE", "AUXILIARY_FORMALIZATION")])
+            else:
+                if path.endswith((".md", ".tex", ".txt")):
+                    kind = "DOCUMENTATION"
+                elif path.endswith((".json", ".csv", "/SHA256SUMS")):
+                    kind = "RESEARCH_FIXTURE"
+                else:
+                    self.assertTrue(path.endswith((".py", ".sh", ".js", ".mjs", ".cpp")))
+                    kind = "RESEARCH_EXECUTABLE"
+                self.assertEqual(matches, [(kind, "AUDIT_ONLY")])
+            with self.subTest(changed=path), self.assertRaises(ValueError):
+                self.check({**files, path: b"different"}, digest=digest)
+            for mode in ("100755", "120000", "160000"):
+                with self.subTest(mode=mode, path=path), self.assertRaises(ValueError):
+                    self.check(files, modes={path: mode}, digest=digest)
+        paths = set(added)
+        for p in scope.DESCENT_ADDED | scope.DUAL_ADDED:
+            with self.subTest(omitted=p), self.assertRaises(ValueError):
+                self.check({k: v for k, v in files.items() if k != p}, digest=digest)
+        for extra in ("descent/unreviewed.md", "descent/extra.lean", "dual/unreviewed.md"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                scope.file_classes(paths | {scope.PAYLOAD + extra})
+        with self.assertRaises(ValueError):
+            scope.file_classes(paths - scope.DUAL_ADDED)
+        with self.assertRaises(ValueError):
+            self.check({**files, scope.SEMANTICS: self.base[scope.SEMANTICS]}, digest=digest)
 
 
 if __name__ == "__main__":

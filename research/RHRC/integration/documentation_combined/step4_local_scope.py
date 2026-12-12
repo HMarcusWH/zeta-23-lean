@@ -1,4 +1,4 @@
-"""Authenticate the nine December research deltas and their standalone supporting Lean sources."""
+"""Authenticate the ten December research deltas and their standalone supporting Lean sources."""
 
 from hashlib import sha1, sha256
 import json
@@ -32,7 +32,7 @@ BLOCK_FILES = frozenset(PAYLOAD + "blocks/" + name for name in (
 SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
 REGULAR = ("100644", "blob")
 UNSEALED = "0" * 64
-POLICY_SHA256 = "da534b84419882682dd3f1c849b3714be693ce23ef3c93ff03c77488a9370162"
+POLICY_SHA256 = "e965e0f91a15baed9aaf2582bf39e0fb3232dba7916c27aa36c97cf6ec76cc8f"
 
 
 def require(condition, message):
@@ -69,6 +69,10 @@ def file_classes(added):
                 "Expected the exact dual research inventory and inherited modules")
         if DUAL_LEAN in DUAL_ADDED:
             classes[DUAL_LEAN] = "LEAN_SOURCE"
+    descent = {p for p in added if p.startswith(PAYLOAD + "descent/")}
+    if descent:
+        require(descent == DESCENT_ADDED and dual == DUAL_ADDED,
+                "Expected the exact descent research inventory and inherited dual source")
     seen = {}
     for path in sorted(set(added) - classes.keys()):
         require(path.startswith(PAYLOAD), "Addition outside research package: " + path)
@@ -362,6 +366,56 @@ def check_dual_delta(eighth, ninth):
             "Unexpected change to strict jet research source")
 
 
+NINTH = "6a447779cdcfbeb2d7513f2f4e2993065aeb4244"
+NINTH_TREE = "1d592bc82dec55c0855d8347b6f98a1942bee133"
+NINTH_POLICY = "da534b84419882682dd3f1c849b3714be693ce23ef3c93ff03c77488a9370162"
+DESCENT_NAMES = (
+    "README.md",
+    "average/Average.md",
+    "average/interpolate.py",
+    "average/record.json",
+    "filter/Filter.md",
+    "filter/Slopes.md",
+    "filter/records/intervals.json",
+    "filter/results.txt",
+    "filter/test.py",
+    "moments/Moments.md",
+    "moments/moments.py",
+    "moments/moments.txt",
+    "multi/History.md",
+    "multi/records/bounds.json",
+    "multi/records/summary.json",
+    "multi/replay.mjs",
+    "multi/replay.py",
+    "multi/results.txt",
+    "native.py",
+    "native.txt",
+    "replay.sh",
+    "scattering/Scattering.md",
+    "scattering/checks.py",
+    "scattering/checks.txt",
+    "tilt/Descent.md",
+    "tilt/Theta.md",
+    "xi/Xi.md",
+    "xi/fixed.json",
+    "xi/replay.py",
+    "xi/replay.txt",
+    "xi/xi.json",
+    "xi/xi.py",
+)
+DESCENT_ADDED = frozenset(PAYLOAD + "descent/" + name for name in DESCENT_NAMES)
+DESCENT_EDITS = STRICT_EDITS
+
+
+def check_descent_delta(ninth, tenth):
+    require(DESCENT_NAMES and len(DESCENT_ADDED) == len(DESCENT_NAMES),
+            "Empty or repeated descent research path")
+    require(ninth.keys() <= tenth.keys() and tenth.keys() - ninth.keys() == DESCENT_ADDED,
+            "Unexpected descent research paths")
+    require({p for p in ninth if ninth[p] != tenth[p]} == DESCENT_EDITS,
+            "Unexpected change to dual research source")
+
+
 def inspect(repo, head):
     from . import step4_r3_scope as r3
     from ..documentation_2026_11_26.archive_scope import git, tree
@@ -381,12 +435,12 @@ def inspect(repo, head):
     frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
     mutable = active - shards - frozen
 
-    # Authenticate the eight sealed predecessors and their direct dual successor.
+    # Authenticate the nine sealed predecessors and their direct descent successor.
     # A later canonical materialization may change only the permitted products.
     lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
                   BASE + ".." + head).decode("ascii").splitlines()
-    expected = [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH, SEVENTH, EIGHTH]
-    require(len(lineage) >= 9 and lineage[:8] == expected
+    expected = [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH]
+    require(len(lineage) >= 10 and lineage[:9] == expected
             and r3.value(repo, "show", "-s", "--format=%P", FIRST) == BASE
             and r3.value(repo, "rev-parse", FIRST + "^{tree}") == FIRST_TREE
             and r3.value(repo, "show", "-s", "--format=%P", SECOND) == FIRST
@@ -403,8 +457,10 @@ def inspect(repo, head):
             and r3.value(repo, "rev-parse", SEVENTH + "^{tree}") == SEVENTH_TREE
             and r3.value(repo, "show", "-s", "--format=%P", EIGHTH) == SEVENTH
             and r3.value(repo, "rev-parse", EIGHTH + "^{tree}") == EIGHTH_TREE
-            and r3.value(repo, "show", "-s", "--format=%P", lineage[8]) == EIGHTH,
-            "Expected the eight preserved research sources and their direct dual successor")
+            and r3.value(repo, "show", "-s", "--format=%P", NINTH) == EIGHTH
+            and r3.value(repo, "rev-parse", NINTH + "^{tree}") == NINTH_TREE
+            and r3.value(repo, "show", "-s", "--format=%P", lineage[9]) == NINTH,
+            "Expected the nine preserved research sources and their direct descent successor")
     before = tree(repo, BASE)
     first = tree(repo, FIRST)
     verify_delta(before, first, set(), lambda p: r3.blob(repo, before, p),
@@ -437,11 +493,15 @@ def inspect(repo, head):
     check_strict_delta(seventh, eighth)
     verify_delta(before, eighth, set(), lambda p: r3.blob(repo, before, p),
                  lambda p: r3.blob(repo, eighth, p), EIGHTH_POLICY)
-    sealed = tree(repo, lineage[8])
-    check_dual_delta(eighth, sealed)
+    ninth = tree(repo, NINTH)
+    check_dual_delta(eighth, ninth)
+    verify_delta(before, ninth, set(), lambda p: r3.blob(repo, before, p),
+                 lambda p: r3.blob(repo, ninth, p), NINTH_POLICY)
+    sealed = tree(repo, lineage[9])
+    check_descent_delta(ninth, sealed)
     added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
                          lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
-    current = sealed if head == lineage[8] else tree(repo, head)
+    current = sealed if head == lineage[9] else tree(repo, head)
     if current is not sealed:
         verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
                      lambda p: r3.blob(repo, current, p), POLICY_SHA256)
@@ -465,6 +525,8 @@ def inspect(repo, head):
                   strict_predecessor_path_policy=SEVENTH_POLICY, strict_authored=lineage[7],
                   dual_predecessor=EIGHTH, dual_predecessor_tree=EIGHTH_TREE,
                   dual_predecessor_path_policy=EIGHTH_POLICY, dual_authored=lineage[8],
+                  descent_predecessor=NINTH, descent_predecessor_tree=NINTH_TREE,
+                  descent_predecessor_path_policy=NINTH_POLICY, descent_authored=lineage[9],
                   local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
                   generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],

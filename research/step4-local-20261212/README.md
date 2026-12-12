@@ -6,6 +6,10 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ## What changes mathematically
 
+### Descent tests on 13 December
+
+[The fixed-center comparison](descent/filter/Filter.md) uses one real inequality on consecutive filtered coefficients. It suffices to prove a descent for arbitrarily large orders. Using an existing finite zero verification and the low coefficient enclosures gives a factor-of-four decrease at every integer $1\le m<2.25\cdot10^{26}$ in this new index. [The slope calculation](descent/filter/Slopes.md) locates the missing unbounded estimate. The [experiment index](descent/README.md) includes the tilted, scattering, interpolation and perturbation studies and the Encabulator replays. The results are mathematical research and finite checks. No change to the terminal proof or to any Lean source is claimed.
+
 ### Signed scalar experiments on 13 December
 
 [The one-sided reduction and the full replay](dual/README.md) replace a determinant test by a sufficient lower bound on individual derivative energies, allowing a small exceptional set. At $L=49/4$ two exact mesh optima fall strictly below the continuous target. [Paired residuals](dual/Transfer.md) control the approximation error for all sufficiently large $L$. [Vertical-line samples](dual/contour/Contour.md) give an alternative finite formula with error tending to zero. The test $u_j\ge-3L/8$ passes on 88 probes at nine square lengths through 400 without a zero table. The signed bound on an unbounded sequence remains open.
