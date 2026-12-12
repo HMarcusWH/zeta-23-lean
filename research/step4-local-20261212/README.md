@@ -6,6 +6,24 @@ Start with [the two-route overview](local/proofs/Overview.md). The [arithmetic c
 
 ## What changes mathematically
 
+### What is settled for the reciprocal approximation
+
+Use the fixed input $s=1/2+10(1+z)/(1-z)$, $F=(s-1)\zeta(s)/s$ and $1/F=\sum g_jz^j$ near zero. [Blocks](blocks/Blocks.tex) reduces the independent upper to $C_{n+k}\le2C_n$ at some $n\ge1$ for unbounded lengths $k$, where $C_n=\sum_{j<n}|g_j|^2$. A verified zero height supplies this for $k\le3\cdot10^{23}$. The standalone [Lean block proof](../../Zeta23/Step4Compression/Native/ReciprocalBlocks.lean) treats the discrete implications and the finite constants. The analytic estimates and the actual unbounded supply of good blocks are external obligations.
+
+Write $D=\sum_{|\lambda|<1,F(\lambda)=0}-\log|\lambda|$ with multiplicities and $d=1-e^{-2D}$. Use one polynomial across the $k$ targets, degree below $M$ before shifting. Let $\Pi_N$ retain the first $N$ coefficients. The new paper results give
+$$
+ d-O\!\left(\frac{\log^2(2+k)}{\sqrt k}\right)
+ \le \min_{\deg Q<M}\frac1k\sum_{j=1}^k\|\Pi_{M+j}(1-FQ)\|_2^2
+ \le d+O\!\left(\sqrt{\frac{\log(2+M)}{M}}\right).
+$$
+The [damped construction](blocks/cutoff.md) controls every boundary zero together. For the ordinary positive Gram determinants in [Prediction](local/proofs/Prediction.md), the [Szegő upper](blocks/Szego.md) and localization at line zeros give the matching order $A_M-D\asymp\sqrt{\log M/M}$. The improved upper above follows by dropping the truncations and using $1-e^{-2A_M}$ for the optimum full residual. The [compressed shift estimate](blocks/Uniform.md) allows arbitrary sizes of the discarded coefficients. The lower estimate is uniform over all $M$. The limit in both dimensions is therefore exactly $d$. For the common construction the sufficient test in Blocks uses **total** error at most $1/2$. Merely averaging the errors for separately chosen polynomials would lose that test.
+
+The [transpose calculation](blocks/Dual.md) concerns how large a common approximation must be. Under $D=0$, the smallest successful degree bound for the truncated total is $k^{3/2+o(1)}$, while the full norm requires order $k^2\log k$. If $D>0$, there is no success at sufficiently large $k$ at any degree. The improvement in the cost for the outer factor does not decide which case holds for $F$.
+
+[Uniform §4](blocks/Uniform.md) expresses the obstruction as a single signed integral of the critical-line log modulus. Its weight has Fourier support below the first prime frequency. The pole correction survives. The independent step is to prove (11) in that section. The argument proves the reverse weak inequality and identifies the entire discrepancy.
+
+[The first singular aperture](blocks/literature.md) would force a pole evaluation norm squared to grow at least inversely with the distance to the endpoint. [A Mellin perturbation](blocks/matrix.md) preserves the gamma symmetry, integer jumps and low data while inserting an off-line zero. [The Jacobi tail](blocks/theta.md) gives lower bounds on how many sites such changes can cost. [Archimedean substitution](blocks/ramp.md) tests what would happen if the finite-place input in the transfer were removed. None of these comparison functions is the actual zeta input.
+
 ### A second arithmetic route and a spectral sign test
 
 [The theta transfer](transfer/Bridge.md) establishes the exact spectral growth rate of a distance from a convex hull. A violation produces a single prime-counting set valid at all required dilations. Over the rationals the resulting contradiction uses Theorem 4.2, Lemma 4.3 and Theorems 5.5–5.6 of the [December 11 Dedekind preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex). This paper implication bypasses the earlier arithmetic comparison. It retains a different arithmetic upper. The external proof and this transfer have no new Lean admission here.
@@ -69,7 +87,7 @@ The [Cayley prediction path](local/proofs/Prediction.md) uses positive ordinary 
 
 ## Source collections and verification
 
-The six collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md) and [the transfer](transfer/Bridge.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
+The seven collections are [earlier derivations](advances/study/continuation/README.md) with the [eleven-path review](advances/proofs/README.md), [two-vector source](sources/spectral/Determinant.tex), [arithmetic and spectral alternatives](research/README.md), [Encabulator comparison](linkup/Overview.md), [local results](local/proofs/Overview.md), [the transfer](transfer/Bridge.md) and [reciprocal sections](blocks/Uniform.md). Private research inventories, historical graph files, original manuscript archives and generated reports are excluded. References to earlier checks in the dated chapters retain their original scope. Local links replace shared-folder links where a source is included.
 
 The arithmetic development is credited to Levent Alpöge, Claude and Anthropic. See the [port notice](../../Zeta23Arithmetic/PORT_NOTICE.md) and [upstream revision](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). The prior [formal verification state](../../docs/CURRENT_STATE.md) and [PR 333 contracts](../../verification/step4-pr333/README.md) remain separate.
 
@@ -79,9 +97,11 @@ From the repository root, use Python 3.11 or later with SymPy 1.14, mpmath 1.3 a
 python3 -IB research/step4-local-20261212/check.py
 python3 -IB research/step4-local-20261212/check.py --group local
 python3 -IB research/step4-local-20261212/check.py --group transfer
+python3 -IB research/step4-local-20261212/check.py --group blocks
 lake build Zeta23.Step4Compression.Native.LocalScale
+lake build Zeta23.Step4Compression.Native.ReciprocalBlocks
 python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_local_scope
 python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
 ~~~
 
-There are 52 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
+There are 53 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.

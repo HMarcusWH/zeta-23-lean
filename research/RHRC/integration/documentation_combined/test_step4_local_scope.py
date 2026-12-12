@@ -200,5 +200,99 @@ class LocalSuccessorTest(unittest.TestCase):
                 self.check(files, modes={k: "100755"}, digest=digest)
 
 
+    def test_exact_block_research_delta(self):
+        self.assertEqual(scope.THIRD, "7f18f7cb4066a1837740f3c6b7491fbd575ca9a0")
+        self.assertEqual(scope.THIRD_TREE, "f7400fd54c4571f7aa80ac6c8f018e9606487846")
+        self.assertEqual(scope.THIRD_POLICY,
+                         "df1af4269743450f80b78d1bbe9f01be2361749a21699c409a6139635c746b6a")
+        expected = {scope.PAYLOAD + "blocks/" + name for name in (
+            "Blocks.tex", "Uniform.md", "cutoff.md", "literature.md", "matrix.md",
+            "theta.md", "ramp.md", "Szego.md", "Dual.md", "checks.py",
+        )}
+        lean = "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean"
+        self.assertEqual(scope.BLOCK_LEAN, lean)
+        expected.add(lean)
+        edits = {scope.GRAPH, scope.SEMANTICS, scope.POLICY, scope.SELF, scope.TEST,
+                 scope.PAYLOAD + "README.md", scope.PAYLOAD + "SHA256SUMS", scope.PAYLOAD + "check.py"}
+        self.assertEqual(scope.BLOCK_ADDED, expected)
+        self.assertEqual(scope.BLOCK_EDITS, edits)
+        kept = scope.MOVING_ADDED | scope.TRANSFER_ADDED | {scope.LEAN, OLD, DOC, scope.DISPATCHER, PRODUCT}
+        third = {p: "before" for p in edits | kept}
+        fourth = {**third, **{p: "after" for p in expected | edits}}
+        scope.check_block_delta(third, fourth)
+        for p in kept | {TOOL, scope.PAYLOAD + "blocks/Extra.md", "Zeta23/Unexpected.lean"}:
+            with self.subTest(path=p), self.assertRaises(ValueError):
+                scope.check_block_delta(third, {**fourth, p: "different"})
+        for p in fourth:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                scope.check_block_delta(third, {k: v for k, v in fourth.items() if k != p})
+        for p in edits:
+            with self.subTest(unchanged=p), self.assertRaises(ValueError):
+                scope.check_block_delta(third, {**fourth, p: third[p]})
+
+    def test_block_support_roles_and_graph(self):
+        roles = {"Zeta23.Step4Compression.Native." + name: "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+                 for name in ("LocalScale", "ReciprocalBlocks")}
+        expected = json.loads(self.base[scope.SEMANTICS])
+        expected["standalone_module_roles"].update(roles)
+        post = scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True)
+        self.assertEqual(json.loads(post), expected)
+        for group in ("standalone_module_roles", "reachable_module_roles"):
+            for name in roles:
+                old = json.loads(self.base[scope.SEMANTICS])
+                old[group][name] = "prior"
+                with self.subTest(group=group, module=name), self.assertRaises(ValueError):
+                    scope.semantics_postimage(scope.encode(old), with_blocks=True)
+        added = self.classes.keys() | scope.BLOCK_ADDED
+        classes = scope.file_classes(added)
+        graph = json.loads(scope.graph_postimage(self.base[scope.GRAPH], classes))
+        for path in added:
+            hits = [rule for rule in graph["rules"] if re.search(rule["pattern"], path)]
+            trust = "AUXILIARY_FORMALIZATION" if path in (scope.LEAN, scope.BLOCK_LEAN) else "AUDIT_ONLY"
+            self.assertEqual([(r["trust_zone"], r["file_class"]) for r in hits], [(trust, classes[path])])
+        self.assertEqual({p for p, k in classes.items() if k == "LEAN_SOURCE"},
+                         {scope.LEAN, scope.BLOCK_LEAN})
+        for path in scope.BLOCK_FILES:
+            self.assertEqual(classes[path],
+                             "RESEARCH_EXECUTABLE" if path.endswith(".py") else "DOCUMENTATION")
+        for path in scope.BLOCK_ADDED | {scope.LEAN}:
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                scope.file_classes(added - {path})
+        for path in (scope.PAYLOAD + "blocks/other.md", scope.BLOCK_LEAN.replace("Blocks", "Block")):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                scope.file_classes(added | {path})
+
+    def test_block_seal_binds_both_modules_and_standalone_roles(self):
+        files = {**self.files, **{p: p.encode() for p in scope.BLOCK_ADDED}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        files[scope.SEMANTICS] = scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        policy = json.loads(files[scope.POLICY])
+        self.assertEqual(policy["standalone_module_roles"],
+                         {scope.MODULE: scope.ROLE, scope.BLOCK_MODULE: scope.ROLE})
+        self.assertIs(policy["canonical_admission"], False)
+        self.assertIs(policy["proof_acceptance"], False)
+        for predecessor in (scope.FIRST_POLICY, scope.SECOND_POLICY, scope.THIRD_POLICY):
+            with self.subTest(old=predecessor), self.assertRaises(ValueError):
+                self.check(files, digest=predecessor)
+        for path in scope.BLOCK_ADDED | {scope.LEAN}:
+            with self.subTest(changed=path), self.assertRaises(ValueError):
+                self.check({**files, path: b"different"}, digest=digest)
+            for mode in ("100755", "120000", "160000"):
+                with self.subTest(mode=mode, path=path), self.assertRaises(ValueError):
+                    self.check(files, modes={path: mode}, digest=digest)
+        for name in (scope.MODULE, scope.BLOCK_MODULE):
+            changed = json.loads(files[scope.SEMANTICS])
+            changed["standalone_module_roles"][name] = "PROMOTED"
+            with self.subTest(role=name), self.assertRaisesRegex(ValueError, "semantic role"):
+                self.check({**files, scope.SEMANTICS: scope.encode(changed)}, digest=digest)
+
+
 if __name__ == "__main__":
     unittest.main()

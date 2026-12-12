@@ -1,4 +1,4 @@
-"""Authenticate one supporting Lean module and the December 12 research delta over the sealed PR 333 source."""
+"""Authenticate the four December 12 research deltas and their standalone supporting Lean sources."""
 
 from hashlib import sha1, sha256
 import json
@@ -18,13 +18,19 @@ GRAPH = "research/RHRC/graph/FILE_CLASSES.json"
 SEMANTICS = "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json"
 LEAN = "Zeta23/Step4Compression/Native/LocalScale.lean"
 MODULE = LEAN.removesuffix(".lean").replace("/", ".")
+BLOCK_LEAN = "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean"
+BLOCK_MODULE = BLOCK_LEAN.removesuffix(".lean").replace("/", ".")
 ROLE = "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
 EDITS = frozenset({GRAPH, SEMANTICS, DISPATCHER})
 PAYLOAD = "research/step4-local-20261212/"
+BLOCK_FILES = frozenset(PAYLOAD + "blocks/" + name for name in (
+    "Blocks.tex", "Uniform.md", "cutoff.md", "literature.md",
+    "matrix.md", "theta.md", "ramp.md", "Szego.md", "Dual.md", "checks.py",
+))
 SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
 REGULAR = ("100644", "blob")
 UNSEALED = "0" * 64
-POLICY_SHA256 = "df1af4269743450f80b78d1bbe9f01be2361749a21699c409a6139635c746b6a"
+POLICY_SHA256 = "aff9867d494ca9bd60667adefc50c37faa89fc8ddc61db0f8f602da9af27d259"
 
 
 def require(condition, message):
@@ -50,6 +56,11 @@ def file_classes(added):
     require({SELF, POLICY, TEST, LEAN} < set(added), "Missing local support files or research payload")
     classes = {SELF: "RESEARCH_EXECUTABLE", TEST: "RESEARCH_EXECUTABLE",
                POLICY: "REGISTRY", LEAN: "LEAN_SOURCE"}
+    blocks = {p for p in added if p.startswith(PAYLOAD + "blocks/")}
+    if blocks or BLOCK_LEAN in added:
+        require(blocks == BLOCK_FILES and BLOCK_LEAN in added,
+                "Expected the exact block research files and supporting module")
+        classes[BLOCK_LEAN] = "LEAN_SOURCE"
     seen = {}
     for path in sorted(set(added) - classes.keys()):
         require(path.startswith(PAYLOAD), "Addition outside research package: " + path)
@@ -90,12 +101,20 @@ def encode(data):
     return json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
 
 
-def semantics_postimage(before):
+def standalone_roles(with_blocks):
+    roles = {MODULE: ROLE}
+    if with_blocks:
+        roles[BLOCK_MODULE] = ROLE
+    return roles
+
+
+def semantics_postimage(before, *, with_blocks=False):
     semantics = json.loads(before)
     require(encode(semantics) == before, "Inherited semantics serialization differs")
+    roles = standalone_roles(with_blocks)
     for group in ("standalone_module_roles", "reachable_module_roles"):
-        require(MODULE not in semantics[group], "Local module would replace an inherited role")
-    semantics["standalone_module_roles"][MODULE] = ROLE
+        require(roles.keys().isdisjoint(semantics[group]), "Local module would replace an inherited role")
+    semantics["standalone_module_roles"].update(roles)
     return encode(semantics)
 
 
@@ -129,7 +148,7 @@ def manifest(added, edits, template):
         "added": {p: list(added[p]) for p in classes if p not in (SELF, POLICY)},
         "edited": {p: {"before": list(old), "after": list(new)}
                    for p, (old, new) in edits.items()},
-        "file_classes": classes, "standalone_module_roles": {MODULE: ROLE},
+        "file_classes": classes, "standalone_module_roles": standalone_roles(BLOCK_LEAN in classes),
         "proof_acceptance": False, "canonical_admission": False,
     })
 
@@ -154,7 +173,8 @@ def verify_delta(before, current, mutable, read_before, read_current, digest):
     template = validator.replace(pin(digest), pin(UNSEALED))
     require(read_current(GRAPH) == graph_postimage(read_before(GRAPH), classes),
             "Unexpected graph changes")
-    require(read_current(SEMANTICS) == semantics_postimage(read_before(SEMANTICS)),
+    require(read_current(SEMANTICS) == semantics_postimage(
+                read_before(SEMANTICS), with_blocks=BLOCK_LEAN in classes),
             "Unexpected semantic role changes")
     require(read_current(DISPATCHER) == dispatcher_postimage(read_before(DISPATCHER)),
             "Unexpected dispatcher changes")
@@ -196,6 +216,20 @@ def check_transfer_delta(second, third):
             "Unexpected change to moving research source")
 
 
+THIRD = "7f18f7cb4066a1837740f3c6b7491fbd575ca9a0"
+THIRD_TREE = "f7400fd54c4571f7aa80ac6c8f018e9606487846"
+THIRD_POLICY = "df1af4269743450f80b78d1bbe9f01be2361749a21699c409a6139635c746b6a"
+BLOCK_ADDED = BLOCK_FILES | {BLOCK_LEAN}
+BLOCK_EDITS = TRANSFER_EDITS | {SEMANTICS}
+
+
+def check_block_delta(third, fourth):
+    require(third.keys() <= fourth.keys() and fourth.keys() - third.keys() == BLOCK_ADDED,
+            "Unexpected block research paths")
+    require({p for p in third if third[p] != fourth[p]} == BLOCK_EDITS,
+            "Unexpected change to transfer research source")
+
+
 def inspect(repo, head):
     from . import step4_r3_scope as r3
     from ..documentation_2026_11_26.archive_scope import git, tree
@@ -215,17 +249,19 @@ def inspect(repo, head):
     frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
     mutable = active - shards - frozen
 
-    # Authenticate both sealed predecessors and their direct transfer successor.
+    # Authenticate the three sealed predecessors and their direct block successor.
     # A later canonical materialization may change only the permitted products.
     lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
                   BASE + ".." + head).decode("ascii").splitlines()
-    require(len(lineage) >= 3 and lineage[:2] == [FIRST, SECOND]
+    require(len(lineage) >= 4 and lineage[:3] == [FIRST, SECOND, THIRD]
             and r3.value(repo, "show", "-s", "--format=%P", FIRST) == BASE
             and r3.value(repo, "rev-parse", FIRST + "^{tree}") == FIRST_TREE
             and r3.value(repo, "show", "-s", "--format=%P", SECOND) == FIRST
             and r3.value(repo, "rev-parse", SECOND + "^{tree}") == SECOND_TREE
-            and r3.value(repo, "show", "-s", "--format=%P", lineage[2]) == SECOND,
-            "Expected the original, moving and direct transfer research sources")
+            and r3.value(repo, "show", "-s", "--format=%P", THIRD) == SECOND
+            and r3.value(repo, "rev-parse", THIRD + "^{tree}") == THIRD_TREE
+            and r3.value(repo, "show", "-s", "--format=%P", lineage[3]) == THIRD,
+            "Expected the original, moving, transfer and direct block research sources")
     before = tree(repo, BASE)
     first = tree(repo, FIRST)
     verify_delta(before, first, set(), lambda p: r3.blob(repo, before, p),
@@ -234,11 +270,15 @@ def inspect(repo, head):
     check_moving_delta(first, second)
     verify_delta(before, second, set(), lambda p: r3.blob(repo, before, p),
                  lambda p: r3.blob(repo, second, p), SECOND_POLICY)
-    sealed = tree(repo, lineage[2])
-    check_transfer_delta(second, sealed)
+    third = tree(repo, THIRD)
+    check_transfer_delta(second, third)
+    verify_delta(before, third, set(), lambda p: r3.blob(repo, before, p),
+                 lambda p: r3.blob(repo, third, p), THIRD_POLICY)
+    sealed = tree(repo, lineage[3])
+    check_block_delta(third, sealed)
     added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
                          lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
-    current = sealed if head == lineage[2] else tree(repo, head)
+    current = sealed if head == lineage[3] else tree(repo, head)
     if current is not sealed:
         verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
                      lambda p: r3.blob(repo, current, p), POLICY_SHA256)
@@ -250,6 +290,8 @@ def inspect(repo, head):
                   moving_predecessor=FIRST, moving_predecessor_path_policy=FIRST_POLICY,
                   transfer_predecessor=SECOND, transfer_predecessor_tree=SECOND_TREE,
                   transfer_predecessor_path_policy=SECOND_POLICY, transfer_authored=lineage[2],
+                  block_predecessor=THIRD, block_predecessor_tree=THIRD_TREE,
+                  block_predecessor_path_policy=THIRD_POLICY, block_authored=lineage[3],
                   local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
                   generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],
