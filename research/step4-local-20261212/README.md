@@ -31,6 +31,14 @@ The same $q$ must work for arbitrarily late $n$. An off-line site forces failure
 
 The [Lean module](../../Zeta23/Step4Compression/Native/LocalScale.lean) treats the removable multiplier, its limit, growth despite the square-root correction, the determinant implication and order of quantifiers. Its site set and matrix entries are parameters. The hypotheses on the diagonal and the escaping mixed entry require the analytic estimates of Scale. The application to the actual physical vectors, the numerical bounds and the independent cofinal estimate are outside this module. The module is standalone and has no terminal claim authority.
 
+### Joint limits and a positive determinant approximation
+
+The [moving-scale proof](local/proofs/Moving.md) takes $n\le q\le n\lceil\log_2 n\rceil$ with integer $q$. On the interval $[n,n+\exp(-(\log n)^2)]$ the normalized log of the negative determinant part has rate twice the maximum horizontal defect, interpreted as a supremum. This holds for the grid median and for one computable fixed offset in the rescaled interval. No separation between two discarded zeros is assumed. The proof does not select zero offset.
+
+The [unconditional bound](local/proofs/LargeWidth.md) covers every sufficiently large $n$ and $q\ge8e^{n/2}/\sqrt n$ in the same interval. The two ranges do not overlap asymptotically. The [comparison construction](local/proofs/Insufficiency.md) preserves finite prime and low-zero data and positive theta density while changing the completion and some large primes. It shows the limits of using just those weaker properties.
+
+The [Cayley prediction path](local/proofs/Prediction.md) uses positive ordinary Gram matrices. An explicit error bound controls convergence of the normalized log determinant ratios to a nonnegative excess $D$. A zero count gives $D<1.5\cdot10^{-11}$, improved to $7.76\cdot10^{-12}$ with the explicit density input. Proving $D=0$ is equivalent to the missing upper. All four chapters are paper arguments.
+
 ### Other paths and their dependencies
 
 | Question | Paper argument | Boundary |
@@ -63,4 +71,4 @@ python3 -B -m unittest research.RHRC.integration.documentation_combined.test_ste
 python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification
 ~~~
 
-There are 49 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.
+There are 50 finite programs. They include exact arithmetic, directed inequalities and diagnostic numerical examples. A successful replay does not verify the infinite arguments. The source checker binds the parent tree, exact new paths, blob identities, graph classifications and standalone role. Recomputing the full registered compiler graph and qualifying the mathematical suppliers are separate steps. No existing expected type, theorem body, workflow, original registry or compiler pin is replaced.

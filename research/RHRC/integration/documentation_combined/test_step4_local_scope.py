@@ -134,5 +134,22 @@ class LocalSuccessorTest(unittest.TestCase):
             self.check(self.files, mutable={scope.SEMANTICS})
 
 
+    def test_exact_moving_research_delta(self):
+        old = {k: "before" for k in scope.MOVING_EDITS | {scope.LEAN, OLD, DOC}}
+        new = {**old, **{k: "after" for k in scope.MOVING_ADDED | scope.MOVING_EDITS}}
+        scope.check_moving_delta(old, new)
+        self.assertEqual(len(scope.MOVING_ADDED), 5)
+        self.assertEqual(len(scope.MOVING_EDITS), 7)
+        for k in (scope.LEAN, OLD, DOC, TOOL, scope.SEMANTICS, scope.DISPATCHER):
+            with self.assertRaises(ValueError):
+                scope.check_moving_delta(old, {**new, k: "different"})
+        for k in new:
+            with self.assertRaises(ValueError):
+                scope.check_moving_delta(old, {p: v for p, v in new.items() if p != k})
+        for k in scope.MOVING_EDITS:
+            with self.assertRaises(ValueError):
+                scope.check_moving_delta(old, {**new, k: "before"})
+
+
 if __name__ == "__main__":
     unittest.main()

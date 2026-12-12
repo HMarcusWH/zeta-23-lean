@@ -24,7 +24,7 @@ PAYLOAD = "research/step4-local-20261212/"
 SCHEMA = "RHRC_STEP4_LOCAL_RESEARCH_V1"
 REGULAR = ("100644", "blob")
 UNSEALED = "0" * 64
-POLICY_SHA256 = "53b3e9c4fbac6da7655dd5cf560e83657197d715e3967bf8b6786fd2b1702744"
+POLICY_SHA256 = "8e47beb838d972db116db49ff146f2ed91091c392527830fe66c0c177cb85a06"
 
 
 def require(condition, message):
@@ -163,6 +163,23 @@ def verify_delta(before, current, mutable, read_before, read_current, digest):
     return set(added)
 
 
+FIRST = "6f5ce1176e24318a6fb45ce51a22b02a421fa905"
+FIRST_TREE = "bf893116cf72a4db6bbbacc6d9c57a5cff1f94aa"
+FIRST_POLICY = "53b3e9c4fbac6da7655dd5cf560e83657197d715e3967bf8b6786fd2b1702744"
+MOVING_DOCS = frozenset(PAYLOAD + "local/proofs/" + name + ".md"
+                        for name in ("Moving", "LargeWidth", "Prediction", "Insufficiency"))
+MOVING_ADDED = MOVING_DOCS | {PAYLOAD + "local/native/verify_moving.py"}
+MOVING_EDITS = {GRAPH, POLICY, SELF, TEST, PAYLOAD + "README.md",
+                PAYLOAD + "SHA256SUMS", PAYLOAD + "check.py"}
+
+
+def check_moving_delta(first, second):
+    require(first.keys() <= second.keys() and second.keys() - first.keys() == MOVING_ADDED,
+            "Unexpected moving research paths")
+    require({p for p in first if first[p] != second[p]} == MOVING_EDITS,
+            "Unexpected change to first research source")
+
+
 def inspect(repo, head):
     from . import step4_r3_scope as r3
     from ..documentation_2026_11_26.archive_scope import git, tree
@@ -182,17 +199,24 @@ def inspect(repo, head):
     frozen = protected | inherited["added"].keys() | inherited["edited"].keys()
     mutable = active - shards - frozen
 
-    # A direct child contains both the sealed source and its graph entries.
+    # Authenticate the published direct child and exactly one further research delta.
     # A later canonical materialization may change only the permitted products.
     lineage = git(repo, "rev-list", "--ancestry-path", "--reverse", "--topo-order",
                   BASE + ".." + head).decode("ascii").splitlines()
-    require(lineage and r3.value(repo, "show", "-s", "--format=%P", lineage[0]) == BASE,
-            "Expected one sealed direct child of the reviewed source")
+    require(len(lineage) >= 2 and lineage[0] == FIRST
+            and r3.value(repo, "show", "-s", "--format=%P", FIRST) == BASE
+            and r3.value(repo, "rev-parse", FIRST + "^{tree}") == FIRST_TREE
+            and r3.value(repo, "show", "-s", "--format=%P", lineage[1]) == FIRST,
+            "Expected the original Step 4 research source and its direct moving successor")
     before = tree(repo, BASE)
-    sealed = tree(repo, lineage[0])
+    first = tree(repo, FIRST)
+    verify_delta(before, first, set(), lambda p: r3.blob(repo, before, p),
+                 lambda p: r3.blob(repo, first, p), FIRST_POLICY)
+    sealed = tree(repo, lineage[1])
+    check_moving_delta(first, sealed)
     added = verify_delta(before, sealed, set(), lambda p: r3.blob(repo, before, p),
                          lambda p: r3.blob(repo, sealed, p), POLICY_SHA256)
-    current = sealed if head == lineage[0] else tree(repo, head)
+    current = sealed if head == lineage[1] else tree(repo, head)
     if current is not sealed:
         verify_delta(before, current, mutable, lambda p: r3.blob(repo, before, p),
                      lambda p: r3.blob(repo, current, p), POLICY_SHA256)
@@ -201,6 +225,7 @@ def inspect(repo, head):
     edited = (set(report["delta"]["edited"]) | EDITS) - added
     report.update(checked_commit=head, checked_tree=r3.value(repo, "rev-parse", head + "^{tree}"),
                   path_policy=POLICY_SHA256, local_source_epoch=SCHEMA, local_predecessor=BASE,
+                  moving_predecessor=FIRST, moving_predecessor_path_policy=FIRST_POLICY,
                   local_predecessor_path_policy=BASE_POLICY, local_authored=lineage[0],
                   generated_freshness="SEPARATE_CANONICAL_CHECK_REQUIRED",
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],
