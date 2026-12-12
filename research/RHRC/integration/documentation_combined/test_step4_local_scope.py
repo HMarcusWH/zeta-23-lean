@@ -18,6 +18,21 @@ PRODUCT = "research/RHRC/graph/generated/sample.json"
 SHARD = "research/RHRC/graph/compiler/registered_dependencies/shard.jsonl"
 
 
+SPECTRAL_NAMES = (
+    "README.md",
+    "jet/Orders.md",
+    "jet/replay.py",
+    "matrix/Index.md",
+    "matrix/check_index.py",
+    "boot/Barrier.md",
+    "cayley/Pivot.md",
+    "cayley/checks.mjs",
+    "cayley/enclosures.py",
+    "sign/Events.md",
+    "sign/checks.py",
+)
+
+
 class LocalSuccessorTest(unittest.TestCase):
     def setUp(self):
         graph = {"classes": ["RESEARCH_EXECUTABLE", "DOCUMENTATION", "REGISTRY", "LEAN_SOURCE"], "rules": []}
@@ -406,6 +421,73 @@ class LocalSuccessorTest(unittest.TestCase):
         for path in scope.ENCABULATOR_ADDED:
             matches = [(r["file_class"], r["trust_zone"]) for r in rules if re.search(r["pattern"], path)]
             kind = "DOCUMENTATION" if path.endswith(".md") else "RESEARCH_EXECUTABLE"
+            self.assertEqual(matches, [(kind, "AUDIT_ONLY")])
+            with self.subTest(changed=path), self.assertRaises(ValueError):
+                self.check({**files, path: b"different"}, digest=digest)
+            for mode in ("100755", "120000", "160000"):
+                with self.subTest(mode=mode, path=path), self.assertRaises(ValueError):
+                    self.check(files, modes={path: mode}, digest=digest)
+
+
+    def test_exact_spectral_delta_and_frozen_runner(self):
+        self.assertEqual(scope.SIXTH, "fbd709b59a68254afde03470072449ed5ec35063")
+        self.assertEqual(scope.SIXTH_TREE, "e8ac7df41c9aa7ad817ab0a2d9a953973c22c46b")
+        self.assertEqual(scope.SIXTH_POLICY,
+                         "53cc2203c9eeed551fc98e795b6f6c6901a5064d2dcecbb1875b93daabed1365")
+        prefix = scope.PAYLOAD + "spectral/"
+        additions = {prefix + name for name in SPECTRAL_NAMES}
+        self.assertEqual(len(additions), len(SPECTRAL_NAMES))
+        self.assertEqual(scope.SPECTRAL_NAMES, SPECTRAL_NAMES)
+        edits = {scope.GRAPH, scope.POLICY, scope.SELF, scope.TEST, scope.PAYLOAD + "README.md",
+                 scope.PAYLOAD + "SHA256SUMS"}
+        self.assertEqual(scope.SPECTRAL_ADDED, additions)
+        self.assertEqual(scope.SPECTRAL_EDITS, edits)
+        kept = (scope.MOVING_ADDED | scope.TRANSFER_ADDED | scope.BLOCK_ADDED | scope.ORIGIN_ADDED
+                | scope.ENCABULATOR_ADDED | {scope.PAYLOAD + "check.py", scope.LEAN, OLD, DOC,
+                                            scope.SEMANTICS, scope.DISPATCHER, PRODUCT, SHARD})
+        sixth = {p: "before" for p in edits | kept}
+        seventh = {**sixth, **{p: "after" for p in additions | edits}}
+        scope.check_spectral_delta(sixth, seventh)
+        for p in kept | {TOOL, prefix + "jet/unreviewed.md", "Zeta23/Unexpected.lean"}:
+            with self.subTest(path=p), self.assertRaises(ValueError):
+                scope.check_spectral_delta(sixth, {**seventh, p: "different"})
+        for p in seventh:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                scope.check_spectral_delta(sixth, {k: v for k, v in seventh.items() if k != p})
+        for p in edits:
+            with self.subTest(unchanged=p), self.assertRaises(ValueError):
+                scope.check_spectral_delta(sixth, {**seventh, p: sixth[p]})
+
+    def test_spectral_seal_and_audit_only_classification(self):
+        payload = scope.BLOCK_ADDED | scope.ORIGIN_ADDED | scope.ENCABULATOR_ADDED | scope.SPECTRAL_ADDED
+        files = {**self.files, **{p: p.encode() for p in payload}}
+        added = {p: files[p] for p in files.keys() - self.base.keys()}
+        classes = scope.file_classes(added)
+        files[scope.GRAPH] = scope.graph_postimage(self.base[scope.GRAPH], classes)
+        files[scope.SEMANTICS] = scope.semantics_postimage(self.base[scope.SEMANTICS], with_blocks=True)
+        edits = {p: (scope.row(self.base[p]), scope.row(files[p])) for p in scope.EDITS}
+        files[scope.POLICY] = scope.manifest(self.rows(added), edits, scope.pin(scope.UNSEALED))
+        digest = sha256(files[scope.POLICY]).hexdigest()
+        files[scope.SELF] = scope.pin(digest)
+        self.check(files, digest=digest)
+        rules = json.loads(files[scope.GRAPH])["rules"]
+        policy = json.loads(files[scope.POLICY])
+        self.assertIs(policy["canonical_admission"], False)
+        self.assertIs(policy["proof_acceptance"], False)
+        self.assertEqual(policy["standalone_module_roles"],
+                         {scope.MODULE: scope.ROLE, scope.BLOCK_MODULE: scope.ROLE})
+        for wrong in (scope.FIRST_POLICY, scope.SECOND_POLICY, scope.THIRD_POLICY,
+                      scope.FOURTH_POLICY, scope.FIFTH_POLICY, scope.SIXTH_POLICY):
+            with self.subTest(predecessor=wrong), self.assertRaises(ValueError):
+                self.check(files, digest=wrong)
+        for path in scope.SPECTRAL_ADDED:
+            matches = [(r["file_class"], r["trust_zone"]) for r in rules if re.search(r["pattern"], path)]
+            if path.endswith((".md", ".tex", ".txt")):
+                kind = "DOCUMENTATION"
+            elif path.endswith((".json", ".csv", "/SHA256SUMS")):
+                kind = "RESEARCH_FIXTURE"
+            else:
+                kind = "RESEARCH_EXECUTABLE"
             self.assertEqual(matches, [(kind, "AUDIT_ONLY")])
             with self.subTest(changed=path), self.assertRaises(ValueError):
                 self.check({**files, path: b"different"}, digest=digest)
