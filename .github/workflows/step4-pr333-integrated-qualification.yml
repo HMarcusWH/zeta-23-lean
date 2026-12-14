@@ -58,6 +58,7 @@ jobs:
             if [ "$mode" = optimized ]; then args=(-O -B); fi
             python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_scope research.RHRC.integration.documentation_combined.test_step4_publication_scope
             python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_repair_scope
+            python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_repair_scope_v2
             python3 "${args[@]}" "$root/test_integration.py"
             python3 "${args[@]}" "$root/test_compact_repeat.py"
             python3 "${args[@]}" "$root/test_execution_identity.py"

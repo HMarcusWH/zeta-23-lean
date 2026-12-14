@@ -25,6 +25,42 @@
   "rules": [
     {
       "file_class": "BUILD_CONFIGURATION",
+      "id": "step4_qualification_repair_v2_20261214_build_configuration",
+      "pattern": "\\A(?:verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/kubota\\-character\\-manifest\\.json|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/quasi\\-measure\\-preserving\\-consumers\\-manifest\\.json|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/singleton\\-continuation\\-manifest\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "DOCUMENTATION",
+      "id": "step4_qualification_repair_v2_20261214_documentation",
+      "pattern": "\\A(?:verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/README_V10\\.md|verification/step4\\-pr333/qualification\\-repair\\-20261214/THIRD_PASS\\.md)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "REGISTRY",
+      "id": "step4_qualification_repair_v2_20261214_registry",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/STEP4_REPAIR_V2_SCOPE\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "step4_qualification_repair_v2_20261214_research_executable",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/step4_repair_scope_v2\\.py|research/RHRC/integration/documentation_combined/test_step4_repair_scope_v2\\.py|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/audit\\.py)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_FIXTURE",
+      "id": "step4_qualification_repair_v2_20261214_research_fixture",
+      "pattern": "\\A(?:verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/actual\\-second\\-energy\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/arbitrary\\-cusp\\-pullback\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/branch\\-decoding\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/canonical\\-child\\-support\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/correspondence\\-pullback\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/cube\\-eigenrelation\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/first\\-mixed\\-right\\-transport\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/first\\-right\\-admission\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/kubota\\-character\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/prime\\-power\\-gauss\\-sums\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/prime\\-recurrence\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/reflected\\-fibers\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/residual\\-fourier\\-bounds\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/residual\\-fourier\\-expansion\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-admissible\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-canonical\\-child\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-cell\\-parameters\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-puncture\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-sharp\\-puncture\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-squarefree\\-preimage\\.lean\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/second\\-triple\\-bounds\\-preimage\\.lean\\.txt)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_RECEIPT",
+      "id": "step4_qualification_repair_v2_20261214_research_receipt",
+      "pattern": "\\A(?:verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/evidence/family003\\-compatibility\\-audit\\-v10\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "BUILD_CONFIGURATION",
       "id": "step4_qualification_repair_20261214_build_configuration",
       "pattern": "\\A(?:verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/compact\\-energy\\-families\\-manifest\\.json|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/conjugate\\-cusp\\-profiles\\-manifest\\.json|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/cusp\\-height\\-manifest\\.json|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/seed\\-height\\-manifest\\.json|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/smooth\\-tests\\-manifest\\.json)\\Z",
       "trust_zone": "AUDIT_ONLY"

@@ -18,15 +18,16 @@ class CanonicalSupplementalTests(unittest.TestCase):
         _, cls.active, _ = execution.source.baseline(cls.repo)
         cls.marker = execution.frozen.ACTIVATION.read_bytes()
 
-    def view(self):
+    def view(self, repair=None):
+        repair = execution.repair if repair is None else repair
         head, previous = "1" * 40, "2" * 40
         policy = {
             "schema": execution.source.SCHEMA, "status": "PASS_SOURCE_SCOPE_ONLY",
             "path_policy": "3" * 64, "step4_source_epoch": "RHRC_STEP4_SUCCESSOR_SOURCE_SCOPE_V1",
             "step4_predecessor": "4" * 40, "step4_stack": "5" * 40,
-            "repair_source_epoch": execution.repair.SCHEMA,
-            "repair_predecessor": execution.repair.BASE,
-            "repair_predecessor_path_policy": execution.repair.BASE_POLICY,
+            "repair_source_epoch": repair.SCHEMA,
+            "repair_predecessor": repair.BASE,
+            "repair_predecessor_path_policy": repair.BASE_POLICY,
             "repair_authored": "6" * 40, "canonical_product_count": 77,
             "preserved_matching_registered_shards": 16,
             **dict.fromkeys(execution.FALSE_FIELDS, False),
@@ -83,6 +84,36 @@ class CanonicalSupplementalTests(unittest.TestCase):
             view[field] = value
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 self.check(view)
+
+    def test_v2_canonical_child_retains_the_complete_fresh_campaign(self):
+        view = self.view(execution.repair_v2)
+        plan = self.check(view)
+        self.assertEqual(len(plan["scopes"]), 59)
+        self.assertEqual(plan["activation"]["root_count"], 174)
+        self.assertEqual(plan["activation"]["source_policy"]["repair_source_epoch"],
+                         execution.repair_v2.SCHEMA)
+        self.assertFalse(plan["proof_acceptance"])
+        self.assertFalse(plan["activation"]["prior_proof_receipts_reused"])
+
+    def test_v2_epoch_cannot_relabel_v1_predecessor_or_mix_policy_versions(self):
+        for field in ("repair_predecessor", "repair_predecessor_path_policy"):
+            view = self.view(execution.repair_v2)
+            legacy = self.view()["current_report"][field]
+            for name in ("current_report", "previous_report"):
+                view[name][field] = legacy
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.check(view)
+        view = self.view(execution.repair_v2)
+        view["previous_report"] = self.view()["previous_report"]
+        with self.assertRaisesRegex(ValueError, "source policy or authored identity changed"):
+            self.check(view)
+
+    def test_unknown_or_unhashable_epoch_never_selects_an_inspector(self):
+        for epoch in ("RHRC_STEP4_QUALIFICATION_REPAIR_SOURCE_V3", None, [], {}, True):
+            report = self.view()["current_report"]
+            report["repair_source_epoch"] = epoch
+            with self.subTest(epoch=epoch), self.assertRaises(ValueError):
+                execution.repair_policy(report)
 
     def test_wrong_report_head_or_tree_rejects(self):
         for report in ("current_report", "previous_report"):
@@ -221,6 +252,22 @@ class CanonicalSupplementalTests(unittest.TestCase):
         self.assertEqual(result, self.check(view))
         inspect.assert_called_once_with(self.repo, view["previous"])
         census.assert_called_once_with(self.repo)
+
+    def test_v2_dispatch_rechecks_the_v2_predecessor_without_falling_back_to_v1(self):
+        view = self.view(execution.repair_v2)
+        inherited = {"scopes": [], "campaign": "source-only", "activation": None}
+        with patch.object(execution.source, "validate_descendant", return_value=view["current_report"]), \
+             patch.object(execution.frozen, "matrix_plan", side_effect=lambda args: self.inherited_plan(args, inherited)), \
+             patch.object(execution.source, "tree", side_effect=[view["before"], view["current"]]), \
+             patch.object(execution.source, "baseline", return_value=({}, self.active, {})), \
+             patch.object(execution, "git", side_effect=[view["previous_tree"].encode(), view["previous"].encode()]), \
+             patch.object(execution, "ancestor", return_value=True), \
+             patch.object(execution.repair_v2, "inspect", return_value=view["previous_report"]) as inspect, \
+             patch.object(execution.repair, "inspect", side_effect=AssertionError("V1 fallback used")), \
+             patch.object(execution, "full_campaign", return_value=self.campaign):
+            result = execution.matrix_plan(self.request(view))
+        self.assertEqual(result, self.check(view))
+        inspect.assert_called_once_with(self.repo, view["previous"])
 
 
 if __name__ == "__main__":

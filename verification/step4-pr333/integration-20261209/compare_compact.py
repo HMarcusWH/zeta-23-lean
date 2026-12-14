@@ -363,6 +363,20 @@ def analytic(c):
                  external["global_encoding_manifest_sha256"])
         c.source("verification/step4-pr333/integration-20261209/analytic/compatibility/" + port.ROW_CAPS_MANIFEST,
                  external["row_caps_manifest_sha256"])
+        # Retain every authenticated manifest in the independent capture,
+        # including the historical V5-V9 transitions and the V10 consumers.
+        for name, field in (
+            (port.SMOOTH_TESTS_MANIFEST, "smooth_tests_manifest_sha256"),
+            (port.CUSP_HEIGHT_MANIFEST, "cusp_height_manifest_sha256"),
+            (port.COMPACT_ENERGY_MANIFEST, "compact_energy_manifest_sha256"),
+            (port.SEED_HEIGHT_MANIFEST, "seed_height_manifest_sha256"),
+            (port.CONJUGATE_CUSP_MANIFEST, "conjugate_cusp_manifest_sha256"),
+            (port.KUBOTA_CHARACTER_MANIFEST, "kubota_character_manifest_sha256"),
+            (port.QUASI_CONSUMERS_MANIFEST, "quasi_consumers_manifest_sha256"),
+            (port.SINGLETON_CONTINUATION_MANIFEST, "singleton_continuation_manifest_sha256"),
+        ):
+            c.source("verification/step4-pr333/integration-20261209/analytic/compatibility/" + name,
+                     external[field])
         expected = port.external_receipt(upstream, c.ident)
         require(external == expected and r["upstream_receipt_sha256"] == expected["original_upstream_receipt_sha256"]
                 and r["external_compatibility_sha256"] == sha(port.record_bytes(expected)),

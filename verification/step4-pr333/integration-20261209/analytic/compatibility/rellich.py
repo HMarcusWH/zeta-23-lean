@@ -3,8 +3,10 @@
 Retain the upstream checkout, its original patch/index tree, configuration and
 receipt. Compile separate trees for two Rellich API edits, three explicit
 OAI singletons, the finite RowCaps/CuspHeight/SeedHeight/ConjugateCuspProfiles
-coordinate families and two CompactEnergyFamilies indicator arguments. The
-arithmetic hypotheses and dependency pins are unchanged.
+coordinate families, two CompactEnergyFamilies indicator arguments and the
+eight exact QuasiMeasurePreserving alias-consumer repairs and thirteen further
+modules with contextually demonstrated singleton parser repairs. The arithmetic
+hypotheses and dependency pins are unchanged.
 """
 import copy
 import hashlib
@@ -60,6 +62,300 @@ COORDINATE_EDITS = {
     CONJUGATE_CUSP: (
         ("(contDiff_apply ℝ ℝ 2)", "(contDiff_apply ℝ (fun _ : Fin 3 => ℝ) (2 : Fin 3))"),
     ),
+}
+KUBOTA_CHARACTER = "OAI.NumberTheory.DirichletL.Reciprocity.KubotaCharacter"
+KUBOTA_CHARACTER_MANIFEST = "kubota-character-manifest.json"
+KUBOTA_CHARACTER_SHA256 = "15e0f6ac4031b8090acdeaf02404300168db092e8f4dd8c36a5cf12e9bf77d02"
+QUASI_CONSUMERS_MANIFEST = "quasi-measure-preserving-consumers-manifest.json"
+QUASI_CONSUMERS_SHA256 = "07289551f7c14893d9416aefe7bcc526894e1623c0ea35350ba894faef514584"
+V9_INVENTORY_SHA256 = "6868570249e16d3818f185dadfd2f0283a90bf79419d5b96c8458dbd55ef7474"
+QUASI_EDITS = {'OAI.NumberTheory.DirichletL.Reciprocity.KubotaCharacter': (('hcompact.measurable',
+                                                              'MeasureTheory.QuasiMeasurePreserving.measurable '
+                                                              'hcompact',
+                                                              1),
+                                                             ('hcompact.absolutelyContinuous',
+                                                              '(MeasureTheory.QuasiMeasurePreserving.absolutelyContinuous '
+                                                              'hcompact)',
+                                                              1)),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.ArbitraryCuspPullback': (('hcompact.measurable',
+                                                                   'MeasureTheory.QuasiMeasurePreserving.measurable '
+                                                                   'hcompact',
+                                                                   1),
+                                                                  ('hcompact.absolutelyContinuous',
+                                                                   '(MeasureTheory.QuasiMeasurePreserving.absolutelyContinuous '
+                                                                   'hcompact)',
+                                                                   1),
+                                                                  ('himage.comp',
+                                                                   'MeasureTheory.QuasiMeasurePreserving.comp '
+                                                                   'himage',
+                                                                   1),
+                                                                  ('(arbitraryCusp_quasiMeasurePreserving '
+                                                                   'M a b ha).ae_eq_comp',
+                                                                   'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                                   '(arbitraryCusp_quasiMeasurePreserving '
+                                                                   'M a b ha)',
+                                                                   2)),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.CorrespondencePullback': (('(integralCoverMap_quasiMeasurePreserving '
+                                                                    'hJK\n'
+                                                                    '      '
+                                                                    'globalKubotaKernel_le_levelThree).ae_eq_comp',
+                                                                    'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                                    '(integralCoverMap_quasiMeasurePreserving '
+                                                                    'hJK\n'
+                                                                    '      '
+                                                                    'globalKubotaKernel_le_levelThree)',
+                                                                    1),),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.CubeEigenrelation': (('(integralCoverMap_quasiMeasurePreserving '
+                                                               'hJK '
+                                                               'globalKubotaKernel_le_levelThree).ae_eq_comp',
+                                                               'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                               '(integralCoverMap_quasiMeasurePreserving '
+                                                               'hJK globalKubotaKernel_le_levelThree)',
+                                                               1),),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.PrimePowerGaussSums': (('(kernelCuspHeight_quasiMeasurePreserving '
+                                                                 'a b ha).ae_eq_comp',
+                                                                 'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                                 '(kernelCuspHeight_quasiMeasurePreserving '
+                                                                 'a b ha)',
+                                                                 4),),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.PrimeRecurrence': (('(integralProjection_quasiMeasurePreserving H '
+                                                             'hH).ae_eq_comp',
+                                                             'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                             '(integralProjection_quasiMeasurePreserving H '
+                                                             'hH)',
+                                                             1),),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.ResidualFourierBounds': (('(kernelCuspHeight_quasiMeasurePreserving '
+                                                                   'a b ha).ae_eq_comp',
+                                                                   'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                                   '(kernelCuspHeight_quasiMeasurePreserving '
+                                                                   'a b ha)',
+                                                                   2),),
+ 'OAI.NumberTheory.DirichletL.Eisenstein.ResidualFourierExpansion': (('kernelProjection_quasiMeasurePreserving.ae_eq_comp',
+                                                                      'MeasureTheory.QuasiMeasurePreserving.ae_eq_comp '
+                                                                      'kernelProjection_quasiMeasurePreserving',
+                                                                      2),)}
+QUASI_CONSUMERS = tuple(sorted(set(QUASI_EDITS) - {KUBOTA_CHARACTER}))
+SINGLETON_CONTINUATION_MANIFEST = "singleton-continuation-manifest.json"
+SINGLETON_CONTINUATION_SHA256 = "ef583476d8904a2726fa27edb9ff361dfe96d72b0dea4d9703818d36c5ee764a"
+SINGLETON_CONTINUATION_EDITS = {'OAI.NumberTheory.DirichletL.Descent.ActualSecondEnergy': (('Ideal.span {jLabel p x.cube.support\n'
+                                                             '      (fun i => x.cube.leftExponent '
+                                                             'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                             'x.cube.rightBit}',
+                                                             'Ideal.span (Singleton.singleton (jLabel p '
+                                                             'x.cube.support\n'
+                                                             '      (fun i => x.cube.leftExponent '
+                                                             'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                             'x.cube.rightBit) : Set _)',
+                                                             1),
+                                                            ('Ideal.span {b0Label p x.cube.support\n'
+                                                             '      (fun i => x.cube.leftExponent '
+                                                             'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                             'x.cube.rightBit}',
+                                                             'Ideal.span (Singleton.singleton (b0Label p '
+                                                             'x.cube.support\n'
+                                                             '      (fun i => x.cube.leftExponent '
+                                                             'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                             'x.cube.rightBit) : Set _)',
+                                                             1)),
+ 'OAI.NumberTheory.DirichletL.Descent.CanonicalChildSupport': (('Ideal.span {jLabel p x.cube.support\n'
+                                                                '    (fun i=>x.cube.leftExponent '
+                                                                'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                                'x.cube.rightBit}',
+                                                                'Ideal.span (Singleton.singleton (jLabel p '
+                                                                'x.cube.support\n'
+                                                                '    (fun i=>x.cube.leftExponent '
+                                                                'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                                'x.cube.rightBit) : Set _)',
+                                                                1),),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondAdmissible': (('Ideal.span {b0Label p x.cube.support\n'
+                                                           '      (fun i => x.cube.leftExponent '
+                                                           'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                           'x.cube.rightBit}',
+                                                           'Ideal.span (Singleton.singleton (b0Label p '
+                                                           'x.cube.support\n'
+                                                           '      (fun i => x.cube.leftExponent '
+                                                           'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                           'x.cube.rightBit) : Set _)',
+                                                           2),),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondCanonicalChild': (('Ideal.span {b0Label p x.cube.support\n'
+                                                               '      (fun i => x.cube.leftExponent '
+                                                               'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                               'x.cube.rightBit}',
+                                                               'Ideal.span (Singleton.singleton (b0Label p '
+                                                               'x.cube.support\n'
+                                                               '      (fun i => x.cube.leftExponent '
+                                                               'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                               'x.cube.rightBit) : Set _)',
+                                                               1),
+                                                              ('Ideal.span {jLabel p x.cube.support\n'
+                                                               '      (fun i => x.cube.leftExponent '
+                                                               'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                               'x.cube.rightBit}',
+                                                               'Ideal.span (Singleton.singleton (jLabel p '
+                                                               'x.cube.support\n'
+                                                               '      (fun i => x.cube.leftExponent '
+                                                               'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                               'x.cube.rightBit) : Set _)',
+                                                               1)),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondCellParameters': (('Ideal.span {jLabel p x.cube.support\n'
+                                                               '      (fun i=>x.cube.leftExponent '
+                                                               'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                               'x.cube.rightBit}',
+                                                               'Ideal.span (Singleton.singleton (jLabel p '
+                                                               'x.cube.support\n'
+                                                               '      (fun i=>x.cube.leftExponent '
+                                                               'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                               'x.cube.rightBit) : Set _)',
+                                                               1),),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondPuncture': (('Ideal.span {b0Label p x.cube.support\n'
+                                                         '    (fun i => x.cube.leftExponent '
+                                                         'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                         'x.cube.rightBit}',
+                                                         'Ideal.span (Singleton.singleton (b0Label p '
+                                                         'x.cube.support\n'
+                                                         '    (fun i => x.cube.leftExponent '
+                                                         'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                         'x.cube.rightBit) : Set _)',
+                                                         1),
+                                                        ('Ideal.span {b0Label p x.cube.support (fun i => '
+                                                         'x.cube.leftExponent i+x.cube.rightExponent i)\n'
+                                                         '        x.cube.leftBit x.cube.rightBit}',
+                                                         'Ideal.span (Singleton.singleton (b0Label p '
+                                                         'x.cube.support (fun i => x.cube.leftExponent '
+                                                         'i+x.cube.rightExponent i)\n'
+                                                         '        x.cube.leftBit x.cube.rightBit) : Set _)',
+                                                         1)),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondSharpPuncture': (('Ideal.span {b0Label p x.cube.support (fun i '
+                                                              '=> x.cube.leftExponent '
+                                                              'i+x.cube.rightExponent i)\n'
+                                                              '        x.cube.leftBit x.cube.rightBit}',
+                                                              'Ideal.span (Singleton.singleton (b0Label p '
+                                                              'x.cube.support (fun i => '
+                                                              'x.cube.leftExponent i+x.cube.rightExponent '
+                                                              'i)\n'
+                                                              '        x.cube.leftBit x.cube.rightBit) : '
+                                                              'Set _)',
+                                                              1),
+                                                             ('Ideal.span {b0Label p x.cube.support\n'
+                                                              '    (fun i => x.cube.leftExponent '
+                                                              'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                              'x.cube.rightBit}',
+                                                              'Ideal.span (Singleton.singleton (b0Label p '
+                                                              'x.cube.support\n'
+                                                              '    (fun i => x.cube.leftExponent '
+                                                              'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                              'x.cube.rightBit) : Set _)',
+                                                              1)),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondSquarefree': (('Ideal.span {jLabel p x.cube.support\n'
+                                                           '    (fun i => x.cube.leftExponent '
+                                                           'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                           'x.cube.rightBit}',
+                                                           'Ideal.span (Singleton.singleton (jLabel p '
+                                                           'x.cube.support\n'
+                                                           '    (fun i => x.cube.leftExponent '
+                                                           'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                           'x.cube.rightBit) : Set _)',
+                                                           1),
+                                                          ('Ideal.span {(∏ i ∈ x.firstCommon,p i)*jLabel p '
+                                                           'x.cube.support\n'
+                                                           '      (fun i => x.cube.leftExponent '
+                                                           'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                           'x.cube.rightBit}',
+                                                           'Ideal.span (Singleton.singleton ((∏ i ∈ '
+                                                           'x.firstCommon,p i)*jLabel p x.cube.support\n'
+                                                           '      (fun i => x.cube.leftExponent '
+                                                           'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                           'x.cube.rightBit) : Set _)',
+                                                           1)),
+ 'OAI.NumberTheory.DirichletL.Descent.SecondTripleBounds': (('Ideal.span {b0Label p x.cube.support\n'
+                                                             '    (fun i => x.cube.leftExponent '
+                                                             'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                             'x.cube.rightBit}',
+                                                             'Ideal.span (Singleton.singleton (b0Label p '
+                                                             'x.cube.support\n'
+                                                             '    (fun i => x.cube.leftExponent '
+                                                             'i+x.cube.rightExponent i) x.cube.leftBit '
+                                                             'x.cube.rightBit) : Set _)',
+                                                             1),),
+ 'OAI.NumberTheory.DirichletL.Energy.FirstRightAdmission': (('Ideal.span {primeSubsetGenerator (fun P : '
+                                                             'CommonIndex D C => P.val)\n'
+                                                             '          (swapSubset C D E)*activeConductor '
+                                                             'D C}',
+                                                             'Ideal.span (Singleton.singleton '
+                                                             '(primeSubsetGenerator (fun P : CommonIndex D '
+                                                             'C => P.val)\n'
+                                                             '          (swapSubset C D E)*activeConductor '
+                                                             'D C) : Set _)',
+                                                             2),),
+ 'OAI.NumberTheory.DirichletL.Moments.FirstMixedRightTransport': (('Ideal.span {primeSubsetGenerator (fun '
+                                                                   'P : CommonIndex D C=>P.val)\n'
+                                                                   '      (swapSubset C D '
+                                                                   'E)*activeConductor D C}',
+                                                                   'Ideal.span (Singleton.singleton '
+                                                                   '(primeSubsetGenerator (fun P : '
+                                                                   'CommonIndex D C=>P.val)\n'
+                                                                   '      (swapSubset C D '
+                                                                   'E)*activeConductor D C) : Set _)',
+                                                                   1),
+                                                                  ('Ideal.span {primeSubsetGenerator (fun '
+                                                                   'P : CommonIndex D C=>P.val)\n'
+                                                                   '        (swapSubset C D '
+                                                                   'E)*activeConductor D C}',
+                                                                   'Ideal.span (Singleton.singleton '
+                                                                   '(primeSubsetGenerator (fun P : '
+                                                                   'CommonIndex D C=>P.val)\n'
+                                                                   '        (swapSubset C D '
+                                                                   'E)*activeConductor D C) : Set _)',
+                                                                   1)),
+ 'OAI.NumberTheory.DirichletL.RowCompletion.BranchDecoding': (('Ideal.span {freePrimaryPrime (data q m hm '
+                                                               'rows R F hF hrows v J).movingIdeal\n'
+                                                               '        '
+                                                               '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                               'q*Ideal.span {(72:Eis)}) P.val}',
+                                                               'Ideal.span (Singleton.singleton '
+                                                               '(freePrimaryPrime (data q m hm rows R F hF '
+                                                               'hrows v J).movingIdeal\n'
+                                                               '        '
+                                                               '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                               'q*Ideal.span {(72:Eis)}) P.val) : Set _)',
+                                                               1),),
+ 'OAI.NumberTheory.DirichletL.RowCompletion.ReflectedFibers': (('Ideal.span {freePrimaryPrime (data q m hm '
+                                                                'rows R F hF hrows v J).movingIdeal\n'
+                                                                '        '
+                                                                '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                                'q*Ideal.span {(72:Eis)}) P.val}',
+                                                                'Ideal.span (Singleton.singleton '
+                                                                '(freePrimaryPrime (data q m hm rows R F '
+                                                                'hF hrows v J).movingIdeal\n'
+                                                                '        '
+                                                                '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                                'q*Ideal.span {(72:Eis)}) P.val) : Set _)',
+                                                                2),
+                                                               ('Ideal.span {freePrimaryPrime '
+                                                                'D.movingIdeal\n'
+                                                                '        '
+                                                                '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                                'q*Ideal.span {(72:Eis)}) P}',
+                                                                'Ideal.span (Singleton.singleton '
+                                                                '(freePrimaryPrime D.movingIdeal\n'
+                                                                '        '
+                                                                '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                                'q*Ideal.span {(72:Eis)}) P) : Set _)',
+                                                                1),
+                                                               ('Ideal.span {freePrimaryPrime '
+                                                                'D.movingIdeal\n'
+                                                                '        '
+                                                                '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                                'q*Ideal.span {(72:Eis)}) P.val}',
+                                                                'Ideal.span (Singleton.singleton '
+                                                                '(freePrimaryPrime D.movingIdeal\n'
+                                                                '        '
+                                                                '(CanonicalCoefficientClass.fixedBaseConductor '
+                                                                'q*Ideal.span {(72:Eis)}) P.val) : Set _)',
+                                                                1))}
+SINGLETON_HEADER_REFINEMENTS = {
+    "OAI.NumberTheory.DirichletL.Moments.FirstMixedRightTransport":
+        ("swapped_modulus_factor", "right_modulus"),
 }
 DECLARATION_HEADER = (r"^(?:(?:private|noncomputable)\s+)*"
                       r"(?:def|lemma|theorem|abbrev|instance|structure|class)\s+.*?(?=\s*(?::=|where\b))")
@@ -278,6 +574,114 @@ def declaration_headers(data):
     return re.findall(DECLARATION_HEADER, data.decode(), re.M | re.S)
 
 
+def quasi_manifest(name, expected_hash, schema):
+    data = (HERE / name).read_bytes()
+    value = json.loads(data)
+    require(digest(data) == expected_hash and value["schema"] == schema
+            and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
+            and value["parent_effective_source_schema"] == "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9"
+            and value["parent_effective_inventory_sha256"] == V9_INVENTORY_SHA256
+            and value["original_sources_changed"] is False and value["proof_acceptance"] is False
+            and value["canonical_admission"] is False,
+            "Family003 quasi-measure-preserving manifest changed: " + name)
+    return value
+
+
+def kubota_character_manifest():
+    value = quasi_manifest(KUBOTA_CHARACTER_MANIFEST, KUBOTA_CHARACTER_SHA256,
+                           "STEP4_KUBOTA_CHARACTER_COMPATIBILITY_V1")
+    require(value["module"] == KUBOTA_CHARACTER
+            and value["path"] == KUBOTA_CHARACTER.replace(".", "/") + ".lean"
+            and value["declaration_headers_unchanged"] == 66,
+            "KubotaCharacter compatibility population changed")
+    return value
+
+
+def quasi_consumers_manifest():
+    value = quasi_manifest(QUASI_CONSUMERS_MANIFEST, QUASI_CONSUMERS_SHA256,
+                           "STEP4_QUASI_MEASURE_PRESERVING_CONSUMERS_COMPATIBILITY_V1")
+    require([row["module"] for row in value["rows"]] == list(QUASI_CONSUMERS)
+            and all(row["path"] == row["module"].replace(".", "/") + ".lean" for row in value["rows"]),
+            "QuasiMeasurePreserving compatibility consumer population changed")
+    return value
+
+
+def singleton_continuation_manifest():
+    value = quasi_manifest(SINGLETON_CONTINUATION_MANIFEST, SINGLETON_CONTINUATION_SHA256,
+                           "STEP4_SINGLETON_CONTINUATION_COMPATIBILITY_V1")
+    require([row["module"] for row in value["rows"]] == sorted(SINGLETON_CONTINUATION_EDITS)
+            and all(row["path"] == row["module"].replace(".", "/") + ".lean" for row in value["rows"]),
+            "singleton continuation compatibility population changed")
+    return value
+
+
+def singleton_continuation_transform(data, row):
+    module = row["module"]
+    require(module in SINGLETON_CONTINUATION_EDITS, "unreviewed singleton continuation module")
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
+            "wrong singleton continuation source preimage: " + module)
+    edits = [{"before": before, "after": after, "count": count}
+             for before, after, count in SINGLETON_CONTINUATION_EDITS[module]]
+    require(row["replacements"] == edits, "singleton continuation edit scope differs: " + module)
+    headers = declaration_headers(data)
+    require(len(headers) == row["declaration_header_count"]
+            and digest(record_bytes(headers)) == row["before_declaration_headers_sha256"],
+            "singleton continuation declaration headers differ: " + module)
+    result = data
+    normalized_headers = list(headers)
+    for edit in edits:
+        before, after = edit["before"], edit["after"]
+        require(result.count(before.encode()) == edit["count"],
+                "unexpected singleton continuation application count: " + module)
+        result = result.replace(before.encode(), after.encode())
+        # Normalize only the exact manifest-listed syntax, never arbitrary
+        # header text or every occurrence of braces in a declaration.
+        normalized_headers = [header.replace(before, after) for header in normalized_headers]
+    after_headers = declaration_headers(result)
+    require(after_headers == normalized_headers
+            and digest(record_bytes(after_headers)) == row["after_declaration_headers_sha256"],
+            "singleton continuation declaration headers changed: " + module)
+    refinements = []
+    for before, after in zip(headers, after_headers, strict=True):
+        if before != after:
+            name = re.search(r"\b(?:def|lemma|theorem|abbrev|instance|structure|class)\s+(\S+)", before).group(1)
+            refinements.append({"declaration": name, "before_header": before, "after_header": after,
+                                "before_sha256": digest(before.encode()), "after_sha256": digest(after.encode())})
+    require([item["declaration"] for item in refinements] == row["notation_only_header_changes"]
+            == list(SINGLETON_HEADER_REFINEMENTS.get(module, ()))
+            and refinements == row["header_refinements"]
+            and len(headers) - len(refinements) == row["declaration_headers_literal_unchanged"],
+            "unregistered singleton declaration-header refinement: " + module)
+    require(blob(result) == row["after_git_blob"] and digest(result) == row["after_sha256"],
+            "wrong singleton continuation source postimage: " + module)
+    return result
+
+
+def quasi_transform(data, row):
+    module = row["module"]
+    require(module in QUASI_EDITS, "unreviewed quasi-measure-preserving module")
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
+            "wrong quasi-measure-preserving source preimage: " + module)
+    require(row["replacements"] == [{"before": before, "after": after, "count": count}
+                                    for before, after, count in QUASI_EDITS[module]],
+            "quasi-measure-preserving edit scope differs: " + module)
+    headers = declaration_headers(data)
+    require(len(headers) == row["declaration_headers_unchanged"]
+            and digest(record_bytes(headers)) == row["declaration_headers_sha256"],
+            "quasi-measure-preserving declaration headers differ: " + module)
+    result = data
+    for edit in row["replacements"]:
+        before, after = edit["before"].encode(), edit["after"].encode()
+        require(result.count(before) == edit["count"],
+                "unexpected quasi-measure-preserving application count: " + module)
+        result = result.replace(before, after)
+    require(declaration_headers(result) == headers,
+            "quasi-measure-preserving declaration headers changed: " + module)
+    require(blob(result) == row["after_git_blob"] and digest(result) == row["after_sha256"],
+            "wrong quasi-measure-preserving source postimage: " + module)
+    return result
+
+
 def coordinate_family_transform(data, row):
     module = row["module"]
     require(module in COORDINATE_EDITS, "unreviewed Family003 coordinate module")
@@ -321,8 +725,8 @@ def record_bytes(record):
     return (json.dumps(record, indent=2, sort_keys=True) + "\n").encode()
 
 
-def external_receipt(record, source_identity):
-    """Reconstruct all ten edited modules independently of supplied results."""
+def external_receipt_v9(record, source_identity):
+    """Reconstruct the unchanged historical ten-module V9 source receipt."""
     row = frequency_manifest()
     require(digest(record_bytes(record)) == row["original_upstream_receipt_sha256"]
             and record["revision"] == row["original_revision"] and record["tree"] == row["original_tree"]
@@ -409,6 +813,37 @@ def external_receipt(record, source_identity):
             "proof_acceptance": False, "canonical_admission": False}
 
 
+def external_receipt(record, source_identity):
+    """Authenticate the entire V9 parent before applying the exact V10 delta."""
+    parent = external_receipt_v9(record, source_identity)
+    sources = copy.deepcopy(parent["effective_source_sha256"])
+    parent_inventory = digest(record_bytes(sources))
+    kubota, consumers = kubota_character_manifest(), quasi_consumers_manifest()
+    singletons = singleton_continuation_manifest()
+    for value in (kubota, consumers, singletons):
+        require(parent["schema"] == value["parent_effective_source_schema"]
+                == "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9"
+                and parent_inventory == value["parent_effective_inventory_sha256"] == V9_INVENTORY_SHA256
+                and record["revision"] == value["original_revision"]
+                and record["tree"] == value["original_tree"],
+                "Family003 V10 parent inventory differs")
+    for row in (kubota, *consumers["rows"], *singletons["rows"]):
+        module = row["module"]
+        require(sources[module] == row["before_sha256"], "Family003 V10 source differs: " + module)
+        sources[module] = row["after_sha256"]
+    require(digest(record_bytes(sources)) == kubota["effective_inventory_sha256"]
+            == consumers["effective_inventory_sha256"] == singletons["effective_inventory_sha256"],
+            "Family003 V10 effective inventory differs")
+    return {**parent, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V10",
+            "kubota_character_manifest_sha256": KUBOTA_CHARACTER_SHA256,
+            "quasi_consumers_manifest_sha256": QUASI_CONSUMERS_SHA256,
+            "singleton_continuation_manifest_sha256": SINGLETON_CONTINUATION_SHA256,
+            "parent_effective_source_schema": parent["schema"],
+            "parent_effective_source_receipt_sha256": digest(record_bytes(parent)),
+            "parent_effective_inventory_sha256": parent_inventory,
+            "effective_source_sha256": sources, "source_change_count": 31}
+
+
 def external_configuration(config, stage, effective, row):
     require(digest(config.read_bytes()) == row["original_config_sha256"], "wrong original Family003 Lake config")
     text = effective_configuration(config, stage, effective)
@@ -440,6 +875,10 @@ def stage_oai(root, destination, record, overlays):
                 data = compact_energy_transform(data, row)
             elif module in COORDINATE_EDITS:
                 data = coordinate_family_transform(data, row)
+            elif module in QUASI_EDITS:
+                data = quasi_transform(data, row)
+            elif module in SINGLETON_CONTINUATION_EDITS:
+                data = singleton_continuation_transform(data, row)
             else:
                 data = coordinate_transform(data, row) if module == ROW_CAPS else singleton_transform(data, row, element)
         target.write_bytes(data)
@@ -458,6 +897,36 @@ def verify_oai(root, sources):
     require(found == expected, "effective OAI sources changed")
 
 
+def preflight_order(libraries, record):
+    """Derive edited-leaf postorder from the complete authenticated import graph."""
+    from qualify_family003 import PROOF_MODULE, module_path
+    targets = {FREQUENCY, GLOBAL_ENCODING, ROW_CAPS, SMOOTH_TESTS, CUSP_HEIGHT,
+               COMPACT_ENERGY, SEED_HEIGHT, CONJUGATE_CUSP, *QUASI_EDITS, *SINGLETON_CONTINUATION_EDITS}
+    seen, active, ordered = set(), set(), []
+
+    def visit(module):
+        require(module not in active, "cycle in Family003 preflight import graph")
+        if module in seen:
+            return
+        require(module in record["source_sha256"], "unregistered Family003 preflight module")
+        active.add(module)
+        data = module_path(libraries, module).read_bytes()
+        require(digest(data) == record["source_sha256"][module], "Family003 preflight source changed")
+        for imports in re.findall(r"^\s*(?:(?:public|private|meta)\s+)*import\s+([^\n]+)", data.decode(), re.M):
+            for dependency in imports.partition("--")[0].split():
+                if dependency.split(".", 1)[0] in libraries:
+                    visit(dependency)
+        active.remove(module)
+        seen.add(module)
+        if module in targets:
+            ordered.append(module)
+
+    visit(PROOF_MODULE)
+    require(seen == set(record["source_sha256"]) and set(ordered) == targets,
+            "incomplete Family003 preflight import graph")
+    return [(re.sub(r"(?<!^)(?=[A-Z])", "-", module.rsplit(".", 1)[1]).lower(), module) for module in ordered]
+
+
 def prepare(stage, out, config, libraries, record, source_identity):
     data, value = manifest()
     relative = (HERE / "rellich-manifest.json").relative_to(REPO).as_posix()
@@ -468,7 +937,8 @@ def prepare(stage, out, config, libraries, record, source_identity):
     global_encoding = global_encoding_manifest()
     for name in (FREQUENCY_MANIFEST, GLOBAL_ENCODING_MANIFEST, ROW_CAPS_MANIFEST,
                  SMOOTH_TESTS_MANIFEST, CUSP_HEIGHT_MANIFEST, COMPACT_ENERGY_MANIFEST,
-                 SEED_HEIGHT_MANIFEST, CONJUGATE_CUSP_MANIFEST):
+                 SEED_HEIGHT_MANIFEST, CONJUGATE_CUSP_MANIFEST, KUBOTA_CHARACTER_MANIFEST,
+                 QUASI_CONSUMERS_MANIFEST, SINGLETON_CONTINUATION_MANIFEST):
         require(git(REPO, "show", "HEAD:" + (HERE / name).relative_to(REPO).as_posix()) ==
                 (HERE / name).read_bytes(), "OAI compatibility manifest not sealed: " + name)
     result = external_receipt(record, source_identity)
@@ -508,6 +978,9 @@ def prepare(stage, out, config, libraries, record, source_identity):
         COMPACT_ENERGY: (compact_energy_manifest(), None),
         SEED_HEIGHT: (seed_height_manifest(), None),
         CONJUGATE_CUSP: (conjugate_cusp_manifest(), None),
+        KUBOTA_CHARACTER: (kubota_character_manifest(), None),
+        **{row["module"]: (row, None) for row in quasi_consumers_manifest()["rows"]},
+        **{row["module"]: (row, None) for row in singleton_continuation_manifest()["rows"]},
     })
     new_config.write_bytes(external_configuration(config, stage, effective, frequency))
     with (out / "family003-original.toml").open("xb") as stream:
@@ -519,10 +992,7 @@ def prepare(stage, out, config, libraries, record, source_identity):
     # Both the paper job and the independent analytic driver use this stage.
     # Check every transported OAI leaf first, with precisely the final config.
     from s3_execution import run
-    for name, module in (("frequency-blocks", FREQUENCY), ("global-encoding", GLOBAL_ENCODING),
-                         ("row-caps", ROW_CAPS), ("smooth-tests", SMOOTH_TESTS), ("cusp-height", CUSP_HEIGHT),
-                         ("compact-energy-families", COMPACT_ENERGY), ("seed-height", SEED_HEIGHT),
-                         ("conjugate-cusp-profiles", CONJUGATE_CUSP)):
+    for name, module in preflight_order(libraries, record):
         run(stage, out, "openai-" + name, ["lake", "--file", new_config.name, "--fail-fast",
                                           "build", "+" + module + ":olean"])
     return new_config

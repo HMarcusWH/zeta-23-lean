@@ -1,0 +1,45 @@
+{
+  "after_git_blob": "bf6cfd3bac3f7ecf04f34448d8dd4875d1d3dd8c",
+  "after_sha256": "13dbb1d8e5efe92e67fe2bee46431f042f6a8bbe4745bc20ece4626d844c6d7e",
+  "before_git_blob": "187fbeeffc133c23c8f2e3f55f922342406f9b68",
+  "before_sha256": "71ad7258f9d933640d65295f589f0de47e1a1850a9113b63af78b8a88ea8f0c1",
+  "canonical_admission": false,
+  "compiler": "leanprover/lean4:v4.35.0",
+  "declaration_headers_sha256": "9fcc288147e94fb357b72fbb1a892742bd72dbd52f35eb97aa198532ab1772ff",
+  "declaration_headers_unchanged": 66,
+  "diagnostic": {
+    "head": "600018f35a5da7b1c6d51570ea089be75bc88ec0",
+    "job_id": 151757371978,
+    "lines": [
+      604,
+      606
+    ],
+    "run_id": 49319183299
+  },
+  "effective_inventory_sha256": "6b7a115a684a2474a6f46b167cc7333bf93412c336d7a56985ce4d290fcae0d7",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.Reciprocity.KubotaCharacter",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "6868570249e16d3818f185dadfd2f0283a90bf79419d5b96c8458dbd55ef7474",
+  "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9",
+  "path": "OAI/NumberTheory/DirichletL/Reciprocity/KubotaCharacter.lean",
+  "preimage_evidence": "evidence/kubota-character-preimage.lean.txt",
+  "proof_acceptance": false,
+  "reason": "Pinned Mathlib moved QuasiMeasurePreserving to MeasureTheory. Field notation through the deprecated Measure.QuasiMeasurePreserving return type fails; explicit applications of the canonical constants use the identical hypotheses and conclusions. Only the exact registered proof-body call sites change, with all declaration headers and unrelated source bytes preserved. V10 is applied over the complete V9 inventory and grants no compiler or scientific acceptance.",
+  "replacements": [
+    {
+      "after": "MeasureTheory.QuasiMeasurePreserving.measurable hcompact",
+      "before": "hcompact.measurable",
+      "count": 1
+    },
+    {
+      "after": "(MeasureTheory.QuasiMeasurePreserving.absolutelyContinuous hcompact)",
+      "before": "hcompact.absolutelyContinuous",
+      "count": 1
+    }
+  ],
+  "schema": "STEP4_KUBOTA_CHARACTER_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

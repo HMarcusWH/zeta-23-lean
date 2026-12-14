@@ -309,7 +309,7 @@ class RellichCompatibilityControls(unittest.TestCase):
         upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
         upstream["lakefile_sha256"] = row["original_config_sha256"]
         before = copy.deepcopy(upstream)
-        receipt = port.external_receipt(upstream, {"head": "test", "tree": "fixture"})
+        receipt = port.external_receipt_v9(upstream, {"head": "test", "tree": "fixture"})
         self.assertEqual(upstream, before)
         self.assertFalse(receipt["proof_acceptance"])
         self.assertFalse(receipt["canonical_admission"])
@@ -605,6 +605,336 @@ class RellichCompatibilityControls(unittest.TestCase):
                     with self.subTest(field=field), patch.object(port, loader, return_value=bad), \
                             self.assertRaisesRegex(ValueError, failure):
                         port.external_receipt(upstream, {})
+
+    def quasi_sources(self):
+        port = self.port
+        for row in (port.kubota_character_manifest(), *port.quasi_consumers_manifest()["rows"]):
+            yield row, (port.HERE / row["preimage_evidence"]).read_bytes()
+
+    def test_v10_reconstructs_exact_v9_then_only_registered_compatibility_delta(self):
+        port = self.port
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = port.frequency_manifest()["original_config_sha256"]
+        original = copy.deepcopy(upstream)
+        identity = {"head": "test", "tree": "fixture", "proof_acceptance": True, "canonical_admission": True}
+        parent = port.external_receipt_v9(upstream, identity)
+        receipt = port.external_receipt(upstream, identity)
+        self.assertEqual(upstream, original)
+        self.assertEqual(parent["schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9")
+        self.assertEqual(parent["source_change_count"], 10)
+        self.assertEqual(port.digest(port.record_bytes(parent["effective_source_sha256"])), port.V9_INVENTORY_SHA256)
+        self.assertEqual(receipt["schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V10")
+        self.assertEqual(receipt["source_change_count"], 31)
+        self.assertEqual(receipt["parent_effective_source_schema"], parent["schema"])
+        self.assertEqual(receipt["parent_effective_inventory_sha256"], port.V9_INVENTORY_SHA256)
+        self.assertEqual(receipt["parent_effective_source_receipt_sha256"], port.digest(port.record_bytes(parent)))
+        self.assertEqual(receipt["kubota_character_manifest_sha256"], port.KUBOTA_CHARACTER_SHA256)
+        self.assertEqual(receipt["quasi_consumers_manifest_sha256"], port.QUASI_CONSUMERS_SHA256)
+        self.assertEqual(receipt["singleton_continuation_manifest_sha256"], port.SINGLETON_CONTINUATION_SHA256)
+        self.assertEqual(receipt["status"], "APPLIED_SOURCE_ONLY")
+        self.assertFalse(receipt["proof_acceptance"])
+        self.assertFalse(receipt["canonical_admission"])
+        sources = receipt["effective_source_sha256"]
+        self.assertEqual(len(sources), 2943)
+        self.assertEqual(sum(upstream["source_sha256"][m] != h for m, h in sources.items()), 31)
+        self.assertEqual({m for m, h in sources.items() if h != parent["effective_source_sha256"][m]},
+                         set(port.QUASI_EDITS) | set(port.SINGLETON_CONTINUATION_EDITS))
+        self.assertEqual(port.digest(port.record_bytes(sources)),
+                         port.kubota_character_manifest()["effective_inventory_sha256"])
+        self.assertEqual(port.digest(port.record_bytes(sources)),
+                         port.quasi_consumers_manifest()["effective_inventory_sha256"])
+        self.assertEqual(port.digest(port.record_bytes(sources)),
+                         port.singleton_continuation_manifest()["effective_inventory_sha256"])
+        for row, _ in self.quasi_sources():
+            self.assertEqual(sources[row["module"]], row["after_sha256"])
+            self.assertEqual(parent["effective_source_sha256"][row["module"]], row["before_sha256"])
+
+    def test_quasi_complete_sources_headers_and_dispatch_are_preserved(self):
+        port = self.port
+        overlays, original_hashes, expected = {}, {}, {}
+        header_count, replacement_count = 0, 0
+        with tempfile.TemporaryDirectory() as work:
+            original, effective = Path(work).resolve() / "source", Path(work).resolve() / "overlay"
+            for row, before in self.quasi_sources():
+                after = port.quasi_transform(before, row)
+                self.assertEqual(port.blob(before), row["before_git_blob"])
+                self.assertEqual(port.blob(after), row["after_git_blob"])
+                self.assertEqual(port.declaration_headers(before), port.declaration_headers(after))
+                header_count += len(port.declaration_headers(before))
+                for edit in row["replacements"]:
+                    replacement_count += edit["count"]
+                    self.assertEqual(before.count(edit["before"].encode()), edit["count"])
+                    self.assertNotIn(edit["before"].encode(), after)
+                path = original / row["path"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(before)
+                overlays[row["module"]] = (row, None)
+                original_hashes[row["module"]] = row["before_sha256"]
+                expected[row["module"]] = row["after_sha256"]
+            self.assertEqual(header_count, 376)
+            self.assertEqual(replacement_count, 18)
+            port.stage_oai(original, effective, {"source_sha256": original_hashes}, overlays)
+            port.verify_oai(original, original_hashes)
+            port.verify_oai(effective, expected)
+            extra = effective / "Unregistered.lean"
+            extra.write_bytes(b"-- unregistered staged module\n")
+            with self.assertRaisesRegex(ValueError, "unexpected OAI overlay file"):
+                port.verify_oai(effective, expected)
+            extra.unlink()
+            (effective / row["path"]).write_bytes(before)
+            with self.assertRaisesRegex(ValueError, "effective OAI sources changed"):
+                port.verify_oai(effective, expected)
+
+    def test_quasi_rejects_bad_preimages_postimages_headers_and_edit_counts(self):
+        port = self.port
+        for row, before in self.quasi_sources():
+            with self.subTest(module=row["module"]):
+                after = port.quasi_transform(before, row)
+                for invalid in (before + b"\n", after, row["replacements"][0]["before"].encode()):
+                    with self.assertRaisesRegex(ValueError, "preimage"):
+                        port.quasi_transform(invalid, row)
+                for field in ("after_git_blob", "after_sha256"):
+                    with self.assertRaisesRegex(ValueError, "postimage"):
+                        port.quasi_transform(before, dict(row, **{field: "0" * 64}))
+                edits = row["replacements"]
+                for changed in (edits[:-1], edits + [edits[0]],
+                                [{**edits[0], "count": edits[0]["count"] + 1}, *edits[1:]],
+                                [{**edits[0], "after": "unreviewed"}, *edits[1:]]):
+                    with self.assertRaisesRegex(ValueError, "edit scope"):
+                        port.quasi_transform(before, dict(row, replacements=changed))
+                old = edits[0]["before"].encode()
+                for replacement in (b"", old + old):
+                    drift = before.replace(old, replacement, 1)
+                    fixture = dict(row, before_git_blob=port.blob(drift), before_sha256=port.digest(drift))
+                    with self.assertRaisesRegex(ValueError, "application count"):
+                        port.quasi_transform(drift, fixture)
+                first_header = port.declaration_headers(before)[0].encode()
+                drift = before.replace(first_header, first_header + b" (unreviewed : True)", 1)
+                fixture = dict(row, before_git_blob=port.blob(drift), before_sha256=port.digest(drift))
+                with self.assertRaisesRegex(ValueError, "declaration headers differ"):
+                    port.quasi_transform(drift, fixture)
+                drift = before + b"\n-- unrelated edit\n"
+                fixture = dict(row, before_git_blob=port.blob(drift), before_sha256=port.digest(drift))
+                with self.assertRaisesRegex(ValueError, "postimage"):
+                    port.quasi_transform(drift, fixture)
+
+    def test_quasi_manifests_and_v9_parent_inventory_cannot_drift(self):
+        from unittest.mock import patch
+        port = self.port
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = port.frequency_manifest()["original_config_sha256"]
+        for name, loader in ((port.KUBOTA_CHARACTER_MANIFEST, "kubota_character_manifest"),
+                             (port.QUASI_CONSUMERS_MANIFEST, "quasi_consumers_manifest")):
+            row = getattr(port, loader)()
+            with self.subTest(manifest=name):
+                with tempfile.TemporaryDirectory() as work:
+                    directory = Path(work)
+                    (directory / name).write_bytes((port.HERE / name).read_bytes() + b"\n")
+                    with patch.object(port, "HERE", directory), self.assertRaisesRegex(ValueError, "manifest changed"):
+                        getattr(port, loader)()
+                for field in ("parent_effective_source_schema", "parent_effective_inventory_sha256",
+                              "original_revision", "original_tree"):
+                    bad = dict(row, **{field: "unreviewed"})
+                    with self.subTest(field=field), patch.object(port, loader, return_value=bad), \
+                            self.assertRaisesRegex(ValueError, "V10 parent inventory"):
+                        port.external_receipt(upstream, {})
+                bad = dict(row, effective_inventory_sha256="0" * 64)
+                with patch.object(port, loader, return_value=bad), \
+                        self.assertRaisesRegex(ValueError, "V10 effective inventory"):
+                    port.external_receipt(upstream, {})
+        row = port.kubota_character_manifest()
+        for field, failure in (("before_sha256", "V10 source differs"),
+                               ("after_sha256", "V10 effective inventory")):
+            with patch.object(port, "kubota_character_manifest", return_value=dict(row, **{field: "0" * 64})), \
+                    self.assertRaisesRegex(ValueError, failure):
+                port.external_receipt(upstream, {})
+
+    def test_source_only_v10_receipt_cannot_be_promoted_or_replaced(self):
+        from unittest.mock import patch
+        port = self.port
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = port.frequency_manifest()["original_config_sha256"]
+        receipt = port.external_receipt(upstream, {})
+        mutations = {"proof_acceptance": True, "canonical_admission": True,
+                     "status": "COMPILER_ACCEPTED", "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9",
+                     "parent_effective_source_receipt_sha256": "0" * 64}
+        with tempfile.TemporaryDirectory() as work:
+            out = Path(work)
+            (out / "upstream.json").write_bytes(port.record_bytes(upstream))
+            for field, value in mutations.items():
+                (out / "external-compatibility.json").write_bytes(port.record_bytes(dict(receipt, **{field: value})))
+                with self.subTest(field=field), patch.object(port, "original"), \
+                        self.assertRaisesRegex(ValueError, "effective-source receipt mismatch"):
+                    port.verify(out / "stage", out, out / "config", {"RellichKondrachov": out}, upstream, {})
+
+    def singleton_continuation_sources(self):
+        port = self.port
+        for row in port.singleton_continuation_manifest()["rows"]:
+            yield row, (port.HERE / row["preimage_evidence"]).read_bytes()
+
+    def test_singleton_continuation_preserves_elements_and_all_registered_headers(self):
+        port = self.port
+        source_count, site_count, unchanged, refined = 0, 0, 0, []
+        for row, before in self.singleton_continuation_sources():
+            after = port.singleton_continuation_transform(before, row)
+            source_count += 1
+            unchanged += row["declaration_headers_literal_unchanged"]
+            for edit in row["replacements"]:
+                site_count += edit["count"]
+                self.assertEqual(before.count(edit["before"].encode()), edit["count"])
+                self.assertNotIn(edit["before"].encode(), after)
+                element = edit["before"].removeprefix("Ideal.span {").removesuffix("}")
+                self.assertEqual(edit["after"], "Ideal.span (Singleton.singleton (" + element + ") : Set _)")
+            actual_headers = port.declaration_headers(before)
+            for edit in row["replacements"]:
+                actual_headers = [header.replace(edit["before"], edit["after"]) for header in actual_headers]
+            self.assertEqual(actual_headers, port.declaration_headers(after))
+            for item in row["header_refinements"]:
+                refined.append((row["module"], item["declaration"]))
+                self.assertEqual(port.digest(item["before_header"].encode()), item["before_sha256"])
+                self.assertEqual(port.digest(item["after_header"].encode()), item["after_sha256"])
+                self.assertIn(item["before_header"], port.declaration_headers(before))
+                self.assertIn(item["after_header"], port.declaration_headers(after))
+        self.assertEqual((source_count, site_count, unchanged), (13, 24, 124))
+        self.assertEqual(refined, [("OAI.NumberTheory.DirichletL.Moments.FirstMixedRightTransport", name)
+                                  for name in ("swapped_modulus_factor", "right_modulus")])
+
+    def test_singleton_continuation_staging_rejects_extra_or_unrepaired_sources(self):
+        port = self.port
+        overlays, original_hashes, expected = {}, {}, {}
+        with tempfile.TemporaryDirectory() as work:
+            original, effective = Path(work).resolve() / "source", Path(work).resolve() / "overlay"
+            for row, before in self.singleton_continuation_sources():
+                path = original / row["path"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(before)
+                overlays[row["module"]] = (row, None)
+                original_hashes[row["module"]] = row["before_sha256"]
+                expected[row["module"]] = row["after_sha256"]
+            port.stage_oai(original, effective, {"source_sha256": original_hashes}, overlays)
+            port.verify_oai(original, original_hashes)
+            port.verify_oai(effective, expected)
+            extra = effective / "Unregistered.txt"
+            extra.write_bytes(b"not part of any compiler inventory")
+            with self.assertRaisesRegex(ValueError, "unexpected OAI overlay file"):
+                port.verify_oai(effective, expected)
+            extra.unlink()
+            (effective / row["path"]).write_bytes(before)
+            with self.assertRaisesRegex(ValueError, "effective OAI sources changed"):
+                port.verify_oai(effective, expected)
+
+    def test_singleton_continuation_rejects_unregistered_edits_and_header_refinements(self):
+        port = self.port
+        for row, before in self.singleton_continuation_sources():
+            with self.subTest(module=row["module"]):
+                for invalid in (before + b"\n", port.singleton_continuation_transform(before, row)):
+                    with self.assertRaisesRegex(ValueError, "preimage"):
+                        port.singleton_continuation_transform(invalid, row)
+                edits = row["replacements"]
+                for changed in (edits[:-1], edits + [edits[0]],
+                                [{**edits[0], "count": edits[0]["count"] + 1}, *edits[1:]],
+                                [{**edits[0], "after": edits[0]["after"].replace("Set _", "Set O")}, *edits[1:]]):
+                    with self.assertRaisesRegex(ValueError, "edit scope"):
+                        port.singleton_continuation_transform(before, dict(row, replacements=changed))
+                old = edits[0]["before"].encode()
+                for replacement in (b"", old + old):
+                    drift = before.replace(old, replacement, 1)
+                    fixture = dict(row, before_git_blob=port.blob(drift), before_sha256=port.digest(drift))
+                    with self.assertRaises(ValueError):
+                        port.singleton_continuation_transform(drift, fixture)
+                first_header = port.declaration_headers(before)[0].encode()
+                drift = before.replace(first_header, first_header + b" (unreviewed : True)", 1)
+                fixture = dict(row, before_git_blob=port.blob(drift), before_sha256=port.digest(drift))
+                with self.assertRaisesRegex(ValueError, "declaration headers differ"):
+                    port.singleton_continuation_transform(drift, fixture)
+                for field, failure in (("after_sha256", "postimage"),
+                                       ("after_declaration_headers_sha256", "declaration headers changed")):
+                    with self.assertRaisesRegex(ValueError, failure):
+                        port.singleton_continuation_transform(before, dict(row, **{field: "0" * 64}))
+                with self.assertRaisesRegex(ValueError, "unregistered singleton declaration-header refinement"):
+                    port.singleton_continuation_transform(before, dict(row, notation_only_header_changes=["unreviewed"]))
+                if row["header_refinements"]:
+                    changed = copy.deepcopy(row)
+                    changed["header_refinements"][0]["after_sha256"] = "0" * 64
+                    with self.assertRaisesRegex(ValueError, "unregistered singleton declaration-header refinement"):
+                        port.singleton_continuation_transform(before, changed)
+
+    def test_singleton_continuation_manifest_parent_and_final_inventory_cannot_drift(self):
+        from unittest.mock import patch
+        port = self.port
+        row = port.singleton_continuation_manifest()
+        with tempfile.TemporaryDirectory() as work:
+            directory = Path(work)
+            (directory / port.SINGLETON_CONTINUATION_MANIFEST).write_bytes(
+                (port.HERE / port.SINGLETON_CONTINUATION_MANIFEST).read_bytes() + b"\n")
+            with patch.object(port, "HERE", directory), self.assertRaisesRegex(ValueError, "manifest changed"):
+                port.singleton_continuation_manifest()
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = port.frequency_manifest()["original_config_sha256"]
+        for field in ("parent_effective_source_schema", "parent_effective_inventory_sha256",
+                      "original_revision", "original_tree"):
+            with patch.object(port, "singleton_continuation_manifest", return_value=dict(row, **{field: "unreviewed"})), \
+                    self.assertRaisesRegex(ValueError, "V10 parent inventory"):
+                port.external_receipt(upstream, {})
+        for field in ("before_sha256", "after_sha256"):
+            changed = copy.deepcopy(row)
+            changed["rows"][0][field] = "0" * 64
+            with patch.object(port, "singleton_continuation_manifest", return_value=changed), self.assertRaises(ValueError):
+                port.external_receipt(upstream, {})
+
+    def test_complete_v10_audit_accounts_for_every_authenticated_module(self):
+        port = self.port
+        report = json.loads((port.HERE / "evidence/family003-compatibility-audit-v10.json").read_bytes())
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = port.frequency_manifest()["original_config_sha256"]
+        current = port.external_receipt(upstream, {})
+        inventory = report["module_inventory"]
+        self.assertEqual(len(inventory), 2943)
+        self.assertEqual(len({row["module"] for row in inventory}), 2943)
+        self.assertEqual({row["module"]: row["original_sha256"] for row in inventory}, upstream["source_sha256"])
+        self.assertEqual({row["module"]: row["effective_sha256"] for row in inventory}, current["effective_source_sha256"])
+        self.assertEqual(report["source_counts_by_library"], {"OAI": 2924, "RellichKondrachov": 15, "PrimeNumberTheoremAnd": 4})
+        self.assertEqual(report["audit_driver_sha256"], port.digest((port.HERE / "audit.py").read_bytes()))
+        self.assertEqual(report["source_closure_driver_sha256"], port.digest((checks.VERIFY / "qualify_family003.py").read_bytes()))
+        self.assertEqual(report["parent_effective_inventory_sha256"], port.V9_INVENTORY_SHA256)
+        self.assertEqual(report["effective_inventory_sha256"], port.digest(port.record_bytes(current["effective_source_sha256"])))
+        self.assertEqual((report["all_source_changes"], report["new_v10_source_changes"]), (31, 21))
+        self.assertEqual((report["new_v10_declaration_headers_literal_unchanged"],
+                          report["new_v10_declaration_headers_notation_refined"]), (500, 2))
+        self.assertEqual(report["contextual_singleton_qualification"], port.singleton_continuation_manifest()["diagnostic"])
+        remaining = report["effective_multiline_singleton_candidates"]
+        self.assertEqual(len(remaining), 6)
+        self.assertTrue(all(row["classification"] == "ORIGINAL_CONTEXTUAL_PARSER_PASS_PRESERVED_UNCHANGED"
+                            for row in remaining))
+        changed_oai = {m for m, sha in current["effective_source_sha256"].items()
+                       if m.startswith("OAI.") and sha != upstream["source_sha256"][m]}
+        self.assertEqual(len(report["edited_oai_preflight_dependency_order"]), 29)
+        self.assertEqual(set(report["edited_oai_preflight_dependency_order"]), changed_oai)
+        self.assertFalse(report["proof_acceptance"])
+        self.assertFalse(report["canonical_admission"])
+
+    def test_compatibility_audit_ignores_nested_comments_and_strings_without_losing_positions(self):
+        import importlib.util
+        import sys
+        from unittest.mock import patch
+        port = self.port
+        spec = importlib.util.spec_from_file_location("family003_compatibility_audit_control", port.HERE / "audit.py")
+        audit = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {"rellich": port}):
+            spec.loader.exec_module(audit)
+        ignored = '/- Ideal.span {fake\n (fun x => x)} /- nested -/ -/\n-- Measure.QuasiMeasurePreserving\n"Ideal.span {string}"\n'
+        real = 'Ideal.span {f (fun x => Ideal.span {x})\n  * y}\n'
+        text = ignored + real
+        masked = audit.code_only(text)
+        self.assertEqual(len(masked), len(text))
+        self.assertEqual([i for i, x in enumerate(masked) if x == "\n"],
+                         [i for i, x in enumerate(text) if x == "\n"])
+        rows = audit.singleton_candidates("Fixture", text)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["source_expression"], real.rstrip("\n"))
+        self.assertEqual(rows[0]["character_start"], len(ignored))
+        with self.assertRaisesRegex(ValueError, "unterminated"):
+            audit.code_only('/- no ending')
 
     def test_oai_and_rellich_lake_mappings_use_only_the_reviewed_paths(self):
         from unittest.mock import patch

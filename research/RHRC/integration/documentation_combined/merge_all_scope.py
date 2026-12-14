@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    repair_v2_base = "600018f35a5da7b1c6d51570ea089be75bc88ec0"
+    if head != repair_v2_base and composition_ancestor(repair_v2_base):
+        from . import step4_repair_scope_v2
+        return step4_repair_scope_v2.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_REPAIR_V2_SCOPE.json" not in tree(repo, head),
+            "Unreviewed qualification repair V2 marker")
+
     repair_base = "d50f2d2131e7ea8579773dffb3b2b1ada46a4101"
     if head != repair_base and composition_ancestor(repair_base):
         from . import step4_repair_scope

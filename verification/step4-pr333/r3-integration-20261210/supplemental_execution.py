@@ -20,6 +20,7 @@ import supplemental as frozen
 sys.path.insert(0, str(frozen.REPO))
 from research.RHRC.integration.documentation_combined import merge_all_scope as source
 from research.RHRC.integration.documentation_combined import step4_repair_scope as repair
+from research.RHRC.integration.documentation_combined import step4_repair_scope_v2 as repair_v2
 
 
 SCHEMA = "PR333_CANONICAL_CHILD_SUPPLEMENTAL_ACTIVATION_V1"
@@ -59,13 +60,23 @@ def git_blob(data):
     return sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
+def repair_policy(report):
+    """Select only a registered source epoch with its exact predecessor binding."""
+    policies = {repair.SCHEMA: repair, repair_v2.SCHEMA: repair_v2}
+    epoch = report.get("repair_source_epoch")
+    require(isinstance(epoch, str) and epoch in policies, "unknown repair source epoch")
+    policy = policies[epoch]
+    require(report.get("repair_predecessor") == policy.BASE
+            and report.get("repair_predecessor_path_policy") == policy.BASE_POLICY,
+            "repair source epoch has a different predecessor binding")
+    return policy
+
+
 def policy_identity(report):
     require(all(key in report for key in (*POLICY_FIELDS, *FALSE_FIELDS, "RH", "C1", "Step4")),
             "source policy report is incomplete")
+    repair_policy(report)
     require(report["schema"] == source.SCHEMA and report["status"] == "PASS_SOURCE_SCOPE_ONLY"
-            and report["repair_source_epoch"] == repair.SCHEMA
-            and report["repair_predecessor"] == repair.BASE
-            and report["repair_predecessor_path_policy"] == repair.BASE_POLICY
             and report["canonical_product_count"] == 77
             and report["preserved_matching_registered_shards"] == 16
             and isinstance(report["repair_authored"], str)
@@ -199,7 +210,8 @@ def matrix_plan(args):
         "previous_ancestor": ancestor(args.repo, args.previous_head, args.head),
         "reviewed_ancestor": ancestor(args.repo, reviewed, args.previous_head),
         "active": active, "before": before, "current": current, "marker": marker,
-        "current_report": report, "previous_report": repair.inspect(args.repo, args.previous_head),
+        "current_report": report,
+        "previous_report": repair_policy(report).inspect(args.repo, args.previous_head),
     }
     return canonical_plan(view, full_campaign(args.repo))
 
