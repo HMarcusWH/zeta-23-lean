@@ -1,0 +1,232 @@
+{
+  "schema": "ZETA23_REPAIR_FOLLOWUP_DEVELOPMENT_V1",
+  "recorded_utc": "2026-12-14T03:24:09Z",
+  "pr333_head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+  "pr340_original_head": "22f55b2e145b5b2c665d023a842163ef700ed67e",
+  "family003_publication": {
+    "published_development_head": "8816934265959e3b5aef121e498531fe8936b365",
+    "tree": "dd81608981046a827742de935daae64e2f39fe97",
+    "authored": "e209e47a15e77204f7d3dbcf982c4948a468c5ef",
+    "authored_tree": "d95505ddeb5e279a9b058a16df6f8bcfbeafadf4",
+    "policy_sha256": "b8cdd6c9c5683e65ae8cf7f32af207ff5fd0d96ac21acac03d9b6d9ca803274d",
+    "branch": "ops/step4-family003-development-20261214",
+    "run_id": 49204538464,
+    "pr333_head_unchanged": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+    "full_qualification": false
+  },
+  "family003_probe": {
+    "schema": "FAMILY003_COMPACT_ENERGY_DEVELOPMENT_PROBE_V1",
+    "evidence_kind": "DEVELOPMENT_REPAIR_PROBE_ONLY",
+    "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lean_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "full_source_compilation": false,
+    "proof_acceptance": false,
+    "cases": {
+      "original": {
+        "command": [
+          "/workspace/library-files/zeta23-repair-runtime-20261214/lean-4.35.0-linux/bin/lean",
+          "--root=/workspace/scratch/5f3363e529c8/audit/family003-compact-energy",
+          "-o",
+          "/workspace/scratch/5f3363e529c8/audit/family003-compact-energy/IndicatorTransport.original.olean",
+          "/workspace/scratch/5f3363e529c8/audit/family003-compact-energy/IndicatorTransport.original.lean"
+        ],
+        "exit_code": 1,
+        "seconds": 165.944,
+        "source_sha256": "7c0a265988213f8f50fc916d3a374d4d1fc080037070b97ddaf36ba193d8fd62",
+        "log_sha256": "4f4ff4cd97930f1e7f725e75141d97b53a41c1ba2f40daa15ce7dd6f7713c440"
+      },
+      "repaired": {
+        "command": [
+          "/workspace/library-files/zeta23-repair-runtime-20261214/lean-4.35.0-linux/bin/lean",
+          "--root=/workspace/scratch/5f3363e529c8/audit/family003-compact-energy",
+          "-o",
+          "/workspace/scratch/5f3363e529c8/audit/family003-compact-energy/IndicatorTransport.repaired.olean",
+          "/workspace/scratch/5f3363e529c8/audit/family003-compact-energy/IndicatorTransport.repaired.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 251.954,
+        "source_sha256": "8af90e56c2a80be53ac8b1894c36075d4be09fbbf530e2ffb2aecdcee394b97b",
+        "log_sha256": "3e650e63075afe4aa1cff8c8ead27eda5af56038ccaad7f7752f112b7bfc9890"
+      }
+    }
+  },
+  "family003_source_review": {
+    "schema": "FAMILY003_COMPACT_ENERGY_SOURCE_REVIEW_V1",
+    "manifest_sha256": "c12216dec73c28edbd0a4f4662200e764b4967f9f227d3102e7189bc4d580c44",
+    "original_source_git_blob": "559d3a8e1e44cefe3b6f31ea120866470e5db6cd",
+    "effective_source_git_blob": "a6a99904fc09a921fe3b44a6d297f9a71c791d98",
+    "headers_unchanged": 45,
+    "exact_replacement_count": 2,
+    "v7_artifact_inventory_sha256": "7f008f8c9be1a2364a7eafe190e40ea2f61441b81acbb9e823c242d9ffb78e70",
+    "v8_inventory_sha256": "46e871d6e2f0564cc1cf782e4b8e33fdaf829499d90161e19615073759ac72ca",
+    "changed_modules_from_v7": [
+      "OAI.NumberTheory.DirichletL.Eisenstein.CompactEnergyFamilies"
+    ],
+    "source_count": 2943,
+    "proof_acceptance": false
+  },
+  "family003_probe_files": {
+    "IndicatorTransport.original.lean": "import Mathlib.MeasureTheory.Function.LpSpace.Indicator\n\nnoncomputable section\nopen MeasureTheory\nopen scoped ENNReal Classical\n\nvariable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]\n  {μ : Measure α} {p : ℝ≥0∞}\n\ndef restriction (K : Set α) (hK : MeasurableSet K) (f : Lp E p μ) : Lp E p μ :=\n  ((Lp.memLp f).indicator hK).toLp (K.indicator f)\n\nlemma restriction_coe (K : Set α) (hK : MeasurableSet K) (f : Lp E p μ) :\n    (restriction K hK f : α → E) =ᵐ[μ] K.indicator f :=\n  ((Lp.memLp f).indicator hK).coeFn_toLp\n\n#print axioms restriction_coe\n",
+    "IndicatorTransport.repaired.lean": "import Mathlib.MeasureTheory.Function.LpSpace.Indicator\n\nnoncomputable section\nopen MeasureTheory\nopen scoped ENNReal Classical\n\nvariable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]\n  {μ : Measure α} {p : ℝ≥0∞}\n\ndef restriction (K : Set α) (hK : MeasurableSet K) (f : Lp E p μ) : Lp E p μ :=\n  ((Lp.memLp f).indicator hK.nullMeasurableSet).toLp (K.indicator f)\n\nlemma restriction_coe (K : Set α) (hK : MeasurableSet K) (f : Lp E p μ) :\n    (restriction K hK f : α → E) =ᵐ[μ] K.indicator f :=\n  ((Lp.memLp f).indicator hK.nullMeasurableSet).coeFn_toLp\n\n#print axioms restriction_coe\n",
+    "probe-original.log": "/workspace/scratch/5f3363e529c8/audit/family003-compact-energy/IndicatorTransport.original.lean:11:26: error: Application type mismatch: The argument\n  hK\nhas type\n  MeasurableSet K\nbut is expected to have type\n  NullMeasurableSet ?m.25 ?m.21\nin the application\n  MemLp.indicator hK\n/workspace/scratch/5f3363e529c8/audit/family003-compact-energy/IndicatorTransport.original.lean:15:26: error: Application type mismatch: The argument\n  hK\nhas type\n  MeasurableSet K\nbut is expected to have type\n  NullMeasurableSet ?m.39 ?m.35\nin the application\n  MemLp.indicator hK\n'restriction_coe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+    "probe-repaired.log": "'restriction_coe' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "family003_analytic_python_controls_per_mode": 36,
+  "sealed_candidate_controls": [
+    {
+      "name": "normal-classification",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.RHRC.integration.documentation_combined.merge_all_scope",
+        "--check-classification"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "optimized-source",
+      "command": [
+        "python",
+        "-O",
+        "-B",
+        "-m",
+        "research.RHRC.integration.documentation_combined.merge_all_scope",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "optimized-classification",
+      "command": [
+        "python",
+        "-O",
+        "-B",
+        "-m",
+        "research.RHRC.integration.documentation_combined.merge_all_scope",
+        "--check-classification"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "normal-repair-controls",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "research.RHRC.integration.documentation_combined.test_step4_repair_scope"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "normal-canonical-activation-controls",
+      "command": [
+        "python",
+        "-B",
+        "verification/step4-pr333/r3-integration-20261210/test_supplemental_execution.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "normal-activation",
+      "command": [
+        "python",
+        "-B",
+        "verification/step4-pr333/r3-integration-20261210/supplemental_execution.py",
+        "matrix",
+        "--repo",
+        "/workspace/library-files/zeta23-repair-runtime-20261214/zeta-23-lean",
+        "--head",
+        "8816934265959e3b5aef121e498531fe8936b365",
+        "--previous-head",
+        "13e4207ddcead55a5bea264cd971a5e405fe0738",
+        "--out",
+        "/workspace/scratch/5f3363e529c8/audit/compact-energy-seal/verification/normal-activation.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "optimized-repair-controls",
+      "command": [
+        "python",
+        "-O",
+        "-B",
+        "-m",
+        "unittest",
+        "research.RHRC.integration.documentation_combined.test_step4_repair_scope"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "optimized-canonical-activation-controls",
+      "command": [
+        "python",
+        "-O",
+        "-B",
+        "verification/step4-pr333/r3-integration-20261210/test_supplemental_execution.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "optimized-activation",
+      "command": [
+        "python",
+        "-O",
+        "-B",
+        "verification/step4-pr333/r3-integration-20261210/supplemental_execution.py",
+        "matrix",
+        "--repo",
+        "/workspace/library-files/zeta23-repair-runtime-20261214/zeta-23-lean",
+        "--head",
+        "8816934265959e3b5aef121e498531fe8936b365",
+        "--previous-head",
+        "13e4207ddcead55a5bea264cd971a5e405fe0738",
+        "--out",
+        "/workspace/scratch/5f3363e529c8/audit/compact-energy-seal/verification/optimized-activation.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "candidate_classification": {
+    "classification": "PASS",
+    "schema": "RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1",
+    "terminal_claim": "RH_OPEN",
+    "tracked_paths": 8881
+  },
+  "supplemental_selected_scopes": 59,
+  "supplemental_registered_roots": 174,
+  "scalar_development_publication": {
+    "head": "74712b950a14f3db065fe071b1d289d970966a5c",
+    "tree": "6d547aafd3645649612c456b0ac458735bba43ae",
+    "parent": "223223102ad647c4cf0034931b85f39ace1d6529",
+    "changed_paths": [
+      "verification/step4-pr340-development/PR340ScalarDualExpected.lean.in",
+      "verification/step4-pr340-development/PR340_RESEARCH_ROOTS.json",
+      "verification/step4-pr340-development/README.md",
+      "verification/step4-pr340-development/compile.py"
+    ],
+    "remote_contents_match_reviewed_payload": true,
+    "original_research_bindings_unchanged": true,
+    "full_qualification": false
+  },
+  "scalar_development_run": 49204177871,
+  "scalar_development_job": 151368440514,
+  "scalar_fixture_sha256": "741b2cbe41d7e70155211d4cb4e8c6097896845657eab5203566c840bd7aa7be",
+  "scalar_catalog_sha256": "2599ce8564a3713efc16a50b7337cb64e1610bbb0332eaebfb3c81678da8440f",
+  "composition_preview_controls_per_mode": 55,
+  "native_development_controls_per_mode": 4,
+  "hosted_focused_status_at_snapshot": {
+    "family003": "queued",
+    "native": "queued"
+  },
+  "full_qualification": false,
+  "proof_acceptance": false,
+  "canonical_admission": false,
+  "scientific_holds": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "independent_step4_supply": "OPEN"
+  }
+}

@@ -1,5 +1,25 @@
 # Zeta23 repair campaign handover — 14 December 2026
 
+## Latest implemented follow-up
+
+Read [FOLLOWUP_20261214.md](FOLLOWUP_20261214.md) and its evidence bundle before
+continuing. The Family003 V8 source repair is sealed at
+`8816934265959e3b5aef121e498531fe8936b365` on the isolated development branch;
+PR333 itself remains at `13e4207d`. The ScalarDual fixture correction is published
+at `74712b950a14f3db065fe071b1d289d970966a5c` on the native development branch,
+and in the composition preview. Both focused hosted jobs are queued at the
+recorded snapshot. Local normal/-O controls and the narrow Lean probe pass.
+The original Rust descent path now also passes locally (Rust 1.85.1), with 53
+acceptances and 53 altered-target rejections. Full hosted qualification is pending.
+
+The preview remains unconfigured and unsealed. The installed 24-file manifest
+hash is `7571a6cf89cac6c4b7733ba6c4c421c931f01b18ffc60f135cf9a793fc6f956e`.
+The hourly continuation is paused; no scheduled run was recorded. Refresh heads
+and jobs before acting. The preserved initial snapshot below supplies the
+broader integration contracts, not updated live compiler status.
+
+## Preserved initial campaign snapshot
+
 ## Status and exact identities
 
 **The repaired PR333 candidate is published; its fresh CI remains pending. Neither PR is declared merge-ready.** Snapshot: **14 December 2026, 02:36 CET (01:36 UTC)**. Refresh live run and automation states before continuing.
