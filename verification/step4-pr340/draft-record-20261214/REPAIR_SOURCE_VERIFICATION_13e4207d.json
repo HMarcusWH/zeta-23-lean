@@ -1,0 +1,156 @@
+{
+  "schema": "REPAIR_SOURCE_VERIFICATION_RECORD_V1",
+  "head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+  "tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09",
+  "source_policy_sha256": "5a80a2146ed0c02c146d308ebbdd90bf0ec583af55e9362d561bea0f1dbf5d61",
+  "scope": "LOCAL_SOURCE_AND_PYTHON_CONTROLS_ONLY",
+  "proof_acceptance": false,
+  "canonical_admission": false,
+  "hosted_qualification_complete": false,
+  "merged": false,
+  "modes": {
+    "normal": {
+      "exit_codes": {
+        "source": 0,
+        "classification": 0,
+        "activation": 0,
+        "graph": 0,
+        "analytic": 0,
+        "repair-controls": 0,
+        "canonical-activation-controls": 0
+      },
+      "source_status": "PASS_SOURCE_SCOPE_ONLY",
+      "source_head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+      "source_tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09",
+      "source_policy_sha256": "5a80a2146ed0c02c146d308ebbdd90bf0ec583af55e9362d561bea0f1dbf5d61",
+      "classification": {
+        "classification": "PASS",
+        "schema": "RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1",
+        "terminal_claim": "RH_OPEN",
+        "tracked_paths": 8879
+      },
+      "supplemental_scope_count": 59,
+      "supplemental_activation": {
+        "campaign": "r2-r3-successor",
+        "head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+        "marker": "verification/step4-pr333/r3-integration-20261210/ROUND3_ACTIVE_SCOPES.json",
+        "marker_sha256": "e7ca78e550ef8c35ccaae7229bb2828ec921faf22888675388611c78a12569fd",
+        "reviewed_predecessor": "556437e304d83ee9f7654d510614ab55309ece38",
+        "tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09"
+      },
+      "tests": {
+        "graph": {
+          "tests": 12,
+          "log_sha256": "1e56d4a82a95e20708b5562efba64112ed1eff20782a4aad077508a369ab2380",
+          "exit_code": 0
+        },
+        "analytic": {
+          "tests": 34,
+          "log_sha256": "909fb3580afd896cdeebd97011dd1a206b7eaad8e978288d66c9fa5cc4ef2156",
+          "exit_code": 0
+        },
+        "repair-controls": {
+          "tests": 9,
+          "log_sha256": "d9d734ee1c2de67b748aeef1c4126433aa438ad8375ca953916f12b1df11414d",
+          "exit_code": 0
+        },
+        "canonical-activation-controls": {
+          "tests": 13,
+          "log_sha256": "1b85e0de0be6d9132ff79c1227090b8e6f8c6fe074c7c7bd2f0b55778dd36e9d",
+          "exit_code": 0
+        }
+      },
+      "control_count": 68
+    },
+    "optimized": {
+      "exit_codes": {
+        "source": 0,
+        "classification": 0,
+        "activation": 0,
+        "graph": 0,
+        "analytic": 0,
+        "repair-controls": 0,
+        "canonical-activation-controls": 0
+      },
+      "source_status": "PASS_SOURCE_SCOPE_ONLY",
+      "source_head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+      "source_tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09",
+      "source_policy_sha256": "5a80a2146ed0c02c146d308ebbdd90bf0ec583af55e9362d561bea0f1dbf5d61",
+      "classification": {
+        "classification": "PASS",
+        "schema": "RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1",
+        "terminal_claim": "RH_OPEN",
+        "tracked_paths": 8879
+      },
+      "supplemental_scope_count": 59,
+      "supplemental_activation": {
+        "campaign": "r2-r3-successor",
+        "head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+        "marker": "verification/step4-pr333/r3-integration-20261210/ROUND3_ACTIVE_SCOPES.json",
+        "marker_sha256": "e7ca78e550ef8c35ccaae7229bb2828ec921faf22888675388611c78a12569fd",
+        "reviewed_predecessor": "556437e304d83ee9f7654d510614ab55309ece38",
+        "tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09"
+      },
+      "tests": {
+        "graph": {
+          "tests": 12,
+          "log_sha256": "f4d3ac6800b863502d43d93d11c3082f5da393146c12a3280bf5f03bb5f1b956",
+          "exit_code": 0
+        },
+        "analytic": {
+          "tests": 34,
+          "log_sha256": "040fe885297f464bcd4efc2b194a387bc40d0188260cea44c90f0bea52002fb5",
+          "exit_code": 0
+        },
+        "repair-controls": {
+          "tests": 9,
+          "log_sha256": "d9d734ee1c2de67b748aeef1c4126433aa438ad8375ca953916f12b1df11414d",
+          "exit_code": 0
+        },
+        "canonical-activation-controls": {
+          "tests": 13,
+          "log_sha256": "ae2d29e32a41cd942b6138a57a6842d5187b6a3ae1e7719465ccadacbca72198",
+          "exit_code": 0
+        }
+      },
+      "control_count": 68
+    }
+  },
+  "cusp_height_development_probe": {
+    "schema": "FAMILY003_CUSP_HEIGHT_DEVELOPMENT_PROBE_V1",
+    "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lean_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "evidence_kind": "DEVELOPMENT_REPAIR_PROBE_ONLY",
+    "full_source_compilation": false,
+    "proof_acceptance": false,
+    "cases": {
+      "original": {
+        "exit_code": 1,
+        "seconds": 181.89,
+        "command": [
+          "/workspace/library-files/zeta23-repair-runtime-20261214/lean-4.35.0-linux/bin/lean",
+          "--root=/workspace/scratch/5f3363e529c8/audit/family003-cuspheight",
+          "-o",
+          "/workspace/scratch/5f3363e529c8/audit/family003-cuspheight/CoordinateProjection.original.olean",
+          "/workspace/scratch/5f3363e529c8/audit/family003-cuspheight/CoordinateProjection.original.lean"
+        ],
+        "source_sha256": "d435b1139afe433038c15d8f74bbb5693bb38ee072e32ddb1e90ed2fe050dd4a",
+        "log_sha256": "c701321789b4cf63a27d83715e55890174a5770b8a2e05e80fc5b469a2c85087"
+      },
+      "repaired": {
+        "exit_code": 0,
+        "seconds": 87.889,
+        "command": [
+          "/workspace/library-files/zeta23-repair-runtime-20261214/lean-4.35.0-linux/bin/lean",
+          "--root=/workspace/scratch/5f3363e529c8/audit/family003-cuspheight",
+          "-o",
+          "/workspace/scratch/5f3363e529c8/audit/family003-cuspheight/CoordinateProjection.repaired.olean",
+          "/workspace/scratch/5f3363e529c8/audit/family003-cuspheight/CoordinateProjection.repaired.lean"
+        ],
+        "source_sha256": "6db79b5581060aae01adbcb88a41179d7caf8f1e8383397486ff59a91b9c6a6b",
+        "log_sha256": "a8c6d4210704f708e856b9382c02a9d97eff60392a44f4d269014fc69f50389d"
+      }
+    }
+  }
+}
