@@ -1,0 +1,124 @@
+module
+
+public import Zeta23.Step4Compression.Native.ReciprocalBlocks
+
+/-!
+Literal expected statements proposed from PR340 commit
+22f55b2e145b5b2c665d023a842163ef700ed67e. Review and compile these
+fixtures before source sealing. Qualification must never regenerate them.
+The Hilbert section parameters are explicitly quantified; full_residual
+uses only its normed additive group parameter.
+-/
+
+@[expose] public section
+
+noncomputable section
+open Filter
+open scoped Topology
+open ReciprocalBlocks
+
+namespace PR340ReciprocalBlocksExpected
+
+def E_energy_add : Prop :=
+  ∀ (g : ℕ → ℂ) (n k : ℕ),
+    energy g (n + k) = energy g n + block g n k
+
+def E_energy_mono : Prop :=
+  ∀ (g : ℕ → ℂ),
+    Monotone (energy g)
+
+def E_energy_pos : Prop :=
+  ∀ {g : ℕ → ℂ} (hg : g 0 ≠ 0) {n : ℕ} (hn : 1 ≤ n),
+    0 < energy g n
+
+def E_block_iff : Prop :=
+  ∀ (g : ℕ → ℂ) (n k : ℕ),
+    block g n k ≤ energy g n ↔ energy g (n + k) ≤ 2 * energy g n
+
+def E_plateau_cost : Prop :=
+  ∀ {C : ℕ → ℝ} (mono : Monotone C)
+    {q a b D : ℝ} {d N : ℕ} (hq : 1 < q) (ha : 0 < a) (hD : 0 ≤ D)
+    (bounds : ∀ n ≥ N, a * (n : ℝ)^d * q^n ≤ C n ∧ C n ≤ b * (n : ℝ)^d * q^n)
+    {n k : ℕ} (hn : 1 ≤ n) (hk : N ≤ k) (pass : C (n + k) ≤ D * C n),
+    a * q ^ (k - N) ≤ D * b
+
+def E_no_plateaus_of_poleGrowth : Prop :=
+  ∀ {C : ℕ → ℝ} {D : ℝ}
+    (mono : Monotone C) (hD : 0 ≤ D) (growth : PoleGrowth C),
+    ¬ Plateaus C D
+
+def E_plateaus_iff_all_blocks : Prop :=
+  ∀ (g : ℕ → ℂ),
+    Plateaus (energy g) 2 ↔ ∀ k ≥ 1, ∃ n ≥ 1, block g n k ≤ energy g n
+
+def E_no_interior_zero : Prop :=
+  ∀ (F : ℂ → ℂ) (g : ℕ → ℂ)
+    (obstruction : (∃ z, ‖z‖ < 1 ∧ F z = 0) → PoleGrowth (energy g))
+    (passes : Plateaus (energy g) 2),
+    ∀ z, ‖z‖ < 1 → F z ≠ 0
+
+def E_failed_chain : Prop :=
+  ∀ {C : ℕ → ℝ} {D : ℝ} (hD : 0 < D) (s k : ℕ)
+    (m : ℕ) (fail : ∀ i ≤ m, D * C (s + i * k) < C (s + (i + 1) * k)),
+    D ^ (m + 1) * C s < C (s + (m + 1) * k)
+
+def E_grid_step : Prop :=
+  ∀ {C : ℕ → ℝ} {D : ℝ} (hD : 0 < D) {s k m : ℕ} (hm : 1 ≤ m)
+    (bound : C (s + m * k) ≤ D ^ m * C s),
+    ∃ i < m, C (s + (i + 1) * k) ≤ D * C (s + i * k)
+
+def E_simultaneous_grid : Prop :=
+  ∀ {C : ℕ → ℝ} {D : ℝ} (hD : 0 < D) (mono : Monotone C)
+    {s k m : ℕ} (hm : 1 ≤ m) (bound : C (s + m * k) ≤ D ^ m * C s),
+    ∃ j, 1 ≤ j ∧ j ≤ m ∧ ∀ l ≤ k,
+      s ≤ s + j * k - l ∧ C (s + j * k) ≤ D * C (s + j * k - l)
+
+def E_finite_blocks : Prop :=
+  ∀ {g : ℕ → ℂ}
+    (upper : energy g (1 + 10000000 * 300000000000000000000000) ≤
+      (2 : ℝ) ^ 10000000 * energy g 1),
+    ∃ j, 1 ≤ j ∧ j ≤ 10000000 ∧ ∀ k ≤ 300000000000000000000000,
+      ∃ n ≥ 1, n + k = 1 + j * 300000000000000000000000 ∧
+        block g n k ≤ energy g n
+
+def E_small_base : Prop :=
+  ∀ {D : ℝ} (hD : 1 < D) (k : ℕ),
+    ∃ q : ℝ, 1 < q ∧ q ^ k < D
+
+def E_late_plateau : Prop :=
+  ∀ {C : ℕ → ℝ} {D : ℝ}
+    (hD : 1 < D) (pos : ∀ n ≥ 1, 0 < C n) (slow : Subexponential C)
+    (k start : ℕ),
+    ∃ n ≥ start, 1 ≤ n ∧ C (n + k) ≤ D * C n
+
+def E_block_criterion : Prop :=
+  ∀ (F : ℂ → ℂ) (g : ℕ → ℂ) (hg : g 0 ≠ 0)
+    (obstruction : (∃ z, ‖z‖ < 1 ∧ F z = 0) → PoleGrowth (energy g))
+    (cauchy : (∀ z, ‖z‖ < 1 → F z ≠ 0) → Subexponential (energy g)),
+    (∀ z, ‖z‖ < 1 → F z ≠ 0) ↔
+      ∀ k ≥ 1, ∃ n ≥ 1, block g n k ≤ energy g n
+
+def E_log_two_bounds : Prop :=
+  68 / 100 ≤ Real.log 2 ∧ Real.log 2 ≤ 7 / 10
+
+def E_energy_log_to_power : Prop :=
+  ∀ {x y : ℝ} (hx : 0 < x) (hy : 0 < y) {m : ℕ}
+    (h : Real.log y ≤ (m : ℝ) * Real.log 2 + Real.log x),
+    y ≤ 2 ^ m * x
+
+def E_numerical_bound : Prop :=
+  20 * (endpoint : ℝ) / (3000000000000 : ℝ)^2 + 2 +
+      2 * (23 + 15 * Real.log (2 * endpoint)) * Real.log (576 * Real.sqrt endpoint)
+      ≤ 6770000
+
+def E_finite_from_log_bound : Prop :=
+  ∀ {g : ℕ → ℂ}
+    (initial : 1 / 4 < energy g 1)
+    (upper : Real.log (energy g endpoint) ≤
+      20 * (endpoint : ℝ) / (3000000000000 : ℝ)^2 + 2 +
+        2 * (23 + 15 * Real.log (2 * endpoint)) * Real.log (576 * Real.sqrt endpoint)),
+    ∃ j, 1 ≤ j ∧ j ≤ 10000000 ∧ ∀ k ≤ 300000000000000000000000,
+      ∃ n ≥ 1, n + k = 1 + j * 300000000000000000000000 ∧
+        block g n k ≤ energy g n
+
+end PR340ReciprocalBlocksExpected

@@ -1,0 +1,66 @@
+name: PR340 native development compilation
+
+on:
+  push:
+    branches:
+      - ops/pr340-native-development-20261214
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr340-native-development-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+
+jobs:
+  development:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/ops/pr340-native-development-20261214'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Fetch and authenticate the original research source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --no-recurse-submodules origin 22f55b2e145b5b2c665d023a842163ef700ed67e
+          python3 -B verification/step4-pr340-development/compile.py prepare \
+            --repo . --stage "$RUNNER_TEMP/pr340-stage" --out "$RUNNER_TEMP/pr340-development"
+      - name: Authenticate the pinned native runtime
+        uses: ./.github/actions/step4-runtime
+        with:
+          epoch: host
+          runtime: ${{ runner.temp }}/pr340-runtime
+          evidence: ${{ runner.temp }}/pr340-runtime-evidence
+      - name: Compile original modules and all 49 exact-type and axiom consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B verification/step4-pr340-development/compile.py compile \
+            --repo . --stage "$RUNNER_TEMP/pr340-stage" --out "$RUNNER_TEMP/pr340-development" \
+            --runtime-receipt "$RUNNER_TEMP/pr340-runtime-evidence/authentication/runtime-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pr340-native-development-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pr340-development/*.json
+            ${{ runner.temp }}/pr340-development/*.log
+            ${{ runner.temp }}/pr340-runtime-evidence
+            ${{ runner.temp }}/pr340-stage/PR340*Consumers.lean
+            ${{ runner.temp }}/pr340-stage/Control_*.lean
+          if-no-files-found: warn
+          retention-days: 14
