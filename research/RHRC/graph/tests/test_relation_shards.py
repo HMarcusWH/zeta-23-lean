@@ -89,6 +89,96 @@ class RelationShardLayoutTests(unittest.TestCase):
 
 
 class GraphPipelineTests(unittest.TestCase):
+    def test_record_producer_reports_compiler_boundary_modules(self):
+        # Exercise the complete report producer with two registered roots.  A
+        # helper-only inventory test cannot catch a broken summary reference.
+        claims = [{"id": name, "status": "PROVED_UNCONDITIONAL"} for name in ("A", "B")]
+        bindings = [{"id": name, "theorem": "Zeta23." + name, "source": "Zeta23.lean"}
+                    for name in ("A", "B")]
+        configs = {
+            build.CLAIM_REGISTRY: {"claims": claims},
+            build.ROUTE_REGISTRY: {"routes": []},
+            build.PROMOTED_BINDINGS: {"bindings": []},
+            build.REGISTERED_BINDINGS: {"bindings": bindings},
+            build.SEMANTIC_CLOSURE_CONFIG: {
+                "schema_version": "RHKG-final-semantic-closure-config-1.0",
+                "terminal_claim": "RH_OPEN", "graph_theorem_promotion": False,
+                "standalone_module_roles": {},
+            },
+            build.DEPENDENCY_FARMING_COHORTS: {
+                "schema_version": "RHKG-phase2c-farming-cohorts-0.5",
+                "explicit_cohorts": [{"id": "PAIR", "claim_ids": ["A", "B"]}],
+            },
+            build.DEPENDENCY_QUOTIENT_CONFIG: {
+                "schema_version": "RHKG-phase2d-kernel-quotient-config-0.6",
+                "terminal_claim": "RH_OPEN", "graph_theorem_promotion": False,
+                "target_cohort_id": "PAIR",
+                "members": [{"label": name, "claim_id": name} for name in ("A", "B")],
+                "semantics": {
+                    "root_inclusion": False, "external_dependencies_in_atoms": False,
+                    "edge_direction": "source declaration -> compiler-reported used constant",
+                },
+                "containment_probe": {"subset_claim_id": "A", "superset_claim_id": "B"},
+            },
+        }
+        source = {
+            "id": build.file_id("Zeta23.lean"), "type": "RepositoryFile",
+            "path": "Zeta23.lean", "file_class": "LEAN_SOURCE", "trust_zone": "FORMAL",
+            "source_locator": "Zeta23.lean", "generated_product": False, "git_blob": None,
+        }
+        modules = [{
+            "id": build.module_id("Zeta23"), "type": "LeanModule", "module": "Zeta23",
+            "repository_scope": "LOCAL", "path": "Zeta23.lean",
+            "file_id": source["id"], "trust_zone": source["trust_zone"],
+        }, {
+            "id": build.module_id("Mathlib.Imported"), "type": "LeanModule",
+            "module": "Mathlib.Imported", "repository_scope": "EXTERNAL",
+            "authority_role": "EXPLICIT_EXTERNAL_IMPORT_TARGET",
+        }]
+        external_modules = ["Mathlib.HiddenB", "Mathlib.Imported", "Mathlib.HiddenA", "Mathlib.HiddenB"]
+        receipt = [{
+            "declaration": "External." + str(i), "module": module,
+            "repository_scope": "EXTERNAL", "graph_role": "EXTERNAL_BOUNDARY",
+            "declaration_kind": "THEOREM", "private_or_internal": False, "dependencies": [],
+        } for i, module in enumerate(external_modules)]
+        receipt.extend({
+            "declaration": binding["theorem"], "module": "Zeta23", "repository_scope": "LOCAL",
+            "graph_role": "REGISTERED_CLAIM_ROOT", "declaration_kind": "THEOREM",
+            "private_or_internal": False,
+            "dependencies": [{"constant": "External." + str(i), "used_in_type": True,
+                              "used_in_value": False, "used_in_structure": False}
+                             for i in range(len(external_modules))],
+        } for binding in bindings)
+        receipt[-1]["dependencies"].append({
+            "constant": "Zeta23.A", "used_in_type": True,
+            "used_in_value": False, "used_in_structure": False,
+        })
+        inventory = ({"Zeta23.lean": source}, {"Zeta23": "Zeta23.lean"}, modules,
+                     {"Zeta23": ["Mathlib.Imported"]}, {"Mathlib.Imported"}, [])
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, data in configs.items():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(build, "REPO", root), patch.object(
+                build, "load_compiler_dependency_receipt", return_value=receipt
+            ):
+                records = build.build_records([source], inventory)
+                self.assertEqual(build.build_records([source], inventory), records)
+        report = records["unresolved"]
+        self.assertEqual(report["compiler_external_boundary_modules"],
+                         ["Mathlib.HiddenA", "Mathlib.HiddenB", "Mathlib.Imported"])
+        self.assertEqual(report["external_import_targets"], ["Mathlib.Imported"])
+        self.assertEqual(report["claim_firewall"], "RH_OPEN")
+        self.assertEqual(len(modules), 2)
+        produced = {row["module"]: row for row in records["lean_modules"]}
+        self.assertEqual(produced["Mathlib.Imported"]["authority_role"],
+                         "EXPLICIT_EXTERNAL_IMPORT_TARGET")
+        self.assertEqual(produced["Mathlib.HiddenA"]["authority_role"],
+                         "COMPILER_EXTERNAL_BOUNDARY_MODULE")
+        self.assertEqual(records["coverage"]["external_lean_module_count"], 3)
+
     def test_compiler_boundary_inventory_preserves_explicit_import_authority(self):
         source = [{"module": "Mathlib.Imported", "repository_scope": "EXTERNAL",
                    "authority_role": "EXPLICIT_EXTERNAL_IMPORT_TARGET"}]

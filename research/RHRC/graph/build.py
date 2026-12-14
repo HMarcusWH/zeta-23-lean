@@ -560,6 +560,11 @@ def source_inventory(repo_files: list[dict]):
     return by_path, local_by_module, lean_modules, import_map, external_imports, source_declarations
 
 
+def compiler_boundary_modules(compiler_receipt):
+    return sorted({row["module"] for row in compiler_receipt
+                   if row.get("repository_scope") == "EXTERNAL" and row.get("module")})
+
+
 def module_inventory_with_compiler(lean_modules, compiler_receipt):
     """Use the same module population for production and its input check.
 
@@ -568,9 +573,7 @@ def module_inventory_with_compiler(lean_modules, compiler_receipt):
     """
     modules = list(lean_modules)
     existing = {row["module"] for row in modules}
-    boundary = sorted({row["module"] for row in compiler_receipt
-                       if row.get("repository_scope") == "EXTERNAL" and row.get("module")})
-    for name in boundary:
+    for name in compiler_boundary_modules(compiler_receipt):
         if name not in existing:
             modules.append({
                 "id": module_id(name), "type": "LeanModule", "module": name,
@@ -1058,7 +1061,7 @@ def build_records(repo_files=None, inventory=None) -> dict[str, object]:
             row["path"] for row in repo_files if row["file_class"] == "UNKNOWN_FILE_CLASS"
         ),
         "external_import_targets": sorted(external_imports),
-        "compiler_external_boundary_modules": compiler_external_modules,
+        "compiler_external_boundary_modules": compiler_boundary_modules(compiler_receipt),
         "standalone_or_auxiliary_modules": reachability["standalone_or_auxiliary"],
         "closed_in_final_closure_pass": [
             "all tracked files classified and indexed",

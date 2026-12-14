@@ -63,6 +63,14 @@ commits, trees and source blobs. `replay_successor.py` remains byte-identical;
 `replay_execution.py` contains only the explicit four-source routing addition.
 Historical supplemental and isolated helper checks retain their original code.
 
+Hosted canonical run `49184701670` completed the Lean build and registered
+dependency extraction, then exposed an undefined summary variable in the
+boundary-inventory refactor. The inventory and unresolved report now share
+the same boundary selector. A small two-root test calls the complete report
+producer with its real dependency views; it reproduces the former failure and
+checks deterministic output, explicit-import authority and `RH_OPEN`.
+This regression check does not replace full canonical regeneration.
+
 ## Source authentication
 
 `step4_repair_scope.py` preserves the old Round 3 validator and policy. Its
