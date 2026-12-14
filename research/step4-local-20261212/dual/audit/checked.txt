@@ -1,0 +1,5 @@
+PASS floor(L/log L) = 120 at L = 256 pi
+PASS side/primary amplitude < 10^-8 for all 121 orders
+PASS 58 negative and 63 positive orders
+PASS 119 normalized determinants strictly below -sin(theta)^2/2
+Two synthetic quartets only. No short-data identity or absolute -1 bound tested.

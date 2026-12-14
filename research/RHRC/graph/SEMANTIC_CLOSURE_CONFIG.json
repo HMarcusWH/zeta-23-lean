@@ -1973,7 +1973,10 @@
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.WholeSourceDiscountedCompletion": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.Continuation.WholeSourceNormalization": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
     "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedEndpointTerminal": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
-    "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceTerminal": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+    "Zeta23Arithmetic.Research.Step4Compression.S4.WholeSourceTerminal": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.LocalScale": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ReciprocalBlocks": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ScalarDual": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
   },
   "reachable_module_roles": {
     "Zeta23.CCM.CanonicalCompressedApertureC2": "CONTACT_CALCULUS_FORMAL_SUPPORT",

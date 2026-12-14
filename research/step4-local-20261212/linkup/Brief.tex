@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006458}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{blue}{HTML}{15578D}
+\definecolor{amber}{HTML}{90450E}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Zeta-23 | The Encabulator and Step 4}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} ZETA--23 \quad / \quad STEP 4}
+\fancyhead[R]{\small\sffamily\color{ink} ENCABULATOR \quad / \quad 12 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} PROOF STATUS \quad / \quad RESEARCH NOTE}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\newcommand{\bighead}[1]{\par{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\idx}{\mathcal P}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ds}{\displaystyle}
+\linespread{1.095}\setlength{\parskip}{6.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\bighead{What the Encabulator adds to Step 4}
+\textbf{Research note, 12 December 2026.} The unweighted prime ramp connects two parts of the project. The R11 estimate would control its positive energy. Its signed values recover the constant Fourier mode of the canonical Weil matrix. These connections simplify both routes.
+
+\panel{\textbf{The discrete implication has a paper proof.} With the exact integer deficit $D_N$ and the signed ramp $G$ from the repository, put
+\[
+ E_D(K)=\sum_{N=K}^{\lfloor K^{3/2}\rfloor}\frac{[D_N]_+^2}{N(N+1)},\qquad
+ E_G(K)=\int_K^{K^{3/2}}\frac{[G(x)]_+^2}{x^2}\,dx .
+\]
+Then $E_G(K)\le 2E_D(K)+O(\log^4 K)$. The implication is called \texttt{MissingPrimeDeficitToLiteralGBridge} in Lean. An independent proof that $E_D(K)\le K^\eta$ for arbitrarily large $K$ at each $\eta>0$ remains open.}
+
+\subh{A shorter statement of the open problem}
+Let $\Lambda$ denote the von Mangoldt function. The following test is equivalent to RH. For arbitrarily large integers $N$, prove
+\[
+ \boxed{\quad\sum_{n\le m^4}\frac{\Lambda(n)}{\sqrt n}\log(m^4/n)
+       \le4m^2\quad(N\le m\le\lceil N^{3/2}\rceil,\ m\text{ integral}).\quad}
+\]
+The native version on page 3 uses a single matrix entry at varying apertures. The change to fourth powers controls the error between consecutive samples.
+
+\subh{Finite results}
+Using the verified zeros through $3\cdot 10^{12}$, the argument on page 4 proves the displayed prime inequality for every $m\le10^{13}$. For the study's windows $[a,b]=[2^{2j},2^{3j}]$ and $J_r=\int_a^b [G(x)]_+^r\,dx/x^2$, it also gives
+\[
+ J_1<2^{-j}\quad(1\le j\le72),\qquad
+ J_2<j\quad(1\le j\le54).
+\]
+Either estimate along any unbounded sequence would suffice for the actual ramp. The estimates above end at finite indices.
+
+\subh{Evidence status}
+The sources include \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/pull/19}{Encabulator PR 19} and \href{https://github.com/HMarcusWH/zeta-23-lean/pull/333}{Zeta-23 PR 333}. The proof collection gives the derivations and checks. These results have not been formalized in Lean.
+
+\newpage
+\bighead{The missing discrete implication}
+In the \href{https://github.com/HMarcusWH/zeta-23-lean/blob/d50f2d2131e7ea8579773dffb3b2b1ada46a4101/Zeta23/OPICARound6/PrimeDeficit/Source.lean}{pinned R11 source}, put $U=2^{\lfloor\log_2N\rfloor}$ and $z=U^{2/3}$, with $\gamma_E$ Euler's constant. The notation $\{v\}$ means the fractional part. The literal sources are
+\[
+\begin{aligned}
+ D_N&=\gamma_E N-\sum_{p\le z}\log p\,\frac{p+1}{2p}
+       -\sum_{z<p\le N}\log p\,(1-\{N/p\}),\\
+ G(x)&=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma_E)x .
+\end{aligned}
+\]
+The sum over $p$ runs over primes. By $\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor=\log(N!)$,
+\[
+\begin{aligned}
+ G(N)&=D_N+A_N-Q_N+S_N,\\
+ A_N&=\sum_{p\le z}\log p\,(\{N/p\}-(p-1)/(2p)),\\
+ Q_N&=\sum_{p^k\le N,\ k\ge2}\log p\,(1-\{N/p^k\})\ge0,\\
+ S_N&=\log(N!)-N\log N+N=O(\log(2N)).
+\end{aligned}
+\]
+
+\subh{Why the cutoff works}
+On $U\le N<2U$ the small-prime sawtooths have mean zero over their exact periods. Expand them in frequencies $h/p$, $1\le h<p$. Their total squared coefficient mass is at most $z\log^2(2z)$ by Parseval. The reduced fractions are distinct modulo one and separated by $z^{-2}$.
+
+The diagonal of their Gram matrix is $U$. A geometric sum bounds each off-diagonal entry in absolute value by the reciprocal of twice the circular distance. Summing by distance on both sides gives absolute row sums $O(U+z^2\log(2z))$. The inequality $2|ab|\le |a|^2+|b|^2$ now gives
+\[
+ \sum_{U\le N<2U}|A_N|^2\ll (U+z^2\log(2z))z\log^2(2z)
+ \ll U^2\log^3(2U).
+\]
+The last step uses exactly $z^3=U^2$.
+
+\subh{Transferring the actual window}
+On a unit cell $G$ varies by $O(\log^2(2N))$ from its finite formula. Therefore $[G(x)]_+\le[D_N]_++|A_N|+O(\log^2(2N))$. Square, use $\int_N^{N+1}x^{-2}dx=1/(N(N+1))$, and sum over the $O(\log K)$ dyadic blocks. Including the whole last cell bounds even a partial final interval. This gives the page 1 inequality. Apply the premise with $\eta/2$, absorb the logarithms for large $K$, and take the witness $Y=K$.
+
+\subh{A normalization detail}
+The quadratic integral is exactly the one in the source. The \href{https://github.com/HMarcusWH/zeta-23-lean/blob/d50f2d2131e7ea8579773dffb3b2b1ada46a4101/Zeta23/OPICATerminal/Analytic/GeneralPositiveEnergyWindow.lean}{general Lean density} is $[f(x)]_+^p x^{-1-p/2}$. The Encabulator's first moment requires $p=1$ with $f(x)=G(x)/\sqrt x$. Setting $f=G$ at that exponent would change the integral.
+
+\newpage
+\bighead{From a ramp to one matrix entry}
+Let $H_{00}(L)$ be the constant-frequency entry of the full physical Weil form on $[0,L]$, including its pole terms. Write $w=\rho-1/2$ for the centered zeros counted with multiplicity. On the canonical spectral identity,
+\[
+ B(L)=\tfrac12 L H_{00}(L)
+ =\sum_w\frac{e^{wL}-1}{w^2}.
+\]
+This is the function $\Psi$ in \href{https://arxiv.org/pdf/2206.03682\#page=1}{Suzuki, Theorem 1.1}. For the signed ramp set
+\[
+ U(L)=e^{-L/2}\left(G(e^L)-\log(2\pi)
+ +\sum_{l\ge1}\frac{e^{-2lL}}{2l(2l+1)}\right).
+\]
+Absolute summability and reflection of the zero expansion yield
+\[
+ B(L)=-U(L)+U(0)+\tfrac14\int_0^L(L-u)U(u)\,du .
+\]
+At $L=49/4$ the value $H_{00}=0.008922717816752155\ldots$ lies in an interval of width $10^{-68}$ inside the archived box. The calculation uses 18,855 prime powers.
+
+\panel{\textbf{Native version of the target.} For every $\eta>0$, find arbitrarily large integers $N$ with
+\[
+ \sum_{m=N}^{\lceil N^{3/2}\rceil}
+     \frac{[-B(4\log m)]_+^2}{m}\le N^\eta.
+\]
+Only the middle entry is needed at each aperture. The separate nine-mode enclosure concerns one aperture.}
+
+\subh{Why fourth powers suffice}
+Let $P(t)=\sum_{n\le e^t}\Lambda(n)(t-\log n)/\sqrt n$. The exact expression for $B(t)$ is $4e^{t/2}-P(t)-4-kt+R(t)$, where $k=(\gamma_E+\log(8\pi))/2+\pi/4$ and $0\le R(t)<1$. Under RH the zero series makes $B$ nonnegative, giving the prime inequality.
+
+Conversely, $P$ is convex. On consecutive log samples spaced by $4\log(1+1/m)$ the chord error of $4e^{t/2}$ is at most 8. Thus the sampled bound controls the continuous negative energy with only a polynomial loss in $\log N$. If any zero lies off the line, the positive averaging proof in \emph{Cofinal} forces that energy to grow as a positive power on every sufficiently late power window. This proves the converse, even with arbitrarily sparse successful windows.
+
+\subh{What the sparse windows detect}
+For $\Theta=\sup_\rho\re\rho$, the companion proof gives
+\[
+ \lim_{j\to\infty}\frac{\log J_1}{\log a}=\Theta-1,\qquad
+ \lim_{j\to\infty}\frac{\log J_2}{\log b}=2\Theta-1.
+\]
+The lower and upper endpoints play different roles. Neither formula requires an attained rightmost zero.
+
+\newpage
+\bighead{What the finite bounds buy}
+Take $H=3\cdot10^{12}$ from \href{https://arxiv.org/pdf/2004.09765\#page=2}{Platt--Trudgian, Theorem 1}. The logarithmic derivative of xi gives $\sum_{|\im\rho|>H}|\im\rho|^{-2}<9\cdot10^{-12}$. Let $V$ be the sum of 24 independent uniform variables on $[-h,h]$, $h=5/(2H)$. Each high zero has
+\[
+ |\mathbb E e^{(\rho-1/2)V}|\le4^{-24}.
+\]
+For one factor this follows from $|\sin y|/y<.245$ for $y\ge2.5$ and the tiny real displacement on $[-h,h]$.
+
+\subh{A bound on the original ramp}
+Weight the shifts by $e^{-V/2}/\mathbb E e^{V/2}$. The shifted argument $xe^V$ now has mean $x$. Convexity of $G(x)+x\log x$ bounds $G$ by the shifted mean plus a term at most $xe^{12h}\,24h^2/6$. The low zeros have total coefficient mass below $.047$. The remaining high tail and the convexity cost together give
+\[
+ [G(x)]_+\le 1.84+.047\sqrt x+2.9\cdot10^{-24}x.
+\]
+Integrating proves the page 1 window bounds. Applying the same smoothing directly to $P(t)$ gives the prime inequality through $m=10^{13}$. The final linear term above explains why this calculation stops.
+
+\subh{Further results in the proof collection}
+\textbf{Sharp R11 scale.} Using a \href{https://bibliotekanauki.pl/articles/1390756.pdf\#page=1}{short-interval theorem of Zaccagnini} for the small primes and an \href{https://arxiv.org/abs/2002.11068}{estimate for the prime counting function} for squares gives a finite total squared error between $D_{\lfloor x\rfloor}$ and $G(x)+(2+\zeta(1/2))\sqrt x$ with measure $dx/x^2$. Under RH, $E_D(K)/\log K$ tends to a constant in $(.145,.147)$. Otherwise it tends to infinity. The simpler implication on page 2 needs neither estimate.
+
+\textbf{Two corners.} On the supplied symmetric matrix box the sign-adjusted inverse stays entrywise positive. Two extremal matrices recover the earlier bounds obtained by 256 sign cases. The proof checks a special hypothesis on this input.
+
+\textbf{Signed comb.} At its original phase the gap polynomial damps the possible off-axis contribution. Rotating the 116-byte seed and raising it to successive powers restores a test. Its phase energy still needs an independent upper for arbitrarily large powers.
+
+\textbf{Weighted route.} The progression and quadratic twist leave a split-prime discrepancy after the unweighted ramp is removed. An independent bound on that discrepancy is still required for the selected S1 and S2 families.
+\end{document}

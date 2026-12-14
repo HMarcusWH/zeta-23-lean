@@ -1,0 +1,3 @@
+peak accepted 1, rejected 7
+phase accepted 1, rejected 7
+e upper 31967/11760 squared threshold 24318063/46240000 > 324/625

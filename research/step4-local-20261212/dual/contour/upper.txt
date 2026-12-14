@@ -1,0 +1,15 @@
+All five independent C intervals contained at 49/4.
+L  K  probes  nonnegative-frequency-nodes  worst-j  upper-on-minus-u/L  max-cells-for-1  max-variables-per-trial
+16 5 4 1193 0 3661417/10000000 486 2430
+25 7 5 956 0 1888723/10000000 188 1504
+36 10 6 735 0 629773/5000000 88 1144
+49 12 7 875 0 14997/156250 80 1280
+64 15 8 1020 0 157037/2000000 62 1302
+100 21 10 1275 0 299247/5000000 52 1612
+144 28 12 1377 0 3857/78125 47 2021
+256 46 16 2935 0 184807/5000000 38 2850
+400 66 20 4585 0 151513/5000000 37 4144
+9 exact simplex maxima, 27 admissions, 27 changed goals rejected.
+Proof concatenation SHA256 cd1d51477719dc9bbcc3b1e0eaefcc8c83d3b5bddd01a4817573e7a7219de4c2
+Total square probes 88
+Total nonnegative-frequency nodes on squares 14951

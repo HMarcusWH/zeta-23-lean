@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006458}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{blue}{HTML}{15578D}
+\definecolor{amber}{HTML}{90450E}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Zeta-23 | Local comparison and spectral tests}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} ZETA--23 \quad / \quad STEP 4}
+\fancyhead[R]{\small\sffamily\color{ink} RESEARCH \quad / \quad 12 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} PROOF STATUS \quad / \quad RESEARCH NOTE}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\newcommand{\bighead}[1]{\par{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\idx}{\mathcal P}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ds}{\displaystyle}
+\linespread{1.095}\setlength{\parskip}{6.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\bighead{A shorter arithmetic comparison}
+\textbf{The arithmetic argument can be shortened on paper.} It keeps the original geometric construction, selects fewer translated families and needs one final comparison at one selected prime. Its new proof has not been compiled in Lean. The second goal, an upper bound from the native spectral form alone, remains open.
+
+\subh{The arithmetic result}
+Fix $18480\mid Q$, a prime $d\equiv Q/2-1\pmod Q$ and $0<\epsilon<1/100$. For the exact centered inert-prime error $E_Q$ in \href{https://github.com/HMarcusWH/zeta-23-lean/blob/d50f2d2131e7ea8579773dffb3b2b1ada46a4101/Zeta23Arithmetic/New/Endgame/PrimeError.lean}{PrimeError.lean}, the comparison gives
+\[
+ \boxed{E_Q(x)\le(7+o(1))\,\varphi(Q)\,x^{-1/2+4\epsilon}.}
+\]
+The lower inputs include two orbital bounds, physical column estimates, period identities, Galois attachment, crystalline comparison and simultaneous twist selection. The proof uses no prior principal upper or final zero theorem. The retained inputs are substantial.
+
+\panel{\textbf{The direct link to the Encabulator.} Write $G$ for its unweighted signed prime ramp, $B$ for the pole-inclusive constant Weil mode, $T=\log X$, and $I^+=[T-\frac52\log T,T+\frac12\log T]$. For every fixed Green order $j\ge1$ the original signed quotient satisfies
+\[
+ \mathrm{longStandard}(j,X)\ll_j T+\min\left\{
+ \int_{I^+}[e^{-v/2}G(e^v)]_+\,dv,\
+ \int_{I^+}[-B(v)]_+\,dv\right\}.
+\]
+This comparison is independent of the geometric argument. Using the arithmetic result afterwards gives $O_j(\log X)$ for every fixed order.}
+
+\subh{What can be proved without that construction}
+A fixed positive average gives one successful fourth-power test in every sufficiently late block $[N,\lceil N(8\log N)^{1/4}\rceil]$. Controlling all failures on the same block is the unresolved part. For a different test, a single two-vector Gram matrix has a positive lower bound at unbounded distances for every $20\le q\le2.4\cdot10^{12}$. Page 4 gives the exact criterion for extending this to arbitrarily large fixed $q$.
+
+\subh{Reading the evidence}
+The companion proof collection gives the derivations and separates the fallback comparison from the new one. The finite verification scripts accompany these notes.
+\newpage
+
+\bighead{Fewer translates, one final place}
+\subh{1. Stop when the completion is affordable}
+Write $D$ and $C$ for row and column dimensions, $\ell=\log b=x^\epsilon$, $u=\log x_1=\ell^{1/6}$, and $\xi=C/D$. For the actual projected maps, the retained estimates give positive contractions $H_s$ below the range projections $P_s$, with
+\[
+ \|\overline H-\xi I\|_{\mathrm{HS}}^2\le17b^{-4}\xi^2D.
+\]
+Let $Z$ project onto the complement of the selected ranges and write $q=\operatorname{rank}Z$. When $q>D/(b x_1^2)$, Cauchy--Schwarz gives
+\[
+ \max_s\operatorname{tr}(ZP_s)\ \ge\
+ (1-\sqrt{17}\,e^{-3\ell/2+u})\xi q.
+\]
+The rank gained is at least this trace. Greedy choice gives a set $S$ with
+\[
+ \frac{|S|C}{D}\le\ell+2u+2,\qquad
+ \frac qD\le\frac{1}{b x_1^2}.
+\]
+The earlier leading allowance was $2\ell$. This improves a sufficient bound on the number of families. The new family need not meet the old, stricter rank threshold.
+
+\subh{2. Select the local test after completing the basis}
+Choose the independent rows, integral preimages, full basis and all untwisted scalar witnesses first. The ordinary bounds make the combined scalar $F$ algebraic. Let $N_F$ be its rational norm, $d_F$ its degree and $E_p$ the preassigned nonnegative local charges. If the norm is integral no local test is needed. Otherwise select a denominator prime maximizing
+\[
+ \frac{\log|N_F|_p}{d_F}-E_p .
+\]
+Choose an embedding with log norm at least the mean at that prime. One common twist controlling both evaluations and all lifts there makes the maximum nonpositive. The rational product formula then gives the full comparison.
+
+\subh{3. Cancel the main height}
+The missing fraction now multiplies at most $(1+o(1))b^2 x_1^2$ per row, hence costs at most $(1+o(1))Db$. The signed main-height correction is nonpositive. The surviving coefficient $4+3r/k$ tends to $7$. Fixed-modulus progression estimates handle $x_1$ without changing the datum. The separate analytic argument in \emph{Comparison} proves the strict exponent result and explains why a fresh auxiliary prime is used when testing the original twists.
+\newpage
+
+\bighead{The signed mean and its failures}
+Put $w=\rho-\frac12$ and count zeros with multiplicity. For the completed zeta function $\xi$, the even positive density $p$ with transform $\xi(1/2+z)/\xi(1/2)$ is the normalized classical theta kernel. Put
+\[
+ B(t)=\frac{tH_{00}(t)}2=\sum_w\frac{e^{wt}-1}{w^2},\qquad
+ U(t)=\sum_w\frac{e^{wt}}{1/4-w^2}.
+\]
+Here $B$ is \href{https://arxiv.org/abs/2206.03682}{Suzuki's screw function} with the positive sign, extended evenly. $U$ is the normalized ramp with its elementary correction. Every nontrivial site is a zero of the transform, so at every real center $L$
+\[
+ \int p(u)U(L+u)\,du=0,\qquad
+ \int p(u)B(L+u)\,du=(\log\xi)''(1/2)>0 .
+\]
+The tail of $p$ is proportional asymptotically to $\exp(9|u|/2-\pi e^{2|u|})$. Truncating at radius $\frac12\log L$ incurs only $O(e^{-2L})$ for large $L$. These statements require no finite zero verification.
+
+\subh{A shorter block with an exact failure rate}
+With $P(t)=\sum_{m\le e^t}\Lambda(m)(t-\log m)/\sqrt m$, put
+\[
+ d_l=[P(4\log l)-4l^2]_+,\quad
+ \mathcal J_N=[N,\lceil N(8\log N)^{1/4}\rceil]\cap\mathbb Z .
+\]
+A positive mean of $B$ gives a point with positive $B$. Convexity of $P$ moves this to a neighboring knot with loss at most eight. Therefore every sufficiently late block contains an $l$ with $d_l=0$. But the failures on the very same block obey
+\[
+ \boxed{\lim_{N\to\infty}
+ \frac{\log(1+\sum_{l\in\mathcal J_N} d_l^2/l)}{\log N}
+ =8\sup_\rho(\re\rho-1/2).}
+\]
+The lower proof divides the transform by the factors of one conjugate pair and uses two positive perturbations of $p$. No rightmost zero or simplicity is needed.
+
+\subh{Why the Möbius comparison works}
+Apply the mean identity to convert a one-sided integral to a local absolute integral. The inverse of $\partial_t^2-1/4$ on the interval has norm at most four modulo homogeneous solutions. At the original cutoff $M=\lfloor A^{1-1/(4j)}\rfloor$, $A=X/T^2$, the short-divisor error costs at most a constant times $T A^{-2j+1/2}M^{2j}\le T$. This gives the inequality on page 1.
+\newpage
+
+\bighead{One determinant at unbounded distances}
+\textbf{The translation distance can be arbitrarily large.} The upper cutoff is now on a different parameter $q$, which controls the widths of the factors in the two vectors. Keeping those roles separate is essential.
+
+\subh{The two vectors}
+Fix actual line ordinates $a,b$ in the two certified brackets near $14.134725$ and $21.022040$. Let $n\ge20\,000$ be an integer, $p=n+\lfloor\sqrt n\rfloor$ and $q\ge20$. With $\nu_s$ uniform on $[-s,s]$, put
+\[
+ f=\nu_{1/q}^{*p}*\mathop{*}_{l\ge1}\nu_{2^{-l}/q},\qquad
+ g_c(u)=(\partial_u^2-1/4)\big(e^{icu}f(u)\big).
+\]
+Use the Hermitian Weil matrix $A_{q,n}(t)$ of $g_a$ translated by $-t$ and $g_b$. Both vectors are smooth and kill both poles exactly. The exact ordinates preserve a different frequency in each diagonal.
+
+\panel{\textbf{Uniform theorem.} For every $20\le q\le 2.4\cdot10^{12}$, every integer $n\ge20\,000$ and every real $0\le t\le n$,
+\[
+ \lambda_{\min} A_{q,n}(t)>10^{-36}.
+\]
+The two line frequencies contribute a lower bound of $2.25\cdot10^{-36}$. The rest through the published height contributes nonnegatively. The full adverse tail costs less than $10^{-270}$.}
+
+\subh{An exact test for extension}
+At any fixed $q$, put $M_c(w)=\sinh((w-ic)/q)/((w-ic)/q)$, taking value one at zero argument. The relevant maximum is
+\[
+ D_q=\max_w\{\re w+\log|M_a(w)M_b(w)|\},\qquad w=\rho-1/2.
+\]
+Only $|\im w|<2q+22$ can have nonnegative score. If $D_q\le0$, the mixed entry at $t=n$ tends to zero and the determinant is eventually positive. If $D_q>0$, one site dominates the mixed entry and the determinant tends to $-\infty$. The two modulations separate conjugates. The extra $\lfloor\sqrt n\rfloor$ factors break ties.
+
+\subh{The remaining mathematical obligation}
+For arbitrarily large fixed integers $q$, prove $\det A_{q,n}(n)\ge-1$ for arbitrarily large integers $n$. The \emph{Scale} chapter proves this is equivalent to RH. The passing range has a single endpoint $q_*>2.4\cdot10^{12}$, possibly infinite. It also proves that choosing $q$ sufficiently large \emph{after} each $n$ always gives positive matrices. That order leaves the required statement open. The proof on page 2 supplies the required conclusion only through its retained arithmetic inputs.
+\newpage
+
+\bighead{Two separate finite checks}
+\subh{Two vectors in a shrinking interval}
+At integer $n\ge10$ let $a=\exp(-\sqrt{\log n})$. The probability density $p_n$ is the convolution of $n$ uniform densities on $[-a/n,a/n]$ and a smooth dyadic factor of radius $a/n$. Define the pole-neutral vector $g_n=(\partial_t^2-1/4)p_n$. Its companion is the translate by
+\[
+ t_j=n+\frac{ja}{80n},\qquad 0\le j\le\lfloor na\rfloor.
+\]
+The maximum $M_n$ of the absolute mixed Weil pairings has ordinary growth rate $\lim n^{-1}\log(1+M_n)=\sup_\rho(\re\rho-1/2)$. The prime formula uses only prime powers with $|\log m-n|\le3a$. The polynomial isolating a possible off-line zero is needed only in the proof.
+
+\panel{\textbf{Finite theorem.} For every $10\le n\le17\,000\,000\,000$ and every real $10\le t\le n+1$, both eigenvalues of the Gram matrix of $g_n$ and its translate exceed $10^{-24}$. Two low line zeros bracketed to radius $10^{-30}$ prevent simultaneous phase alignment. Beyond the published height $3\cdot10^{12}$ the entire adverse tail costs less than $10^{-59}$ in this range.}
+
+This is a finite bound on the specified two-vector family. The independent all-scale requirement is a determinant lower bound of $-1$ on every listed pair at arbitrarily late $n$. The same statement with the arithmetic input follows from page 2 and its analytic continuation argument.
+
+\subh{A separate pointwise sign}
+For the unaveraged central entry $B(L)$ the directed cover establishes positivity for $0<L\le79.1$, with $B(L)>10^{-4}$ from $0.1$ onward in that range. It uses 350 bracketed line zeros, 746 validated subintervals, \href{https://arxiv.org/pdf/2004.09765#page=2}{Platt--Trudgian's finite verification} and the explicit density constants of \href{https://arxiv.org/pdf/2507.15184#page=2}{Chourasiya and Simoni\v c, Corollary 1}. The latter are used as a preprint input.
+
+\subh{Review status}
+The arithmetic argument credits the \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{Alp\"oge, Claude and Anthropic construction}. The \href{https://mrubinst.github.io/grh-lean-compact-check/}{upstream verification} concerns that source. No net code reduction, independent spectral closure or new Lean receipt is claimed.
+\end{document}
