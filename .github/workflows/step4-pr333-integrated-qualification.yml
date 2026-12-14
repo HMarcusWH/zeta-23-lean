@@ -73,6 +73,7 @@ jobs:
             python3 "${args[@]}" verification/step4-pr333/test_selected_index.py
             python3 "${args[@]}" verification/step4-pr333/test_replay_checks.py
             python3 "${args[@]}" verification/step4-pr333/test_replay_intake_transition.py
+            python3 "${args[@]}" verification/step4-pr333/r3-integration-20261210/test_supplemental_execution.py
             python3 "${args[@]}" verification/step4-pr333/ci/test_retained_donor_transition.py
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

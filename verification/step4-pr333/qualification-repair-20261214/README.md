@@ -103,6 +103,17 @@ campaign scopes, bound to the exact preceding PR head. Its source, runtime,
 type, closure and independent comparison receipts are separate required
 qualification evidence.
 
+Canonical regeneration creates a new commit. The frozen planner does not
+activate its proof matrix when that commit leaves the campaign marker unchanged,
+and its manual `all` selector covers only 44 of the 59 scopes. The separate
+`supplemental_execution.py` planner therefore authenticates a generated-only
+child before requesting fresh execution of all 59 scopes and 174 roots. It
+requires the event predecessor as the child's sole parent, identical authored
+source and policy, an unchanged reviewed full-campaign marker, and a nonempty
+delta restricted to the 61 mutable canonical products. The original changed-
+marker planner and all frozen execution drivers remain unchanged. No proof
+receipts are carried forward from an earlier head.
+
 PR340 requires a new composition policy before it can inherit these repairs.
 That policy must authenticate both the sealed repaired predecessor and the
 unchanged original ten-commit research history, reconcile overlapping source
