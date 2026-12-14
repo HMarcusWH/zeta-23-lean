@@ -2,8 +2,9 @@
 
 Retain the upstream checkout, its original patch/index tree, configuration and
 receipt. Compile separate trees for two Rellich API edits, three explicit
-OAI singletons and the finite RowCaps/CuspHeight coordinate families. The
-arithmetic hypotheses and dependency pins are unchanged.
+OAI singletons, the finite RowCaps/CuspHeight coordinate families and two
+CompactEnergyFamilies indicator arguments. The arithmetic hypotheses and
+dependency pins are unchanged.
 """
 import copy
 import hashlib
@@ -41,6 +42,9 @@ SMOOTH_TESTS_SHA256 = "06bdd0a3bdcec43b832940d3dc9f7678be03048c321360e94181e3eec
 CUSP_HEIGHT = "OAI.NumberTheory.DirichletL.Eisenstein.CuspHeight"
 CUSP_HEIGHT_MANIFEST = "cusp-height-manifest.json"
 CUSP_HEIGHT_SHA256 = "fe0cce6062a25f3b045431d0bde3ef63739cdce6fb091bb4459992de202a9403"
+COMPACT_ENERGY = "OAI.NumberTheory.DirichletL.Eisenstein.CompactEnergyFamilies"
+COMPACT_ENERGY_MANIFEST = "compact-energy-families-manifest.json"
+COMPACT_ENERGY_SHA256 = "c12216dec73c28edbd0a4f4662200e764b4967f9f227d3102e7189bc4d580c44"
 OAI_STAGE = ".family003/oai-lean435"
 
 
@@ -203,6 +207,31 @@ def cusp_height_transform(data, row):
     return result
 
 
+def compact_energy_manifest():
+    data = (HERE / COMPACT_ENERGY_MANIFEST).read_bytes()
+    value = json.loads(data)
+    require(digest(data) == COMPACT_ENERGY_SHA256
+            and value["schema"] == "STEP4_COMPACT_ENERGY_FAMILIES_COMPATIBILITY_V1"
+            and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
+            and value["module"] == COMPACT_ENERGY and value["path"] == COMPACT_ENERGY.replace(".", "/") + ".lean"
+            and value["parent_effective_source_schema"] == "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7"
+            and value["original_sources_changed"] is False and value["proof_acceptance"] is False,
+            "CompactEnergyFamilies compatibility manifest changed")
+    return value
+
+
+def compact_energy_transform(data, row):
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
+            "wrong CompactEnergyFamilies source preimage")
+    edit = row["replacement"]
+    before, after = edit["before"].encode(), edit["after"].encode()
+    require(edit["count"] == data.count(before) == 2, "unexpected CompactEnergyFamilies indicator count")
+    result = data.replace(before, after)
+    require(blob(result) == row["after_git_blob"] and digest(result) == row["after_sha256"],
+            "wrong CompactEnergyFamilies source postimage")
+    return result
+
+
 def singleton_transform(data, row, element):
     # Lean's singleton syntax expands to this same application. Avoid the
     # competing set-builder parse without changing the element or the proof.
@@ -224,7 +253,7 @@ def record_bytes(record):
 
 
 def external_receipt(record, source_identity):
-    """Reconstruct all seven edited modules independently of supplied results."""
+    """Reconstruct all eight edited modules independently of supplied results."""
     row = frequency_manifest()
     require(digest(record_bytes(record)) == row["original_upstream_receipt_sha256"]
             and record["revision"] == row["original_revision"] and record["tree"] == row["original_tree"]
@@ -268,19 +297,28 @@ def external_receipt(record, source_identity):
     require(sources[CUSP_HEIGHT] == cusp["before_sha256"], "CuspHeight source differs")
     sources[CUSP_HEIGHT] = cusp["after_sha256"]
     require(digest(record_bytes(sources)) == cusp["effective_inventory_sha256"],
+            "Family003 CuspHeight inventory differs")
+    energy = compact_energy_manifest()
+    require(digest(record_bytes(sources)) == energy["parent_effective_inventory_sha256"]
+            and record["revision"] == energy["original_revision"]
+            and record["tree"] == energy["original_tree"], "CompactEnergyFamilies parent inventory differs")
+    require(sources[COMPACT_ENERGY] == energy["before_sha256"], "CompactEnergyFamilies source differs")
+    sources[COMPACT_ENERGY] = energy["after_sha256"]
+    require(digest(record_bytes(sources)) == energy["effective_inventory_sha256"],
             "Family003 effective inventory differs")
-    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7",
+    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V8",
             "status": "APPLIED_SOURCE_ONLY", "manifest_sha256": MANIFEST_SHA256,
             "frequency_manifest_sha256": FREQUENCY_SHA256, "global_encoding_manifest_sha256": GLOBAL_ENCODING_SHA256,
             "row_caps_manifest_sha256": ROW_CAPS_SHA256,
             "smooth_tests_manifest_sha256": SMOOTH_TESTS_SHA256,
             "cusp_height_manifest_sha256": CUSP_HEIGHT_SHA256,
+            "compact_energy_manifest_sha256": COMPACT_ENERGY_SHA256,
             "oai_revision": row["original_revision"],
             "original_upstream_receipt_sha256": row["original_upstream_receipt_sha256"],
             "original_config_sha256": row["original_config_sha256"],
             "effective_config_sha256": row["effective_config_sha256"],
             "original_revision": REVISION, "original_patched_tree": BEFORE_TREE, "effective_tree": AFTER_TREE,
-            "effective_source_sha256": sources, "source_change_count": 7, "restrict_only_tree": RESTRICT_TREE,
+            "effective_source_sha256": sources, "source_change_count": 8, "restrict_only_tree": RESTRICT_TREE,
             "proof_acceptance": False, "canonical_admission": False}
 
 
@@ -311,6 +349,8 @@ def stage_oai(root, destination, record, overlays):
             row, element = overlays[module]
             if module == CUSP_HEIGHT:
                 data = cusp_height_transform(data, row)
+            elif module == COMPACT_ENERGY:
+                data = compact_energy_transform(data, row)
             else:
                 data = coordinate_transform(data, row) if module == ROW_CAPS else singleton_transform(data, row, element)
         target.write_bytes(data)
@@ -338,7 +378,7 @@ def prepare(stage, out, config, libraries, record, source_identity):
     frequency = frequency_manifest()
     global_encoding = global_encoding_manifest()
     for name in (FREQUENCY_MANIFEST, GLOBAL_ENCODING_MANIFEST, ROW_CAPS_MANIFEST,
-                 SMOOTH_TESTS_MANIFEST, CUSP_HEIGHT_MANIFEST):
+                 SMOOTH_TESTS_MANIFEST, CUSP_HEIGHT_MANIFEST, COMPACT_ENERGY_MANIFEST):
         require(git(REPO, "show", "HEAD:" + (HERE / name).relative_to(REPO).as_posix()) ==
                 (HERE / name).read_bytes(), "OAI compatibility manifest not sealed: " + name)
     result = external_receipt(record, source_identity)
@@ -375,6 +415,7 @@ def prepare(stage, out, config, libraries, record, source_identity):
         ROW_CAPS: (row_caps_manifest(), None),
         SMOOTH_TESTS: (smooth_tests_manifest(), smooth_tests_manifest()["element"]),
         CUSP_HEIGHT: (cusp_height_manifest(), None),
+        COMPACT_ENERGY: (compact_energy_manifest(), None),
     })
     new_config.write_bytes(external_configuration(config, stage, effective, frequency))
     with (out / "family003-original.toml").open("xb") as stream:
@@ -387,7 +428,8 @@ def prepare(stage, out, config, libraries, record, source_identity):
     # Check every transported OAI leaf first, with precisely the final config.
     from s3_execution import run
     for name, module in (("frequency-blocks", FREQUENCY), ("global-encoding", GLOBAL_ENCODING),
-                         ("row-caps", ROW_CAPS), ("smooth-tests", SMOOTH_TESTS), ("cusp-height", CUSP_HEIGHT)):
+                         ("row-caps", ROW_CAPS), ("smooth-tests", SMOOTH_TESTS), ("cusp-height", CUSP_HEIGHT),
+                         ("compact-energy-families", COMPACT_ENERGY)):
         run(stage, out, "openai-" + name, ["lake", "--file", new_config.name, "--fail-fast",
                                           "build", "+" + module + ":olean"])
     return new_config

@@ -27,6 +27,7 @@ The original mathematical hypotheses and scientific holds remain in force.
 | S3 execution | An optimization changed the driver authenticated by the supplemental checker | Restore the frozen driver; route current execution to a separate successor |
 | Family 003 | A product singleton in the pinned external `SmoothTests` source fails to parse | Exact before/after compatibility overlay; all 37 declaration headers preserved |
 | Family 003 follow-up | `CuspHeight` coordinate projection infers a natural-number index instead of `Fin 3` | One explicit constant-family annotation in an additional authenticated overlay; all 71 declaration headers preserved |
+| Family 003 indicator transport | `CompactEnergyFamilies` passes measurability to the pinned API's null-measurability parameter | Two explicit `hK.nullMeasurableSet` body arguments; all 45 declaration headers preserved |
 | Prime error chain | `≤s.re` is parsed as graph notation | Whitespace-only repair at four occurrences |
 | M25 | Pinned Mathlib lacks the referenced multiplication/division rewrite | Use the available reverse division identity |
 | M48 and common-prefix | Dependent rewriting and normalization failures | Expose the intended dependent representation and transport equalities together |
@@ -77,6 +78,21 @@ Paper run `49184701618`, Family 003 job `151305508100`, progressed past
 receipt V7 adds this seventh changed dependency module after the exact V6
 inventory. All six existing compatibility manifests remain byte-identical;
 the new manifest binds the original and repaired complete source bytes.
+
+Paper run `49192569281`, Family 003 job `151330969420`, then compiled
+`SmoothTests` and `CuspHeight` successfully and exposed two indicator API
+errors in `CompactEnergyFamilies`. Effective-source receipt V8 authenticates
+the complete V7 inventory before applying exactly these two additional body
+edits. Its eighth changed dependency module retains the original definitions,
+theorem statements and measurable-set hypotheses. The seven preceding
+compatibility manifests and original upstream checkout remain unchanged.
+
+The push-only `step4-family003-development.yml` workflow runs the production
+source authentication, clean staging, compatibility preparation and composed
+endpoint compiler consumer on an isolated development branch. This provides
+focused diagnostics before a consolidated repair reaches PR333. Its explicit
+`DEVELOPMENT_COMPILATION_ONLY` record does not replace full dependency closure,
+independent repeats, alternate-kernel checks or final-candidate qualification.
 
 ## Source authentication
 

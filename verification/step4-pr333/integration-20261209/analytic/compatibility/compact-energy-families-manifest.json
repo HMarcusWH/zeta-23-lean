@@ -1,0 +1,36 @@
+{
+  "after_git_blob": "a6a99904fc09a921fe3b44a6d297f9a71c791d98",
+  "after_sha256": "cf5f00cb45dd1ca0a455be239309d6ce5978d914753aed33bd1323af48f19622",
+  "before_git_blob": "559d3a8e1e44cefe3b6f31ea120866470e5db6cd",
+  "before_sha256": "895150367a2a113d4e16b072eddc9ef1ce7f3cf861fb891641101fdd9c6c6893",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "declaration_headers_sha256": "130e74fcb76e126c28eb418e7aca05639df8958cbabf1781c60cb0976db3b07c",
+  "declaration_headers_unchanged": 45,
+  "diagnostic": {
+    "head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+    "job_id": 151330969420,
+    "lines": [
+      236,
+      241
+    ],
+    "run_id": 49192569281
+  },
+  "effective_inventory_sha256": "46e871d6e2f0564cc1cf782e4b8e33fdaf829499d90161e19615073759ac72ca",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.Eisenstein.CompactEnergyFamilies",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "7f008f8c9be1a2364a7eafe190e40ea2f61441b81acbb9e823c242d9ffb78e70",
+  "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7",
+  "path": "OAI/NumberTheory/DirichletL/Eisenstein/CompactEnergyFamilies.lean",
+  "proof_acceptance": false,
+  "reason": "The pinned Mathlib MemLp.indicator API requires NullMeasurableSet. Derive that property from the unchanged MeasurableSet hypothesis with hK.nullMeasurableSet in kernelMassRestriction and kernelMassRestriction_coe. Exactly two body expressions change; all 45 declaration headers, hypotheses, conclusions and all other source bytes are preserved.",
+  "replacement": {
+    "after": "(Lp.memLp f).indicator hK.nullMeasurableSet",
+    "before": "(Lp.memLp f).indicator hK",
+    "count": 2
+  },
+  "schema": "STEP4_COMPACT_ENERGY_FAMILIES_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}
