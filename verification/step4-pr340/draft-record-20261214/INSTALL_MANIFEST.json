@@ -1,0 +1,175 @@
+{
+  "files": [
+    {
+      "bytes": 6458,
+      "draft": "routing-prototypes/step4-pr340-inherited-alternate.yml",
+      "git_blob": "97441d062e8539d6808cf36d1cf32243834500b1",
+      "sha256": "1c3d5d08922e6aa5f6d477b8740fe77d534e93747da1f9fb32e9e676c42cc455",
+      "target": ".github/workflows/step4-pr340-inherited-alternate.yml"
+    },
+    {
+      "bytes": 9363,
+      "draft": "routing-prototypes/step4-pr340-inherited-canonical.yml",
+      "git_blob": "4b949fc92d65de60eaaddabe5aa8d9ca6ece10d4",
+      "sha256": "38de4de9c4bd0ea07a94e4f08e813076585969bcdea15dbada94aeefe31dcc24",
+      "target": ".github/workflows/step4-pr340-inherited-canonical.yml"
+    },
+    {
+      "bytes": 8541,
+      "draft": "routing-prototypes/step4-pr340-inherited-integrated-qualification.yml",
+      "git_blob": "e58fa653b00fdada942a9b60f8f9ec9796a18c14",
+      "sha256": "ac36a04779e0099c554277507a5af6744989b73e2c95d97fc310c844343d7cb8",
+      "target": ".github/workflows/step4-pr340-inherited-integrated-qualification.yml"
+    },
+    {
+      "bytes": 70263,
+      "draft": "routing-prototypes/step4-pr340-inherited-orchestrate.yml",
+      "git_blob": "8cc5094b4ba6e297d6f02ee19b271fea4da6fa1c",
+      "sha256": "8c965f6807e8fcb035101b631c27c7adac4dddc05a892b2e7535ce42a00f8f14",
+      "target": ".github/workflows/step4-pr340-inherited-orchestrate.yml"
+    },
+    {
+      "bytes": 7807,
+      "draft": "routing-prototypes/step4-pr340-inherited-paper.yml",
+      "git_blob": "5545123e19c950fecf740e6a4c2e09c66d9e5bb5",
+      "sha256": "19ce555c60df197bea0d482ff6391b7fde6e284078165dd06a564e6e26b7473c",
+      "target": ".github/workflows/step4-pr340-inherited-paper.yml"
+    },
+    {
+      "bytes": 16565,
+      "draft": "routing-prototypes/step4-pr340-inherited-r2-composition.yml",
+      "git_blob": "9ccf47fd5e67b58998410b00e19ddfc6783e7085",
+      "sha256": "6f66186ea440cec5f0ab0a4522f3c5c27789a18b70b778b97534989a33609497",
+      "target": ".github/workflows/step4-pr340-inherited-r2-composition.yml"
+    },
+    {
+      "bytes": 4890,
+      "draft": "routing-prototypes/step4-pr340-inherited-s3-direct.yml",
+      "git_blob": "e139dc0bf473e142604e8253ff0b7f3df540d047",
+      "sha256": "0e36bb3f31ec96d016130e75ff0e4941f41583bbd8cb3320a7d7130d60c79ad5",
+      "target": ".github/workflows/step4-pr340-inherited-s3-direct.yml"
+    },
+    {
+      "bytes": 6255,
+      "draft": "routing-prototypes/step4-pr340-inherited-shared.yml",
+      "git_blob": "11b48c6e6848b74326b21500d6e36181ecc1fc0f",
+      "sha256": "7cfbb01bd0ac64d6a5561d13591dbbdabfdf1205ef6825ee910b707326643075",
+      "target": ".github/workflows/step4-pr340-inherited-shared.yml"
+    },
+    {
+      "bytes": 6000,
+      "draft": "step4-pr340-native-pair.yml",
+      "git_blob": "25375253c78c69be4052440e10258f49666ac6fe",
+      "sha256": "a6aaab3c6f23a9605521717fcd8e37b163fda180d93a1129782dcc327807842f",
+      "target": ".github/workflows/step4-pr340-native-pair.yml"
+    },
+    {
+      "bytes": 10165,
+      "draft": "step4-pr340-research.yml",
+      "git_blob": "bad3923cadf5cfc0705b308c9caeb02f680acd8f",
+      "sha256": "5ac981d5c8601bd953db83549523f98afb9478caf9ae443c40ba4bcf18286d30",
+      "target": ".github/workflows/step4-pr340-research.yml"
+    },
+    {
+      "bytes": 15487,
+      "draft": "step4_research_composition_scope.py",
+      "git_blob": "493fd2dfc113f6b1c5d428be9a0e566f84a20186",
+      "sha256": "6f3727688544ec35b9ba33a8005fe1b5ed7f84d466ae607578fe8cf4862a9cb2",
+      "target": "research/RHRC/integration/documentation_combined/step4_research_composition_scope.py"
+    },
+    {
+      "bytes": 9765,
+      "draft": "test_step4_research_composition_scope.py",
+      "git_blob": "d64a6425ed5e09c4bc88dc6f58fa274484004338",
+      "sha256": "0027e494bb1b114f83b5d23adcdfc461637437990b2ceacd081212a50cb06c71",
+      "target": "research/RHRC/integration/documentation_combined/test_step4_research_composition_scope.py"
+    },
+    {
+      "bytes": 3047,
+      "draft": "qualification/PR340LocalScaleExpected.lean.in",
+      "git_blob": "58e44b0fc7e8e07f7ccf87a65b1845748508f9d2",
+      "sha256": "0106daf33429860b8809b202a0ffd92585430c5e83a6b1e948a0c23b40150a89",
+      "target": "verification/step4-pr340/PR340LocalScaleExpected.lean.in"
+    },
+    {
+      "bytes": 4539,
+      "draft": "qualification/PR340ReciprocalBlocksExpected.lean.in",
+      "git_blob": "aa272840b75d16effc95b848ddea8af922ae5f37",
+      "sha256": "dee8e73bbce7b46f4f933c86a7ec9ba63e60fd1d86c7e5094434bbdf27dcb57d",
+      "target": "verification/step4-pr340/PR340ReciprocalBlocksExpected.lean.in"
+    },
+    {
+      "bytes": 5364,
+      "draft": "qualification/PR340ScalarDualExpected.lean.in",
+      "git_blob": "95a5bd334af79f855623f5f96acc6e29f5cf91c2",
+      "sha256": "5f7586d7c0b56b3c9aeda780364a0f668c6a12fc404350473c76b6e978cfaf8b",
+      "target": "verification/step4-pr340/PR340ScalarDualExpected.lean.in"
+    },
+    {
+      "bytes": 17937,
+      "draft": "qualification/PR340_RESEARCH_ROOTS.json",
+      "git_blob": "05b97781e25d62b338ff658bea78f5d1989f1844",
+      "sha256": "22ba6433f5412e6231964e1c7166be56f2dcd763f382fa0ed593f8d7fbe9b2de",
+      "target": "verification/step4-pr340/PR340_RESEARCH_ROOTS.json"
+    },
+    {
+      "bytes": 9862,
+      "draft": "qualification/aggregate_research.py",
+      "git_blob": "49b071350c0f9baac834dc8355a34f09308c6d28",
+      "sha256": "c2ab6952ac6db983aa66a224aefb3ba0068f55c77e7a9d1b2208a8dfafdf4aed",
+      "target": "verification/step4-pr340/aggregate_research.py"
+    },
+    {
+      "bytes": 14752,
+      "draft": "qualification/qualify_research.py",
+      "git_blob": "7b423fbd729f9e542a2ff5b6e9bff622db2d0185",
+      "sha256": "8e0631421312a3be21725e258a465b28d1c4ba052da57eec64ac35b18431cece",
+      "target": "verification/step4-pr340/qualify_research.py"
+    },
+    {
+      "bytes": 8863,
+      "draft": "qualification/replay_research.py",
+      "git_blob": "8e011cf0802a3a67a873528ef45f3167806476ca",
+      "sha256": "288acb6908053cbb7ce5818ac53c60aa16e2ddef67a8ddcc3be02cc7f0e3352c",
+      "target": "verification/step4-pr340/replay_research.py"
+    },
+    {
+      "bytes": 19244,
+      "draft": "qualification/route_research.py",
+      "git_blob": "a573071118c14ec1a7b7dc372af80e1c5e1564b0",
+      "sha256": "72c7ea5352aac17e8e8827195e6d788c7e49877be3e9ffc59b97c9035da8fa73",
+      "target": "verification/step4-pr340/route_research.py"
+    },
+    {
+      "bytes": 15331,
+      "draft": "qualification/test_research_aggregate.py",
+      "git_blob": "391a09aa3af8bf1d33450fb303bb1cab694ac9bd",
+      "sha256": "0c56f7588b9fb53af0d7e0abd13466c57fcc55a88cbbcdced833ee5aac4401c9",
+      "target": "verification/step4-pr340/test_research_aggregate.py"
+    },
+    {
+      "bytes": 6833,
+      "draft": "qualification/test_research_scope.py",
+      "git_blob": "4a04f2aa4968323fd95cf1bb46aadfd579071d36",
+      "sha256": "6c7e6cc3138d9cff3945d5c6347dbedb9020cca1ed98b04a5b6ddcce4817e35f",
+      "target": "verification/step4-pr340/test_research_scope.py"
+    },
+    {
+      "bytes": 3475,
+      "draft": "qualification/test_research_workflow.py",
+      "git_blob": "1872e4ffef51d2ba21b39f598593a4c85d90af74",
+      "sha256": "e9097aabff51cf27de01e794c5ba674fc6990826d97e04bc93be5d2d10817ae0",
+      "target": "verification/step4-pr340/test_research_workflow.py"
+    },
+    {
+      "bytes": 14060,
+      "draft": "qualification/test_route_research.py",
+      "git_blob": "685264c71c989019ba545894d3f3155c7c1b4a9d",
+      "sha256": "eb4a3628ebe4df137a68ae2e24382c6ebbb7d0458fcbbd2e631432ba123c46a2",
+      "target": "verification/step4-pr340/test_route_research.py"
+    }
+  ],
+  "proof_acceptance": false,
+  "source_files": 24,
+  "status": "UNCONFIGURED_EXTERNAL_DRAFT_NOT_A_SEAL"
+}

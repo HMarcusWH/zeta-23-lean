@@ -1,0 +1,63 @@
+{
+  "authoritative": false,
+  "observed_checkout_head": "275b0e1e4631a0ebbeec98e5a7ee6bbd72a7d27a",
+  "status": "PREVIEW_TEMPLATES_ONLY_RERENDER_AT_FINAL_AUTHENTICATED_R",
+  "templates": [
+    {
+      "bytes": 5198,
+      "git_blob": "ad6700c71b9dca0dfcb16098af14c42d002b048a",
+      "matches_observed_commit": true,
+      "sha256": "8b4005b0d50689fbef46111541e789780f65ed5caa81f4409c0ca062701024cb",
+      "source": ".github/workflows/step4-pr333-alternate.yml"
+    },
+    {
+      "bytes": 8048,
+      "git_blob": "c3bfe51b652853f42da3fa1bf0ad1153a44533e1",
+      "matches_observed_commit": true,
+      "sha256": "357d09803d9650e6e13d2d7b75bd4758d323b3975b82e92da319a523bafb6f00",
+      "source": ".github/workflows/step4-pr333-canonical.yml"
+    },
+    {
+      "bytes": 6785,
+      "git_blob": "84bcb5ae092fe9df7d72c68f0e5e69c50ec30b17",
+      "matches_observed_commit": true,
+      "sha256": "bb92723f9ccb439775daac96819b3fe7db4fb930f2d080acbe79304b19e2e0be",
+      "source": ".github/workflows/step4-pr333-integrated-qualification.yml"
+    },
+    {
+      "bytes": 69424,
+      "git_blob": "a657bd04b72a3601c0db121595dcf937dacd05f3",
+      "matches_observed_commit": true,
+      "sha256": "50311dfaf519f9decd16a592cd24399850d812c98103b7bcd02c097ed3ee43ef",
+      "source": ".github/workflows/step4-pr333-orchestrate.yml"
+    },
+    {
+      "bytes": 6347,
+      "git_blob": "cb84934e95ad14749ad882f5cd175b09cb85b500",
+      "matches_observed_commit": true,
+      "sha256": "bdc83bc53322ea4dc7c57cee4037074f1efe961050343385208e6bd16dc56d01",
+      "source": ".github/workflows/step4-pr333-paper.yml"
+    },
+    {
+      "bytes": 14903,
+      "git_blob": "d3d62b979af782a7f435ae1a538aaa35346b8cd4",
+      "matches_observed_commit": true,
+      "sha256": "589193ca79b417b82e072f29e376437b3b986d29a1c6a4a1fd2ef8c459a41a65",
+      "source": ".github/workflows/step4-pr333-r2-composition.yml"
+    },
+    {
+      "bytes": 4227,
+      "git_blob": "80cd1a4523ea9c31b076b93477cdeae276b6c160",
+      "matches_observed_commit": true,
+      "sha256": "43782ec9585304423b6a2ed7d767919fb25323d4fe2406f93720fd57df7c8afc",
+      "source": ".github/workflows/step4-pr333-s3-direct.yml"
+    },
+    {
+      "bytes": 4770,
+      "git_blob": "1369527206ab03831d16f79eec8c22c650d6f5f3",
+      "matches_observed_commit": true,
+      "sha256": "351ffaff8d9fe7bc0c45d3effdede897cd1b9ae48045a81ee82befec70d8958f",
+      "source": ".github/workflows/step4-pr333-shared.yml"
+    }
+  ]
+}

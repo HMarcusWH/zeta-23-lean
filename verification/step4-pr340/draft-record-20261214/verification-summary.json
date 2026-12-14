@@ -1,0 +1,34 @@
+{
+  "configured_composition_cases": 13,
+  "final_repaired_parent_pinned": false,
+  "fixture_header_review": {
+    "compilation_performed": false,
+    "reviewer": "lean_s3_family",
+    "theorems": 49
+  },
+  "hosted_workflows_executed": false,
+  "independently_compared_inherited_job_definitions": 20,
+  "inherited_supplemental_census": {
+    "roots": 174,
+    "scopes": 59
+  },
+  "install_manifest_sha256": "19b7bff1f5f52d06a522d14e5dfc64ac342f823ba14bf9ac532c9cac5de32a5e",
+  "install_source_files": 24,
+  "normal_cases": 54,
+  "optimized_cases": 54,
+  "original_research_lean_files_changed": false,
+  "proof_acceptance": false,
+  "python_controls": {
+    "artifact_aggregate": 14,
+    "composition": 13,
+    "dedicated_workflow": 4,
+    "inherited_workflow_routes": 13,
+    "research_scope_imports_closure": 10
+  },
+  "schema": "LOCAL_PR340_DRAFT_VERIFICATION_V1",
+  "source_authenticated_render_copies": 8,
+  "source_authenticated_render_head": "275b0e1e4631a0ebbeec98e5a7ee6bbd72a7d27a",
+  "source_sealed": false,
+  "status": "PASS_SOURCE_DRAFT_CONTROLS_ONLY",
+  "workflow_yaml_documents": 10
+}
