@@ -25,6 +25,36 @@
   "rules": [
     {
       "file_class": "BUILD_CONFIGURATION",
+      "id": "step4_qualification_repair_20261214_build_configuration",
+      "pattern": "\\A(?:verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/smooth\\-tests\\-manifest\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "DOCUMENTATION",
+      "id": "step4_qualification_repair_20261214_documentation",
+      "pattern": "\\A(?:verification/step4\\-pr333/qualification\\-repair\\-20261214/README\\.md)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "REGISTRY",
+      "id": "step4_qualification_repair_20261214_registry",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/STEP4_REPAIR_SCOPE\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "step4_qualification_repair_20261214_research_executable",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/step4_repair_scope\\.py|research/RHRC/integration/documentation_combined/test_step4_repair_scope\\.py|verification/step4\\-pr333/ci/retained_donor_transition\\.py|verification/step4\\-pr333/ci/test_retained_donor_transition\\.py|verification/step4\\-pr333/historical_compact\\.py|verification/step4\\-pr333/integration\\-20261209/check_legacy_source\\.py|verification/step4\\-pr333/integration\\-20261209/execution_identity\\.py|verification/step4\\-pr333/integration\\-20261209/geometry/fixture_compatibility\\.py|verification/step4\\-pr333/integration\\-20261209/geometry/test_fixture_compatibility\\.py|verification/step4\\-pr333/integration\\-20261209/native/aggregate_mandatory\\.py|verification/step4\\-pr333/integration\\-20261209/native/test_partitions\\.py|verification/step4\\-pr333/integration\\-20261209/test_execution_identity\\.py|verification/step4\\-pr333/integration\\-20261209/test_legacy_source\\.py|verification/step4\\-pr333/qualify_shared_execution\\.py|verification/step4\\-pr333/r3\\-integration\\-20261210/supplemental_execution\\.py|verification/step4\\-pr333/r3\\-integration\\-20261210/test_supplemental_execution\\.py|verification/step4\\-pr333/replay_execution\\.py|verification/step4\\-pr333/replay_intake_transition\\.py|verification/step4\\-pr333/s3_execution\\.py|verification/step4\\-pr333/test_replay_intake_transition\\.py)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_RECEIPT",
+      "id": "step4_qualification_repair_20261214_research_receipt",
+      "pattern": "\\A(?:verification/step4\\-pr333/ci/COMPARISON_FORMS_REPAIR_20261214\\.json|verification/step4\\-pr333/ci/REPLAY_INTAKE_REPAIRS_20261214\\.json|verification/step4\\-pr333/ci/RETAINED_DONOR_REPAIRS_20261214\\.json|verification/step4\\-pr333/qualification\\-repair\\-20261214/BASELINE_AUDIT\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "BUILD_CONFIGURATION",
       "id": "step4_r3_successor_build_configuration",
       "pattern": "\\A(?:\\.github/actions/r003\\-dependencies/audit\\.txt|\\.github/actions/r003\\-dependencies/base\\.txt|\\.github/actions/r003\\-dependencies/package\\-lock\\.json|\\.github/actions/r003\\-dependencies/package\\.json|\\.github/actions/r003\\-dependencies/unrun\\.txt|verification/step4\\-pr333/integration\\-20261209/analytic/compatibility/row\\-caps\\-manifest\\.json)\\Z",
       "trust_zone": "AUDIT_ONLY"

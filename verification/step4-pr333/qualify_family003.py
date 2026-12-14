@@ -11,7 +11,7 @@ from closure_successor import sha256
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from qualify_shared import MATHLIB, toolchain
-from s3_direct import CONT, HERE, build_module, git, identity, run, save
+from s3_execution import CONT, HERE, build_module, git, identity, run, save
 
 
 OPENAI = "231fff3d84657fd4e36282e32c099d048bbe6b68"
