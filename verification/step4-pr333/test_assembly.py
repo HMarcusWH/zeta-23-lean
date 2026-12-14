@@ -10,7 +10,7 @@ from unittest.mock import patch
 from qualify_assembly import BASE, GROUPS, HYBRID, configuration
 from qualify_paper import FROZEN, check_closure_markers, exact_type_probe
 from intake_successor import MARKER
-from s3_direct import build_module, git
+from s3_execution import build_module, git
 
 
 class AssemblyChecks(unittest.TestCase):
@@ -191,7 +191,7 @@ class AssemblyChecks(unittest.TestCase):
                 path = stage / (name.replace(".", "/") + ".lean")
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("".join(f"import {module}\n" for module in imports))
-            with patch("s3_direct.run") as run, patch("s3_direct.direct_elaboration_profile",
+            with patch("s3_execution.run") as run, patch("s3_execution.direct_elaboration_profile",
                     return_value={"package": [], "arithmetic": []}):
                 build_module(stage, stage, target)
             self.assertEqual([c.args[2] for c in run.call_args_list],
@@ -208,7 +208,7 @@ class AssemblyChecks(unittest.TestCase):
             (stage / "lakefile.toml").write_bytes(compact.read_bytes())
             for root in ("Zeta23", "Zeta23Arithmetic"):
                 (stage / root).symlink_to(paper.REPO / root, target_is_directory=True)
-            with patch("s3_direct.run") as original:
+            with patch("s3_execution.run") as original:
                 build_module(stage, stage, target)
             commands = [call.args[3] for call in original.call_args_list]
             retained = [cmd[2] for cmd in commands if cmd[:2] == ["lake", "build"]]

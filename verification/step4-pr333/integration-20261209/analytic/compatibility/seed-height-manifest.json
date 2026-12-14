@@ -1,0 +1,44 @@
+{
+  "after_git_blob": "e3208d0d3ee46e6facb2e5cf13aba9180e7b96e0",
+  "after_sha256": "762b62b77813ce9ac181834f0bb78bd6a0263d4fa8d6ef0f7b46ce5612d03332",
+  "before_git_blob": "306e4ed4548a4ffdffecaf1da82c247ff553df8f",
+  "before_sha256": "66be2c4e5522cfcce39313e6881eba43efb5c006c60074be04c8dbe211c0fe79",
+  "canonical_admission": false,
+  "compiler": "leanprover/lean4:v4.35.0",
+  "declaration_headers_sha256": "a7ca6beba30490190a94bd6f3cafc71bb869851efb3d5fa3108acf64d6679347",
+  "declaration_headers_unchanged": 50,
+  "diagnostic": {
+    "head": "8816934265959e3b5aef121e498531fe8936b365",
+    "job_id": 151369628981,
+    "lines": [
+      379,
+      394
+    ],
+    "run_id": 49204538464
+  },
+  "effective_inventory_sha256": "6868570249e16d3818f185dadfd2f0283a90bf79419d5b96c8458dbd55ef7474",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.Eisenstein.SeedHeight",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "46e871d6e2f0564cc1cf782e4b8e33fdaf829499d90161e19615073759ac72ca",
+  "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V8",
+  "path": "OAI/NumberTheory/DirichletL/Eisenstein/SeedHeight.lean",
+  "proof_acceptance": false,
+  "reason": "The pinned Mathlib contDiff_apply API takes a dependent family. Give the unchanged coordinate projection its constant Fin 3 real family and explicit finite coordinate; SeedHeight also gives its existing Fin 2 complex projection the constant family. Only the listed proof-body expressions change. All declaration headers, hypotheses, conclusions, imports and other source bytes are preserved. Both V9 modules are applied together over the complete V8 inventory.",
+  "replacements": [
+    {
+      "after": "(contDiff_apply \u211d (fun _ : Fin 3 => \u211d) (2 : Fin 3))",
+      "before": "(contDiff_apply \u211d \u211d 2)",
+      "count": 1
+    },
+    {
+      "after": "(contDiff_apply \u211d (fun _ : Fin 2 => \u2102) j)",
+      "before": "(contDiff_apply \u211d \u2102 j)",
+      "count": 1
+    }
+  ],
+  "schema": "STEP4_SEED_HEIGHT_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

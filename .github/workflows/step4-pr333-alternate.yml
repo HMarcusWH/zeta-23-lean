@@ -100,7 +100,7 @@ jobs:
           cd "$RUNNER_TEMP/step4-stage"
           python3 -B "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Check the rigid type, stock axioms, and compiler dependency closure
-        run: python3 -B verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+        run: python3 -B verification/step4-pr333/replay_execution.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
       - name: Install the real sandbox
         if: matrix.epoch == 'compact'
         shell: bash

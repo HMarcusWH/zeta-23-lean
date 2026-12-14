@@ -1,0 +1,30 @@
+{
+  "after_git_blob": "353c2d286bcd3abce1287c89faee4b0d0711fb1d",
+  "after_sha256": "64ee33f29fde391a96214412865ba387115fb1ea78a85561b2e2d73b5e53e502",
+  "before_git_blob": "134db6c6372afc799390b6fd13de7b01b6543733",
+  "before_sha256": "aba89b76bc4b7c11533c26af4e024843ff64af8f632c909c0802e10788308db6",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "diagnostic": {
+    "head": "d50f2d2131e7ea8579773dffb3b2b1ada46a4101",
+    "job_id": 150432707913,
+    "lines": [
+      554,
+      562,
+      590
+    ],
+    "run_id": 48912948133
+  },
+  "effective_inventory_sha256": "e2c293734d3620a75e1d9037987fff46ba44b1d7d55c3e0106369e89a0e32197",
+  "element": "b0Label p x.support (fun i => x.leftExponent i+x.rightExponent i) x.leftBit x.rightBit*\n     j2Label p x.support (fun i => x.leftExponent i+x.rightExponent i) x.leftBit x.rightBit",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.Eisenstein.SmoothTests",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "8aeed60fcf52a08a62f8bfabbabbd27c5f28c3b349a640eff990ecbd234753cf",
+  "path": "OAI/NumberTheory/DirichletL/Eisenstein/SmoothTests.lean",
+  "proof_acceptance": false,
+  "reason": "Spell the product singleton in cubeParityKey explicitly. Lean 4.35 parses the original braces as a set builder around the lambda-containing product; the later product and nonzero proof diagnostics cascade from that failed definition. The element and all declaration headers and proof bodies remain unchanged.",
+  "schema": "STEP4_SMOOTH_TESTS_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

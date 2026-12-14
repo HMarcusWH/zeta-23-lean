@@ -13,7 +13,7 @@ from m36_policy import parse_axiom_report, require
 from qualify_shared import CONT, source, toolchain
 from qualify_shared_alternate import check_markers, export_module
 from replay_successor import direct_elaboration_args, direct_elaboration_profile, tracked_inventory
-from s3_direct import ARCHIVED_ANALYTIC_ROOTS, DIRS, REPO, build_module, git, identity, run, save
+from s3_execution import ARCHIVED_ANALYTIC_ROOTS, DIRS, REPO, build_module, git, identity, run, save
 
 BASE = "50e1693bdd74938fe67e0b6c1bdd3ab36caad7cf"
 S34 = "Zeta23Arithmetic.Research.Step4Compression.S34Plus."

@@ -15,7 +15,7 @@ from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from qualify_shared import toolchain
 from replay_successor import direct_elaboration_args, direct_elaboration_profile, tracked_inventory
-from s3_direct import S3, build_module, git, identity, run, save
+from s3_execution import S3, build_module, git, identity, run, save
 
 COVARIANCE_FREEZE = "92e8db3ddde9b1368395a4011213285b7ea5a628"
 FAMILY_FREEZE = "2a2fefd7b0aa678ae66842423dddef92f5ccf104"

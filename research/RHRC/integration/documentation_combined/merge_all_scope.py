@@ -269,12 +269,20 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
-    local_base = "d50f2d2131e7ea8579773dffb3b2b1ada46a4101"
-    if head != local_base and composition_ancestor(local_base):
-        from . import step4_local_scope
-        return step4_local_scope.inspect(repo, head)
-    require(combined.PREFIX + "STEP4_LOCAL_SCOPE.json" not in tree(repo, head),
-            "Unreviewed local research successor marker")
+    composed_research = "22f55b2e145b5b2c665d023a842163ef700ed67e"
+    composed_repair = "600018f35a5da7b1c6d51570ea089be75bc88ec0"
+    if composition_ancestor(composed_research) and composition_ancestor(composed_repair):
+        from . import step4_research_composition_scope
+        return step4_research_composition_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_RESEARCH_COMPOSITION_SCOPE.json" not in tree(repo, head),
+            "Unreviewed research composition marker")
+
+    repair_base = "d50f2d2131e7ea8579773dffb3b2b1ada46a4101"
+    if head != repair_base and composition_ancestor(repair_base):
+        from . import step4_repair_scope
+        return step4_repair_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_REPAIR_SCOPE.json" not in tree(repo, head),
+            "Unreviewed qualification repair marker")
 
     r3_anchor = "fcb5e2c969438028371679b9f441eeba872383f3"
     r3_policy = combined.PREFIX + "STEP4_R3_SUCCESSOR_SCOPE.json"

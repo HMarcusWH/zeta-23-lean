@@ -68,9 +68,13 @@ theorem m48_served_order (D : Data m48ServedParameters) : D.o₀ 535919 = 1 := b
   apply Units.ext
   have hc : IsCoprime (-535919 : ℤ) (m48ServedParameters.N₀ : ℤ) :=
     ⟨1, 29, by norm_num [m48ServedParameters]⟩
+  change (m48ServedParameters.placeClass
+    (m48ServedParameters.N₀.dvd_mul_right (towerDeg D.s))
+    (m48ServedParameters.placeOfInt D.s (-535919)) : ZMod m48ServedParameters.N₀) = 1
   rw [Parameters.placeClass_placeOfInt (P := m48ServedParameters) hc]
-  change ((-535919 : ℤ) : ZMod 18480) = 1
-  decide +kernel
+  change ((-535919 : ℤ) : ZMod 18480) = ((1 : ℤ) : ZMod 18480)
+  rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
+  exact ⟨29, by norm_num⟩
 
 theorem m48_served_example (D : Data m48ServedParameters) :
     535919 ∈ D.nonsplitPrimes ∧ D.IsServed 535919 := by
@@ -180,7 +184,8 @@ theorem m48_served_example_requires_retained_branch (D : Data m48ServedParameter
     apply (Int.le_ceil _).trans (h'.trans ?_)
     simpa only [Data.retainedScaleExponent, Data.allowedLoss, if_pos hp] using
       (Int.floor_le (3 * D.loss 535919 - D.gain 535919))
-  have hprice : 3 * D.loss 535919 ≤ D.budget := ls.trans bound
+  have hprice : 3 * D.loss 535919 ≤ D.budget := by
+    simpa only [mul_one] using ls.trans bound
   linarith only [hprice, hc, hs, hlB, hL]
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

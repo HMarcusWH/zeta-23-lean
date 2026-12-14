@@ -23,7 +23,7 @@ theorem primeErrorPerron_sixteenth_line (hNV : SevenEighthsNonvanishing)
     obtain ⟨_,_,h⟩ := H χ
     exact (h s hs).1
   have hstrip {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
-      ∃ C : ℝ, 0<C ∧ ∀ s : ℂ, 6≤|s.im| → 1/16≤s.re → s.re≤1/16 →
+      ∃ C : ℝ, 0<C ∧ ∀ s : ℂ, 6≤|s.im| → 1/16 ≤ s.re → s.re≤1/16 →
         ‖logDeriv χ.LFunction s‖ ≤ C*Real.log (1*(|s.im|+3)) := by
     obtain ⟨C,hC,h⟩ := H χ
     exact ⟨C,hC,fun s ht hl hh => by simpa only [one_mul] using (h s (le_antisymm hh hl)).2 ht⟩
