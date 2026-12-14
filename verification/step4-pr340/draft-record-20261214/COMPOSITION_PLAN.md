@@ -4,7 +4,7 @@
 
 ## Status
 
-The original research history and all 273 changed paths have been authenticated. The draft composition validator, qualification adapters, ten workflows and 54 negative controls are complete enough for source review. The controls pass with ordinary and optimized Python; the workflow files parse as YAML. No draft file has been installed in the repository, committed, pushed or sealed by this agent. The three original Lean modules remain byte unchanged and have not yet been freshly qualified by this draft.
+The original research history and all 273 changed paths have been authenticated. The draft composition validator, qualification adapters, ten workflows and 55 Python controls are complete enough for source review. The controls pass with ordinary and optimized Python; the workflow files parse as YAML. The 24 implementation files are committed at their intended repository paths on `ops/pr340-composition-preview-20261214`, recorded at `dcc936b7fcddbe909d4999eeee80a12fdf417e60` before the fixture correction. The `draft-record-20261214/` directory contains review records only. The preview has not been configured or sealed as an accepted composition. The three original Lean modules remain byte unchanged; full combined qualification is outstanding.
 
 The draft deliberately leaves the repaired predecessor commit, tree and policy digest at zero. Its own policy digest is also zero. It rejects execution until a concrete, qualified repaired predecessor is selected. The successful collision-construction exercise against the historical `ec86059a0888c40935cc4439c68841af20e03b17` source is a prototype only. It must not be used to substitute that historical head for the final qualified PR333 parent.
 
@@ -49,18 +49,30 @@ The reviewed ledger binds each collision's base, repaired, research and resultin
 
 The external historical prototype authenticated both parents and successfully constructed all three postimages. It kept the 8,872 paths of historical `R`, added all 270 research paths, and admitted exactly 14 reviewed draft support files. Its outputs are in `prototype-ec86059a-postimages/`; the report explicitly disclaims final-parent and seal status.
 
-## Draft installation map
+## Installed preview layout
 
-| External draft | Intended repository location |
-|---|---|
-| `step4_research_composition_scope.py` | `research/RHRC/integration/documentation_combined/step4_research_composition_scope.py` |
-| `test_step4_research_composition_scope.py` | Same directory, same basename |
-| `qualification/*` | `verification/step4-pr340/`, unchanged basenames |
-| `step4-pr340-research.yml` | `.github/workflows/step4-pr340-research.yml` |
-| `step4-pr340-native-pair.yml` | `.github/workflows/step4-pr340-native-pair.yml` |
-| `routing-prototypes/step4-pr340-inherited-*.yml` | `.github/workflows/`, unchanged basenames; regenerate all eight from final `R` before installation |
+| Implementation | Repository location on the preview branch |
+| --- | --- |
+| Composition validator | `research/RHRC/integration/documentation_combined/step4_research_composition_scope.py` |
+| Composition controls | `research/RHRC/integration/documentation_combined/test_step4_research_composition_scope.py` |
+| Literal fixtures, catalog, adapters and research controls | `verification/step4-pr340/`, at the directory's top level |
+| Dedicated research workflow | `.github/workflows/step4-pr340-research.yml` |
+| Reusable native pair workflow | `.github/workflows/step4-pr340-native-pair.yml` |
+| Eight inherited workflow copies | `.github/workflows/step4-pr340-inherited-*.yml`; render these again from final `R` before the authored composition |
 
-The external prototype script, audit inventories and this plan are review aids rather than automatic source additions. The current install manifest contains 24 source files. The reviewed source census must be computed again after filling final `R` identities, rendering the inherited workflow copies from final `R`, and completing review corrections. The own-policy pin remains zero in `J`.
+`INSTALL_MANIFEST.json` records these 24 source files at their `target` paths.
+Its `draft` fields retain the earlier external drafting names as provenance;
+`qualification/` and `routing-prototypes/` are not installed directories under
+`draft-record-20261214/`. This plan, the installation guide, manifests and other
+review records are in `verification/step4-pr340/draft-record-20261214/`.
+The external prototype script and historical audit inventories remain review
+aids rather than automatic composition additions.
+
+The reviewed source census must be computed again after filling final `R`
+identities, rendering the inherited workflow copies from final `R`, and completing
+review corrections. Installing the preview files has not configured those pins,
+authorized production execution, or sealed a composition. The own-policy pin
+remains zero in `J` until the separate seal successor is constructed.
 
 ## Three-module formal qualification
 
@@ -73,7 +85,7 @@ The external prototype script, audit inventories and this plan are review aids r
 
 All three modules import Mathlib and no arithmetic-project module. The literal expected-type proposals preserve the original hypotheses, quantifier order, implicit/explicit binders and Hilbert-space instances. They are separately retained source fixtures, not types regenerated during qualification. The unused `InnerProduct` notation scope was removed from all three proposals after review; no original Lean source was edited. Mathlib's pinned finite-sum syntax is globally declared, so no additional `BigOperators` scope is needed.
 
-The current catalog SHA-256 is `22ba6433f5412e6231964e1c7166be56f2dcd763f382fa0ed593f8d7fbe9b2de`. The catalog pins all three original source blobs and SHA-256 values, all 49 theorem roots and literal expectations, and Lean `leanprover/lean4:v4.33.0-rc2` with Mathlib `51e6992efd06126df61a496bebf8f49482a4e129`. Every new row has a null original-unit identifier. The original 186-unit contract bytes are independently authenticated and remain unchanged.
+The current catalog SHA-256 is `2599ce8564a3713efc16a50b7337cb64e1610bbb0332eaebfb3c81678da8440f`. The [14 December fixture correction](FIXTURE_CORRECTION_20261214.md) restores the two Hilbert instances retained by `ScalarDual.full_residual`; the earlier reviewed expectation omitted them. The catalog pins all three original source blobs and SHA-256 values, all 49 theorem roots and literal expectations, and Lean `leanprover/lean4:v4.33.0-rc2` with Mathlib `51e6992efd06126df61a496bebf8f49482a4e129`. Every new row has a null original-unit identifier. The original 186-unit contract bytes are independently authenticated and remain unchanged.
 
 The adapter reuses the inherited native execution machinery unchanged. Every execution authenticates the complete combined source policy and original frozen fixtures before staging. The direct/public import census is checked separately: LocalScale has four public plus one tactic import, ReciprocalBlocks three public plus four tactic imports, and ScalarDual four public plus two tactic imports. All are Mathlib modules. Stock runs compile fresh source objects, compare exact types and binder structure, report allowed axioms, export and validate the complete four-channel dependency closure, reject arithmetic-project origins and compiler-trust shortcuts, and authenticate the installed runtime and freshly rebuilt dependency packages. An additional research-only closure check admits only the selected module's own project declarations; the inherited native gate's broader allowance for other `Zeta23` modules is not needed here. Comparisons consume the actual retained logs, source bindings, raw objects, closure graphs and command receipts. Independent repeats use real boot/path provenance; a copied run does not satisfy the pair.
 

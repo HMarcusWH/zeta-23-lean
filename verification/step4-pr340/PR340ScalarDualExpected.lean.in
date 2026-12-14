@@ -6,8 +6,8 @@ public import Zeta23.Step4Compression.Native.ScalarDual
 Literal expected statements proposed from PR340 commit
 22f55b2e145b5b2c665d023a842163ef700ed67e. Review and compile these
 fixtures before source sealing. Qualification must never regenerate them.
-The Hilbert section parameters are explicitly quantified; full_residual
-uses only its normed additive group parameter.
+The Hilbert section parameters are explicitly quantified. The original
+full_residual declaration retains InnerProductSpace and CompleteSpace instances.
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ def E_dual_upper : Prop :=
       2 * (inner ℂ y f).re + 2 * ‖residual U B f y‖ * ‖h‖
 
 def E_full_residual : Prop :=
-  ∀ {E : Type*} [NormedAddCommGroup E] {r r₀ : E} {ρ η : ℝ} (h₀ : ‖r₀‖ ≤ ρ) (herr : ‖r - r₀‖ ≤ η),
+  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {r r₀ : E} {ρ η : ℝ} (h₀ : ‖r₀‖ ≤ ρ) (herr : ‖r - r₀‖ ≤ η),
     ‖r‖ ≤ ρ + η
 
 def E_certified_lower : Prop :=

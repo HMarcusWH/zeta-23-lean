@@ -57,7 +57,7 @@ The canonical entry point is `verification/step4-pr333/canonical_successor.py`; 
 
 ## PR340 composition and qualification
 
-After PR333 is accepted, choose its verified repaired/main predecessor `R`. Read the preview's `COMPOSITION_PLAN.md`, `INSTALLATION_README.md` and `INSTALL_MANIFEST.json`. The reviewed manifest digest is `19b7bff1f5f52d06a522d14e5dfc64ac342f823ba14bf9ac532c9cac5de32a5e`; revalidate it before installation and regenerate the final ledger for configured files.
+After PR333 is accepted, choose its verified repaired/main predecessor `R`. Read the preview's `COMPOSITION_PLAN.md`, `INSTALLATION_README.md` and `INSTALL_MANIFEST.json`. The reviewed manifest digest is `7571a6cf89cac6c4b7733ba6c4c421c931f01b18ffc60f135cf9a793fc6f956e`; revalidate it before installation and regenerate the final ledger for configured files.
 
 Fill only the reviewed `R` commit/tree/policy identities; rerender the eight inherited workflow copies from immutable `R`. Rendering rejects unreviewed preimages. Construct authored merge `J` with parents exactly `[original340, R]`, then seal separate successor `K`. Preserve all ten original research commits and 270 additions. Only three inherited overlaps have computed resolutions: `FILE_CLASSES.json`, `SEMANTIC_CLOSURE_CONFIG.json` and `merge_all_scope.py`. New support files must have exact mode/blob/classification entries.
 
@@ -67,7 +67,7 @@ Use the app-authenticated staging-ref update to launch `K` when canonical genera
 
 New research qualification requires three stock pairs, ten alternate partition pairs of at most six roots, and 19 finite-study jobs. The aggregate requires exactly 32 corresponding receipts. All 49 roots must retain original source bytes, literal expected types/hypotheses, exact imports, axioms, complete module-origin closure, authenticated runtimes and actual independent rebuilds/repeats. This campaign remains separate from the original 186 contracts.
 
-Local evidence: 54 draft controls pass normally and optimized; all 49 fixture headers received independent source review. Authenticated external replays passed 54 parent finite programs, nine early/spectral commands, full signed-dual replay and portable descent, plus additional optimized negative controls. **The Rust descent path and full combined native qualification remain outstanding.** Development compilation, if successful, cannot replace those gates. Use full engine pins `e4eb516643ceeae2cd2cce9cced053bfd22baafe` and `bdcc87bf08c3b0f2e1549ead2be6b9d8256e7884` from the replay manifest.
+Local evidence: the revised 55 draft controls pass normally and optimized. The earlier 49-fixture review missed the two Hilbert instances retained by `ScalarDual.full_residual`; see `FIXTURE_CORRECTION_20261214.md`. The corrected expectation requires fresh compilation. Authenticated external replays passed 54 parent finite programs, nine early/spectral commands, full signed-dual replay and portable descent, plus additional optimized negative controls. **The Rust descent path and full combined native qualification remain outstanding.** Development compilation, if successful, cannot replace those gates. Use full engine pins `e4eb516643ceeae2cd2cce9cced053bfd22baafe` and `bdcc87bf08c3b0f2e1549ead2be6b9d8256e7884` from the replay manifest.
 
 ## Verify final main without mislabeling execution
 

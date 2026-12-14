@@ -18,7 +18,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 CATALOG = HERE / "PR340_RESEARCH_ROOTS.json"
 CATALOG_PATH = "verification/step4-pr340/PR340_RESEARCH_ROOTS.json"
-CATALOG_SHA256 = "22ba6433f5412e6231964e1c7166be56f2dcd763f382fa0ed593f8d7fbe9b2de"
+CATALOG_SHA256 = "2599ce8564a3713efc16a50b7337cb64e1610bbb0332eaebfb3c81678da8440f"
 SCHEMA = "PR340_NATIVE_RESEARCH_SCOPE_V1"
 RESEARCH = "22f55b2e145b5b2c665d023a842163ef700ed67e"
 BASE = "d50f2d2131e7ea8579773dffb3b2b1ada46a4101"
@@ -100,6 +100,11 @@ def load_catalog():
     raw = CATALOG.read_bytes()
     require(sha256(raw).hexdigest() == CATALOG_SHA256, "Research root catalog changed")
     return validate_catalog(read(raw))
+
+
+def authenticate_fixture(raw, expected):
+    require(blob(raw) == expected["blob"] and sha256(raw).hexdigest() == expected["sha256"],
+            "Frozen research expected-type fixture changed")
 
 
 def rows_for(data, scope):
@@ -215,8 +220,8 @@ class ResearchScope:
         selected = next(module for module in self.catalog["modules"] if module["scope"] == rows[0]["scope"])
         expected = selected["fixture"]
         raw = (repo / expected["path"]).read_bytes()
-        require(blob(raw) == expected["blob"] and sha256(raw).hexdigest() == expected["sha256"]
-                and raw == git(repo, "show", authored + ":" + expected["path"])
+        authenticate_fixture(raw, expected)
+        require(raw == git(repo, "show", authored + ":" + expected["path"])
                 == git(repo, "show", head + ":" + expected["path"]),
                 "Frozen research expected-type fixture changed")
         fixture = {**{k: expected[k] for k in ("path", "stage_path", "blob", "sha256")},

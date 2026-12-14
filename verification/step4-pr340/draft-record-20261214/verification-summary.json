@@ -3,6 +3,9 @@
   "final_repaired_parent_pinned": false,
   "fixture_header_review": {
     "compilation_performed": false,
+    "corrected_fixture_compilation": "PENDING_FRESH_RUN",
+    "earlier_review_missed_retained_instances": "ScalarDual.full_residual",
+    "review_correction": "FIXTURE_CORRECTION_20261214.md",
     "reviewer": "lean_s3_family",
     "theorems": 49
   },
@@ -12,18 +15,29 @@
     "roots": 174,
     "scopes": 59
   },
-  "install_manifest_sha256": "19b7bff1f5f52d06a522d14e5dfc64ac342f823ba14bf9ac532c9cac5de32a5e",
+  "install_manifest_sha256": "7571a6cf89cac6c4b7733ba6c4c421c931f01b18ffc60f135cf9a793fc6f956e",
   "install_source_files": 24,
-  "normal_cases": 54,
-  "optimized_cases": 54,
+  "normal_cases": 55,
+  "optimized_cases": 55,
   "original_research_lean_files_changed": false,
+  "prior_development_compilation": {
+    "failed_root": "ScalarDual.full_residual",
+    "full_qualification": false,
+    "head": "223223102ad647c4cf0034931b85f39ace1d6529",
+    "individually_reported_roots": 48,
+    "job": 151320935876,
+    "old_fixture_modules_compiled": 3,
+    "run": 49189465926,
+    "source_modules_compiled": 3,
+    "status": "FAIL"
+  },
   "proof_acceptance": false,
   "python_controls": {
     "artifact_aggregate": 14,
     "composition": 13,
     "dedicated_workflow": 4,
     "inherited_workflow_routes": 13,
-    "research_scope_imports_closure": 10
+    "research_scope_imports_closure": 11
   },
   "schema": "LOCAL_PR340_DRAFT_VERIFICATION_V1",
   "source_authenticated_render_copies": 8,

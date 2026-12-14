@@ -37,6 +37,18 @@ class ResearchScopeControls(unittest.TestCase):
             with self.subTest(kind=kind), self.assertRaises(ValueError):
                 qualify.validate_catalog(data)
 
+    def test_full_residual_omitted_hilbert_instances_reject_at_frozen_fixture_boundary(self):
+        module = next(m for m in self.data["modules"] if m["scope"] == "pr340-scalar-dual")
+        expected = module["fixture"]
+        raw = (qualify.HERE / Path(expected["path"]).name).read_bytes()
+        qualify.authenticate_fixture(raw, expected)
+        prefix = "def E_full_residual : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] "
+        retained = "[InnerProductSpace ℂ E] [CompleteSpace E] "
+        self.assertEqual(raw.count((prefix + retained).encode()), 1)
+        bad = raw.replace((prefix + retained).encode(), prefix.encode(), 1)
+        with self.assertRaisesRegex(ValueError, "Frozen research expected-type fixture changed"):
+            qualify.authenticate_fixture(bad, expected)
+
     def test_source_epoch_original_units_and_acceptance_promotion_reject(self):
         replacements = {"schema": "unknown", "research_head": "0" * 40,
                         "research_tree": "0" * 40, "lean": "another-version",

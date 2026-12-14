@@ -99,17 +99,17 @@
       "target": "verification/step4-pr340/PR340ReciprocalBlocksExpected.lean.in"
     },
     {
-      "bytes": 5364,
+      "bytes": 5441,
       "draft": "qualification/PR340ScalarDualExpected.lean.in",
-      "git_blob": "95a5bd334af79f855623f5f96acc6e29f5cf91c2",
-      "sha256": "5f7586d7c0b56b3c9aeda780364a0f668c6a12fc404350473c76b6e978cfaf8b",
+      "git_blob": "0a6fc761357a0f57ac458079a21a2939a6744bbc",
+      "sha256": "741b2cbe41d7e70155211d4cb4e8c6097896845657eab5203566c840bd7aa7be",
       "target": "verification/step4-pr340/PR340ScalarDualExpected.lean.in"
     },
     {
       "bytes": 17937,
       "draft": "qualification/PR340_RESEARCH_ROOTS.json",
-      "git_blob": "05b97781e25d62b338ff658bea78f5d1989f1844",
-      "sha256": "22ba6433f5412e6231964e1c7166be56f2dcd763f382fa0ed593f8d7fbe9b2de",
+      "git_blob": "82f4c089e69d929abd5dac933cada202e4254252",
+      "sha256": "2599ce8564a3713efc16a50b7337cb64e1610bbb0332eaebfb3c81678da8440f",
       "target": "verification/step4-pr340/PR340_RESEARCH_ROOTS.json"
     },
     {
@@ -120,10 +120,10 @@
       "target": "verification/step4-pr340/aggregate_research.py"
     },
     {
-      "bytes": 14752,
+      "bytes": 14893,
       "draft": "qualification/qualify_research.py",
-      "git_blob": "7b423fbd729f9e542a2ff5b6e9bff622db2d0185",
-      "sha256": "8e0631421312a3be21725e258a465b28d1c4ba052da57eec64ac35b18431cece",
+      "git_blob": "036b9c7810e8a235a5b899096dee0715dcb1f13e",
+      "sha256": "5b5ec80bc707ec4191176f45ab125797ce774a76abed64e1150329ca084cf38d",
       "target": "verification/step4-pr340/qualify_research.py"
     },
     {
@@ -148,10 +148,10 @@
       "target": "verification/step4-pr340/test_research_aggregate.py"
     },
     {
-      "bytes": 6833,
+      "bytes": 7638,
       "draft": "qualification/test_research_scope.py",
-      "git_blob": "4a04f2aa4968323fd95cf1bb46aadfd579071d36",
-      "sha256": "6c7e6cc3138d9cff3945d5c6347dbedb9020cca1ed98b04a5b6ddcce4817e35f",
+      "git_blob": "8851b399b5de81ba0cb02a7be1f866a6efd73bed",
+      "sha256": "7d70fb986d8a9714a67b1a87ea7345a0c6df96d800a6bd024616858fa2699c60",
       "target": "verification/step4-pr340/test_research_scope.py"
     },
     {
