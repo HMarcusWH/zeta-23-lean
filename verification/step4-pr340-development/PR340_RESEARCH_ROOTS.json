@@ -34,10 +34,10 @@
     },
     {
       "fixture": {
-        "blob": "95a5bd334af79f855623f5f96acc6e29f5cf91c2",
+        "blob": "0a6fc761357a0f57ac458079a21a2939a6744bbc",
         "name": "PR340ScalarDualExpected",
         "path": "verification/step4-pr340/PR340ScalarDualExpected.lean.in",
-        "sha256": "5f7586d7c0b56b3c9aeda780364a0f668c6a12fc404350473c76b6e978cfaf8b",
+        "sha256": "741b2cbe41d7e70155211d4cb4e8c6097896845657eab5203566c840bd7aa7be",
         "stage_path": "PR340ScalarDualExpected.lean"
       },
       "module": "Zeta23.Step4Compression.Native.ScalarDual",

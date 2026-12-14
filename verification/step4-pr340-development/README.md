@@ -11,7 +11,7 @@ tree, modify either PR, promote a supplier, or admit RH, C1, or Step 4.
 - Compiler: `leanprover/lean4:v4.33.0-rc2`.
 - Mathlib: `51e6992efd06126df61a496bebf8f49482a4e129`.
 - Reviewed catalog SHA-256:
-  `22ba6433f5412e6231964e1c7166be56f2dcd763f382fa0ed593f8d7fbe9b2de`.
+  `2599ce8564a3713efc16a50b7337cb64e1610bbb0332eaebfb3c81678da8440f`.
 - Original modules: LocalScale (13 theorems), ReciprocalBlocks (19), and
   ScalarDual (17). All 49 roots use the reviewed literal expected statements.
 
@@ -41,8 +41,10 @@ The project stage and project object directory must be new. No project objects
 are restored from cache. Each original module and literal fixture is compiled
 fresh, followed by its actual-versus-expected consumers, rigid universe/binder
 checks, and `#print axioms` reports. The unchanged native positive comparator
-control and four negative controls run first. A failed module is retained as a
-failure while the other two modules are still attempted.
+control and four negative controls run first. After ScalarDual is compiled, an
+additional literal challenge omits the two Hilbert instances from full_residual
+and must fail at the unchanged exact-type comparator. A failed module is retained
+as a failure while the other two modules are still attempted.
 
 The uploaded artifact retains source bindings, exact commands and exit codes,
 compiler and dependency identities, raw compiler logs, the generated consumer
@@ -69,5 +71,17 @@ python3 -B verification/step4-pr340-development/compile.py compile \
   --runtime-receipt "$RUNNER_TEMP/pr340-runtime-evidence/authentication/runtime-receipt.json"
 ```
 
-The source preparation and local rejection controls have been checked. The
-three Lean modules and fixtures have not yet been compiled by this runner.
+## Reviewed fixture correction — 14 December 2026
+
+[Run 49189465926](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/49189465926/job/151320935876)
+compiled all three original modules and all three earlier fixtures, but the
+exact-type consumer rejected `ScalarDual.full_residual`. Its literal expectation
+had omitted `[InnerProductSpace ℂ E] [CompleteSpace E]`, which the original Lean
+declaration retains. The remaining 48 roots emitted individual success markers;
+the development aggregate failed and is not a 49-root acceptance receipt.
+
+This revision restores both instances in the literal expected proposition and
+repins the catalog. It preserves all original source blobs, compiler pins, 49
+roots, and comparator implementations. The former expectation is now an explicit
+negative challenge against the actual original declaration. This source revision
+still requires a fresh hosted run; prior partial results do not qualify it.

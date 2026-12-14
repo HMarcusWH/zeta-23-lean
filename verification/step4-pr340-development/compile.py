@@ -21,7 +21,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 RESEARCH = "22f55b2e145b5b2c665d023a842163ef700ed67e"
 RESEARCH_TREE = "ca887788558d32af451a8340f8c53c139eb5de67"
-CATALOG_SHA256 = "22ba6433f5412e6231964e1c7166be56f2dcd763f382fa0ed593f8d7fbe9b2de"
+CATALOG_SHA256 = "2599ce8564a3713efc16a50b7337cb64e1610bbb0332eaebfb3c81678da8440f"
 LEAN = "leanprover/lean4:v4.33.0-rc2"
 MATHLIB = "51e6992efd06126df61a496bebf8f49482a4e129"
 CONFIG_BLOBS = {
@@ -141,6 +141,23 @@ def load_module(name, path):
     return result
 
 
+def omitted_hilbert_fixture_probe(checks):
+    # Keep the rejected earlier literal expectation as a regression challenge.
+    # It is deliberately written independently, never derived from the root type.
+    source = """import Lean
+import Zeta23.Step4Compression.Native.ScalarDual
+noncomputable section
+namespace PR340OmittedHilbertControl
+def Expected : Prop :=
+  ∀ {E : Type*} [NormedAddCommGroup E] {r r₀ : E} {ρ η : ℝ}
+    (h₀ : ‖r₀‖ ≤ ρ) (herr : ‖r - r₀‖ ≤ η),
+    ‖r‖ ≤ ρ + η
+end PR340OmittedHilbertControl
+"""
+    return source + checks.BINDERS + checks.rigid(
+        "ScalarDual.full_residual", "PR340OmittedHilbertControl.Expected")
+
+
 def compile_all(repo, stage, out, runtime_receipt):
     require(not os.environ.get("LEAN_PATH") and not os.environ.get("LEAN_SRC_PATH"), "inherited Lean search path")
     data, files, requested = frozen_inputs(repo)
@@ -230,6 +247,12 @@ def compile_all(repo, stage, out, runtime_receipt):
             try:
                 lean(label + "-source", stage / spec["path"], objects / spec["path"].replace(".lean", ".olean"))
                 lean(label + "-fixture", stage / fixture["stage_path"], objects / (fixture["name"] + ".olean"))
+                if label == "pr340-scalar-dual":
+                    control = stage / "Control_scalar_omitted_hilbert.lean"
+                    control.write_text(omitted_hilbert_fixture_probe(checks))
+                    lean(label + "-omitted-hilbert-binders", control,
+                         reject="M27 exact elaborated type mismatch")
+                    result["omitted_hilbert_fixture_control"] = "PASS_ACTUAL_COMPARATOR_REJECTION"
                 source = f"import Lean\nimport {spec['module']}\nimport {fixture['name']}\n" + checks.BINDERS
                 for row in rows:
                     source += f"\nexample : {row['expected']} := @{row['root']}\n" + checks.rigid(row["root"], row["expected"])
