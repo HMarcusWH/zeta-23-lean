@@ -269,6 +269,22 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    composed_v2_repair = "3dc1cc3f0bceb11f34ac222ca4088a6de350395b"
+    composed_v2_research = "da429f767bc4bad8d815f7aed2b85982ad15f237"
+    if composition_ancestor(composed_v2_repair) and composition_ancestor(composed_v2_research):
+        from . import step4_research_composition_scope_v2
+        return step4_research_composition_scope_v2.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_RESEARCH_COMPOSITION_V2_SCOPE.json" not in tree(repo, head),
+            "Unreviewed research composition V2 marker")
+
+    composed_research = "22f55b2e145b5b2c665d023a842163ef700ed67e"
+    composed_repair = "600018f35a5da7b1c6d51570ea089be75bc88ec0"
+    if composition_ancestor(composed_research) and composition_ancestor(composed_repair):
+        from . import step4_research_composition_scope
+        return step4_research_composition_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_RESEARCH_COMPOSITION_SCOPE.json" not in tree(repo, head),
+            "Unreviewed research composition marker")
+
     repair_v2_base = "600018f35a5da7b1c6d51570ea089be75bc88ec0"
     if head != repair_v2_base and composition_ancestor(repair_v2_base):
         from . import step4_repair_scope_v2

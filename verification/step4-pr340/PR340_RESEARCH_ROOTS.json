@@ -1,0 +1,453 @@
+{
+  "lean": "leanprover/lean4:v4.33.0-rc2",
+  "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "modules": [
+    {
+      "fixture": {
+        "blob": "58e44b0fc7e8e07f7ccf87a65b1845748508f9d2",
+        "name": "PR340LocalScaleExpected",
+        "path": "verification/step4-pr340/PR340LocalScaleExpected.lean.in",
+        "sha256": "0106daf33429860b8809b202a0ffd92585430c5e83a6b1e948a0c23b40150a89",
+        "stage_path": "PR340LocalScaleExpected.lean"
+      },
+      "module": "Zeta23.Step4Compression.Native.LocalScale",
+      "path": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "scope": "pr340-local-scale",
+      "source_blob": "1b5b4607438d1a73ece27af790ce40079bffc059",
+      "source_sha256": "66ce695801bc29bec7c87f010e889afe06d73ec91fb05c210241650e100b0b44",
+      "theorem_count": 13
+    },
+    {
+      "fixture": {
+        "blob": "aa272840b75d16effc95b848ddea8af922ae5f37",
+        "name": "PR340ReciprocalBlocksExpected",
+        "path": "verification/step4-pr340/PR340ReciprocalBlocksExpected.lean.in",
+        "sha256": "dee8e73bbce7b46f4f933c86a7ec9ba63e60fd1d86c7e5094434bbdf27dcb57d",
+        "stage_path": "PR340ReciprocalBlocksExpected.lean"
+      },
+      "module": "Zeta23.Step4Compression.Native.ReciprocalBlocks",
+      "path": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "scope": "pr340-reciprocal-blocks",
+      "source_blob": "53f447043bb8cd6c85dfac02d135ae5f2a317d91",
+      "source_sha256": "718b3b387ee7ec93de58fd1f40a20442c14e10b87478027750d0ea79ec8bf6a3",
+      "theorem_count": 19
+    },
+    {
+      "fixture": {
+        "blob": "0a6fc761357a0f57ac458079a21a2939a6744bbc",
+        "name": "PR340ScalarDualExpected",
+        "path": "verification/step4-pr340/PR340ScalarDualExpected.lean.in",
+        "sha256": "741b2cbe41d7e70155211d4cb4e8c6097896845657eab5203566c840bd7aa7be",
+        "stage_path": "PR340ScalarDualExpected.lean"
+      },
+      "module": "Zeta23.Step4Compression.Native.ScalarDual",
+      "path": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "scope": "pr340-scalar-dual",
+      "source_blob": "306d6e03e225b6ad71679849fa6493b32e84cf56",
+      "source_sha256": "897576ae09ea2ffc3c262fe8efcd467a7cca569e5aa6f1e50ba6f0c8cc3ba090",
+      "theorem_count": 17
+    }
+  ],
+  "original_pr333_contract_units": 186,
+  "original_pr333_contracts_modified": false,
+  "proof_acceptance": false,
+  "research_head": "22f55b2e145b5b2c665d023a842163ef700ed67e",
+  "research_tree": "ca887788558d32af451a8340f8c53c139eb5de67",
+  "root_denominator": 49,
+  "rows": [
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_block_criterion",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.block_criterion",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_block_iff",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.block_iff",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_energy_add",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.energy_add",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_energy_log_to_power",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.energy_log_to_power",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_energy_mono",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.energy_mono",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_energy_pos",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.energy_pos",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_failed_chain",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.failed_chain",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_finite_blocks",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.finite_blocks",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_finite_from_log_bound",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.finite_from_log_bound",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_grid_step",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.grid_step",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_late_plateau",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.late_plateau",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_log_two_bounds",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.log_two_bounds",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_no_interior_zero",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.no_interior_zero",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_no_plateaus_of_poleGrowth",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.no_plateaus_of_poleGrowth",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_numerical_bound",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.numerical_bound",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_plateau_cost",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.plateau_cost",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_plateaus_iff_all_blocks",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.plateaus_iff_all_blocks",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_simultaneous_grid",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.simultaneous_grid",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ReciprocalBlocksExpected.E_small_base",
+      "expected_file": "PR340ReciprocalBlocksExpected",
+      "file": "Zeta23/Step4Compression/Native/ReciprocalBlocks.lean",
+      "root": "ReciprocalBlocks.small_base",
+      "scope": "pr340-reciprocal-blocks",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_blocks_fit",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.blocks_fit",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_cancel_main",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.cancel_main",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_certified_lower",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.certified_lower",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_cofinal_certificates",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.cofinal_certificates",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_cofinal_transfer",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.cofinal_transfer",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_commutator_product",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.commutator_product",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_compression_error",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.compression_error",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_dual_upper",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.dual_upper",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_force_negative",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.force_negative",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_full_residual",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.full_residual",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_negative_blocks_of_samples",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.negative_blocks_of_samples",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_packed_witnesses",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.packed_witnesses",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_sector_bounds",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.sector_bounds",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_split_pairing",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.split_pairing",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_tail_cost",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.tail_cost",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_three_term_factor",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.three_term_factor",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340ScalarDualExpected.E_too_many_exceptions",
+      "expected_file": "PR340ScalarDualExpected",
+      "file": "Zeta23/Step4Compression/Native/ScalarDual.lean",
+      "root": "ScalarDual.too_many_exceptions",
+      "scope": "pr340-scalar-dual",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_centered_sites",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.centered_sites",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_det_lt_of_large_mixed",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.det_lt_of_large_mixed",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_exclude_right_sites",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.exclude_right_sites",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_factor_of_ne",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.factor_of_ne",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_factor_zero",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.factor_zero",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_fails_of_escape",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.fails_of_escape",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_gain_beats_tie_break",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.gain_beats_tie_break",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_gain_tendsto",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.gain_tendsto",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_mixed_escape_of_envelope",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.mixed_escape_of_envelope",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_multiplier_tendsto",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.multiplier_tendsto",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_order_matters",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.order_matters",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_passes_of_decay",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.passes_of_decay",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    },
+    {
+      "expected": "PR340LocalScaleExpected.E_right_site_eventually_visible",
+      "expected_file": "PR340LocalScaleExpected",
+      "file": "Zeta23/Step4Compression/Native/LocalScale.lean",
+      "root": "Zeta23.Step4Compression.Native.LocalScale.right_site_eventually_visible",
+      "scope": "pr340-local-scale",
+      "unit_id": null
+    }
+  ],
+  "schema": "PR340_NATIVE_RESEARCH_ROOTS_V1",
+  "supplier_promotions": 0
+}

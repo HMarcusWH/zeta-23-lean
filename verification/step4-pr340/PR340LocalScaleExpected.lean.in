@@ -1,0 +1,89 @@
+module
+
+public import Zeta23.Step4Compression.Native.LocalScale
+
+/-!
+Literal expected statements proposed from PR340 commit
+22f55b2e145b5b2c665d023a842163ef700ed67e. Review and compile these
+fixtures before source sealing. Qualification must never regenerate them.
+The Hilbert section parameters are explicitly quantified; full_residual
+uses only its normed additive group parameter.
+-/
+
+@[expose] public section
+
+noncomputable section
+open Filter
+open scoped Topology
+open Zeta23.Step4Compression.Native.LocalScale
+
+namespace PR340LocalScaleExpected
+
+def E_factor_zero : Prop :=
+  factor 0 = 1
+
+def E_factor_of_ne : Prop :=
+  ∀ {z : ℂ} (hz : z ≠ 0),
+    factor z = Complex.sinh z / z
+
+def E_multiplier_tendsto : Prop :=
+  ∀ (c : ℝ) (w : ℂ),
+    Tendsto (multiplier c w) atTop (𝓝 1)
+
+def E_gain_tendsto : Prop :=
+  ∀ (a b : ℝ) (w : ℂ),
+    Tendsto (gain a b w) atTop (𝓝 (Real.exp w.re))
+
+def E_right_site_eventually_visible : Prop :=
+  ∀ (a b : ℝ) {w : ℂ} (hw : 0 < w.re),
+    ∀ᶠ q in atTop, 1 < gain a b w q
+
+def E_gain_beats_tie_break : Prop :=
+  ∀ {g m : ℝ} (hg : 1 < g) (hm : 0 < m),
+    Tendsto (fun n : ℕ => g ^ n * m ^ n.sqrt) atTop atTop
+
+def E_mixed_escape_of_envelope : Prop :=
+  ∀ {energy : ℕ → ℝ} {C g m : ℝ}
+    (hc : 0 < C) (hg : 1 < g) (hm : 0 < m)
+    (bound : ∀ᶠ n in atTop, C * (g ^ n * m ^ n.sqrt) ≤ energy n),
+    Tendsto energy atTop atTop
+
+def E_det_lt_of_large_mixed : Prop :=
+  ∀ {x : Entries} {C : ℝ}
+    (hd : x.left * x.right ≤ C) (hm : C + 1 < x.mixedNorm ^ 2),
+    x.det < -1
+
+def E_fails_of_escape : Prop :=
+  ∀ {A : ℕ → ℕ → Entries} {q : ℕ}
+    (diag : ∃ C : ℝ, ∀ᶠ n in atTop, (A q n).left * (A q n).right ≤ C)
+    (mixed : Tendsto (fun n => (A q n).mixedNorm ^ 2) atTop atTop),
+    ¬ Passes A q
+
+def E_passes_of_decay : Prop :=
+  ∀ {A : ℕ → ℕ → Entries} {q : ℕ}
+    (diag : ∀ᶠ n in atTop, 0 ≤ (A q n).left * (A q n).right)
+    (mixed : Tendsto (fun n => (A q n).mixedNorm ^ 2) atTop (𝓝 0)),
+    Passes A q
+
+def E_exclude_right_sites : Prop :=
+  ∀ (a b : ℝ) (S : Set ℂ) (A : ℕ → ℕ → Entries)
+    (diag : ∀ᶠ q in atTop, ∃ C : ℝ, ∀ᶠ n in atTop, (A q n).left * (A q n).right ≤ C)
+    (escape : ∀ᶠ q in atTop, (∃ w ∈ S, 1 < gain a b w q) →
+      Tendsto (fun n => (A q n).mixedNorm ^ 2) atTop atTop)
+    (upper : ∃ᶠ q in atTop, Passes A q),
+    ∀ w ∈ S, w.re ≤ 0
+
+def E_centered_sites : Prop :=
+  ∀ (a b : ℝ) (S : Set ℂ) (A : ℕ → ℕ → Entries)
+    (reflection : ∀ w ∈ S, -w ∈ S)
+    (diag : ∀ᶠ q in atTop, ∃ C : ℝ, ∀ᶠ n in atTop, (A q n).left * (A q n).right ≤ C)
+    (escape : ∀ᶠ q in atTop, (∃ w ∈ S, 1 < gain a b w q) →
+      Tendsto (fun n => (A q n).mixedNorm ^ 2) atTop atTop)
+    (upper : ∃ᶠ q in atTop, Passes A q),
+    ∀ w ∈ S, w.re = 0
+
+def E_order_matters : Prop :=
+  (∀ n : ℕ, ∀ᶠ q in atTop, n ≤ q) ∧
+    ¬ (∃ᶠ q : ℕ in atTop, ∃ᶠ n in atTop, n ≤ q)
+
+end PR340LocalScaleExpected

@@ -1,0 +1,9 @@
+xi.py sha256 079d385677ef5685f7d6a82d4cd228023f3e213ba16acc32f98a4825191569c8
+xi.json sha256 cc17855b7061a21eb32de906a6f74aa87660d159d864ed4ba456692c6fd0fa2d
+64 rows, 8 centers
+PASS -IB xi.py
+PASS -IOB xi.py --reflect
+fixed.json sha256 a2d447b2f0b65243eb177d78d649b2ab08f429a1925a43fb4287c3db019ee82e
+256 rows, 1 centers
+PASS -IB xi.py --fixed
+PASS -IOB xi.py --fixed --reflect
