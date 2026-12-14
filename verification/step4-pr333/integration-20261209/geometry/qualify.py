@@ -450,6 +450,16 @@ def stock(args):
             git(repo, "merge-base", "--is-ancestor", spec["freeze"], head)
             require(fixture == git(repo, "show", spec["freeze"] + ":" + spec["fixture"])
                     and blob(fixture) == spec["fixture_blob"], "fixture differs from its independent freeze")
+        fixture_compatibility = {}
+        if args.scope == "s34":
+            compatibility_path = REL + "fixture_compatibility.py"
+            recs[compatibility_path] = authenticate_file(repo, head, compatibility_path)
+            compatibility = load("geometry_fixture_compatibility", repo / compatibility_path)
+            fixture, fixture_compatibility[spec["fixture"]] = compatibility.materialize(spec["fixture"], fixture)
+            supplemental_path = S34_JOIN["fixture"]
+            supplemental_module = S34_JOIN["fixture_module"]
+            extra_fixtures[supplemental_module], fixture_compatibility[supplemental_path] = \
+                compatibility.materialize(supplemental_path, extra_fixtures[supplemental_module])
         for path, frozen_blob in spec.get("frozen_dependencies", {}).items():
             recs[path] = authenticate_file(repo, head, path)
             require(recs[path]["git_blob"] == frozen_blob
@@ -474,6 +484,7 @@ def stock(args):
         compiler_prefix = Path(commands.run("compiler-prefix", ["lake", "env", "lean", "--print-prefix"]).strip())
         state.update({"sources": recs, "source_receipt_sha256": digest(args.source_receipt),
                       "fixture_provenance": spec["provenance"], "fixture_freeze": spec["freeze"],
+                      "fixture_compatibility": fixture_compatibility,
                       "configuration_sha256": {n: hashlib.sha256(b).hexdigest() for n, b in config.items()},
                       "compiler": version.strip(), "package_source_revisions": package_records,
                       "compiler_binary_sha256": digest(compiler_prefix / "bin/lean"),

@@ -9,7 +9,7 @@ import sys
 from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
 from replay_successor import direct_elaboration_args, direct_elaboration_profile
-from s3_direct import build_module
+from s3_execution import build_module
 
 
 HERE = Path(__file__).resolve().parent

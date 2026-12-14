@@ -21,7 +21,7 @@ lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Apache-2.0.
 
 noncomputable section
 open Real Matrix Finset Module LinearMap Submodule Parameters LevelPlaces.LevelForm
-open scoped Matrix ComplexOrder BigOperators
+open scoped Matrix ComplexOrder BigOperators InnerProductSpace
 open Zeta23Arithmetic.Research.Step4Compression.Continuation
 
 namespace Zeta23Arithmetic.Research.Step4Compression.S34

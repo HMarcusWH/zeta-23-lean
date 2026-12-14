@@ -205,6 +205,26 @@ class NativeControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'recorded clean sources'):
                 qualify.verify_dependency_artifacts(path, environment, good)
 
+    def test_independent_dependency_executions_bind_real_host_identity(self):
+        first = {"execution_context": {
+            "host_schema": "PR333_EXECUTION_HOST_V1", "hostname": "reused-vm-image",
+            "kernel_boot_id": "11111111-1111-4111-8111-111111111111"},
+            "packages": {"mathlib": {"path": "/private/stage/.lake/packages/mathlib"}}}
+        second = deepcopy(first)
+        with self.assertRaisesRegex(ValueError, "same host and paths"):
+            qualify.require_independent_dependency_executions(first, second)
+        second["execution_context"].update(runner_name="another", job="b", run_id="2")
+        with self.assertRaisesRegex(ValueError, "same host and paths"):
+            qualify.require_independent_dependency_executions(first, second)
+        second["execution_context"]["kernel_boot_id"] = "22222222-2222-4222-8222-222222222222"
+        qualify.require_independent_dependency_executions(first, second)
+        second = deepcopy(first)
+        second["packages"]["mathlib"]["path"] = "/private/another/.lake/packages/mathlib"
+        qualify.require_independent_dependency_executions(first, second)
+        second["packages"] = {}
+        with self.assertRaisesRegex(ValueError, "package identities"):
+            qualify.require_independent_dependency_executions(first, second)
+
     def reports(self):
         return '\n'.join(MARKER + '\nNATIVE_BINDER_PASS ' + r['root'] + ' 2\n' +
                          "'" + r['root'] + "' does not depend on any axioms" for r in self.rows) + '\n'

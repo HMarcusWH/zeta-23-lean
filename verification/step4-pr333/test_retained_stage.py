@@ -11,8 +11,9 @@ import unittest
 from unittest.mock import patch
 
 import compact_preflight as probes
+import historical_compact as history
 import retained_stage as t
-from s3_direct import HERE, REPO, diagnostic, git, read_blob
+from s3_execution import HERE, REPO, diagnostic, git, read_blob
 
 
 class Controls(unittest.TestCase):
@@ -86,10 +87,74 @@ class Controls(unittest.TestCase):
         ledger = json.loads((HERE / "r3-research-intake-20261212/CI_REPAIRS.json").read_bytes())
         self.assertEqual({row["path"] for row in ledger["sources"]},
                          {m.replace(".", "/") + ".lean" for m in probes.ERRORS})
-        for row in ledger["sources"]:
-            old = git("show", ledger["diagnostic_head"] + ":" + row["path"])
+        for module in probes.ERRORS:
+            head, row = probes.repair_record(module)
+            old = git("show", head + ":" + row["path"])
             self.assertEqual(hashlib.sha256(old).hexdigest(), row["preimage_sha256"])
             self.assertEqual(t.sha256(REPO / row["path"]), row["postimage_sha256"])
+
+    def test_direct_driver_split_preserves_both_authenticated_sources(self):
+        frozen = git("show", "9f62bf89b4e86adcdfea155c2322859bed000bdd:verification/step4-pr333/s3_direct.py")
+        optimized = git("show", "d50f2d2131e7ea8579773dffb3b2b1ada46a4101:verification/step4-pr333/s3_direct.py")
+        self.assertEqual((HERE / "s3_direct.py").read_bytes(), frozen)
+        self.assertEqual((HERE / "s3_execution.py").read_bytes(), optimized)
+        shell = (HERE / "qualify_s3_direct.sh").read_text()
+        self.assertEqual(shell.count('"$here/s3_execution.py"'), 3)
+        self.assertNotIn('"$here/s3_direct.py"', shell)
+        shared = (HERE / "qualify_shared.py").read_bytes()
+        self.assertEqual(shared, git("show", "d50f2d2131e7ea8579773dffb3b2b1ada46a4101:verification/step4-pr333/qualify_shared.py"))
+        self.assertEqual((HERE / "qualify_shared_execution.py").read_bytes(),
+                         shared.replace(b"from s3_direct import", b"from s3_execution import"))
+
+    def test_comparison_repair_transition_rejects_source_drift(self):
+        with patch.object(probes, "sha256", return_value="0" * 64):
+            with self.assertRaisesRegex(ValueError, "transition changed"):
+                probes.repair_record(probes.ROW)
+
+    def historical_repository(self):
+        root = self.temp / "historical-source"
+        subprocess.run(["git", "init", "-q", root], check=True)
+        for value in ("first", "second", "third"):
+            (root / "source").write_text(value)
+            history.git(root, "add", "source")
+            history.git(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                        "commit", "-qm", value)
+        return root, history.git(root, "rev-parse", "HEAD").decode().strip()
+
+    def test_historical_shallow_fetch_is_isolated_from_source(self):
+        root, head = self.historical_repository()
+        before = history.source_identity(root)
+        worktrees = history.git(root, "worktree", "list", "--porcelain")
+        with history.isolated_checkout(root, head, self.temp) as (checkout, temporary, record):
+            child = temporary / "frozen-child"
+            history.git(checkout, "worktree", "add", "--detach", str(child), head)
+            history.git(child, "fetch", "--no-tags", "--depth", "1", "origin", head)
+            self.assertEqual(history.git(child, "rev-parse", "--is-shallow-repository").strip(), b"true")
+            self.assertEqual(history.source_identity(root), before)
+            self.assertEqual(record["source"], before)
+            self.assertEqual(record["historical"]["head"], head)
+            self.assertFalse(record["proof_acceptance"])
+        self.assertFalse(temporary.exists())
+        self.assertEqual(history.source_identity(root), before)
+        self.assertEqual(history.git(root, "worktree", "list", "--porcelain"), worktrees)
+
+    def test_historical_checkout_rejects_changed_source(self):
+        root, head = self.historical_repository()
+        with self.assertRaisesRegex(ValueError, "changed the source history"):
+            with history.isolated_checkout(root, head, self.temp):
+                history.git(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                            "commit", "--allow-empty", "-qm", "unexpected source mutation")
+
+    def test_historical_checkout_requires_complete_exact_history(self):
+        root, head = self.historical_repository()
+        with self.assertRaisesRegex(ValueError, "exact commit"):
+            with history.isolated_checkout(root, "HEAD", self.temp):
+                self.fail("symbolic historical identity was accepted")
+        shallow = self.temp / "shallow"
+        subprocess.run(["git", "clone", "--quiet", "--depth", "1", root.as_uri(), str(shallow)], check=True)
+        with self.assertRaisesRegex(ValueError, "complete source history"):
+            with history.isolated_checkout(shallow, head, self.temp):
+                self.fail("shallow source history was accepted")
 
     def test_diagnostic_keeps_first_error_and_tail(self):
         log = "warning\n" * 4000 + "RowCaps.lean:474: error: failed to synthesize\n" + "more\n" * 8000 + "end"
