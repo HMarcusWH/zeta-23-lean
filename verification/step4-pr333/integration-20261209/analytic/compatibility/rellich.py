@@ -1,7 +1,7 @@
 """Authenticated Lean-4.35 transport for the Family003 external sources.
 
 Retain the upstream checkout, its original patch/index tree, configuration and
-receipt. Compile separate trees for two Rellich API edits and two explicit
+receipt. Compile separate trees for two Rellich API edits, three explicit
 OAI singletons and the finite RowCaps coordinate family. The arithmetic hypotheses and dependency pins are unchanged.
 """
 import copy
@@ -34,6 +34,9 @@ GLOBAL_ENCODING_SHA256 = "6403bdb690c1fed113b1614ff8e2bfd2432779f2a0488744a8def5
 ROW_CAPS = "OAI.NumberTheory.DirichletL.CubicSieve.RowCaps"
 ROW_CAPS_MANIFEST = "row-caps-manifest.json"
 ROW_CAPS_SHA256 = "44a7afadb151e4b7dff55d9eec1ac0a584289e1f6d4719169be1567d51ed568a"
+SMOOTH_TESTS = "OAI.NumberTheory.DirichletL.Eisenstein.SmoothTests"
+SMOOTH_TESTS_MANIFEST = "smooth-tests-manifest.json"
+SMOOTH_TESTS_SHA256 = "06bdd0a3bdcec43b832940d3dc9f7678be03048c321360e94181e3eec3a5073b"
 OAI_STAGE = ".family003/oai-lean435"
 
 
@@ -148,6 +151,17 @@ def row_caps_manifest():
     return value
 
 
+def smooth_tests_manifest():
+    data = (HERE / SMOOTH_TESTS_MANIFEST).read_bytes()
+    value = json.loads(data)
+    require(digest(data) == SMOOTH_TESTS_SHA256 and value["schema"] == "STEP4_SMOOTH_TESTS_COMPATIBILITY_V1"
+            and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
+            and value["module"] == SMOOTH_TESTS and value["path"] == SMOOTH_TESTS.replace(".", "/") + ".lean"
+            and value["original_sources_changed"] is False and value["proof_acceptance"] is False,
+            "SmoothTests compatibility manifest changed")
+    return value
+
+
 def coordinate_transform(data, row):
     require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
             "wrong RowCaps source preimage")
@@ -183,7 +197,7 @@ def record_bytes(record):
 
 
 def external_receipt(record, source_identity):
-    """Reconstruct all five edits independently of the stage or supplied result."""
+    """Reconstruct all six edits independently of the stage or supplied result."""
     row = frequency_manifest()
     require(digest(record_bytes(record)) == row["original_upstream_receipt_sha256"]
             and record["revision"] == row["original_revision"] and record["tree"] == row["original_tree"]
@@ -211,17 +225,26 @@ def external_receipt(record, source_identity):
     require(sources[ROW_CAPS] == caps["before_sha256"], "RowCaps source differs")
     sources[ROW_CAPS] = caps["after_sha256"]
     require(digest(record_bytes(sources)) == caps["effective_inventory_sha256"],
+            "Family003 RowCaps inventory differs")
+    smooth = smooth_tests_manifest()
+    require(digest(record_bytes(sources)) == smooth["parent_effective_inventory_sha256"]
+            and record["revision"] == smooth["original_revision"]
+            and record["tree"] == smooth["original_tree"], "SmoothTests parent inventory differs")
+    require(sources[SMOOTH_TESTS] == smooth["before_sha256"], "SmoothTests source differs")
+    sources[SMOOTH_TESTS] = smooth["after_sha256"]
+    require(digest(record_bytes(sources)) == smooth["effective_inventory_sha256"],
             "Family003 effective inventory differs")
-    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V5",
+    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V6",
             "status": "APPLIED_SOURCE_ONLY", "manifest_sha256": MANIFEST_SHA256,
             "frequency_manifest_sha256": FREQUENCY_SHA256, "global_encoding_manifest_sha256": GLOBAL_ENCODING_SHA256,
             "row_caps_manifest_sha256": ROW_CAPS_SHA256,
+            "smooth_tests_manifest_sha256": SMOOTH_TESTS_SHA256,
             "oai_revision": row["original_revision"],
             "original_upstream_receipt_sha256": row["original_upstream_receipt_sha256"],
             "original_config_sha256": row["original_config_sha256"],
             "effective_config_sha256": row["effective_config_sha256"],
             "original_revision": REVISION, "original_patched_tree": BEFORE_TREE, "effective_tree": AFTER_TREE,
-            "effective_source_sha256": sources, "source_change_count": 5, "restrict_only_tree": RESTRICT_TREE,
+            "effective_source_sha256": sources, "source_change_count": 6, "restrict_only_tree": RESTRICT_TREE,
             "proof_acceptance": False, "canonical_admission": False}
 
 
@@ -275,7 +298,7 @@ def prepare(stage, out, config, libraries, record, source_identity):
     original(root, value)
     frequency = frequency_manifest()
     global_encoding = global_encoding_manifest()
-    for name in (FREQUENCY_MANIFEST, GLOBAL_ENCODING_MANIFEST, ROW_CAPS_MANIFEST):
+    for name in (FREQUENCY_MANIFEST, GLOBAL_ENCODING_MANIFEST, ROW_CAPS_MANIFEST, SMOOTH_TESTS_MANIFEST):
         require(git(REPO, "show", "HEAD:" + (HERE / name).relative_to(REPO).as_posix()) ==
                 (HERE / name).read_bytes(), "OAI compatibility manifest not sealed: " + name)
     result = external_receipt(record, source_identity)
@@ -310,6 +333,7 @@ def prepare(stage, out, config, libraries, record, source_identity):
         FREQUENCY: (frequency, frequency["product"]),
         GLOBAL_ENCODING: (global_encoding, global_encoding["element"]),
         ROW_CAPS: (row_caps_manifest(), None),
+        SMOOTH_TESTS: (smooth_tests_manifest(), smooth_tests_manifest()["element"]),
     })
     new_config.write_bytes(external_configuration(config, stage, effective, frequency))
     with (out / "family003-original.toml").open("xb") as stream:
@@ -320,9 +344,9 @@ def prepare(stage, out, config, libraries, record, source_identity):
     verify(stage, out, config, libraries, record, source_identity)
     # Both the paper job and the independent analytic driver use this stage.
     # Check every transported OAI leaf first, with precisely the final config.
-    from s3_direct import run
+    from s3_execution import run
     for name, module in (("frequency-blocks", FREQUENCY), ("global-encoding", GLOBAL_ENCODING),
-                         ("row-caps", ROW_CAPS)):
+                         ("row-caps", ROW_CAPS), ("smooth-tests", SMOOTH_TESTS)):
         run(stage, out, "openai-" + name, ["lake", "--file", new_config.name, "--fail-fast",
                                           "build", "+" + module + ":olean"])
     return new_config

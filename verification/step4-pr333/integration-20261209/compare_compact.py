@@ -17,7 +17,6 @@ import os
 from pathlib import Path, PureWindowsPath
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -30,8 +29,9 @@ from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report
 from closure_successor import AXIOMS
 from qualify_shared_alternate import check_markers
+from execution_identity import host_identity, different_hosts, validate_host
 
-SCHEMA = "PR333_COMPACT_PROJECT_REPEAT_V1"
+SCHEMA = "PR333_COMPACT_PROJECT_REPEAT_V2"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 COMPILER = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
 ANALYTIC = {"s1", "s1-original", "s2", "s2-original", "gwin", "gwin-original",
@@ -88,7 +88,9 @@ def safe_relative(path):
 
 def exact_population(actual, expected, label):
     require(len(expected) == len(set(expected)) and bool(expected), "invalid expected root population")
-    require(Counter(actual) == Counter(expected), "missing, duplicate or incorrect " + label)
+    # Mapping inputs are module -> retained object metadata, not counters.
+    # Count their iterated keys just as for every other root iterable.
+    require(Counter(iter(actual)) == Counter(expected), "missing, duplicate or incorrect " + label)
 
 
 def check_identity(record, ident):
@@ -122,6 +124,7 @@ class Context:
                     "unsupported capture schema/scope")
             check_identity(self.manifest, self.ident)
             require(self.manifest["verifier_sha256"] == digest(Path(__file__)), "capture verifier changed")
+            validate_host(self.manifest["execution"])
 
     def file(self, relative, expected=None):
         rel = safe_relative(relative).as_posix()
@@ -220,7 +223,7 @@ class Context:
             record = {"schema": SCHEMA + "_CAPTURE", **self.ident, "scope": self.scope,
                       "verifier_sha256": digest(Path(__file__)), "objects": self.objects,
                       "evidence": self.evidence, "normalized": normalized,
-                      "execution": {"hostname": socket.gethostname(), "stage": str(self.stage.resolve()),
+                      "execution": {**host_identity(), "stage": str(self.stage.resolve()),
                                     "work": str(self.work.resolve()) if self.work else None,
                                     "run_id": os.getenv("GITHUB_RUN_ID"), "run_attempt": os.getenv("GITHUB_RUN_ATTEMPT")},
                       "proof_acceptance": False}
@@ -469,6 +472,22 @@ def geometry(c):
     for name, info in r["sources"].items():
         c.source(name, info["sha256"])
     c.source(spec["fixture"], freeze=spec["freeze"])
+    if c.scope == "s34":
+        compatibility_path = driver.REL + "fixture_compatibility.py"
+        c.source(compatibility_path)
+        compatibility = load("compact_geometry_fixture_compatibility", c.repo / compatibility_path)
+        expected_compatibility = {}
+        for path, cfg in compatibility.FIXTURES.items():
+            original = c.source(path, freeze=cfg["freeze"])
+            staged, transition = compatibility.materialize(path, original)
+            expected_compatibility[path] = transition
+            require(r["staged_source_hashes"].get(transition["stage_path"]) == transition["staged_sha256"],
+                    "S34 fixture effective source differs from authenticated notation repair")
+            c.stage_object("fixture-source/" + transition["stage_path"], sha(staged), transition["stage_path"])
+        require(r.get("fixture_compatibility") == expected_compatibility,
+                "S34 fixture compatibility receipt differs")
+    else:
+        require(not r.get("fixture_compatibility"), "unexpected fixture compatibility for geometry scope")
     src = c.record("preparation/s3-source.json", r["source_receipt_sha256"])
     check_identity(src, c.ident)
     commands = c.commands("proof", ("exact-types-binders-axioms", "four-channel-closure", "fresh-stock-kernel", "control-positive"))
@@ -677,7 +696,7 @@ def compare_records(a, b):
     require(a["schema"] == b["schema"] == SCHEMA + "_CAPTURE", "unsupported capture receipt")
     require(a["head"] == b["head"] and a["tree"] == b["tree"] and a["scope"] == b["scope"], "repeat source/scope differs")
     require(a["normalized"] == b["normalized"], "fresh project root/fixture/object/closure results differ")
-    require(a["execution"]["hostname"] != b["execution"]["hostname"] or
+    require(different_hosts(a["execution"], b["execution"]) or
             a["execution"]["stage"] != b["execution"]["stage"], "same execution stage is not an independent project repeat")
     result = a["normalized"]
     missing = ["independently_authenticated_dependency_rebuilds"]

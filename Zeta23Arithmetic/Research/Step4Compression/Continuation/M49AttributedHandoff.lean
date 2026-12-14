@@ -40,7 +40,7 @@ theorem m49_attributed_remainder_candidate (D : Data P) :
 
 /-- Literal old arbitrary-prefix type, still attributed and unqualified. -/
 theorem m49_attributed_exact_long_type_candidate : long_forms_independent_target := by
-  intro P D
-  exact m49_exact_long_direct D (m22_period_generators_attributed_refactor D)
+  intro P D n
+  exact m49_exact_long_direct D (m22_period_generators_attributed_refactor D) n
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation

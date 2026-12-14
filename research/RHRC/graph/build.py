@@ -560,6 +560,27 @@ def source_inventory(repo_files: list[dict]):
     return by_path, local_by_module, lean_modules, import_map, external_imports, source_declarations
 
 
+def module_inventory_with_compiler(lean_modules, compiler_receipt):
+    """Use the same module population for production and its input check.
+
+    Compiler boundary modules are not necessarily explicit source imports.
+    Preserve that distinction, and do not mutate the source-only inventory.
+    """
+    modules = list(lean_modules)
+    existing = {row["module"] for row in modules}
+    boundary = sorted({row["module"] for row in compiler_receipt
+                       if row.get("repository_scope") == "EXTERNAL" and row.get("module")})
+    for name in boundary:
+        if name not in existing:
+            modules.append({
+                "id": module_id(name), "type": "LeanModule", "module": name,
+                "repository_scope": "EXTERNAL",
+                "authority_role": "COMPILER_EXTERNAL_BOUNDARY_MODULE",
+            })
+            existing.add(name)
+    return modules
+
+
 def build_records(repo_files=None, inventory=None) -> dict[str, object]:
     if repo_files is None:
         repo_files = repository_inventory()
@@ -588,29 +609,10 @@ def build_records(repo_files=None, inventory=None) -> dict[str, object]:
         (REPO / DEPENDENCY_QUOTIENT_CONFIG).read_text(encoding="utf-8")
     )
     compiler_receipt = load_compiler_dependency_receipt()
-    compiler_external_modules = sorted(
-        {
-            row["module"]
-            for row in compiler_receipt
-            if row.get("repository_scope") == "EXTERNAL" and row.get("module")
-        }
-    )
     # Keep syntactic module imports and compiler dependency-boundary modules
     # semantically distinct. A constant originating in an external module does
     # not imply that a local source file directly imports that module.
-    existing_module_names = {row["module"] for row in lean_modules}
-    for name in compiler_external_modules:
-        if name not in existing_module_names:
-            lean_modules.append(
-                {
-                    "id": module_id(name),
-                    "type": "LeanModule",
-                    "module": name,
-                    "repository_scope": "EXTERNAL",
-                    "authority_role": "COMPILER_EXTERNAL_BOUNDARY_MODULE",
-                }
-            )
-            existing_module_names.add(name)
+    lean_modules = module_inventory_with_compiler(lean_modules, compiler_receipt)
     promoted_ids = {row["id"] for row in promoted_data["bindings"]}
     known_routes = {r["route_id"] for r in routes_data["routes"]}
     known_claims = {c["id"] for c in claims_data["claims"]}
@@ -1218,7 +1220,8 @@ def check_inputs():
     if errors:
         return errors, None, None
     inventory = source_inventory(files)
-    errors.extend(mismatch("research/RHRC/graph/generated/lean_modules.jsonl", _jsonl(inventory[2])))
+    modules = module_inventory_with_compiler(inventory[2], load_compiler_dependency_receipt())
+    errors.extend(mismatch("research/RHRC/graph/generated/lean_modules.jsonl", _jsonl(modules)))
     return errors, files, inventory
 
 

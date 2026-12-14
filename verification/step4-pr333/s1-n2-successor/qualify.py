@@ -17,7 +17,7 @@ from intake_successor import MARKER, challenge
 from m36_policy import parse_axiom_report, require
 from qualify_shared import toolchain
 from replay_successor import direct_elaboration_args, direct_elaboration_profile, tracked_inventory
-from s3_direct import build_module, git, run
+from s3_execution import build_module, git, run
 
 FREEZE = "69fe5e53c562881436290e76b350aaaac4eb74c7"
 S1 = "Zeta23.Step4Compression.Weighted.S1."

@@ -75,6 +75,17 @@ def qualify(base_repo, stage, receipts):
     fixture = git(REPO, "show", FREEZE + ":" + FIXTURE)
     require(blob(fixture) == FIXTURE_BLOB and fixture == (REPO / FIXTURE).read_bytes(), "fixture differs from freeze")
     require(not git(REPO, "ls-tree", FREEZE, "--", SOURCE).strip(), "candidate preceded independent fixture")
+    compatibility_path = HERE / "integration-20261209/geometry/fixture_compatibility.py"
+    compatibility_source = compatibility_path.read_bytes()
+    compatibility_rel = compatibility_path.relative_to(REPO).as_posix()
+    require(compatibility_source == git(REPO, "show", "HEAD:" + compatibility_rel),
+            "fixture compatibility helper differs from committed source")
+    compatibility_spec = importlib.util.spec_from_file_location("s34_isolated_fixture_compatibility", compatibility_path)
+    require(compatibility_spec is not None and compatibility_spec.loader is not None,
+            "fixture compatibility helper cannot load")
+    compatibility = importlib.util.module_from_spec(compatibility_spec)
+    compatibility_spec.loader.exec_module(compatibility)
+    fixture, fixture_compatibility = compatibility.materialize(FIXTURE, fixture)
     source = (REPO / SOURCE).read_bytes()
     require(source == git(REPO, "show", "HEAD:" + SOURCE), "candidate working source differs")
     target_fixture = FMODULE.replace(".", "/") + ".lean"
@@ -90,6 +101,9 @@ def qualify(base_repo, stage, receipts):
         "baseline_head": BASE, "baseline_tree": TREE, "candidate_head": head,
         "candidate_tree": git(REPO, "rev-parse", "HEAD^{tree}").decode().strip(),
         "fixture_freeze": FREEZE, "fixture_blob": FIXTURE_BLOB,
+        "fixture_compatibility": {FIXTURE: fixture_compatibility},
+        "fixture_compatibility_helper": {"path": compatibility_rel,
+            "sha256": hashlib.sha256(compatibility_source).hexdigest(), "git_blob": blob(compatibility_source)},
         "baseline_receipt_sha256": sha(receipts / "baseline/s3-source.json"),
         "added_sources": {p: {"sha256": hashlib.sha256(b).hexdigest(), "git_blob": blob(b)} for p, b in overlay.items()},
         "gate_sha256": sha(Path(__file__)),

@@ -39,9 +39,13 @@ class BuildJobs(unittest.TestCase):
             folder = root / "integrated-native-full-mandatory-11-1"
             folder.mkdir()
             path = folder / "native-full-gate.json"
-            record = {"schema": "PR333_NATIVE_FULL_SCOPE_V1_REPEAT", "scope": "mandatory",
+            record = {"schema": "PR333_NATIVE_FULL_SCOPE_V2_REPEAT", "scope": "mandatory",
                       "head": "head", "tree": "tree", "proof_acceptance": False,
-                      "qualification": "PASS_SCOPED_SUPPORT_GATES_NO_PROJECT_ADMISSION"}
+                      "qualification": "PASS_SCOPED_SUPPORT_GATES_NO_PROJECT_ADMISSION",
+                      "partition_schema": "PR333_NATIVE_MANDATORY_PARTITION_JOIN_V1", "partition_count": 8,
+                      "partition_receipt_sha256": {f"mandatory-part-{i}": "a" * 64 for i in range(8)},
+                      "root_denominator": 48, "unit_denominator": 46,
+                      "roots": [{"root": f"root{i}", "unit_id": f"unit{i % 46}"} for i in range(48)]}
             path.write_text(json.dumps(record))
             self.assertEqual(run(), 1)
             with self.assertRaises(ValueError):
@@ -49,7 +53,10 @@ class BuildJobs(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run(attempt="2")
             for key, value in (("scope", "other"), ("head", "wrong"), ("tree", "wrong"),
-                               ("proof_acceptance", True), ("qualification", "FAIL")):
+                               ("proof_acceptance", True), ("qualification", "FAIL"),
+                               ("schema", "PR333_NATIVE_FULL_SCOPE_V1_REPEAT"),
+                               ("partition_count", 7), ("partition_receipt_sha256", {}),
+                               ("root_denominator", 47), ("unit_denominator", 45), ("roots", [])):
                 path.write_text(json.dumps(record | {key: value}))
                 with self.assertRaises(ValueError):
                     run()
