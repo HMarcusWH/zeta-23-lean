@@ -1,6 +1,7 @@
 """Kernel axiom audit for selected promoted Lean modules.
 
-Re-elaborates each module with `lake env lean` and parses its
+Resolves the Lake environment once. Re-elaborates each module in an isolated
+Lean process (use --jobs 1 for a serial replay) and parses its
 `#print axioms` output.  Fails if any printed declaration depends on an axiom
 outside Lean's standard three (in particular `sorryAx` or a project axiom), if
 elaboration fails, or if a module prints no axiom report at all.
@@ -8,6 +9,8 @@ elaboration fails, or if a module prints no axiom report at all.
 
 from __future__ import annotations
 
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import re
 import subprocess
 import sys
@@ -119,17 +122,15 @@ DEFAULT_MODULES = (
 )
 
 
-def audit(path: str) -> list[str]:
-    proc = subprocess.run(
-        ["lake", "env", "lean", path],
-        cwd=REPO,
-        capture_output=True,
-        text=True,
-    )
+def elaborate(path: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["lean", path], cwd=REPO, capture_output=True, text=True)
+
+
+def check_reports(path: str, proc: subprocess.CompletedProcess[str]) -> list[str]:
     output = proc.stdout + proc.stderr
     errors: list[str] = []
     if proc.returncode != 0:
-        errors.append(f"{path}: elaboration failed\n{output}")
+        errors.append(f"{path}: elaboration failed (exit {proc.returncode})\n{output}")
         return errors
     reports = REPORT.findall(output)
     clean = NO_AXIOMS.findall(output)
@@ -151,12 +152,21 @@ def audit(path: str) -> list[str]:
     return errors
 
 
-def main(argv: list[str]) -> int:
-    modules = argv[1:] or list(DEFAULT_MODULES)
+def audit_modules(modules: list[str], jobs: int) -> int:
+    """Run inside this checkout's Lake environment, never sharing evidence across invocations."""
     errors: list[str] = []
-    for module in modules:
-        print(f"axiom audit: {module}")
-        errors.extend(audit(module))
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        # Share only exact duplicate path arguments within this invocation. Print every
+        # requested report in argument order, regardless of worker completion order.
+        futures = {path: pool.submit(elaborate, path) for path in dict.fromkeys(modules)}
+        for module in modules:
+            print(f"axiom audit: {module}", flush=True)
+            try:
+                proc = futures[module].result()
+            except OSError as exc:
+                errors.append(f"{module}: unable to start Lean: {exc}")
+                continue
+            errors.extend(check_reports(module, proc))
     if errors:
         print("RHRC AXIOM AUDIT: FAIL")
         for error in errors:
@@ -164,6 +174,21 @@ def main(argv: list[str]) -> int:
         return 1
     print("RHRC AXIOM AUDIT: PASS")
     return 0
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("modules", nargs="*")
+    args = parser.parse_args(argv[1:])
+    # Keep Lake-provided PATH, LEAN_PATH and package overrides inside the child
+    # process. Do not serialize the runner's environment to a log or disk.
+    return subprocess.run([
+        "lake", "env", sys.executable, "-B", "-c",
+        "import sys; from research.RHRC.tools.axiom_audit import audit_modules; "
+        "sys.exit(audit_modules(sys.argv[2:], int(sys.argv[1])))",
+        str(args.jobs), *(args.modules or DEFAULT_MODULES),
+    ], cwd=REPO).returncode
 
 
 if __name__ == "__main__":

@@ -429,11 +429,6 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .lake/build
-          key: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.pull_request.head.sha || github.sha }}
-          restore-keys: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.13.5'
@@ -443,6 +438,7 @@ jobs:
           build: false
           test: false
           lint: false
+          use-github-cache: false
           use-mathlib-cache: true
       - name: Authenticate source and build the existing exporters
         env:
@@ -506,6 +502,7 @@ jobs:
           retention-days: 30
 
   report-scope:
+    timeout-minutes: 30
     name: Report actual verification scope
     if: >-
       always() && (github.event_name == 'workflow_dispatch' ||

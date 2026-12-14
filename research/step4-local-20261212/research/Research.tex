@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006458}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{blue}{HTML}{15578D}
+\definecolor{amber}{HTML}{90450E}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Zeta-23 | One mixed pairing for Step 4}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} ZETA--23 \quad / \quad STEP 4}
+\fancyhead[R]{\small\sffamily\color{ink} ARITHMETIC AND SPECTRAL \quad / \quad 12 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} PROOF STATUS \quad / \quad RESEARCH NOTE}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\newcommand{\bighead}[1]{\par{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\idx}{\mathcal P}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ds}{\displaystyle}
+\linespread{1.06}\setlength{\parskip}{5.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\bighead{One mixed pairing for Step 4}
+\textbf{Research status, 12 December 2026.} The spectral route now has a test with one integer parameter. On the arithmetic route a first-scale comparison can be selected at the smallest order of geometric scale allowed by the data. Neither route has an independent final upper bound.
+
+\subh{What to prove next}
+Use the canonical Weil pairing $W$ and put $Q(f)=W(f,f)$. Fix the real, smooth function $g$ on page 2. At each integer $n\ge1$ construct one more vector on $[0,7+10n]$,
+\[
+ \mu=-\delta_0+20e^{-10t}\mathbf 1_{t\ge0}\,dt,\qquad
+ v_n(u)=\int_{[0,10n]}e^{-it n^{-1/4}}g(u-t)\,d\mu^{*n}(t).
+\]
+Here the star denotes convolution. Only the final convolution power is truncated. The test functions can be specified without knowing a single zeta zero.
+
+\panel{\textbf{The remaining spectral estimate} is
+\[
+ \boxed{\quad\forall N\ \exists n\ge N\qquad |W(v_n,g)|\le 1.\quad}
+\]
+On the canonical form this is equivalent to RH. The calculation on page 2 explains why the mixed pairing grows at every sufficiently large index if any off-line quartet exists.}
+
+\subh{What the reduction establishes}
+The ordinary norms are bounded. The diagonal values satisfy
+\[
+ |Q(v_n)-Q(g)|\le 2S_c(16e^{-10})^n,\qquad S_c<.001,
+\]
+even if RH fails. The entire question for this pair is in the off-diagonal entry. Cauchy--Schwarz in the Weil form would require the positivity being investigated.
+
+Using the published verification of zeros up to $3\cdot10^{12}$, the paper argument gives $|W(v_n,g)|<.002$ for every $1\le n\le10^{27}$. This is an analytic bound on a finite range. It gives no arbitrarily late indices and uses additional information beyond the spectral reduction.
+
+\subh{What to read}
+The proof collection starts with \emph{Cayley} and \emph{Aperture}. For the arithmetic route start with \emph{FixedWindow} and \emph{OneDegree}. Page 4 records assumptions and checks. Page 5 explains the limit of fixed intervals. The notes refer to \href{https://github.com/HMarcusWH/zeta-23-lean/pull/333}{draft PR 333} at \href{https://github.com/HMarcusWH/zeta-23-lean/tree/d50f2d2131e7ea8579773dffb3b2b1ada46a4101}{d50f2d213}. They have not been compiled in Lean.
+\newpage
+\bighead{Why the mixed term detects any quartet}
+With $F_f(w)=\int f(t)e^{-wt}\,dt$, use the canonical spectral identity
+\[
+ W(f,h)=\sum_w m_w F_f(w)\overline{F_h(-\bar w)},\qquad
+ w=\rho-\tfrac12.
+\]
+The sum runs over distinct centered zeros with multiplicities $m_w$. Let $p$ be the density of a sum of independent uniforms on $[0,2^{-l}]$, $l\ge1$. Its Fourier transform decays faster than any power by using any finite number of factors. Set
+\[
+ g=(\partial_t^2-1/4)\big((e^{-10t}\mathbf 1_{[0,1]}(t))^{*6}*p\big).
+\]
+The derivative factor kills both poles. The tilted exponential factors have possible zeros on $\re w=-10$, and the uniform factors only on $\re w=0$. Thus $c_w=m_wF_g(w)F_g(-w)$ is nonzero at every off-line site. \emph{Packet} proves $S_c=\sum|c_w|<.001$.
+
+\subh{An exact cancellation}
+We have $\int e^{zt}d\mu=q(z)=(10+z)/(10-z)$. Removing $t>10n$ costs at most $(4e^{-10})^n$ in the strip $|\re z|\le1/2$, by weighting the variation with $e^{3t/2}$. Put $b=n^{-1/4}$. After $w\mapsto-w$ the two full factors on the diagonal give $q(w-ib)^nq(-w+ib)^n=1$. The mixed entry instead satisfies
+\[
+ W(v_n,g)=\sum_w c_w q(w-ib)^n+O\big(S_c(4e^{-10})^n\big).
+\]
+For $w=\delta+i\gamma$ the logarithm of the modulus of the multiplier is
+\[
+ \log |q(w-ib)|=\operatorname{arctanh}
+   \frac{20\delta}{100+\delta^2+(\gamma-b)^2}.
+\]
+It is positive precisely to the right of the line and tends uniformly to zero at high ordinate. Hence if RH fails the maximum at $b=0$ is positive and attained by a finite set.
+
+\subh{Separation without a gap in real parts}
+Cross-multiplying two tied fractions gives a polynomial in $b$ of degree at most two. If it vanished identically, its quadratic and linear coefficients would force the same displacement and ordinate. The winner for small positive $b$ is therefore unique. Its log-modulus gap is at least $c b^2$ for some $c>0$. The other terms together are smaller relative to the winning power by $O(e^{-c\sqrt n})$. Thus
+\[
+ \lim_{n\to\infty}\frac{\log(1+|W(v_n,g)|)}n
+ =\sup_w\log|q(w)|.
+\]
+Under RH each full multiplier has modulus one, so the mixed entry is bounded directly. These two implications prove the criterion. They leave the upper in the box on page 1 open.
+\newpage
+\bighead{One arithmetic degree at a smaller scale}
+Fix an eligible auxiliary prime $d$ and $M=18480$. Let $R_m$ denote the actual centered prime error at modulus $m$. The price identity contains two terms at a later time. Their coefficient $A_z$ is fixed from the thick set before selecting that time.
+
+\subh{A compact positive average}
+The signed formula for either modulus is an absolutely summable exponential series in $u=\log x_1$, up to $O_d((1+u)e^{-u})$. A short mean-square proof for the fixed family gives $O_d(Y^{.96})$ zeros with real part above $.9$ and ordinate in $[Y,2Y]$. Thus the sum of $\pi/\gamma$ over those positive ordinates is finite. For each such site $\beta+i\gamma$ use a shift with law
+\[
+ \frac{\delta_0+e^{(1-\beta)h}\delta_h}{1+e^{(1-\beta)h}},
+ \qquad h=\pi/\gamma.
+\]
+Its transform at $\beta-1+i\gamma$ vanishes. Convolving all these measures gives a single probability law of bounded support for both moduli. The signed average of the difference is small. Continuity then gives a point where its absolute value is small. No claim is made that both errors separately have small absolute values there.
+
+\subh{A finite choice of the weights}
+At the selected integer $z$ let $T=10^6\log z$. For the eligible prime, real sites above $.9$ are excluded as specified in \emph{OneDegree}. A rational grid over $[z^{10^6},(1+\lfloor\log_2 z\rfloor)z^{10^6}]$ eventually covers the compact shift interval in log coordinates. Minimization, followed by rounding the two nominal denominators, gives
+\[
+ |R_M(x_1)-A_z R_1(x_1)|=O_{d,j}(z^{-3}),\qquad
+ \ell=\log b\sim (10^6\log z)^6 .
+\]
+This attains the lower order enforced by $\ell\ge(\log x_1)^6\ge T^6$. The previous full quadratic window required $T^{12}$. The smaller scale is for this selected comparison.
+
+\panel{\textbf{Where the arithmetic upper is still needed.} Write $P_z=m\,\mathrm{remainder}/(fa_1)$ with $m$ now the source dyadic parameter. Then
+\[
+ \frac{3840 A_z}{m}P_z=R_M(z)+O_{d,j}(z^{-3}).
+\]
+The alternative selector in \emph{FilteredJet} requires $P_z\le z^{1/j+o(1)}$ on arbitrarily late searches for unbounded fixed $j$. The signed averaging does not bound $P_z$.}
+
+On the retained geometric hypotheses the direct height comparison gives $P_z=O_d((\log z)^{18})$. The sharper normalization gives order $(\log z)^{14}$. Both deductions still rely on substantial lower arithmetic.
+\newpage
+\bighead{What the evidence covers}
+\subh{Geometric route}
+On the definite space, every proper subproduct of the level group acts freely on the rational double cosets. A missing place forces a finite rational stabilizer into a torsion-free principal congruence subgroup. Its restricted character is therefore a multiple of the regular character. Counting allowed labels then gives
+\[
+ (1-b^{-8})M_0\le D\le M_0,\qquad
+ M_0=|G|\cdot\mathrm{besselDegree}\cdot\mathrm{mass}(E,r),
+\]
+for the actual row dimension $D$. This supplies positivity independently of the earlier image-spread proof.
+
+On the orbital inputs, the sampling proof gives a common tag set $t$ with $|t|C\le(2\log b-.69)D$ and rank loss at most $2D/b^2$, where $C$ is column dimension. The simultaneous local index on the stated geometric inputs costs at most $|t|Cfa\,e^{-2\ell/5}$. The comparison uses the same selected basis at all embeddings. The common fit, automorphic attachment, integral comparison, period and orbital inputs remain substantial.
+
+\subh{Companion tests}
+The earlier sine-power test now reaches all fixed slopes $j\le272$ on the paper estimates, using prime-power positivity. The new Cayley test has no slope parameter. The native-cell calculation finds a lower bound that rules out a polylogarithmic negative-energy estimate while allowing a subpower bound. The Schur results isolate the attained-edge obstruction and shorten the sample interval.
+
+\subh{Reproduction and sources}
+Twelve component suites test finite identities, small groups, valuation costs, interval arithmetic, sample spectra and analytic constants. No formal certification or independent end-to-end upper follows from the checks.
+
+{\small\href{https://arxiv.org/pdf/2004.09765\#page=2}{Platt--Trudgian, Theorem 1} supplies the finite height on page 1. \href{https://arxiv.org/pdf/1305.3087\#page=14}{Platt, Theorem 7.1} is used for the real-axis check on page 3. The lower arithmetic is attributed to the Alp\"oge / Claude / Anthropic source identified in the \href{https://github.com/HMarcusWH/zeta-23-lean/tree/d50f2d2131e7ea8579773dffb3b2b1ada46a4101/Zeta23Arithmetic}{pinned repository}. The proof collection gives the assumptions for each argument.}
+\newpage
+\bighead{What a fixed interval can miss}
+The full argument in \emph{Aperture} gives a test of possible proof strategies. Fix any finite interval length $A$, height $H$ and derivative order $r$. Write $X(z)=\xi(1/2+z)$. The following statement concerns a class of symmetric spectra.
+
+\panel{There is an even real entire function $Y$ of order one with an off-axis zero, whose spectrum gives \textbf{every smooth Weil pairing} of $X$ on every common interval of length at most $A$. It preserves all zeros through height $H$, the counting function up to $O(1)$ and the derivatives through order $r$ at both $z=\pm1/2$.}
+
+If RH fails, $Y=X$ qualifies. The substantive case assumes RH and constructs a different $Y$ with one off-axis quartet. The comparison depends on $A,H,r$.
+
+\subh{How the comparison works}
+Under RH the gaps between distinct ordinates tend to zero. A translated test of positive integral, nonpositive outside a short interval, proves this by the \href{https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf\#page=7}{Guinand--Weil formula}. Choose a sequence of high ordinates approaching a sine lattice for an interval slightly longer than $A$. Finitely many additional ordinates complete the missing modes and the prescribed derivatives.
+
+Replace two close high pairs by a quartet. Correct the resulting change in the cosine trace by moving one copy at each selected lattice and additional site. After division by time the linearized trace is sine synthesis. The completed differential has a bounded inverse, so the inverse function theorem supplies exact small corrections. A smooth cutoff on the extra interval makes them decay faster than every power.
+
+\subh{Which data distinguish the comparison}
+On $\re z\ge1/2$, for every fixed integer $m\ge0$,
+\[
+ \log\!\left(Y(z)/X(z)\right)
+ =O_m\!\left(e^{-A\re z}(1+|z|)^{-m}\right),
+\]
+with constants depending on the comparison. The gap in the trace gives the exponential factor. Integration by parts gives the powers. Even this agreement allows the later mixed pairing to grow exponentially.
+
+The distinct comparison loses the global Dirichlet series. If such a series converged absolutely far enough right, vertical averaging there would recover each coefficient. The displayed decay forces every coefficient difference to vanish, contradicting the added quartet.
+
+\subh{Consequence for the project}
+This comparison does not describe another zeta function. It isolates a limit of the listed data. A native proof can still use additional identities linking arbitrarily long intervals of the actual form. Deriving an upper from those identities is the remaining problem.
+\end{document}

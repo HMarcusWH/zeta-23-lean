@@ -1,0 +1,62 @@
+name: Install locked numerical dependencies
+description: Cache validated downloads only. Reinstall in each fresh hosted job.
+inputs:
+  profile:
+    description: base, audit (NetworkX), unrun (PyYAML) or artifact (Node 24)
+    default: base
+runs:
+  using: composite
+  steps:
+    - id: platform
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.profile }}
+      run: |
+        set -euo pipefail
+        test "$RUNNER_OS/$RUNNER_ARCH" = Linux/X64
+        case "$PROFILE" in
+          base|audit|unrun)
+            runtime=$(python -c 'import sys; print(sys.implementation.cache_tag)')
+            case "$PROFILE:$runtime" in
+              base:cpython-31[234]|audit:cpython-312|unrun:cpython-313) ;;
+              *) echo "Unsupported Python profile $PROFILE:$runtime" >&2; exit 1 ;;
+            esac ;;
+          artifact)
+            runtime=$(node -p 'process.versions.node.split(".")[0]')
+            test "$runtime" = 24 ;;
+          *) exit 1 ;;
+        esac
+        echo "runtime=$runtime" >> "$GITHUB_OUTPUT"
+        echo "downloads=$RUNNER_TEMP/r003-downloads/$PROFILE-$runtime" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+      id: store
+      with:
+        path: ${{ steps.platform.outputs.downloads }}
+        key: r003-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.platform.outputs.runtime }}-${{ inputs.profile }}-${{ hashFiles('.github/actions/r003-dependencies/*.txt', '.github/actions/r003-dependencies/package*.json') }}
+    - if: inputs.profile != 'artifact'
+      shell: bash
+      env:
+        CACHE_HIT: ${{ steps.store.outputs.cache-hit }}
+        WHEELS: ${{ steps.platform.outputs.downloads }}
+        PROFILE: ${{ inputs.profile }}
+      run: |
+        set -euo pipefail
+        args=(--no-cache-dir --require-hashes --only-binary=:all: -r "$GITHUB_ACTION_PATH/$PROFILE.txt")
+        if [[ "$CACHE_HIT" != true ]]; then
+          python -m pip download --dest "$WHEELS" "${args[@]}"
+        fi
+        python -m pip install --no-index --find-links "$WHEELS" --force-reinstall "${args[@]}"
+    - if: inputs.profile == 'artifact'
+      shell: bash
+      env:
+        CACHE_HIT: ${{ steps.store.outputs.cache-hit }}
+        DOWNLOADS: ${{ steps.platform.outputs.downloads }}
+      run: |
+        set -euo pipefail
+        mkdir -p /tmp/k3-artifact
+        cp "$GITHUB_ACTION_PATH"/package*.json /tmp/k3-artifact/
+        cd /tmp/k3-artifact
+        opts=(--cache "$DOWNLOADS" --ignore-scripts --no-audit --no-fund)
+        if [[ "$CACHE_HIT" == true ]]; then opts+=(--offline); fi
+        npm ci "${opts[@]}"
+        node -e "require('@actions/artifact')"

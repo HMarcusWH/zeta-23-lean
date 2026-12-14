@@ -1,0 +1,131 @@
+{
+  "schema": "R3_S3_PROPOSED_ACTUAL_MAP_RANK_ROOTS_V1",
+  "status": "PROPOSED_CENTRAL_REVIEW_ONLY",
+  "assigned_base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "fixture_freeze_commit": "e7d644a733554b784d97940821125b3f6a0f6efb",
+  "fixture_before_candidate": true,
+  "existing_registries_modified": false,
+  "original_owned_units": 22,
+  "new_original_units": 0,
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "source": {
+    "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualMapRank.lean",
+    "bytes": 11330,
+    "sha256": "8a28a126224622241f14fd06277487044b60390c22e950f0e3bcf9960d44ee8b",
+    "git_blob": "6e8d234e37b3e9e1361396eafa8e441639be89c4"
+  },
+  "fixture": {
+    "path": "verification/step4-pr333/r3-s3-20261210/expected/ActualMapRankExpected.lean",
+    "bytes": 909,
+    "sha256": "c838fb8fab64c0827257f6f98dfa8ac689f9e3321b7a36b084119ab1ea07d84e",
+    "git_blob": "d373df898bfe0827775c50479b4d6120217969b7"
+  },
+  "roots": [
+    {
+      "proposed_id": "R3-S3.PROPOSED.01",
+      "root": "Data.m47_actual_projected_rank_lower_candidate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M47ActualMapRank",
+      "literal_expected": "R3S3Expected.ActualMapRank.RankLower",
+      "source_status": "CANDIDATE_UNCOMPILED",
+      "fixture_compile": "NOT_RUN",
+      "candidate_compile": "NOT_RUN",
+      "stock_exact": "NOT_RUN",
+      "four_channel_closure": "NOT_RUN",
+      "fresh_kernel": "NOT_RUN",
+      "repeat": "NOT_RUN",
+      "independent_dependencies": "NOT_PERFORMED",
+      "alternate": "NOT_RUN"
+    },
+    {
+      "proposed_id": "R3-S3.PROPOSED.02",
+      "root": "Data.m47_actual_projected_rank_pos_candidate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M47ActualMapRank",
+      "literal_expected": "R3S3Expected.ActualMapRank.PositiveRank",
+      "source_status": "CANDIDATE_UNCOMPILED",
+      "fixture_compile": "NOT_RUN",
+      "candidate_compile": "NOT_RUN",
+      "stock_exact": "NOT_RUN",
+      "four_channel_closure": "NOT_RUN",
+      "fresh_kernel": "NOT_RUN",
+      "repeat": "NOT_RUN",
+      "independent_dependencies": "NOT_PERFORMED",
+      "alternate": "NOT_RUN"
+    },
+    {
+      "proposed_id": "R3-S3.PROPOSED.03",
+      "root": "Data.m47_actual_projected_ne_zero_candidate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M47ActualMapRank",
+      "literal_expected": "R3S3Expected.ActualMapRank.NonzeroMap",
+      "source_status": "CANDIDATE_UNCOMPILED",
+      "fixture_compile": "NOT_RUN",
+      "candidate_compile": "NOT_RUN",
+      "stock_exact": "NOT_RUN",
+      "four_channel_closure": "NOT_RUN",
+      "fresh_kernel": "NOT_RUN",
+      "repeat": "NOT_RUN",
+      "independent_dependencies": "NOT_PERFORMED",
+      "alternate": "NOT_RUN"
+    }
+  ],
+  "purpose": "Retain the actual projected-map image rank instead of discarding it to ambient row rank; supplies a proposed literal-map nonzero prerequisite for R3-02 physical-lift and indexed-pivot transport.",
+  "remaining_physical_premises": [
+    "authenticated injective physical lift on the same literal map",
+    "exact original coordinate transport for an indexed pivot"
+  ],
+  "does_not_establish": [
+    "selected-family affordability",
+    "universal short normalization",
+    "new enough forms",
+    "independent terminal acceptance"
+  ],
+  "retained_attribution": {
+    "authors": [
+      "Alpoge",
+      "Claude",
+      "Anthropic"
+    ],
+    "upstream": "lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "license": "Apache-2.0"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "intended_required_values": [
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_good_image_rank",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m47_kernel_rank_bound",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m42_orthonormal_diag_charge",
+    "Filling.Fits.m21_normalized_gram",
+    "Filling.Fits.m21_bad_mass",
+    "Data.columnCoords",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m24_actual_gain_of_comap",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.m24_ramification_scalar"
+  ],
+  "intended_forbidden_values": [
+    "Data.enough_forms",
+    "Data.finrank_rows_ne_zero",
+    "Data.ramifiedColumns_fill_rows",
+    "Filling.Fits.exists_translate_finrank_comap_le",
+    "exists_few_translates",
+    "Data.exists_family_covolumeSq_le",
+    "Data.integral_forms_long",
+    "star_inequality",
+    "eventually_primeError_le_rpow",
+    "Data.m21_rowdim_pos_candidate",
+    "Data.m47_actual_positive_row_candidate",
+    "Filling.Fits.m21_positive_range",
+    "Filling.Fits.m21_normalized_energy",
+    "Data.finrank_rows_le_mass"
+  ],
+  "dependency_exclusions_verified": false,
+  "epoch": {
+    "lean": "4.35.0",
+    "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "basis": "existing R2 PROBES.md scope routing",
+    "host_epoch_qualification_claimed": false
+  }
+}

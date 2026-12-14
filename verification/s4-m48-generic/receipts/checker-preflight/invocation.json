@@ -1,0 +1,18 @@
+{
+  "script": "/workspace/scratch/8d91f3fe3c43/zeta-23-lean/verification/opica-native-terminal/checker-preflight.sh",
+  "script_sha256": "fbbfedc6ae454544373709a2f772fd40a867d87ff9dff845478a71602694cb90",
+  "script_git_blob": "a08d757a2654ad17cbba6083fdc267374d40fb3e",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "7",
+    "bash",
+    "/workspace/scratch/8d91f3fe3c43/zeta-23-lean/verification/opica-native-terminal/checker-preflight.sh",
+    "/workspace/scratch/8d91f3fe3c43/s4-checker-preflight"
+  ],
+  "cpu": 7,
+  "lean_num_threads": 1,
+  "launcher_toolchain": "leanprover/lean4:v4.35.0",
+  "launcher_toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "scope": "Unmodified standalone Init smoke; no Mathlib or arithmetic project build."
+}

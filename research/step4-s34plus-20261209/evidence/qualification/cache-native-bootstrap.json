@@ -1,0 +1,11 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "cache"
+  ],
+  "exit_code": 1,
+  "seconds": 18.478,
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "cpu_affinity_count": 1
+}

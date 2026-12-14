@@ -1,0 +1,9 @@
+{
+  "run": "review-stock-1",
+  "commit": "dc0846a2a4743f69b3ac1bfb9a1c0ed316692ce0",
+  "termination": "Root stopped the retained-dependency build with SIGINT after observing two completed inherited modules",
+  "process_exit_code": 130,
+  "new_roots_checked": 0,
+  "observed_utc": "2026-12-09T16:23:36Z",
+  "compiler_theorem_error_observed": false
+}

@@ -1,0 +1,213 @@
+name: Step 4 supplemental pair
+
+on:
+  workflow_call:
+    inputs:
+      scope:
+        required: true
+        type: string
+      campaign:
+        required: true
+        type: string
+      compact_successor:
+        required: true
+        type: string
+      archive_sha256:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  STEP4_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+
+jobs:
+  supplemental:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      # Up to three scopes may execute at once, each on one fresh runner per repeat.
+      max-parallel: 1
+      matrix:
+        repeat: ["a", "b"]
+    env:
+      R2_SCOPE: ${{ inputs.scope }}
+      R2_REPEAT: ${{ matrix.repeat }}
+      CAMPAIGN: ${{ inputs.campaign }}
+      COMPACT_SUCCESSOR: ${{ inputs.compact_successor }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate private pinned runtime
+        uses: ./.github/actions/step4-runtime
+        with:
+          epoch: compact
+          runtime: ${{ runner.temp }}/r2-runtime
+          evidence: ${{ runner.temp }}/r2-runtime-evidence
+      - name: Prepare exact source and pinned package cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/integration-20261209
+          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-preparation" "$RUNNER_TEMP/r2-historical-checkouts"
+          if test "$CAMPAIGN" = r2; then
+            python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-packages"
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: env.COMPACT_SUCCESSOR == 'true'
+        with:
+          name: r3-compact-rebuild-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r3-prepared
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: env.COMPACT_SUCCESSOR == 'true'
+        with:
+          name: r3-compact-transfer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r3-transfer
+      - name: Restore and authenticate shared compact dependency objects
+        if: env.COMPACT_SUCCESSOR == 'true'
+        env:
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/r3-integration-20261210
+          archive="$RUNNER_TEMP/r3-transfer/packages.tar.zst"
+          build="$RUNNER_TEMP/r3-prepared/r3-rebuild"
+          reuse="$RUNNER_TEMP/r3-rebuild"
+          if ! command -v zstd >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y zstd
+          fi
+          python3 -B "$root/compact_dependency_rebuild.py" restore --head "$SOURCE_SHA" --stage "$RUNNER_TEMP/r2-stage" \
+            --evidence "$build" --archive "$archive" --archive-sha256 "$ARCHIVE_SHA256" \
+            --runtime "$RUNNER_TEMP/r2-runtime-evidence/authentication/runtime-receipt.json" --out "$reuse"
+          cp -a "$build/." "$reuse/"
+          rm -- "$archive"
+      - name: Apply the exact compact analytic overlay after package authentication
+        run: python3 -B verification/step4-pr333/integration-20261209/analytic/compatibility/apply.py "$RUNNER_TEMP/r2-stage" "$RUNNER_TEMP/r2-preparation/s3-source.json" "$RUNNER_TEMP/r2-compatibility"
+      - name: Compile independent expectations, fresh candidates and intended controls
+        if: env.CAMPAIGN == 'r2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py stock \
+            --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --repeat "$R2_REPEAT" \
+            --stage "$RUNNER_TEMP/r2-stage" --source-receipt "$RUNNER_TEMP/r2-compatibility/source-effective.json" \
+            --runtime-receipt "$RUNNER_TEMP/r2-runtime-evidence/authentication/runtime-receipt.json" \
+            --out "$RUNNER_TEMP/r2-proof"
+      - name: Export and audit complete four-channel dependency closure
+        if: env.CAMPAIGN == 'r2'
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py closure --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --stage "$RUNNER_TEMP/r2-stage" --out "$RUNNER_TEMP/r2-proof"
+      - name: Provision unchanged comparator sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          test -x /usr/bin/bwrap
+      - name: Run alternate kernels and forbidden-axiom rejection
+        if: env.CAMPAIGN == 'r2'
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py alternate --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --stage "$RUNNER_TEMP/r2-stage" --out "$RUNNER_TEMP/r2-proof"
+      - name: Run the successor scope with clean dependency rebuild
+        if: env.COMPACT_SUCCESSOR == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/r3-integration-20261210
+          stage="$RUNNER_TEMP/r2-stage"
+          source_receipt="$RUNNER_TEMP/r2-compatibility/source-effective.json"
+          runtime_receipt="$RUNNER_TEMP/r2-runtime-evidence/authentication/runtime-receipt.json"
+          out="$RUNNER_TEMP/r2-proof"
+          if test "$R2_SCOPE" = r3-s3-actual7; then
+            mkdir "$out"
+            mv -- "$RUNNER_TEMP/r3-rebuild" "$out/dependency-rebuild"
+            bash "$root/run_s3_successor_scope.sh" "$GITHUB_WORKSPACE" "$SOURCE_SHA" "$stage" \
+              "$source_receipt" "$runtime_receipt" "$out" "$R2_REPEAT"
+          else
+            common=(--repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --stage "$stage" --out "$out")
+            python3 -B "$root/supplemental.py" stock "${common[@]}" --repeat "$R2_REPEAT" \
+              --source-receipt "$source_receipt" --runtime-receipt "$runtime_receipt"
+            mv -- "$RUNNER_TEMP/r3-rebuild" "$out/dependency-rebuild"
+            for phase in closure fresh alternate; do
+              python3 -B "$root/supplemental.py" "$phase" "${common[@]}"
+            done
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ env.CAMPAIGN }}-supplemental-${{ inputs.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r2-proof
+            ${{ runner.temp }}/r2-preparation
+            ${{ runner.temp }}/r2-compatibility
+            ${{ runner.temp }}/r2-runtime-evidence
+            ${{ runner.temp }}/r2-packages
+            ${{ runner.temp }}/r3-rebuild
+          if-no-files-found: warn
+
+  supplemental-comparison:
+    needs: supplemental
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      R2_SCOPE: ${{ inputs.scope }}
+      CAMPAIGN: ${{ inputs.campaign }}
+      COMPACT_SUCCESSOR: ${{ inputs.compact_successor }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ env.CAMPAIGN }}-supplemental-${{ inputs.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-repeat-a
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ env.CAMPAIGN }}-supplemental-${{ inputs.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-repeat-b
+      - name: Compare retained fresh objects, sources and full closure bytes
+        if: env.CAMPAIGN == 'r2'
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py compare --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --first "$RUNNER_TEMP/r2-repeat-a/r2-proof" --second "$RUNNER_TEMP/r2-repeat-b/r2-proof" --out "$RUNNER_TEMP/r2-stock-repeat.json"
+      - name: Require alternate acceptance on both repeats
+        if: env.CAMPAIGN == 'r2'
+        run: python3 -B verification/step4-pr333/r2-integration-20261210/qualify.py compare --repo . --head "$SOURCE_SHA" --scope "$R2_SCOPE" --first "$RUNNER_TEMP/r2-repeat-a/r2-proof" --second "$RUNNER_TEMP/r2-repeat-b/r2-proof" --require-alternate --out "$RUNNER_TEMP/r2-alternate-repeat.json"
+      - name: Compare both exact successor repeat and alternate receipts
+        if: env.COMPACT_SUCCESSOR == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/r3-integration-20261210
+          common=(--repo . --head "$SOURCE_SHA" --first "$RUNNER_TEMP/r2-repeat-a/r2-proof" \
+            --second "$RUNNER_TEMP/r2-repeat-b/r2-proof" --out "$RUNNER_TEMP/r3-repeat.json")
+          if test "$R2_SCOPE" = r3-s3-actual7; then
+            python3 -B "$root/s3_successor_repeat.py" compare "${common[@]}"
+          else
+            python3 -B "$root/supplemental.py" compare "${common[@]}" --scope "$R2_SCOPE"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ env.CAMPAIGN }}-repeat-${{ inputs.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r2-stock-repeat.json
+            ${{ runner.temp }}/r2-alternate-repeat.json
+            ${{ runner.temp }}/r3-repeat.json
+            ${{ runner.temp }}/r3-dependency-repeat.json
+          if-no-files-found: warn

@@ -1,0 +1,69 @@
+{
+  "schema": "S34PLUS_CONCURRENT_PR_UPDATE_V1",
+  "observed_at_utc": "2026-12-09 15:30:27 UTC",
+  "assignment_and_patch_base": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "latest_pr_head": "95a2823664d175d2fb302787270ab95ae48693bc",
+  "latest_pr_tree": "6ef4afb4fc4073c5ee31326fadca0e8bc3338c2c",
+  "latest_pr_parents": [
+    "f0a210e03825d8621c17e703b9e715a0005782be",
+    "35de178dbbca5700ec884f368ec7849075a296fe"
+  ],
+  "main_head": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+  "review_head_at_detection": "efde224feb0739f148a2cbd5c9b035f6c23ad1b7",
+  "review_tree_at_detection": "8c0125f339b3934b170dc16c8d47ba29649a4340",
+  "other_changes_since_base": [
+    {
+      "filename": ".github/workflows/step4-publication-source-review.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Zeta23/Step4Compression/Analytic/Perron/CharacterRampLine.lean",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/RHRC/integration/documentation_combined/STEP4_PUBLICATION_SCOPE.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/RHRC/integration/documentation_combined/STEP4_SUCCESSOR_SCOPE.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/RHRC/integration/documentation_combined/step4_publication_scope.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/RHRC/integration/documentation_combined/step4_scope.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    }
+  ],
+  "overlap_with_review_patch": [],
+  "patch_rebased": false,
+  "proof_evidence_transferred": false,
+  "publication_seals_need_current_composition": true,
+  "note": "Final readback observed a concurrent four-commit PR advance. This handoff remains scoped to the unchanged assignment baseline; no shared branch or updated seal was overwritten."
+}

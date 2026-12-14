@@ -1,0 +1,132 @@
+name: Step 4 composition V2 research native pair
+
+on:
+  workflow_call:
+    inputs:
+      scope:
+        required: true
+        type: string
+      campaign:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  STEP4_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+
+jobs:
+  execute:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [a, b]
+    env:
+      RESEARCH_SCOPE: ${{ inputs.scope }}
+      RESEARCH_CAMPAIGN: ${{ inputs.campaign }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Require the closed module or bounded alternate partition
+        run: |
+          python3 -B - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'verification/step4-pr340')
+          import qualify_research_v2 as q
+          campaign, scope = os.environ['RESEARCH_CAMPAIGN'], os.environ['RESEARCH_SCOPE']
+          if campaign not in {'stock', 'alternate'}:
+              raise SystemExit('Unknown research campaign')
+          accepted = q.SCOPES if campaign == 'stock' else q.PARTITIONS
+          if scope not in accepted:
+              raise SystemExit('Research scope and campaign differ')
+          print(campaign, scope, len(q.rows_for(q.load_catalog(), scope)))
+          PY
+      - name: Authenticate private host runtime
+        uses: ./.github/actions/step4-runtime
+        with:
+          epoch: host
+          runtime: ${{ runner.temp }}/runtime
+          evidence: ${{ runner.temp }}/runtime-evidence
+      # Each a/b job has a fresh runner and exact private package source rebuild.
+      # Stable source and object paths retain raw reproducibility; the Linux boot
+      # identity distinguishes independent executions on identically named hosts.
+      - name: Compile exact types, binders, axioms and complete dependency closure
+        run: |
+          root=verification/step4-pr340
+          native=verification/step4-pr333/integration-20261209/native
+          python3 -B "$root/qualify_research_v2.py" prepare --repo . --scope "$RESEARCH_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof"
+          python3 -B "$native/fetch_dependencies.py" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof/dependency-sources.json"
+          python3 -B "$root/qualify_research_v2.py" stock --repo . --scope "$RESEARCH_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof" --runtime-receipt "$RUNNER_TEMP/runtime-evidence/authentication/runtime-receipt.json" --rebuild-dependencies
+      - name: Replay at most six roots with the independent kernel
+        if: inputs.campaign == 'alternate'
+        run: |
+          checker="$RUNNER_TEMP/lean4lean"
+          git init -q "$checker"
+          git -C "$checker" fetch --depth=1 https://github.com/digama0/lean4lean.git 5518bf83860bab48e8d53f1f447cdd6c50c30c3f
+          git -C "$checker" checkout --detach FETCH_HEAD
+          batteries="$checker/.lake/packages/batteries"
+          git init -q "$batteries"
+          git -C "$batteries" fetch --depth=1 https://github.com/leanprover-community/batteries.git 76e1c118b0700b4ceafe99532e887d6431625e1a
+          git -C "$batteries" checkout --detach FETCH_HEAD
+          python3 -B verification/step4-pr340/qualify_research_v2.py alternate --repo . --scope "$RESEARCH_SCOPE" --stage "$RUNNER_TEMP/native-stage" --out "$RUNNER_TEMP/proof" --checker "$checker"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: composition-v2-native-${{ inputs.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proof
+            ${{ runner.temp }}/runtime-evidence
+          if-no-files-found: warn
+
+  compare:
+    needs: execute
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      RESEARCH_CAMPAIGN: ${{ inputs.campaign }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: composition-v2-native-${{ inputs.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/repeat-a
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: composition-v2-native-${{ inputs.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/repeat-b
+      - name: Validate both actual retained executions
+        run: |
+          case "$RESEARCH_CAMPAIGN" in
+            stock) mode=verify-stock; report=native-stock-gate.json ;;
+            alternate) mode=verify; report=native-full-gate.json ;;
+            *) exit 2 ;;
+          esac
+          python3 -B verification/step4-pr340/qualify_research_v2.py "$mode" --repo . --out "$RUNNER_TEMP/repeat-a/proof" --second "$RUNNER_TEMP/repeat-b/proof" --stage "$RUNNER_TEMP/$report"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: composition-v2-native-repeat-${{ inputs.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-*-gate.json
+          if-no-files-found: warn

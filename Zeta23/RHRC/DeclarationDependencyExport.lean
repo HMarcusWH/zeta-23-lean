@@ -16,16 +16,8 @@ It reads the elaborated Lean environment and emits a deterministic line protocol
 for the Python receipt builder. RH remains OPEN.
 -/
 
-private def moduleOf? (env : Environment) (decl : Name) : Option Name :=
-  match env.getModuleIdxFor? decl with
-  | none => none
-  | some modIdx => some env.allImportedModuleNames[modIdx.toNat]!
-
-private def isProjectLocalModule : Option Name → Bool
-  | none => false
-  | some modName =>
-      let s := modName.toString
-      s == "Zeta23" || s.startsWith "Zeta23."
+private def isProjectLocalModule (s : String) : Bool :=
+  s == "Zeta23" || s.startsWith "Zeta23."
 
 private def kindString : ConstantInfo → String
   | .axiomInfo _ => "AXIOM"
@@ -43,14 +35,16 @@ private def structuralDependencies : ConstantInfo → Array Name
   | .recInfo info => info.all.toArray
   | _ => #[]
 
-private def emitDeclaration (env : Environment) (decl : Name) : CommandElabM Unit := do
+private def emitDeclaration (env : Environment) (modules : Array String)
+    (decl : Name) : CommandElabM Bool := do
   let some info := env.find? decl
     | throwError "RHKG dependency export: unknown declaration {decl}"
-  let moduleText := match moduleOf? env decl with
-    | some modName => modName.toString
+  let moduleText := match env.getModuleIdxFor? decl with
+    | some idx => modules[idx.toNat]!
     | none => "-"
   let privateOrInternalText := if decl.isInternal || isPrivateName decl then "1" else "0"
   liftIO <| IO.println s!"RHKG_DEP_DECL\t{decl}\t{moduleText}\t{kindString info}\t{privateOrInternalText}"
+  return isProjectLocalModule moduleText
 
 private def emitChannel
     (source : Name) (deps : NameSet) (channel : String) : CommandElabM Unit := do
@@ -60,19 +54,19 @@ private def emitChannel
   liftIO <| IO.println line
 
 private partial def visit
-    (env : Environment) (pending : List Name)
+    (env : Environment) (modules : Array String) (pending : List Name)
     (visited emitted scheduled : NameHashSet) : CommandElabM Unit := do
   match pending with
   | [] => return
   | decl :: rest =>
       if visited.contains decl then
-        visit env rest visited emitted scheduled
+        visit env modules rest visited emitted scheduled
       else
         let some info := env.find? decl
           | throwError "RHKG dependency export: unknown declaration {decl}"
         let mut emitted := emitted
         if !(emitted.contains decl) then
-          emitDeclaration env decl
+          let _ ← emitDeclaration env modules decl
           emitted := emitted.insert decl
         -- The receipt records presence-by-channel, not occurrence multiplicity.
         -- NameSet prevents repeated appearances in a large proof term from
@@ -87,18 +81,19 @@ private partial def visit
         -- Preserve exact expression-level self references if Lean emits them.
         -- Structural membership self-links are excluded because they are
         -- declaration-family bookkeeping rather than constant use.
-        for dep in typeDeps do
-          if !(emitted.contains dep) then
-            emitDeclaration env dep
-            emitted := emitted.insert dep
-        for dep in valueDeps do
-          if !(emitted.contains dep) then
-            emitDeclaration env dep
-            emitted := emitted.insert dep
-        for dep in structureDeps do
-          if !(emitted.contains dep) then
-            emitDeclaration env dep
-            emitted := emitted.insert dep
+        -- Every root is scheduled up front. On first emission, resolve the
+        -- owner once and immediately schedule local dependencies. Later uses
+        -- (including external boundaries) never repeat the module lookup.
+        let mut next := rest
+        let mut scheduled := scheduled
+        for deps in [typeDeps, valueDeps, structureDeps] do
+          for dep in deps do
+            if !(emitted.contains dep) then
+              let projectLocal ← emitDeclaration env modules dep
+              emitted := emitted.insert dep
+              if !(scheduled.contains dep) && projectLocal then
+                next := dep :: next
+                scheduled := scheduled.insert dep
 
         -- Emit at most one protocol record per declaration/channel rather than
         -- one IO.println per edge. The Python side reconstructs the same exact
@@ -107,24 +102,7 @@ private partial def visit
         emitChannel decl valueDeps "VALUE"
         emitChannel decl structureDeps "STRUCTURE"
 
-        -- A visited set alone does not deduplicate declarations that are
-        -- queued many times before their first visit. Track scheduled names
-        -- so highly shared dependencies enter the pending list only once.
-        let mut next := rest
-        let mut scheduled := scheduled
-        for dep in typeDeps do
-          if isProjectLocalModule (moduleOf? env dep) && !(scheduled.contains dep) then
-            next := dep :: next
-            scheduled := scheduled.insert dep
-        for dep in valueDeps do
-          if isProjectLocalModule (moduleOf? env dep) && !(scheduled.contains dep) then
-            next := dep :: next
-            scheduled := scheduled.insert dep
-        for dep in structureDeps do
-          if isProjectLocalModule (moduleOf? env dep) && !(scheduled.contains dep) then
-            next := dep :: next
-            scheduled := scheduled.insert dep
-        visit env next (visited.insert decl) emitted scheduled
+        visit env modules next (visited.insert decl) emitted scheduled
 
 /--
 Emit the local Zeta23 dependency closure rooted at the supplied declarations.
@@ -135,7 +113,7 @@ public def exportDependencies (roots : Array Name) : CommandElabM Unit := do
   let mut scheduled : NameHashSet := {}
   for root in roots do
     scheduled := scheduled.insert root
-  visit env roots.toList {} {} scheduled
+  visit env (env.allImportedModuleNames.map (·.toString)) roots.toList {} {} scheduled
 
 
 /--
@@ -153,14 +131,22 @@ public def exportDependenciesFile (path : String) : CommandElabM Unit := do
   let fileText ← liftIO <| IO.FS.readFile path
   let env ← getEnv
   let mut index : Std.HashMap String (Array Name) := {}
+  -- Index only requested keys. The full parser below still rejects malformed
+  -- rows, duplicates, wrong modules, ambiguity and private names.
+  let mut requested : Std.HashSet String := {}
+  for line in fileText.splitOn "\n" do
+    if let [declText, moduleText] := line.splitOn "\t" then
+      requested := requested.insert moduleText
+      index := index.insert (declText ++ "\u001f" ++ moduleText) #[]
+  let modules := env.allImportedModuleNames.map fun name =>
+    let text := name.toString
+    if requested.contains text && isProjectLocalModule text then some text else none
   for (decl, _) in env.constants do
-    match moduleOf? env decl with
-    | some definingModule =>
-        if isProjectLocalModule (some definingModule) then
-          let key := decl.toString ++ "\u001f" ++ definingModule.toString
-          let previous := index.getD key #[]
+    if let some idx := env.getModuleIdxFor? decl then
+      if let some moduleText := modules[idx.toNat]! then
+        let key := decl.toString ++ "\u001f" ++ moduleText
+        if let some previous := index[key]? then
           index := index.insert key (previous.push decl)
-    | none => pure ()
   let mut roots : Array Name := #[]
   let mut seen : NameHashSet := {}
   let mut sawTerminalNewline := false

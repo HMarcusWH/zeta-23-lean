@@ -36,10 +36,7 @@ jobs:
           use-mathlib-cache: true
       - name: Build post-284 source targets with complete receipt
         run: |
-          set +e
-          : > /tmp/post284-targets.txt
-          rc=0
-          for target in \
+          bash .github/scripts/lake_batch.sh /tmp/post284-targets.txt \
             Zeta23.CCM.SourceLatticeCoordinates \
             Zeta23.CCM.SourceSignCountermodels \
             Zeta23.CCM.SourceParityPolynomialCoordinates \
@@ -83,15 +80,6 @@ jobs:
             Zeta23.CCM.GlobalBottomStrictEvenShiftedRay \
             Zeta23.CCM.K2EvenBottomGluing \
             Zeta23.CCM.K3BottomWindowRecord
-          do
-            if lake build "$target"; then
-              echo "$target PASS" | tee -a /tmp/post284-targets.txt
-            else
-              echo "$target FAIL" | tee -a /tmp/post284-targets.txt
-              rc=1
-            fi
-          done
-          exit $rc
       - name: Audit post-284 theorem axioms
         run: |
           python research/RHRC/tools/axiom_audit.py \
@@ -156,7 +144,7 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install research requirements
-        run: python -m pip install -r research/RHRC/routes/R003_ccm_bridge/requirements.txt
+        uses: ./.github/actions/r003-dependencies
       - name: Attached exact SymPy source-inertia falsifier (regression receipt)
         run: python research/RHRC/routes/R003_ccm_bridge/post284/POST284_SOURCE_INERTIA_EXACT_FALSIFIER_2026-10-10.py
       - name: Independent post-284 falsifier suite
@@ -260,14 +248,32 @@ jobs:
         run: |
           python research/RHRC/routes/R003_ccm_bridge/post285/post285_m29_source_resolvent_derivative_probe.py \
             --output /tmp/POST285_M29_SOURCE_RESOLVENT_DERIVATIVE_PROBE.json > /dev/null
-      - name: Post-285 M51 K=2 even-bottom Arb certificate on [1/400, log 16] (research evidence)
+      - name: Produce the M51 certificate and full WP2 evidence
+        shell: bash
         run: |
-          python research/RHRC/routes/R003_ccm_bridge/post285/post285_m51_k2_even_bottom_certificate.py \
-            --output /tmp/POST285_M51_K2_EVEN_BOTTOM_CERTIFICATE.json > /dev/null
-      - name: WP2 materialize and independently verify every K2 M51 Arb interval
+          set -euo pipefail
+          cpus=$(python -c 'import os; print(os.process_cpu_count() or 1)')
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+          route=research/RHRC/routes/R003_ccm_bridge
+          run_m51() {
+            python "$route/post285/post285_m51_k2_even_bottom_certificate.py" \
+              --output /tmp/POST285_M51_K2_EVEN_BOTTOM_CERTIFICATE.json > /dev/null
+          }
+          run_wp2() {
+            python "$route/post287/wp2_parallel.py" --workers 2 \
+              --output-dir /tmp/POST287_WP2_M51_TRANSCRIPT --cells 1-15 --precision-bits 128
+          }
+          if (( cpus >= 3 )); then
+            run_m51 & m51_pid=$!
+            wp2_status=0
+            run_wp2 || wp2_status=$?
+            wait "$m51_pid"
+            exit "$wp2_status"
+          fi
+          run_m51
+          run_wp2
+      - name: Independently verify every K2 M51 Arb interval
         run: |
-          python research/RHRC/routes/R003_ccm_bridge/post287/wp2_k2_even_transcript.py \
-            --output-dir /tmp/POST287_WP2_M51_TRANSCRIPT --cells 1-15 --precision-bits 128
           python research/RHRC/routes/R003_ccm_bridge/post287/wp2_verify_transcript.py \
             /tmp/POST287_WP2_M51_TRANSCRIPT --precision-bits 192
       - name: Post-285 M63 route comparison at the K=2 near-contacts (experimental)

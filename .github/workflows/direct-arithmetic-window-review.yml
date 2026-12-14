@@ -348,6 +348,7 @@ jobs:
           retention-days: 90
 
   report-scope:
+    timeout-minutes: 30
     name: Report actual verification scope
     if: >-
       always() && (github.event_name == 'workflow_dispatch' ||

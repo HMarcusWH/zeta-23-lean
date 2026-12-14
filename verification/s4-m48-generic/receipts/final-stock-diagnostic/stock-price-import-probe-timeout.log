@@ -1,0 +1,23 @@
+{"probe":0,"cpu":8,"timeout_seconds":60}
+    PID    PPID PSR %CPU   RSS     ELAPSED COMMAND
+      1       0   8  0.0  5976       00:20 codex
+      2       1   7  0.0  1968       00:20 bash
+      5       2   8  0.9  8912       00:20 python3
+      6       5   8 24.9 119320      00:20 lake
+     72       6   8 36.2 233644      00:10 lean
+     76       5   8  0.0  2520       00:00 ps
+    PID    PPID PSR %CPU   RSS     ELAPSED COMMAND
+      1       0   8  0.0  5976       00:40 codex
+      2       1   7  0.0  1968       00:40 bash
+      5       2   8  0.9  8916       00:40 python3
+      6       5   8 12.4 66648       00:40 lake
+     72       6   8 36.1 442276      00:30 lean
+     77       5   8  0.0  2520       00:00 ps
+    PID    PPID PSR %CPU   RSS     ELAPSED COMMAND
+      1       0   8  0.0  5976       01:00 codex
+      2       1   7  0.0  1968       01:00 bash
+      5       2   8  0.9  8916       01:00 python3
+      6       5   8  8.3 61624       01:00 lake
+     72       6   8 36.6 585596      00:50 lean
+     78       5   8  0.0  2524       00:00 ps
+{"probe": 0, "cpu": 8, "seconds": 60.088, "returncode": 124, "user_seconds": 1.876439, "system_seconds": 3.449397, "maxrss_kib": 800936}

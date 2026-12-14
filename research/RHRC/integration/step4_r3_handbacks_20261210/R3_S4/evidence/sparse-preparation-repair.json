@@ -1,0 +1,130 @@
+{
+  "scope": "SPARSE_PREPARATION_REPAIR_ONLY_NO_QUALIFICATION",
+  "observed_utc": "2026-12-10T00:51:29.790535+00:00",
+  "repo": "/workspace/scratch/f681b5158220/repo",
+  "head": "9f3451e5a729c85b3550183ef269ab6a4d1befab",
+  "command": [
+    "git",
+    "sparse-checkout",
+    "add",
+    "/verification/compact-window/"
+  ],
+  "command_exit": 0,
+  "sparse_patterns": [
+    "/AGENTS.md",
+    "/lean-toolchain",
+    "/lakefile.lean",
+    "/lake-manifest.json",
+    "/Zeta23Arithmetic/",
+    "/Zeta23/Step4Compression/",
+    "/verification/step4-pr333/",
+    "/verification/s4-m48-generic/",
+    "/verification/s4-s34plus-integration/",
+    "/.github/workflows/step4-pr333*",
+    "/verification/compact-window/"
+  ],
+  "worktree_status": "",
+  "candidate_and_fixture_identity_recheck": {
+    "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean": true,
+    "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean": true,
+    "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean": true,
+    "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean": true
+  },
+  "materialized_files": [
+    {
+      "path": "verification/compact-window/Audit.lean",
+      "bytes": 3663,
+      "sha256": "07a8c44b096be5e0f8127413395fd7b20673d94e5fe0d223f0ec66b2a5e30195"
+    },
+    {
+      "path": "verification/compact-window/AuditCore.lean",
+      "bytes": 7126,
+      "sha256": "555803fa20df278ef16f2a125785813968ea0da3e39df950219e04bbbcde7015"
+    },
+    {
+      "path": "verification/compact-window/AuditSmoke.lean",
+      "bytes": 1927,
+      "sha256": "b137c4fdef01f0a1491abfbe7186a694bf2ce9a12602477913c2d91d31bff07a"
+    },
+    {
+      "path": "verification/compact-window/Expected.lean",
+      "bytes": 768,
+      "sha256": "e45c70eee6586c9c09cb9195265786fca177dc3e11265c1b6813fb61fec1a87e"
+    },
+    {
+      "path": "verification/compact-window/README.md",
+      "bytes": 5518,
+      "sha256": "7f31e148bc265386c6b293985eb72e03705aa04dd1044e2df083b413951f897f"
+    },
+    {
+      "path": "verification/compact-window/ROOTS.json",
+      "bytes": 976,
+      "sha256": "60ff9511194c4e240b947807117335d5418d2018acb25c234cf78b2a0aea06f9"
+    },
+    {
+      "path": "verification/compact-window/SOURCE_POLICY.json",
+      "bytes": 2130,
+      "sha256": "33a7ec71f26356bbf3f118a28982322682b4ccfe0e56d108211a4da3c487f972"
+    },
+    {
+      "path": "verification/compact-window/SmokeFixtures.lean",
+      "bytes": 850,
+      "sha256": "fe592f39b617e581a8e12eef984e1bba31c9cc91680ec1a6d7c8ce184f7d97d2"
+    },
+    {
+      "path": "verification/compact-window/comparator/CompactDisplacementChallenge.lean",
+      "bytes": 159,
+      "sha256": "59a9dae777faa4bb85a38cd49666ccc6f5654e357e5b80e67e608b3da7f6a36d"
+    },
+    {
+      "path": "verification/compact-window/comparator/CompactDisplacementSolution.lean",
+      "bytes": 169,
+      "sha256": "a04f3acece00929ec8b7b1e875e697b5da72570c193b76d3a6078adccd136256"
+    },
+    {
+      "path": "verification/compact-window/comparator/CompactWindowsChallenge.lean",
+      "bytes": 154,
+      "sha256": "d0121abf90ba8c5b644ccaece20237276d0f968331f7c7cd64e4b4b643461df5"
+    },
+    {
+      "path": "verification/compact-window/comparator/CompactWindowsSolution.lean",
+      "bytes": 153,
+      "sha256": "7480e2dd17dae42d5313db880e398c597d62951dc6267fd539a3c9dcbae5ced5"
+    },
+    {
+      "path": "verification/compact-window/comparator/displacement.json",
+      "bytes": 251,
+      "sha256": "fccbd811faf545c15fbe48b013002f319760f38e1bae0222307ffa9823dfd5f6"
+    },
+    {
+      "path": "verification/compact-window/comparator/windows.json",
+      "bytes": 236,
+      "sha256": "0fd0edb0228a21aaa6ccb27b0de3d0085bff6ea390a6ab3ffb53b1cc1b478094"
+    },
+    {
+      "path": "verification/compact-window/evidence.py",
+      "bytes": 7680,
+      "sha256": "b0981873ac42aaf55c5d54d0344f2cbba7e81f0a219e95f81531b1da50ea5b5f"
+    },
+    {
+      "path": "verification/compact-window/run.sh",
+      "bytes": 5753,
+      "sha256": "5f68b2fdd849f0b8ac2da97fdf2907568aa81e61c1101c407aeeca0f7eb6352e"
+    },
+    {
+      "path": "verification/compact-window/stage.py",
+      "bytes": 10184,
+      "sha256": "7b711c175d8d872f74bd3ee2bd2725e4c2866faa7180c3d94f673bcb2b22d78c"
+    },
+    {
+      "path": "verification/compact-window/test_controls.py",
+      "bytes": 9596,
+      "sha256": "cafe124ef2cb8630ea33c2009229206bd3a3637343fbff35c45ab5b99a77f39e"
+    }
+  ],
+  "materialized_total_bytes": 57293,
+  "full_preparation_rerun": false,
+  "lean_compilation_rerun": false,
+  "qualification_result": "NOT_RUN",
+  "diagnosis": "The first compact-window path omission was repairable within this sparse checkout and is now materialized. This does not establish that the broader historical preparation graph is present or passes."
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "ZETA23_PR333_PAPER_EXACT_SOURCE_FAILURES_V1",
+  "run": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581",
+  "observed_hosted_checkout": "3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+  "candidate_composed_review": "6b95522f354b656735107f470ed88d681a61a321",
+  "hosted_lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "stages": "The early Mathlib import smoke error precedes cache materialization. A later exact project-module elaboration is the failing step in each recorded job.",
+  "proof_acceptance": false,
+  "qualification": "No exact compact replay at the candidate postimages is observed here.",
+  "failures": [
+    {
+      "job": 148820238805,
+      "name": "Verify normalization",
+      "url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581/job/148820238805",
+      "artifact": 16432052715,
+      "source_path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean",
+      "source_pin_line": "2026-12-10T14:12:31.2426436Z   ref: 3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "first_terminal_module_line": "2026-12-10T17:23:20.3808679Z RuntimeError: module-Zeta23Arithmetic.Research.Step4Compression.Continuation.M48HybridNormalization exit 1",
+      "errors": [
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:41:73: error: `nonsplitPrimes` is a reducible definition, `grind` automatically unfolds them",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:85:59: error: unexpected token 'set_option'; expected 'lemma'",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:142:57: error: unexpected token 'set_option'; expected 'lemma'",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:164:25: error: could not synthesize default value for parameter 'e' using tactics",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:164:25: error: linarith failed to find a contradiction",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:199:10: error: Type mismatch: After simplification, term",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:204:18: error: unsolved goals"
+      ],
+      "published_preimage_git_blob": "8411be2f325e4d66eb58cca85a29821786c5639c",
+      "candidate_postimage_git_blob": "596c73a843edd797c7b4732820fb5423bc47d428",
+      "repair": {
+        "path": "work/r3_successor_compact/compact_repairs.patch",
+        "description": "Explicit prime membership split, correct option and docstring ordering, explicit level gauge inequality using the existing 4mfb budget, exact rewrite of the outside-prime zero allowance and exponent."
+      }
+    },
+    {
+      "job": 148820239172,
+      "name": "Verify spectral",
+      "url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581/job/148820239172",
+      "artifact": 16433370246,
+      "source_path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean",
+      "source_pin_line": "2026-12-10T14:38:28.7509650Z   ref: 3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "first_terminal_module_line": "2026-12-10T17:21:29.8526602Z RuntimeError: module-Zeta23Arithmetic.Research.Step4Compression.Continuation.M35IsotypicReceiver exit 1",
+      "errors": [
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean:26:16: error: failed to synthesize",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean:32:4: error: Type mismatch",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean:36:82: error: Application type mismatch: The argument",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M35IsotypicReceiver.lean:65:61: error: Application type mismatch: The argument"
+      ],
+      "published_preimage_git_blob": "1543892fce242578f2d010c118678ba981c52baa",
+      "candidate_postimage_git_blob": "e23fc4e6908fb880172ae89679060c1645908721",
+      "repair": {
+        "path": "work/r3_successor_central/paper_failures/spectral-receiver.patch",
+        "sha256": "acc2eebab052059558af70dc87149d6489fda1f7a80551e1f24b11813f01e4ed",
+        "description": "Actual-lift finite-dimensional instance and explicit scalar for projection, exact same energy expressions, pointwise copy-trace diagonal proof under both equality cases."
+      }
+    },
+    {
+      "job": 148820239192,
+      "name": "Verify covolume",
+      "url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581/job/148820239192",
+      "artifact": 16430644004,
+      "source_path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean",
+      "source_pin_line": "2026-12-10T14:12:42.7144042Z   ref: 3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "first_terminal_module_line": "2026-12-10T17:16:45.0054508Z RuntimeError: module-Zeta23Arithmetic.Research.Step4Compression.Continuation.M48HybridNormalization exit 1",
+      "errors": [
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:41:73: error: `nonsplitPrimes` is a reducible definition, `grind` automatically unfolds them",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:85:59: error: unexpected token 'set_option'; expected 'lemma'",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:142:57: error: unexpected token 'set_option'; expected 'lemma'",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:164:25: error: could not synthesize default value for parameter 'e' using tactics",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:164:25: error: linarith failed to find a contradiction",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:199:10: error: Type mismatch: After simplification, term",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean:204:18: error: unsolved goals"
+      ],
+      "published_preimage_git_blob": "8411be2f325e4d66eb58cca85a29821786c5639c",
+      "candidate_postimage_git_blob": "596c73a843edd797c7b4732820fb5423bc47d428",
+      "repair": {
+        "path": "work/r3_successor_compact/compact_repairs.patch",
+        "description": "Explicit prime membership split, correct option and docstring ordering, explicit level gauge inequality using the existing 4mfb budget, exact rewrite of the outside-prime zero allowance and exponent."
+      }
+    },
+    {
+      "job": 148820239199,
+      "name": "Verify prime",
+      "url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/48449061581/job/148820239199",
+      "artifact": 16431459924,
+      "source_path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean",
+      "source_pin_line": "2026-12-10T14:35:45.8497779Z   ref: 3dc7023b9ba36c191204914470ff7b6e2a8484ba",
+      "first_terminal_module_line": "2026-12-10T17:33:45.5764482Z RuntimeError: module-Zeta23Arithmetic.Research.Step4Compression.Continuation.M50Population exit 1",
+      "errors": [
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean:34:20: error: Application type mismatch: The argument",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean:35:17: error: Application type mismatch: The argument",
+        "Zeta23Arithmetic/Research/Step4Compression/Continuation/M50Population.lean:35:31: error: Application type mismatch: The argument"
+      ],
+      "published_preimage_git_blob": "739da316cfad247c785018c9bb8e16fac9daf2f2",
+      "candidate_postimage_git_blob": "c548f4db290421831295bc14b7b32828a45192b5",
+      "repair": {
+        "path": "work/r3_successor_compact/compact_repairs.patch",
+        "description": "Explicit proof that the real constants 1e6 and 10^6 agree, followed by rewrites of the received wide-rate bounds."
+      }
+    }
+  ]
+}

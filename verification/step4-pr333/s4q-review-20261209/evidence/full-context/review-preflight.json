@@ -1,0 +1,74 @@
+{
+  "alternate_kernel": "PENDING",
+  "commit": "dc0846a2a4743f69b3ac1bfb9a1c0ed316692ce0",
+  "compiler_commit_required": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "configuration_sha256": {
+    "lake-manifest.json": "df11d74a0233c7f14b55b57c4369c6d9adfff1b3cee1d2b6c196be28b7e713ba",
+    "lakefile.toml": "8f8e65664a425e1b6d3d1323d1e41df5ba7c603b7bdabe3976ddd7f253aeb272",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "data_blob": "d18f14f93b4cbc35df767428d08f2b11cd4a665b",
+  "dependency_closure": "PENDING",
+  "fixture_blob": "3f83d8c14f0041434e5b29a9efc6034c554bd599",
+  "fixture_freeze": "853493979792613cf2985664b76de3a96502e52c",
+  "helper_sha256": {
+    "verification/step4-pr333/closure_successor.py": "de9831ea66c96485b39fbeaefe3709780d0812b0de689af8a9683bc97bdddd1a",
+    "verification/step4-pr333/intake_gate.py": "ccd05b971a4935fbd8ffc276bdf5c401d3f51e34a501d483217430c262730846",
+    "verification/step4-pr333/intake_successor.py": "4b705ce394b0dd55040bd6f0bd87799ab9ca5cd4862ad019e3a3bb4ad1f77fd6",
+    "verification/step4-pr333/m36_policy.py": "d7a775691fba87456e392f0af8e1864cb93036f786f081df0d43207436adf9dd",
+    "verification/step4-pr333/m37_policy.py": "1dc421e680e5a723946abb851368f235df28f6c7b2138a74bb6b0d87691304e9",
+    "verification/step4-pr333/qualify_relative_period.py": "7a11c6f3d6abff0d8e7d6fd3d3d2939735e7b712caa5747da0e4c343a3d4453e",
+    "verification/step4-pr333/replay_successor.py": "e877bc1697d0fcc2cfc00fbed73ac98c924afabf4e49c4afcdd53cd26e220949",
+    "verification/step4-pr333/s3_direct.py": "0ce9fca0558fe120c02e7639140d8bac0d5e6014b8f1913b332e23ecb2bf853d"
+  },
+  "independence": "PENDING",
+  "independent_arithmetic_supplier_admitted": false,
+  "independent_repeat": "PENDING",
+  "mathlib_checkout_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_manifest_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_tracked_source_clean": true,
+  "preexisting_project_olean_count": 0,
+  "proof_acceptance": false,
+  "runner_sha256": "24af23358309950ddaea758a41df4531d395fe509fc206a7564350e99debd5df",
+  "runtime_controls": {
+    "LEAN_NUM_THREADS": "1",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "scientific_admission": false,
+  "scope": "s4q-common-prefix-review-stock",
+  "sources": {
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean": {
+      "blob": "b7a4027e04f6371dcfbd36799e4e96f1b45273ec",
+      "sha256": "b254c44e2a8f3e728901723d4738726bf9b6fa6921aa8e472ec9e77ac23e4aaf"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ExplicitClearing.lean": {
+      "blob": "d74e9835959ce180b5cec359d2264886e1730e04",
+      "sha256": "242d007faa01bb555f2769e9d7e63d00ff3be3e315ea2b27911a9417b3e5e66c"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean": {
+      "blob": "d18f14f93b4cbc35df767428d08f2b11cd4a665b",
+      "sha256": "5b0e69df2ebabf8b3c84272d679b509f04274a6f3e87f2ad13c5ccbfd31429a3"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientReceipt.lean": {
+      "blob": "552f47318f0ca0973562081c4cf482c25ebc79c2",
+      "sha256": "9e873c545432cd360555353eee2b4ac369f8099f448c6615186ee0bb8c70543e"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/TraceCommonPrefixQuotientReceipt.lean": {
+      "blob": "b5dc5a11ff7a96c45b51a59c40befde4deb116c4",
+      "sha256": "cd0cbca7f654aa106f0ca2fbc84f2e44de6e11652a407122ac3974364c752626"
+    }
+  },
+  "stage_receipt_digest_only": "3dfa5f8faf555d4a44131082614dc95c87bc94998abe0d3d7006ee78755aacdf",
+  "stage_source_acceptance": false,
+  "tree": "b3397f61e3e763574fbc348f933e46006707ea61"
+}

@@ -25,18 +25,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/cache/restore@v4
         id: project-cache
         with:
           path: .lake/build
-          key: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-          restore-keys: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          key: post290-components-v2-${{ runner.os }}-${{ runner.arch }}-${{ github.repository_id }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', '.github/workflows/rhrc_post290_step123_output.yml', 'research/RHRC/tools/project_cache.py') }}-${{ github.sha }}
+      - name: Verify the restored project objects
+        if: steps.project-cache.outputs.cache-hit == 'true'
+        run: python3 -B -m research.RHRC.tools.project_cache verify .lake/build "$GITHUB_SHA"
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
           build: false
           test: false
           lint: false
+          use-github-cache: false
           use-mathlib-cache: true
       - name: Compile each implemented component; full producer remains a separate gate
         shell: bash
@@ -308,8 +312,11 @@ jobs:
           python research/RHRC/routes/R003_ccm_bridge/post290/prepare_field_review_package.py \
             --formal /tmp/STEP123_FORMAL_OUTPUT.json \
             --out-dir /tmp/post290-field-review
+      - name: Seal the verified project objects
+        if: success() && steps.project-cache.outputs.cache-hit != 'true'
+        run: python3 -B -m research.RHRC.tools.project_cache seal .lake/build "$GITHUB_SHA"
       - uses: actions/cache/save@v4
-        if: always()
+        if: success() && steps.project-cache.outputs.cache-hit != 'true'
         with:
           path: .lake/build
           key: ${{ steps.project-cache.outputs.cache-primary-key }}

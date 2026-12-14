@@ -1,0 +1,108 @@
+{
+  "schema": "step4_pr333_verified_native_hosted_exit_134_v1",
+  "repository": "HMarcusWH/zeta-23-lean",
+  "historical_run": {
+    "id": 48405046154,
+    "attempt": 1,
+    "head": "89c509ce4257c4ba5e19cd2c7c1ee93f423ca7c4",
+    "tree": "7e6367c8e4567952e3af41c223e83e3c4f0b1d5e",
+    "lean": "4.33.0-rc2 linux",
+    "jobs": [
+      {
+        "scope": "mandatory",
+        "lane": "b",
+        "root_denominator": 48,
+        "job_id": 148672644311,
+        "artifact_id": 16407839302,
+        "archive_bytes": 77202326,
+        "archive_sha256": "6ee71f219e5b1243406dde6962fb25ced3adfa89bb1d258728f09a74ececff0c",
+        "alternate_source_sha256": "a2ab00f88881d23b68472f64538b9e4af94ef44bff513caa0eba22baccc736f9",
+        "alternate_log_sha256": "e88037daae145d4dd3dd849010bf457cc22e4601cf1c6d2446b48448a185f903"
+      },
+      {
+        "scope": "cofactor",
+        "lane": "a",
+        "root_denominator": 3,
+        "job_id": 148672644077,
+        "artifact_id": 16412855888,
+        "archive_bytes": 7633889,
+        "archive_sha256": "21afbbe1c7d4834ed4e1f0bafe0f4f6cde5e88a33c33f2d7c8c033175918e464",
+        "alternate_source_sha256": "3a98aaa655853a308fde94b8631dfb804cc1fdd3e50663b76c9f091123a5c83d",
+        "alternate_log_sha256": "196e40a22aee15e4be306c41a76cf83f6d05774d723f06844d346acc8dfe0969"
+      },
+      {
+        "scope": "s1-generic",
+        "lane": "a",
+        "root_denominator": 1,
+        "job_id": 148672644413,
+        "artifact_id": 16410015994,
+        "archive_bytes": 6249040,
+        "archive_sha256": "ebf7aca4eff5821b6dc9ffb1feedc1c54abe7ea23fb085d8f22f1a353f6d761b",
+        "alternate_source_sha256": "f0cb5a018bc1e2c5a89f747041817dcaaf30fcf26276937b9040a6cc5c9e738b",
+        "alternate_log_sha256": "337425ebc9934595552a45abbd75012eb9299e080302671719df60453ebbc606"
+      }
+    ]
+  },
+  "authenticated_common_result": {
+    "archive_matches_github_digest": true,
+    "log_matches_commands_json_sha256": true,
+    "generated_replay_source_entry": "proof/Alternate.lean",
+    "command_log_entry": "proof/alternate.log",
+    "command_receipt_entry": "proof/commands.json",
+    "phase_receipt_entry": "proof/receipt.json",
+    "stock": "PASS_FRESH_PROJECT_EXACT_TYPE_BINDER_AXIOM",
+    "closure": "PASS_COMPLETE_FOUR_CHANNELS",
+    "alternate_exit_code": 134,
+    "positive_marker": "NATIVE_VALID_EXPORT_PASS 2",
+    "invalid_export_rejection_markers": 0,
+    "real_root_markers": 0,
+    "panic": "PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed",
+    "stack_frames": [
+      "Lean.ppExprWithInfos",
+      "Lean.MessageData.ofExpr",
+      "Lean.MessageData.formatAux",
+      "Lean.MessageData.toString"
+    ],
+    "diagnosis": "All three runs entered the deliberate negative export control, then aborted in diagnostic formatting before the first mathematical root replay."
+  },
+  "audited_repair": {
+    "head": "9930b7f0acbd075434cc1aabf07018962e98061e",
+    "tree": "f8193aa803cc8c02df0ee4e95a7151f12e59188b",
+    "path": "verification/step4-pr333/integration-20261209/native/checks.py",
+    "blob": "3877db9096385bb6d1db07965457f71886702cdd",
+    "sha256": "62c238a802e8a62aceae7e0f8b75a0beae261a983189da1300ac23d9b4e535ac",
+    "implementation": "Preserve the valid Replay control and real replayFromFresh root loop. Check the precise raw declTypeMismatch of the invalid theorem using the same actual checked insertion and fuel after replaying its inputs in a separate fresh environment.",
+    "windows_source_controls": {
+      "ordinary": "21 compatible tests PASS; full suite has one host symlink privilege error",
+      "optimized": "21 compatible tests PASS; full suite has one host symlink privilege error",
+      "full_suite_local_blocker": "test_fresh_build_rejects_private_objects_and_symlink: WinError 1314"
+    },
+    "windows_pinned_checker_diagnostic": {
+      "lean": "4.33.0-rc2 d8b18978322de05a8f3dba51ef03cf5461676c17 x86_64-w64-windows-gnu",
+      "generated_smoke_program": "SealedNativeCoreSmoke.lean",
+      "generated_smoke_program_sha256": "52f42680fdf1b624e529da3d385dd7cbfcf8fd444a6ff0bd63b1803d60795c39",
+      "generator": "The audited repair's alternate_source called with Init/Data/Nat/Basic.lean and Nat.add_zero",
+      "exit_code": 0,
+      "markers": [
+        "NATIVE_VALID_EXPORT_PASS 2",
+        "NATIVE_INVALID_EXPORT_REJECTED",
+        "NATIVE_ALTERNATE_PASS Nat.add_zero 23"
+      ],
+      "mutations": {
+        "invalid_payload_accepted": "exit 1; independent kernel accepted invalid proof payload",
+        "invalid_payload_wrong_error": "exit 1; invalid export failed for a different kernel reason",
+        "invalid_payload_wrong_mismatch": "exit 1; independent checker returned a different declaration type mismatch"
+      },
+      "limits": "Retained pinned checker and Batteries objects, one Lean core theorem, no project roots, no clean dependency rebuild."
+    },
+    "native_mandatory_inventory": {
+      "stock_or_checker_passes_claimed": 0,
+      "root_count": 48,
+      "native_epoch_rows": 45,
+      "generic_host_rows": 3
+    },
+    "hosted_repaired_validation": "PENDING"
+  },
+  "exact_successor_proof_qualification": false,
+  "independent_supplier_admission": false
+}

@@ -1,0 +1,1294 @@
+{
+  "schema": "PR333_R3_AUTHENTICATED_ARCHIVE_COMPLETENESS_ADDITIONS_V1",
+  "audited_predecessor": "9930b7f0acbd075434cc1aabf07018962e98061e",
+  "archives": {
+    "R3_S2_followup_evidence_2026-12-10.zip": {
+      "bytes": 11696540,
+      "sha256": "776cc4133aa4506803cf827295a9a07ec796256aba7780b4760e389049fc40c7",
+      "embedded_index": {
+        "index": "MEMBER_SHA256.json",
+        "verified_payload_members": 262,
+        "status": "PASS"
+      },
+      "zip_crc_all_members": "PASS"
+    },
+    "R3_S3_followup_evidence_2026-12-10.zip": {
+      "bytes": 99566238,
+      "sha256": "249e14a390988ea9ece05863b5c93748899bbc7c498444904ca000bb156867a9",
+      "embedded_index": {
+        "index": "MEMBER_SHA256SUMS.json",
+        "verified_payload_members": 3825,
+        "status": "PASS"
+      },
+      "zip_crc_all_members": "PASS"
+    },
+    "R3_GWIN_evidence_2026-12-10.zip": {
+      "bytes": 36126247,
+      "sha256": "730a70a1eb2b8ed0f8170d0f58313e97cf059537a9e5d352f114a235b1d89593",
+      "embedded_index": {
+        "index": "EVIDENCE_INDEX.json",
+        "verified_payload_members": 380,
+        "status": "PASS"
+      },
+      "zip_crc_all_members": "PASS"
+    },
+    "R3_GWIN_followup_evidence_2026-12-10.zip": {
+      "bytes": 38350292,
+      "sha256": "d82cfdd85b845c6716ce168fdf8558e20b025c5ee80fe8bc003c929ee72cd7b9",
+      "embedded_index": {
+        "index": "PACKAGE_CONTENTS.json",
+        "verified_payload_members": 285,
+        "status": "PASS"
+      },
+      "zip_crc_all_members": "PASS"
+    }
+  },
+  "alternate_gwin": {
+    "published_head": "bd979d45d5fa19747ee43ecaf3194d845619a4f5",
+    "checked_local_head": "7e376f7e334b10fb12cf159e96b9a23bd8af9fb6",
+    "fixture_freeze": "a2e7b4014ce77954071eeb564199c851e6e34153",
+    "tree": "006302af3e7aded1f94a087426901db7e50f1c42",
+    "fixture_freeze_tree": "e9979ad453b85235c837769d0b1634827c9635fa",
+    "assignment_base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "ancestry_verified_local_bundle": true,
+    "alternative_evidence_archive_sha256": "0c733a99dfa1ef39a11ff362aa8c38c14dc7930b2bb6b1a68fa526404b58fa5a",
+    "alternative_bundle_member": "evidence/arrival/local_source_history.bundle",
+    "alternative_bundle_bytes": 5273,
+    "alternative_bundle_sha256": "54eeb3236bf0dd292696a6d6b9217029c68fbcb474d6fd34471d685bb7f854ef",
+    "comparison_count": 3,
+    "included_in_canonical_supplemental_comparison_count": false,
+    "source_receipts_transfer": false
+  },
+  "exclusions": [
+    "Generated qualification fixtures, runtime and external dependencies, compiler products, and logs.",
+    "Exact source or handback bytes already represented unless an original alternative fixture path is required.",
+    "Historical source-current snapshots whose repaired successor and provenance are already integrated.",
+    "Packaging, download and cache-only experiments outside the mathematical and verification handback."
+  ],
+  "source_files": [
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/psd/UniformDensity_followup.md",
+      "bytes": 20586,
+      "sha256": "8e44170b39d1bf6abd06f650dbde76178ed5060bee4e4aeefafc21dc0e6813b5",
+      "git_blob": "189e5e922ecf51bd5fe8914a02b80949534b82bf",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/psd/UniformDensity_followup.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/tail_math.md",
+      "bytes": 21742,
+      "sha256": "ecb933567e29dd5a04dae0046506877344629a6e0071faaf7bccf8bb4224dfa5",
+      "git_blob": "0e8b6ad39e5acfa3b2e8775166fc9d984a695db0",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/tail/tail_math.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/uniform_strip_audit.md",
+      "bytes": 11337,
+      "sha256": "9ba0d22cedf648867050754597702163ac535530d2b53a93dd322d3149cefa6d",
+      "git_blob": "80fc76c6dcecd98c904e6ee8f94c0c51f4a07ef0",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/tail/uniform_strip_audit.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/verification/VERIFICATION_SUMMARY.md",
+      "bytes": 9914,
+      "sha256": "6df01628f97a6eca33fc66bdd2052f846f183abacf372529074afeee920d7312",
+      "git_blob": "70d4855c674a14c8b93be57ed9596ab5acced456",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/verification/VERIFICATION_SUMMARY.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/build_proposals.py",
+      "bytes": 7024,
+      "sha256": "72a864c6c32666f4411735c6629c87a2ca3254802d5f81026bad1e499f377b7c",
+      "git_blob": "51dd34e01e9251549c772fa9519a9a7bad9e2210",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/build_proposals.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/check_arithmetic.py",
+      "bytes": 9349,
+      "sha256": "d8a1a161999c54b29e77769d723051a10ea6d758f0fed4b0d18a07a27e9f6f05",
+      "git_blob": "205a45e7462263d906d5d33e93a5357191ba6d4f",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/check_arithmetic.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/verification/build_psd_dependencies.py",
+      "bytes": 2254,
+      "sha256": "a6529d3edd19087ee6e2e6935f461355e4f98fc453000e469e95f1914d867cae",
+      "git_blob": "3e6227cb0fa576b97f58d93b5774320cb24e8cd6",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/verification/build_psd_dependencies.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/verification/finalize_verification.py",
+      "bytes": 16825,
+      "sha256": "518eb85445acc746dffefa0f85d152c32c6c4ae9124ea6fb212a1a55963c4c4c",
+      "git_blob": "b0209af24eacb3d1e130c642afd17b146bb27052",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/verification/finalize_verification.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/verification/run_generic_checks.py",
+      "bytes": 1866,
+      "sha256": "f80c6a912bc28a6efb2633c86117af5a9dd0b4d40a9d9147d5d77ff0db9b6865",
+      "git_blob": "55224f63c6359fedf3fa850ed17002bb7bfb5490",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/verification/run_generic_checks.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/verification/run_narrow.py",
+      "bytes": 2914,
+      "sha256": "8e6832b304740463e1de6831219727cb48013777b95a95532ee277fee4d90f03",
+      "git_blob": "747db3eb75fdbb72685f5715c065496600fa58d1",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/verification/run_narrow.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/verification/run_remaining_generic_checks.py",
+      "bytes": 2783,
+      "sha256": "715e3a2821fdce98689e49a6f8af3a7d0a320d5b0da5fd983e6ae2c113f46995",
+      "git_blob": "e930df7f66bda6f2f240855dbf17249f0b7945e3",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/verification/run_remaining_generic_checks.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/psd/ActualBoundarySeries.lean",
+      "bytes": 13175,
+      "sha256": "50ee580df6ae410dc03e95794eee088e34a825b18c3532131ae3d6e9a3044742",
+      "git_blob": "26e59e43b7ec2fd5a75d32815357db8a3d2783c4",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_PROTOTYPE_PROOF_BODY_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/psd/ActualBoundarySeries.lean"
+        }
+      ],
+      "superseded_by": "Zeta23/Step4Compression/Weighted/S2/ActualBoundaryFrequency.lean",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/psd/BoundaryCesaro.lean",
+      "bytes": 8538,
+      "sha256": "cf3b373a1aaa7b3c4675b281f73feb7e00e8c358941b67db33bb8b8f65737ac7",
+      "git_blob": "37889e72b10fe062a911d6bcdbf0be6d79a5f741",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_PROTOTYPE_PROOF_BODY_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/psd/BoundaryCesaro.lean"
+        }
+      ],
+      "superseded_by": "Zeta23/Step4Compression/Weighted/S2/BoundaryCesaro.lean",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/psd/BoundaryPSD.lean",
+      "bytes": 7787,
+      "sha256": "f02c33c368a45e8865c8ac640aad1b1853688aced9d5e2a26637feed3e426f41",
+      "git_blob": "45eb6b7f0a3167041f5a535e3def31e25cf57628",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_PROTOTYPE_PROOF_BODY_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/psd/BoundaryPSD.lean"
+        }
+      ],
+      "superseded_by": "Zeta23/Step4Compression/Weighted/S2/BoundaryFrequencyPSD.lean",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2_followup/archive/evidence/tail/LogTailCheck.lean",
+      "bytes": 3216,
+      "sha256": "dc6255fa2e5ecec8f296b450264f6e4c6c9dae1d26177ffc29eafafecd69b176",
+      "git_blob": "83ade9ced515bc32c8055b8dbada2bca55899621",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_PROTOTYPE_PROOF_BODY_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S2_followup_evidence_2026-12-10.zip",
+          "member": "evidence/tail/LogTailCheck.lean"
+        }
+      ],
+      "superseded_by": "Zeta23/Step4Compression/Weighted/S2/LogTailBound.lean",
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/chain_audit.md",
+      "bytes": 19683,
+      "sha256": "abb5a8366f34ad6174a295331b2b7ff873fb10452d32dd3c5100365227b9a9a9",
+      "git_blob": "b16cd528364b352dc0cff7befbfe62834d69800c",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/chain_audit.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted-preparation/README.md",
+      "bytes": 6007,
+      "sha256": "702aa05739f06a0d725f08a5318cbf3b0ca2d7ddedf357e9642aaf1b6951fc1c",
+      "git_blob": "84cf09a858d169646f8243b9e6b71e437d000a5f",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/hosted-preparation/README.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted_alternate_routes.md",
+      "bytes": 2798,
+      "sha256": "d7ed469089c2ab89c559c0077f54fbdebcc135a46c1c6d966f1e4ae557e2eb19",
+      "git_blob": "4fb09b665b63fd369515e97c7f4b3dfa0719f42f",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/hosted_alternate_routes.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/kernel-adapter-draft/README.md",
+      "bytes": 10073,
+      "sha256": "23df72481cfed1d0d84cdedfad20d8733f8d92e7508cf0fea1834159aab4be87",
+      "git_blob": "4d61904baca86b0683b4dfe57e6121e4c65f1b58",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/kernel-adapter-draft/README.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/source-chain-handback-draft.md",
+      "bytes": 16200,
+      "sha256": "30b3f6c5c7d5e673877a5dbdab512dcffee4f326cfd451e873b7e5c4c9b8f67c",
+      "git_blob": "e05d14959a8a3050445b676d183bb1ed2b1f0be3",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/source-chain-handback-draft.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-evidence/compact-stage/source-stage-preparation.md",
+      "bytes": 3529,
+      "sha256": "d14444805ea2f28e028748abef9f8f7620f7da5544a5f1eca6a70563d721ac47",
+      "git_blob": "abf3ccde9a9ad4d5cbabfff092fa1ded4c8299be",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/compact-stage/source-stage-preparation.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/FollowupRankPhysicalAudit.md",
+      "bytes": 18660,
+      "sha256": "b1129248647acb48bc1e3b1ffe065742a81fe81768ee861ce730db1bde7dfdb3",
+      "git_blob": "c3a1ffaef922aac7350b4a1f43f8b5794f9c5231",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-rank/FollowupRankPhysicalAudit.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/physical-draft/PhysicalTransportHandback.md",
+      "bytes": 8172,
+      "sha256": "90bffcd9d151d113feb640dfc0930bcb9180eb10e648f511da9fd667806269c9",
+      "git_blob": "7053972203e03bd38413c4a2c32b41cd1cd4c705",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-rank/physical-draft/PhysicalTransportHandback.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-adapter/retain_synthetic_controls.py",
+      "bytes": 3569,
+      "sha256": "36b56813984ecdb0b3f18e9800fd7fc3250e63a33aa98dd529b054450ed88019",
+      "git_blob": "8900015b2f207f05c4ba3be311a0abb843b56484",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-adapter/retain_synthetic_controls.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/authenticate_followup.py",
+      "bytes": 8811,
+      "sha256": "9b32e39b53b9b7b85924569120bc1afb2ef262e833bbd5ff4a86154b26cbd4d5",
+      "git_blob": "bb2edc39f67681565e14a56eb4d7f7593f5a4cab",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/authenticate_followup.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/compare_runtime_duplicates.py",
+      "bytes": 5733,
+      "sha256": "0ff317dde89a91445c371db97f04438ee580dc80d7f80be87b5ae0852d340ef0",
+      "git_blob": "7142fd300ccc776e271f1ff12e42fabae359632e",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/compare_runtime_duplicates.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/hosted-preparation/hosted_twopass.py",
+      "bytes": 16906,
+      "sha256": "3c14f1777dfdd1f3af83084de2c21fd289993de65f32652ae56c55b008f55bc4",
+      "git_blob": "f02212b8e75a79807ace541c529e6b906a2df5b6",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/hosted-preparation/hosted_twopass.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/hosted-preparation/step4-r3-s3-isolated-checkers-20261210.yml",
+      "bytes": 7906,
+      "sha256": "87db8e12e4361e8c48f317ef7240a34a702cdee873135b32d527ce2bfe92f859",
+      "git_blob": "fff8813e3a425615b60988d5f6242a4eff8f2134",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/hosted-preparation/step4-r3-s3-isolated-checkers-20261210.yml"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/hosted-preparation/test_hosted_twopass.py",
+      "bytes": 4336,
+      "sha256": "e1f302a67ed4563c7685ccb22cfc9de73baa6f761b3db3f5ab43cc16a930bdf1",
+      "git_blob": "cd4d31e1101bfc89f1c880dc903aeb3a576d86f3",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/hosted-preparation/test_hosted_twopass.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/inventory_available_objects.py",
+      "bytes": 3782,
+      "sha256": "af53f62d4a6a47c654d180fa0f90a851c9aa1ec6f7ec2eb7e6414a9373ca13b0",
+      "git_blob": "578eae9997418f09f33c30428ac8c0eee7ab26f6",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/inventory_available_objects.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-chain/kernel-adapter-draft/step4-r3-s3-isolated-checkers-20261210.yml",
+      "bytes": 11687,
+      "sha256": "1e83dcec8aff9037685e4d43b21682419730f521a998010da2a9b11ff44e3df6",
+      "git_blob": "967a10d41f515ced166f12e1106c9a0d0e78aaa8",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-chain/kernel-adapter-draft/step4-r3-s3-isolated-checkers-20261210.yml"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/diagnose_kernel.py",
+      "bytes": 5375,
+      "sha256": "1ededbf5264ab06a758b47bd10a8ba6b075a55aaf502a77c42fbb4a7ffea4db4",
+      "git_blob": "f852799399e091dab3cc77695b0b816ca6642e33",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/diagnose_kernel.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/diagnose_official_import.py",
+      "bytes": 4204,
+      "sha256": "588687c53fa54575ac246f8d248a9bc0879e7aca829f3f205f15db83d3615a0c",
+      "git_blob": "dc17681a9d6209e12081771a5134cf3c75f72344",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/diagnose_official_import.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/finish_m47_fresh.py",
+      "bytes": 3607,
+      "sha256": "1238455510306ffc12dc34f8a29a2dbe1afbcfd3f04e16377c5db5c29d5c43ee",
+      "git_blob": "a4b5e0a98a1b67aea8b18b1ba88aa4052973bd6b",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/finish_m47_fresh.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/fresh_m47.py",
+      "bytes": 2432,
+      "sha256": "1526da33bf600dfd34565309887b7c3788836203a783226d13f272873c158857",
+      "git_blob": "d9f8d6f73b8af528edd28b40f155dc977ac8e319",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/fresh_m47.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/install_followup_candidates.py",
+      "bytes": 5867,
+      "sha256": "855e8c3f2c6048cd5c197d5d599bc9722a6dcd98b9246bb13a330b02331b5ab9",
+      "git_blob": "6d7a7073bfd65664e0756487ab53573109f7f59d",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/install_followup_candidates.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/run_monitored.py",
+      "bytes": 4790,
+      "sha256": "16799319fd6cc165b776d0a0e7fa2dea30f125b10d12a942b3ffcc98d7f1519f",
+      "git_blob": "e8edddf201ad3e964783238dbeddf0881671c8f0",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/run_monitored.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/followup-evidence/run_monitored_threads.py",
+      "bytes": 4936,
+      "sha256": "e01b7105f9d1438ef48bff18a60d2148e5bd3a9abf4ab94e8c59192aa351acf6",
+      "git_blob": "6f654be735458c641bc912f3e618485902814ab1",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "followup-evidence/run_monitored_threads.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/official-package-evidence/hardening_controls.py",
+      "bytes": 2723,
+      "sha256": "05c1f62f7ed7d4edc48f3bf64fd9f12b08da55989eb87c959be781ca3ac57860",
+      "git_blob": "9d1b5a6b263aea7ed1375ba1a3ce57e6b526c6ca",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "official-package-evidence/hardening_controls.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/official-package-evidence/prepare_official_view.py",
+      "bytes": 26814,
+      "sha256": "c031967dd5fc941816c9cab07f52912cfd6a3a636506117a9f19ce02db7db12a",
+      "git_blob": "48e8549bfd203ea8977649fb7df793bf47c2dc34",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "official-package-evidence/prepare_official_view.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3_followup/archive/official-package-evidence/prepare_private_official_roots.py",
+      "bytes": 9931,
+      "sha256": "e4e32e4c119c2ada4e08651df10920efd0e57f87d86a0d5e94f917f9320a58cd",
+      "git_blob": "9062eb4e5fd43f5c403dfe7fede7c614b868e499",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_S3_followup_evidence_2026-12-10.zip",
+          "member": "official-package-evidence/prepare_private_official_roots.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/family003/R3_GWIN_family003_and_gamma_audit_2026-12-10.md",
+      "bytes": 15345,
+      "sha256": "c32bee574ac296c1c57801bee8aa17827571f5613974d78e1921fd1df3d79ce7",
+      "git_blob": "020b63367d4a24694986fcd7a3f3dfbd43ebb98c",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "family003/R3_GWIN_family003_and_gamma_audit_2026-12-10.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/research/concurrent_gwin_review.md",
+      "bytes": 7550,
+      "sha256": "9ecbe16a94d94bcc772698e8ab07f84b0f3c55f401b67ad248df26f60b7b940b",
+      "git_blob": "d3a10b028f5f1958f2015d51ff88e09ccb6c1c79",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "research/concurrent_gwin_review.md"
+        },
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/concurrent-alternative/concurrent_gwin_review.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_canonical/archive/family003/census_headers.py",
+      "bytes": 3735,
+      "sha256": "75d6291ec436f0c15753bab2a9284b4f5dd0c2ff510e6e47e274c5060e62f70b",
+      "git_blob": "f4b0011a837b7873a6489fefe0dc97ec22f77552",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "family003/census_headers.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_canonical/archive/qualification-exploratory/qualify_residue.py",
+      "bytes": 26113,
+      "sha256": "a2fad093ff564d48d4e077947bce065745c874ed849ca3b472d51469e7f6ee8f",
+      "git_blob": "27a26910140ae093e2702ab8a7bc1896bdc324b6",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "qualification-exploratory/qualify_residue.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_canonical/archive/research/extract_cache_narrow.py",
+      "bytes": 3285,
+      "sha256": "d810301ce2226f3d4f09b15aa17852f7a7802a4c647a3d53720c484136756545",
+      "git_blob": "6d06cdc6f6a86a88fa102e917aa16ee7a35163e3",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "research/extract_cache_narrow.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/PrimePowerProgressions.lean",
+      "bytes": 4390,
+      "sha256": "cbae5683e2f0928ec452fac0eec4840283543e7943bb41884d225a44e9033468",
+      "git_blob": "411f6852b214a432a70ddcfa6daccc79798525ac",
+      "file_class": "LEAN_SOURCE",
+      "trust_zone": "AUXILIARY_FORMALIZATION",
+      "status": "ALTERNATIVE_GWIN_UNADMITTED_SEPARATE_FROM_CANONICAL_90",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "concurrent-remote-source/PrimePowerProgressions.lean"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-gwin-20261210/PrimePowerExpected.lean",
+      "bytes": 2101,
+      "sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+      "git_blob": "8ee545c6f8f0836a51163deab58210e9aa5016a4",
+      "file_class": "RESEARCH_FIXTURE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "ALTERNATIVE_GWIN_UNADMITTED_SEPARATE_FROM_CANONICAL_90",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "concurrent-remote-source/PrimePowerExpected.lean"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-gwin-20261210/fixture_provenance.json",
+      "bytes": 549,
+      "sha256": "720015f13661cd0bcb37231d17a9cf4cc6e018666c1812532321bc10c341d598",
+      "git_blob": "d7feed48d873326c3c3c6a50af4f33de844ed844",
+      "file_class": "REGISTRY",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "ALTERNATIVE_GWIN_UNADMITTED_SEPARATE_FROM_CANONICAL_90",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "concurrent-remote-source/fixture_provenance.json"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-gwin-20261210/PROPOSED_SUPPLEMENTAL_ROOTS.json",
+      "bytes": 2306,
+      "sha256": "d61b724169796edc12c95c21d21a6eb01418fc1f4bedb4173fe8556cb2ab3c7b",
+      "git_blob": "745bf708da3d34b4dcd4d4ab47d01afa146c9093",
+      "file_class": "REGISTRY",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "ALTERNATIVE_GWIN_UNADMITTED_SEPARATE_FROM_CANONICAL_90",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "concurrent-remote-source/PROPOSED_SUPPLEMENTAL_ROOTS.json"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/README_EVIDENCE.md",
+      "bytes": 1470,
+      "sha256": "19dc97b8f365c51b9e8def20367759dd40974406a40c9fe560241d181c0c5f42",
+      "git_blob": "c7cb1314e5014c2679ddd7dca05066b95344a06b",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "README_EVIDENCE.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FAMILY003_FOLLOWUP_REPORT.md",
+      "bytes": 10991,
+      "sha256": "5f82adcbc6d3c0d7fec269c9153dfa15f065367804c9fc32fa6e45f46c865222",
+      "git_blob": "e0026c1bb0e755dd316e12f1caa0291d94ed9346",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/FAMILY003_FOLLOWUP_REPORT.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FINAL_EXECUTION_ADDENDUM.md",
+      "bytes": 8158,
+      "sha256": "ecdd384c1257df1e9b6bebb87181bf0a3c8867d2cec4d62265ab5459bc171fd6",
+      "git_blob": "354e8765e03e6c5a97c9b80fb4d90013fd645767",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/FINAL_EXECUTION_ADDENDUM.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/IMPORT_MODE_AND_SCOPE_REVIEW.md",
+      "bytes": 9246,
+      "sha256": "feb61730f94977ba3e6175c6255e37eab87b0848950e33f36a18487996b47534",
+      "git_blob": "412263672ed162e1ae21e6731aefdf294cedb7e4",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/IMPORT_MODE_AND_SCOPE_REVIEW.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/gamma/GAMMA_FOLLOWUP_REPORT.md",
+      "bytes": 3665,
+      "sha256": "7e0ab26554ac5703887a88e5e5a98d29802033da1fb25f78122988338b2c1ce4",
+      "git_blob": "9827339f29004df0b32a258c26ca97bb7ac316f8",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/gamma/GAMMA_FOLLOWUP_REPORT.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/qualification/IMPLEMENTATION_HANDOFF.md",
+      "bytes": 8373,
+      "sha256": "343a2e826a8a822f580c99349435ea79275813fb3b89b7679a542a8090d6d944",
+      "git_blob": "160411a40635fc23abc2d227ca7e15d986c8c843",
+      "file_class": "DOCUMENTATION",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_AUTHOR_NOTE_OR_REVIEW",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/qualification/IMPLEMENTATION_HANDOFF.md"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_followup/archive/evidence/family003/diagnose_imports.py",
+      "bytes": 7865,
+      "sha256": "0ac7c5b99d2f5b98d295041a25670afa01b4cf0f3c8cc49bb04b96676d39fd20",
+      "git_blob": "b1d5726f841b74727134e06e8e44f7634647c459",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/diagnose_imports.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_followup/archive/evidence/family003/prepare_family_schedule.py",
+      "bytes": 16947,
+      "sha256": "236597523dcf9167ae1e9938dbc1e23de794301a014372467a832a38a21558df",
+      "git_blob": "9ee69043f1d82053ce8965c7fe5f5ae180a080c5",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/prepare_family_schedule.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_followup/archive/evidence/family003/prepare_receiver_projection.py",
+      "bytes": 13913,
+      "sha256": "fbb8d9b8116277b1d733e8507cf66771bb9d84cdea8050ccdfce49402276a5ee",
+      "git_blob": "e05399df0885c34c683ae7af73ea6406e3cacce8",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/prepare_receiver_projection.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_followup/archive/evidence/family003/run_family_schedule.py",
+      "bytes": 9611,
+      "sha256": "9b7fd1c1e65d00cb3c361262aa6c72a15d8752a5d95f665951d483e60e55b4bb",
+      "git_blob": "16a79b4046e00f9536aa18936752fcdf483ab092",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_followup_evidence_2026-12-10.zip",
+          "member": "evidence/family003/run_family_schedule.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_alternative/archive/replay/primepowers/repeat_and_verify.py",
+      "bytes": 4719,
+      "sha256": "e5320fc53c08928d91ec6175ec71c3effccf2ccc984ec496f69529b47a8d2a8b",
+      "git_blob": "38b2ca8378feae29076071e85d558a6c5ba57926",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_ALTERNATIVE_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "replay/primepowers/repeat_and_verify.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_alternative/archive/replay/primepowers/resume_repeat.py",
+      "bytes": 4223,
+      "sha256": "75bd4e9b734c9c09b7525f7bda8121eedc89a46b74461fb10e091ad171274453",
+      "git_blob": "87f949c54a64d8cd1b20226f3d77da4ec01d80a1",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_ALTERNATIVE_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "replay/primepowers/resume_repeat.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_alternative/archive/replay/primepowers/run_module.py",
+      "bytes": 2247,
+      "sha256": "d337131a2bec1a57bb2da4aac7fe3345585faa274c7024f71c537e9f64b2d319",
+      "git_blob": "bc4d3ea3b19fdd9df14d836326a5747da7ce2922",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_ALTERNATIVE_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "replay/primepowers/run_module.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN_alternative/archive/replay/primepowers-repeat/run_module.py",
+      "bytes": 2490,
+      "sha256": "e2cf95cdf2eb1753ae200a04713c78af93c29d73fad8d1c9bf04ebe65364093c",
+      "git_blob": "fbdc410d5bebc654703370b4783733ecf920b956",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY",
+      "status": "HISTORICAL_ALTERNATIVE_VERIFICATION_SOURCE_INACTIVE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "replay/primepowers-repeat/run_module.py"
+        }
+      ],
+      "superseded_by": null,
+      "proof_acceptance": false,
+      "original_unit_discharge": [],
+      "scientific_admission": false
+    }
+  ],
+  "deduplicated_exact_sources": [],
+  "proof_acceptance": false,
+  "original_unit_discharge": [],
+  "scientific_admission": false
+}

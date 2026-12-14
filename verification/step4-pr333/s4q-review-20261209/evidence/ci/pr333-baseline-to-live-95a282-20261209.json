@@ -1,0 +1,209 @@
+{
+  "schema": "S4Q_PR333_LIVE_SOURCE_DELTA_READONLY_V1",
+  "saved_utc": "2026-12-09 16:18:10 UTC",
+  "comparison_url": "https://github.com/HMarcusWH/zeta-23-lean/compare/35de178dbbca5700ec884f368ec7849075a296fe...95a2823664d175d2fb302787270ab95ae48693bc",
+  "api_comparison_url": "https://api.github.com/repos/HMarcusWH/zeta-23-lean/compare/35de178dbbca5700ec884f368ec7849075a296fe...95a2823664d175d2fb302787270ab95ae48693bc",
+  "baseline": {
+    "commit": "35de178dbbca5700ec884f368ec7849075a296fe",
+    "tree": "d5de256b4896caeb40e51479943992fd6701e4c7"
+  },
+  "live": {
+    "commit": "95a2823664d175d2fb302787270ab95ae48693bc",
+    "tree": "6ef4afb4fc4073c5ee31326fadca0e8bc3338c2c",
+    "parents": [
+      "f0a210e03825d8621c17e703b9e715a0005782be",
+      "35de178dbbca5700ec884f368ec7849075a296fe"
+    ],
+    "ref": "research/step4-closure-routes-20261201"
+  },
+  "main_and_pr_base": {
+    "commit": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+    "tree": "89aef9e06243f00bd8c904f26c28a6906a3539d9",
+    "main_ref_api": "https://api.github.com/repos/HMarcusWH/zeta-23-lean/git/ref/heads/main",
+    "merge_base_with_live": "f6471f0e2027e2aaaca1315e0768826ee01e5840"
+  },
+  "relation": {
+    "status": "ahead",
+    "ahead_by": 4,
+    "behind_by": 0,
+    "total_commits": 4,
+    "changed_paths_count": 6,
+    "complete_baseline_changed_path_list": true
+  },
+  "commits": [
+    {
+      "sha": "a94dbf5b93fdccbdb14d136aae44aa7a07fc08fe",
+      "parents": [
+        "21d8cd42b40cfd8dfb4e290b28860cb4615c7ca8"
+      ],
+      "tree": "da27ae19fb03dd0c1cbdaa1fb2e27ba4c29c47f6",
+      "date": "2026-12-09T15:21:36Z",
+      "message": "Repair implicit modulus argument in CharacterRampLine for pinned Lean epoch"
+    },
+    {
+      "sha": "56622bd19a0331225b7e0fb98fadf2bd90c17f77",
+      "parents": [
+        "a94dbf5b93fdccbdb14d136aae44aa7a07fc08fe"
+      ],
+      "tree": "11af69ebac92d8933504cf96a63a2b19f2ee524b",
+      "date": "2026-12-09T15:21:43Z",
+      "message": "Seal exact CharacterRampLine arithmetic source"
+    },
+    {
+      "sha": "f0a210e03825d8621c17e703b9e715a0005782be",
+      "parents": [
+        "56622bd19a0331225b7e0fb98fadf2bd90c17f77",
+        "f6471f0e2027e2aaaca1315e0768826ee01e5840"
+      ],
+      "tree": "d45ba757407bc032b6cd17a2060d3fffa57a1156",
+      "date": "2026-12-09T15:22:21Z",
+      "message": "Compose repaired arithmetic source with unchanged publication parent"
+    },
+    {
+      "sha": "95a2823664d175d2fb302787270ab95ae48693bc",
+      "parents": [
+        "f0a210e03825d8621c17e703b9e715a0005782be",
+        "35de178dbbca5700ec884f368ec7849075a296fe"
+      ],
+      "tree": "6ef4afb4fc4073c5ee31326fadca0e8bc3338c2c",
+      "date": "2026-12-09T15:22:26Z",
+      "message": "Seal publication composition and preserve previous integrated head"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": ".github/workflows/step4-publication-source-review.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -33,7 +33,7 @@ jobs:\n           from pathlib import Path\n           r=json.loads(Path(sys.argv[1]).read_bytes())\n           if not (r[\"checked_commit\"]==os.environ[\"GITHUB_SHA\"]\n-                  and r[\"composition_step_parent\"]==\"21d8cd42b40cfd8dfb4e290b28860cb4615c7ca8\"\n+                  and r[\"composition_step_parent\"]==\"56622bd19a0331225b7e0fb98fadf2bd90c17f77\"\n                   and r[\"composition_publication_parent\"]==\"f6471f0e2027e2aaaca1315e0768826ee01e5840\"\n                   and r[\"step4_proof_acceptance\"] is False\n                   and r[\"proof_acceptance\"] is False):"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Analytic/Perron/CharacterRampLine.lean",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -37,7 +37,7 @@ theorem character_logDeriv_gap_strip {q : ℕ} [NeZero q] (χ : DirichletCharact\n     let E := fun s : ℂ => ∏ p ∈ q.primeFactors, eulerFactor p s\n     let B : ℝ := ∑ p ∈ q.primeFactors, ‖Complex.log (p:ℂ)‖/(1-(p:ℝ)^(-(43/48:ℝ)))\n     have eqL (z : ℂ) (hz : z≠1) : (1:DirichletCharacter ℂ q).LFunction z = E z*riemannZeta z :=\n-      DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta q hz\n+      DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta (N := q) hz\n     have freeζ (z : ℂ) (hlo : 7/8<z.re) (hz : z≠1) : riemannZeta z≠0 := by\n       intro h; exact free z hlo hz (by rw [eqL z hz,h,mul_zero])\n     obtain ⟨C,hC,bound⟩ := zeta_logDeriv_gap_strip freeζ"
+    },
+    {
+      "path": "research/RHRC/integration/documentation_combined/STEP4_PUBLICATION_SCOPE.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -1 +1 @@\n-{\"added\":{\".github/workflows/step4-publication-source-review.yml\":[\"100644\",\"blob\",\"2dfff6fc3320b3c11a26dc1906c41dca678dbd0c\"],\"research/RHRC/integration/documentation_combined/step4_publication_scope.py\":[\"100644\",\"blob\",\"0ac4854e168b3edd1661ae7bd5a5df0e10fe9754\"],\"research/RHRC/integration/documentation_combined/test_step4_publication_scope.py\":[\"100644\",\"blob\",\"e33813ec0c44f6e75a9b4643931e8ad26776c820\"],\"research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md\":[\"100644\",\"blob\",\"49356abaffc4c11fcb44818e153be3621dd4b126\"]},\"authored\":\"4922c67405347ddbaecd7f3311e5b6aee960b70c\",\"authored_tree\":\"0c5c16a53559fbf04a385288229dbf8575cd9d83\",\"base\":\"a8f2c5930e79a26657fffeabb6833f68ba0d917b\",\"conflicts\":{\"research/RHRC/graph/FILE_CLASSES.json\":[\"100644\",\"blob\",\"01f2df399220a5512d81a0f7206e069286d62d7c\"],\"research/RHRC/integration/documentation_combined/merge_all_scope.py\":[\"100644\",\"blob\",\"1a00a8ce11ea54a829cd2b4276e297dfd4519a91\"]},\"publication\":\"f6471f0e2027e2aaaca1315e0768826ee01e5840\",\"schema\":\"RHRC_STEP4_PUBLICATION_COMPOSITION_V1\",\"step\":\"21d8cd42b40cfd8dfb4e290b28860cb4615c7ca8\"}\n+{\"added\":{\".github/workflows/step4-publication-source-review.yml\":[\"100644\",\"blob\",\"9717ea9daf8c6daa8b8cff894ca54d597d81feb8\"],\"research/RHRC/integration/documentation_combined/step4_publication_scope.py\":[\"100644\",\"blob\",\"83b5c438a0f418e89783b4b16bea07d8ada1f17c\"],\"research/RHRC/integration/documentation_combined/test_step4_publication_scope.py\":[\"100644\",\"blob\",\"e33813ec0c44f6e75a9b4643931e8ad26776c820\"],\"research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md\":[\"100644\",\"blob\",\"49356abaffc4c11fcb44818e153be3621dd4b126\"]},\"authored\":\"f0a210e03825d8621c17e703b9e715a0005782be\",\"authored_tree\":\"d45ba757407bc032b6cd17a2060d3fffa57a1156\",\"base\":\"a8f2c5930e79a26657fffeabb6833f68ba0d917b\",\"conflicts\":{\"research/RHRC/graph/FILE_CLASSES.json\":[\"100644\",\"blob\",\"01f2df399220a5512d81a0f7206e069286d62d7c\"],\"research/RHRC/integration/documentation_combined/merge_all_scope.py\":[\"100644\",\"blob\",\"1a00a8ce11ea54a829cd2b4276e297dfd4519a91\"]},\"publication\":\"f6471f0e2027e2aaaca1315e0768826ee01e5840\",\"schema\":\"RHRC_STEP4_PUBLICATION_COMPOSITION_V1\",\"step\":\"56622bd19a0331225b7e0fb98fadf2bd90c17f77\"}"
+    },
+    {
+      "path": "research/RHRC/integration/documentation_combined/STEP4_SUCCESSOR_SCOPE.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": null
+    },
+    {
+      "path": "research/RHRC/integration/documentation_combined/step4_publication_scope.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "patch": "@@ -15,14 +15,14 @@\n \n BASE = \"a8f2c5930e79a26657fffeabb6833f68ba0d917b\"\n BASE_TREE = \"9d20fb60fd48d0645dce3ba6ea985081c782ae8e\"\n-STEP = \"21d8cd42b40cfd8dfb4e290b28860cb4615c7ca8\"\n-STEP_TREE = \"a1701893b73d704a98444fd37c80b530c5e960c0\"\n+STEP = \"56622bd19a0331225b7e0fb98fadf2bd90c17f77\"\n+STEP_TREE = \"11af69ebac92d8933504cf96a63a2b19f2ee524b\"\n PUBLICATION = \"f6471f0e2027e2aaaca1315e0768826ee01e5840\"\n PUBLICATION_TREE = \"89aef9e06243f00bd8c904f26c28a6906a3539d9\"\n SELF = \"research/RHRC/integration/documentation_combined/step4_publication_scope.py\"\n POLICY = \"research/RHRC/integration/documentation_combined/STEP4_PUBLICATION_SCOPE.json\"\n SCHEMA = \"RHRC_STEP4_PUBLICATION_COMPOSITION_V1\"\n-POLICY_SHA256 = \"53fc13e1fba9e24339e3670da924f021d430856e615faa88a0278591ff3e7ff1\"\n+POLICY_SHA256 = \"e90d25240786913b2922101ce44de70a4fbd2dfaad6f93e7a733f4cefc40512a\"\n REGULAR = (\"100644\", \"blob\")\n CONFLICTS = {\"research/RHRC/graph/FILE_CLASSES.json\", \"research/RHRC/integration/documentation_combined/merge_all_scope.py\"}\n # Unmodified historical research note from add0b3ba7f7ce403087a9acc635128abfe8cbfcd."
+    },
+    {
+      "path": "research/RHRC/integration/documentation_combined/step4_scope.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -19,7 +19,7 @@\n POLICY = PREFIX + \"STEP4_SUCCESSOR_SCOPE.json\"\n SCHEMA = \"RHRC_STEP4_SUCCESSOR_SOURCE_SCOPE_V1\"\n UNSEALED = \"0\" * 64\n-POLICY_SHA256 = \"35ab998af3e0650d68613bada6089b86897a47ba8cee6f54681ed8f5b0784b8c\"\n+POLICY_SHA256 = \"66be109012055a87666e8505f4f7df36254a592f0d298981bf5569649ade4c94\"\n REGULAR = (\"100644\", \"blob\")\n \n FRAMEWORK_ADDITIONS = {"
+    }
+  ],
+  "successor_scope_semantic_diff": [
+    {
+      "path": "authored",
+      "before": "5039459412ca4608b4c936e447e08e99759cd2d2",
+      "after": "a94dbf5b93fdccbdb14d136aae44aa7a07fc08fe"
+    },
+    {
+      "path": "authored_tree",
+      "before": "3ea31e3e77d4ac79ecd0a53b628a1a8eafb90a2f",
+      "after": "da27ae19fb03dd0c1cbdaa1fb2e27ba4c29c47f6"
+    },
+    {
+      "path": "main_to_authored/added/Zeta23/Step4Compression/Analytic/Perron/CharacterRampLine.lean/2",
+      "before": "4b484e96121b59113170ecb83ef5e617c1ba1eac",
+      "after": "c8d333285c8a1de8c1967ab4b131c8d8e79ae9ed"
+    },
+    {
+      "path": "stack_to_authored/added/Zeta23/Step4Compression/Analytic/Perron/CharacterRampLine.lean/2",
+      "before": "4b484e96121b59113170ecb83ef5e617c1ba1eac",
+      "after": "c8d333285c8a1de8c1967ab4b131c8d8e79ae9ed"
+    }
+  ],
+  "unchanged_priority_sources": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean",
+      "baseline_blob": "abd20189002c3b559241f2182ebe95c88bd6781a",
+      "live_blob": "abd20189002c3b559241f2182ebe95c88bd6781a",
+      "evidence": "Baseline full tree plus complete six-path baseline-to-live comparison"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/PeriodTraceWitness.lean",
+      "baseline_blob": "fc9435a86abbfc367340ec4fc9452620c378bace",
+      "live_blob": "fc9435a86abbfc367340ec4fc9452620c378bace",
+      "evidence": "Baseline full tree plus complete six-path baseline-to-live comparison"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean",
+      "baseline_blob": "c91ec5c8bcbe38f254370fb0c3cc6edb953a7d20",
+      "live_blob": "c91ec5c8bcbe38f254370fb0c3cc6edb953a7d20",
+      "evidence": "Baseline full tree plus complete six-path baseline-to-live comparison"
+    },
+    {
+      "path": "lean-toolchain",
+      "baseline_blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+      "live_blob": "c084c7fbe586b0276863b66f16d2955a43bc3fc6",
+      "evidence": "Baseline full tree plus complete six-path baseline-to-live comparison"
+    },
+    {
+      "path": "lake-manifest.json",
+      "baseline_blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+      "live_blob": "af9ef405e4e292f2e0176b12b6cb66f547575314",
+      "evidence": "Baseline full tree plus complete six-path baseline-to-live comparison"
+    },
+    {
+      "path": "lakefile.toml",
+      "baseline_blob": "a0b94fc92bf5bd94cbdcedab56a3673b399f1a29",
+      "live_blob": "a0b94fc92bf5bd94cbdcedab56a3673b399f1a29",
+      "evidence": "Baseline full tree plus complete six-path baseline-to-live comparison"
+    }
+  ],
+  "qualification_policy": "No files under verification/step4-pr333 change. The source-composition workflow and successor/publication scope seals do change, as enumerated above. Proof-acceptance-false assertions are unchanged.",
+  "import_scan": {
+    "checkout": "dc0846a2a4743f69b3ac1bfb9a1c0ed316692ce0",
+    "method": "Read-only textual recursive import scan of present project Lean sources. No compiler execution or receipt.",
+    "results": [
+      {
+        "module": "Zeta23Arithmetic.New.Exchange.GridMove",
+        "project_modules": 378,
+        "missing_project_sources": [],
+        "character_ramp_line_in_closure": false
+      },
+      {
+        "module": "Zeta23Arithmetic.Research.Step4Compression.S4Q.TraceCommonPrefixQuotientReceipt",
+        "project_modules": 1132,
+        "missing_project_sources": [],
+        "character_ramp_line_in_closure": false
+      },
+      {
+        "module": "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ActualInvariants",
+        "project_modules": 430,
+        "missing_project_sources": [],
+        "character_ramp_line_in_closure": false
+      }
+    ]
+  },
+  "interpretation": [
+    "The only Lean source repair names the implicit modulus argument: DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta (N := q) hz.",
+    "It does not change the S4Q supplier/period/completion/M48/M55 mathematical source or any toolchain pin.",
+    "No source change in this delta repairs or alters the pending review modules' observed import closure.",
+    "Do not silently rebase the active baseline review or treat baseline CI evidence as a qualification of live head 95a282.",
+    "A future live-head source-policy replay must authenticate the new composition seals. The main-to-live API reports 565 commits and returns only 300 files; that broad file list was not used for unchanged-source claims."
+  ]
+}

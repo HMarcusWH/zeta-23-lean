@@ -1,0 +1,94 @@
+{
+  "schema": "PROPOSED_R3_05_FOLLOWUP_ROOTS_V1",
+  "original_registry_changed": false,
+  "fixture_freeze": "5910f2e5eb32977a90f491ced3a844f4c4701f43",
+  "root_count": 7,
+  "roots": [
+    {
+      "id": "R3-05F.01",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.eventual_second_scale_lower_of_power",
+      "expected": "S34SlackR3FollowupExpected.UniformLowerPower",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.OneSidedSecondScale",
+      "fixture_module": "OneSidedSecondScaleExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/OneSidedSecondScaleExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/OneSidedSecondScale.lean",
+      "disposition": "STOCK_EXACT_PASS_NOT_FULLY_QUALIFIED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    },
+    {
+      "id": "R3-05F.02",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.eventual_second_scale_lower_critical",
+      "expected": "S34SlackR3FollowupExpected.CriticalLowerPower",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.OneSidedSecondScale",
+      "fixture_module": "OneSidedSecondScaleExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/OneSidedSecondScaleExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/OneSidedSecondScale.lean",
+      "disposition": "STOCK_EXACT_PASS_NOT_FULLY_QUALIFIED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    },
+    {
+      "id": "R3-05F.03",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_of_pointwise_windows_lower_power",
+      "expected": "S34SlackR3FollowupExpected.ActualLowerTailReceiver",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualOneSidedTail",
+      "fixture_module": "ActualOneSidedTailExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/ActualOneSidedTailExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualOneSidedTail.lean",
+      "disposition": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    },
+    {
+      "id": "R3-05F.04",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_of_pointwise_windows_43_48_tail",
+      "expected": "S34SlackR3FollowupExpected.ActualFiveFortyEighthsReceiver",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualOneSidedTail",
+      "fixture_module": "ActualOneSidedTailExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/ActualOneSidedTailExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualOneSidedTail.lean",
+      "disposition": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    },
+    {
+      "id": "R3-05F.05",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_good_iff_pointwise_windows_of_seven_eighths",
+      "expected": "S34SlackR3FollowupExpected.ActualSevenEighthsEquivalence",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualOneSidedTail",
+      "fixture_module": "ActualOneSidedTailExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/ActualOneSidedTailExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualOneSidedTail.lean",
+      "disposition": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    },
+    {
+      "id": "R3-05F.06",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_supplier_iff_pointwise_population_of_seven_eighths",
+      "expected": "S34SlackR3FollowupExpected.ActualSevenEighthsPopulation",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualOneSidedTail",
+      "fixture_module": "ActualOneSidedTailExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/ActualOneSidedTailExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualOneSidedTail.lean",
+      "disposition": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    },
+    {
+      "id": "R3-05F.07",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.relaxed_aggregate_and_two_sided_of_common_charge",
+      "expected": "R3S34SlackFollowupExpected.CommonChargeReceiver",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.CommonChargeReceiver",
+      "fixture_module": "CommonChargeReceiverExpected",
+      "fixture": "verification/step4-pr333/r3-s34slack-followup-20261210/expected/CommonChargeReceiverExpected.lean",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/CommonChargeReceiver.lean",
+      "disposition": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "independent_supplier_admitted": false
+    }
+  ],
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false
+}

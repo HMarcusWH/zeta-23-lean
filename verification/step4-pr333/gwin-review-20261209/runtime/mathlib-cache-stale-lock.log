@@ -1,0 +1,6 @@
+info: plausible: checking out revision 'dfa4f38190d07c37e315953e08b90fe2d95b3c24'
+info: stderr:
+fatal: Unable to create '/workspace/scratch/7c9eaea640b5/work/native-stage/.lake/packages/plausible/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+error: external command 'git' exited with code 128

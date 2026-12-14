@@ -1,0 +1,33 @@
+{
+  "after_git_blob": "e3cc1a1a32739b6c579534aac488077dc0672a04",
+  "after_sha256": "6e3216a2ef558d1f6754e9030b49e9366021edbe8271e5dca25773c9696546fc",
+  "before_git_blob": "4ee1ed166289c221fefd51a910e8858d898d76ec",
+  "before_sha256": "4b680ac9cc31fb2907426952ce570ab1c0be87ed83548242d03a302468380b8e",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "diagnostic": {
+    "artifact_id": 16485929573,
+    "artifact_sha256": "ce4f0b461ed49d23a5f539554b34adbda5d8b5269f1ed1f2e79ffa0326315468",
+    "attempt": 1,
+    "head": "99868b101f229caae4bf362667a40818163ebdc4",
+    "job_id": 149726341143,
+    "log_sha256": "750deda0c66b3e3a0e8468ac97254cfdba8bebc878aa68889bada41ec0ba8ed7",
+    "parser_error": "478:73",
+    "run_id": 48708715345,
+    "unresolved_reference": "535:2"
+  },
+  "effective_config_sha256": "f07255cb5806a41de6dd1ff70aa95ec84f616d3ff0dc448ddca5c8f6d513fc70",
+  "effective_inventory_sha256": "b8179bcd07f1ee86dc4f527937e4bbeb7f29c6ac72fde90b1946a618ffa60b04",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.CubicSieve.FrequencyBlocks",
+  "original_config_sha256": "473270d051c11782966740712e6d30bf7b0da47be4d5c9224efb9a8bd0bcc948",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "original_upstream_receipt_sha256": "8bcd1f52e2ff1c09676b0853aa21836d51b3cdfbba66f4b5c9f6d96df2ff0bc0",
+  "path": "OAI/NumberTheory/DirichletL/CubicSieve/FrequencyBlocks.lean",
+  "product": "primeSubsetGenerator (fun i => Ideal.span {p i}) C *\n      jLabel p B (fun i => v₁ i + v₂ i) ε₁ ε₂ *\n      primeSubsetGenerator (fun i => Ideal.span {p i}) E * (∏ i ∈ V, p i)",
+  "proof_acceptance": false,
+  "reason": "Write the singleton in actualSecondLabel_span explicitly under Lean 4.35.0. Its element, the product grouping and the proof body remain unchanged.",
+  "schema": "STEP4_FREQUENCY_BLOCKS_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

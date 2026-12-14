@@ -1,0 +1,5 @@
+START compiler-version
+PASS compiler-version
+START compiler-githash
+PASS compiler-githash
+START retained-Zeta23Arithmetic.New.Exchange.GridMove

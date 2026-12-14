@@ -1,0 +1,1646 @@
+{
+  "baseline": "95efc9edd8830e9bac3b023082828cab05b7e0a4",
+  "canonical_admission": false,
+  "existing_standalone_roles_changed": [],
+  "local_source_modules": 2601,
+  "new_path_classifications": [
+    {
+      "class": "CI_WORKFLOW",
+      "path": ".github/workflows/s4-m48-generic-support.yml",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "CI_WORKFLOW",
+      "path": ".github/workflows/step4-pr333-integrated-qualification.yml",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "CI_WORKFLOW",
+      "path": ".github/workflows/step4-pr333-s3-source-joins.yml",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "CI_WORKFLOW",
+      "path": ".github/workflows/step4-s34-joint-budget-isolated.yml",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "CI_WORKFLOW",
+      "path": ".github/workflows/step4-s34-joint-compatibility-isolated.yml",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "research/step4-s34plus-20261209/HANDOFF.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "research/step4-s34plus-20261209/math-research.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/s4-m48-generic/REVIEW.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/s4-s34plus-integration/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/gwin-review-20261209/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/gwin-review-20261209/signed-window-audit.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/integration-20261209/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/integration-20261209/analytic/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/integration-20261209/geometry/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/integration-20261209/native/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/HANDOFF.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/s1-n2-successor/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/s2-selected-consequences/HANDBACK.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/s4q-review-20261209/HANDBACK.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "DOCUMENTATION",
+      "path": "verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/README.md",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/FixedConductorCentering.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientCompatibility.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Native/S5Prefix/CofactorBudget.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S1/FiniteHorizonExceptions.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S1/PopulationPersistence.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S1/SupplierReductions.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S2/PowerControls.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeConsequences.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeResidueCriterion.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeResidueNecessity.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ClearingArithmetic.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ExplicitClearing.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34/JointBudgetReceivers.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34/JointReceiptCompatibility.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixAggregate.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixCompletion.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientReceipt.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "LEAN_SOURCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/TraceCommonPrefixQuotientReceipt.lean",
+      "trust_zone": "AUXILIARY_FORMALIZATION"
+    },
+    {
+      "class": "REGISTRY",
+      "path": "verification/step4-pr333/integration-20261209/INPUTS.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "REGISTRY",
+      "path": "verification/step4-pr333/integration-20261209/SOURCE_CLASSIFICATION.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "REGISTRY",
+      "path": "verification/step4-pr333/integration-20261209/UNIT_ROUTES.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "REGISTRY",
+      "path": "verification/step4-pr333/integration-20261209/analytic/scopes.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "REGISTRY",
+      "path": "verification/step4-pr333/integration-20261209/geometry/ROOTS.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "research/step4-s34plus-20261209/selected_index_controls.js",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/s4-m48-generic/controls.mjs",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/s4-m48-generic/qualify.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/s4-s34plus-integration/generic_replay.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/controls_selected_prefix_budget.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/apply.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/rellich.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/qualify.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/test_checks.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/bootstrap_packages.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/bootstrap_runtime.sh",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/check_integration.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/compare_compact.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/geometry/qualify.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/geometry/test_qualify.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/native/authenticate_runtime.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/native/checks.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/native/fetch_dependencies.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/native/qualify.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/native/scope.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/native/test_native.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/prepare_compact.sh",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/test_compact_repeat.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/integration-20261209/test_integration.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/qualify_s34_joint_budget_isolated.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/qualify_s34_joint_compatibility_isolated.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/qualify_s3_source_joins.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/qualify_selected_index.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s1-n2-successor/qualify.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s2-selected-consequences/generate_probes.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s4q-review-20261209/authenticate_pinned_lean.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/finish_s4q_source_stage.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/prepare_s4q_sparse.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s4q-review-20261209/qualify_common_prefix_review.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/s4q-review-20261209/qualify_m55_clearing_arithmetic.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/test_family003.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_EXECUTABLE",
+      "path": "verification/step4-pr333/test_selected_index.py",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/RuntimeSmoke.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-m48-generic/GenericSupportChecks.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-m48-generic/M48IdentityOnlyNegative.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-m48-generic/M48InterfaceChecks.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-m48-generic/QuotientAxioms.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-m48-generic/S4CompletionExactCheck.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-m48-generic/S4CompletionExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-s34plus-integration/QuotientCompatibilityChecks.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-s34plus-integration/expected/QuotientCompatibilityExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/s4-s34plus-integration/expected/S4GenericExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/CommonPrefixQuotientExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/Family003Expected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/JointBudgetReceiversExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/JointReceiptCompatibilityExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/M55ClearingArithmeticExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/S3SourceCovarianceExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/expected/SelectedIndexSupplyExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/CheckFixedConductorCentering.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanCheck.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanCombinedProbe.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaMeanExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/GammaRawProbe.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/WrongSignControl.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-check/ExtractOppositeSamples.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-check/ExtractOppositeSamplesWrongSign.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/CenteringExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/integration-20261209/analytic/FamilyReceiverExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/integration-20261209/geometry/expected/M55ActualExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/integration-20261209/geometry/expected/S34SourceJoinExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/integration-20261209/geometry/expected/SelectedPrefixBudgetExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/RelaxedBudgetScalar.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/S34SlackDefinitionCheck.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/S34SlackDefinitionExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/SignedQuantifierControls.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s1-n2-successor/HelpersExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s1-n2-successor/SnapshotExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s1-n2-successor/SupplierExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/ClosedEighthExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/CofinalViolationsExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/ExpectedTypes.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/PowerControlsExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/SelectedCancellationCoreExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/SelectedCancellationExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s2-selected-consequences/SupportExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/CheckDivides.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/CheckNonzero.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/ClosureAudit.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/RejectWrongType.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/CheckDivides.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/CheckNonzero.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/ClosureAudit.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/RejectWrongType.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/S5PCofactorBudgetCheck.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_FIXTURE",
+      "path": "verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/S5PCofactorBudgetExpected.lean",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/17-unit-disposition.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/controls-v8.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/concurrent-pr-update.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/hosted-ci-observation.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-bootstrap-retry.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-bootstrap.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-native-bootstrap.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-native-bootstrap.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-native-final.exit",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-native-final.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-native-sequential.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-scalar-retry.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-scalar-retry.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-scalar.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/cache-scalar.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/compiler-provision.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/focused-compilation-blocker.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/historical_M48_failure_excerpt.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/runtime-minimal-inventory.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/runtime-readonly-reuse-summary.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/runtime-readonly-reuse.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/runtime-smoke.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/scalar-prerequisite.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/scalar-prerequisite.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/qualification/source_control_receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/selected_index_source_controls.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/selected_prefix_budget_controls.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/source-review.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/source_control_receipt_reconstructed.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/source_policy.normal.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/source_policy.optimized.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/test_assembly.normal.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/evidence/test_assembly.optimized.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "research/step4-s34plus-20261209/source-manifest.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/finite-controls-local.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/finite-controls.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/generic-support-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/lean-prefix.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/lean-version.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/mathlib-cache.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/stock-build.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/45d4615d-stock-failed/stock-repair-1.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/bwrap-probe.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/checker-environment.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/checker-runner.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/checker-tools.sha256",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/invocation-exit.txt",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/invocation.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/invocation.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/scope-summary.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/checker-preflight/userns-probe.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/exploratory/stock-repair-1.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/exploratory/stock-repair-2-tail.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/exploratory/stock-repair-3.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/exploratory/stock-repair-4-disk-interrupted.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/exploratory/stock-repair-5-bounded.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/generic-proof-repair-statements.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/generic-proof-repair.patch",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/quotient-axioms-timeout.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/quotient-axioms-timeout.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/scope-summary.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/stock-price-import-probe-timeout.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/stock-price-narrow-import-probe-timeout.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/stock-repair-4-disk-interrupted.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/stock-repair-5-bounded.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/final-stock-diagnostic/stock-repair-5-bounded.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/local-b0df0bfd-cache-killed/finite-controls.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/local-b0df0bfd-cache-killed/generic-support-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/local-b0df0bfd-cache-killed/lean-prefix.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/local-b0df0bfd-cache-killed/lean-version.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/local-b0df0bfd-cache-killed/mathlib-cache.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/s4-m48-generic/receipts/served-fixture-integers.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/artifacts.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-check/execution-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-check/extracted-positive.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-check/extraction.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/classical-reconstruction-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-controls.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-final-evidence.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-recovery.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-source-only.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-upstream.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/gamma.patch",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/runtime/gamma-import-readiness.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/runtime/mathlib-cache-killed.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/runtime/mathlib-cache-stale-lock.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/runtime/mathlib-cache-storage-failure.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_assembly-normal.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_assembly-optimized.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_family003-normal.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_family003-optimized.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/CountByIntegralChi.patch",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/RellichRestrict.patch",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/evidence/rellich-incomplete-search-path.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/evidence/rellich-original-nonvanishing.log.gz",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/evidence/rellich-repaired-compile.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/evidence/rellich-repaired-compiler.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/evidence/rellich-repaired.olean.gz",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/evidence/rellich-restrict-preimage.lean.txt",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/manifest.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/rellich-manifest.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/UNIT_LEDGER.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/VERIFICATION.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s1-n2-successor/STATUS.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s1-n2-successor/generic-compile.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s1-n2-successor/generic-verification.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s2-selected-consequences/SOURCE_MANIFEST.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/artifact-index.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/authored-lean-source-scan.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/ci/ci-baseline-35de178-20261209T161331Z-diagnostic.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/ci/ci-baseline-35de178-20261209T161331Z.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/ci/final-pr-period-snapshot.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/ci/pr333-baseline-to-live-95a282-20261209.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/alternate-preflight/blocked-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/alternate-preflight/bwrap-probe.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/alternate-preflight/checker-environment.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/alternate-preflight/checker-runner.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/alternate-preflight/checker-tools.sha256",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/alternate-preflight/userns-probe.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/assembly-normal.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/assembly-optimized.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/assembly-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first-harness-attempt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/dependency-closure.jsonl",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/candidate.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/closure-extractor.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/exact-type-axioms-Divides.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/exact-type-axioms-Nonzero.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/four-channel-closure.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/frozen-expected.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/logs/negative-exact-type.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/first/receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/lean-4.35.0-archive-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/m55-clearing-arithmetic-stock.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/preflight.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/dependency-closure.jsonl",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/candidate.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/closure-extractor.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/exact-type-axioms-Divides.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/exact-type-axioms-Nonzero.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/four-channel-closure.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/frozen-expected.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/logs/negative-exact-type.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/repeat/receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/runtime-members.jsonl.gz",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/core-stock/runtime-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/compiler-githash.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/compiler-version.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/execution-exit.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/helper-first-build/retained-Zeta23Arithmetic.New.Exchange.GridMove.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/interruption-receipt.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/review-preflight.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/review-stock-1-run.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/full-context/staged-project-source-hashes.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/01-strict.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/02-compact.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/03-parent-policy.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/04-frontier.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/05-overlay-apply.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/05-overlay-verify-before-retry-1.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/05-overlay-verify-before-retry-2.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/05-overlay-verify.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/06-r23-retry-1.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/06-r23-retry-2.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/06-r23.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/07-current-attempt-2.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/cleanup-and-handoff.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/evidence-archives.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/lake-manifest.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/lakefile.toml",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/lean-toolchain",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/receipts-v6-archive.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/receipts-v6.tar.gz",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/receipts/prepared-stage.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/receipts/reused-worktree-verification.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/receipts/s3-source.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/review-assembly-normal.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/review-assembly-optimized.log",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/s4q-executable-routing.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/s4q-review-20261209/evidence/source-stage/source-handoff.json",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "class": "RESEARCH_RECEIPT",
+      "path": "verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/EVIDENCE.json",
+      "trust_zone": "AUDIT_ONLY"
+    }
+  ],
+  "new_standalone_roles": {
+    "Zeta23.Step4Compression.Analytic.GWIN.FixedConductorCentering": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Common.FiniteWeightPersistence": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Common.PivotDeterminantPrice": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Common.ValuationQuotientCompatibility": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Common.ValuationQuotientPivots": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.S5Prefix.CofactorBudget": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S1.FiniteHorizonExceptions": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S1.PopulationPersistence": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S1.SupplierReductions": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S2.PowerControls": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeConsequences": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeResidueCriterion": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Weighted.S2.SelectedPrimeResidueNecessity": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ClearingArithmetic": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.Continuation.M55ExplicitClearing": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S34.JointBudgetReceivers": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S34.JointReceiptCompatibility": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedPrefixAggregate": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedPrefixBudget": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S34Plus.SelectedPrefixCompletion": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S4Q.CommonPrefixQuotientData": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S4Q.CommonPrefixQuotientReceipt": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23Arithmetic.Research.Step4Compression.S4Q.TraceCommonPrefixQuotientReceipt": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+  },
+  "proof_acceptance": false,
+  "schema": "PR333_EXACT_FILE_CLASSIFICATION_V1",
+  "standalone_modules": 1878
+}

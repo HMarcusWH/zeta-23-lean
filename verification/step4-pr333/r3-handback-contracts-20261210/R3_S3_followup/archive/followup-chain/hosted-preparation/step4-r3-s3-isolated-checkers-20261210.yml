@@ -1,0 +1,151 @@
+# Prepared exact-source two-pass workflow. No publication has occurred.
+# Only its own exact research branch and workflow-file push can trigger it.
+name: R3 S3 isolated exact-source two-pass gates
+
+on:
+  push:
+    branches: [research/step4-r3-s3-followup-20261210]
+    paths: [.github/workflows/step4-r3-s3-isolated-checkers-20261210.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r3-s3-isolated-checkers-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # This is the final proof/tooling commit, not necessarily the later workflow commit.
+  SOURCE_SHA: f5ac334fa0abf6cc567cb8df5ff13cf487718799
+  STEP4_SOURCE_SHA: f5ac334fa0abf6cc567cb8df5ff13cf487718799
+  # Empty means the exact source and fixture ancestors already exist remotely.
+  SOURCE_TREE: 5aa7ddaf8f4c6c945aedc62c17f75c464014812d
+  HISTORY_BUNDLE_PATH: verification/step4-pr333/r3-s3-hosted-20261210/R3_S3_exact_source.bundle
+  HISTORY_BUNDLE_SHA256: 40c18361fb9b7c991cb1f85629d6b4e69887509e0ff41ef35a8cb14c7635d92c
+  ORCHESTRATION_PATH: verification/step4-pr333/r3-s3-hosted-20261210/hosted_twopass.py
+  ORCHESTRATION_SHA256: 3c14f1777dfdd1f3af83084de2c21fd289993de65f32652ae56c55b008f55bc4
+  PYTHONDONTWRITEBYTECODE: '1'
+  LEAN_ABORT_ON_PANIC: '1'
+  LEAN_NUM_THREADS: '2'
+  LAKE_ARTIFACT_CACHE: 'false'
+  MATHLIB_CACHE_GET_URL: https://lakecache.blob.core.windows.net/mathlib4-master
+
+jobs:
+  s3-checkers:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate immutable source and optional fixture-history bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/s3-hosted-source"
+          git rev-parse HEAD > "$RUNNER_TEMP/s3-hosted-source/workflow-commit.txt"
+          cp .github/workflows/step4-r3-s3-isolated-checkers-20261210.yml "$RUNNER_TEMP/s3-hosted-source/workflow.yml"
+          cp "$ORCHESTRATION_PATH" "$RUNNER_TEMP/s3-hosted-source/hosted_twopass.py"
+          python3 - "$RUNNER_TEMP/s3-hosted-source/hosted_twopass.py" "$ORCHESTRATION_SHA256" <<'PY'
+          import hashlib, pathlib, sys
+          if hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2]:
+              raise SystemExit('workflow-bound orchestration digest differs')
+          PY
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$STEP4_SOURCE_SHA" = "$SOURCE_SHA"
+          if [[ -n "$HISTORY_BUNDLE_PATH" ]]; then
+            [[ "$HISTORY_BUNDLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            python3 - "$HISTORY_BUNDLE_PATH" "$HISTORY_BUNDLE_SHA256" <<'PY'
+          import hashlib, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          if p.is_absolute() or '..' in p.parts or p.is_symlink():
+              raise SystemExit('invalid exact history bundle path')
+          with p.open('rb') as stream:
+              if hashlib.file_digest(stream, 'sha256').hexdigest() != sys.argv[2]:
+                  raise SystemExit('history bundle digest differs')
+          PY
+            git bundle verify "$HISTORY_BUNDLE_PATH" 2>&1 | tee "$RUNNER_TEMP/s3-hosted-source/bundle-verify.log"
+            git bundle unbundle "$HISTORY_BUNDLE_PATH" > "$RUNNER_TEMP/s3-hosted-source/bundle-refs.txt"
+          else
+            test -z "$HISTORY_BUNDLE_SHA256"
+          fi
+          git cat-file -e "$SOURCE_SHA^{commit}"
+          git checkout --detach "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD 'HEAD^{tree}' > "$RUNNER_TEMP/s3-hosted-source/qualified-source.txt"
+      - name: Install unchanged runtime and sandbox prerequisites
+        run: |
+          set -euo pipefail
+          python3 -m pip install zstandard==0.25.0
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          test -x /usr/bin/bwrap
+          bash verification/step4-pr333/integration-20261209/bootstrap_runtime.sh compact "$RUNNER_TEMP/s3-runtime" "$RUNNER_TEMP/s3-runtime-evidence"
+      - name: Prepare authenticated compact sources and pinned packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=verification/step4-pr333/integration-20261209
+          bash "$root/prepare_compact.sh" "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-preparation" "$RUNNER_TEMP/s3-historical-checkouts"
+          python3 -B "$root/bootstrap_packages.py" "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-packages"
+          python3 -B "$root/analytic/compatibility/apply.py" "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-preparation/s3-source.json" "$RUNNER_TEMP/s3-compatibility"
+          python3 - "$RUNNER_TEMP/s3-stage" "$RUNNER_TEMP/s3-kernel-stage" <<'PY'
+          from pathlib import Path
+          import shutil, sys
+          source, target = map(Path, sys.argv[1:])
+          if target.exists() or any((source / '.lake/build').rglob('*.olean*')):
+              raise SystemExit('fresh source-only stage required')
+          shutil.copytree(source, target, ignore=shutil.ignore_patterns('.lake', '.git'))
+          (target / '.lake').mkdir()
+          (target / '.lake/packages').symlink_to((source / '.lake/packages').resolve(), target_is_directory=True)
+          if any((target / '.lake/build').rglob('*.olean*')):
+              raise SystemExit('inherited project object')
+          PY
+      - name: Run narrow Python guard controls in both modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized; do
+            flags=(-B)
+            if [[ "$mode" = optimized ]]; then flags=(-O -B); fi
+            for control in narrow_s3_policy direct4_qualify kernel_qualify actual7_qualify origin87_qualify; do
+              python3 "${flags[@]}" "verification/step4-pr333/r3-s3-followup-20261210/test_${control}.py" 2>&1 | tee "$RUNNER_TEMP/s3-hosted-source/$control-controls-$mode.log"
+            done
+          done
+      - name: Two fresh passes at identical logical paths with unchanged qualification gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$RUNNER_TEMP/s3-hosted-source/hosted_twopass.py" \
+            --repo "$GITHUB_WORKSPACE" --head "$SOURCE_SHA" \
+            --stage "$RUNNER_TEMP/s3-stage" --kernel-stage "$RUNNER_TEMP/s3-kernel-stage" \
+            --source-receipt "$RUNNER_TEMP/s3-compatibility/source-effective.json" \
+            --runtime-receipt "$RUNNER_TEMP/s3-runtime-evidence/authentication/runtime-receipt.json" \
+            --out "$RUNNER_TEMP/s3-qualified" --orchestration-sha256 "$ORCHESTRATION_SHA256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r3-s3-isolated-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: |
+            ${{ runner.temp }}/s3-hosted-source
+            ${{ runner.temp }}/s3-preparation
+            ${{ runner.temp }}/s3-compatibility
+            ${{ runner.temp }}/s3-runtime-evidence
+            ${{ runner.temp }}/s3-packages
+            ${{ runner.temp }}/s3-qualified/receipts
+            ${{ runner.temp }}/s3-qualified/failure.json
+            ${{ runner.temp }}/s3-qualified/live
+            ${{ runner.temp }}/s3-qualified/archive/*/live
+            ${{ runner.temp }}/s3-qualified/archive/*/stage/.lake/build
+            ${{ runner.temp }}/s3-qualified/archive/*/kernel-stage/.lake/build
+            ${{ runner.temp }}/s3-stage/.lake/build
+            ${{ runner.temp }}/s3-kernel-stage/.lake/build
+          if-no-files-found: warn

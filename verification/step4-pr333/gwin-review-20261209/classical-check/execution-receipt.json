@@ -1,0 +1,42 @@
+{
+  "scope": "ONE_EXTRACTED_HELPER_BODY_ONLY",
+  "source_review_commit": "12cb69239b2105fab336e51c43a06209533309f9",
+  "source_root": "Zeta23.Step4Compression.Analytic.GWIN.abs_le_of_opposite_diagonal_samples",
+  "disposition": "IMPORT_BLOCKED_BEFORE_THEOREM_ELABORATION",
+  "proof_acceptance": false,
+  "kernel_checked_roots": 0,
+  "compiler_version": "Lean 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release",
+  "compiler_executable_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": [
+    "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "/tmp/gwin-classical-checks/ExtractOppositeSamples.lean"
+  ],
+  "cwd": "/tmp/gwin-native-stage",
+  "LEAN_NUM_THREADS": "1",
+  "positive_attempt": {
+    "name": "extracted-positive",
+    "args": [
+      "/tmp/gwin-classical-checks/ExtractOppositeSamples.lean"
+    ],
+    "exit_code": 1,
+    "seconds": 22.756,
+    "log_path": "/tmp/gwin-classical-checks/extracted-positive.log",
+    "log_sha256": "0d4f5f6fb898bf3441823622c9e6de07337d574ce16730bef28b75a7c9bd64c6"
+  },
+  "missing_import": "Mathlib.Tactic.Hint",
+  "negative_control": "NOT_RUN",
+  "negative_control_reason": "Positive import failed, so a failed negative file could not establish sign rejection.",
+  "axiom_check": "NOT_RUN",
+  "full_module_qualification": "NOT_RUN",
+  "dependency_closure": "NOT_RUN",
+  "independent_kernel": "NOT_RUN",
+  "setup_qualification_note": "Partial pinned Mathlib cache; no theorem or negative-control acceptance inferred from import failure.",
+  "source_files": {
+    "ExtractOppositeSamples.lean": "2fe9ea9f56dbfeea9b12636d966ba8ddd7841359253d6c1205016c3ce57409a0",
+    "ExtractOppositeSamplesWrongSign.lean": "577abfc8a02ad027df74e0c42ed14571ae8f088690420a51805d532dbc57a81f",
+    "extraction.json": "a3ef6a08f025e1bf53655c284653c936a79d3b929bde0ba58be6624f93d79e58",
+    "extracted-positive.log": "0d4f5f6fb898bf3441823622c9e6de07337d574ce16730bef28b75a7c9bd64c6"
+  }
+}

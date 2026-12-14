@@ -1,0 +1,133 @@
+{
+  "schema": "STEP4_PR333_M39_COMPACT_REPAIR_V1",
+  "status": "REPAIR_CANDIDATE_UNCOMPILED",
+  "proof_authority": false,
+  "supplier_promotions": 0,
+  "original_contract_units": 186,
+  "original_parent_contracts": 155,
+  "parent_m37": "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4",
+  "lexical_freeze": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+  "source_repair_commit": "783ebc43c0e7ede6df34f82bb523c2743b9deafe",
+  "source_repair_tree": "5277817f2e2a6d9f308112e59eaa5bce6dd51d27",
+  "diagnostic_run": 46774280741,
+  "diagnostic_jobs": {
+    "compact_stock": 143208699266,
+    "compact_independent": 143208699372,
+    "compact_continuation": 143270303785,
+    "compact_attributed": 143270303700
+  },
+  "historical_artifacts": {
+    "compact_stock": 15636145299,
+    "compact_independent": 15629506897,
+    "compact_continuation": 15618433979,
+    "compact_attributed": 15628826813
+  },
+  "scope_counts": {
+    "compact/original": 56,
+    "compact/continuation": 12,
+    "compact/continuation-attributed": 2
+  },
+  "target_definitions": 22,
+  "expected_statement_body_changes": 0,
+  "expected_repairs": {
+    "GammaOriginalExpected": {
+      "old_freeze": "45a67d38b20449dd2662a8bb7ba41c91a128189d",
+      "old_blob": "c3a4c74d3a3e850a403eeb3261959876cced1fc3",
+      "new_blob": "44165bfc7081831e41dfa419f6c16939034a2597",
+      "new_freeze": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+      "kind": "WHITESPACE"
+    },
+    "GammaSuccessorExpected": {
+      "old_freeze": "c3102a679e95b86591791a583947d233afebeaec",
+      "old_blob": "6ada124de4f8f16c372fa16c7c52cdd7ae3fa591",
+      "new_blob": "79d73cab66d5a5f34c3f4d8d7c5da3a50a8bb12c",
+      "new_freeze": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+      "kind": "WHITESPACE"
+    },
+    "QuotientHeightExpected": {
+      "old_freeze": "d45630c6542e2117e367801f584705223ba1be8c",
+      "old_blob": "7df70373eb7bfd2005b4f8aa1c001660f5a4e10e",
+      "new_blob": "ebffd041f3224f668887595f2e6f385ccde909b2",
+      "new_freeze": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+      "kind": "INNER_SCOPE_AND_WHITESPACE"
+    },
+    "WeightedExpected": {
+      "old_freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+      "old_blob": "9403843394759933cd49683640ab81617c259c76",
+      "new_blob": "7bf40584cd4db67853a922b79cac23ab2a1a1e5e",
+      "new_freeze": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+      "kind": "CCM_NAMESPACE"
+    }
+  },
+  "changed_sources": {
+    "Zeta23/Step4Compression/Analytic/GWIN/GammaMoments.lean": {
+      "old_blob": "2273acd958d3974fb8fde7699b73e42d0363e8ac",
+      "new_blob": "2267bfaa6449fc57c6bc197ad41b8bfb0578da0d",
+      "reason": "real Gamma integral, no integral-valued mod_cast"
+    },
+    "Zeta23/Step4Compression/Weighted/S2/SelectedPrimeLandau.lean": {
+      "old_blob": "2f6d5123ab19a6b8409313615fd3e65e16243345",
+      "new_blob": "b7b1bff12ec54528ca20e32e3d9b33c09bb6dae8",
+      "reason": "open retained zero configuration namespace"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean": {
+      "old_blob": "b572b45438ce2c3140e8edc4991597198c351658",
+      "new_blob": "05797c980d58ccb04d8cc1e4eb24d50544a3b7d1",
+      "reason": "explicit projection trace split, direct Gram diagonal positivity, restricted kernel simp"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean": {
+      "old_blob": "972e265d2be4eeaa6edbcd0e11c986a6b4128845",
+      "new_blob": "a87ad4bcae7510e8324994170617462fa8e1cb19",
+      "reason": "Fint and InnerProductSpace scopes"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34/DefectDefinitions.lean": {
+      "old_blob": "a20db2b05a1af34dd03dae0b18dbe80025deb548",
+      "new_blob": "09dea541cefc1ca83d96fcc5fb29c38120df660a",
+      "reason": "inner notation scope and exp spacing"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34/JointCoverage.lean": {
+      "old_blob": "73681b743e35a9b9d79411a91852b461023c334c",
+      "new_blob": "eb581667f84bbaac7c178a3179e2710d3d40bb8c",
+      "reason": "same Fint scope in actual consumer"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34/JointDefinitions.lean": {
+      "old_blob": "968e159771fe891dc49a0a278f2d258c6fc8f1eb",
+      "new_blob": "d7b679def98121e7851d55e34403e6fbd6ce2739",
+      "reason": "actual finite group, inner notation and exp spacing"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S34Slack/BalancedResidual.lean": {
+      "old_blob": "52f9a04e8ec1bc29ec1c1862373b92c11c3b837f",
+      "new_blob": "d8949951e11c0984081b74297c185064472f6201",
+      "reason": "explicit two residual terms and add_le_add"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualCovolume.lean": {
+      "old_blob": "d7395f60029018029e0bd9533e5205f07b86c4e8",
+      "new_blob": "a533826814f5f8717c52b574ad2115058cea9eeb",
+      "reason": "exp application spacing"
+    },
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/ActualHeight.lean": {
+      "old_blob": "5829e017a3bc478d546d30cea6f64c5c41baa17f",
+      "new_blob": "7bf7c7ea125e25e1f5b03d30d70d24caca4495c6",
+      "reason": "inner notation scope and exp spacing"
+    }
+  },
+  "exact_prior_intake_replacement": {
+    "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M21PreSpreadCandidates.lean",
+    "original_blob": "b572b45438ce2c3140e8edc4991597198c351658",
+    "repaired_blob": "05797c980d58ccb04d8cc1e4eb24d50544a3b7d1",
+    "classification": "ATTRIBUTED_REPAIR_CANDIDATE_UNCOMPILED"
+  },
+  "metadata_paths": [
+    "verification/step4-pr333/M39_REPAIRS.json",
+    "verification/step4-pr333/M39_REPAIR_NOTES.md",
+    "verification/step4-pr333/m39_policy.py",
+    "verification/step4-pr333/verify_m39.py",
+    "verification/step4-pr333/prepare_m39.sh",
+    "verification/step4-pr333/replay_m39.py",
+    "verification/step4-pr333/test_m39.py"
+  ],
+  "qualification": "STOCK_PROVISIONAL_ONLY",
+  "dependency_closure": "PENDING",
+  "alternate_kernel": "PENDING",
+  "execution": "MANUAL_PENDING"
+}

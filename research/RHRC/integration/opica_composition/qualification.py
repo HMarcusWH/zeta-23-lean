@@ -19,7 +19,7 @@ import stat
 import subprocess
 import sys
 import time
-from .canonical import require,canonical_bytes,load_bytes,digest,ContractError
+from .canonical import require,canonical_bytes,load_bytes,load_native_evidence,digest,ContractError
 from .contracts import WorkerConfig,SearchBudget,as_record
 from .snapshot import unlinked,file_hash,git,hash_inventory,discover_source_paths
 from .executor import (run_worker,worker_environment,lean_name,lean_string,_recipe,MATH_SUPPORT_RECIPE,
@@ -695,7 +695,9 @@ def check_mathematical_support(repo,output,worker):
         checked_worker,checked_hash=load_worker_config(config)
         require(checked_hash==config_hash and checked_worker==worker,
                 'Mathematical coordinator worker configuration changed')
-        result=load_bytes((output/'native/result.json').read_bytes())
+        result=load_native_evidence((output/'native/result.json').read_bytes())
+        require(isinstance(result,dict) and result.get('schema')=='OPICA4_CURRENT_SOURCE_MATH_GATE_V1',
+                'Mathematical coordinator result schema differs')
         require(result.get('worker_config_sha256')==config_hash,'Mathematical coordinator configuration binding differs')
         modules=current_math_modules(repo)
         require(result.get('status')=='PASS' and result.get('module_count')==len(modules) and

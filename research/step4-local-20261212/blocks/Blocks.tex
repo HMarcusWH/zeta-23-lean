@@ -1,0 +1,187 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006458}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{blue}{HTML}{15578D}
+\definecolor{amber}{HTML}{90450E}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Zeta-23 | A block criterion for the spectral upper}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} ZETA--23 \quad / \quad STEP 4}
+\fancyhead[R]{\small\sffamily\color{ink} RESEARCH \quad / \quad 12 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} PROOF STATUS \quad / \quad RESEARCH NOTE}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\newcommand{\bighead}[1]{\par{\sffamily\bfseries\fontsize{20}{23}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\idx}{\mathcal P}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ds}{\displaystyle}
+\linespread{1.055}\setlength{\parskip}{6.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\newcommand{\baseurl}{https://github.com/HMarcusWH/zeta-23-lean/blob/7f18f7cb4066a1837740f3c6b7491fbd575ca9a0/research/step4-local-20261212}
+\newcommand{\prooflink}[1]{\href{\baseurl/local/proofs/#1.md}{#1}}
+\newcommand{\zpath}{https://github.com/HMarcusWH/zeta-23-lean/blob/7f18f7cb4066a1837740f3c6b7491fbd575ca9a0}
+\newcommand{\opath}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\src}[3]{\href{\opath/preprints/#1-December-11-2026/build/main.tex\#L#2}{#3}}
+\newcommand{\localnote}[1]{\href{\baseurl/transfer/#1.md}{#1}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+\bighead{What would close the spectral upper?}
+\textbf{One estimate remains.} For every requested block length, find a stretch of reciprocal coefficients whose squared mass is at most the mass preceding it. A single stretch per length suffices. The analysis below proves the equivalence and a finite range for the actual zeta input. The unbounded assertion remains open.
+
+\subh{Fix the input once}
+Use the coordinate of \href{\baseurl/transfer/Leakage.md\#L180-L214}{PR 340, Leakage \S7}. Define
+\[
+ s=\frac12+10\frac{1+z}{1-z},\qquad
+ F(z)=\frac{s-1}{s}\zeta(s)=\sum_{j\ge0}f_jz^j,\qquad
+ \frac1{F(z)}=\sum_{j\ge0}g_jz^j\quad\text{near }0.
+\]
+The pole at $s=1$ is removed. Since $f_0\ne0$, one can always compute $g_0=1/f_0$ and $g_j=-f_0^{-1}\sum_{i=1}^{j}f_i g_{j-i}$. This requires no assertion about the reciprocal elsewhere in the disk. Write $C_n=\sum_{0\le j<n}|g_j|^2$ for $n\ge1$.
+
+\panel{\textbf{The missing inequality.} Prove directly for these coefficients that
+\[
+ \boxed{\quad\forall k\ge1\quad\exists n\ge1\qquad
+    \sum_{j=n}^{n+k-1}|g_j|^2\ \le\ \sum_{j=0}^{n-1}|g_j|^2.\quad} \tag{1}
+\]
+Equivalently $C_{n+k}\le2C_n$. The indices are integers. The start $n$ may depend on $k$, and the constant two may be any fixed number greater than one. The Cayley coordinate must stay fixed.}
+
+\subh{Why the quantifiers suffice}
+Put $r=\min(\{1\}\cup\{|z|:|z|<1,\ F(z)=0\})$ and $b_k=\sup_{n\ge1} C_n/C_{n+k}$. Discreteness and $F(0)\ne0$ give $r>0$. The exact alternative is
+\[
+ \begin{array}{ll}
+ r=1 & b_k=1\ \text{for every }k,\\[2pt]
+ r<1 & b_k\asymp_F r^{2k}.
+ \end{array}
+ \qquad
+ \lim_{k\to\infty} b_k^{1/(2k)}=r .
+\]
+Thus (1) excludes every zero to the right of the line. Reflection excludes those to the left. It even suffices to find blocks for unbounded lengths. A fixed length, however large, cannot settle the issue.
+
+\subh{What is independent here}
+The equivalence uses elementary complex analysis and the actual zeta function. The finite estimate on page 3 uses a verified height. Page 4 develops a candidate construction. Page 5 identifies which ideas from the December release transfer to the project and where the arithmetic still enters.
+
+\newpage
+\bighead{Proof of the block criterion}
+\subh{If the disk has no zero}
+For $0<t<r$, Cauchy's inequality applied to $1/F$ gives $C_N\le A_t t^{-2N}$ with $A_t$ independent of $N$. Fix any $k$ and start $n_0$. If $C_n/C_{n+k}\le b<t^{2k}$ for all $n\ge n_0$, iteration would give
+\[
+ C_{n_0}b^{-\ell}\le C_{n_0+\ell k}\le A_t t^{-2n_0-2\ell k},
+\]
+which fails for large $\ell$. Thus $\sup_{n\ge n_0}C_n/C_{n+k}\ge r^{2k}$ by taking $t\uparrow r$. For $r=1$ the opposite bound is automatic by monotonicity. In particular every fixed $k$ has arbitrarily late successful blocks.
+
+\subh{If the disk has a zero}
+Suppose $r<1$. Let $m$ be the greatest multiplicity among the finitely many zeros of modulus $r$. There is an $R\in(r,1)$ with no further zeros of modulus at most $R$. Subtract the principal parts of $1/F$ at the nearest zeros. The remainder is analytic on a neighborhood of the closed disk of radius $R$. Expanding the poles by the binomial formula gives
+\[
+ |g_j|\ll_F (j+1)^{m-1}r^{-j},\qquad
+ C_N\ll_F N^{2m-2} r^{-2N}.
+\]
+The second inequality sums a geometric majorant. To get a matching lower bound even when phases cancel, take a nearest zero $\lambda$ of order $m$. Let
+\[
+ p_N(z)=\sum_{j<N}g_j z^j,\qquad F(z)p_N(z)=1+z^N h_N(z).
+\]
+The power series identity at zero makes $h_N$ analytic on the disk. Every Taylor coefficient of $h_N$ has modulus at most $\|F\|_{H^2}\sqrt{C_N}$ by Cauchy--Schwarz on the convolution. The finite $H^2$ norm follows from \href{\baseurl/local/proofs/Prediction.md\#L59-L83}{Prediction \S2}. Differentiating at $\lambda$ therefore gives
+\[
+ |h_N^{(m-1)}(\lambda)|
+ \le\frac{(m-1)!\,\|F\|_{H^2}}{(1-r)^m}\sqrt{C_N}.
+\]
+But $h_N$ agrees with $-z^{-N}$ through order $m-1$ there. Its indicated derivative has modulus $N(N+1)\cdots(N+m-2)r^{-N-m+1}$, with empty product one. Consequently
+\[
+ C_N\asymp_F N^{2m-2}r^{-2N},\qquad
+ \frac{C_n}{C_{n+k}}\asymp_F
+       \left(\frac{n}{n+k}\right)^{2m-2} r^{2k}.
+\]
+The constants are uniform in $n,k$. Taking the supremum proves the claim, including repeated zeros and ties in modulus.
+
+\newpage
+\bighead{A finite target for approximation}
+Write $E_N$ for polynomials of degree below $N$, with the Euclidean norm of their coefficients, and $\Pi_N$ for truncation to this space. For $N>k$, define
+\[
+ \mathcal E_{k,N}=\sum_{j=0}^{k-1}\min_{P_j\in E_{N-1}}
+          \nrm{\Pi_N(z^j-FP_j)}_2^2 .
+\]
+All $k$ approximations must use the same $N$. Each may use a different $P_j$.
+
+\panel{\textbf{Exact identity.} The columns $\Pi_N(z^jF)$ for $0\le j<N-1$ are independent by triangularity. The unit vector perpendicular to their span, up to phase, is
+\[
+ x_N=\frac{(\overline{g_{N-1}},\ldots,\overline{g_0})}{\sqrt{C_N}},
+ \qquad
+ \mathcal E_{k,N}=1-\frac{C_{N-k}}{C_N}.
+\]
+Indeed the scalar products vanish by the reciprocal recursion. Summing the first $k$ squared coordinates gives the residual. Thus a construction with $\mathcal E_{k,N}\le1/2$ proves (1) at length $k$.}
+
+\subh{What the verified height yields}
+By \href{https://arxiv.org/abs/2004.09765}{Platt and Trudgian}, all nontrivial zeros up to height $H=3\cdot10^{12}$ lie on the critical line. A right zero at $\tfrac12+\delta+i\gamma$ would give
+\[
+ -\log|\lambda|=\frac12\log\left(1+
+   \frac{40\delta}{(10-\delta)^2+\gamma^2}\right)\le 10/H^2 .
+\]
+Page 2 now yields $\sup_{n\ge n_0}C_n/C_{n+k}\ge \exp(-20k/H^2)$ for every start $n_0$. For $k\le K=3\cdot10^{23}$ this is at least $e^{-2/3}>1/2$. This gives arbitrarily late witnesses at every such length. It does not extend the zero verification.
+
+\subh{A bounded search range on paper}
+One can even take $N=1+jK$ for some $1\le j\le10^7$, simultaneously for $k\le K$. Otherwise $C_M>2^{10^7}C_1$ at $M=1+10^7 K$, with $C_1>1/4$ since $f_0<2$. The upper in \href{\baseurl/transfer/Leakage.md\#L189-L204}{Leakage (11)} gives
+\[
+ \log C_M\le20M/H^2+2+2(23+15\log(2M))\log(576\sqrt M).
+\]
+Using $\log M<71$, $\log(2M)<72$ and $\log(576\sqrt M)<42$ makes this less than $6.77\cdot10^6$, contradicting $\log C_M>6.89\cdot10^6$. A pass at $K$ works at smaller lengths with the same endpoint by monotonicity. This is an existence estimate, without a numerical search.
+
+\newpage
+\bighead{A construction to try first}
+There is a way to avoid solving $k$ unrelated least-squares problems. Choose $M\ge1$, set $N=M+k$ and take $P_j=z^jQ$ with $Q\in E_M$. All degree constraints then hold. Counting how many shifts retain coefficient $\ell$ gives the sufficient bound
+\[
+ \mathcal E_{k,N}\ \le\
+ \sum_{\ell=0}^{N-1}\min(k,N-\ell)
+        \left|[z^\ell](1-FQ)\right|^2.                       \tag{2}
+\]
+The right side only needs to fall below $1/2$ once per length. Both $M$ and $Q$ can be chosen after $k$.
+
+\subh{A smooth cutoff and an exact cancellation}
+Fix a smooth function $\chi$ on the real line equal to one up to $1/3$ and zero from $2/3$ onward. A first candidate is $Q_M=\sum_{j<M}\chi(j/M)g_jz^j$. The error has constant coefficient zero, and for $\ell\ge1$ it is
+\[
+ [z^\ell](1-FQ_M)
+   =-\sum_{i=0}^{\ell} f_i\left(\chi((\ell-i)/M)-\chi(\ell/M)\right)g_{\ell-i}.
+\]
+This follows from the exact inverse recursion. The early coefficients vanish. The challenge is to retain the cancellation across $i$ in the remaining sum without assuming bounds on the reciprocal in the whole disk.
+
+\subh{Why it handles finite boundary multiplicities}
+Consider a polynomial $F$ with $F(0)\ne0$ whose zeros all lie on or outside the unit circle. Then $\|1-FQ_M\|_{H^2}^2=O_{F,\chi}(M^{-1})$. To see this, decompose $1/F$ into principal parts at circle zeros and a function analytic on a larger disk. The latter has exponentially small cutoff error in $H^2$, even after multiplication by the fixed polynomial $F$.
+
+For a principal part $(1-z/\omega)^{-b}$ with $|\omega|=1$, the coefficients are $\omega^{-j}\binom{j+b-1}{b-1}$. On multiplying the omitted series by $(1-z/\omega)^b$, the phases factor out. The remaining coefficients are $b$th backward differences of
+\[
+ \big(1-\chi(j/M)\big)\binom{j+b-1}{b-1}.
+\]
+They vanish outside the transition interval enlarged by $b$ indices. Inside, each is $O_{b,\chi}(M^{-1})$ by the derivative formula for finite differences, since the polynomial has degree $b-1$. The remaining factor $F/(1-z/\omega)^b$ is bounded on the circle. Squaring and summing proves the claim. Equation (2) now costs $O_{F,\chi}(k/M)$.
+
+\textbf{The unresolved step.} Zeta has infinitely many boundary zeros and a singular boundary point at $z=1$. The constants above have no uniform control in that limit. The smooth cutoff is a candidate. The exact criterion (1) permits other constructions.
+
+
+\newpage
+\bighead{What to take from the recent papers}
+The \href{\opath/history.md\#L5-L30}{12 December release} contains twelve manuscripts. The following three inputs are most relevant to the coefficient problem. The block argument on pages 1--3 is a separate derivation.
+
+\subh{1 \quad Keep the exceptional direction}
+\src{Adelic-comparison-for-tensors-and-Hodge-filtrations}{4888}{Adelic comparison, localization of log volume} isolates frequency bands and controls edge coefficients. Its \src{Adelic-comparison-for-tensors-and-Hodge-filtrations}{7210}{meromorphic transport estimate} allows certain low-rank errors to disappear after normalization. That last move loses exactly what matters here. For every $F$ with $f_0\ne0$, $\mathcal E_{k,N}/k\le1/k$. Even $F=1-2z$, for which $C_n=(4^n-1)/3$ and every length fails (1), passes this averaged bound. Estimate the total error instead.
+
+\subh{2 \quad Use one common approximation space}
+\src{Arithmetic-tensor-geometry}{7399}{Arithmetic tensor geometry, scored exterior powers} keeps track of simultaneous choices of columns. Its \src{Arithmetic-tensor-geometry}{457}{two-error rank bound} needs a divisibility hypothesis. I would adopt the simultaneous constraint and work directly in the real shift model of \prooflink{Prediction}. The problem is to approximate $1,z,\ldots,z^{k-1}$ in one section with a total squared residual at most $1/2$. The formula
+\[
+  F(z)=1-(s-1)\int_1^\infty \{y\}\,y^{-s-1}\,dy
+\]
+provides the exact zeta coefficients. A proof must exploit structure beyond an arbitrary triangular matrix. An estimate assuming analyticity of $1/F$ throughout the disk would already assume the desired conclusion.
+
+\subh{3 \quad Separate the two proof obligations}
+The \href{\opath/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean\#L16-L26}{Dedekind Lean endpoint} explicitly uses a prime target, digit primes and an arithmetic bound. The \src{The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions}{6452}{prime excess step} is visible in the paper. Using that endpoint would bypass the independent task.
+
+For a new Lean proof, reuse the \href{\zpath/Zeta23/OPICAFollowup/NativeSourceTransforms.lean\#L560-L586}{analytic pole removal}, formalize the finite recursion and the disk-zero obstruction, then supply (1) without using RH. The existing \href{\zpath/Zeta23/Step4Compression/Common/Displacement.lean\#L7-L22}{displacement equivalence} finishes the implication after reflection. The \href{\zpath/Zeta23/Step4Compression/Native/S5/LongRateComplete.lean\#L46-L54}{S5 route} is an alternative with its own inputs.
+
+\textbf{Status.} No proof of (1) for unbounded $k$ is supplied here. The new argument is a mathematical note. Neither the new equivalence nor the upstream build was certified in Lean during this review.
+\end{document}

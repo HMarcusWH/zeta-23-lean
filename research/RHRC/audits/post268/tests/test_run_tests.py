@@ -102,10 +102,10 @@ class HarvestTests(unittest.TestCase):
         self.source = {'commit': 'fixture-commit', 'tree': 'fixture-tree',
                        'inventory_sha256': r.digest(r.INVENTORY), 'working_tree_dirty': False}
         self.reports = []
-        for shard in range(8):
+        for shard in range(3):
             folder = self.shards / str(shard)
             folder.mkdir()
-            tests = [test for i, test in enumerate(self.inventory) if i % 8 == shard]
+            tests = r.assigned(self.inventory, shard, 3)
             rows = []
             for test in tests:
                 logfile = folder / (test['id'] + '.log')
@@ -121,7 +121,7 @@ class HarvestTests(unittest.TestCase):
                              'returncode': 0, 'execution_disposition': 'PASS',
                              'log': logfile.name, 'log_sha256': r.digest(logfile), 'theorem_promotion': False})
             p = {'schema': 'POST268_EXECUTION_v2', 'source': self.source, 'source_after': self.source,
-                 'shard': shard, 'shards': 8, 'expected_ids': [t['id'] for t in tests], 'results': rows,
+                 'shard': shard, 'shards': 3, 'expected_ids': [t['id'] for t in tests], 'results': rows,
                  'terminal_claim': 'RH_OPEN', 'theorem_promotion': False}
             path = folder / f'extended-{shard}.json'
             r.write_json(path, p)
@@ -129,7 +129,24 @@ class HarvestTests(unittest.TestCase):
 
     def harvest(self):
         with patch.object(r, 'anchor', return_value=self.source), contextlib.redirect_stdout(io.StringIO()):
-            return r.harvest(self.shards, self.out / 'harvest.json')
+            return r.harvest(self.shards, self.out / 'harvest.json', expected_shards=3)
+
+    def test_partition_and_legacy_membership(self):
+        groups = [r.assigned(self.inventory, i, 3) for i in range(3)]
+        self.assertEqual(list(map(len, groups)), [1, 20, 23])
+        self.assertCountEqual([row for group in groups for row in group], self.inventory)
+        for shard in range(8):
+            self.assertEqual(r.assigned(self.inventory, shard, 8), self.inventory[shard::8])
+        with patch.object(r, 'PLAN_INVENTORY', 'unknown'), self.assertRaises(ValueError):
+            r.assigned(self.inventory, 0, 3)
+
+    def test_wrong_assignment_fails(self):
+        self.mutate(1, lambda p: p.update(shards=8))
+        self.assertEqual(self.harvest(), 1)
+
+    def test_consistent_but_wrong_order_fails(self):
+        self.mutate(1, lambda p: (p['expected_ids'].reverse(), p['results'].reverse()))
+        self.assertEqual(self.harvest(), 1)
 
     def mutate(self, index, mutation):
         p = json.loads(self.reports[index].read_text())

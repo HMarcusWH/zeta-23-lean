@@ -24,6 +24,16 @@ POST222 = "check_post222_fb05_biregular_zero_shift_scalar_independent"
 R003 = "research/RHRC/routes/R003_ccm_bridge"
 SCHEDULE = "POST222_BIREGULAR_ZERO_SHIFT_SCALAR_SCHEDULE.json"
 
+# Zero-based indices in the frozen inventory. Largest-first assignment from
+# GitHub run 48788578637, measured totals 137.78, 113.19 and 113.22 seconds.
+# Use a reviewed, fixed map so the consumer never trusts producer timing data.
+PLAN_INVENTORY = "1828ab00023e6960d785d15765cb2d33a02b7850e7c980dca3dc79542f059bde"
+BALANCED = (
+    (27,),
+    (1, 2, 4, 6, 7, 10, 12, 16, 18, 19, 20, 21, 22, 25, 28, 29, 31, 35, 37, 43),
+    (0, 3, 5, 8, 9, 11, 13, 14, 15, 17, 23, 24, 26, 30, 32, 33, 34, 36, 38, 39, 40, 41, 42),
+)
+
 
 def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -129,13 +139,19 @@ def run_one(test: dict, output: Path) -> dict:
             "theorem_promotion": False}
 
 
+def assigned(tests: list[dict], shard: int, shards: int) -> list[dict]:
+    if type(shard) is not int or type(shards) is not int or not 0 <= shard < shards <= len(tests):
+        raise ValueError("invalid or empty shard")
+    if shards == len(BALANCED):
+        if digest(INVENTORY) != PLAN_INVENTORY or sorted(sum(BALANCED, ())) != list(range(len(tests))):
+            raise ValueError("balanced assignment does not cover the frozen inventory exactly")
+        return [tests[i] for i in BALANCED[shard]]
+    # Keep single-process local checks and the historical eight-shard layout.
+    return tests[shard::shards]
+
+
 def run_shard(shard: int, shards: int, output: Path) -> int:
-    if not 0 <= shard < shards or shards < 1:
-        raise ValueError("require 0 <= shard < shards")
-    tests = load_inventory()
-    selected = [r for i, r in enumerate(tests) if i % shards == shard]
-    if not selected:
-        raise ValueError("empty shard is not a valid success")
+    selected = assigned(load_inventory(), shard, shards)
     output.mkdir(parents=True, exist_ok=True)
     result = {"schema": "POST268_EXECUTION_v2", "source": anchor(), "shard": shard, "shards": shards,
               "claim_cap": "CHECKER_EXECUTION_NOT_THEOREM_AUTHORITY", "terminal_claim": "RH_OPEN",
@@ -162,7 +178,7 @@ def verify_file(parent: Path, name: str, expected_hash: str) -> bool:
     return path.is_relative_to(parent.resolve()) and path.is_file() and digest(path) == expected_hash
 
 
-def harvest(root: Path, output: Path) -> int:
+def harvest(root: Path, output: Path, *, expected_shards: int | None = None) -> int:
     reports = sorted(root.rglob("extended-*.json"))
     inventory = load_inventory()
     expected = {r["id"]: r for r in inventory}
@@ -176,9 +192,9 @@ def harvest(root: Path, output: Path) -> int:
             if p["source"] != current or p["source_after"] != current or current["working_tree_dirty"]:
                 errors.append(f"{path.name}: source identity mismatch or dirty tree")
             shard, shards = p["shard"], p["shards"]
-            if not 0 <= shard < shards:
-                raise ValueError("invalid shard identity")
-            wanted = [r["id"] for i, r in enumerate(inventory) if i % shards == shard]
+            if expected_shards is not None and shards != expected_shards:
+                raise ValueError("unexpected shard plan")
+            wanted = [r["id"] for r in assigned(inventory, shard, shards)]
             if wanted != p["expected_ids"] or wanted != [r["id"] for r in p["results"]]:
                 errors.append(f"{path.name}: incomplete or substituted membership")
             if p.get("terminal_claim") != "RH_OPEN" or p.get("theorem_promotion") is not False:
@@ -226,10 +242,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--shard", type=int, default=0)
-    ap.add_argument("--shards", type=int, default=1)
+    ap.add_argument("--shards", type=int)
     ap.add_argument("--harvest", type=Path)
     args = ap.parse_args()
-    return harvest(args.harvest, args.output) if args.harvest else run_shard(args.shard, args.shards, args.output)
+    if args.harvest:
+        return harvest(args.harvest, args.output, expected_shards=args.shards)
+    return run_shard(args.shard, 1 if args.shards is None else args.shards, args.output)
 
 
 if __name__ == "__main__":

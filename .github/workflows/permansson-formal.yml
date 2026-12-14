@@ -5,12 +5,39 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lean-permansson:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Reject placeholders and extra axioms
+        run: |
+          set -euo pipefail
+          test -z "$(find Zeta23/Permansson -type l -print -quit)"
+          if grep -r -n -E '\bsorry\b|^[[:space:]]*axiom[[:space:]]' Zeta23/Permansson --include='*.lean'; then
+            echo 'Forbidden placeholder or axiom detected'
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - name: Compare the verified local closure and its upstream pins
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 -B verification/step4-pr333/ci/permansson.py
+      - name: Report unchanged inputs
+        if: steps.scope.outputs.scope == 'verified-unchanged'
+        run: echo 'Permansson inputs match the base. Placeholder scan passed. No fresh Lean replay.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        if: steps.scope.outputs.scope != 'verified-unchanged'
         with:
           auto-config: false
           build: false
@@ -19,10 +46,5 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
       - name: Check Permansson Theorem 3.1 measurable-space formalization
+        if: steps.scope.outputs.scope != 'verified-unchanged'
         run: lake build Zeta23.Permansson.Theorem31
-      - name: Reject placeholders and extra axioms
-        run: |
-          if grep -R -n -E '\bsorry\b|^[[:space:]]*axiom[[:space:]]' Zeta23/Permansson --include='*.lean'; then
-            echo 'Forbidden placeholder or axiom detected'
-            exit 1
-          fi

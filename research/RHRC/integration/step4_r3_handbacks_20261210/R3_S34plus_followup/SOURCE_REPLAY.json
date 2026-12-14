@@ -1,0 +1,401 @@
+{
+  "schema": "R3_S34PLUS_FOLLOWUP_SOURCE_REPLAY_V1",
+  "assignment_base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "prior_own_head": "fd74c56f6ba3dc0b8279d1cf2ad1465ebcf3015a",
+  "dependency_union_head": "40b7ecf1fb6d68b73aa62d07f8209ad5d70ac10c",
+  "source_head": "5770ca598581fe82270b1b0341b921b9beebfbcd",
+  "source_tree": "e83c46efb4ddd11e9746d7ce26cb0b54c7b84227",
+  "isolated_branch": "research/step4-r3-s34plus-followup-20261210",
+  "remote_branch_published": false,
+  "central_pr_modified": false,
+  "owned_added_paths": [
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/MarkedEndpointPrice.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/OriginalTargetPrefix.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedEndpointSupply.lean",
+    "verification/step4-pr333/r3-s34plus-followup-20261210/PROPOSED_ROOTS.json",
+    "verification/step4-pr333/r3-s34plus-followup-20261210/README.md",
+    "verification/step4-pr333/r3-s34plus-followup-20261210/expected/MarkedEndpointPriceExpected.lean",
+    "verification/step4-pr333/r3-s34plus-followup-20261210/expected/OriginalTargetPrefixExpected.lean",
+    "verification/step4-pr333/r3-s34plus-followup-20261210/expected/SelectedEndpointSupplyExpected.lean",
+    "verification/step4-pr333/r3-s34plus-followup-20261210/generate_proposed_consumers.py"
+  ],
+  "owned_added_path_count": 9,
+  "all_added_path_count": 43,
+  "baseline_tracked_paths_preserved": 8409,
+  "dependency_union_tracked_paths_preserved": 8443,
+  "modified_or_deleted_baseline_paths": [],
+  "patches": [
+    {
+      "file": "R3_S34plus_followup_2026-12-10.patch",
+      "base": "40b7ecf1fb6d68b73aa62d07f8209ad5d70ac10c",
+      "post": "5770ca598581fe82270b1b0341b921b9beebfbcd",
+      "description": "Owned follow-up only; requires exact dependency union",
+      "size": 64156,
+      "sha256": "339c03d8c51b67452bb4a2fc9119c6c2ec2e4e4fb9f4b36395e6d2617cc8a785",
+      "md5": "d814c16e7cf1eaa84a82a41852816d02",
+      "replay_tree": "e83c46efb4ddd11e9746d7ce26cb0b54c7b84227",
+      "status": "PASS_EXACT_SOURCE_TREE",
+      "proof_qualification": false
+    },
+    {
+      "file": "R3_S34plus_followup_dependencies_2026-12-10.patch",
+      "base": "fd74c56f6ba3dc0b8279d1cf2ad1465ebcf3015a",
+      "post": "40b7ecf1fb6d68b73aa62d07f8209ad5d70ac10c",
+      "description": "Pinned peer dependency union; peer work is not new owned progress",
+      "size": 126427,
+      "sha256": "66327f3373c02abf5b8962869811dc435c216bf430cf2e2f991e7baa133dca7d",
+      "md5": "151d34161dedf7bdd1572bbe2e6931ea",
+      "replay_tree": "ef9d90ab455441d4be13275f0f0bc84ef43abfb9",
+      "status": "PASS_EXACT_SOURCE_TREE",
+      "proof_qualification": false
+    },
+    {
+      "file": "R3_S34plus_followup_complete_2026-12-10.patch",
+      "base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+      "post": "5770ca598581fe82270b1b0341b921b9beebfbcd",
+      "description": "Complete additive source from original assignment; includes prior and peer work",
+      "size": 252736,
+      "sha256": "12314205fe221491848b9dd9e612619cce6cb45bc41841bcf82d5b3e5f94f6f2",
+      "md5": "88d3534e2f683a95d5bf9f9a544ca850",
+      "replay_tree": "e83c46efb4ddd11e9746d7ce26cb0b54c7b84227",
+      "status": "PASS_EXACT_SOURCE_TREE",
+      "proof_qualification": false
+    }
+  ],
+  "bundle": {
+    "file": "R3_S34plus_followup_source_history.bundle",
+    "size": 87808,
+    "sha256": "32a6a40ca055d16fb389ea9a379aa0daf88babf1517927a3d5f762b46f1378d9",
+    "md5": "0b1eac09258bbcebb78c6b62844a4410",
+    "base_prerequisite": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+    "verification_exit": 0,
+    "stdout": "The bundle contains this ref:\n5770ca598581fe82270b1b0341b921b9beebfbcd refs/heads/research/step4-r3-s34plus-followup-20261210\nThe bundle requires this ref:\n9f62bf89b4e86adcdfea155c2322859bed000bdd \nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/workspace/scratch/7289065f101c/followup/delivery/R3_S34plus_followup_source_history.bundle is okay\n"
+  },
+  "commits": [
+    "26394c227a22fda9f4a12ee70e70dc8044631836 Freeze independent two-tier selected-basis expectations",
+    "d5d0f7e17647278ed8bb3dbdf95ddfe5a73a14a4 Freeze literal R3 S4 actual source-filtration expectations",
+    "597632f53acd7da7b76d195491ae7e502369475b Freeze literal uniform-depth and tested-row-price expectations",
+    "e7d644a733554b784d97940821125b3f6a0f6efb Freeze literal actual-map rank interfaces before R3 candidate [skip ci]",
+    "6bff0f673b8444035bbde51d4a2e942b9af5f254 Freeze literal R3 S4 common-scale credit and residual-price expectations",
+    "ea204b96808dfdfcc02773f6d1891d589d86bc82 Freeze R3 physical quotient and intermediate depth expectations",
+    "5487518cfee27de4d5a71aea4455c7e3f23a81a3 Freeze actual same-family costed-selection expectations",
+    "9f3451e5a729c85b3550183ef269ab6a4d1befab Add R3 S4 actual source-filtration and common-scale price candidates",
+    "30700315ec1e2180a144c28acce725d8f990a163 Add candidate physical quotient and intermediate marked depth transfers",
+    "44964256cab43caaa705f900a0ddccfbbb4cb162 Record proposed supplemental mappings and blocked qualification",
+    "fd74c56f6ba3dc0b8279d1cf2ad1465ebcf3015a Add proposed depth-priced selected-family criterion and independent comparisons",
+    "1c8600954b9caafc8dd8864cf4609f6249a87ad5 Add proposed actual projected-map rank candidate for R3 S3 review [skip ci]",
+    "1901c8dcf14306714ac7a8e6bf4b15d2902a3f87 Retain R3-04 research dependency history for isolated S34+ follow-up",
+    "1f4ec431bf048de94cfc6cc9a18e4fbbfb8658cd Retain R3-01 research dependency history for isolated S34+ follow-up",
+    "40b7ecf1fb6d68b73aa62d07f8209ad5d70ac10c Retain R3-02 research dependency history for isolated S34+ follow-up",
+    "add1d42e063c504ed50c2ae91313f5759a92515a Freeze literal actual marked-endpoint price and matrix expectations",
+    "a3fd5ec131e55460bbeb30cff2b484668a67bdbe Freeze literal original short-carrier and exact target-rank expectations",
+    "b63f79969850e710e643470197e622c661fe8b88 Freeze literal strict selected-index and exact-short follow-up expectations",
+    "5770ca598581fe82270b1b0341b921b9beebfbcd Derive actual marked endpoint affordability and original target-rank selected supply"
+  ],
+  "files": [
+    {
+      "path": "Zeta23/Step4Compression/Common/QuotientImageFiltration.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "fc605ed8b71f84d122b46ca504cd55560c58daf8",
+      "sha256": "22630a07812e62710a972f0726c77ed116983b3f181cc05c7f34b453b0fb7418",
+      "size": 2434
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/TruncatedImageFiltration.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "e6aff60654de3a9fb1d0ee60a999a071e7b4a6e8",
+      "sha256": "f9889f121511b30feff567ea8874c1bfa8977d59230c660962677df5345e277b",
+      "size": 1071
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M47ActualMapRank.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "6e8d234e37b3e9e1361396eafa8e441639be89c4",
+      "sha256": "8a28a126224622241f14fd06277487044b60390c22e950f0e3bcf9960d44ee8b",
+      "size": 11330
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48MarkedIntermediate.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "6629664cbe57fd4d04342bf10f8a4e65e29ece99",
+      "sha256": "28c6166c544a5f304b0e29373cc0bcad20c2005cc1051edae56985fd12d0b120",
+      "size": 6396
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48PhysicalQuotientFiltration.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "7c95c8849afec7357cd2c5918ccf79fffe67d51a",
+      "sha256": "8401db7344850cf93076af924aeb02804d696c1d34e4236926802b04ad8290ec",
+      "size": 4715
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/CostedSelection.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "2fc577d288751fdcfcbab7250b4b1f25b5d48ea5",
+      "sha256": "f34bc05b80663e6e40b0c47fa235a03f06c535b3c8f8d9c5b4c0c8772c4cba25",
+      "size": 7066
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/MarkedEndpointPrice.lean",
+      "ownership": "followup_owned",
+      "post_blob": "36ead14d0cc444c89e0f7dee9b061b7a9d28cfd3",
+      "sha256": "b22052756d07c130037ae06d3002ebee051b818037fd4c433f908dbde1e264b9",
+      "size": 9946
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/OriginalTargetPrefix.lean",
+      "ownership": "followup_owned",
+      "post_blob": "8c95f86bf20e5aad022022c1ceb36d7e32d2f311",
+      "sha256": "46991acdb181e5dddd688ae904c186f6a02a6b4cf6b047f7302c0175160cb62b",
+      "size": 8356
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedEndpointSupply.lean",
+      "ownership": "followup_owned",
+      "post_blob": "ebac09f46fb6e9299d604ddd4ccdd0fbec284ab2",
+      "sha256": "88d72017c1f2f766b973995170b247a64e5b24c8becc3c89c71b3d99b7bdad31",
+      "size": 9709
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedTestedRowPrice.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "d5e516d957b703e523f7ef60fa4227fd367627fa",
+      "sha256": "757aad0bf0336627ce5767b1c3241d6f2394dd41d86dae0b74813823ce553c32",
+      "size": 7434
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/TwoTierSelection.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "42b650f34051aaa01224e05f88cb6068be90a401",
+      "sha256": "7cc7eeb97807ab89778c17623bb8d190920df3e82e91afebb3edd8c2a3037fec",
+      "size": 4697
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4/CommonScaleBudget.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "65fd24bb9dfa2af6fa26e222d7958dca578b20e4",
+      "sha256": "8bd9ae06b3d6dbfffb7d8f2209bef4a804cdd2cdd89e5a7e6737cab56e245007",
+      "size": 10463
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4/UniversalSourceDepth.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "53909caf620e50f153c81e1d9a89db6551f4909c",
+      "sha256": "933ef49c7217d900fad13fbadef54a1ae79fffe9e67ac9b3a0fd5d3b4b2ad23c",
+      "size": 8974
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/PROPOSED_SUPPLEMENTAL_ROOTS.json",
+      "ownership": "prior_or_peer",
+      "post_blob": "72238407e23e1ec0427f3c326dba8bd4b693d0a0",
+      "sha256": "29ea46664dbecac4149e9dc2ce5176bfc3fe9f4427f100e2bc14cb1b2160e51d",
+      "size": 6709
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/README.md",
+      "ownership": "prior_or_peer",
+      "post_blob": "b667c175bf40577a84cb46e64131d7925bd12393",
+      "sha256": "5b3953f16d4308042d8c693390e12691d245d43dba7a672e936aa17ff0f31de4",
+      "size": 3338
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/expected/MarkedIntermediateExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "4e48cd950bc289232066454f4cc608e54ca25c79",
+      "sha256": "8ee55926185fdeea9976ddd232638c9462daf3df198ebd6b23d403d34c8a61ee",
+      "size": 2374
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/expected/PhysicalQuotientFiltrationExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "4e5da2a6b49dcef534960f50d1559627542f039b",
+      "sha256": "195385d0ba8f8e09f4f1fc47a583185526dfcf459393dee4a9dc2709ffff12ca",
+      "size": 2307
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/expected/QuotientImageFiltrationExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "d27aaf142ca4d3feb18f5fae1d4c524bfd3b4373",
+      "sha256": "c23fd996cc5279bf6ec00a7c6e857d23176ac8ee57268473dcac3388bb7e8cc1",
+      "size": 972
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/expected/TruncatedImageExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "c2a5837acbf75d9044eca3f6164c9538b5384dca",
+      "sha256": "4060f0461ca6055a4a332bf017907c6d6b59979c507442126497519c72cce5a1",
+      "size": 502
+    },
+    {
+      "path": "verification/step4-pr333/r3-b051-b052/finite_controls.py",
+      "ownership": "prior_or_peer",
+      "post_blob": "8a0313d0513c0713b6812d871a0e813fd69d2d4c",
+      "sha256": "a0cac53a792c997a3bdb4fc5f699ec482c2325b640248044cec44feb08681cf0",
+      "size": 7018
+    },
+    {
+      "path": "verification/step4-pr333/r3-s3-20261210/PROPOSED_ROOTS.json",
+      "ownership": "prior_or_peer",
+      "post_blob": "4a0dd0b6af37c9d2c3382ad4b666b90f9de28c6b",
+      "sha256": "88ec2ed9fe2bd12ec3eb69ff6d6f9e67131a9d212edc727e8a0f0da5dc26e70a",
+      "size": 5115
+    },
+    {
+      "path": "verification/step4-pr333/r3-s3-20261210/README.md",
+      "ownership": "prior_or_peer",
+      "post_blob": "0637b814bb781320e3ebe0a4a71392c9e8ca0b29",
+      "sha256": "f66124bc42050953a44e79756d35d1563c88ae0d6dca8d2b94354c6aa9232624",
+      "size": 1517
+    },
+    {
+      "path": "verification/step4-pr333/r3-s3-20261210/expected/ActualMapRankExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "d373df898bfe0827775c50479b4d6120217969b7",
+      "sha256": "c838fb8fab64c0827257f6f98dfa8ac689f9e3321b7a36b084119ab1ea07d84e",
+      "size": 909
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/PROPOSED_ROOTS.json",
+      "ownership": "prior_or_peer",
+      "post_blob": "d9e09489e34b1baf8ca95d838e9cc7fc334c730a",
+      "sha256": "171a30b1de7a7dc6618bc26b8ce5a4c5d04b9b3a5665ab7c203516307d982531",
+      "size": 12510
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/README.md",
+      "ownership": "prior_or_peer",
+      "post_blob": "88c777676e2c56381cb302ad0ee341239c200fb5",
+      "sha256": "2f657d15f6bb052d53ef004e8cbc8e057fd262b7e1111d27c66f56b7ba5af79f",
+      "size": 5415
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/expected/ClosedCostedSelectionExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "74797aa9e87caa2589ca9905c1f45dafe77b084c",
+      "sha256": "10a4a7e606c02c5cd57d84af789bf1ef24150491f90d53fc70b656072d68fbcf",
+      "size": 3621
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/expected/ClosedTestedRowPriceExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "1f781b7a1081aab197a48f30a0890f77fe084542",
+      "sha256": "beefeeb16b420ff7fb626fdc1c0d870ae7d85d3e73fd7e0959e38e4cc920df22",
+      "size": 3022
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/expected/ClosedTwoTierExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "38cf3e93196a6a315754d0299586cb60ae851b8a",
+      "sha256": "da8762019b72f374857d6b022ce600cddb9f0fe3925982452f205196e1e07e79",
+      "size": 1467
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/expected/CostedSelectionExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "924b9a141880e5c701761e64e95ea14cf5d658c3",
+      "sha256": "c94ca05d435e07d8d277e768d39c677d570710b543810cb346080601dfb23062",
+      "size": 3533
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/expected/TestedRowPriceExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "bcf0f30638267347dbc928eb7ddbabcbd4934917",
+      "sha256": "b4cf234f7aae76d1ba47dafdc5f189fd1ce9c17e39ec97d17710524189e5c351",
+      "size": 2822
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/expected/TwoTierExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "8d057339c7c17c1eea21e352ec03f2a5ed542752",
+      "sha256": "43af543776b016867c32a01b606f1e88702f1119067ec367c4f327ff17b1e827",
+      "size": 1449
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-20261210/generate_proposed_consumers.py",
+      "ownership": "prior_or_peer",
+      "post_blob": "01aae926e0cff4d32492f15656e3e02f512e1ad3",
+      "sha256": "ac2ba8b46d67fd2de7c7732368b2b9c3030769d74a83354d6c75baca9c43526d",
+      "size": 3327
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/PROPOSED_ROOTS.json",
+      "ownership": "followup_owned",
+      "post_blob": "adcf93a6bc9a87e30408433621ecde47538ffb2d",
+      "sha256": "956a28d0045ea007a3293116895d31cf05f449305faeced9d2742b14f075f1a6",
+      "size": 13764
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/README.md",
+      "ownership": "followup_owned",
+      "post_blob": "f94ed5a499d3d37396393c1cd08de42518d2a56f",
+      "sha256": "238288764303d4ea966a79700ae28fc3c959c9618068d1f637e6a27cf2fd2b44",
+      "size": 6988
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/expected/MarkedEndpointPriceExpected.lean",
+      "ownership": "followup_owned",
+      "post_blob": "38a850f9c335e7175370eef3fc13e6ca8b496e5d",
+      "sha256": "d791aecb3d9f202d51508ccfe2fc30a8a36d807d75fdd33573488f80f3de7f4a",
+      "size": 2223
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/expected/OriginalTargetPrefixExpected.lean",
+      "ownership": "followup_owned",
+      "post_blob": "742567b5a67b44fc0fa95a221dbcf9b950feb390",
+      "sha256": "f7de09c7d6e104d2d87ca0ab057e2c96c8b0e54f5181a59f97b4691d3338e482",
+      "size": 3020
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/expected/SelectedEndpointSupplyExpected.lean",
+      "ownership": "followup_owned",
+      "post_blob": "20b0567867d4a53401f83cb0667a7873da6866d2",
+      "sha256": "caed0f26956fd95448b08b42fde12e795ea9dfce46e8934bcdba7ef7623208e6",
+      "size": 1954
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/generate_proposed_consumers.py",
+      "ownership": "followup_owned",
+      "post_blob": "790fc46ffed1a1d80ab17abe5cf4abde1ce6b8a4",
+      "sha256": "81043ae663badc423a56f1b6bbac0f9f07e0c657d5afe9e0d0f73b07a5b20747",
+      "size": 3365
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/PROPOSED_SUPPLEMENTAL_ROOTS.json",
+      "ownership": "prior_or_peer",
+      "post_blob": "6fd10429ced12b34660f565cc387333c99708e4c",
+      "sha256": "b14de5332e9694616c1db36d33e25611e859b78a3ea3ae252e804f9959e930c6",
+      "size": 18563
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/README.md",
+      "ownership": "prior_or_peer",
+      "post_blob": "d5c5ee1d94c1aea7f9368831fa1274c2876922db",
+      "sha256": "582c882137532a6630c6929bbb0ee110561bae1582d00bd0da8a2c46d525dbf0",
+      "size": 6964
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/UniversalSourceDepthExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "b0d5b16c4157bc0460a98a907ef5f4725dbb347b",
+      "sha256": "777a392b659a0d47f8cc092de5190575470fc07e13cfe8f44d276e1113404eca",
+      "size": 3893
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/expected/CommonScaleBudgetExpected.lean",
+      "ownership": "prior_or_peer",
+      "post_blob": "5160577bf9a8fd3f4bf8e805df61366a9cf436c4",
+      "sha256": "f1a91a201c71c6db01bcb16bb074264c6a599043ea4ffacfae97a03e64a6dd60",
+      "size": 2805
+    },
+    {
+      "path": "verification/step4-pr333/r3-s4-20261210/test_research_controls.py",
+      "ownership": "prior_or_peer",
+      "post_blob": "5915cf2cb131d0dc6a543b43642c290f7d268937",
+      "sha256": "03617417daae80d97f0d6863c4cf0914e85ec42880971a27598e2e1da6ee4c1f",
+      "size": 7528
+    }
+  ],
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false
+}

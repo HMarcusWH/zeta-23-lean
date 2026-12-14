@@ -1,0 +1,132 @@
+{
+  "schema": "STEP4_PR333_M29_DIAGNOSTIC_REPAIR_V1",
+  "status": "REPAIR_CANDIDATE_UNCOMPILED",
+  "proof_authority": false,
+  "supplier_promotions": 0,
+  "original_contract_units": 186,
+  "parent_m27": "df295b94c0fc1f56b8c609d5ff398499d0fde4a8",
+  "diagnostic_pr_head": "e6e1eee9736567a8a3b1c02de3c4c725a26f4a17",
+  "diagnostic_run": 46774280741,
+  "failed_jobs": [
+    143208699323,
+    143208699405,
+    143270303804,
+    143208699282,
+    143208699341
+  ],
+  "repaired_sources_commit": "9e081a58ee709b899783f695970fcd55d40f44a7",
+  "expected_repairs": {
+    "BlockSpectrumExpected": {
+      "old": "1984b49c7ae164bef80db567871bfbc820540b9c",
+      "new": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "GreedyGeometryExpected": {
+      "old": "d45630c6542e2117e367801f584705223ba1be8c",
+      "new": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "IsotypicExpected": {
+      "old": "c2cb2e515595ab9e8677720ad008a8938de4cb69",
+      "new": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "GreenJetsExpected": {
+      "old": "1a8729dc4e39c79a4e492686cb6e17a91dd26053",
+      "new": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "LocalPrimitiveExpected": {
+      "old": "800d42d614321b6804801f81d56ebaf0372cf244",
+      "new": "6e3a0c3ddea1dfb5e14f0cd1ce84023a7d45e194",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "LongBridgeExpected": {
+      "old": "eb7d1b5e730389e5283e0ca0a25b7b4850fa132d",
+      "new": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "NativeMoreExpected": {
+      "old": "c3102a679e95b86591791a583947d233afebeaec",
+      "new": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "NativeSuccessorExpected": {
+      "old": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
+      "new": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "PrefixScalarExpected": {
+      "old": "b3ed0273ca2acca63958e2da1cf5874875ad0ea7",
+      "new": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "VolterraCompleteExpected": {
+      "old": "1bf457f49cc17e72389faf0028aef4832c90406b",
+      "new": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    },
+    "WindowRateSuccessorExpected": {
+      "old": "d877fc7c6559e87255e3dc27e3b4b220b2870dd2",
+      "new": "e2f9d4006e403df64bca6b87c9bba06fbdfa0420",
+      "kind": "LEXICAL_ONLY_REQUIRES_ELABORATION"
+    }
+  },
+  "changed_lean_sources": [
+    "Zeta23/Step4Compression/Native/ParityInterpolation/FinitePopulation.lean",
+    "Zeta23/Step4Compression/Native/RoughSurvivor/FiniteBudgets.lean",
+    "Zeta23/Step4Compression/Native/S5/BackgroundCancellation.lean",
+    "Zeta23/Step4Compression/Native/S5/LocalHistory.lean",
+    "Zeta23/Step4Compression/Native/S5/QuotientL1.lean",
+    "Zeta23/Step4Compression/Native/S5/SamplingDefinitions.lean",
+    "Zeta23/Step4Compression/Native/S5Prefix/GreenPowers.lean",
+    "Zeta23/Step4Compression/Native/SignedPair/ActualInclusionExclusion.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M20MetricScalar.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S3/BlockSpectrum.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S3/GreedyGeometry.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S3/GreedySelection.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S3/IsotypicSpectrum.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S3/ProjectionGeometry.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S3/Targets.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/AggregateCovolume.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S34Slack/RelaxedScaleBalance.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S4/DefectHeight.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/S4Q/QuotientCovolume.lean",
+    "verification/step4-pr333/expected/BlockSpectrumExpected.lean",
+    "verification/step4-pr333/expected/GreedyGeometryExpected.lean",
+    "verification/step4-pr333/expected/GreenJetsExpected.lean",
+    "verification/step4-pr333/expected/IsotypicExpected.lean",
+    "verification/step4-pr333/expected/LocalPrimitiveExpected.lean",
+    "verification/step4-pr333/expected/LongBridgeExpected.lean",
+    "verification/step4-pr333/expected/NativeMoreExpected.lean",
+    "verification/step4-pr333/expected/NativeSuccessorExpected.lean",
+    "verification/step4-pr333/expected/PrefixScalarExpected.lean",
+    "verification/step4-pr333/expected/VolterraCompleteExpected.lean",
+    "verification/step4-pr333/expected/WindowRateSuccessorExpected.lean"
+  ],
+  "exact_prior_intake_replacement": {
+    "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M20MetricScalar.lean",
+    "original_blob": "0c7b159107d746c19d3bbbbb8b50a971deaca01c",
+    "repaired_blob": "cf244d2fd45ee4debdc74501e919f186af1054f5",
+    "roots": [
+      "m20_large_test_margin",
+      "m20_one_sided_tail"
+    ],
+    "expected_source": "b28fc826af9061360ac935b696128871b59fb9a8",
+    "status": "UNCOMPILED_PROOF_BODY_REPAIR"
+  },
+  "notes": [
+    "Historical failed receipts remain attached to their own head.",
+    "No contract, candidate root, historical manifest or target status is promoted.",
+    "M20 replacement is exact-path and exact-blob qualified only for source intake, not kernel acceptance.",
+    "All other archived M15-M27 source pins remain mandatory."
+  ],
+  "metadata_delta": [
+    ".github/workflows/step4-pr333-m29-repair.yml",
+    "verification/step4-pr333/ADDED_PATHS.json",
+    "verification/step4-pr333/CANDIDATES.json",
+    "verification/step4-pr333/M29_REPAIRS.json",
+    "verification/step4-pr333/M29_REPAIR_NOTES.md",
+    "verification/step4-pr333/verify_contracts.py"
+  ]
+}

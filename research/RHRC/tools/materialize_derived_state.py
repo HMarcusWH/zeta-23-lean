@@ -4,7 +4,8 @@ import argparse
 import subprocess
 import sys
 import shutil
-import tempfile
+import json
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,11 @@ REPO = ROOT.parents[1]
 
 def run(cmd: list[str]) -> None:
     print("+", " ".join(cmd), flush=True)
-    subprocess.run(cmd, cwd=REPO, check=True)
+    start = time.monotonic()
+    try:
+        subprocess.run(cmd, cwd=REPO, check=True)
+    finally:
+        print(f"RHRC elapsed {Path(cmd[1]).name} {time.monotonic() - start:.2f}s", flush=True)
 
 
 GENERATED_TARGETS = [
@@ -24,35 +29,66 @@ GENERATED_TARGETS = [
     ROOT / "ool" / "generated",
 ]
 
-def _snapshot_generated(tmp: Path) -> None:
-    for target in GENERATED_TARGETS:
-        if target.exists():
-            rel = target.relative_to(ROOT)
-            dst = tmp / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(target, dst)
 
-def _restore_generated(tmp: Path) -> None:
-    for target in GENERATED_TARGETS:
-        if target.exists():
-            shutil.rmtree(target)
-        src = tmp / target.relative_to(ROOT)
-        if src.exists():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(src, target)
+def _generated_products() -> set[Path]:
+    paths = json.loads(subprocess.check_output(
+        [sys.executable, "-B", str(ROOT / "graph" / "build.py"), "--list-products"],
+        cwd=REPO,
+    ))
+    return {REPO / path for path in paths}
+
+
+def _stage_target(target: Path, backup: Path, products: set[Path]) -> None:
+    # Old bytes stay on the same volume until all downstream gates pass.
+    # Only auxiliary files (history, indexes) need copying into the new tree.
+    if target.is_symlink() or target.resolve() != target:
+        raise RuntimeError(f"linked generated directory: {target}")
+    if not target.exists():
+        return
+    if not target.is_dir():
+        raise RuntimeError(f"expected generated directory: {target}")
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    target.rename(backup)
+
+    def ignore(directory, names):
+        skip = []
+        for name in names:
+            source = Path(directory) / name
+            if source.is_symlink():
+                raise RuntimeError(f"linked generated path: {source}")
+            if target / source.relative_to(backup) in products and source.is_file():
+                skip.append(name)
+        return skip
+
+    shutil.copytree(backup, target, ignore=ignore)
+
 
 def materialize() -> None:
-    # Transactional materialization: a failed downstream producer must not
-    # leave a half-new / half-stale derived-state bundle in the checkout.
-    tmp = Path(tempfile.mkdtemp(prefix="rhrc-derived-state-"))
-    _snapshot_generated(tmp)
+    products = _generated_products()
+    # A fixed transaction directory excludes concurrent writers and preserves
+    # untouched originals for recovery if the process is killed mid-write.
+    transaction = ROOT / ".rhrc-materialization"
+    transaction.mkdir()
+    entries = []
     try:
+        for target in GENERATED_TARGETS:
+            backup = transaction / target.relative_to(ROOT)
+            entries.append((target, backup, target.exists()))
+            _stage_target(target, backup, products)
         _materialize_impl()
     except BaseException:
-        _restore_generated(tmp)
+        for target, backup, existed in reversed(entries):
+            if existed and not backup.exists():
+                continue  # Failure preceded this target's rename.
+            if target.exists():
+                shutil.rmtree(target)
+            if existed:
+                backup.rename(target)
+        # If rollback itself fails, leave the remaining original trees intact.
+        shutil.rmtree(transaction)
         raise
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(transaction)
+
 
 def _materialize_impl() -> None:
     # Ordering is intentional:
@@ -80,6 +116,9 @@ def _materialize_impl() -> None:
 
 
 def check() -> None:
+    if (ROOT / ".rhrc-materialization").exists():
+        raise RuntimeError("unresolved RHRC materialization transaction")
+    run([sys.executable, str(ROOT / "graph" / "build.py"), "--check-inputs"])
     run([sys.executable, str(ROOT / "tools" / "lean_dependency_extract.py"), "--check"])
     run([sys.executable, str(ROOT / "graph" / "build.py"), "--check"])
     run([sys.executable, str(ROOT / "graph" / "validate.py")])

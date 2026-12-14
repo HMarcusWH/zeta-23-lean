@@ -1,0 +1,57 @@
+{
+  "baseline": "d50f2d2131e7ea8579773dffb3b2b1ada46a4101",
+  "baseline_tree": "dcc6826a53ded515ac119e8e3b0c81c348c8fb75",
+  "original_frozen_records_changed": false,
+  "proof_acceptance": false,
+  "public_declaration_headers_changed": false,
+  "repair": "85db4e6542060c5cfec3c321610fc81a62bbf575",
+  "repair_tree": "575ce5f99cba0469b3ee820b6925c5b4485bf067",
+  "schema": "PR333_REPLAY_INTAKE_TRANSITION_V1",
+  "scientific_admission": false,
+  "transitions": [
+    {
+      "after_sha256": "05e1dee6472e0d3ab7badf6e6f0a0db553678dc72cd49ac436e26fe3826a2a1d",
+      "before_sha256": "d56d6c5bb1eb96369798ee85ce3b757c7a58246cb67ac23270c08ee68490e6fa",
+      "declaration_count": 6,
+      "declaration_headers_sha256": "ccc0b63ba9416746d21ddceeaf0ff0ba250712ae6e10e94af30d8391bcfe8222",
+      "frozen_blob": "4164410da6e216e12e3c76cfed191913bf1a8845",
+      "owner": "M49-ATTRIBUTED-PROVENANCE",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M49AttributedHandoff.lean",
+      "repaired_blob": "f1f8672625b236e9ca23c1e634448ced22bcbb6f",
+      "scope": "continuation-m49-attributed-handoff-source"
+    },
+    {
+      "after_sha256": "25099e67ed8e1d7531f8fa05b7810930e14b04f38f5f577121772a1c7ce16d29",
+      "before_sha256": "b5bc7ed7a368d953d311544b358709e0b48938527a5469595f347fabd271dfb3",
+      "declaration_count": 1,
+      "declaration_headers_sha256": "9a061617a790eaa75ce216e9175a87b23ec706ee98713900e848fb341002265d",
+      "frozen_blob": "536623f648154c33783a70d633b55134857df06d",
+      "owner": "M53-ACTUAL-COMPLETION",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean",
+      "repaired_blob": "c975aad44049683d6d24649c0f4a717e303ca15f",
+      "scope": "continuation-m53-actual-completion"
+    },
+    {
+      "after_sha256": "d04537e089c4dadd40f8cf3f34a6005d27be0d7e58b8102bf7538252ed068d86",
+      "before_sha256": "9465afc5df1424ba02466a079813b9bf7f2eb50edf2ef14f43c857c42a8ee9d9",
+      "declaration_count": 2,
+      "declaration_headers_sha256": "3353bfbd7543bff5c0804e9e84de16327dfb5da355c20bc64f1e518b04dcfc83",
+      "frozen_blob": "e11fd2de544c2d462b2035e43157aa1e7fea1220",
+      "owner": "M53-ACTUAL-COMPLETION",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53EmptyCompletion.lean",
+      "repaired_blob": "a0590b2b2541870cc14e299aebb9fa28bfa1371c",
+      "scope": "continuation-m53-actual-completion"
+    },
+    {
+      "after_sha256": "48237c63d0ff2fdb04dd12abaccb97e60955fa58172b016995048535655261b4",
+      "before_sha256": "9c67ffc05b0fc900e5a2f508b907293ddd979ff3f2fcff88458daf733b8b6747",
+      "declaration_count": 1,
+      "declaration_headers_sha256": "c025bd1a3365d78e061ffd4781db7e4800da6811bf09714476641f7d6fd1665f",
+      "frozen_blob": "6ce89bd4bcb61ce2a14391c4a24fed4ab41ae72a",
+      "owner": "M54-SHARP-PERIOD",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean",
+      "repaired_blob": "d408d249ff7eaf8a480e3051a31db38c5ffaa34f",
+      "scope": "continuation-m54-sharp-period"
+    }
+  ]
+}

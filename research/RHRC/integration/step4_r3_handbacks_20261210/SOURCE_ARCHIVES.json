@@ -1,0 +1,1025 @@
+{
+  "scope": "HISTORICAL_HAND_BACK_TEXT",
+  "proof_acceptance": false,
+  "archives": [
+    {
+      "name": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+      "sha256": "b9f91c0f22324dd2ce44ac4595725a9e94be79bdac45347e3f36ba9fd278a133",
+      "already_in_sealed_source": 33,
+      "preserved_math_and_verification_sources": 6
+    },
+    {
+      "name": "R3_S34plus_S_followup_evidence_2026-12-10.zip",
+      "sha256": "e6641e604605eaf7c864b49cf07d64ba231b6934b626d01e119f5492b3851ca0",
+      "already_in_sealed_source": 66,
+      "preserved_math_and_verification_sources": 5
+    },
+    {
+      "name": "R3_S34plus_followup_evidence_2026-12-10.zip",
+      "sha256": "5d800816206d472a963724bc675761259e961059ff82758a33cdf9af9e94f82c",
+      "already_in_sealed_source": 73,
+      "preserved_math_and_verification_sources": 10
+    },
+    {
+      "name": "R3_GWIN_evidence_2026-12-10.zip",
+      "sha256": "0c733a99dfa1ef39a11ff362aa8c38c14dc7930b2bb6b1a68fa526404b58fa5a",
+      "already_in_sealed_source": 43,
+      "preserved_math_and_verification_sources": 9
+    },
+    {
+      "name": "R3_S4_Followup_evidence_2026-12-10.zip",
+      "sha256": "575ecfd351dde466745375d50bfa7f547f7896a45fed600fded55a91a1422e17",
+      "already_in_sealed_source": 8,
+      "preserved_math_and_verification_sources": 7
+    },
+    {
+      "name": "R3_S4_evidence_2026-12-10.zip",
+      "sha256": "c2656760755d599a3de7f1a34028c1deb0e9de1bc0231d56afa466f529eb5d60",
+      "already_in_sealed_source": 9,
+      "preserved_math_and_verification_sources": 5
+    },
+    {
+      "name": "R3_S1-N2_evidence_2026-12-10.zip",
+      "sha256": "c4a3c1f23cdc982af7eb87ac562117f6bd14f48ed67851d7092ae5603102cdec",
+      "already_in_sealed_source": 63,
+      "preserved_math_and_verification_sources": 4
+    },
+    {
+      "name": "R3_S34plus_S_evidence_2026-12-10.zip",
+      "sha256": "60c942e5b85ebb34bc0d1083928e21ea57080d61c46f6751c41c1dd982386e14",
+      "already_in_sealed_source": 42,
+      "preserved_math_and_verification_sources": 3
+    },
+    {
+      "name": "R3_S3_evidence_2026-12-10.zip",
+      "sha256": "828601a4a696494d0b4cf112e6d7464184ef54e71c578a265170d209ed6a37a7",
+      "already_in_sealed_source": 29,
+      "preserved_math_and_verification_sources": 10
+    },
+    {
+      "name": "R3_S2_evidence_2026-12-10.zip",
+      "sha256": "fed6299e63d1994ac9e49107e730c90df6aacf11c207a8b0642d1f8df0c4c3a3",
+      "already_in_sealed_source": 31,
+      "preserved_math_and_verification_sources": 5
+    },
+    {
+      "name": "R3_S34plus_evidence_2026-12-10.zip",
+      "sha256": "8ada510fc2d3605cbc2630fd5adcda5db634506fc939915f561c601576aeaae0",
+      "already_in_sealed_source": 42,
+      "preserved_math_and_verification_sources": 8
+    },
+    {
+      "name": "R3_B051_B052_evidence_2026-12-10.zip",
+      "sha256": "c0d703f5d0dd5230c5cdadc5ed2cde8a1a80711596bab840c9d9a42a0c7feec4",
+      "already_in_sealed_source": 33,
+      "preserved_math_and_verification_sources": 3
+    },
+    {
+      "name": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+      "sha256": "e6e98a97b2c535eacdb16fd1dd8a4a8f32dac307e5c8b93d716a231292f995c5",
+      "already_in_sealed_source": 68,
+      "preserved_math_and_verification_sources": 7
+    }
+  ],
+  "source_files": [
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/R3_B051_B052_handback_2026-12-10.md",
+      "sha256": "b168bc363db743f03f0bf3099260f9fb41680e89999d9cf98f0a36965aa454af",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_evidence_2026-12-10.zip",
+          "member": "R3_B051_B052_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/INTERMEDIATE_DEPTH_DERIVATION.md",
+      "sha256": "c1e489615dc4f2956376b092f7d460288143681190e0d3bb76ebe1636a2c0d06",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_evidence_2026-12-10.zip",
+          "member": "derivations/INTERMEDIATE_DEPTH_DERIVATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/PHYSICAL_FILTRATION_DERIVATION.md",
+      "sha256": "f062f955fd04e69e5747a8ce527767433cdbbd9db5f96ec5dcaf8629c44d1ae8",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_evidence_2026-12-10.zip",
+          "member": "derivations/PHYSICAL_FILTRATION_DERIVATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/R3_B051_B052_followup_handback_2026-12-10.md",
+      "sha256": "2db9a1bec52953a8dd0112ef33f4b89fa577ec8d88ea144ad8afeb7d56f8cf13",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "R3_B051_B052_followup_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/evidence/feasibility/FEASIBILITY_AND_INTERFACES.md",
+      "sha256": "eb16919e7b25e4a256ac96c2b360b5b5865aac5bc4a13531adab17b855f9a5ec",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "followup/evidence/feasibility/FEASIBILITY_AND_INTERFACES.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/ACTUAL_MARKED_QUOTIENT_RESEARCH.md",
+      "sha256": "e2416986da00205e5b68079ed918586d130a79f0f814c0e5280ea5e1cf1fb688",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "followup/kernel-work/ACTUAL_MARKED_QUOTIENT_RESEARCH.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/global_candidate_review.md",
+      "sha256": "e90d2fd21d0c9ec9524423f8c3fdb5d687151aa4f8c2381ebbdf965148bbd6c2",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "followup/kernel-work/global_candidate_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/ACTUAL_LIFT_COORDINATE_DERIVATION.md",
+      "sha256": "9ce39ffcd384a6d5636ddbbf069c843612bba8d682994921b4964399c929204c",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "followup/lift-work/ACTUAL_LIFT_COORDINATE_DERIVATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/independent_depth_agent_review.md",
+      "sha256": "6d4c36f313a22e303c094c0c14b821cdbda01e13a7364c2043bca5e39d821a68",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "followup/lift-work/independent_depth_agent_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/delivery/R3_GWIN_handback_2026-12-10.md",
+      "sha256": "75c3f4bdf950feba7637f1fabe4ff79b9e11c7cb8e4a79dcd921cea2063f1efa",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "delivery/R3_GWIN_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/family003/FAMILY003_AUDIT.md",
+      "sha256": "0a3a2aa618d3f44b8a5f1166b3f696b31b6373ae87569b88c61b3eaf298ee44d",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/family003/FAMILY003_AUDIT.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/gamma/GAMMA_AUDIT.md",
+      "sha256": "0466872d2cbd0c9b3cbd84970371733b7ea19b4d6c3b371ad341749c279801ac",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/gamma/GAMMA_AUDIT.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/APVK_literature_and_formal_gap_audit.md",
+      "sha256": "f661a14185a30ababac3b9f9427fe8a5ddfe5ea89d148a22a56a9f1fbe400e71",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/literature/APVK_literature_and_formal_gap_audit.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/PrimePowerProgressions_independent_review.md",
+      "sha256": "486f362aa3f3609f2b07e507d04a57b30a741dac4bedb6d9b08c31876950d6bf",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/literature/PrimePowerProgressions_independent_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/final_review.md",
+      "sha256": "5a663e1d9c9a8926f9056f78d9f9900626de898cf4010f370d48f32ec96dda63",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/literature/final_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/INDEPENDENT_REVIEW.md",
+      "sha256": "7a595ba67d36858413927689d6670f7a327052d1c7a0e8335881aa1ae04d6fef",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_evidence_2026-12-10.zip",
+          "member": "analysis-arithmetic/INDEPENDENT_REVIEW.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/SATURATION_DERIVATION.md",
+      "sha256": "117613356d257dd64d2eae6f3879290c2e402cb03ced8adebbc4687113a19fef",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_evidence_2026-12-10.zip",
+          "member": "analysis-arithmetic/SATURATION_DERIVATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/delivery/R3_S1-N2_handback_2026-12-10.md",
+      "sha256": "53125359a5f0d6bd0f271bab03b772b56cf7a4b6c0e48861f39dc103bd776265",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_evidence_2026-12-10.zip",
+          "member": "delivery/R3_S1-N2_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/delivery/R3_S1-N2_selected_followup_handback_2026-12-10.md",
+      "sha256": "63965e0a638acc6c0189a55e758b571cee23d47509577802ca50d90d3753f50f",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+          "member": "delivery/R3_S1-N2_selected_followup_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/ANALYTIC_INTERFACE.md",
+      "sha256": "8156713054eb80d394b13c76bd98ec78bc89d9d2d0218c21c282f879186bcfca",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+          "member": "followup/analysis/ANALYTIC_INTERFACE.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/GRID_INTERFACE.md",
+      "sha256": "b9cf529f66805fd63a2c7c19b577308dd452e60a0c3291c10afcb4ebd20adc4a",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+          "member": "followup/analysis/GRID_INTERFACE.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/SELECTED_ARITHMETIC.md",
+      "sha256": "6d599d32de02df9387171bfcb20b2d8a8254206c8e8f931435aaa8cb77fd69ad",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+          "member": "followup/analysis/SELECTED_ARITHMETIC.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/VK_ENVELOPE_REVIEW.md",
+      "sha256": "499113e3c214bd552c5f37a4203b11833a1785d1768f57cc5dde21760ab11286",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+          "member": "followup/analysis/VK_ENVELOPE_REVIEW.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/qualification/selected_prime_power_static_review.md",
+      "sha256": "d95dec15df958d333b2308c427e681f6d9de60b1e4fb6680d36b4cb4747cf317",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_selected_followup_evidence_2026-12-10.zip",
+          "member": "followup/qualification/selected_prime_power_static_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/delivery/R3_S2_handback_2026-12-10.md",
+      "sha256": "9eb70f24647ce8b721f06004eba06149534503b170399a805c6a16fced611d23",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S2_evidence_2026-12-10.zip",
+          "member": "delivery/R3_S2_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/arithmetic/all_height_reduction.md",
+      "sha256": "42906e5829af3e4c355b6ba84a3f56bd6e6b01eeca068c3f048f7c0e827b2d61",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S2_evidence_2026-12-10.zip",
+          "member": "evidence/arithmetic/all_height_reduction.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/endpoint/boundary_budget_derivation.md",
+      "sha256": "58c7f8da1c8207b7e5e07429e2d20e38a5252e02fd48f63e1edddfe5f38d95cb",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S2_evidence_2026-12-10.zip",
+          "member": "evidence/endpoint/boundary_budget_derivation.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/verification/VERIFICATION_SUMMARY.md",
+      "sha256": "90bbe9c7fae74882447e3edc13193c8eb33c74f4a20d24f003de5036cc819f6c",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S2_evidence_2026-12-10.zip",
+          "member": "evidence/verification/VERIFICATION_SUMMARY.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/R3_S3_handback_2026-12-10.md",
+      "sha256": "71579ea45daea4c9343b9e21632ef25e56c5dc0723cecfbfab517cad66567da7",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "R3_S3_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/narrow_cones.md",
+      "sha256": "765791f21b0d7242a9520f0fef9ec97f31d2219fef01106bf19b3d543bf6f415",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-blocks/narrow_cones.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/new_rank_review.md",
+      "sha256": "a3dea22bdecaec7846fa06dccb2e35d2639acf08440f508489ddb6d8d25fbffc",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-blocks/new_rank_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/strong_blocks_audit.md",
+      "sha256": "44c853a0aa34cd01a1fd77b55b9c14d071f160ae6f651b45387241d1a614ed55",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-blocks/strong_blocks_audit.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/contract_terminal_audit.md",
+      "sha256": "5d4f3a4b4e931a2c79a5c3aa7aafb0567f16af7e317001373666a8bc3a3ae875",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-contracts/contract_terminal_audit.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/original_22_unit_disposition.md",
+      "sha256": "0f198b0a97338ee704a9e06778bb0446db328fdc0e5d1212f8f2b1cfe63f31b4",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-contracts/original_22_unit_disposition.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-rank/MathematicalHandback.md",
+      "sha256": "d6d804c3133f44677ca2ffe87177072b36791789f0ed05a81bb0f0a60f70e0de",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-rank/MathematicalHandback.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_RankProfileDerivation_2026-12-10.md",
+      "sha256": "5c30f6ed02f2252e0639eb49f7a8fbf8ac54d609fc0630a93b58fbaa491b9423",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "R3_S34plus_RankProfileDerivation_2026-12-10.md"
+        },
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "selection_math/RankProfileDerivation.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_handback_2026-12-10.md",
+      "sha256": "c52d60d79889d54e8dfe01f1531943aed4544aa04cec97573fc9c7510d116c0c",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "R3_S34plus_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/FINAL_SOURCE_REVIEW.md",
+      "sha256": "0b5740ec1567b480f97c4ae21b24d98fb823b5cfab5d00d532516061ed0d3afe",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "depth_cost/FINAL_SOURCE_REVIEW.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/depth_cost_note.md",
+      "sha256": "d5dd2ec04aa5847df6249d3ef886aeb16e09f50589ac610bd90f20fcb8c4114b",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "depth_cost/depth_cost_note.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/finite_validation/NOTES.md",
+      "sha256": "d63de1a875be201312429c9e4f21a23d033e5218af7d5aedfc95370542abcf2b",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "finite_validation/NOTES.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/handback_main.md",
+      "sha256": "0310e640d0e4257637741ab38562e7366a49322834e0d7ff367276eae07d7c0e",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "handback_main.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/qualification_audit/QUALIFICATION_HANDOFF.md",
+      "sha256": "823666e5769ba850b90d4a43227c9d03e82d58629a800549c13db6304a86370c",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "qualification_audit/QUALIFICATION_HANDOFF.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/delivery/R3_S34plus_S_handback_2026-12-10.md",
+      "sha256": "489269f7e156e0531067e3ba71ca5ea8bd53f0fba58d35a9562110b181434fb5",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_evidence_2026-12-10.zip",
+          "member": "delivery/R3_S34plus_S_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/MANUAL_REVIEW.md",
+      "sha256": "d196e6503db05abbb912250340f3a2efd47ea576e3c1758f2ff3d2e48fb7f395",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_evidence_2026-12-10.zip",
+          "member": "qualification/MANUAL_REVIEW.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/QUALIFICATION.md",
+      "sha256": "75a4085ad75bca3c829307c73e43ee8e5b9a01b33719ac17af7a6dceb1d38460",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_evidence_2026-12-10.zip",
+          "member": "qualification/QUALIFICATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/delivery/R3_S34plus_S_followup_handback_2026-12-10.md",
+      "sha256": "4882edd849f57eba46aa6a2849531c498a95f204de391c7fd85e8226607ae8fe",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_followup_evidence_2026-12-10.zip",
+          "member": "delivery/R3_S34plus_S_followup_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/balanced_review.md",
+      "sha256": "8b260fe94b45f9b857dcd155e6074d2b160e29222a27faacdc784b9d24067b8a",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_followup_evidence_2026-12-10.zip",
+          "member": "followup/review/balanced_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/driver_review.md",
+      "sha256": "a870541e96d7b106fb931abfec225de2952e761a22bfd0a9eeb3451ba46a3675",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_followup_evidence_2026-12-10.zip",
+          "member": "followup/review/driver_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/final_delivery_consistency.md",
+      "sha256": "642b64d7d38074a2842e2f10365899440ef8ea51c7e83966539b66cb051ccc3e",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_followup_evidence_2026-12-10.zip",
+          "member": "followup/review/final_delivery_consistency.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/population_review.md",
+      "sha256": "3fbc20688b91792398fb692e0a3d32ea8cb9c98181d446051b13ae1d751cf8c6",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_S_followup_evidence_2026-12-10.zip",
+          "member": "followup/review/population_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_handback_2026-12-10.md",
+      "sha256": "8264d6c0a75756ce03c2b6dbd4dae791d90b9c069201ec2556b3ad54fe95d06e",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "R3_S34plus_followup_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_mathematics_2026-12-10.md",
+      "sha256": "5a0d506e6a178077cbbd2b231dcfc1f7718adfec31169aff7e2943d56eda7626",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "R3_S34plus_followup_mathematics_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/ENDPOINT_MATH_AUDIT.md",
+      "sha256": "cbf3d01b6ac14c22e47fcb913209b413dc80c3ebef4e803afc23647e1f29fc36",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "audit/ENDPOINT_MATH_AUDIT.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SUPPLIER_CROSS_REVIEW.md",
+      "sha256": "ce50cbb60ca4718bd7c0c9909e7fabc5976ae3837743e7de4eb613c7fda99af0",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "audit/SUPPLIER_CROSS_REVIEW.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SelectedEndpointSupply_review.md",
+      "sha256": "1226cc963f39130c3ec87a906d62720899a21deb3b7658625ccb9f93c56b9052",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "audit/SelectedEndpointSupply_review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/filtration/SHORT_CORE_MULTIPLIER_FILTRATION.md",
+      "sha256": "8e2b80607e93332d81b305227f0425520f5f3d36bbd334e1a257b81e49837885",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "filtration/SHORT_CORE_MULTIPLIER_FILTRATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/historical/ORIGINAL_17_DISPOSITIONS.md",
+      "sha256": "6a83b3698f72dafecf9bd67c96a5c17a8c0d61fbef7415ab5406321d068bfcea",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "historical/ORIGINAL_17_DISPOSITIONS.md"
+        },
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "qualification_audit/ORIGINAL_17_DISPOSITIONS.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/quotient/ENDPOINT_AFFORDABILITY_DERIVATION.md",
+      "sha256": "a94a3222280a46c849342a2fd40b7608a615fbca66489940d8c440feda124ca8",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "quotient/ENDPOINT_AFFORDABILITY_DERIVATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/rank/ActualRestrictedRank.md",
+      "sha256": "342818b2458c8ba1aa02069cd32f311ad5f0b687f94be1a559daf3506e52e9e0",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "rank/ActualRestrictedRank.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/delivery/R3_S4_handback_2026-12-10.md",
+      "sha256": "74f6c8c6d063bf35f92d52d3ee59487249f2b1f0e81111f45aa049504c8fbd35",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_evidence_2026-12-10.zip",
+          "member": "delivery/R3_S4_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/independent-review.md",
+      "sha256": "427d583236dfa3e855f1ed913312653685d6a0171bfe79f2645b715bef1d38a7",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_evidence_2026-12-10.zip",
+          "member": "evidence/independent-review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/physical-analysis.md",
+      "sha256": "ae2581d74b8502e2824da70d70bf882af8f52b75be6cb603a8b451eda49ee13e",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_evidence_2026-12-10.zip",
+          "member": "evidence/physical-analysis.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/qualification/QUALIFICATION.md",
+      "sha256": "d49b10e120f38cdfcf18fa40356eb3439ae8b81cd7485ce989e795db98bdcc8d",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_evidence_2026-12-10.zip",
+          "member": "evidence/qualification/QUALIFICATION.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/scale-analysis.md",
+      "sha256": "808278c8889cb3a5389bab7c1922ac3ecd2a694c2f46e1cec55a404e961667a6",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_evidence_2026-12-10.zip",
+          "member": "evidence/scale-analysis.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/R3_S4_Followup_handback_2026-12-10.md",
+      "sha256": "21ce191fdb268a0dd20134e925501dad00a1644e1552ba8e267bf1d28f233fcf",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "R3_S4_Followup_handback_2026-12-10.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/independent-marked-cost-review.md",
+      "sha256": "e83f04b6a90034befcf5563c1fa63702c42e3b2f61fb7fe4e734eebe20bcf014",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "evidence/independent-marked-cost-review.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/physical-ramification-and-quotient.md",
+      "sha256": "10b1805a29ee07b6c56ec8d7d37c5b89d2af9887f51a535cce3732c6a8e218d6",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "evidence/physical-ramification-and-quotient.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/ramifying-periodic-saturation-analysis.md",
+      "sha256": "179a2367a7442b64a55a184890eb5f578dbe7308dbbc8309550c08e8e78de610",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "evidence/ramifying-periodic-saturation-analysis.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/sharper-marked-source-cost.md",
+      "sha256": "c6580bc8f13d074e860ed08d9ff2bc3f1c8c59d29d19b17f756c90e1047d81e2",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "evidence/sharper-marked-source-cost.md"
+        }
+      ]
+    },
+    {
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/whole-source-index-review.md",
+      "sha256": "34a5ec8284f4c90f3fbd4e1d561bbec802ccea83189ef62ba476dec7401ccbf4",
+      "scope": "HISTORICAL_MATHEMATICAL_NOTE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "evidence/whole-source-index-review.md"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/GwinProgressionExpected.lean",
+      "sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/literature/PrimePowerExpected.lean"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/ProposedMarkedCostExpected.lean",
+      "sha256": "b3d0eccca375166b758d60c0576a67f8c13fcaad40dd23dd3f98c0e2b9e1fc11",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S4_Followup_evidence_2026-12-10.zip",
+          "member": "evidence/proposed_marked_cost_statements.lean"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_B051_B052_followup/served_charge_diagnostic.py",
+      "sha256": "492db03833b8c9bf4180808bee52344ad04fd0c19c6ce475775716f493398847",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_B051_B052_followup_evidence_2026-12-10.zip",
+          "member": "followup/kernel-work/served_charge_diagnostic.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN/audit_local.py",
+      "sha256": "376001f5a07cfbff83dffac392c9b856b9091511596955d77d8887b8bcd46ce2",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/family003/audit_local.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_GWIN/dependency_header_census.py",
+      "sha256": "780d8aeb16c68bec3417dcf6d470d24b87f4b842925a4990c1f9ae57c3934e8b",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_GWIN_evidence_2026-12-10.zip",
+          "member": "evidence/family003/dependency_header_census.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S1-N2/build_baseline_inventory.py",
+      "sha256": "767a584a1481e4f5bce198bbc68cb79a7b075e115f1fe6c55256d006f5b4b6e8",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S1-N2_evidence_2026-12-10.zip",
+          "member": "analysis-arithmetic/build_baseline_inventory.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S2/exact_endpoint_controls.py",
+      "sha256": "ad9069f5f75b5a1aa6b0ea484f1db5c709f557833a189d2c04ca19a292ff72db",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S2_evidence_2026-12-10.zip",
+          "member": "evidence/endpoint/exact_endpoint_controls.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3/audit_existing_s3_policies.py",
+      "sha256": "3f76474a71a806c046d6ba0ba5794a4fab889eef6d6add078d7f2e9fa6e30df9",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-contracts/audit_existing_s3_policies.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3/build_contract_audit_artifacts.py",
+      "sha256": "3a543c19a1250ddaff866e1fda7b991a9401894020647f9185f0b65a4f1b4aac",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-contracts/build_contract_audit_artifacts.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S3/reconstruct_narrow_cones.py",
+      "sha256": "ee12d803fc72ad5d49af0a1dbe06cafec779b9c1288b5f2645f421969ddfbab5",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S3_evidence_2026-12-10.zip",
+          "member": "agent-blocks/reconstruct_narrow_cones.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/R3_S34plus/exact_selection_controls.py",
+      "sha256": "0b3bf2a9ff542d7e4c469e27418505c2405c543861a7a18f1ff9812547e30ac6",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_evidence_2026-12-10.zip",
+          "member": "finite_validation/exact_selection_controls.py"
+        }
+      ]
+    },
+    {
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/ShortCoreMultiplierExpected.lean",
+      "sha256": "c83204ae9d94786ad54198afbbc832f62bdbc14d03bdace9912837bd9fdb13d8",
+      "scope": "ARCHIVED_VERIFICATION_SOURCE",
+      "sources": [
+        {
+          "archive": "R3_S34plus_followup_evidence_2026-12-10.zip",
+          "member": "filtration/ShortCoreMultiplierExpected.lean"
+        }
+      ]
+    }
+  ],
+  "direct_authenticated_handbacks": [
+    {
+      "key": "S2",
+      "drive_id": "1JR04ncv_sPOgjvkM9IHv4YPcO7zvRhv9",
+      "name": "R3_S2_followup_handback_2026-12-10.md",
+      "sha256": "f8f98917316592265144416ebb1426501bccd81e73bc61274fedce8b072778cc",
+      "bytes": 66268,
+      "receipt_match": true,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/R3_S2_followup_handback_2026-12-10.md"
+    },
+    {
+      "key": "S3",
+      "drive_id": "153fdx9YjZTJo7Kz_xXbGNZQgQ_4Ls5Q-",
+      "name": "R3_S3_followup_handback_2026-12-10.md",
+      "sha256": "918341be0ae377629c1968345dc11810bc6f57bb2cdee6ba7e9cb8fc804db9ff",
+      "bytes": 28824,
+      "receipt_match": true,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/R3_S3_followup_handback_2026-12-10.md"
+    },
+    {
+      "key": "GWIN",
+      "drive_id": "1DgF_ylwOtMXYwD5H5Xk9TYigRXRyJcwd",
+      "name": "R3_GWIN_followup_handback_2026-12-10.md",
+      "sha256": "1082245dacbf1f969d84421a583c9a3699a704166beb6874ed9e6c77e19dc547",
+      "bytes": 21577,
+      "receipt_match": true,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/R3_GWIN_followup_handback_2026-12-10.md"
+    }
+  ]
+}

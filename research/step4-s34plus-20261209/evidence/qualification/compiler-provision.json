@@ -1,0 +1,10 @@
+{
+  "archive_size": 594481375,
+  "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "archive_verification": "sha256sum independently matched official GitHub release metadata before extraction",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "runtime_path": "/workspace/scratch/54030fea9fc8/qualification/runtime-minimal",
+  "installed": "binaries, shared libraries, .olean, .olean.private, .olean.server, .ir and .sig",
+  "excluded": "static libraries, sources, LLVM/clang toolchain, server index files",
+  "archive_removed_after_verified_runtime_smoke": true
+}

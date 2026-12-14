@@ -1,0 +1,501 @@
+{
+  "schema": "S5P_SUPPORT_AUDIT_2026_12_09_V1",
+  "authority": "REVIEW_ONLY_NO_PROOF_OR_ADMISSION_AUTHORITY",
+  "scope": "Mandatory support qualification. Independent supplier research remains HELD.",
+  "base": {
+    "repository": "HMarcusWH/zeta-23-lean",
+    "pr": 333,
+    "head": "35de178dbbca5700ec884f368ec7849075a296fe",
+    "tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+    "main": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+    "draft": true,
+    "merged": false
+  },
+  "current_readback_utc": "2026-12-09T14:51:00Z",
+  "contract_blob": "35e3a76164f898cb8fac8183827d52e953d46e92",
+  "candidates_blob": "b03f0b74e7a2903e7cf2f03b680c3244828e7fe7",
+  "paper_map_blob": "e3bdf133614e21017687dc3ea789dee40137ab09",
+  "compiler_epochs": {
+    "host": {
+      "lean": "4.33.0-rc2",
+      "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129"
+    },
+    "compact": {
+      "lean": "4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    }
+  },
+  "units": [
+    {
+      "unit_id": "S5.P01",
+      "role": "SUPPORT_PROOF",
+      "statement": "∀ fixed j≥1, K_j(s)≥0 and monotone nondecreasing on s≥0, by Volterra induction, K_j(0)=0.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.causal_green_nonneg_monotone",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.causal_green_nonneg_monotone",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/GreenPowers.lean",
+          "expected": "Step4PR333Expected.NativeMore.GreenMonotonicity",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P02",
+      "role": "SUPPORT_PROOF",
+      "statement": "For finite real a_1…a_N and real v_1≥…≥v_N≥0, prefixes S_i, Σ a_i v_i=S_Nv_N+Σ_{i<N}S_i(v_i−v_{i+1}), abs≤v_1 max|S_i| for N≥1; N=0 separate zero.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.finite_abel_prefix_max_bound",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.finite_abel_prefix_max_bound",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/SignedPrefix.lean",
+          "expected": "Step4PR333Expected.Generic.S5P02",
+          "epoch": "generic"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "G",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P03",
+      "role": "SUPPORT_PROOF",
+      "statement": "For actual R_{j,α,X} on t∈[U,T], m>M, A<mk≤e^t, 0<α<1, K=floor(X/(M+1)), L_k=max(M,A/k), b_k=B_k/√L_k with finite genuine signed local μ prefixes, |R(t)|≤K_j(w)Σ_{2≤k≤K}(log k)/√k b_k. No global Mertens prefix.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.long_mobius_prefix_bound",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.actual_long_mobius_prefix_bound",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/ActualCofactors.lean",
+          "expected": "Step4PR333Expected.PrefixActual.S5P03",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P04",
+      "role": "SUPPORT_PROOF",
+      "statement": "Actual Dlong_{j,α}≤w K_j(w)(Σ_{2≤k≤K}(log k)^2/k)^{1/2}√Q; fixed j,α prefactor subpower; empty k set zero. Sum Q, not average.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_quad",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_quad_and_subpower",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/PrefixPrice.lean",
+          "expected": "Step4PR333Expected.WindowRateSuccessor.S5P04",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P05",
+      "role": "SUPPORT_PROOF",
+      "statement": "Actual Dlong_{j,α}≤2w K_j(w) (log X)√K Bmax; K≤X^α T^{2(1−α)}, paid exponent α/2; no cancellation inferred.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_max",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.long_quotient_le_prefix_max",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/QuotientBounds.lean",
+          "expected": "Step4PR333Expected.PrefixActual.S5P05",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P06",
+      "role": "SUPPORT_PROOF",
+      "statement": "For fixed j≥1, 0<α<1 and M=floor(A^(1−α)), rederive Type I from full EM-j, E≤C_j(1+T)w A^(1/2−2jα); limsup log(1+E)/T≤max(0,1/2−2jα). Standard-cutoff S5.05g alone is insufficient for arbitrary α.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.typeI_cutoff_exponent_tradeoff",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.typeI_cutoff_exponent_tradeoff",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/PrefixTradeoff.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.ArbitraryTypeI",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P07",
+      "role": "SUPPORT_PROOF",
+      "statement": "If e=max(0,1/2−2jα)<a then a>0, E/D_j→0 and full long quotient rate a by strict slack. At e=a do not infer; e=a=0 standard cutoff uses separate subpower stability.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.long_rate_of_strictly_smaller_typeI_error",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.long_rate_of_strictly_smaller_typeI_error",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/StrictSlack.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.StrictSlack",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P08",
+      "role": "CONDITIONAL_PROOF",
+      "statement": "Fixed j,α and cofinal exponent bound b on Bmax imply a≤max(e,b+α/2). With one θ∈[0,1) and Bmax exponent≤θa for every fixed α∈(0,1) at fixed j, obtain a≤1/(2(1+4j(1−θ))). α chosen before horizon.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.displacement_le_of_prefix_cofinal_tradeoff",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.displacement_le_of_prefix_cofinal_tradeoff",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.MaxTradeoff",
+          "epoch": "native"
+        },
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.displacement_le_of_all_alpha_contraction",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.AllAlphaConfinement",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P09",
+      "role": "CONDITIONAL_PROOF",
+      "statement": "For a fixed j≥1, θ∈[0,1) and standard α=1/(4j), cofinal log(1+Q)/(2T)≤θa+ε for every ε>0 implies stock RH via full rate and paid subpower prefactor.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_cofinal_prefix_quad_contraction",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/CompleteClosure.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.QuadReceiver",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P10::max-unbounded-standard",
+      "role": "CONDITIONAL_PROOF",
+      "statement": "∃ fixed θ∈[0,1), unbounded set of fixed j≥1 such that at standard α=1/(4j) cofinal Bmax exponent≤θa for each j ⇒ RH, since a≤θa+1/(8j).",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_prefix_max",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_prefix_max",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.MaxStandardReceiver",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P10::max-unbounded-all-alpha",
+      "role": "CONDITIONAL_PROOF",
+      "statement": "∃ fixed θ∈[0,1), unbounded set of fixed j≥1 such that ∀fixed α∈(0,1), cofinal Bmax exponent≤θa ⇒ RH by optimized confinement.",
+      "mandatory": true,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_prefix_max_all_alpha",
+      "candidates": [
+        {
+          "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_prefix_max_all_alpha",
+          "file": "Zeta23/Step4Compression/Native/S5Prefix/MaxTradeoff.lean",
+          "expected": "Step4PR333Expected.TypeIComplete.MaxAllAlphaReceiver",
+          "epoch": "native"
+        }
+      ],
+      "status": "HISTORICAL_STOCK_ONLY_CURRENT_HEAD_QUALIFICATION_PENDING",
+      "historical_stock": "N",
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P11::quad-fixed",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "statement": "Actual ∃ fixed j≥1, θ∈[0,1), for α=1/(4j) ∀ε>0∀B∃X≥max(B,X0), log(1+Q)/(2T)≤θa+ε.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.independent_signed_prefix_supplier",
+      "candidates": [],
+      "status": "HELD_OPEN_PROP_DEFINITION_ONLY",
+      "historical_stock": null,
+      "target_definition": "Zeta23.Step4Compression.Native.S5Prefix.independent_signed_prefix_supplier_target",
+      "target_definition_file": "Zeta23/Step4Compression/Native/S5Prefix/Targets.lean"
+    },
+    {
+      "unit_id": "S5.P11::max-unbounded-standard",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "statement": "Actual ∃θ∈[0,1), ∀J∃ fixed j≥max(1,J), standard α, ∀ε>0∀B∃X≥max(B,X0), log(1+Bmax)/T≤θa+ε. One common θ before all j.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.independent_signed_prefix_supplier_max_standard",
+      "candidates": [],
+      "status": "HELD_OPEN_PROP_DEFINITION_ONLY",
+      "historical_stock": null,
+      "target_definition": "Zeta23.Step4Compression.Native.S5Prefix.independent_signed_prefix_supplier_max_standard_target",
+      "target_definition_file": "Zeta23/Step4Compression/Native/S5Prefix/Targets.lean"
+    },
+    {
+      "unit_id": "S5.P11::max-unbounded-all-alpha",
+      "role": "OPEN_SUPPLIER_TARGET",
+      "statement": "Actual ∃θ∈[0,1), ∀J∃ fixed j≥max(1,J), ∀ fixed α∈(0,1), ∀ε>0∀B∃X≥max(B,X0), log(1+Bmax)/T≤θa+ε. θ and j before observation horizon.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.independent_signed_prefix_supplier_max_all_alpha",
+      "candidates": [],
+      "status": "HELD_OPEN_PROP_DEFINITION_ONLY",
+      "historical_stock": null,
+      "target_definition": "Zeta23.Step4Compression.Native.S5Prefix.independent_signed_prefix_supplier_max_all_alpha_target",
+      "target_definition_file": "Zeta23/Step4Compression/Native/S5Prefix/Targets.lean"
+    },
+    {
+      "unit_id": "S5.P12",
+      "role": "OPEN_SOURCE_JOIN_TARGET",
+      "statement": "Optional complete actual Paper XXIX source transfer: exact signed label/cutoff/prefix/weight mapping, all removed partner terms and quantified residual, bound the selected actual Q/Bmax or direct long field; no generic rough-population claim.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.paper29_to_actual_prefix_transfer",
+      "candidates": [],
+      "status": "OPTIONAL_OPEN_SOURCE_AND_TARGET_ABSENT",
+      "historical_stock": null,
+      "target_definition": "Zeta23.Step4Compression.Native.S5Prefix.paper29_to_actual_prefix_transfer_target",
+      "target_definition_file": "Zeta23/Step4Compression/Native/S5Prefix/Targets.lean"
+    },
+    {
+      "unit_id": "S5.P13::quad-fixed",
+      "role": "TERMINAL_CANDIDATE",
+      "statement": "Stock RH from exact qualified quad-fixed supplier and P09.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.riemannHypothesis_native_prefix_compression",
+      "candidates": [],
+      "status": "BLOCKED",
+      "historical_stock": null,
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P13::max-unbounded-standard",
+      "role": "TERMINAL_CANDIDATE",
+      "statement": "Stock RH from exact qualified standard max supplier and matching P10.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.riemannHypothesis_native_prefix_compression_max_standard",
+      "candidates": [],
+      "status": "BLOCKED",
+      "historical_stock": null,
+      "target_definition": null,
+      "target_definition_file": null
+    },
+    {
+      "unit_id": "S5.P13::max-unbounded-all-alpha",
+      "role": "TERMINAL_CANDIDATE",
+      "statement": "Stock RH from exact qualified all-alpha max supplier and matching P10.",
+      "mandatory": false,
+      "planned_root": "Zeta23.Step4Compression.Native.S5Prefix.riemannHypothesis_native_prefix_compression_max_all_alpha",
+      "candidates": [],
+      "status": "BLOCKED",
+      "historical_stock": null,
+      "target_definition": null,
+      "target_definition_file": null
+    }
+  ],
+  "historical_stock": {
+    "N": {
+      "head": "14d2110269f8391ea99685a623546a272b369e75",
+      "tree": "f7fb5c5e70d60e44e99ba1d657e54efd4deb1463",
+      "run": 48301199732,
+      "job": 148296419193,
+      "attempt": 1,
+      "artifact": 16291459519,
+      "root_checks": 70,
+      "definitions": 5,
+      "s5p_contract_roots": 11,
+      "s5p_units": 10,
+      "archive_sha256": "7eb1d330228dd5b88604fc34c2401e34b0da3aae191e47117e0cc5c7341608e0",
+      "receipt_sha256": "31017779bc4d952255ecf82f466c5314dd828f890b93007b1953fcf8e8977804",
+      "proof_authority": false
+    },
+    "G": {
+      "head": "5693c16ff87df54bee6cdd3814c19a12ba559b0d",
+      "tree": "d3f5940cac1686aabd341edc25fc4d3d91850c57",
+      "run": 48136915887,
+      "job": 147736901176,
+      "attempt": 1,
+      "artifact": 16211408194,
+      "root_checks": 42,
+      "s5p_units": 1,
+      "archive_sha256": "49cccc1abe48763448783e7285b13826afd85407f2ef49d69e8f9fcae7a79db3",
+      "proof_authority": false
+    }
+  },
+  "source_joins": {
+    "scope": [
+      "S5.00a",
+      "S5.00b"
+    ],
+    "head": "14d2110269f8391ea99685a623546a272b369e75",
+    "run": 48301199732,
+    "job": 148296419211,
+    "attempt": 1,
+    "artifact": 16292831447,
+    "archive_sha256": "debc9d9eb330240ef5546f603ef20222e3ec99b8ee931ae0ca4e0a63254ab2d4",
+    "receipt_sha256": "ddbba51bcb133f14e75ad1dc9e88659835aad1bd5da11d497cb50a9973ca8b28",
+    "graph_sha256": "446c4e7365f66e1a37aa8de3f68c6d87a55b5d6f6296f65506c56297ce22541c",
+    "independently_recounted": {
+      "union_declarations": 58395,
+      "type_references": 738330,
+      "value_references": 1328206,
+      "structural_references": 6110,
+      "instance_references": 671431,
+      "root_reachable": [
+        58295,
+        16172
+      ],
+      "unresolved": 0,
+      "unapproved_axioms": 0,
+      "attributed_arithmetic_origins": 0
+    },
+    "lean4lean": {
+      "pin": "5518bf83860bab48e8d53f1f447cdd6c50c30c3f",
+      "tree": "f6dc8afe8c916c03f89fe94a4ae7150da28f9e37",
+      "replayed_declarations": [
+        56936,
+        15454
+      ]
+    },
+    "limitations": [
+      "Candidate SourceIdentity.olean absent from archive; its reported object hash not independently recomputed.",
+      "Provisional replay; not independent qualification or current-head acceptance.",
+      "Not the dependency closure of downstream S5.P receivers."
+    ],
+    "proof_authority": false,
+    "archive_validator_negative_controls": {
+      "unapproved_axiom": "REJECTED",
+      "attributed_origin": "REJECTED",
+      "unresolved_edge": "REJECTED"
+    }
+  },
+  "current_ci": {
+    "source": {
+      "run": 48322792001,
+      "job": 148369593866,
+      "status": "PASS_SOURCE_SCOPE_ONLY",
+      "archive_sha256": "c0cc774c6e9521e79284e10a71571c7800d29a63270b2e9f4f282baca1a9ffb4",
+      "receipt_sha256": "aaa62af2caafff4176b821265d02e252215ad55d2b99d80c33391deb7397dd7a",
+      "classified_paths": 8017,
+      "normal_tests": 17,
+      "optimized_tests": 17,
+      "proof_acceptance": false
+    },
+    "full_contract": {
+      "run": 48322795036,
+      "source_job": 148369646044,
+      "status": "QUEUED",
+      "current_native_receipts": 0
+    },
+    "paper_native_prefix": {
+      "run": 48322794842,
+      "job": 148369606196,
+      "status": "QUEUED",
+      "readback_utc": "2026-12-09T14:46:00Z"
+    }
+  },
+  "local_checks": {
+    "assembly_normal": {
+      "tests": 6,
+      "result": "PASS",
+      "seconds": 7.825
+    },
+    "assembly_optimized": {
+      "result": "UNCONFIRMED_LOG_NOT_REINSPECTED_AFTER_OUTAGE"
+    },
+    "replay_policy_normal": {
+      "checks": 429,
+      "result": "PASS",
+      "stock_lean_checks": 0
+    },
+    "replay_policy_optimized": {
+      "checks": 429,
+      "result": "PASS",
+      "stock_lean_checks": 0
+    },
+    "finite_abel": {
+      "cases": 78321,
+      "result": "PASS",
+      "execution": "Independent exact-integer V8 transcription; not the original Python runner or Lean"
+    },
+    "scalar_budgets": {
+      "cases": 19683,
+      "result": "PASS",
+      "execution": "Independent exact-integer V8 transcription; finite regression only"
+    },
+    "nonmonotone_weight_negative": {
+      "a": [
+        1,
+        -1
+      ],
+      "weights": [
+        0,
+        1
+      ],
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    "new_stock_lean_checks": 0
+  },
+  "supplemental_candidate": {
+    "roots": [
+      "Zeta23.Step4Compression.Native.S5Prefix.prefixQuad_le_card_mul_prefixMaxAll_sq",
+      "Zeta23.Step4Compression.Native.S5Prefix.prefixQuad_le_card_mul_mertens_bound_sq",
+      "Zeta23.Step4Compression.Native.S5Prefix.prefixQuad_eq_zero_of_cofactorCutoff_le_one"
+    ],
+    "status": "UNCOMPILED",
+    "expected_types": "Independently authored and expanded from the frozen definitions; uncompiled.",
+    "proof_dependency_graph": null,
+    "alternate_kernel": null,
+    "admission": false
+  },
+  "runtime": {
+    "result": "EXECUTOR_OFFLINE_BEFORE_COMPILER_EXTRACTION_OR_EXECUTION",
+    "archive": {
+      "release": "leanprover/lean4:v4.33.0-rc2",
+      "bytes": 574905502,
+      "sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+      "official_release_digest_matched": true
+    },
+    "unknown": "Cause of executor disconnect not established.",
+    "unavailable_artifacts": "Detailed local raw audit files were written before outage; export/upload could not access the offline executor. This JSON reconstructs the audit summary from inspected results, not the original raw logs."
+  },
+  "claims": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER": "OPEN",
+    "S5P": "HELD"
+  }
+}

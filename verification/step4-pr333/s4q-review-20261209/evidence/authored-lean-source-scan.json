@@ -1,0 +1,45 @@
+{
+  "scope": "comment-aware source scan; core receipt supplies actual axiom and closure checks only for its two roots",
+  "files": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientData.lean",
+      "blob": "d18f14f93b4cbc35df767428d08f2b11cd4a665b",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "verification/step4-pr333/expected/CommonPrefixQuotientExpected.lean",
+      "blob": "3f83d8c14f0041434e5b29a9efc6034c554bd599",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/CommonPrefixQuotientReceipt.lean",
+      "blob": "552f47318f0ca0973562081c4cf482c25ebc79c2",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S4Q/TraceCommonPrefixQuotientReceipt.lean",
+      "blob": "b5dc5a11ff7a96c45b51a59c40befde4deb116c4",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ExplicitClearing.lean",
+      "blob": "c25d1b17544a9de6de117145eb999ba6a8521c18",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ActualInvariants.lean",
+      "blob": "b7a4027e04f6371dcfbd36799e4e96f1b45273ec",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M55ClearingArithmetic.lean",
+      "blob": "249e93938c9c04c7777fad23e0958d32100beb77",
+      "forbidden_placeholder_tokens": []
+    },
+    {
+      "path": "verification/step4-pr333/expected/M55ClearingArithmeticExpected.lean",
+      "blob": "4b8c3cade4b388e44e5fea71bd96d1d994ddc963",
+      "forbidden_placeholder_tokens": []
+    }
+  ]
+}

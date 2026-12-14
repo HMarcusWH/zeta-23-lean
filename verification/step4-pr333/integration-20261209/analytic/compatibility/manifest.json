@@ -1,0 +1,62 @@
+{
+  "schema": "STEP4_ANALYTIC_STAGE_COMPATIBILITY_V2",
+  "status": "SOURCE_IMPLEMENTED_UNCOMPILED",
+  "authority": "PROOF_BODY_COMPATIBILITY_ONLY_REQUIRES_COMPILER_REPLAY",
+  "source_repository": "HMarcusWH/zeta-23-lean",
+  "source_commit": "1d006ebb5b67cb77b8402fa98f6c69c94fccebab",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_sources_changed": false,
+  "original_source_lock_changed": false,
+  "proof_acceptance": false,
+  "rows": [
+    {
+      "path": "Zeta23/ThmE/CountByIntegralChi.lean",
+      "before_git_blob": "924cc5c863b9429d18c53faf2ddb99bf66010592",
+      "after_git_blob": "89f83e0de1709632b549775a3f67406629475327",
+      "before_sha256": "b385ea789543a5e9e88d6676a7f732ead433c08b0f70b989b041b5c3a40d2e8f",
+      "after_sha256": "ce6f0601095584cfae6f734305435346af5ddc296a6595276a713126562636f4",
+      "public_theorem_headers_unchanged": 18,
+      "replacements": [
+        {
+          "before": "  unfold completedLSym\n  rw [logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))",
+          "after": "  unfold completedLSym\n  change logDeriv ((fun s : ℂ => (q : ℂ) ^ (s / 2)) * completedLFunction χ) s = _\n  rw [logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))"
+        },
+        {
+          "before": "  rw [e1, logDeriv_mul (f := fun z => (q : ℂ) ^ (z / 2) * gammaFactor χ z) (g := χ.LFunction) s",
+          "after": "  rw [e1]\n  change logDeriv ((fun z : ℂ => (q : ℂ) ^ (z / 2) * gammaFactor χ z) * χ.LFunction) s = _\n  rw [logDeriv_mul (f := fun z => (q : ℂ) ^ (z / 2) * gammaFactor χ z) (g := χ.LFunction) s"
+        }
+      ]
+    },
+    {
+      "path": "Zeta23/ThmE/GammaSideChi.lean",
+      "before_git_blob": "07b64e0a553cf16d7498fb2ec52901ec7537d4ab",
+      "after_git_blob": "ad269b868eabb42ac3f8d42c79358b85cb92992d",
+      "before_sha256": "c94f43c09f47893bf9ba6afb5e668c8482d6878c1a2189ba12582a393c5dca8e",
+      "after_sha256": "9734d833481ef09fe4b825eb0674416c4cc9b6cfc8f34d05664b0144b06dcf33",
+      "public_theorem_headers_unchanged": 7,
+      "replacements": [
+        {
+          "before": "  rw [e, logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))",
+          "after": "  rw [e]\n  change logDeriv ((fun s : ℂ => (q : ℂ) ^ (s / 2)) * (fun s : ℂ => Complex.Gammaℝ (s + κ))) s = _\n  rw [logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))"
+        }
+      ]
+    }
+  ],
+  "patches": {
+    "CountByIntegralChi.patch": "11079f7de2e193263818782a5a16b5fe7f7dbb8531355a3bd37ae202444281c7",
+    "GammaSideChi.patch": "a6753a3d0778d3614c6f0a86856da77d2cf85c51a28916a4eb3b7262c22ca6fd"
+  },
+  "evidence": {
+    "CountByIntegralChi": "PR333 issuecomment-7556049506, weighted job 148094515609: logDeriv_mul fails against pointwise lambdas at the two sites. The explicit change exposes the definitionally equal Pi product; no statement/pin changes.",
+    "GammaSideChi": {
+      "head": "99868b101f229caae4bf362667a40818163ebdc4",
+      "run": 48708715345,
+      "attempt": 1,
+      "job": 149726341303,
+      "artifact": 16494259823,
+      "artifact_sha256": "5c494f7cf6d5f2d68aca22efa42f90da74497afb9423d2b4ea468bf5ebc9d766",
+      "diagnostic": "GammaSideChi.lean:99:9. Rewrite logDeriv_mul after exposing the pointwise product. Preserve the two nonzero and two differentiability witnesses."
+    }
+  }
+}

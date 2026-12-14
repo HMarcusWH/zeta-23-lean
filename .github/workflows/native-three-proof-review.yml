@@ -63,7 +63,12 @@ jobs:
       fail-fast: false
       matrix:
         route: [windows, displacement]
-        phase: [common, independent, alternate]
+        phase: [independent, alternate]
+        include:
+          # ExpectedTypes imports both adapters. Build that union once, then
+          # produce separate route audits, kernel logs and phase receipts.
+          - route: both
+            phase: common
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -78,8 +83,13 @@ jobs:
           head: ${{ github.sha }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: native-${{ matrix.route }}-source-${{ github.run_id }}-${{ github.run_attempt }}
+          name: native-${{ matrix.route == 'both' && 'windows' || matrix.route }}-source-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/source-lock
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: matrix.route == 'both'
+        with:
+          name: native-displacement-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-lock-displacement
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           lake-package-directory: ${{ runner.temp }}/native_epoch
@@ -102,14 +112,21 @@ jobs:
           ROUTE: ${{ matrix.route }}
           PHASE: ${{ matrix.phase }}
           NATIVE_THREE_PROOF_LOCKED_RECEIPT: ${{ runner.temp }}/source-lock/frontier-source.json
+          NATIVE_THREE_PROOF_DISPLACEMENT_RECEIPT: ${{ runner.temp }}/source-lock-displacement/frontier-source.json
         run: >
           bash verification/native-three-proof/run.sh --route "$ROUTE" --phase "$PHASE"
           --stage "$RUNNER_TEMP/native_epoch" --out "$RUNNER_TEMP/result" --head "$GITHUB_SHA"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-${{ matrix.route }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: native-${{ matrix.route == 'both' && 'windows' || matrix.route }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && matrix.route == 'both'
+        with:
+          name: native-displacement-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result-displacement/
           if-no-files-found: error
 
   aggregate:

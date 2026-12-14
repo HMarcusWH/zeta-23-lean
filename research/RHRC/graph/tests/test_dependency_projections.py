@@ -153,6 +153,27 @@ class DependencyProjectionTests(unittest.TestCase):
             views._set_relation({"x"}, {"y"}), "INCOMPARABLE"
         )
 
+    def test_projection_cache_isolated_by_receipt_projection_and_binding(self):
+        rows = self.receipt()
+        root = rows[0]["declaration"]
+        rows[0]["dependencies"].append(dep("external", type_=True))
+        rows[1]["dependencies"].extend([dep(root, value=True), dep("external", value=True)])
+        rows.append({**row("external", "DEFINITION", []), "repository_scope": "EXTERNAL"})
+        index = views.ProjectionIndex(rows)
+        got = index.entry(root, "ANY")
+        self.assertEqual(got["direct_external_boundaries"], ["external"])
+        self.assertEqual(got["transitive_external_boundaries"], ["external"])
+        self.assertNotIn(root, got["minimum_local_depth"])
+        self.assertEqual(got["minimum_local_depth"]["Zeta23.Test.defBody"], 2)
+        got["minimum_local_depth"].clear()
+        got["transitive_local_dependencies"].clear()
+        got["claim_id"] = "foreign"
+        again = index.entry(root, "ANY")
+        self.assertEqual(again["minimum_local_depth"]["Zeta23.Test.defBody"], 2)
+        self.assertNotIn("claim_id", again)
+        self.assertNotIn("Zeta23.Test.defBody", index.entry(root, "TYPE_ONLY")["transitive_local_dependencies"])
+        self.assertEqual(views.ProjectionIndex(self.receipt()).entry(root, "ANY")["direct_external_boundaries"], [])
+
     def test_unknown_projection_fails_closed(self) -> None:
         with self.assertRaises(ValueError):
             views.dependency_projection_closure_entry(

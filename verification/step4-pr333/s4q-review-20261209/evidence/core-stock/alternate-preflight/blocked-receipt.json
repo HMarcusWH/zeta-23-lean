@@ -1,0 +1,21 @@
+{
+  "schema": "S4Q_CORE_ALTERNATE_PREFLIGHT_V1",
+  "source_commit": "c8b7a08c8320fda12c91a262bd2f1590dd147f8e",
+  "checker_preflight": "verification/opica-native-terminal/checker-preflight.sh",
+  "original_preflight_modified": false,
+  "exit_code": 1,
+  "user_namespace_probe_passed": true,
+  "bubblewrap_probe_passed": false,
+  "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+  "stock_type_axiom_closure_result": "PASS for two Init arithmetic roots, separately recorded",
+  "alternate_kernel_acceptance": false,
+  "reason": "Required sandbox preflight failed before proof export and alternate kernels",
+  "sandbox_disabled_or_bypassed": false,
+  "logs": {
+    "bwrap-probe.log": "31c2cb0dffdeb9049fa2269e24af62df15e4161d4f752a648faf9630259725fe",
+    "userns-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checker-environment.json": "ef08d59f9f83708bc417cdee695ceccde59358203e10863ea5460689e8e0deee",
+    "checker-tools.sha256": "f72fd57dca515ffe006993ead8f4ba4dd97d66bfce3d963270b97cafe1877d1a",
+    "checker-runner.log": "3d225372b6798cdf08e6e45f1b3f3ec85a7fee6c69cb63d833eb474cfbe2364e"
+  }
+}

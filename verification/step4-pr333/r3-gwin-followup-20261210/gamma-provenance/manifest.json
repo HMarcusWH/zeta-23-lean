@@ -1,0 +1,601 @@
+{
+  "authority": {
+    "central_adoption_required": true,
+    "central_guard_bypassed": false,
+    "central_qualifier_modified": false,
+    "independent_supplier_admitted": false,
+    "original_freezes_preserved": true,
+    "proof_acceptance": false
+  },
+  "baseline_commit": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "candidate_sources": [
+    {
+      "baseline": {
+        "git_blob": "79d76af3b79aae4f65046b4aa0c4af99aac76265",
+        "sha256": "517b4de1ccd6acece6ec2185befbe08609bb6e80610abd2b80ac48dcfe2b80fa",
+        "size": 1824
+      },
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/GammaMoments.lean",
+      "source_snapshot": {
+        "git_blob": "79d76af3b79aae4f65046b4aa0c4af99aac76265",
+        "sha256": "517b4de1ccd6acece6ec2185befbe08609bb6e80610abd2b80ac48dcfe2b80fa",
+        "size": 1824
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "35a28e1e3763f3c88186be5ae551ca714571daf1",
+        "sha256": "8407b970556ab2f3270c33039611c35a9ab7489e564f5e8e621a6fe2795058f1",
+        "size": 13842
+      },
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/GammaWindow.lean",
+      "source_snapshot": {
+        "git_blob": "35a28e1e3763f3c88186be5ae551ca714571daf1",
+        "sha256": "8407b970556ab2f3270c33039611c35a9ab7489e564f5e8e621a6fe2795058f1",
+        "size": 13842
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "27ba46176ddb74955e69c5840f11728005f61a4e",
+        "sha256": "17b34f70866604666fd551c671cae83f37a2d0570f844ae6b1d1fa19a435c8a7",
+        "size": 10706
+      },
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/OriginalGammaTails.lean",
+      "source_snapshot": {
+        "git_blob": "27ba46176ddb74955e69c5840f11728005f61a4e",
+        "sha256": "17b34f70866604666fd551c671cae83f37a2d0570f844ae6b1d1fa19a435c8a7",
+        "size": 10706
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "47e269bfe229f0d02d05aa95ae54d48637b41f65",
+        "sha256": "bf4ae799b2b04b8b2cf01e9bc39ca56d58c07d7d910e41b904830b280e04b209",
+        "size": 770
+      },
+      "path": "Zeta23/Step4Compression/Analytic/GWIN/SecondScale.lean",
+      "source_snapshot": {
+        "git_blob": "47e269bfe229f0d02d05aa95ae54d48637b41f65",
+        "sha256": "bf4ae799b2b04b8b2cf01e9bc39ca56d58c07d7d910e41b904830b280e04b209",
+        "size": 770
+      }
+    }
+  ],
+  "commits": {
+    "3a868b8e27a159247391a1b691eb5886a42310fa": {
+      "commit_sha256": "2fb95b08c8734ecc5f0097c37e2d0ab4386d18b21bcb39f6f8b165181d818592",
+      "parents": [
+        "3efa78c131847d0a5f661ab7a457fd5403ea852a"
+      ],
+      "tree": "6f6b6f88dac32c42ecff6ded10669001bf316b71",
+      "tree_sha256": "18f6369d0e1c1106b0cf226c8739623537a33fc2e7124bafbb1472d46c71471a"
+    },
+    "44c46750b966b45f00895cab61e7c2067bea3ea6": {
+      "commit_sha256": "dc72b3e16c3415dce76a28ad86983f673b4a1bab72fccda312dcafd995a2b60e",
+      "parents": [
+        "ab19dcd4bebf238823543cac9012c1d4b1a2c310"
+      ],
+      "tree": "4615fbdb420ac3f9382317a472875c7520be6428",
+      "tree_sha256": "ef2688fbb425a54ee3af3a74628e8fbb5df3c90339e298b4fc02638b5a76d9d7"
+    },
+    "45a67d38b20449dd2662a8bb7ba41c91a128189d": {
+      "commit_sha256": "75ad65208a52b42919fb8fc4d046446f1fc4281f3605127eee3206300439f001",
+      "parents": [
+        "4fa279c2528295453acebd9cd2d15ad47737c4c1"
+      ],
+      "tree": "111ea2cc05945ecc7de589c8dbe654bd4a53fcbd",
+      "tree_sha256": "9c32fe69acd25ed9cf74ac9ed7c4b02eafc608f6d8abd9dad052791d53e8389e"
+    },
+    "46e3063f8931354e04540e227074ed683371cc70": {
+      "commit_sha256": "b3aa8a5490a1064b3e03de68147cd9f95e4042ffb12a8c795c4c28ce4f132e0c",
+      "parents": [
+        "748bccd98c44d38f6afa3c22d978c975e46348c0"
+      ],
+      "tree": "27cc6342703cd9d62584816eb6f48d487d84e97c",
+      "tree_sha256": "dcfc713806f2070704eb096b907de6c8c79bbf70345e4413d6775e29f7830dfa"
+    },
+    "6b2e219f8984022e64e4c7126b36cc64a80ae158": {
+      "commit_sha256": "5227cf10c712989faf1083fd797617c4e8aa48708d59526b0435a86a64fc7a21",
+      "parents": [
+        "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4"
+      ],
+      "tree": "ebacb3d24d94520ea7ab2dbf36be6cce0886433b",
+      "tree_sha256": "28549d44d7adb06b3720fa2fee3c38e563dbb74dd3e0281b0263fbb5ab6d1cb3"
+    },
+    "748bccd98c44d38f6afa3c22d978c975e46348c0": {
+      "commit_sha256": "3afb5a50551bddc6e6cafe9c0ebd22739ed7f82d97fc52adabb1cfae6ac451dc",
+      "parents": [
+        "2dc5c0d76a3ea7f1828705cd67d0e1adca53f583"
+      ],
+      "tree": "3420925329b570e1d6b1d085b414302944993363",
+      "tree_sha256": "83c2fbd2be36195b9c270776f31eed98d6631545ce65ec9317c8610db829d261"
+    },
+    "95054745f3f510d528bde777fab0f15ddb7103bc": {
+      "commit_sha256": "b58ae0f3e96c54d288b05071a7fbc5b15266a57f7270e6020ff6bf2652fc78c2",
+      "parents": [
+        "82c516d17d5cb4c5f27787761d86d1ab9b8d7c35"
+      ],
+      "tree": "44e6764aed1714e6679ba40aa0c998f19e922715",
+      "tree_sha256": "e8ba7dfea59761461a52b94beb38006bb01c2ee042f05765b77675feb940da0b"
+    },
+    "9f62bf89b4e86adcdfea155c2322859bed000bdd": {
+      "commit_sha256": "f1b7bca0d710ffee778f1fb808c0eb1d07687fa60a1a7b2e52ffb0c016254928",
+      "parents": [
+        "3d57f323224c48385b47b13e04cab3b2bfb59f83",
+        "ed92c054ef5539ad295c9a8cedc36c82bb5a877e",
+        "b3ecadd1e20fe65a4b166869eae2575611ef01a9",
+        "2103ea9f22b455a2950ddaef22398a0066af734f",
+        "74d3b799f15f339cff337794e9a50b1a0dbc80e0",
+        "ff60096024524d4025421bf0d8e4e92deddb4214",
+        "b18b3f36621c408fad0c6c5c50f64047c75487a2",
+        "88cd1ebbf061e88ed5ac568dc982dc118b705fe4",
+        "f0139079794441e5a5df73794e0dde5a50ae238b",
+        "4e630d40a2e04853333edddf08c04ae3e0e036f3"
+      ],
+      "tree": "5065d9c3573765299fa37fc03ae72edc8f6b9a4d",
+      "tree_sha256": "59410184647f72261256010c7019e1dcfa2398fb466faa1b4c1726893329c6a6"
+    },
+    "ad5f5905baec10993596b390f4c39ce026fbd488": {
+      "commit_sha256": "f27a44cbb20e511d081d7c381d85a28970e142152754dcb19283b535ab486685",
+      "parents": [
+        "44c46750b966b45f00895cab61e7c2067bea3ea6"
+      ],
+      "tree": "51f6d75c46e3c8082e54a72f2940a99c1de6f76a",
+      "tree_sha256": "22f876a6c4ae81dabcbc5adb4bcd9694990423190860bbebd9fc598b2d8b9fd7"
+    },
+    "bbbeea9001d8cf784c70e217fa9afd24cc41951f": {
+      "commit_sha256": "a40fb506df1197fef889150d39a62c8c7c16b8b76b3411eb2bb1f210ad7aa218",
+      "parents": [
+        "a082df05895f90baa7bb86e3c11224c440075811"
+      ],
+      "tree": "0507abf0b0a729501184137fbffb73eeb339fa56",
+      "tree_sha256": "5eec48f432d450ae023846998e02e02a05eb45998406f13d1473a1a068b4de58"
+    },
+    "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4": {
+      "commit_sha256": "d02a8adecd93f46e49d3822ee6dd5ced3a8eb5eaea104b087b3364cf6ea4bb7d",
+      "parents": [
+        "cafe3833cd670207a21ba31a3e3c68a085c76b00"
+      ],
+      "tree": "a28881c3023cbac4d6359c73e0858d0d57e6ea60",
+      "tree_sha256": "9bb68e9dfa8ff2c3367253cb97a7c65ce28abbc48f065dfe226e780fac804a48"
+    },
+    "c3102a679e95b86591791a583947d233afebeaec": {
+      "commit_sha256": "e5e406029ecb7d177db5c2cc65f11a14eb8bb1649ff10b1b8f0cb786e85c8abc",
+      "parents": [
+        "1bc42b9e64be37b5e8ed96e6d734817ba94621c8"
+      ],
+      "tree": "0f4520131be02358444826cfaa0213f0481c3a98",
+      "tree_sha256": "1c62aaef918cd845189b57c5d41287f11e4430722da7835f906ac6be847448dc"
+    }
+  },
+  "compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "fixture_count": 5,
+  "fixtures": [
+    {
+      "current": {
+        "git_blob": "e734402c1d91a78a59154b7e8b0c5ef22ad2b414",
+        "sha256": "7c6bc84470c3a39e725418db769579e936c4f73c99c21694b6f1a8466a3e907a",
+        "size": 2257
+      },
+      "expected_path_history": [
+        "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+        "46e3063f8931354e04540e227074ed683371cc70"
+      ],
+      "module": "Step4PR333Expected.WeightedExpected",
+      "original": {
+        "git_blob": "9403843394759933cd49683640ab81617c259c76",
+        "sha256": "4f8dfb0f478fdb1e8e0fadf414485c04eed3289a63513f106c19e7314188cba8",
+        "size": 2239
+      },
+      "original_freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+      "original_snapshot": "snapshots/original/WeightedExpected.lean.txt",
+      "path": "verification/step4-pr333/expected/WeightedExpected.lean",
+      "repairs": [
+        {
+          "operations": [
+            {
+              "after": "open Zeta23Arithmetic.Principal Zeta23.CCM\n",
+              "before": "open Zeta23Arithmetic.Principal\n",
+              "count": 1,
+              "kind": "replace_exact"
+            }
+          ],
+          "operations_sha256": "de7af4d0296a7b92d3540c3609ce9570de1c8ad92300826943c596efb168f046",
+          "postimage": {
+            "git_blob": "7bf40584cd4db67853a922b79cac23ab2a1a1e5e",
+            "sha256": "df1dfe73af395ba61b8e2419d14521bc8bd32dc5525ab08c3d50fa6cd5b9b849",
+            "size": 2250
+          },
+          "preimage": {
+            "git_blob": "9403843394759933cd49683640ab81617c259c76",
+            "sha256": "4f8dfb0f478fdb1e8e0fadf414485c04eed3289a63513f106c19e7314188cba8",
+            "size": 2239
+          },
+          "published_commit": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+          "published_parent": "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4",
+          "published_snapshot": "snapshots/published/6b2e219f8984022e64e4c7126b36cc64a80ae158/WeightedExpected.lean.txt"
+        },
+        {
+          "operations": [
+            {
+              "after": "    1 / 2 < β → β < 1 → ρ ∈ Zeta23.zetaZeroConfig.carrier → β < ρ.re →\n",
+              "before": "    1 / 2 < β → β < 1 → ρ ∈ zetaZeroConfig.carrier → β < ρ.re →\n",
+              "count": 1,
+              "kind": "replace_exact"
+            }
+          ],
+          "operations_sha256": "add63af3dfae162a830cd34dd9172df47914651433deee8f40ef01e82271c715",
+          "postimage": {
+            "git_blob": "e734402c1d91a78a59154b7e8b0c5ef22ad2b414",
+            "sha256": "7c6bc84470c3a39e725418db769579e936c4f73c99c21694b6f1a8466a3e907a",
+            "size": 2257
+          },
+          "preimage": {
+            "git_blob": "7bf40584cd4db67853a922b79cac23ab2a1a1e5e",
+            "sha256": "df1dfe73af395ba61b8e2419d14521bc8bd32dc5525ab08c3d50fa6cd5b9b849",
+            "size": 2250
+          },
+          "published_commit": "46e3063f8931354e04540e227074ed683371cc70",
+          "published_parent": "748bccd98c44d38f6afa3c22d978c975e46348c0",
+          "published_snapshot": "snapshots/published/46e3063f8931354e04540e227074ed683371cc70/WeightedExpected.lean.txt"
+        }
+      ]
+    },
+    {
+      "current": {
+        "git_blob": "8f975804b0d865efaa3098cc6db5d9ed3e7538b6",
+        "sha256": "f21a0b43394f147ce9a14eefad09d134782c5361749b10d5c190c3dd0fc12763",
+        "size": 1260
+      },
+      "expected_path_history": [],
+      "module": "Step4PR333Expected.AdditionalWeightedExpected",
+      "original": {
+        "git_blob": "8f975804b0d865efaa3098cc6db5d9ed3e7538b6",
+        "sha256": "f21a0b43394f147ce9a14eefad09d134782c5361749b10d5c190c3dd0fc12763",
+        "size": 1260
+      },
+      "original_freeze": "3a868b8e27a159247391a1b691eb5886a42310fa",
+      "original_snapshot": "snapshots/original/AdditionalWeightedExpected.lean.txt",
+      "path": "verification/step4-pr333/expected/AdditionalWeightedExpected.lean",
+      "repairs": []
+    },
+    {
+      "current": {
+        "git_blob": "79d73cab66d5a5f34c3f4d8d7c5da3a50a8bb12c",
+        "sha256": "b9696f3854e33236df27aeed8cefd2dcbb9a8e8bd9cf00bf6ce544be15f2a3dc",
+        "size": 1189
+      },
+      "expected_path_history": [
+        "6b2e219f8984022e64e4c7126b36cc64a80ae158"
+      ],
+      "module": "Step4PR333Expected.GammaSuccessorExpected",
+      "original": {
+        "git_blob": "6ada124de4f8f16c372fa16c7c52cdd7ae3fa591",
+        "sha256": "28bd4a1c2428d3dfd52aaf30bbb65f8d5b7612bc82843f832d5a7dac683185ac",
+        "size": 1177
+      },
+      "original_freeze": "c3102a679e95b86591791a583947d233afebeaec",
+      "original_snapshot": "snapshots/original/GammaSuccessorExpected.lean.txt",
+      "path": "verification/step4-pr333/expected/GammaSuccessorExpected.lean",
+      "repairs": [
+        {
+          "operations": [
+            {
+              "after": "    IntegrableOn (fun v=>v^k*exp (-3*v)*E v) (Ioi 0) ∧\n",
+              "before": "    IntegrableOn (fun v=>v^k*exp(-3*v)*E v) (Ioi 0) ∧\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    |∫ v in Ioi 0, v^k*exp (-3*v)*E v|≤(k.factorial:ℝ)*t/R^k\n",
+              "before": "    |∫ v in Ioi 0, v^k*exp(-3*v)*E v|≤(k.factorial:ℝ)*t/R^k\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    |∫ v in Ioi 0, v^k*exp (-3*v)*(E v-X*E' v)| /\n",
+              "before": "    |∫ v in Ioi 0, v^k*exp(-3*v)*(E v-X*E' v)| /\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    6*exp (2*t)*(3/R)^k≤ exp (-t)/4 ∧\n",
+              "before": "    6*exp(2*t)*(3/R)^k≤exp(-t)/4 ∧\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    exp (7*t)*(1/2:ℝ)^(k+1)≤ exp (-t)/8 ∧\n",
+              "before": "    exp(7*t)*(1/2:ℝ)^(k+1)≤exp(-t)/8 ∧\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    exp (3*t-t^2)*3^(k+1)≤ exp (-t)/8\n",
+              "before": "    exp(3*t-t^2)*3^(k+1)≤exp(-t)/8\n",
+              "count": 1,
+              "kind": "replace_exact"
+            }
+          ],
+          "operations_sha256": "809913e47c7f7a81d42a02d1f3ffcc52698897c635f7438488890ccc8d763e1a",
+          "postimage": {
+            "git_blob": "79d73cab66d5a5f34c3f4d8d7c5da3a50a8bb12c",
+            "sha256": "b9696f3854e33236df27aeed8cefd2dcbb9a8e8bd9cf00bf6ce544be15f2a3dc",
+            "size": 1189
+          },
+          "preimage": {
+            "git_blob": "6ada124de4f8f16c372fa16c7c52cdd7ae3fa591",
+            "sha256": "28bd4a1c2428d3dfd52aaf30bbb65f8d5b7612bc82843f832d5a7dac683185ac",
+            "size": 1177
+          },
+          "published_commit": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+          "published_parent": "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4",
+          "published_snapshot": "snapshots/published/6b2e219f8984022e64e4c7126b36cc64a80ae158/GammaSuccessorExpected.lean.txt"
+        }
+      ]
+    },
+    {
+      "current": {
+        "git_blob": "44165bfc7081831e41dfa419f6c16939034a2597",
+        "sha256": "1649ad482db81ecec2c3840d314e873e5e0a01607bcd88f9a5aee3465f9a0b7a",
+        "size": 987
+      },
+      "expected_path_history": [
+        "6b2e219f8984022e64e4c7126b36cc64a80ae158"
+      ],
+      "module": "Step4PR333Expected.GammaOriginalExpected",
+      "original": {
+        "git_blob": "c3a4c74d3a3e850a403eeb3261959876cced1fc3",
+        "sha256": "79989ca5438d978a8d984d4dcfade246dfdb104573945add30ad623ce30a1220",
+        "size": 967
+      },
+      "original_freeze": "45a67d38b20449dd2662a8bb7ba41c91a128189d",
+      "original_snapshot": "snapshots/original/GammaOriginalExpected.lean.txt",
+      "path": "verification/step4-pr333/expected/GammaOriginalExpected.lean",
+      "repairs": [
+        {
+          "operations": [
+            {
+              "after": "    let k := Nat.ceil (t^2/9)\n",
+              "before": "    let k := Nat.ceil(t^2/9)\n",
+              "count": 2,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    (exp (2*t)+1)*t^(k+1)/Z≤ exp (-t)/8 ∧\n",
+              "before": "    (exp(2*t)+1)*t^(k+1)/Z≤exp(-t)/8 ∧\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    ∀ H : ℝ→ℝ, Measurable H → (∀ v≥0,|H v|≤ exp (2*t+v)) →\n",
+              "before": "    ∀ H : ℝ→ℝ, Measurable H → (∀ v≥0,|H v|≤exp(2*t+v)) →\n",
+              "count": 2,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "      (∫ v in Ioo 0 t,max 0 (exp (-t)-H v)*(v^k*exp (-3*v)))/Z ≤\n",
+              "before": "      (∫ v in Ioo 0 t,max 0 (exp(-t)-H v)*(v^k*exp(-3*v)))/Z ≤\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "        (exp (2*t)+1)*t^(k+1)/Z\n",
+              "before": "        (exp(2*t)+1)*t^(k+1)/Z\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "    (exp (2*t)+1)*exp (-t^2)*3^(k+1)≤ exp (-t)/8 ∧\n",
+              "before": "    (exp(2*t)+1)*exp(-t^2)*3^(k+1)≤exp(-t)/8 ∧\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "      (∫ v in Ioi (t^2),max 0 (exp (-t)-H v)*(v^k*exp (-3*v)))/Z ≤\n",
+              "before": "      (∫ v in Ioi (t^2),max 0 (exp(-t)-H v)*(v^k*exp(-3*v)))/Z ≤\n",
+              "count": 1,
+              "kind": "replace_exact"
+            },
+            {
+              "after": "        (exp (2*t)+1)*exp (-t^2)*3^(k+1)\n",
+              "before": "        (exp(2*t)+1)*exp(-t^2)*3^(k+1)\n",
+              "count": 1,
+              "kind": "replace_exact"
+            }
+          ],
+          "operations_sha256": "34ea0227c39165d35b4b85170310c11a63e0e5cbd9072287bf59036ad2890d54",
+          "postimage": {
+            "git_blob": "44165bfc7081831e41dfa419f6c16939034a2597",
+            "sha256": "1649ad482db81ecec2c3840d314e873e5e0a01607bcd88f9a5aee3465f9a0b7a",
+            "size": 987
+          },
+          "preimage": {
+            "git_blob": "c3a4c74d3a3e850a403eeb3261959876cced1fc3",
+            "sha256": "79989ca5438d978a8d984d4dcfade246dfdb104573945add30ad623ce30a1220",
+            "size": 967
+          },
+          "published_commit": "6b2e219f8984022e64e4c7126b36cc64a80ae158",
+          "published_parent": "bc8d5226f006d2db2c2e05a22e48249dd59b2ba4",
+          "published_snapshot": "snapshots/published/6b2e219f8984022e64e4c7126b36cc64a80ae158/GammaOriginalExpected.lean.txt"
+        }
+      ]
+    },
+    {
+      "current": {
+        "git_blob": "b0fb0603c4dbc803f74b70a0e0f0a3ee349935b8",
+        "sha256": "e01bf5286716f86d0738ff3b9c3e08871910253e7b0a3360fafbb90ea0fd854a",
+        "size": 1316
+      },
+      "expected_path_history": [
+        "ad5f5905baec10993596b390f4c39ce026fbd488"
+      ],
+      "module": "Step4PR333Expected.RebaseExpected",
+      "original": {
+        "git_blob": "d9bc40a769ca1585dee70c76db52e2efa3f4f3a5",
+        "sha256": "550ef28caac87f8a4659ce13eb56ce199b938eeb7f464d2085b1e8aaf508d272",
+        "size": 1297
+      },
+      "original_freeze": "bbbeea9001d8cf784c70e217fa9afd24cc41951f",
+      "original_snapshot": "snapshots/original/RebaseExpected.lean.txt",
+      "path": "verification/step4-pr333/expected/RebaseExpected.lean",
+      "repairs": [
+        {
+          "operations": [
+            {
+              "after": "open Real Set Filter Parameters\nopen scoped Finset\n",
+              "before": "open Real Set Filter Parameters\n",
+              "count": 1,
+              "kind": "replace_exact"
+            }
+          ],
+          "operations_sha256": "75c37728bc7696c44f907cbe5e56cc0f410bb1002d84fbc407dcd93928d2748d",
+          "postimage": {
+            "git_blob": "b0fb0603c4dbc803f74b70a0e0f0a3ee349935b8",
+            "sha256": "e01bf5286716f86d0738ff3b9c3e08871910253e7b0a3360fafbb90ea0fd854a",
+            "size": 1316
+          },
+          "preimage": {
+            "git_blob": "d9bc40a769ca1585dee70c76db52e2efa3f4f3a5",
+            "sha256": "550ef28caac87f8a4659ce13eb56ce199b938eeb7f464d2085b1e8aaf508d272",
+            "size": 1297
+          },
+          "published_commit": "ad5f5905baec10993596b390f4c39ce026fbd488",
+          "published_parent": "44c46750b966b45f00895cab61e7c2067bea3ea6",
+          "published_snapshot": "snapshots/published/ad5f5905baec10993596b390f4c39ce026fbd488/RebaseExpected.lean.txt"
+        }
+      ]
+    }
+  ],
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_contract_units": 186,
+  "policy_inputs": [
+    {
+      "baseline": {
+        "git_blob": "84d8ffbd1b71c028eeb6ac6489db1aa03019b592",
+        "sha256": "204b212b93e94aae72023b7a6482932099e2b931b0ca17854cc1b1701cd20c07",
+        "size": 31405
+      },
+      "path": "verification/step4-pr333/integration-20261209/analytic/qualify.py",
+      "source_snapshot": {
+        "git_blob": "84d8ffbd1b71c028eeb6ac6489db1aa03019b592",
+        "sha256": "204b212b93e94aae72023b7a6482932099e2b931b0ca17854cc1b1701cd20c07",
+        "size": 31405
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "cef0778b174eedc12dd40d409136dce22279e873",
+        "sha256": "c6e1114053d7e1a7c072f5bafb122e70eeabd6c183494190fc9199aac901bf1b",
+        "size": 26711
+      },
+      "path": "verification/step4-pr333/integration-20261209/analytic/scopes.json",
+      "source_snapshot": {
+        "git_blob": "cef0778b174eedc12dd40d409136dce22279e873",
+        "sha256": "c6e1114053d7e1a7c072f5bafb122e70eeabd6c183494190fc9199aac901bf1b",
+        "size": 26711
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+        "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0",
+        "size": 8240
+      },
+      "path": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+      "source_snapshot": {
+        "git_blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+        "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0",
+        "size": 8240
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "b03f0b74e7a2903e7cf2f03b680c3244828e7fe7",
+        "sha256": "c6921ad05922e3aa7c9b7450429cb8e9b08b91569668ac04b1fb3cca8ef5df21",
+        "size": 129451
+      },
+      "path": "verification/step4-pr333/CANDIDATES.json",
+      "source_snapshot": {
+        "git_blob": "b03f0b74e7a2903e7cf2f03b680c3244828e7fe7",
+        "sha256": "c6921ad05922e3aa7c9b7450429cb8e9b08b91569668ac04b1fb3cca8ef5df21",
+        "size": 129451
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "35e3a76164f898cb8fac8183827d52e953d46e92",
+        "sha256": "de4523e53260b15d93b1e213d2db4da7348ab364eb5e87f4388109afe68f807c",
+        "size": 200971
+      },
+      "path": "verification/step4-pr333/CONTRACTS.json",
+      "source_snapshot": {
+        "git_blob": "35e3a76164f898cb8fac8183827d52e953d46e92",
+        "sha256": "de4523e53260b15d93b1e213d2db4da7348ab364eb5e87f4388109afe68f807c",
+        "size": 200971
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+        "sha256": "4802670c60f391b130556931676ef1a9ef0fb2ac07bc0106ed9c1191b2903f70",
+        "size": 7475
+      },
+      "path": "verification/step4-pr333/SOURCE_LOCK.json",
+      "source_snapshot": {
+        "git_blob": "4dd46eab47582acaa2e739cb2dee13020d9f5a81",
+        "sha256": "4802670c60f391b130556931676ef1a9ef0fb2ac07bc0106ed9c1191b2903f70",
+        "size": 7475
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "8a2f8f6275bfdbb44b08c55fef9ac9bfc7f682a9",
+        "sha256": "0a57993cd591d02dcb1c3179779495677febc1e977402d8db22498ac2fa9b608",
+        "size": 284670
+      },
+      "path": "verification/step4-pr333/integration-20261209/UNIT_ROUTES.json",
+      "source_snapshot": {
+        "git_blob": "8a2f8f6275bfdbb44b08c55fef9ac9bfc7f682a9",
+        "sha256": "0a57993cd591d02dcb1c3179779495677febc1e977402d8db22498ac2fa9b608",
+        "size": 284670
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "15b12dfb7297ef5a631fa1e3065c06024e5f557f",
+        "sha256": "55a70b649275c552e8b12c84b1f5c279c4a4694766452ea62042f8b0612347e6",
+        "size": 15848
+      },
+      "path": "verification/step4-pr333/qualify_shared.py",
+      "source_snapshot": {
+        "git_blob": "15b12dfb7297ef5a631fa1e3065c06024e5f557f",
+        "sha256": "55a70b649275c552e8b12c84b1f5c279c4a4694766452ea62042f8b0612347e6",
+        "size": 15848
+      }
+    },
+    {
+      "baseline": {
+        "git_blob": "b64ded2ba1b3d9295cef33c1347ba12256b1f3e5",
+        "sha256": "d7a775691fba87456e392f0af8e1864cb93036f786f081df0d43207436adf9dd",
+        "size": 5053
+      },
+      "path": "verification/step4-pr333/m36_policy.py",
+      "source_snapshot": {
+        "git_blob": "b64ded2ba1b3d9295cef33c1347ba12256b1f3e5",
+        "sha256": "d7a775691fba87456e392f0af8e1864cb93036f786f081df0d43207436adf9dd",
+        "size": 5053
+      }
+    }
+  ],
+  "qualifier_path": "verification/step4-pr333/integration-20261209/analytic/qualify.py",
+  "repair_transition_count": 5,
+  "repaired_fixture_count": 4,
+  "repository": "HMarcusWH/zeta-23-lean",
+  "schema": "R3_GWIN_FIXTURE_SUCCESSOR_PROPOSAL_MANIFEST_V1",
+  "scope_registry_path": "verification/step4-pr333/integration-20261209/analytic/scopes.json",
+  "source_snapshot_commit": "95054745f3f510d528bde777fab0f15ddb7103bc",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "target_scope": "gwin-original"
+}

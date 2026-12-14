@@ -1,0 +1,1796 @@
+{
+  "arithmetic_qualified": false,
+  "axiom_roots": [
+    "Zeta23.Step4Compression.Common.exists_independent_integral_span",
+    "Zeta23.Step4Compression.Common.integral_span_clearing_matrix",
+    "Zeta23.Step4Compression.Common.exists_nonintegral_pivot_matrix",
+    "Zeta23.Step4Compression.Common.exists_irredundant_integral_span_mod",
+    "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix",
+    "Zeta23.Step4Compression.Common.integral_span_recombination_matrix",
+    "Zeta23.Step4Compression.Common.exists_quotient_pivot_recombination_matrix",
+    "Zeta23.Step4Compression.Common.norm_map_pow_eq_exp_price",
+    "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_price",
+    "Zeta23.Step4Compression.Common.integral_span_clearing_matrix_pow_price",
+    "Zeta23.Step4Compression.Common.exists_quotient_pivot_matrix_pow_price",
+    "Zeta23.Step4Compression.Common.integral_span_recombination_matrix_price"
+  ],
+  "baseline": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "cache_roots": [
+    "Mathlib.Algebra.Module.Submodule.RestrictScalars",
+    "Mathlib.Analysis.Normed.Field.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.LinearAlgebra.Dimension.Finite",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.StdBasis"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "/workspace/scratch/8d91f3fe3c43/zeta-23-lean/verification/s4-m48-generic/controls.mjs"
+      ],
+      "exit_code": 0,
+      "label": "finite-controls",
+      "log": "finite-controls.log",
+      "log_sha256": "69d4e7b4241d9fd16552a08bf13545e8a055abdc7309d007a3708a22c1f62f47"
+    },
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "lean-version",
+      "log": "lean-version.log",
+      "log_sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    },
+    {
+      "argv": [
+        "lean",
+        "--print-prefix"
+      ],
+      "exit_code": 0,
+      "label": "lean-prefix",
+      "log": "lean-prefix.log",
+      "log_sha256": "1d33d2067d1d2995130b1b3638111c2d6577054bb4e4666af7aa3a6880b90f46"
+    },
+    {
+      "argv": [
+        "lake",
+        "exe",
+        "cache",
+        "get",
+        "Mathlib.Algebra.Module.Submodule.RestrictScalars",
+        "Mathlib.Analysis.Normed.Field.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.LinearAlgebra.StdBasis"
+      ],
+      "exit_code": 0,
+      "label": "mathlib-cache",
+      "log": "mathlib-cache.log",
+      "log_sha256": "2f13d61f7538a22404e963ba078722f45fc10ad5abf2e2dc32bf0b80b78a5842"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+        "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+        "Zeta23.Step4Compression.Common.PivotDeterminantPrice",
+        "GenericSupportChecks"
+      ],
+      "exit_code": 1,
+      "label": "stock-build",
+      "log": "stock-build.log",
+      "log_sha256": "9656b7a44838b6c7bad7ce51dd7e5d3f58b77011b78e11f567a9923cd3a9c6fc"
+    }
+  ],
+  "compiler_binaries": {
+    "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6"
+  },
+  "dependency_pins": {
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+  },
+  "error": "RuntimeError: stock-build failed",
+  "finite_controls": {
+    "actual_arithmetic_supplier_proved": false,
+    "actual_multifold_twist_tested": false,
+    "cases": [
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "8",
+            "0"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "determinant": "8",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          1
+        ],
+        "log_price": "3 * log 2",
+        "name": "independent rows equal modulo integral target",
+        "prime": "2",
+        "rows": [
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "1"
+          ]
+        ],
+        "separate_uniform_price_exponent": 6,
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "8",
+            "0"
+          ],
+          [
+            "-2",
+            "2"
+          ]
+        ],
+        "determinant": "16",
+        "determinant_exponent": 4,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "4 * log 2",
+        "name": "irredundant pivots need non-diagonal clearing",
+        "prime": "2",
+        "rows": [
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "1/2"
+          ]
+        ],
+        "separate_pivot_power_price_exponent": 6,
+        "smith_profile": {
+          "cost": 4,
+          "elementary_clearances": [
+            3,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "8",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "8",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          6
+        ],
+        "log_price": "3 * log 2",
+        "name": "seven repeated rows",
+        "prime": "2",
+        "raw_diagonal_price_exponent": 21,
+        "rows": [
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "0"
+          ],
+          [
+            "1/8",
+            "0"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3
+          ],
+          "rank": 1
+        }
+      },
+      {
+        "cleared_rows": [],
+        "clearing_matrix": [],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 2",
+        "name": "empty family",
+        "prime": "2",
+        "rows": [],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [],
+          "rank": 0
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 2",
+        "name": "integral family",
+        "prime": "2",
+        "rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [
+            0,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "16",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "determinant": "32",
+        "determinant_exponent": 5,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "5 * log 2",
+        "name": "distinct elementary exponents",
+        "prime": "2",
+        "rank_times_max_exponent": 8,
+        "rows": [
+          [
+            "1/16",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 5,
+          "elementary_clearances": [
+            4,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "input_index_exponent": 0,
+        "input_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "name": "nonintegral physical map negative control",
+        "output_index_exponent": 4,
+        "output_rows": [
+          [
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ],
+        "physical_map": "p^(-2) * identity(2)",
+        "prime": "2"
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "27",
+            "0"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "determinant": "27",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          1
+        ],
+        "log_price": "3 * log 3",
+        "name": "independent rows equal modulo integral target",
+        "prime": "3",
+        "rows": [
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "1"
+          ]
+        ],
+        "separate_uniform_price_exponent": 6,
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "27",
+            "0"
+          ],
+          [
+            "-3",
+            "3"
+          ]
+        ],
+        "determinant": "81",
+        "determinant_exponent": 4,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "4 * log 3",
+        "name": "irredundant pivots need non-diagonal clearing",
+        "prime": "3",
+        "rows": [
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "1/3"
+          ]
+        ],
+        "separate_pivot_power_price_exponent": 6,
+        "smith_profile": {
+          "cost": 4,
+          "elementary_clearances": [
+            3,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "27",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "27",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          6
+        ],
+        "log_price": "3 * log 3",
+        "name": "seven repeated rows",
+        "prime": "3",
+        "raw_diagonal_price_exponent": 21,
+        "rows": [
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "0"
+          ],
+          [
+            "1/27",
+            "0"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3
+          ],
+          "rank": 1
+        }
+      },
+      {
+        "cleared_rows": [],
+        "clearing_matrix": [],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 3",
+        "name": "empty family",
+        "prime": "3",
+        "rows": [],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [],
+          "rank": 0
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 3",
+        "name": "integral family",
+        "prime": "3",
+        "rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [
+            0,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "81",
+            "0"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "determinant": "243",
+        "determinant_exponent": 5,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "5 * log 3",
+        "name": "distinct elementary exponents",
+        "prime": "3",
+        "rank_times_max_exponent": 8,
+        "rows": [
+          [
+            "1/81",
+            "0"
+          ],
+          [
+            "0",
+            "1/3"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 5,
+          "elementary_clearances": [
+            4,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "input_index_exponent": 0,
+        "input_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "name": "nonintegral physical map negative control",
+        "output_index_exponent": 4,
+        "output_rows": [
+          [
+            "1/9",
+            "0"
+          ],
+          [
+            "0",
+            "1/9"
+          ]
+        ],
+        "physical_map": "p^(-2) * identity(2)",
+        "prime": "3"
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "125",
+            "0"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "determinant": "125",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          1
+        ],
+        "log_price": "3 * log 5",
+        "name": "independent rows equal modulo integral target",
+        "prime": "5",
+        "rows": [
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "1"
+          ]
+        ],
+        "separate_uniform_price_exponent": 6,
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "125",
+            "0"
+          ],
+          [
+            "-5",
+            "5"
+          ]
+        ],
+        "determinant": "625",
+        "determinant_exponent": 4,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "4 * log 5",
+        "name": "irredundant pivots need non-diagonal clearing",
+        "prime": "5",
+        "rows": [
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "1/5"
+          ]
+        ],
+        "separate_pivot_power_price_exponent": 6,
+        "smith_profile": {
+          "cost": 4,
+          "elementary_clearances": [
+            3,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "125",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "125",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          6
+        ],
+        "log_price": "3 * log 5",
+        "name": "seven repeated rows",
+        "prime": "5",
+        "raw_diagonal_price_exponent": 21,
+        "rows": [
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "0"
+          ],
+          [
+            "1/125",
+            "0"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3
+          ],
+          "rank": 1
+        }
+      },
+      {
+        "cleared_rows": [],
+        "clearing_matrix": [],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 5",
+        "name": "empty family",
+        "prime": "5",
+        "rows": [],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [],
+          "rank": 0
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 5",
+        "name": "integral family",
+        "prime": "5",
+        "rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [
+            0,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "625",
+            "0"
+          ],
+          [
+            "0",
+            "5"
+          ]
+        ],
+        "determinant": "3125",
+        "determinant_exponent": 5,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "5 * log 5",
+        "name": "distinct elementary exponents",
+        "prime": "5",
+        "rank_times_max_exponent": 8,
+        "rows": [
+          [
+            "1/625",
+            "0"
+          ],
+          [
+            "0",
+            "1/5"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 5,
+          "elementary_clearances": [
+            4,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "input_index_exponent": 0,
+        "input_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "name": "nonintegral physical map negative control",
+        "output_index_exponent": 4,
+        "output_rows": [
+          [
+            "1/25",
+            "0"
+          ],
+          [
+            "0",
+            "1/25"
+          ]
+        ],
+        "physical_map": "p^(-2) * identity(2)",
+        "prime": "5"
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "343",
+            "0"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        "determinant": "343",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          1
+        ],
+        "log_price": "3 * log 7",
+        "name": "independent rows equal modulo integral target",
+        "prime": "7",
+        "rows": [
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "1"
+          ]
+        ],
+        "separate_uniform_price_exponent": 6,
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "343",
+            "0"
+          ],
+          [
+            "-7",
+            "7"
+          ]
+        ],
+        "determinant": "2401",
+        "determinant_exponent": 4,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "4 * log 7",
+        "name": "irredundant pivots need non-diagonal clearing",
+        "prime": "7",
+        "rows": [
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "1/7"
+          ]
+        ],
+        "separate_pivot_power_price_exponent": 6,
+        "smith_profile": {
+          "cost": 4,
+          "elementary_clearances": [
+            3,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "343",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "343",
+        "determinant_exponent": 3,
+        "irredundant_pivot_indices": [
+          6
+        ],
+        "log_price": "3 * log 7",
+        "name": "seven repeated rows",
+        "prime": "7",
+        "raw_diagonal_price_exponent": 21,
+        "rows": [
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "0"
+          ],
+          [
+            "1/343",
+            "0"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 3,
+          "elementary_clearances": [
+            3
+          ],
+          "rank": 1
+        }
+      },
+      {
+        "cleared_rows": [],
+        "clearing_matrix": [],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 7",
+        "name": "empty family",
+        "prime": "7",
+        "rows": [],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [],
+          "rank": 0
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "determinant": "1",
+        "determinant_exponent": 0,
+        "irredundant_pivot_indices": [],
+        "log_price": "0 * log 7",
+        "name": "integral family",
+        "prime": "7",
+        "rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "-2"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 0,
+          "elementary_clearances": [
+            0,
+            0
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "cleared_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "clearing_matrix": [
+          [
+            "2401",
+            "0"
+          ],
+          [
+            "0",
+            "7"
+          ]
+        ],
+        "determinant": "16807",
+        "determinant_exponent": 5,
+        "irredundant_pivot_indices": [
+          0,
+          1
+        ],
+        "log_price": "5 * log 7",
+        "name": "distinct elementary exponents",
+        "prime": "7",
+        "rank_times_max_exponent": 8,
+        "rows": [
+          [
+            "1/2401",
+            "0"
+          ],
+          [
+            "0",
+            "1/7"
+          ]
+        ],
+        "smith_profile": {
+          "cost": 5,
+          "elementary_clearances": [
+            4,
+            1
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "input_index_exponent": 0,
+        "input_rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "name": "nonintegral physical map negative control",
+        "output_index_exponent": 4,
+        "output_rows": [
+          [
+            "1/49",
+            "0"
+          ],
+          [
+            "0",
+            "1/49"
+          ]
+        ],
+        "physical_map": "p^(-2) * identity(2)",
+        "prime": "7"
+      }
+    ],
+    "checks": 152,
+    "classification": "EXACT_SYNTHETIC_RATIONAL_CONTROLS_ONLY",
+    "fixture_count": 28,
+    "fixtures": 28,
+    "method": "Integer determinant by Bareiss; independent Smith valuations from gcds of all minors",
+    "status": "PASS"
+  },
+  "head": "45d4615d1cf6acb9beb13fc78ea413d591c3331a",
+  "inputs": [
+    {
+      "git_blob": "cf50a47dd638f4146b615f6a584368fd552fedc3",
+      "path": "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean",
+      "sha256": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0"
+    },
+    {
+      "git_blob": "fd5ad0e5b2c53c96cdb2af3ae7c762815e024629",
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "sha256": "9aae429fdabc7d9aff85b7f71ab9b9adbb958366ec911a8bc98585ac50eeead8"
+    },
+    {
+      "git_blob": "75b04f4d2446ee3982e8e3dbd96786bb2a7e2c2f",
+      "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+      "sha256": "0ebb337f553dc98d84405d441ba908663434916980d0f3a33d5c790a9655959d"
+    },
+    {
+      "git_blob": "d4f0cb6178baf696edf457f997d44cdde30d50c3",
+      "path": "verification/s4-m48-generic/GenericSupportChecks.lean",
+      "sha256": "594006bb05b02655f8b0f61d291526c409c54ab72d116a205224ddcc1a4d44b7"
+    },
+    {
+      "git_blob": "0d9d3de5b318706dc56736cadacb33e5bdd82815",
+      "path": "verification/s4-m48-generic/controls.mjs",
+      "sha256": "bc003d45bf805dc3eb25af328f046f04019c29ef416a8c0ff636de62d70e308e"
+    },
+    {
+      "git_blob": "c72d05b3133cdd8e222f1911c63d3e5623523ce2",
+      "path": "verification/s4-m48-generic/qualify.py",
+      "sha256": "fdeab06b4fd0c143d6263b053ee13d8529ca15278f906d6c38ede1c7d3058f68"
+    },
+    {
+      "git_blob": "f662afa65b4ced8f656814711c33bb0013425385",
+      "path": ".github/workflows/s4-m48-generic-support.yml",
+      "sha256": "287658febfbbced7ce549c26f334c5e6202eee2ba7d248ef846f346f1136ddca"
+    },
+    {
+      "git_blob": "4fb97032cff9044f1ad40f17668f4fcb8ec6d2c7",
+      "path": "verification/opica-native-terminal/MATHLIB_MANIFEST.json",
+      "sha256": "1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae"
+    }
+  ],
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    "Zeta23.Step4Compression.Common.ValuationPivotMatrix",
+    "Zeta23.Step4Compression.Common.ValuationQuotientPivots",
+    "Zeta23.Step4Compression.Common.PivotDeterminantPrice"
+  ],
+  "run_attempt": null,
+  "run_id": null,
+  "schema": "S4_M48_GENERIC_SUPPORT_V1",
+  "scope": "three generic Common modules and literal generic consumers only",
+  "stage_files": [
+    {
+      "path": "Axioms.lean",
+      "sha256": "af27eba79a6278d0ed1c78a97a2ccbb94968c0525721d4e9231d4f8688b280f4"
+    },
+    {
+      "path": "GenericSupportChecks.lean",
+      "sha256": "594006bb05b02655f8b0f61d291526c409c54ab72d116a205224ddcc1a4d44b7"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean",
+      "sha256": "0ebb337f553dc98d84405d441ba908663434916980d0f3a33d5c790a9655959d"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean",
+      "sha256": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "sha256": "9aae429fdabc7d9aff85b7f71ab9b9adbb958366ec911a8bc98585ac50eeead8"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "1adf018b8688434fd44b4a24c41bf3bb3ff4caa87bde9b6364d031e55f18f74d"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "9407632c6d5172c1e9b463162cd32e0130e6f39ec471854a16bee46eccda123a"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  ],
+  "status": "FAILED",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "tree": "60364373d07679a527b333b8ae6debc5961be559"
+}

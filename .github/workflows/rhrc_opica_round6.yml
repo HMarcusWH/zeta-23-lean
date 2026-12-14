@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      group_short_runs:
+        description: Pilot a shared runner for round6 and other-history with distinct logs
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -116,22 +121,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [round6, prior-parity, other-history]
+        group: ${{ fromJSON(inputs.group_short_runs && '["prior-parity","short"]' || '["prior-parity","round6","other-history"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .lake/build
-          key: post290-components-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.pull_request.base.sha || github.sha }}
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           auto-config: false
           build: false
           test: false
           lint: false
+          use-github-cache: false
           use-mathlib-cache: true
       - name: Check exact finite statements and every catalog declaration against its source module
         shell: bash
@@ -139,29 +141,31 @@ jobs:
           GROUP: ${{ matrix.group }}
         run: |
           set -euo pipefail
-          pkg=research/RHRC/integration/opica_round6
-          out="$RUNNER_TEMP/round6-audit"
-          mkdir -p "$out"
-          git rev-parse HEAD 'HEAD^{tree}' > "$out/head-tree.txt"
-          python3 -B "$pkg/constraint_graph.py" --group "$GROUP" --build-imports > "$out/modules.txt"
-          mapfile -t modules < "$out/modules.txt"
-          test "${#modules[@]}" -gt 0
-          lake build "${modules[@]}"
-          if [[ "$GROUP" == round6 ]]; then
-            lake env lean -DwarningAsError=true -j2 -s262144 Zeta23/OPICARound6/PrimeFactorPaths/Verify.lean | tee "$out/finite-statements.log"
-            cp "$pkg/controls/NegativeTypes.lean.txt" "$out/NegativeTypes.lean"
-            code=0
-            lake env lean -DwarningAsError=true -j2 -s262144 "$out/NegativeTypes.lean" > "$out/negative-raw.log" 2>&1 || code=$?
-            test "$code" -eq 1
-            sed 's|^.*/NegativeTypes\.lean:|NegativeTypes.lean:|' "$out/negative-raw.log" > "$out/negative-types.log"
-            diff -u "$pkg/controls/NegativeTypes.expected.txt" "$out/negative-types.log"
+          if [[ "$GROUP" == short ]]; then
+            groups=(round6 other-history)
+          else
+            groups=("$GROUP")
           fi
-          python3 -B "$pkg/constraint_graph.py" --group "$GROUP" --audit-source "$out/CatalogAudit.lean"
-          lake env lean -DwarningAsError=true -j2 -s262144 "$out/CatalogAudit.lean" | tee "$out/catalog.log"
-          python3 -B "$pkg/constraint_graph.py" --group "$GROUP" --check-axioms "$out/catalog.log" > "$out/catalog-axioms.json"
+          rc=0
+          for group in "${groups[@]}"; do
+            bash .github/scripts/opica_round6_compiler.sh "$group" || rc=1
+          done
+          exit "$rc"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && (matrix.group == 'round6' || matrix.group == 'short')
         with:
-          name: round6-compiler-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/round6-audit/
+          name: round6-compiler-round6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/round6-audit/round6/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && (matrix.group == 'prior-parity')
+        with:
+          name: round6-compiler-prior-parity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/round6-audit/prior-parity/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && (matrix.group == 'other-history' || matrix.group == 'short')
+        with:
+          name: round6-compiler-other-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/round6-audit/other-history/
           if-no-files-found: warn

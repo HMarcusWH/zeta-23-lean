@@ -99,7 +99,7 @@ jobs:
       - run: |
           set -euo pipefail
           test "$GITHUB_RUN_ATTEMPT" = '1'
-          python -m pip install -r "$ROUTE/requirements.txt"
+      - uses: ./.github/actions/r003-dependencies
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -145,7 +145,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -r "$ROUTE/requirements.txt"
+      - uses: ./.github/actions/r003-dependencies
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -157,7 +157,6 @@ jobs:
           pattern: pr292-independent-check-${{ github.run_id }}-*
           merge-multiple: true
           path: /tmp/pr292-checker-output
-          if-no-files-found: warn
       - name: Assemble fresh checker evidence, preserving all missing shards
         continue-on-error: true
         shell: bash

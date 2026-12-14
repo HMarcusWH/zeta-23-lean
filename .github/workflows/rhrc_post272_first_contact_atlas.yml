@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: ["main"]
     paths:
+      - '.github/actions/r003-dependencies/**'
       - '.github/workflows/rhrc_post272_first_contact_atlas.yml'
       - 'research/RHRC/routes/R003_ccm_bridge/post272_first_contact_atlas.py'
       - 'research/RHRC/routes/R003_ccm_bridge/check_post272_first_contact_atlas_scope.py'
@@ -27,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install R003 numerical audit requirements
-        run: python -m pip install -r research/RHRC/routes/R003_ccm_bridge/requirements.txt
+        uses: ./.github/actions/r003-dependencies
       - name: Check frozen post-272 atlas scope
         run: python research/RHRC/routes/R003_ccm_bridge/check_post272_first_contact_atlas_scope.py
       - name: Run Arb true-ground first-contact atlas

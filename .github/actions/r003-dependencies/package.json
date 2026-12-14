@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@actions/artifact": "2.3.2"
+  },
+  "name": "r003-artifact-runtime",
+  "private": true
+}

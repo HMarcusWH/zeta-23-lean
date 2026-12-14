@@ -21,15 +21,13 @@ out="$(cd "$out" && pwd)"
 stage="$(cd "$stage" && pwd)"
 
 case "$route" in
-  windows)
-    module=Zeta23.RHReference.NativeDirectWindowAdapter
-    root=Zeta23.RHReference.riemannHypothesis_native_direct_windows
-    lane=p2
-    ;;
-  displacement)
-    module=Zeta23.RHReference.NativeDirectDisplacementAdapter
-    root=Zeta23.RHReference.riemannHypothesis_native_direct_displacement
-    lane=p3
+  windows|displacement) routes=("$route") ;;
+  both)
+    if [[ "$phase" != common ]]; then
+      printf 'Only common qualification can share a build\n' >&2
+      exit 2
+    fi
+    routes=(windows displacement)
     ;;
   *)
     printf 'Unknown mandatory route %s\n' "$route" >&2
@@ -53,6 +51,13 @@ verify_source() {
   )
 }
 
+check_locks() {
+  cmp "${NATIVE_THREE_PROOF_LOCKED_RECEIPT:?missing locked source receipt}" "$out/frontier-source.json"
+  if (( ${#routes[@]} == 2 )); then
+    cmp "${NATIVE_THREE_PROOF_DISPLACEMENT_RECEIPT:?missing displacement lock}" "$out/frontier-source.json"
+  fi
+}
+
 case "$phase" in
   source)
     verify_source
@@ -68,7 +73,7 @@ case "$phase" in
 esac
 
 verify_source
-cmp "${NATIVE_THREE_PROOF_LOCKED_RECEIPT:?missing locked source receipt}" "$out/frontier-source.json"
+check_locks
 cd "$stage"
 lean --version > "$out/lean-version.log"
 grep -F 'version 4.35.0,' "$out/lean-version.log"
@@ -93,7 +98,7 @@ if [[ "$phase" == alternate ]]; then
   grep -F 'Running nanoda kernel on solution' "$out/terminal-comparator.log"
   grep -F 'Your solution is okay!' "$out/terminal-comparator.log"
 else
-  record /usr/bin/time -v lake build "$module" Zeta23.RHReference.NativeDirectWindowAdapter \
+  record /usr/bin/time -v lake build Zeta23.RHReference.NativeDirectWindowAdapter \
     Zeta23.RHReference.NativeDirectDisplacementAdapter Zeta23.OPICANativeTerminal.AuditCore \
     2>&1 | tee "$out/build.log"
   record lake env lean "$verify_dir/ExpectedTypes.lean" 2>&1 | tee "$out/expected-types.log"
@@ -103,6 +108,23 @@ else
   cp "$verify_dir/RouteAudit.lean" "$verify_dir/RouteRoots.lean" "$audit_src/"
   record lake env lean -R "$audit_src" -o "$project_objects/RouteAudit.olean" "$audit_src/RouteAudit.lean"
   record lake env lean -R "$audit_src" -o "$project_objects/RouteRoots.olean" "$audit_src/RouteRoots.lean"
+fi
+
+check_route() {
+  local module root lane audit_src="$out/checker-source"
+  case "$route" in
+    windows)
+      module=Zeta23.RHReference.NativeDirectWindowAdapter
+      root=Zeta23.RHReference.riemannHypothesis_native_direct_windows
+      lane=p2
+      ;;
+    displacement)
+      module=Zeta23.RHReference.NativeDirectDisplacementAdapter
+      root=Zeta23.RHReference.riemannHypothesis_native_direct_displacement
+      lane=p3
+      ;;
+    *) exit 2 ;;
+  esac
   cat > "$audit_src/Check.lean" <<EOF
 import $module
 import RouteRoots
@@ -119,9 +141,25 @@ EOF
   if [[ "$phase" == independent ]]; then
     record lake env leanchecker --fresh --verbose "$module" 2>&1 | tee "$out/fresh-kernel.log"
   fi
+}
+
+primary="$out"
+if (( ${#routes[@]} == 2 )); then
+  # Copy only common preparation evidence. Each route starts without any
+  # declaration audit, stock replay, command results for the route, or job.json.
+  test ! -e "$primary-displacement"
+  cp -a -- "$primary" "$primary-displacement"
 fi
 
-record python "$pin_checker" --out "$stage" --verify-pins 2>&1 | tee "$out/pins-after.log"
-verify_source
-cmp "$NATIVE_THREE_PROOF_LOCKED_RECEIPT" "$out/frontier-source.json"
-python "$verify_dir/evidence.py" receipt "$phase" "$route" "$out" "$head"
+for route in "${routes[@]}"; do
+  if (( ${#routes[@]} == 2 )) && [[ "$route" == displacement ]]; then
+    out="$primary-displacement"
+  fi
+  if [[ "$phase" != alternate ]]; then
+    check_route
+  fi
+  record python "$pin_checker" --out "$stage" --verify-pins 2>&1 | tee "$out/pins-after.log"
+  verify_source
+  check_locks
+  python "$verify_dir/evidence.py" receipt "$phase" "$route" "$out" "$head"
+done

@@ -1,0 +1,129 @@
+module
+
+public import Zeta23.Step4Compression.Native.ScalarDual
+
+/-!
+Literal expected statements proposed from PR340 commit
+22f55b2e145b5b2c665d023a842163ef700ed67e. Review and compile these
+fixtures before source sealing. Qualification must never regenerate them.
+The Hilbert section parameters are explicitly quantified. The original
+full_residual declaration retains InnerProductSpace and CompleteSpace instances.
+-/
+
+@[expose] public section
+
+noncomputable section
+open Filter
+open scoped Topology
+open ScalarDual
+
+namespace PR340ScalarDualExpected
+
+def E_commutator_product : Prop :=
+  ∀ {R : Type*} [Ring R] (X A S P D : R)
+    (hS : X * S - S * X = P * S) (hA : X * A - A * X = -(D * A))
+    (hAP : A * P = P * A),
+    X * (A * S) - (A * S) * X = (P - D) * (A * S)
+
+def E_compression_error : Prop :=
+  ∀ {R : Type*} [Ring R] (A C π : R) (hid : π * π = π),
+    π * (A * C) * π - (π * A * π) * (π * C * π) = π * A * (1 - π) * C * π
+
+def E_split_pairing : Prop :=
+  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] (U B : E →L[ℂ] E) (f h y : E) (hU : U h = f),
+    (inner ℂ f (B h)).re =
+      (inner ℂ y f).re + (inner ℂ (residual U B f y) h).re
+
+def E_dual_upper : Prop :=
+  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] (U B : E →L[ℂ] E) (f h y : E) (hU : U h = f),
+    2 * (inner ℂ f (B h)).re ≤
+      2 * (inner ℂ y f).re + 2 * ‖residual U B f y‖ * ‖h‖
+
+def E_full_residual : Prop :=
+  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {r r₀ : E} {ρ η : ℝ} (h₀ : ‖r₀‖ ≤ ρ) (herr : ‖r - r₀‖ ≤ η),
+    ‖r‖ ≤ ρ + η
+
+def E_certified_lower : Prop :=
+  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {U B : E →L[ℂ] E} {f h : E} {a u A : ℝ}
+    (hc : Certified U B f h a u A),
+    -A ≤ u
+
+def E_sector_bounds : Prop :=
+  ∀ (a b c d : ℝ)
+    (ha : 1 / 4 ≤ a) (hb : 1 / 2 ≤ b) (hc : 1 / 4 ≤ c) (hd : 1 / 2 ≤ d),
+    1 / 4 ≤ a * d + b * c ∧ b + d ≤ 4 * (a * d + b * c)
+
+def E_three_term_factor : Prop :=
+  ∀ (z : ℂ) (m n : ℕ) (M N a b c d : ℝ)
+    (hM : 1 ≤ M) (hN : 1 ≤ N)
+    (ha : 1 / 4 ≤ a) (hb : 1 / 2 ≤ b) (hc : 1 / 4 ≤ c) (hd : 1 / 2 ≤ d)
+    (hrm : (z ^ m).re = -a * M) (him : (z ^ m).im = b * M)
+    (hrn : (z ^ n).re = -c * N) (hin : (z ^ n).im = -d * N),
+    ∃ x y : ℝ, 0 ≤ x ∧ 0 ≤ y ∧ 1 + x + y ≤ 5 ∧
+      1 + (x : ℂ) * z ^ m + (y : ℂ) * z ^ n = 0
+
+def E_cancel_main : Prop :=
+  ∀ {ι : Type*} (T : Finset ι) (c z : ι → ℂ)
+    (s : Finset ℕ) (q : ℕ → ℝ) (j : ℕ)
+    (hroot : ∀ p ∈ T, ∑ i ∈ s, (q i : ℂ) * z p ^ i = 0),
+    ∑ i ∈ s, q i * mainTerm T c z (j + i) = 0
+
+def E_tail_cost : Prop :=
+  ∀ (u v : ℕ → ℝ) (j : ℕ) (s : Finset ℕ) (q : ℕ → ℝ)
+    (Q ε : ℝ) (he : 0 ≤ ε) (hq : ∀ i ∈ s, 0 ≤ q i)
+    (hmass : ∑ i ∈ s, q i ≤ Q) (hzero : ∑ i ∈ s, q i * v (j + i) = 0)
+    (herr : ∀ i ∈ s, |u (j + i) - v (j + i)| ≤ ε),
+    |∑ i ∈ s, q i * u (j + i)| ≤ Q * ε
+
+def E_force_negative : Prop :=
+  ∀ (u : ℕ → ℝ) (j : ℕ) (s : Finset ℕ) (q : ℕ → ℝ)
+    (A Q : ℝ) (hA : 0 ≤ A) (hz : 0 ∈ s) (hunit : q 0 = 1)
+    (hq : ∀ i ∈ s, 0 ≤ q i) (hmass : ∑ i ∈ s, q i ≤ Q)
+    (hbig : 2 * Q * A < u j)
+    (hcancel : ∑ i ∈ s, q i * u (j + i) ≤ u j / 2),
+    ∃ i ∈ s, u (j + i) < -A
+
+def E_packed_witnesses : Prop :=
+  ∀ {n b m : ℕ} (S : Finset ℕ) (hfit : m * b ≤ n)
+    (blocks : ∀ k : ℕ, k + b ≤ n → ∃ j ∈ S, k ≤ j ∧ j < k + b),
+    m ≤ S.card
+
+def E_blocks_fit : Prop :=
+  ∀ {n b : ℕ} (hn : 0 < n) (hb : (2 * b) ^ 2 ≤ n),
+    (Nat.sqrt n + 1) * b ≤ n
+
+def E_too_many_exceptions : Prop :=
+  ∀ {n : ℕ} {u : ℕ → ℝ} {A : ℝ}
+    (hn : 0 < n) (hblocks : NegativeBlocks n u A) (S : Finset ℕ)
+    (hgood : ∀ j < n, j ∉ S → -A ≤ u j),
+    Nat.sqrt n < S.card
+
+def E_cofinal_transfer : Prop :=
+  ∀ (P : Prop) (u : ℕ → ℕ → ℝ) (A : ℕ → ℝ)
+    (hfailure : ¬P → ∃ N : ℕ, ∀ n ≥ N, NegativeBlocks n (u n) (A n))
+    (hpass : ∀ M : ℕ, ∃ n ≥ M, ∃ S : Finset ℕ, S.card ≤ Nat.sqrt n ∧
+      ∀ j < n, j ∉ S → -A n ≤ u n j),
+    P
+
+def E_negative_blocks_of_samples : Prop :=
+  ∀ {n b : ℕ} (u : ℕ → ℝ) (A Q : ℝ)
+    (s : Finset ℕ) (q : ℕ → ℝ) (hA : 0 ≤ A) (hQ : 1 ≤ Q)
+    (hz : 0 ∈ s) (hunit : q 0 = 1) (hq : ∀ i ∈ s, 0 ≤ q i)
+    (hmass : ∑ i ∈ s, q i ≤ Q) (hb : (2 * b) ^ 2 ≤ n)
+    (hsamples : ∀ k : ℕ, k + b ≤ n → ∃ j : ℕ,
+      k ≤ j ∧ (∀ i ∈ s, j + i < k + b) ∧ 2 * Q * A < |u j| ∧
+        |∑ i ∈ s, q i * u (j + i)| ≤ |u j| / 2),
+    NegativeBlocks n u A
+
+def E_cofinal_certificates : Prop :=
+  ∀ {E : ℕ → Type*}
+    [∀ n, NormedAddCommGroup (E n)] [∀ n, InnerProductSpace ℂ (E n)]
+    [∀ n, CompleteSpace (E n)]
+    (P : Prop) (u : ℕ → ℕ → ℝ) (A : ℕ → ℝ)
+    (U B : ∀ n, E n →L[ℂ] E n) (f h : ∀ n, ℕ → E n) (a : ℕ → ℕ → ℝ)
+    (hfailure : ¬P → ∃ N : ℕ, ∀ n ≥ N, NegativeBlocks n (u n) (A n))
+    (hpass : ∀ M : ℕ, ∃ n ≥ M, ∃ S : Finset ℕ, S.card ≤ Nat.sqrt n ∧
+      ∀ j < n, j ∉ S → Certified (U n) (B n) (f n j) (h n j) (a n j) (u n j) (A n)),
+    P
+
+end PR340ScalarDualExpected

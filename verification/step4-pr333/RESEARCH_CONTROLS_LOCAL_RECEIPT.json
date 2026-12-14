@@ -1,0 +1,27 @@
+{
+  "schema": "FINITE_RESEARCH_CONTROLS_LOCAL_V1",
+  "script": "verification/step4-pr333/research_controls.py",
+  "sha256": "0cd740d2931399c5a5c05ed49e6b65f81f9d55ddb6894e4c2043320fb510078f",
+  "modes": [
+    "python",
+    "python -O"
+  ],
+  "checks_per_mode": 37224,
+  "counts": {
+    "common_divisor_indicator": 16240,
+    "coprime_expansion": 320,
+    "factor_count_expansion": 2400,
+    "gcd_partition": 320,
+    "harmonic_finite_bound": 100,
+    "opposed_product": 1089,
+    "partition_count_square": 625,
+    "positive_part": 1089,
+    "primitive_grouping": 320,
+    "removal_cost": 4913,
+    "rough_multiplicativity": 4895,
+    "survivor_budget": 4913
+  },
+  "status": "PASS",
+  "proof_authority": false,
+  "scope": "Exact finite arithmetic regression only; not a compiler or asymptotic proof receipt"
+}

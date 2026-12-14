@@ -1,0 +1,77 @@
+{
+  "expected_source_commit": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
+  "units": [
+    {
+      "unit_id": "I333.S3.C::direct-enough",
+      "owner": "s3",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S3.rh_of_projected_coverage_supplier_of_enough",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S3Enough",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S3/ConditionalClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34PLUS.EXACT.C",
+      "owner": "s34plus",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_exact_joint_covolume_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S34PlusExact",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/ConditionalClosure.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S34PLUS.AGG.C",
+      "owner": "s34plus",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Plus.rh_of_aggregate_covolume_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S34PlusAgg",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/ConditionalClosure.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S4.C",
+      "owner": "s4",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4.rh_of_defect_height_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S4",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4/ConditionalClosure.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "I333.S4Q.C",
+      "owner": "s4q",
+      "epoch": "compact",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S4Q.rh_of_quotient_completion_supplier",
+      "expected": "Step4PR333Expected.WeightedSuccessor.I333S4Q",
+      "file": "Zeta23Arithmetic/Research/Step4Compression/S4Q/ConditionalClosure.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    }
+  ],
+  "helper_sources": [
+    "Zeta23Arithmetic/Research/Step4Compression/Common/EndgameReceivers.lean"
+  ],
+  "helper_checks": [
+    [
+      "Zeta23Arithmetic.Research.Step4Compression.Common.short_family_of_enough",
+      "ExactShortFromEnough"
+    ],
+    [
+      "Zeta23Arithmetic.Research.Step4Compression.Common.star_of_exact_covolume",
+      "ExactStar"
+    ],
+    [
+      "Zeta23Arithmetic.Research.Step4Compression.Common.parameter_upper_of_star",
+      "StarToPrimeUpper"
+    ]
+  ],
+  "authority": "UNCOMPILED_CONDITIONAL_ONLY",
+  "limitations": [
+    "Height-receipt variants do not yet construct the complete actual quotient or local completion receipt; counted separately from full contract candidates.",
+    "Retained original short_forms/long_forms/coarse and selector dependencies must be measured by actual graph."
+  ]
+}

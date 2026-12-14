@@ -1,0 +1,23 @@
+{
+  "alternate_kernel": "NOT_RUN",
+  "canonical_admission": false,
+  "dependency_closure": "NOT_RUN",
+  "fixture_freeze": "2a2fefd7b0aa678ae66842423dddef92f5ccf104",
+  "head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "independent_repeat": "NOT_RUN",
+  "proof_acceptance": false,
+  "proof_authority": false,
+  "qualifier_sha256": "33c1cf1057329916992dc64b205edf725382c2ed56ea050acf8f0826af7007b8",
+  "run_attempt": null,
+  "run_id": null,
+  "source_count": 2943,
+  "source_counts_by_library": {
+    "OAI": 2924,
+    "PrimeNumberTheoremAnd": 4,
+    "RellichKondrachov": 15
+  },
+  "status": "PASS_SOURCE_REHEARSAL_ONLY",
+  "stock_exact_types_and_axioms": "NOT_RUN",
+  "tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "upstream_receipt_sha256": "3d5c9d442fcc41632780e457f4a0b45c4088cf0c312ff1ad99234cb708e9526b"
+}

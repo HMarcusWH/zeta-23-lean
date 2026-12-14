@@ -1,0 +1,357 @@
+{
+  "schema": "S1_N2_ADDITIVE_REVIEW_V1",
+  "baseline_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "baseline_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "fixture_freeze": "69fe5e53c562881436290e76b350aaaac4eb74c7",
+  "original_lane_units": 15,
+  "original_project_units": 186,
+  "new_support_roots": 25,
+  "new_source_status": "UNCOMPILED_CANDIDATES",
+  "full_range_independent_supplier": "OPEN",
+  "selected_independent_supplier": "OPEN",
+  "proof_acceptance": false,
+  "scientific_admission": false,
+  "new_25_root_stock_receipt": null,
+  "new_25_root_exact_type_receipt": null,
+  "new_25_root_axiom_receipt": null,
+  "new_25_root_closure_receipt": null,
+  "new_25_root_independent_repeat_receipt": null,
+  "new_25_root_alternate_kernel_receipt": null,
+  "generic_narrow_check": "BLOCKED_BEFORE_THEOREM_CHECK_MISSING_MATHLIB_OBJECT",
+  "original_unit_dispositions": [
+    {
+      "id": "S1.01",
+      "source_body_present": true,
+      "scope": "SUPPORT_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.02",
+      "source_body_present": true,
+      "scope": "SUPPORT_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.03",
+      "source_body_present": true,
+      "scope": "SUPPORT_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.04",
+      "source_body_present": true,
+      "scope": "CONDITIONAL_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.05",
+      "source_body_present": true,
+      "scope": "CONDITIONAL_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.06",
+      "source_body_present": true,
+      "scope": "CONDITIONAL_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.07",
+      "source_body_present": true,
+      "scope": "CONDITIONAL_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.08",
+      "source_body_present": true,
+      "scope": "CONDITIONAL_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.09::all-exponents",
+      "source_body_present": true,
+      "scope": "HYBRID_SOURCE_INDEPENDENT_SUPPLIER_OPEN",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.09::null-sequence",
+      "source_body_present": true,
+      "scope": "HYBRID_SOURCE_INDEPENDENT_SUPPLIER_OPEN",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.10::all-exponents",
+      "source_body_present": true,
+      "scope": "HYBRID_SOURCE_INDEPENDENT_TERMINAL_BLOCKED",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "S1.10::null-sequence",
+      "source_body_present": true,
+      "scope": "HYBRID_SOURCE_INDEPENDENT_TERMINAL_BLOCKED",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "I333.S1.SELECTED.TARGET",
+      "source_body_present": true,
+      "scope": "HYBRID_SOURCE_INDEPENDENT_SUPPLIER_OPEN",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "I333.S1.SELECTED.C",
+      "source_body_present": true,
+      "scope": "CONDITIONAL_SOURCE_FRESH_COMPLETE_QUALIFICATION_PENDING",
+      "new_head_complete_receipt": null
+    },
+    {
+      "id": "I333.S1.SELECTED.T",
+      "source_body_present": true,
+      "scope": "HYBRID_SOURCE_INDEPENDENT_TERMINAL_BLOCKED",
+      "new_head_complete_receipt": null
+    }
+  ],
+  "baseline_local_checks": [
+    {
+      "command": "python3 -B verification/step4-pr333/test_assembly.py",
+      "test_count": 6,
+      "exit_code": 0,
+      "status": "PASS_SOURCE_DIAGNOSTICS_ONLY"
+    },
+    {
+      "command": "python3 -O -B verification/step4-pr333/test_assembly.py",
+      "test_count": 6,
+      "exit_code": 0,
+      "status": "PASS_SOURCE_DIAGNOSTICS_ONLY"
+    }
+  ],
+  "compiler": {
+    "version": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "runtime_version_observed": true,
+    "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d"
+  },
+  "historical_population": {
+    "head": "133b6a8c2061fe15b7496606ef7b578f1b8ed987",
+    "run_id": 48212138590,
+    "job_id": 147990779049,
+    "artifact_id": 16281912540,
+    "archive_sha256": "98a61b24236a14a0bb5eaf5eec0b7b8a3321213c5b0fadec7ac6aada6ba3ff8c",
+    "graph_sha256": "620009599cf0130ba1d9eae20083cec144d4597a96deec08c692e64cfa7a50df",
+    "nodes": 73636,
+    "edges": {
+      "type": 962820,
+      "value": 1720239,
+      "structural": 6558,
+      "instance": 877015
+    },
+    "unresolved": 0,
+    "root_reachability": {
+      "twistAvoid_massInf": 73585,
+      "selected_cofinal_of_selected_pointwise": 55727,
+      "population_of_countRich_fixedPrime_error": 68089,
+      "population_of_summable_fixedPrime_exceptions": 73635
+    },
+    "scope": "INDEPENDENT_REHASH_AND_GRAPH_RECOUNT_OF_HISTORICAL_RECEIPTS_NOT_FRESH_KERNEL_REPLAY"
+  },
+  "source_census": [
+    {
+      "module": "SupplierReductions",
+      "blob": "4210b7a18dc53fdbffe80256439677a173a9bb98",
+      "theorems": 11,
+      "names": [
+        "countRich_mono_of_subset",
+        "Good.mono",
+        "GeneralGood.mono",
+        "countRich_good_mono",
+        "countRich_good_supplier_of_null_sequence",
+        "countRich_good_supplier_null_sequence_of_all_exponents",
+        "countRich_good_supplier_iff_null_sequence",
+        "exists_good_prime_twistsAvoid",
+        "selected_prime_cofinal_supplier_of_countRich_good_supplier",
+        "selected_prime_cofinal_supplier_of_countRich_null_sequence",
+        "selected_prime_cofinal_above_of_countRich_good_above"
+      ],
+      "prohibited": []
+    },
+    {
+      "module": "PopulationPersistence",
+      "blob": "29bcadcff1449780972e3b4bc081acad738ca5d5",
+      "theorems": 6,
+      "names": [
+        "powerSavingCount_of_not_countRich",
+        "countRich_iff_not_powerSavingCount",
+        "primeCountBelow_union_le",
+        "powerSavingCount_union",
+        "countRich_sdiff_of_powerSavingCount",
+        "countRich_good_twistsAvoid"
+      ],
+      "prohibited": []
+    },
+    {
+      "module": "FiniteWeightPersistence",
+      "blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+      "theorems": 1,
+      "names": [
+        "summable_indicator_of_bounded_persistent_snapshots"
+      ],
+      "prohibited": []
+    },
+    {
+      "module": "FiniteHorizonExceptions",
+      "blob": "42ba9dc3f87702fc7cf6a5bbba5da229614f5185",
+      "theorems": 7,
+      "names": [
+        "mem_finitePrimeLabels",
+        "mem_energyBadSnapshot",
+        "eventually_energy_gt_of_not_good",
+        "summable_not_good_of_bounded_energy_snapshots",
+        "massInf_good_of_summable_not_good",
+        "countRich_good_of_bounded_energy_snapshots",
+        "selected_good_of_bounded_energy_snapshots"
+      ],
+      "prohibited": []
+    }
+  ],
+  "expected_root_mapping": [
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_mono_of_subset",
+      "Verification.Step4.S1N2.IndependentHelperExpected.CountRichMonotone"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.Good.mono",
+      "Verification.Step4.S1N2.IndependentHelperExpected.GoodMonotone"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.GeneralGood.mono",
+      "Verification.Step4.S1N2.IndependentHelperExpected.GeneralGoodMonotone"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_mono",
+      "Verification.Step4.S1N2.IndependentHelperExpected.CountRichGoodMonotone"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_of_null_sequence",
+      "Verification.Step4.S1N2.IndependentExpected.NullSequenceToAll"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_null_sequence_of_all_exponents",
+      "Verification.Step4.S1N2.IndependentExpected.AllToNullSequence"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_supplier_iff_null_sequence",
+      "Verification.Step4.S1N2.IndependentExpected.AllNullEquivalence"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.exists_good_prime_twistsAvoid",
+      "Verification.Step4.S1N2.IndependentHelperExpected.GoodPrimeTwistSelection"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier_of_countRich_good_supplier",
+      "Verification.Step4.S1N2.IndependentExpected.AllToSelected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_supplier_of_countRich_null_sequence",
+      "Verification.Step4.S1N2.IndependentExpected.NullToSelected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.selected_prime_cofinal_above_of_countRich_good_above",
+      "Verification.Step4.S1N2.IndependentHelperExpected.SelectedAbove"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.powerSavingCount_of_not_countRich",
+      "Verification.Step4.S1N2.IndependentHelperExpected.PowerSavingFromNotCountRich"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_iff_not_powerSavingCount",
+      "Verification.Step4.S1N2.IndependentExpected.CountRichNotPowerSaving"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.primeCountBelow_union_le",
+      "Verification.Step4.S1N2.IndependentHelperExpected.PrimeCountUnion"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.powerSavingCount_union",
+      "Verification.Step4.S1N2.IndependentHelperExpected.PowerSavingUnion"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_sdiff_of_powerSavingCount",
+      "Verification.Step4.S1N2.IndependentExpected.CountRichDifference"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_twistsAvoid",
+      "Verification.Step4.S1N2.IndependentExpected.GoodTwistPersistence"
+    ],
+    [
+      "Zeta23.Step4Compression.Common.summable_indicator_of_bounded_persistent_snapshots",
+      "Zeta23.Step4Compression.S1SnapshotExpected.persistentSnapshotWeightExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.mem_finitePrimeLabels",
+      "Zeta23.Step4Compression.S1SnapshotExpected.finitePrimeLabelsMembershipExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.mem_energyBadSnapshot",
+      "Zeta23.Step4Compression.S1SnapshotExpected.energySnapshotMembershipExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.eventually_energy_gt_of_not_good",
+      "Zeta23.Step4Compression.S1SnapshotExpected.eventuallyEnergyGtOfNotGoodExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.summable_not_good_of_bounded_energy_snapshots",
+      "Zeta23.Step4Compression.S1SnapshotExpected.summableNotGoodOfBoundedSnapshotsExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.massInf_good_of_summable_not_good",
+      "Zeta23.Step4Compression.S1SnapshotExpected.massInfGoodOfSummableNotGoodExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.countRich_good_of_bounded_energy_snapshots",
+      "Zeta23.Step4Compression.S1SnapshotExpected.countRichGoodOfBoundedSnapshotsExpected"
+    ],
+    [
+      "Zeta23.Step4Compression.Weighted.S1.selected_good_of_bounded_energy_snapshots",
+      "Zeta23.Step4Compression.S1SnapshotExpected.selectedGoodOfBoundedSnapshotsExpected"
+    ]
+  ],
+  "scope_restrictions": [
+    "NO_EXISTING_SOURCE_EDIT",
+    "NO_FROZEN_REGISTRY_EDIT",
+    "NO_SHARED_REF_UPDATE",
+    "NO_WORKFLOW_DISPATCH",
+    "NO_MERGE",
+    "NO_ADMISSION_PROMOTION"
+  ],
+  "generic_narrow_receipt": "verification/step4-pr333/s1-n2-successor/generic-verification.json",
+  "generic_narrow_log": "verification/step4-pr333/s1-n2-successor/generic-compile.log",
+  "generic_narrow_exit_code": 1,
+  "generic_narrow_olean_produced": false,
+  "generic_narrow_theorem_body_reached": false,
+  "candidate_source_checks": {
+    "head": "0fdd58e608c409056f2a151b0540e398e7cfb85a",
+    "tests": [
+      {
+        "command": "python3 -B verification/step4-pr333/test_assembly.py",
+        "test_count": 6,
+        "exit_code": 0,
+        "seconds": 0.895,
+        "status": "PASS_SOURCE_DIAGNOSTICS_ONLY"
+      },
+      {
+        "command": "python3 -O -B verification/step4-pr333/test_assembly.py",
+        "test_count": 6,
+        "exit_code": 0,
+        "seconds": 0.841,
+        "status": "PASS_SOURCE_DIAGNOSTICS_ONLY"
+      }
+    ],
+    "qualification_driver_python_syntax": "PASS",
+    "qualification_driver_executed": false
+  },
+  "final_review_diff_intent": {
+    "added_files": 12,
+    "modified_existing_files": 0,
+    "deleted_existing_files": 0
+  }
+}

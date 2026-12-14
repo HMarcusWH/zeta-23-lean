@@ -1,0 +1,98 @@
+{
+  "expected_source_commit": "e96fb752d658f5e58e22c8773bea74ad020b5c93",
+  "units": [
+    {
+      "unit_id": "S5.01a",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.causal_green_one",
+      "expected": "Step4PR333Expected.NativeSuccessor.S501a",
+      "file": "Zeta23/Step4Compression/Native/S5/GreenOneProof.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.01f",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.normalized_ramp_eq_green_sum",
+      "expected": "Step4PR333Expected.NativeSuccessor.S501f",
+      "file": "Zeta23/Step4Compression/Native/S5/LocalHistory.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.02a",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.inner_log_window_support",
+      "expected": "Step4PR333Expected.NativeSuccessor.S502a",
+      "file": "Zeta23/Step4Compression/Native/S5/WindowGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.03c",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.quotient_l1_nonneg_and_approx",
+      "expected": "Step4PR333Expected.NativeSuccessor.S503c",
+      "file": "Zeta23/Step4Compression/Native/S5/QuotientL1.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.06c",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.long_divisor_cofactor_bound",
+      "expected": "Step4PR333Expected.NativeSuccessor.S506c",
+      "file": "Zeta23/Step4Compression/Native/S5/WindowGeometry.lean",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.07a",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_cofinal_subpower",
+      "expected": "Step4PR333Expected.NativeSuccessor.S507a",
+      "file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.07b",
+      "owner": "s5",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5.rh_of_long_mobius_strict_contraction",
+      "expected": "Step4PR333Expected.NativeSuccessor.S507b",
+      "file": "Zeta23/Step4Compression/Native/S5/ConditionalClosure.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    },
+    {
+      "unit_id": "S5.P10::max-unbounded-standard",
+      "owner": "s5-prefix",
+      "epoch": "native",
+      "root": "Zeta23.Step4Compression.Native.S5Prefix.rh_of_unbounded_fixed_order_confinement",
+      "expected": "Step4PR333Expected.NativeSuccessor.PrefixMaxStandardConfinement",
+      "file": "Zeta23/Step4Compression/Native/S5Prefix/UnboundedOrder.lean",
+      "status": "PARTIAL_SOURCE_RECEIVER",
+      "proof_authority": false
+    }
+  ],
+  "helper_sources": [
+    "Zeta23/Step4Compression/Native/S5/GreenOneProof.lean",
+    "Zeta23/Step4Compression/Native/S5/QuotientL1.lean",
+    "Zeta23/Step4Compression/Native/S5/LocalHistory.lean"
+  ],
+  "authority": "UNCOMPILED_CONDITIONAL_ONLY",
+  "limitations": [
+    "S5.03c still needs actual local source integrability; generic cost nonnegativity does not establish that.",
+    "S5.07a/b expose exact long rate as premise until S5.06d is implemented and verified.",
+    "S5.P10 final scalar receiver exposes actual confinement inequalities; it does not establish prefix bounds.",
+    "S5.01e first-order finite-interval inversion and S5.05a coefficient identity are partial helpers, not full contract proofs.",
+    "S5.06a quotient metric source drafted; independent expected type and actual local integrability still need checks."
+  ]
+}

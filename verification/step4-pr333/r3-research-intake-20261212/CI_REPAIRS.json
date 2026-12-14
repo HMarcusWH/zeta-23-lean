@@ -1,0 +1,60 @@
+{
+  "schema": "STEP4_R3_20261212_CI_SOURCE_REPAIRS_V1",
+  "diagnostic_head": "c5d71d97c666d04e58a57371be2f29f633045434",
+  "diagnostic_tree": "5a6f966e2bf5f18d61e330e1deafddd55a9b5f92",
+  "source_predecessor": "0ef9bda1fd0ea8c3793f1f35e28b36e6dab517ee",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "sources": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S3/ComparisonFormsOfRowPos.lean",
+      "run": 48788579250,
+      "attempt": 1,
+      "job": 149995267519,
+      "artifact": 16566106880,
+      "archive_sha256": "c24646ecc07a9758f199f22d3adbe42ceaf74b77c4ab6fe879191de5c76d0819",
+      "log_sha256": "02dba75f2d1feb7dd4d7a047ed11854320b7f9aea811e0cf7d6cdf252c0be976",
+      "detail": "Bind the comparison map and give the orthogonal submodule and its range exact types before applying the surjectivity receiver.",
+      "preimage_blob": "460e3301d53f5a22f2939eba362f243e93e89513",
+      "preimage_sha256": "cb311c6750df6a0f06aeb9dad1bd1b4d0df40fd84b3459cdde87993a7c0b8d95",
+      "postimage_blob": "71af5e1192671d348fc26a391903e1b7c0d09da8",
+      "postimage_sha256": "738fe1d0d2f2722e632f5e469cb03fdce154fd4084fdb406a3bcc2c0109ae63a",
+      "literal_headers_unchanged": true
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/FixedConductorQuadraticSelector.lean",
+      "run": 48788579841,
+      "attempt": 1,
+      "job": 149995270903,
+      "artifact": 16584662897,
+      "archive_sha256": "d97d37ea6746728b16ddcad8878c3a94df394dcc83f920c2e1ce6673865cac59",
+      "log_sha256": "aa79ca42eb43b04728270fdc7802c3f41a7d1ea6a50744973c634b9c2dc5acb0",
+      "detail": "Transport the weighted Chebyshev conclusion across pointwise equality of the residue-class sums, using only the actual branch simplifications.",
+      "preimage_blob": "ab448d9cc7748d82a5d4017b2db1e2a74fd5f7b0",
+      "preimage_sha256": "3a486107544e1e21cec66f1dd9afecc8b0958bc792a2ffcad2f58b313b6c221e",
+      "postimage_blob": "2a7aef7568c019c2289d9dc84ce0273bfaf85f99",
+      "postimage_sha256": "50d300e9a5dba1a99f6fc335afa0839604f298f9da6c79546e05c7f9ecc4b6b9",
+      "literal_headers_unchanged": true
+    }
+  ],
+  "fresh_exact_compact_replay": "PENDING",
+  "proof_acceptance": false,
+  "retained_circle_mean": {
+    "diagnostic_head": "c5d71d97c666d04e58a57371be2f29f633045434",
+    "result": "OLDER_STOCK_DEPENDENCY_BUILD_PASS",
+    "full_job_qualification": false,
+    "logs": [
+      {
+        "artifact": 16566106880,
+        "member": "retained-Zeta23Arithmetic.New.Endgame.LongForms.log",
+        "sha256": "54165a551c8c162f01d4a4413304500a0d9be7c0bad0cad9ef92efaa294df65f"
+      },
+      {
+        "artifact": 16584662897,
+        "member": "rebasing/retained-Zeta23Arithmetic.New.Endgame.LongForms.log",
+        "sha256": "9bca8db614f803d1c157a796ab606e201b5321665c258f6a32ccc3e23ce7697a"
+      }
+    ],
+    "source_sha256": "40acc1e74a8b3cce89e042c2f21bcea512ba153daf84379688c4aea4d56c05c4",
+    "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  }
+}

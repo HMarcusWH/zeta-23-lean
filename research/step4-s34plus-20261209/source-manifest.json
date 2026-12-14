@@ -1,0 +1,106 @@
+{
+  "schema": "S34PLUS_SCOPED_SOURCE_MANIFEST_V1",
+  "source_baseline": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "baseline_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "independent_fixture_commit": "a4c1545ba74b2cff17713f489e275a6d8174ea4e",
+  "original_contracts_blob": "35e3a76164f898cb8fac8183827d52e953d46e92",
+  "source_files": [
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48UnmarkedScale.lean",
+      "blob": "03f9ed9e9c4378e15ede578d48e63e27e1dfd6ed",
+      "base_blob": "abd20189002c3b559241f2182ebe95c88bd6781a"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48HybridNormalization.lean",
+      "blob": "bc4963b9fe216d19e2a28727976badec0c519231",
+      "base_blob": "0ba04d32c91e4785f9b25f5ce455e33bab99c4d2"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ServedClearance.lean",
+      "blob": "78facbdda72c0ac3867b234a011e15e8290c5232",
+      "base_blob": "26f37d19ab4c1883520cc4915aa3e34b810c4321"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "blob": "6c29a006068cd2e38242b7ee3a28f2dbc7a8ccd5"
+    },
+    {
+      "path": "verification/step4-pr333/expected/SelectedIndexSupplyExpected.lean",
+      "blob": "6e8176fbc4e7321550fadfe83b3bea56b3b00e58"
+    },
+    {
+      "path": "verification/step4-pr333/qualify_selected_index.py",
+      "blob": "6102da3d2fc242694684f20633ac350cfb0a8092"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixCompletion.lean",
+      "blob": "c97088c01d1753be8caab463c4c3978457ed394e"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean",
+      "blob": "a27ade9defdbcc1eec1eb8fec6d410c958235267"
+    },
+    {
+      "path": "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixAggregate.lean",
+      "blob": "0cf19c1e399e97738e342cedd110938941a2db56"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/selected_index_controls.js",
+      "blob": "d7ffd86fe75bb2b755a13e69ab696580e11fefc7"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/controls-v8.json",
+      "blob": "fc47966b882507a37493678cc02f479fca500c7a"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/math-research.md",
+      "blob": "7974b5389c8b560464c1f340e268a0007ac5d0ac"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/source_control_receipt_reconstructed.json",
+      "blob": "83a5085f585ddcd8b24297cdc1eb4b228596e2d7"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/test_assembly.normal.log",
+      "blob": "d6f313440a58ce220f9ded21a3dfadb3b4c1a468"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/test_assembly.optimized.log",
+      "blob": "a02866442f1a3271140570af99e3953b576d26b1"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/source_policy.normal.log",
+      "blob": "d1bf084740229ce47cd0c55986f1cc0f12813fec"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/source_policy.optimized.log",
+      "blob": "d51568bdfa63c69a8ebbb5715430f1a93839345d"
+    },
+    {
+      "path": "verification/step4-pr333/controls_selected_prefix_budget.py",
+      "blob": "d03cb52c5df62e19208444706e3fb6d12c4c1f38"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/selected_prefix_budget_controls.json",
+      "blob": "7f35b9fa94a0a3e7addab975faafded06b9fa7b6"
+    },
+    {
+      "path": "verification/step4-pr333/test_selected_index.py",
+      "blob": "4ce8c22c6236b47daa9b36c331ef1462478173d4"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/evidence/selected_index_source_controls.json",
+      "blob": "706a9744586e798659a60fa7eabc49f3b72cbe0d"
+    },
+    {
+      "path": "research/step4-s34plus-20261209/17-unit-disposition.json",
+      "blob": "2bbe30411ce80cba442527a7b82f799ccbe4a6bd"
+    }
+  ],
+  "candidate_code_formal_status": "See separate qualification receipts; source presence does not establish elaboration or admission.",
+  "supplier_status": "M48SelectedIndexSupply remains OPEN",
+  "frozen_registry_mutated": false,
+  "source_seals_mutated": false,
+  "scientific_admission": false,
+  "proof_authority": false
+}

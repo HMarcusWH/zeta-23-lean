@@ -1,0 +1,618 @@
+{
+  "canonical_admission": false,
+  "compiler": "leanprover/lean4:v4.35.0",
+  "diagnostic": {
+    "all_candidate_sites": 33,
+    "all_fixed_commands_pass": 27,
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "historical_negative_sites": 3,
+    "new_negative_sites": 24,
+    "parser_log_sha256": "71a501e81de6acd748c798497b1ca8ae98d839072215327f043c45d173589144",
+    "parser_probe_source_sha256": "741d50b6231263684914b23c9a9a6998e65c9898747557d4a6d6cccd3bdc2969",
+    "parser_receipt_sha256": "9822677088210c1bc86941bde798a0d5cdea6f48abd5f156ea8a1758280e5511",
+    "schema": "FAMILY003_SINGLETON_COMMAND_SYNTAX_PROBE_V2",
+    "singleton_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "singleton_meaning": "KERNEL_CHECKED_RFL",
+    "unchanged_original_passing_sites": [
+      0,
+      8,
+      9,
+      13,
+      24,
+      28
+    ],
+    "unchanged_original_passing_sources": [
+      {
+        "case": 0,
+        "line": 419,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.ChildTransfer",
+        "source_expression_sha256": "f3158fba8a775a61ea5ee2c216aa67be31ac622125d0af2a179f41772f83f8d7"
+      },
+      {
+        "case": 8,
+        "line": 57,
+        "module": "OAI.NumberTheory.DirichletL.Descent.SecondCanonicalChild",
+        "source_expression_sha256": "a0293e727fb230b26f552ca619e9310a013c9d4d3839e29b3b38536d17da343e"
+      },
+      {
+        "case": 9,
+        "line": 62,
+        "module": "OAI.NumberTheory.DirichletL.Descent.SecondCanonicalChild",
+        "source_expression_sha256": "d48389d0a87e4738bafd02457f4ee034579d6be362a3786fa75d98aedebff386"
+      },
+      {
+        "case": 13,
+        "line": 47,
+        "module": "OAI.NumberTheory.DirichletL.Descent.SecondModeParentLists",
+        "source_expression_sha256": "85a378044c5919222f76467bc9e4ccf64f3c766a4c16399671d86a181d11012d"
+      },
+      {
+        "case": 24,
+        "line": 541,
+        "module": "OAI.NumberTheory.DirichletL.Fourier.FrequencyTwists",
+        "source_expression_sha256": "e5f7bcd1f1960646ca65eaa47abd1b1ee5ce754afcd8f45e19a74ad3957dc400"
+      },
+      {
+        "case": 28,
+        "line": 550,
+        "module": "OAI.NumberTheory.DirichletL.RowCompletion.BranchDecoding",
+        "source_expression_sha256": "cfc8e171dad4eaa26fea47da9602a8338ab27223780c9f64d115df95e2dc02f3"
+      }
+    ],
+    "whole_modules": "PENDING"
+  },
+  "effective_inventory_sha256": "6b7a115a684a2474a6f46b167cc7333bf93412c336d7a56985ce4d290fcae0d7",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "6868570249e16d3818f185dadfd2f0283a90bf79419d5b96c8458dbd55ef7474",
+  "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9",
+  "proof_acceptance": false,
+  "reason": "The complete authenticated scan found further Lean 4.35 multiline brace expressions parsed as set builders. Each registered source site fails expected-bar parsing in its actual enclosing declaration, passes after explicit Singleton.singleton notation, and fails again when individually restored. Six original passing candidates remain unchanged. The element bytes and inferred ring type are preserved exactly. Two named public headers in FirstMixedRightTransport receive only this definitionally identical singleton spelling; every other declaration header is byte-identical. Full module elaboration and consumer qualification remain separate.",
+  "rows": [
+    {
+      "after_declaration_headers_sha256": "9de64d7018c0c6f4d6f4e490f84c96a5bc96896bb794c3ae98994d64e0e5ac18",
+      "after_git_blob": "8fbb03ac570e34951d5416bfb0925cb79e4137bf",
+      "after_sha256": "0eb11dddc8de17a0d2f7069cb3c8721d44cf9749bb45db259ca655fa3564e1d5",
+      "before_declaration_headers_sha256": "9de64d7018c0c6f4d6f4e490f84c96a5bc96896bb794c3ae98994d64e0e5ac18",
+      "before_git_blob": "73e5f40950b6680289bfcb55a4fab3a53870ee0a",
+      "before_sha256": "c92a48e22ecf4f5853f90f36a3167bfe72a2d825d3ba7aa32bdc49678b18aa1f",
+      "declaration_header_count": 7,
+      "declaration_headers_literal_unchanged": 7,
+      "diagnostic_cases": [
+        {
+          "case": 3,
+          "fixed_parser": "PASS",
+          "line": 29,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 4,
+          "fixed_parser": "PASS",
+          "line": 32,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.ActualSecondEnergy",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/ActualSecondEnergy.lean",
+      "preimage_evidence": "evidence/actual-second-energy-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (jLabel p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {jLabel p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "1b678994fb54a232a870549f20744dc6fc2a10241404d015bd8637003a221f86",
+      "after_git_blob": "a09395f23efbf845378f377a68680b4ef01bfba8",
+      "after_sha256": "12f5956a2964401a4cc377bf702cdce541232af706ce09697ee4013ffaaa1e1f",
+      "before_declaration_headers_sha256": "1b678994fb54a232a870549f20744dc6fc2a10241404d015bd8637003a221f86",
+      "before_git_blob": "c025acc970b5b178d33110c24425aec3e469dfdb",
+      "before_sha256": "144dc4c2b149a3635dbd857081a98116c28dd3474277598a2629e649be25fb4b",
+      "declaration_header_count": 7,
+      "declaration_headers_literal_unchanged": 7,
+      "diagnostic_cases": [
+        {
+          "case": 5,
+          "fixed_parser": "PASS",
+          "line": 59,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.CanonicalChildSupport",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalChildSupport.lean",
+      "preimage_evidence": "evidence/canonical-child-support-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (jLabel p x.cube.support\n    (fun i=>x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {jLabel p x.cube.support\n    (fun i=>x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "de7fbd2c7642626f3f6b24106ce94cb5b6fa1ea9f8f811192aa3cbb36d1e0270",
+      "after_git_blob": "1899fe411d945cea706759923e28efd9ceb6e059",
+      "after_sha256": "e85f58beca7e089226c3ef2ba9fde0899a33d5b9296e526f6e5a65fa078907d7",
+      "before_declaration_headers_sha256": "de7fbd2c7642626f3f6b24106ce94cb5b6fa1ea9f8f811192aa3cbb36d1e0270",
+      "before_git_blob": "7cf2e76a8e5b25d07ff409c87fc1529e68188ce8",
+      "before_sha256": "a15439b2eb1afce2fa638260eabe92009bd272cd8c009fad158c88b76305166f",
+      "declaration_header_count": 6,
+      "declaration_headers_literal_unchanged": 6,
+      "diagnostic_cases": [
+        {
+          "case": 6,
+          "fixed_parser": "PASS",
+          "line": 23,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 7,
+          "fixed_parser": "PASS",
+          "line": 26,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondAdmissible",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondAdmissible.lean",
+      "preimage_evidence": "evidence/second-admissible-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "a7bd02ef13eb3521a33fcdd83d874abd97c27710de9354e10c5e23822c845a78",
+      "after_git_blob": "4e0f0d390b363f7e6be6536d79b58257d11ef3a1",
+      "after_sha256": "c0127da966710ac61fb6190ec4938bc138f2f91946f93a4d45c17dd7e404714f",
+      "before_declaration_headers_sha256": "a7bd02ef13eb3521a33fcdd83d874abd97c27710de9354e10c5e23822c845a78",
+      "before_git_blob": "c358c178efb412f254e1ffdf6433668c6d00af4e",
+      "before_sha256": "aef441f5a193227b8368b50350fcad1d5c31448c868dd2a9b5c886ef209c120b",
+      "declaration_header_count": 7,
+      "declaration_headers_literal_unchanged": 7,
+      "diagnostic_cases": [
+        {
+          "case": 10,
+          "fixed_parser": "PASS",
+          "line": 64,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 11,
+          "fixed_parser": "PASS",
+          "line": 97,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondCanonicalChild",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondCanonicalChild.lean",
+      "preimage_evidence": "evidence/second-canonical-child-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (jLabel p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {jLabel p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "a8c36f4c6796e5ad8d2e0c0765398bda65d8800d5df472eea774fcfd2888272c",
+      "after_git_blob": "6c502944f304646562755828ab17e41efac91603",
+      "after_sha256": "59e9f6e9c809b3bd2fb353ca7edbec19f3f1d1d12d1b6b364e9b55b2ce88b494",
+      "before_declaration_headers_sha256": "a8c36f4c6796e5ad8d2e0c0765398bda65d8800d5df472eea774fcfd2888272c",
+      "before_git_blob": "aba7a6cba0bd4d3e53b81ffddd1199b27893e7d4",
+      "before_sha256": "9dad1544ee2f7a81b7a374b6855b9f05b5b32f82dc107e175190dc22ca4136ff",
+      "declaration_header_count": 8,
+      "declaration_headers_literal_unchanged": 8,
+      "diagnostic_cases": [
+        {
+          "case": 12,
+          "fixed_parser": "PASS",
+          "line": 49,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondCellParameters",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondCellParameters.lean",
+      "preimage_evidence": "evidence/second-cell-parameters-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (jLabel p x.cube.support\n      (fun i=>x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {jLabel p x.cube.support\n      (fun i=>x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "5906d4ed7b7ac2839c573e8b8c01555d02081875bc663c413660d55293aa6363",
+      "after_git_blob": "3ba5db4a75de1028049d646aaeb0ae47585c4f23",
+      "after_sha256": "f6e0acee7334304c58f9267e03532e388c3bc590efebd5f91653976ec64b9270",
+      "before_declaration_headers_sha256": "5906d4ed7b7ac2839c573e8b8c01555d02081875bc663c413660d55293aa6363",
+      "before_git_blob": "2ca8e5942a1b56b0d2d07834b0943d7d6c1d3d31",
+      "before_sha256": "b1f2b91c006bf26df3084a25f6f14064d389f14757c19a8a9013a7ced748951e",
+      "declaration_header_count": 12,
+      "declaration_headers_literal_unchanged": 12,
+      "diagnostic_cases": [
+        {
+          "case": 14,
+          "fixed_parser": "PASS",
+          "line": 63,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 15,
+          "fixed_parser": "PASS",
+          "line": 112,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondPuncture",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondPuncture.lean",
+      "preimage_evidence": "evidence/second-puncture-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support (fun i => x.cube.leftExponent i+x.cube.rightExponent i)\n        x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support (fun i => x.cube.leftExponent i+x.cube.rightExponent i)\n        x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "a66dc101ebbe3e416925a08e5eee5a7794cbeb9a0cd5db196b40fbdd1f0e41e9",
+      "after_git_blob": "492ff4c6d86941680ff02e695e6eadc9f2334f6e",
+      "after_sha256": "e2fdbc74c3b9b9260a5b6fe6b317e95fd28e5cc56b5ab9f59b436f22689eecfb",
+      "before_declaration_headers_sha256": "a66dc101ebbe3e416925a08e5eee5a7794cbeb9a0cd5db196b40fbdd1f0e41e9",
+      "before_git_blob": "ec259828315ddb3d3c2a297ff7a6a910ef059941",
+      "before_sha256": "05ec768593faed03f5c3fcb05d5575606eee0f5e6bab2f9f6e9628d1c9b9d346",
+      "declaration_header_count": 6,
+      "declaration_headers_literal_unchanged": 6,
+      "diagnostic_cases": [
+        {
+          "case": 16,
+          "fixed_parser": "PASS",
+          "line": 26,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 17,
+          "fixed_parser": "PASS",
+          "line": 73,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondSharpPuncture",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondSharpPuncture.lean",
+      "preimage_evidence": "evidence/second-sharp-puncture-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support (fun i => x.cube.leftExponent i+x.cube.rightExponent i)\n        x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support (fun i => x.cube.leftExponent i+x.cube.rightExponent i)\n        x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "6ef905e4cc3dbf035cf788002176d62e684b9e9ba85529bae0e0bbc9f476854f",
+      "after_git_blob": "8c577ed6d1c9547fc11919e7eefa576b660c401a",
+      "after_sha256": "f7136bc37ccebfeca0b9def3d164a6e1143f11c9f9ebdc0b6d0380a3dcd8f62a",
+      "before_declaration_headers_sha256": "6ef905e4cc3dbf035cf788002176d62e684b9e9ba85529bae0e0bbc9f476854f",
+      "before_git_blob": "afbb3f8fbe58d23f4536aced2793cba156c396b0",
+      "before_sha256": "c0946137613f5e51ba86b421abd21f7ebd2ffad113ad811f4ddeed916f5d569b",
+      "declaration_header_count": 11,
+      "declaration_headers_literal_unchanged": 11,
+      "diagnostic_cases": [
+        {
+          "case": 18,
+          "fixed_parser": "PASS",
+          "line": 141,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 19,
+          "fixed_parser": "PASS",
+          "line": 155,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondSquarefree",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondSquarefree.lean",
+      "preimage_evidence": "evidence/second-squarefree-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (jLabel p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {jLabel p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton ((\u220f i \u2208 x.firstCommon,p i)*jLabel p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {(\u220f i \u2208 x.firstCommon,p i)*jLabel p x.cube.support\n      (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "a8b0b2329a53fb8ca05fe3ab0161dffc4606dedfbbe4968368289c335031d229",
+      "after_git_blob": "b5881e04ec6f2050167898ac0a59ca8129e7299a",
+      "after_sha256": "56bbfc4a673ba33719ea01f3d35ce1f57e85b51ed8be59289be68a0e5355cd8d",
+      "before_declaration_headers_sha256": "a8b0b2329a53fb8ca05fe3ab0161dffc4606dedfbbe4968368289c335031d229",
+      "before_git_blob": "6e00c60e42efac624df56d6fdfa9cbb139441219",
+      "before_sha256": "af280e17b21db8efb8697ecdc2c889bc6a3adaab9781c5e5736461f405d5f6c5",
+      "declaration_header_count": 3,
+      "declaration_headers_literal_unchanged": 3,
+      "diagnostic_cases": [
+        {
+          "case": 20,
+          "fixed_parser": "PASS",
+          "line": 71,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondTripleBounds",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondTripleBounds.lean",
+      "preimage_evidence": "evidence/second-triple-bounds-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit) : Set _)",
+          "before": "Ideal.span {b0Label p x.cube.support\n    (fun i => x.cube.leftExponent i+x.cube.rightExponent i) x.cube.leftBit x.cube.rightBit}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "cfae11c44ec4df596ae5c56e36877f0454b70dab2eb6932ecb1a90dc2cdc3ac5",
+      "after_git_blob": "2907ab1335b223f3a2bd23a9fc0ffde19972ac2c",
+      "after_sha256": "9a31e090f9ca42fd9794c396976945917aa00d2e41a3f7f15d575e12151067f9",
+      "before_declaration_headers_sha256": "cfae11c44ec4df596ae5c56e36877f0454b70dab2eb6932ecb1a90dc2cdc3ac5",
+      "before_git_blob": "18c679d6fa69ce600997246f8a3973dfedf026ab",
+      "before_sha256": "d923cda2ae3b3169bdf4c3dfbd66a0c6e4cbcbe37c3ee48b947f482b2d132d14",
+      "declaration_header_count": 4,
+      "declaration_headers_literal_unchanged": 4,
+      "diagnostic_cases": [
+        {
+          "case": 22,
+          "fixed_parser": "PASS",
+          "line": 80,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 23,
+          "fixed_parser": "PASS",
+          "line": 146,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.Energy.FirstRightAdmission",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/Energy/FirstRightAdmission.lean",
+      "preimage_evidence": "evidence/first-right-admission-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (primeSubsetGenerator (fun P : CommonIndex D C => P.val)\n          (swapSubset C D E)*activeConductor D C) : Set _)",
+          "before": "Ideal.span {primeSubsetGenerator (fun P : CommonIndex D C => P.val)\n          (swapSubset C D E)*activeConductor D C}",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "07dfd2df2242deb3447b11fbaf0578877346ea2049405b01433990dadb034634",
+      "after_git_blob": "1315fa518687f7e31a817e3c30a013a3f27ce69e",
+      "after_sha256": "3d02b196824cb1736a49797906f2834b61fa2a9d3561eb0df98669b54e61c600",
+      "before_declaration_headers_sha256": "eb25303003e3cf7f442a434f44a244061dfaa620a526141ea227a2cc4dd5523f",
+      "before_git_blob": "53b6d58e66321cfd755779a327e48d0e2b83fadd",
+      "before_sha256": "261bd6f4d5c0ab7c91d371225f547f14312399d21ff5f3a02699ac930e6fbb83",
+      "declaration_header_count": 11,
+      "declaration_headers_literal_unchanged": 9,
+      "diagnostic_cases": [
+        {
+          "case": 25,
+          "fixed_parser": "PASS",
+          "line": 65,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 26,
+          "fixed_parser": "PASS",
+          "line": 75,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [
+        {
+          "after_header": "lemma swapped_modulus_factor (C D : Ideal O) (E : Finset (CommonIndex C D)) :\n    Ideal.span (Singleton.singleton (primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n      (swapSubset C D E)*activeConductor D C) : Set _)=\n    Ideal.span {primeSubsetGenerator (fun P : CommonIndex C D=>P.val) E*activeConductor C D}",
+          "after_sha256": "2a73194c1eb53f56bfd6e04453c6dcdaaa28e78d0090fb7ab0b86743628b2985",
+          "before_header": "lemma swapped_modulus_factor (C D : Ideal O) (E : Finset (CommonIndex C D)) :\n    Ideal.span {primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n      (swapSubset C D E)*activeConductor D C}=\n    Ideal.span {primeSubsetGenerator (fun P : CommonIndex C D=>P.val) E*activeConductor C D}",
+          "before_sha256": "4f2a7acbe0a7d691e00e90a59fcc03be079c8a453c5985de456c493d2cce5570",
+          "declaration": "swapped_modulus_factor"
+        },
+        {
+          "after_header": "theorem right_modulus (\u03b7 : Character) (C D : Ideal O) (hC : Supported C)\n    (E : Finset (CommonIndex C D)) (\u03be\u2081 \u03be\u2082 : RayFourExpansion.RayCharacter)\n    (F : FixedPair \u03b7 C D hC E \u03be\u2081 \u03be\u2082) :\n    F.right.modulus=\u03b7.modulus*Ideal.span {fixedBadMask}*Ideal.span {(72:O)}*\n      Ideal.span (Singleton.singleton (primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n        (swapSubset C D E)*activeConductor D C) : Set _)",
+          "after_sha256": "792aa9d0701d6c460261a1159295697140f87cf76f6ea5d4ff855d2050f467e9",
+          "before_header": "theorem right_modulus (\u03b7 : Character) (C D : Ideal O) (hC : Supported C)\n    (E : Finset (CommonIndex C D)) (\u03be\u2081 \u03be\u2082 : RayFourExpansion.RayCharacter)\n    (F : FixedPair \u03b7 C D hC E \u03be\u2081 \u03be\u2082) :\n    F.right.modulus=\u03b7.modulus*Ideal.span {fixedBadMask}*Ideal.span {(72:O)}*\n      Ideal.span {primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n        (swapSubset C D E)*activeConductor D C}",
+          "before_sha256": "fb2795189e74bd534b944fab4bbaee95132ee5f2ad7278193594f57ddeef382a",
+          "declaration": "right_modulus"
+        }
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstMixedRightTransport",
+      "notation_only_header_changes": [
+        "swapped_modulus_factor",
+        "right_modulus"
+      ],
+      "path": "OAI/NumberTheory/DirichletL/Moments/FirstMixedRightTransport.lean",
+      "preimage_evidence": "evidence/first-mixed-right-transport-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n      (swapSubset C D E)*activeConductor D C) : Set _)",
+          "before": "Ideal.span {primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n      (swapSubset C D E)*activeConductor D C}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n        (swapSubset C D E)*activeConductor D C) : Set _)",
+          "before": "Ideal.span {primeSubsetGenerator (fun P : CommonIndex D C=>P.val)\n        (swapSubset C D E)*activeConductor D C}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "25027dbb84c77d79ab4e39977f9d2920c1c4febd5d0a2a820701d4d15a1951ba",
+      "after_git_blob": "ff778ed9b2d0e5a7da9a89dcf9e13311ab5785cb",
+      "after_sha256": "5b60a2ed3867d3a50d79f6e0519955463e2fa16feb2839183439fdd9300b4287",
+      "before_declaration_headers_sha256": "25027dbb84c77d79ab4e39977f9d2920c1c4febd5d0a2a820701d4d15a1951ba",
+      "before_git_blob": "0f5368d05ae6ed9a3892ff811384479ed16c0d2d",
+      "before_sha256": "61322cab57ec244b17c5d2175464de8a7806d65b1b7c4519bc7f6644d9465cd5",
+      "declaration_header_count": 21,
+      "declaration_headers_literal_unchanged": 21,
+      "diagnostic_cases": [
+        {
+          "case": 27,
+          "fixed_parser": "PASS",
+          "line": 266,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.BranchDecoding",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/BranchDecoding.lean",
+      "preimage_evidence": "evidence/branch-decoding-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (freePrimaryPrime (data q m hm rows R F hF hrows v J).movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P.val) : Set _)",
+          "before": "Ideal.span {freePrimaryPrime (data q m hm rows R F hF hrows v J).movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P.val}",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_declaration_headers_sha256": "9e3e67372237e56802480ebc2d8c5a776aa9fcab44b73b2775fc2ab73da059c2",
+      "after_git_blob": "e390c36735ebfcfe7c41398e810cdc4b2c959cde",
+      "after_sha256": "1a3399d2cb130f70817322f0ca25b47ea4bddaa492db50a3545e6d5f14fbb96d",
+      "before_declaration_headers_sha256": "9e3e67372237e56802480ebc2d8c5a776aa9fcab44b73b2775fc2ab73da059c2",
+      "before_git_blob": "f3ec5ad70199af68fd2e94efc21d9fdf294b35a9",
+      "before_sha256": "c5969d08a8987606011e516173ab97859e045856f9d5755ebddbaa6e95e1a296",
+      "declaration_header_count": 23,
+      "declaration_headers_literal_unchanged": 23,
+      "diagnostic_cases": [
+        {
+          "case": 29,
+          "fixed_parser": "PASS",
+          "line": 263,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 30,
+          "fixed_parser": "PASS",
+          "line": 299,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 31,
+          "fixed_parser": "PASS",
+          "line": 303,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        },
+        {
+          "case": 32,
+          "fixed_parser": "PASS",
+          "line": 676,
+          "old_parser": "FAIL_EXPECTED_BAR",
+          "per_site_restoration": "FAIL_EXPECTED_BAR"
+        }
+      ],
+      "header_refinements": [],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.ReflectedFibers",
+      "notation_only_header_changes": [],
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/ReflectedFibers.lean",
+      "preimage_evidence": "evidence/reflected-fibers-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "Ideal.span (Singleton.singleton (freePrimaryPrime (data q m hm rows R F hF hrows v J).movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P.val) : Set _)",
+          "before": "Ideal.span {freePrimaryPrime (data q m hm rows R F hF hrows v J).movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P.val}",
+          "count": 2
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (freePrimaryPrime D.movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P) : Set _)",
+          "before": "Ideal.span {freePrimaryPrime D.movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P}",
+          "count": 1
+        },
+        {
+          "after": "Ideal.span (Singleton.singleton (freePrimaryPrime D.movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P.val) : Set _)",
+          "before": "Ideal.span {freePrimaryPrime D.movingIdeal\n        (CanonicalCoefficientClass.fixedBaseConductor q*Ideal.span {(72:Eis)}) P.val}",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "schema": "STEP4_SINGLETON_CONTINUATION_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

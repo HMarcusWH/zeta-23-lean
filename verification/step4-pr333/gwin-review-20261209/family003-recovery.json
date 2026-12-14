@@ -1,0 +1,97 @@
+{
+  "alternate_kernel": "NOT_RUN",
+  "canonical_admission": false,
+  "date": "2026-12-09",
+  "dependency_closure": "NOT_RUN",
+  "earlier_observed_controls": {
+    "source": "Successful tool output before the executor outage; consolidated raw test logs could not be saved afterward",
+    "test_assembly": {
+      "normal": {
+        "failed": 0,
+        "passed": 6
+      },
+      "optimized": {
+        "failed": 0,
+        "passed": 6
+      }
+    },
+    "test_family003": {
+      "normal": {
+        "failed": 0,
+        "passed": 8
+      },
+      "optimized": {
+        "failed": 0,
+        "passed": 8
+      }
+    }
+  },
+  "files": [
+    {
+      "bytes": 18482,
+      "git_blob": "7abd3cce59439f3dca7d42888048a1bc05e63435",
+      "github_readback": "EXACT",
+      "path": "verification/step4-pr333/qualify_family003.py",
+      "recovery_basis": "Reconstructed bytes match the SHA-256 observed before the executor outage",
+      "sha256": "33c1cf1057329916992dc64b205edf725382c2ed56ea050acf8f0826af7007b8"
+    },
+    {
+      "bytes": 2330,
+      "git_blob": "54c9bc4f5659a87514ec0908f6a3f75e32dcb62d",
+      "github_readback": "EXACT",
+      "path": "verification/step4-pr333/expected/Family003Expected.lean",
+      "recovery_basis": "Reconstructed from the exact successful apply_patch tool inputs; no original pre-outage digest was available",
+      "sha256": "0991f74490e9f007be50b02cbb5ee4c5f8df93d7710c7fe4150839ab51b44b33"
+    },
+    {
+      "bytes": 5555,
+      "git_blob": "c89386d49f71d31046155ce16d2cac5f61222a55",
+      "github_readback": "EXACT",
+      "path": "verification/step4-pr333/test_family003.py",
+      "recovery_basis": "Reconstructed from the exact successful apply_patch tool inputs; no original pre-outage digest was available",
+      "sha256": "4c93f092c022c1b6fbae0df1e8bbcd7570d3f5c606b8b4b169e7d0173d07f5ba"
+    },
+    {
+      "bytes": 820,
+      "git_blob": "6a84bc36dbd33f3ea962f103b80c527a37acba4c",
+      "github_readback": "EXACT",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-source-only.json",
+      "recovery_basis": "Reconstructed bytes match the SHA-256 observed before the executor outage",
+      "sha256": "37d4cfe82d4f4bdaba837ddbbfea2dbe0cb3e6a8902ea14d54c4989997a1252a"
+    }
+  ],
+  "independent_repeat": "NOT_RUN",
+  "inherited_metadata_note": "The preserved source-only receipt retains fixture_freeze from s3_direct.identity(). It is not a freeze for the new supplemental Family003Expected.lean fixture. The executed qualifier was preserved without silently changing that metadata.",
+  "proof_acceptance": false,
+  "proof_authority": false,
+  "recovery_validation": {
+    "algorithm": "Pure JavaScript SHA-256 with UTF-8 encoding",
+    "known_vectors": [
+      "empty string",
+      "abc"
+    ],
+    "post_recovery_tests_run": false,
+    "qualifier_matches": true,
+    "qualifier_pre_outage_sha256": "33c1cf1057329916992dc64b205edf725382c2ed56ea050acf8f0826af7007b8",
+    "source_only_receipt_matches": true,
+    "source_only_receipt_pre_outage_sha256": "37d4cfe82d4f4bdaba837ddbbfea2dbe0cb3e6a8902ea14d54c4989997a1252a",
+    "uploaded_contents_read_back": true
+  },
+  "schema": "GWIN_FAMILY003_OFFLINE_RECOVERY_V1",
+  "source_base": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "source_rehearsal": {
+    "exit_code": 0,
+    "full_upstream_receipt_note": "The full 2,943-module manifest was saved in the executor before the outage but its full contents were not retained in tool output. It was not reconstructed or uploaded.",
+    "full_upstream_receipt_recovered": false,
+    "source_count": 2943,
+    "source_counts_by_library": {
+      "OAI": 2924,
+      "PrimeNumberTheoremAnd": 4,
+      "RellichKondrachov": 15
+    },
+    "upstream_receipt_sha256": "3d5c9d442fcc41632780e457f4a0b45c4088cf0c312ff1ad99234cb708e9526b"
+  },
+  "source_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "status": "RECOVERED_SOURCE_AND_SOURCE_ONLY_RECEIPT",
+  "stock_lean": "NOT_RUN"
+}

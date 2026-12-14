@@ -1,0 +1,35 @@
+{
+  "event": "finish",
+  "elapsed_seconds": 603.541,
+  "process_exit_code": -15,
+  "return_code": 124,
+  "forced_stop": "timeout",
+  "user_seconds": 27.488091,
+  "system_seconds": 173.429057,
+  "maxrss_kib": 943632,
+  "metadata": {
+    "event": "start",
+    "command": [
+      "lake",
+      "build",
+      "GenericSupportChecks"
+    ],
+    "cwd": "/workspace/scratch/8d91f3fe3c43/s4-generic-qualified-stage",
+    "cpus": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "LEAN_NUM_THREADS": "2",
+    "RAYON_NUM_THREADS": "1",
+    "limit_seconds": 600,
+    "started_utc": "2026-12-09T15:38:23.075719+00:00",
+    "source_sha256": {
+      "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0",
+      "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean": "32ffcf3cedf37e0663933eba72ebebfeb046be5ddb8f2ef30abb515facc44bef",
+      "Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean": "5fa544efdfca41f34a25ef03ebbaf0411a826795254f04a0bc4ddced5eb4bfcd",
+      "GenericSupportChecks.lean": "594006bb05b02655f8b0f61d291526c409c54ab72d116a205224ddcc1a4d44b7"
+    }
+  }
+}

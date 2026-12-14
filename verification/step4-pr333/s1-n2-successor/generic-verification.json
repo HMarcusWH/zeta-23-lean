@@ -1,0 +1,153 @@
+{
+  "scope": "one generic finite-weight persistence theorem, narrowed import diagnostic only",
+  "root": "Zeta23.Step4Compression.Common.summable_indicator_of_bounded_persistent_snapshots",
+  "status": "BLOCKED_BEFORE_THEOREM_CHECK_MISSING_MATHLIB_OBJECT",
+  "stock_acceptance": false,
+  "exact_type_acceptance": false,
+  "axiom_acceptance": false,
+  "closure_acceptance": false,
+  "alternate_acceptance": false,
+  "mathlib_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "repository_candidate_blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+  "local_candidate_difference": "Only import Mathlib was replaced by import Mathlib.Topology.Algebra.InfiniteSum.Real, and one terminal newline was added. The proof body is unchanged.",
+  "frozen_expected_blob": "fe22600da79a75eeac0324d1a9ce92b03b3316ec",
+  "frozen_expected_commit": "69fe5e53c562881436290e76b350aaaac4eb74c7",
+  "compile": {
+    "command": [
+      "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/bin/lean",
+      "-M",
+      "650",
+      "-o",
+      "/tmp/s1-generic-verification/mathlib/.lake/build/lib/lean/Zeta23/Step4Compression/Common/FiniteWeightPersistence.olean",
+      "/tmp/s1-generic-verification/mathlib/Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean"
+    ],
+    "cwd": "/tmp/s1-generic-verification/mathlib",
+    "lean_path": "/tmp/s1-generic-verification/mathlib/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/batteries/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/plausible/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/aesop/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/Qq/.lake/build/lib/lean:/tmp/gwin-native-stage/.lake/packages/mathlib/.lake/build/lib/lean",
+    "source_sha256": "68c20ac6616a86177c418849df5f408c431da5ee0b2d5b3e1e814c71adc0f374",
+    "expected_original_blob": "fe22600da79a75eeac0324d1a9ce92b03b3316ec",
+    "timestamp": "2026-12-09T15:14:54.149921+00:00"
+  },
+  "compile_result": {
+    "exit_code": 1,
+    "olean_exists": false
+  },
+  "exact_error": "/tmp/s1-generic-verification/mathlib/Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean:1:0: error: object file '/tmp/gwin-native-stage/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/InfiniteSum/Real.olean' of module Mathlib.Topology.Algebra.InfiniteSum.Real does not exist\n",
+  "earlier_resource_attempts": [
+    {
+      "command_file": "cache_command.json",
+      "result": {
+        "exit_code": -15,
+        "seconds": 24.1,
+        "disk_free": 864403456
+      },
+      "cause": "supervisor disk guard: free workspace below900MiB"
+    },
+    {
+      "command_file": "cache_tmp_command.json",
+      "result": {
+        "exit_code": -9,
+        "seconds": 94.4,
+        "tmp_free": 3402752000
+      },
+      "cause": "SIGKILL during dependency materialization; no supervisor guard fired; OOM not independently confirmed"
+    },
+    {
+      "command_file": "direct_cache_command.json",
+      "result": {
+        "exit_code": -15,
+        "seconds": 0,
+        "tmp_free": 249987072
+      },
+      "cause": "supervisor tmp guard before cache work: free tmp249987072bytes below500MiB"
+    }
+  ],
+  "controls": "positive literal/rigid challenge and two negative controls authored; not executed because candidate import blocked",
+  "leanchecker": "not run on the candidate: no compiled .olean; a help-probe without recognized help mode was killed and supplies no proof evidence",
+  "files": {
+    "candidate": {
+      "path": "/tmp/s1-generic-verification/mathlib/Zeta23/Step4Compression/Common/FiniteWeightPersistence.lean",
+      "bytes": 2517,
+      "sha256": "68c20ac6616a86177c418849df5f408c431da5ee0b2d5b3e1e814c71adc0f374"
+    },
+    "literal_expected": {
+      "path": "/tmp/s1-generic-verification/mathlib/GenericSnapshotExpected.lean",
+      "bytes": 815,
+      "sha256": "5792625e1b949bed3d2ec1fa85eaa1e1bff5bea1ef1e21a417fd50b79831dea1"
+    },
+    "frozen_expected_source": {
+      "path": "/workspace/scratch/ee674bd8d396/generic-verification/SnapshotExpected_frozen_source.lean",
+      "bytes": 4323,
+      "sha256": "b07f34954ef4b1baa17295498fe20084c44c70e1376b98793de0795b5ecec00b"
+    },
+    "positive_challenge": {
+      "path": "/tmp/s1-generic-verification/mathlib/GenericChallenge.lean",
+      "bytes": 1563,
+      "sha256": "4883da13f9803bd0853506d7cb1fb3c7c2d5ff2cbe5651bd4b06fde3adf5d264"
+    },
+    "negative_type_challenge": {
+      "path": "/tmp/s1-generic-verification/mathlib/GenericNegativeType.lean",
+      "bytes": 1312,
+      "sha256": "69bf24f0a9148ddd96b82017d23fa37debd002a13e1754500766258717818298"
+    },
+    "negative_kind_challenge": {
+      "path": "/tmp/s1-generic-verification/mathlib/GenericNegativeKind.lean",
+      "bytes": 1376,
+      "sha256": "75aa52add8abd03727f275c2c44c2619d736e1ecb21cee3c1a611f978ce48193"
+    },
+    "compile_log": {
+      "path": "/workspace/scratch/ee674bd8d396/generic-verification/direct_compile.log",
+      "bytes": 305,
+      "sha256": "e23bfc95ea907be25829b576dfa52e5c9d5b4ae3b7dc3765a5763ce6341044c5"
+    },
+    "compile_command": {
+      "path": "/workspace/scratch/ee674bd8d396/generic-verification/direct_compile_command.json",
+      "bytes": 1170,
+      "sha256": "88a3353e1c8b2def242b33cbfd8278fdc01fa8e497a42bf646fc980ed20e12de"
+    },
+    "compiler": {
+      "path": "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/bin/lean",
+      "bytes": 9024,
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "manifest": {
+      "path": "/tmp/s1-generic-verification/mathlib/lake-manifest.json",
+      "bytes": 2811,
+      "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    },
+    "cache_initial_log": {
+      "path": "/workspace/scratch/ee674bd8d396/generic-verification/cache_get.log",
+      "bytes": 261,
+      "sha256": "ef9202a06fde8d6e0006db41be70bdc7bdf958b3d6a2e31c4aaf90f300e6112c"
+    },
+    "cache_bootstrap_log": {
+      "path": "/workspace/scratch/ee674bd8d396/generic-verification/cache_tmp_get.log",
+      "bytes": 1240,
+      "sha256": "32329fab6ca0929b792dffea9ee46e9b230863e55dd78fe52b5ba9ba2bf17126"
+    },
+    "cache_direct_log": {
+      "path": "/workspace/scratch/ee674bd8d396/generic-verification/direct_cache_get.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "timestamp_utc": "2026-12-09T15:16:48.098573+00:00",
+  "original_agent_receipt_sha256": "36c014d094a5aa6ca15a82f940ffa4c17acaddeb98d7873f9582b7222c83e939",
+  "canonical_input_comparison": {
+    "checked_by": "root against the checked-out immutable repository blobs",
+    "candidate": {
+      "git_blob": "c6aa67a609a0e94a4dba6da6be568ee156d255cf",
+      "bytes": 2482,
+      "sha256": "b7300a35a21620771dba37246122ede6f14ae6c8fc53255110171915b958f13d",
+      "diagnostic_difference": "narrower import and one additional terminal newline"
+    },
+    "frozen_expected": {
+      "git_blob": "fe22600da79a75eeac0324d1a9ce92b03b3316ec",
+      "bytes": 4322,
+      "sha256": "54fb8ec6fd805898a7b3ac028ce834026b5723935d5f5f47f070dbafb76e47c4",
+      "diagnostic_difference": "one additional terminal newline"
+    },
+    "exact_repository_bytes_compiled": false,
+    "theorem_body_reached": false
+  }
+}

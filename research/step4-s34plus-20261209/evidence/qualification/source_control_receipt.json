@@ -1,0 +1,63 @@
+{
+  "head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "timestamp": "2026-12-09T14:45:20.800116+00:00",
+  "scope": "SOURCE_CONTROLS_ONLY_NOT_LEAN_OR_KERNEL_ACCEPTANCE",
+  "sparse_checkout": true,
+  "checks": [
+    {
+      "name": "test_assembly.normal",
+      "command": [
+        "python3",
+        "-B",
+        "verification/step4-pr333/test_assembly.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/54030fea9fc8/qualification/test_assembly.normal.log",
+      "sha256": "144e7efdd68b47e9d12c36f48c4abf002f8a3a91ad5411ea0cfe97665dba5bae"
+    },
+    {
+      "name": "test_assembly.optimized",
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "verification/step4-pr333/test_assembly.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/54030fea9fc8/qualification/test_assembly.optimized.log",
+      "sha256": "ad5a002a082a6102a2f639a8d08905fd30fd863425747742779795294e582e0f"
+    },
+    {
+      "name": "source_policy.normal",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "research.RHRC.integration.documentation_combined.test_step4_publication_scope",
+        "research.RHRC.integration.documentation_combined.test_step4_scope",
+        "research.RHRC.integration.documentation_combined.test_december_publication_scope"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/54030fea9fc8/qualification/source_policy.normal.log",
+      "sha256": "d16a4933ecacc1bd2d10aa26b7aadd1225b22840f51aefff55a4770fb8a8745b"
+    },
+    {
+      "name": "source_policy.optimized",
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "-m",
+        "unittest",
+        "research.RHRC.integration.documentation_combined.test_step4_publication_scope",
+        "research.RHRC.integration.documentation_combined.test_step4_scope",
+        "research.RHRC.integration.documentation_combined.test_december_publication_scope"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/54030fea9fc8/qualification/source_policy.optimized.log",
+      "sha256": "f879feaeba7a9aa6c084991ef251154db1958b88cba721fd8893edbb033a968f"
+    }
+  ]
+}

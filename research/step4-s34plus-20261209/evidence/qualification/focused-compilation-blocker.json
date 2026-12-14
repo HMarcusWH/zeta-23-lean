@@ -1,0 +1,286 @@
+{
+  "status": "BLOCKED_PREREQUISITES_NO_SUPPORT_THEOREM_VERIFICATION",
+  "created_at_utc": "2026-12-09T15:20:38.808201+00:00",
+  "base_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "base_tree": "d5de256b4896caeb40e51479943992fd6701e4c7",
+  "candidate_commit": "5a939d94c781b7f6a52ac5c4696ce0c640f75e03",
+  "candidate_tree": "a5226f6e5af0bfe1d11a7a7e3bffef3e7ac20b9c",
+  "local_repo_head": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "source_binding": "Candidate working-file bytes are identified below. The local checkout HEAD remains the exact baseline.",
+  "compiler": {
+    "version": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "official_archive_url": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst",
+    "official_asset_id": 634574462,
+    "archive_bytes": 594481375,
+    "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "archive_verification": "Independent sha256sum matched official release metadata before extraction. Our own archive was removed only after successful runtime smoke.",
+    "runtime_smoke_exit": 0,
+    "runtime_smoke_output": "'Nat.add_assoc' does not depend on any axioms\n",
+    "reuse": {
+      "authenticated_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+      "verified_peer": "/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux",
+      "verification": "all installed own regular files byte hash matched peer; symlinks matched",
+      "file_count": 12736,
+      "total_bytes": 2381538669
+    },
+    "reuse_policy": "Verified identical peer runtime reused read-only; only our duplicate extracted runtime was removed."
+  },
+  "mathlib": {
+    "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "manifest_packages": [
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "dependencies_checked": "All eight local package HEADs matched manifest revisions before cache bootstrap.",
+    "cache_objects_obtained": false
+  },
+  "sources": {
+    "Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean": {
+      "path": "/workspace/scratch/54030fea9fc8/s34plus-repo/Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean",
+      "bytes": 2370,
+      "sha256": "c172206e89e19e3e145a99f58b8e745ed8b946cb81f63333068f059dcd7393a9",
+      "git_blob": "a27ade9defdbcc1eec1eb8fec6d410c958235267"
+    },
+    "Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean": {
+      "path": "/workspace/scratch/54030fea9fc8/s34plus-repo/Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean",
+      "bytes": 5675,
+      "sha256": "54deace5781feb3122d7cc415859e522bf92531d470e8744d95679a723540bd0",
+      "git_blob": "cf50a47dd638f4146b615f6a584368fd552fedc3"
+    },
+    "Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean": {
+      "path": "/workspace/scratch/54030fea9fc8/s34plus-repo/Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean",
+      "bytes": 4673,
+      "sha256": "ef30e004b5a86461cabc6fd592467c16cf4cdcaf7b87c49e55c09307d45b9498",
+      "git_blob": "6c29a006068cd2e38242b7ee3a28f2dbc7a8ccd5"
+    }
+  },
+  "attempts": [
+    {
+      "command": "lake build Cache.Main:olean",
+      "exit_code": 1,
+      "log": "cache-bootstrap.log",
+      "disposition": "Initial proofwidgets checkout failed: No space left on device."
+    },
+    {
+      "command": "lake build Cache.Main:olean",
+      "exit_code": 0,
+      "log": "cache-bootstrap-retry.log",
+      "disposition": "22 cache-tool Lean jobs built; infrastructure only, not candidate theorem checking."
+    },
+    {
+      "command": "lake env lean -j1 -M1024 --run Cache/Main.lean get [five scalar imports]",
+      "exit_code": -6,
+      "log": "cache-scalar.log",
+      "disposition": "2500MiB address-space cap prevented thread startup; cap was not retained."
+    },
+    {
+      "command": "lean -j1 -M1024 --run Cache/Main.lean get [five scalar imports]",
+      "exit_code": 1,
+      "log": "cache-scalar-retry.log",
+      "disposition": "Pinned cache tool requires native implementation of Cache.Cli.parseFlagOpt."
+    },
+    {
+      "command": "lake build cache",
+      "exit_code": 1,
+      "log": "cache-native-bootstrap.log",
+      "disposition": "Some native C-object targets failed; log contains no theorem diagnostics."
+    },
+    {
+      "command": "Sequential lake build [Cache native C-object targets]",
+      "exit_code": 1,
+      "log": "cache-native-sequential.log",
+      "disposition": "Lean, OpenPrivate, and IO targets succeeded. Wrapper exited after Cache.Hashing:c.o exceeded 60 seconds; no cache executable completed."
+    },
+    {
+      "command": "timeout --kill-after=5s 90s lake -v build cache",
+      "exit_code": 124,
+      "log": "cache-native-final.log",
+      "exit_receipt": "cache-native-final.exit",
+      "disposition": "Final bounded attempt timed out before producing log output or cache executable. Parent directed no further bootstrap attempts."
+    },
+    {
+      "command": [
+        "/workspace/scratch/54030fea9fc8/qualification/runtime-minimal/bin/lean",
+        "-j1",
+        "-M1024",
+        "/workspace/scratch/54030fea9fc8/s34plus-repo/Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean"
+      ],
+      "exit_code": 1,
+      "log": "scalar-prerequisite.log",
+      "disposition": "Prerequisite probe stopped at source line 1: unknown module prefix Mathlib. The theorem body was not elaborated."
+    }
+  ],
+  "resource_limits": {
+    "proof_probe_lean_memory_mb": 1024,
+    "native_final_timeout_seconds": 90,
+    "native_sequential_target_timeout_seconds": 60,
+    "no_full_toolchain_extraction_in_tmpfs_after_recovery": true,
+    "free_workspace_bytes_at_receipt": 1812578304
+  },
+  "support_results": {
+    "selected_near_aggregate_budget": "BLOCKED_AT_IMPORT",
+    "ValuationPivotMatrix": "NOT_RUN",
+    "ValuationQuotientPivots": "NOT_RUN",
+    "candidate_axioms": "NOT_RUN",
+    "independent_exact_type_comparison": "NOT_RUN",
+    "alternate_kernel": "NOT_RUN",
+    "full_arithmetic_build": "NOT_RUN"
+  },
+  "claims": {
+    "stock_runtime_smoke": true,
+    "stock_support_theorems_compiled": false,
+    "candidate_theorem_failure_observed": false,
+    "strict_selected_index_supplier": false,
+    "full_dependency_closure": false,
+    "proof_authority": false,
+    "scientific_admission": false,
+    "source_policy_promotion": false
+  },
+  "artifacts": {
+    "RuntimeSmoke.lean": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/RuntimeSmoke.lean",
+      "bytes": 75,
+      "sha256": "54908b3fa959b8b64772d8a02af31668729df3bc9ce126da582cbe0bb9ff5130",
+      "git_blob": "992d5af34254695ce916bb8965e96a4fd547aeba"
+    },
+    "runtime-smoke.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/runtime-smoke.log",
+      "bytes": 46,
+      "sha256": "6a93bc363a52845c08905bc34ad030c1a7821ec24d51a89a4cf7df4ae620e816",
+      "git_blob": "72c763982a7a542ed34c5ae973d9c2f81819822d"
+    },
+    "compiler-provision.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/compiler-provision.json",
+      "bytes": 677,
+      "sha256": "63fa8628292008a8e535c5a8b057b48685bdc0091ba6678be3a21521c7d6df6a",
+      "git_blob": "b218a84226595cb7e4542629d17e63b41ddc9b77"
+    },
+    "runtime-readonly-reuse.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/runtime-readonly-reuse.json",
+      "bytes": 2289374,
+      "sha256": "df2181ce85936d3d72e3daf5b65602268b8d088da6faaf056b4fc7f47b8bbba7",
+      "git_blob": "27a90316296178d5583a7f6229dc9ec0eb57628b"
+    },
+    "runtime-minimal-inventory.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/runtime-minimal-inventory.json",
+      "bytes": 471029,
+      "sha256": "d175964a4b5ccbad4a4cd5bfb7dc12ee31841e72de2adfe2ed89507b52c7582f",
+      "git_blob": "50a89316f83700c1595fcce73dbacb921ac7aa66"
+    },
+    "cache-bootstrap.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-bootstrap.log",
+      "bytes": 1239,
+      "sha256": "5383634ae9577eb950083ba5dc185dcd875824dbdacff08032851a5991c495ff",
+      "git_blob": "0ba23ecd29970d0f7c4170ecb3614e41084a0a16"
+    },
+    "cache-bootstrap-retry.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-bootstrap-retry.log",
+      "bytes": 799,
+      "sha256": "c691181bcfbc8fc3a6e2605b6010a49b6593857ec0f0ee8b1662a5b67668bb35",
+      "git_blob": "4356f207759d92cc3be33dde2c9960bb8a03d67e"
+    },
+    "cache-scalar.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-scalar.json",
+      "bytes": 484,
+      "sha256": "707466be87404aa5b3af1c77f5f639db95a9aacfdd260a4f4a38ade2481726c7",
+      "git_blob": "b1ed420aa62889c341781b2bd1dc18c965c3baa0"
+    },
+    "cache-scalar.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-scalar.log",
+      "bytes": 132,
+      "sha256": "8359249f494db5081050f585a4c9d589f4edb85f31252481b841f195761fd4f1",
+      "git_blob": "a87d508b9de10c249dddafba203b29526c5374ad"
+    },
+    "cache-scalar-retry.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-scalar-retry.json",
+      "bytes": 531,
+      "sha256": "66367af5130717cf005b0c9b18908c553bd56ceeb83f2bb312f05c250833c577",
+      "git_blob": "1604b214c1d9081d815cf28479e9941bfa441501"
+    },
+    "cache-scalar-retry.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-scalar-retry.log",
+      "bytes": 335,
+      "sha256": "bd497192cead5cd5b5e62053da9dc8c07f275e1902de483499aa8c9cfaa327fd",
+      "git_blob": "dccdc271f83c791a28049d7462d6c5adc98af3f9"
+    },
+    "cache-native-bootstrap.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-native-bootstrap.json",
+      "bytes": 183,
+      "sha256": "a7bc64ba4ee751ed8e3592be3263fdf0eb5821bf7fdc28d4e7ede009de0b5999",
+      "git_blob": "aa7ce0a0c4674b84f1d2ca8eeebb54ec67a9adc3"
+    },
+    "cache-native-bootstrap.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-native-bootstrap.log",
+      "bytes": 667,
+      "sha256": "b55f72f6b276b663566f9be60ef8078b17f491e80570755990f03adca7338ce6",
+      "git_blob": "018693a368f4f5c438f6bf98c9a89a0f58b03856"
+    },
+    "cache-native-sequential.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-native-sequential.log",
+      "bytes": 411,
+      "sha256": "b5f606ed31e78c97079c9a3d8cbec251f402bb6d384da00f035f58aa4d471ca2",
+      "git_blob": "851e0d79eab8d46a3e6aa1a244174beb1f81f3dc"
+    },
+    "cache-native-final.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-native-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "cache-native-final.exit": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/cache-native-final.exit",
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "git_blob": "fc902f4f956b349ac5763a01f37a53ee607614d5"
+    },
+    "scalar-prerequisite.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/scalar-prerequisite.json",
+      "bytes": 580,
+      "sha256": "302cc979302671d1e21dd0babf99233e07913d9921633c2a8eabe15a208969ad",
+      "git_blob": "51baf170e5bfbc8b4581ce271550bb22b767f21b"
+    },
+    "scalar-prerequisite.log": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/scalar-prerequisite.log",
+      "bytes": 393,
+      "sha256": "bcad910bac1c15e5b09391cb58eaaaad6c246936b660286ba96fae2b51cb9e76",
+      "git_blob": "5c53b5a659d82be676e266bf8ce668e66516c08b"
+    },
+    "source_control_receipt.json": {
+      "path": "/workspace/scratch/54030fea9fc8/qualification/source_control_receipt.json",
+      "bytes": 2214,
+      "sha256": "b6232c66974c02c18abf17a8d252de2e3237fda263cefd1f43f07a0057b40ff4",
+      "git_blob": "f5dd53cfee71cb4cb1b5199fc96b3071453104c3"
+    }
+  }
+}

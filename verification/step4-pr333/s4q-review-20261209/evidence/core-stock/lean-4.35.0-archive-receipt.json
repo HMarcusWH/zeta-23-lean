@@ -1,0 +1,9 @@
+{
+  "asset_id": 634574462,
+  "url": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst",
+  "bytes": 594481375,
+  "sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "expected_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "matches_official_release_metadata": true,
+  "elapsed_seconds": 29.51
+}

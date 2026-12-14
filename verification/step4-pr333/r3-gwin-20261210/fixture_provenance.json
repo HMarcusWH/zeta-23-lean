@@ -1,0 +1,13 @@
+{
+  "schema": "R3_GWIN_LITERAL_EXPECTATION_V1",
+  "baseline": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "fixture": "PrimePowerExpected.lean",
+  "sha256": "a5beeb465376873c84828ad7aa46109b6b0d6289a30b73409f313cb9b4bcc7c7",
+  "size": 2101,
+  "independent_author": "apvk_literature subagent",
+  "candidate_read": false,
+  "candidate_exists_at_freeze": false,
+  "fixture_scope": "Three unconditional progression prime-power roots; all finite sums literal; public source import only",
+  "qualification": "NOT_COMPILED",
+  "proof_acceptance": false
+}

@@ -1,0 +1,76 @@
+name: Step4 M24-M26 staged intake - provisional replay
+# The landing PR uses the successor orchestrator for the immutable source
+# guards and current compact replays. This workflow replays the historical branch.
+on:
+  push:
+    branches: [research/pr333-e2-h1-m23-20261202]
+    paths:
+      - 'Zeta23Arithmetic/Research/Step4Compression/Continuation/**'
+      - 'verification/step4-pr333/**'
+      - '.github/workflows/step4-pr333-intake.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Validate exact additive sources and run gate mutation tests
+        run: |
+          set -euo pipefail
+          python verification/step4-pr333/verify_contracts.py
+          python -O verification/step4-pr333/verify_contracts.py
+          python verification/step4-pr333/test_intake_gate.py
+          python -O verification/step4-pr333/test_intake_gate.py
+      - name: Reproduce finite-control receipts
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check sympy==1.14.0
+          python verification/step4-pr333/intake_controls.py
+  provisional_replay:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scope: [continuation-intake-population, continuation-intake-core, continuation-intake-attributed]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      STEP4_REPLAY_SCOPE: ${{ matrix.scope }}
+      STEP4_REPLAY_PURPOSE: stock
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Materialize isolated compact epoch
+        run: bash verification/step4-pr333/prepare.sh compact "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/step4-stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Replay exact types and stock axioms - provisional only
+        run: python verification/step4-pr333/replay.py compact "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+      - name: Preserve exact-head provisional artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: step4-m27-${{ matrix.scope }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/step4-receipt
+          if-no-files-found: warn

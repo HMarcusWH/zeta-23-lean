@@ -1,0 +1,260 @@
+{
+  "schema": "R3_S34SLACK_PROPOSED_SUPPLEMENTAL_MAP_V1",
+  "status": "PROPOSED_FOR_CENTRAL_REVIEW_NOT_FROZEN_REGISTRY",
+  "base": "9f62bf89b4e86adcdfea155c2322859bed000bdd",
+  "root_count": 10,
+  "original_contract_units": 186,
+  "original_expected_files": 136,
+  "original_registries": 5,
+  "compiler": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_acceptance": false,
+  "independent_supplier_admitted": false,
+  "roots": [
+    {
+      "id": "R3-05.01",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.selected_signed_overhead_lower",
+      "scope": "signed-aggregate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.SignedAggregateCompensation",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/SignedAggregateCompensation.lean",
+      "source_sha256": "1072bed2d290a5770c82e7ef7c3d977babd76cfe2dc5370be8f5f13b0025ed94",
+      "source_blob": "399c41b0ecb0942600873ca56675b0923d535d00",
+      "expected": "R3S34SlackSignedAggregateExpected.SelectedSignedOverhead",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/SignedAggregateExpected.lean",
+      "fixture_module": "R3Expected.F001",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.02",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.served_signed_pivot_budget_bound",
+      "scope": "signed-aggregate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.SignedAggregateCompensation",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/SignedAggregateCompensation.lean",
+      "source_sha256": "1072bed2d290a5770c82e7ef7c3d977babd76cfe2dc5370be8f5f13b0025ed94",
+      "source_blob": "399c41b0ecb0942600873ca56675b0923d535d00",
+      "expected": "R3S34SlackSignedAggregateExpected.ServedSignedPivotBound",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/SignedAggregateExpected.lean",
+      "fixture_module": "R3Expected.F001",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.03",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.served_signed_pivot_density_at_scale",
+      "scope": "signed-aggregate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.SignedAggregateCompensation",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/SignedAggregateCompensation.lean",
+      "source_sha256": "1072bed2d290a5770c82e7ef7c3d977babd76cfe2dc5370be8f5f13b0025ed94",
+      "source_blob": "399c41b0ecb0942600873ca56675b0923d535d00",
+      "expected": "R3S34SlackSignedAggregateExpected.ServedSignedPivotDensity",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/SignedAggregateExpected.lean",
+      "fixture_module": "R3Expected.F001",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.04",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.eventual_no_selected_uniform_signed_aggregate",
+      "scope": "signed-aggregate",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.SignedAggregateCompensation",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/SignedAggregateCompensation.lean",
+      "source_sha256": "1072bed2d290a5770c82e7ef7c3d977babd76cfe2dc5370be8f5f13b0025ed94",
+      "source_blob": "399c41b0ecb0942600873ca56675b0923d535d00",
+      "expected": "R3S34SlackSignedAggregateExpected.EventualNoSelectedUniformSignedAggregate",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/SignedAggregateExpected.lean",
+      "fixture_module": "R3Expected.F001",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.05",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.primeError_right_transport",
+      "scope": "actual-clipped-grid",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClippedGrid",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualClippedGrid.lean",
+      "source_sha256": "1e24899ab0a4258a24121f293f4aa5aeaaed64c277ff2527535ec12c0c9413fb",
+      "source_blob": "a2578f14cb76b172d25d42ceb0594dc4b7abaacf",
+      "expected": "S34SlackR3MeshExpected.RightTransport",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridExpected.lean",
+      "fixture_module": "R3Expected.F002",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.06",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.primeError_power_mesh_bound",
+      "scope": "actual-clipped-grid",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClippedGrid",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualClippedGrid.lean",
+      "source_sha256": "1e24899ab0a4258a24121f293f4aa5aeaaed64c277ff2527535ec12c0c9413fb",
+      "source_blob": "a2578f14cb76b172d25d42ceb0594dc4b7abaacf",
+      "expected": "S34SlackR3MeshExpected.PowerMesh",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridExpected.lean",
+      "fixture_module": "R3Expected.F002",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.07",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.pointwise_window_good_iff_clipped_grid",
+      "scope": "actual-clipped-grid",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClippedGrid",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualClippedGrid.lean",
+      "source_sha256": "1e24899ab0a4258a24121f293f4aa5aeaaed64c277ff2527535ec12c0c9413fb",
+      "source_blob": "a2578f14cb76b172d25d42ceb0594dc4b7abaacf",
+      "expected": "S34SlackR3MeshExpected.WindowGridEquivalence",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridExpected.lean",
+      "fixture_module": "R3Expected.F002",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.08",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_good_iff_clipped_grid",
+      "scope": "actual-clipped-grid",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClippedGrid",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualClippedGrid.lean",
+      "source_sha256": "1e24899ab0a4258a24121f293f4aa5aeaaed64c277ff2527535ec12c0c9413fb",
+      "source_blob": "a2578f14cb76b172d25d42ceb0594dc4b7abaacf",
+      "expected": "S34SlackR3MeshExpected.BalancedGridEquivalence",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridExpected.lean",
+      "fixture_module": "R3Expected.F002",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.09",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.balanced_supplier_iff_small_clipped_grid",
+      "scope": "actual-clipped-grid",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ActualClippedGrid",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ActualClippedGrid.lean",
+      "source_sha256": "1e24899ab0a4258a24121f293f4aa5aeaaed64c277ff2527535ec12c0c9413fb",
+      "source_blob": "a2578f14cb76b172d25d42ceb0594dc4b7abaacf",
+      "expected": "S34SlackR3MeshExpected.SmallGridSupplier",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridExpected.lean",
+      "fixture_module": "R3Expected.F002",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    },
+    {
+      "id": "R3-05.10",
+      "root": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.clipped_grid_index_count_lt",
+      "scope": "clipped-grid-size",
+      "module": "Zeta23Arithmetic.Research.Step4Compression.S34Slack.ClippedGridSize",
+      "source": "Zeta23Arithmetic/Research/Step4Compression/S34Slack/ClippedGridSize.lean",
+      "source_sha256": "97d1928a7dee2bec61231ac2a3b8694b17474ef43264a12aadb1d91c7c685af5",
+      "source_blob": "42337ab9f95610ab41c53fbe2cd78420e08035f1",
+      "expected": "S34SlackR3MeshExpected.ClippedGridSize",
+      "fixture": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridSizeExpected.lean",
+      "fixture_module": "R3Expected.F003",
+      "kind": "new_theorem_candidate",
+      "status": "CANDIDATE_UNCOMPILED",
+      "proof_acceptance": false,
+      "original_unit_discharge": []
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "verification/step4-pr333/r3-s34slack-20261210/expected/SignedAggregateExpected.lean",
+      "module": "R3Expected.F001",
+      "sha256": "b2dcafc418e87521562f8f0fe06cd7c0d769ef8b67146d0f94abbc1a11d7f42a",
+      "blob": "20f696c1b14092faf6aafe52c960062734100252",
+      "size": 3295,
+      "historical_original_registry_fixture": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridExpected.lean",
+      "module": "R3Expected.F002",
+      "sha256": "934459f0302741edaf3396915db207802c548e1498e2a0eb3357dded050caa31",
+      "blob": "172d08b10e13b05db73a1e1747ccb989e94d0300",
+      "size": 3243,
+      "historical_original_registry_fixture": false
+    },
+    {
+      "path": "verification/step4-pr333/r3-s34slack-20261210/expected/ClippedGridSizeExpected.lean",
+      "module": "R3Expected.F003",
+      "sha256": "bf0bb48e829eabbae7d9a34fd5078fad8343dd8afc183cd03f7aa2fe143c0095",
+      "blob": "9083a572cde0a8ed8c23f8fbb86672f8ee56fbd6",
+      "size": 408,
+      "historical_original_registry_fixture": false
+    }
+  ],
+  "comparison_sources": [
+    {
+      "scope": "signed-aggregate",
+      "path": "verification/step4-pr333/r3-s34slack-20261210/checks/CheckSignedAggregate.lean",
+      "sha256": "fc066056cd37258c7444bf0b07bb3666e3593d98228200aff8409f0968167c34",
+      "blob": "fafbe047ecc259c6b445ea3f204239378b0e8fee",
+      "size": 7869,
+      "status": "SOURCE_GENERATED_NOT_ELABORATED"
+    },
+    {
+      "scope": "actual-clipped-grid",
+      "path": "verification/step4-pr333/r3-s34slack-20261210/checks/CheckActualClippedGrid.lean",
+      "sha256": "8e2b1c1db638cde88bb76b57b895c202bd02df9269414ae827150126538cf23f",
+      "blob": "f6aa57ee10a6089e0ee1699ab5a6a34d280cb326",
+      "size": 9259,
+      "status": "SOURCE_GENERATED_NOT_ELABORATED"
+    },
+    {
+      "scope": "clipped-grid-size",
+      "path": "verification/step4-pr333/r3-s34slack-20261210/checks/CheckClippedGridSize.lean",
+      "sha256": "f5f335e4430d0fab977dcba2d9918a5df6320da622014f6535d2ceacf8a997c6",
+      "blob": "743d847cc034c69cbc403834e57245e7d9938156",
+      "size": 2262,
+      "status": "SOURCE_GENERATED_NOT_ELABORATED"
+    }
+  ],
+  "comparison_generation": {
+    "helper": "verification/step4-pr333/r2-integration-20261210/generate_probes.py::consumer",
+    "helper_binding": {
+      "sha256": "67541d51e3f94a30a980fee916d628f374e9fa92a7294ba45552954902c9a1e9",
+      "blob": "a80d0f8ab8faf3ec96b33913436bc7ba94c510a5",
+      "size": 19341
+    },
+    "rigid_comparator": "verification/step4-pr333/integration-20261209/analytic/checks.py",
+    "rigid_comparator_binding": {
+      "sha256": "00581e28a37b44787836049b7b4da576d524af20cb9b6382128cb295fa21e1d0",
+      "blob": "2748702ad9de848923cd8b43abadc6c05b2e52c8",
+      "size": 8240
+    },
+    "note": "Reuses existing comparison-source helper. Existing 61-root registry and qualifier unchanged. No registry validation or qualification claimed for this proposal."
+  },
+  "fixture_provenance": {
+    "SignedAggregateExpected": "Original pre-candidate freeze954309eafd1c04200611e0b2206d5d995b548640; exact lost commit recovered.",
+    "ClippedGridExpected": "Original pre-candidate freeze40ef330d6861805e792894646806a8790f5ae723; three arrow/iff scopes corrected retrospectively after draft and before compilation at cda5a05e74. Original bytes retained in history/evidence.",
+    "ClippedGridSizeExpected": "Pre-candidate freeze a81a71985a594f477969cda9910706fbf408475e."
+  },
+  "claim_status": [
+    "RH_OPEN",
+    "C1_OPEN",
+    "STEP4_INDEPENDENT_SUPPLIER_OPEN"
+  ]
+}

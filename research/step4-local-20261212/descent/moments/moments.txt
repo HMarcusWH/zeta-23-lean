@@ -1,0 +1,11 @@
+orders 4 length 16 minimax 1/227809
+orders 5 length 25 minimax 1/133651519
+orders 6 length 36 minimax 1/129776537087
+orders 7 length 49 minimax 16/3018979610034547
+orders 8 length 64 minimax 1/384171924189264641
+orders 9 length 81 minimax 1/1044055238467765780481
+orders 10 length 100 minimax 1/3653241828702886234351615
+orders 11 length 121 minimax 256/4096708210223018950263741475897
+Node, Python, optimized Python each accepted 8 goals and rejected 8 changed goals.
+Concatenated goals SHA256 71bb7ae9659876996cebe4c50a272c15040a02e7b756aca3d50fe76657360752
+Concatenated proofs SHA256 82f462de159245913137b649ca29e232023a4a31e9d33ad68a412a1f2ce46313

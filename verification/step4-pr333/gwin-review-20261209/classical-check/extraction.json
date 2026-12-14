@@ -1,0 +1,14 @@
+{
+  "scope": "ONE_EXTRACTED_HELPER_BODY_ONLY",
+  "source_review_commit": "12cb69239b2105fab336e51c43a06209533309f9",
+  "source_sha256": "c7422b2607108fedda393a5d4f84729d178925f3d6833b437de06d2fa09ac60d",
+  "declaration_body_sha256": "58ffef577218ccd258e240069634331e7b4db4a7df6aee6313fcb1ba5ca1e3c5",
+  "declaration_body_exact_source_slice": true,
+  "root": "Zeta23.Step4Compression.Analytic.GWIN.abs_le_of_opposite_diagonal_samples",
+  "file_sha256": {
+    "ExtractOppositeSamples.lean": "2fe9ea9f56dbfeea9b12636d966ba8ddd7841359253d6c1205016c3ce57409a0",
+    "ExtractOppositeSamplesWrongSign.lean": "577abfc8a02ad027df74e0c42ed14571ae8f088690420a51805d532dbc57a81f"
+  },
+  "stock_compilation": "NOT_RUN",
+  "full_module_qualification": false
+}

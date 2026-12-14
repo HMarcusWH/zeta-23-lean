@@ -1,0 +1,5 @@
+/workspace/scratch/54030fea9fc8/s34plus-repo/Zeta23Arithmetic/Research/Step4Compression/S34Plus/SelectedPrefixBudget.lean:1:0: error: unknown module prefix 'Mathlib'
+
+No directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:
+/workspace/scratch/54030fea9fc8/qualification/mathlib-stage/.lake/build/lib/lean
+/workspace/scratch/7c9eaea640b5/toolchains/lean-4.35.0-linux/lib/lean

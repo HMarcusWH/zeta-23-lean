@@ -1,0 +1,168 @@
+{
+  "canonical_admission": false,
+  "compiler": "leanprover/lean4:v4.35.0",
+  "diagnostic": {
+    "full_consumer_modules": "PENDING",
+    "members": [
+      "measurable",
+      "absolutelyContinuous",
+      "comp",
+      "ae_eq_comp"
+    ],
+    "scope": "PINNED_API_PATTERN_REPRODUCTION_ONLY"
+  },
+  "effective_inventory_sha256": "6b7a115a684a2474a6f46b167cc7333bf93412c336d7a56985ce4d290fcae0d7",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "6868570249e16d3818f185dadfd2f0283a90bf79419d5b96c8458dbd55ef7474",
+  "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9",
+  "proof_acceptance": false,
+  "reason": "Pinned Mathlib moved QuasiMeasurePreserving to MeasureTheory. Field notation through the deprecated Measure.QuasiMeasurePreserving return type fails; explicit applications of the canonical constants use the identical hypotheses and conclusions. Only the exact registered proof-body call sites change, with all declaration headers and unrelated source bytes preserved. V10 is applied over the complete V9 inventory and grants no compiler or scientific acceptance.",
+  "rows": [
+    {
+      "after_git_blob": "8c5d9a1a93f7affc95146adaeea3363f17944dd2",
+      "after_sha256": "6bf3ea28d485ff51e8c04a5ec32c70d17be96a18498f63d783f8cf9967992ddf",
+      "before_git_blob": "77eaf4c7e8602c4e9a1d0c1b5238133f83a87311",
+      "before_sha256": "c6525efbc1321162a539e9b085fc2cb85c857a0e1657da5626af0d71d504ce54",
+      "declaration_headers_sha256": "18167a9d01dce494437cb6437cd4802fea4eeb6dfd0fd1f102eebe25eeae65f1",
+      "declaration_headers_unchanged": 56,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ArbitraryCuspPullback",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/ArbitraryCuspPullback.lean",
+      "preimage_evidence": "evidence/arbitrary-cusp-pullback-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.measurable hcompact",
+          "before": "hcompact.measurable",
+          "count": 1
+        },
+        {
+          "after": "(MeasureTheory.QuasiMeasurePreserving.absolutelyContinuous hcompact)",
+          "before": "hcompact.absolutelyContinuous",
+          "count": 1
+        },
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.comp himage",
+          "before": "himage.comp",
+          "count": 1
+        },
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp (arbitraryCusp_quasiMeasurePreserving M a b ha)",
+          "before": "(arbitraryCusp_quasiMeasurePreserving M a b ha).ae_eq_comp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "after_git_blob": "86d444dea30e74fdd6d857b3542b9b82e0a99815",
+      "after_sha256": "33394b6d9096690f24e95d15e61957b493b9e7dcafb7a9d2dcb0e09d8e8ee8df",
+      "before_git_blob": "ad61827f1fddf963b921340b9963d0d8a2b584a3",
+      "before_sha256": "d377c2857f83681273430284c236c4e36f49c3345e573dfedb8002e1370071d2",
+      "declaration_headers_sha256": "d1183ef480ef7b44a29c61058be30ef2e181be47cfdba6d1daa7f336df8e09a6",
+      "declaration_headers_unchanged": 34,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.CorrespondencePullback",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/CorrespondencePullback.lean",
+      "preimage_evidence": "evidence/correspondence-pullback-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp (integralCoverMap_quasiMeasurePreserving hJK\n      globalKubotaKernel_le_levelThree)",
+          "before": "(integralCoverMap_quasiMeasurePreserving hJK\n      globalKubotaKernel_le_levelThree).ae_eq_comp",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_git_blob": "2152765bd075c48280b46aca582c4764a6434764",
+      "after_sha256": "ec2a11f8f9288d887f81d1e50da7531a05dde291d929a97c42f6253fd91ac8fa",
+      "before_git_blob": "370dddfd3c63ea221d66ab32e237b200d488000d",
+      "before_sha256": "65b940fa98ffaaaf49561e36c103a39f1c5c9ba4a2df833acf25a62ae24dd7ba",
+      "declaration_headers_sha256": "1209a29039f967e11eccec785d52267d61c0cea3277b0f1f0df17cf7cfeb7d4b",
+      "declaration_headers_unchanged": 53,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.CubeEigenrelation",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/CubeEigenrelation.lean",
+      "preimage_evidence": "evidence/cube-eigenrelation-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp (integralCoverMap_quasiMeasurePreserving hJK globalKubotaKernel_le_levelThree)",
+          "before": "(integralCoverMap_quasiMeasurePreserving hJK globalKubotaKernel_le_levelThree).ae_eq_comp",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_git_blob": "2672fc980bb3baeed5a5f63ffa85356b3f367cf6",
+      "after_sha256": "c4f45ead5f37df5a44fef314c16babed8599d966f331e58b19f3787e07f202f3",
+      "before_git_blob": "83e2df3aad4a0c00b964bb671a75eef62e8d4c88",
+      "before_sha256": "f08de15f301586d79eb28505f401324b83df709a7f4e374b47b13d1d37699af4",
+      "declaration_headers_sha256": "a799479decc43b050263183f85699064fc1123f08be27413273a18ae341f99e3",
+      "declaration_headers_unchanged": 46,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.PrimePowerGaussSums",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/PrimePowerGaussSums.lean",
+      "preimage_evidence": "evidence/prime-power-gauss-sums-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp (kernelCuspHeight_quasiMeasurePreserving a b ha)",
+          "before": "(kernelCuspHeight_quasiMeasurePreserving a b ha).ae_eq_comp",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "after_git_blob": "f8eed7dd7a1ff6cd12eb24bfc9077e4bb0275fda",
+      "after_sha256": "739e00db034cebb41fb46adde9f12e82087cc788bcc4c0bb4b6c7a7e2e031eeb",
+      "before_git_blob": "18a19b4c6d4575468cd0adc1cd0faeb3bb022f5d",
+      "before_sha256": "81dad378c9cede43d2053cad96171f842019ae83ebc84f6ec05f1e27bea31688",
+      "declaration_headers_sha256": "0915b3a90ceeeec8fd6e4dd2e56e9d0099bbfb5c3f819fa1fb6c89b958e54d6e",
+      "declaration_headers_unchanged": 33,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.PrimeRecurrence",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/PrimeRecurrence.lean",
+      "preimage_evidence": "evidence/prime-recurrence-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp (integralProjection_quasiMeasurePreserving H hH)",
+          "before": "(integralProjection_quasiMeasurePreserving H hH).ae_eq_comp",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "after_git_blob": "db77e0dc1dac2b224e6a693d2abea72ae20ae93a",
+      "after_sha256": "e71ee5b5712493206c05693d30a76e024ffd9722217821cf3724f0fbc49ba4e1",
+      "before_git_blob": "2341067c18e36021aeefc66a1262fc40deee312f",
+      "before_sha256": "3992a53330dc896355f9744e89f09781b055d2a8d0c99c3f87ddc1d2249c020d",
+      "declaration_headers_sha256": "8dd8e38e75d05049feba76cefe81d234554028db5c3175bf70a77691e1b695ae",
+      "declaration_headers_unchanged": 42,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ResidualFourierBounds",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/ResidualFourierBounds.lean",
+      "preimage_evidence": "evidence/residual-fourier-bounds-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp (kernelCuspHeight_quasiMeasurePreserving a b ha)",
+          "before": "(kernelCuspHeight_quasiMeasurePreserving a b ha).ae_eq_comp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "after_git_blob": "52f15dc15afc7e3b41a802c22c867093409badf8",
+      "after_sha256": "2f55e9257e386bf84bfd4794afc5a7706a06de2aedf3752c8f291386f9e4eb57",
+      "before_git_blob": "58a82ea35fc34d95d7ecd8b988104b817f01e7b8",
+      "before_sha256": "412e4049ef936e30bad3e286d9e73a6e6e70c5bf66a18ee355844c06413581a1",
+      "declaration_headers_sha256": "2c2abbe9ae58ccb164c762950697f9e21dc019b05d701da0ec730d17fdbc71b2",
+      "declaration_headers_unchanged": 46,
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ResidualFourierExpansion",
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/ResidualFourierExpansion.lean",
+      "preimage_evidence": "evidence/residual-fourier-expansion-preimage.lean.txt",
+      "replacements": [
+        {
+          "after": "MeasureTheory.QuasiMeasurePreserving.ae_eq_comp kernelProjection_quasiMeasurePreserving",
+          "before": "kernelProjection_quasiMeasurePreserving.ae_eq_comp",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "schema": "STEP4_QUASI_MEASURE_PRESERVING_CONSUMERS_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

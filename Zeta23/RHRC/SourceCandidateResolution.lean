@@ -83,13 +83,22 @@ public def resolveSourceCandidates (queries : Array SourceCandidateQuery) : Comm
   let env ← getEnv
   let mut index : Std.HashMap String (Array Name) := {}
 
+  -- Restrict the index to requested modules and leaves, retaining every
+  -- compiler match in enumeration order for exact ambiguity diagnostics.
+  let mut requested : Std.HashSet String := {}
+  for query in queries do
+    requested := requested.insert query.moduleName
+    index := index.insert (candidateKey query.moduleName (sourceLeafName query.shortName)) #[]
+  let modules := env.allImportedModuleNames.map fun name =>
+    let text := name.toString
+    if requested.contains text then some text else none
   for (decl, _) in env.constants do
-    match moduleOf? env decl, finalComponentString? decl with
-    | some moduleName, some shortName =>
-        let key := candidateKey moduleName.toString shortName
-        let prior := index.getD key #[]
-        index := index.insert key (prior.push decl)
-    | _, _ => pure ()
+    if let some idx := env.getModuleIdxFor? decl then
+      if let some moduleText := modules[idx.toNat]! then
+        if let some shortName := finalComponentString? decl then
+          let key := candidateKey moduleText shortName
+          if let some prior := index[key]? then
+            index := index.insert key (prior.push decl)
 
   for query in queries do
     let leafName := sourceLeafName query.shortName

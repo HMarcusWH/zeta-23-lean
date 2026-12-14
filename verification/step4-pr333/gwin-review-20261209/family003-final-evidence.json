@@ -1,0 +1,143 @@
+{
+  "controls": {
+    "alternate_kernel_checks": 0,
+    "normal": {
+      "test_assembly": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 6
+      },
+      "test_family003": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 8
+      }
+    },
+    "optimized": {
+      "test_assembly": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 6
+      },
+      "test_family003": {
+        "exit_code": 0,
+        "failed": 0,
+        "passed": 8
+      }
+    },
+    "raw_logs_preserved": true,
+    "receipt": "verification/step4-pr333/gwin-review-20261209/family003-controls.json",
+    "status": "PASS_SOURCE_POLICY_CONTROLS",
+    "stock_lean_checks": 0
+  },
+  "date": "2026-12-09",
+  "files": [
+    {
+      "bytes": 18482,
+      "mode": "100644",
+      "path": "verification/step4-pr333/qualify_family003.py",
+      "sha": "7abd3cce59439f3dca7d42888048a1bc05e63435",
+      "sha256": "33c1cf1057329916992dc64b205edf725382c2ed56ea050acf8f0826af7007b8",
+      "type": "blob"
+    },
+    {
+      "bytes": 2330,
+      "mode": "100644",
+      "path": "verification/step4-pr333/expected/Family003Expected.lean",
+      "sha": "54c9bc4f5659a87514ec0908f6a3f75e32dcb62d",
+      "sha256": "0991f74490e9f007be50b02cbb5ee4c5f8df93d7710c7fe4150839ab51b44b33",
+      "type": "blob"
+    },
+    {
+      "bytes": 5555,
+      "mode": "100644",
+      "path": "verification/step4-pr333/test_family003.py",
+      "sha": "c89386d49f71d31046155ce16d2cac5f61222a55",
+      "sha256": "4c93f092c022c1b6fbae0df1e8bbcd7570d3f5c606b8b4b169e7d0173d07f5ba",
+      "type": "blob"
+    },
+    {
+      "bytes": 820,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-source-only.json",
+      "sha": "6a84bc36dbd33f3ea962f103b80c527a37acba4c",
+      "sha256": "37d4cfe82d4f4bdaba837ddbbfea2dbe0cb3e6a8902ea14d54c4989997a1252a",
+      "type": "blob"
+    },
+    {
+      "bytes": 572727,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-upstream.json",
+      "sha": "e262a0e833c1b41fd3712e0f91f45f7e631ca73d",
+      "sha256": "3d5c9d442fcc41632780e457f4a0b45c4088cf0c312ff1ad99234cb708e9526b",
+      "type": "blob"
+    },
+    {
+      "bytes": 1756,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/family003-controls.json",
+      "sha": "91674b7046176e280819a90184bf08e551b3377b",
+      "sha256": "411517eee11b048b19bbb00f2be5a040bcecf7e51d8b4bb12f87da564301cd9f",
+      "type": "blob"
+    },
+    {
+      "bytes": 104,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_assembly-normal.log",
+      "sha": "98276d5318741365bf801199134805d3114dc5ce",
+      "sha256": "6eba0a5c83602d55308e0b4469c1e49d94ba4c0d7cfb7d2011ba0e14b9e8e3c9",
+      "type": "blob"
+    },
+    {
+      "bytes": 106,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_family003-normal.log",
+      "sha": "4a3608b9fa6111cfad78b62e75c39e4ff4865627",
+      "sha256": "042964724e97c829972afe2ead45cd91039a6d62735a46ea8a80ae4523d61be4",
+      "type": "blob"
+    },
+    {
+      "bytes": 104,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_assembly-optimized.log",
+      "sha": "fd09698ce1a85057489a02886e9f7a23d694a6cc",
+      "sha256": "760e14cf45dcb68e425b6aeefa5986937a783dc1fcdcc2fdb4c8b52287edac02",
+      "type": "blob"
+    },
+    {
+      "bytes": 106,
+      "mode": "100644",
+      "path": "verification/step4-pr333/gwin-review-20261209/test_family003-optimized.log",
+      "sha": "963b1c740f26cfcb220a7b91ffe62f21ab8d0a86",
+      "sha256": "c57e833f026773c218c965cc8726b7bfb3b9b889adb427cb6bf285f303c799de",
+      "type": "blob"
+    }
+  ],
+  "inherited_metadata_note": "The unmodified source-only receipt retains fixture_freeze from s3_direct.identity(); that is not a freeze for the new supplemental Family003Expected.lean fixture.",
+  "observed_published_review_commit": "12cb69239b2105fab336e51c43a06209533309f9",
+  "qualification": {
+    "alternate_kernel": "NOT_RUN",
+    "canonical_admission": false,
+    "dependency_closure": "NOT_RUN",
+    "independent_repeat": "NOT_RUN",
+    "proof_acceptance": false,
+    "proof_authority": false,
+    "source_import_closure": "PASS_SOURCE_REHEARSAL_ONLY",
+    "stock_exact_types_and_axioms": "NOT_RUN"
+  },
+  "recovery": {
+    "all_remote_blob_contents_read_back": true,
+    "full_upstream_receipt_bytes": 572727,
+    "full_upstream_receipt_entries": 2943,
+    "full_upstream_receipt_recovered": true,
+    "full_upstream_receipt_sha256": "3d5c9d442fcc41632780e457f4a0b45c4088cf0c312ff1ad99234cb708e9526b",
+    "new_source_only_rehearsal_run": false,
+    "qualifier_source_changed_since_original_rehearsal": false,
+    "source_files_byte_matched_after_reconnection": true,
+    "status": "COMPLETE_FOR_FAMILY003_SOURCE_AND_SOURCE_REHEARSAL_RECORDS",
+    "superseded_note": "The earlier family003-recovery.json accurately records the outage-time limitation. Its manifest-availability and no-post-recovery-tests notes are superseded by this later record."
+  },
+  "schema": "GWIN_FAMILY003_FINAL_EVIDENCE_V1",
+  "source_base": "35de178dbbca5700ec884f368ec7849075a296fe",
+  "source_tree": "d5de256b4896caeb40e51479943992fd6701e4c7"
+}

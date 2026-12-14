@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,14 +38,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install complete numerical environment
+      - uses: ./.github/actions/r003-dependencies
+        with:
+          profile: audit
+      - name: Check and record the numerical environment
         run: |
-          python -m pip install -r research/RHRC/routes/R003_ccm_bridge/requirements.txt networkx
           python -c "import flint; assert flint.__version__ == '0.9.0'"
           mkdir -p "${{ runner.temp }}/post268"
           python -m pip freeze > "${{ runner.temp }}/post268/environment.txt"
       - name: Run every assigned check without hiding failures
-        run: python research/RHRC/audits/post268/run_tests.py --shard ${{ matrix.shard }} --shards 8 --output "${{ runner.temp }}/post268"
+        run: python research/RHRC/audits/post268/run_tests.py --shard ${{ matrix.shard }} --shards 3 --output "${{ runner.temp }}/post268"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -54,6 +56,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   harvest:
+    timeout-minutes: 30
     name: Complete 44-check execution harvest
     needs: extended
     if: always()
@@ -70,7 +73,7 @@ jobs:
           pattern: post268-extended-*
           path: ${{ runner.temp }}/post268-shards
       - name: Verify completeness, exact source identities and all log hashes
-        run: python research/RHRC/audits/post268/run_tests.py --harvest "${{ runner.temp }}/post268-shards" --output "${{ runner.temp }}/POST268_EXTENDED_HARVEST.json"
+        run: python research/RHRC/audits/post268/run_tests.py --shards 3 --harvest "${{ runner.temp }}/post268-shards" --output "${{ runner.temp }}/POST268_EXTENDED_HARVEST.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
