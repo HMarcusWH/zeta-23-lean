@@ -1048,7 +1048,7 @@ jobs:
           cd "$RUNNER_TEMP/step4-stage"
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
-        run: python3 -B .github/scripts/build_telemetry.py phase proof -- python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+        run: python3 -B .github/scripts/build_telemetry.py phase proof -- python3 verification/step4-pr333/replay_execution.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
       - name: Check all three same-head M51 handoff proof values
         if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
         env:

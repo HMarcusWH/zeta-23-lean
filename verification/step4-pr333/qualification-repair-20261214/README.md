@@ -37,6 +37,7 @@ The original mathematical hypotheses and scientific holds remain in force.
 | PR300 | The legacy workflow rejects the current authenticated source schema | Explicit nonaccepting compatibility adapter with fresh current-source and historical checks |
 | Native mandatory | Full fresh build plus alternate replay exceeds the six-hour job limit | Eight fixed six-root partitions, each repeated independently, followed by an exact 48-root/46-unit aggregate |
 | M48–M49 donor gate | Four active donor pins were already stale at the audited predecessor | Explicit five-path transition including the additional M25 repair; all 34 original donor rows remain checked |
+| Replay intake | Four M49/M53/M54 proof repairs still meet frozen per-intake hashes | Preserve the frozen replay helper and route current execution to an exact successor with four authenticated transitions |
 | Historical staging | A frozen shallow fetch mutates shared Git metadata | Run historical preparation with private clone metadata; retain full original history |
 
 The S34 error is the absent notation scope, not the nearby inferred-coercion
@@ -55,12 +56,22 @@ The M48–M49 donor-gate artifact `16650782858` was downloaded and checked:
 It stops after the fifteenth donor row, before Lean qualification. The new
 transition retains the historical row list and authenticates all 34 rows.
 
+The follow-up intake census checks all 146 registered source rows and 23
+retained-core scopes. The four new transitions preserve all ten public
+declaration headers and bind the exact predecessor and authored repair
+commits, trees and source blobs. `replay_successor.py` remains byte-identical;
+`replay_execution.py` contains only the explicit four-source routing addition.
+Historical supplemental and isolated helper checks retain their original code.
+
 ## Source authentication
 
 `step4_repair_scope.py` preserves the old Round 3 validator and policy. Its
 authored source commit must have the audited PR333 head as its sole parent.
 Every added or edited path, mode and blob is reviewed explicitly. The source
 seal adds the policy and substitutes its digest in the reviewed validator.
+When a further repair is necessary, create a new authored candidate from that
+same baseline and preserve the previous sealed history through an ordinary
+merge commit containing the new seal. Never rewrite a published repair.
 
 The predecessor's 221 protected source paths remain protected. The canonical
 population remains 77 products, including 16 protected compiler shards. Only
@@ -85,6 +96,12 @@ reach the same byte-current products and every applicable qualification must
 pass at the final source head. In particular, all native mandatory partitions
 and both executions must be present in the aggregate. Partitioning does not
 reduce the original root or unit denominator.
+
+The supplemental workflow's source-only success does not run its proof
+matrix. The activation marker therefore reselects all 59 previously registered
+campaign scopes, bound to the exact preceding PR head. Its source, runtime,
+type, closure and independent comparison receipts are separate required
+qualification evidence.
 
 PR340 requires a new composition policy before it can inherit these repairs.
 That policy must authenticate both the sealed repaired predecessor and the
