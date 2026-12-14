@@ -7,7 +7,10 @@ on:
     paths:
       - .github/workflows/step4-pr333-s3-direct.yml
       - verification/step4-pr333/s3_direct.py
+      - verification/step4-pr333/s3_execution.py
+      - verification/step4-pr333/historical_compact.py
       - verification/step4-pr333/qualify_s3_direct.sh
+      - verification/step4-pr333/integration-20261209/prepare_compact.sh
       - Zeta23Arithmetic/Research/Step4Compression/S3/IndependentSupplier.lean
       - Zeta23Arithmetic/Research/Step4Compression/S3/Terminal.lean
       - Zeta23Arithmetic/Research/Step4Compression/S3/*OfRowPos.lean

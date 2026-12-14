@@ -57,16 +57,23 @@ jobs:
             args=(-B)
             if [ "$mode" = optimized ]; then args=(-O -B); fi
             python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_scope research.RHRC.integration.documentation_combined.test_step4_publication_scope
+            python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_repair_scope
             python3 "${args[@]}" "$root/test_integration.py"
             python3 "${args[@]}" "$root/test_compact_repeat.py"
+            python3 "${args[@]}" "$root/test_execution_identity.py"
+            python3 "${args[@]}" "$root/test_legacy_source.py"
             python3 "${args[@]}" "$root/analytic/test_checks.py"
             python3 "${args[@]}" "$root/geometry/test_qualify.py"
+            python3 "${args[@]}" "$root/geometry/test_fixture_compatibility.py"
             python3 "${args[@]}" "$root/native/test_native.py"
+            python3 "${args[@]}" "$root/native/test_partitions.py"
             python3 "${args[@]}" "$root/native/test_local_filters.py"
             python3 "${args[@]}" verification/step4-pr333/test_assembly.py
             python3 "${args[@]}" verification/step4-pr333/test_family003.py
             python3 "${args[@]}" verification/step4-pr333/test_selected_index.py
             python3 "${args[@]}" verification/step4-pr333/test_replay_checks.py
+            python3 "${args[@]}" verification/step4-pr333/test_replay_intake_transition.py
+            python3 "${args[@]}" verification/step4-pr333/ci/test_retained_donor_transition.py
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

@@ -10,17 +10,9 @@ export PYTHONDONTWRITEBYTECODE=1
 case "$mode" in
   prepare)
     mkdir -p "$out"
-    r23=994a89572452c01085e1528adc279c7cc4c514e1
-    checkout=$(mktemp -d "${RUNNER_TEMP:-/tmp}/r23-s3.XXXXXX")
-    git worktree add --detach "$checkout" "$r23"
-    (
-      cd "$checkout"
-      export STEP4_REPLAY_SCOPE=continuation-intake-core
-      export STEP4_REPLAY_PURPOSE=stock
-      export STEP4_SUCCESSOR_EXPECTED_FREEZE=ac1f14e833d7067f0b1ebb78a238163023cd94d4
-      bash verification/step4-pr333/prepare_successor.sh compact "$stage" "$out/r23"
-    )
-    python3 -B "$here/s3_direct.py" prepare "$stage" "$out"
+    python3 -B "$here/historical_compact.py" --repo "$repo" --stage "$stage" --out "$out" \
+      --scratch "${RUNNER_TEMP:-/tmp}"
+    python3 -B "$here/s3_execution.py" prepare "$stage" "$out"
     ;;
   stock)
     cd "$stage"
@@ -36,7 +28,7 @@ case "$mode" in
       fi
     fi
     test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
-    python3 -B "$here/s3_direct.py" stock "$stage" "$out"
+    python3 -B "$here/s3_execution.py" stock "$stage" "$out"
     ;;
   alternate)
     cd "$stage"
@@ -64,7 +56,7 @@ case "$mode" in
     rm -- "$out/S3Challenge.ndjson" "$out/S3Solution.ndjson"
     ;;
   closure)
-    python3 -B "$here/s3_direct.py" closure "$stage" "$out"
+    python3 -B "$here/s3_execution.py" closure "$stage" "$out"
     gzip -f "$out/s3-closure.jsonl"
     ;;
   *) exit 2 ;;

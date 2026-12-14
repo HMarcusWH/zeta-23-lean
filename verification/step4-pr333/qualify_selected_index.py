@@ -13,7 +13,7 @@ from pathlib import Path
 from closure_successor import sha256
 from m36_policy import require
 from qualify_paper import qualify
-from s3_direct import git, identity, run, save
+from s3_execution import git, identity, run, save
 
 BASE = "35de178dbbca5700ec884f368ec7849075a296fe"
 CARRIER_REVISION = "87d30e9c530301f491de678e0ff41a104a3f3998"

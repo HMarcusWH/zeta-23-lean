@@ -89,6 +89,46 @@ class RelationShardLayoutTests(unittest.TestCase):
 
 
 class GraphPipelineTests(unittest.TestCase):
+    def test_compiler_boundary_inventory_preserves_explicit_import_authority(self):
+        source = [{"module": "Mathlib.Imported", "repository_scope": "EXTERNAL",
+                   "authority_role": "EXPLICIT_EXTERNAL_IMPORT_TARGET"}]
+        receipt = [{"module": name, "repository_scope": scope} for name, scope in (
+            ("Mathlib.HiddenB", "EXTERNAL"), ("Mathlib.Imported", "EXTERNAL"),
+            ("Mathlib.HiddenA", "EXTERNAL"), ("Mathlib.HiddenB", "EXTERNAL"),
+            ("Zeta23.Local", "LOCAL"))]
+        modules = build.module_inventory_with_compiler(source, receipt)
+        self.assertEqual(len(source), 1)
+        self.assertEqual([m["module"] for m in modules],
+                         ["Mathlib.Imported", "Mathlib.HiddenA", "Mathlib.HiddenB"])
+        self.assertEqual(modules[0]["authority_role"], "EXPLICIT_EXTERNAL_IMPORT_TARGET")
+        self.assertTrue(all(m["authority_role"] == "COMPILER_EXTERNAL_BOUNDARY_MODULE"
+                            for m in modules[1:]))
+        self.assertEqual(build.module_inventory_with_compiler(modules, receipt), modules)
+
+    def test_input_check_accepts_produced_boundary_modules_and_rejects_stale_ones(self):
+        file_path = "research/RHRC/graph/generated/repository_files.jsonl"
+        module_path = "research/RHRC/graph/generated/lean_modules.jsonl"
+        files = [{"id": "rh:file:fixture"}]
+        inventory = ({}, {}, [], {}, set(), [])
+        receipt = [{"module": "Mathlib.Hidden", "repository_scope": "EXTERNAL"}]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / file_path).parent.mkdir(parents=True)
+            (root / file_path).write_bytes(build._jsonl(files))
+            modules = build.module_inventory_with_compiler(inventory[2], receipt)
+            (root / module_path).write_bytes(build._jsonl(modules))
+            with patch.object(build, "REPO", root), patch.object(
+                build, "ALL_DECLARED_GENERATED_PRODUCTS", [file_path, module_path]
+            ), patch.object(build, "inventory_errors", return_value=[]), patch.object(
+                build, "repository_inventory", return_value=files
+            ), patch.object(build, "source_inventory", return_value=inventory), patch.object(
+                build, "load_compiler_dependency_receipt", return_value=receipt
+            ):
+                self.assertEqual(build.check_inputs(), ([], files, inventory))
+                self.assertEqual(inventory[2], [])
+                (root / module_path).write_bytes(b"")
+                self.assertEqual(build.check_inputs()[0], ["stale generated output: " + module_path])
+
     def test_batch_hash_preserves_order_filters_and_unstaged_changes(self):
         with tempfile.TemporaryDirectory() as d, patch.object(build, "REPO", Path(d)):
             repo = Path(d)

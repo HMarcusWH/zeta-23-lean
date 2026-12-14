@@ -1,0 +1,18 @@
+{
+  "detail": "Infer the bottom submodule from A.range orthogonal so the equality uses its inner-product module instance. The public theorem statement and hypotheses are unchanged.",
+  "diagnostic": ":40:32: error: Type mismatch",
+  "diagnostic_head": "d50f2d2131e7ea8579773dffb3b2b1ada46a4101",
+  "diagnostic_tree": "dcc6826a53ded515ac119e8e3b0c81c348c8fb75",
+  "fresh_exact_compact_replay": "PENDING",
+  "historical_ledger_sha256": "a598d34a2aa7f684e7f4fb65bf5b4908a9f0caf0ec267403958746d6ecd378a3",
+  "job": 150432706522,
+  "literal_headers_unchanged": true,
+  "path": "Zeta23Arithmetic/Research/Step4Compression/S3/ComparisonFormsOfRowPos.lean",
+  "postimage_blob": "0f415c695838e0aa31301bd2041a9f4004a17754",
+  "postimage_sha256": "dd3783b08456f2eecab7a7ebf2e901261e29bbef2ff5a2ab7492c857c5bba937",
+  "preimage_blob": "71af5e1192671d348fc26a391903e1b7c0d09da8",
+  "preimage_sha256": "738fe1d0d2f2722e632f5e469cb03fdce154fd4084fdb406a3bcc2c0109ae63a",
+  "proof_acceptance": false,
+  "run": 48912948187,
+  "schema": "STEP4_COMPARISON_FORMS_REPAIR_V1"
+}
