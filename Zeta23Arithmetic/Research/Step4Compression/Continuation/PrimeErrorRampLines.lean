@@ -70,7 +70,7 @@ theorem primeErrorPerronSeries_eq_character_average (hNV : SevenEighthsNonvanish
 /-- All four edges use the same fixed conductor estimate. -/
 theorem primeErrorPerronSeries_gap_strip (hNV : SevenEighthsNonvanishing)
     (d M : ℕ) [Fact d.Prime] [NeZero M] (hd : d%8=7) (hc : M.Coprime d) :
-    ∃ C : ℝ, 0≤C ∧ ∀ s : ℂ, 6≤|s.im| → 43/48≤s.re → s.re≤2 →
+    ∃ C : ℝ, 0≤C ∧ ∀ s : ℂ, 6≤|s.im| → 43/48 ≤ s.re → s.re≤2 →
       ‖primeErrorPerronSeries d M s‖ ≤ C*Real.log (|s.im|+3) := by
   let f (ξ : DirichletCharacter ℂ M) := logDeriv (quadTwist ξ d).LFunction
   let g (ξ : DirichletCharacter ℂ M) := logDeriv ξ.LFunction

@@ -73,8 +73,10 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
       (congrArg (·.1.map (modulusResidue _ (places_levelModulus.ge ⟨i,rfl⟩))) b)) (ξ ..).2)
     (levelSpace_anti (endLevel_le_principalLevel ..) (e.symm φ).2)
   let ν : ℂ := card (WeylIndex (D.Y D.m) D.columnsY)
-  have hν : ν ≠ 0 := by dsimp [ν]; simp
-  have raw ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ (D.ι ϑ (r φ)).1 x =
+  have hν : ν ≠ 0 := by
+    exact_mod_cast (Fintype.card_ne_zero (α := WeylIndex (D.Y D.m) D.columnsY))
+  have raw (ϑ : D.MFoldTwist) x v (φ : D.gridLevelForms D.m) :
+      v ⬝ᵥ A.map (↑) *ᵥ (D.ι ϑ (r φ)).1 x =
       ν * (β/(c ϑ:ℂ)) * endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1) := by
     obtain ⟨p,q⟩ := J ϑ (Ξ ϑ x v) φ, ((D.iotaAtLevel ϑ (r φ)).algFormRep_eq_self_of_mem (k := ·))
     erw [← ofAlgForm_toAlgForm D.isHCParam_Y (liftChainY _ _ _),
@@ -110,7 +112,7 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
     intro i
     simp only [ψ,z',map_smul]
     exact congrArg (scale • ·) (hφeq i)
-  have ht ϑ x v φ : v ⬝ᵥ A.map (↑) *ᵥ
+  have ht (ϑ : D.MFoldTwist) x v (φ : D.gridLevelForms D.m) : v ⬝ᵥ A.map (↑) *ᵥ
       (((c ϑ/c 1:ℂ) • D.ι ϑ (scale • r φ)).1 x) =
       h*((N:ℂ)*endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1)) := by
     have H := m53_normalized_coefficient _ _ (c ϑ:ℂ) (c 1:ℂ) β ν h (N:ℂ)
@@ -119,7 +121,7 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
   -- Local integrality on the selected raw inputs. This test passage uses
   -- the retained Weyl gauge theorem and the integer left inverse, with
   -- the hook cancelled only after applying that inverse.
-  have hint : ∀ (i : Fin k) ϑ p [Fact p.Prime] ι,
+  have hint : ∀ (i : Fin k) (ϑ : D.MFoldTwist) p [Fact p.Prime] ι,
       p.Coprime ϑ.levelNorm → (c ϑ/c 1:ℂ) • D.iotaAtLevel ϑ (ψ i) ∈
         integralForms (l:=p) ι := by
     intro i ϑ p _ ι q

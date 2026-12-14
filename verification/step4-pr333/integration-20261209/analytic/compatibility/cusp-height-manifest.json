@@ -1,0 +1,34 @@
+{
+  "after_git_blob": "8d9d88b98a57c0101aa629e37d6563e54efcd67c",
+  "after_sha256": "4848f7297cba193ab7194c03a260a4217669c9304ef07eb3785406c0dfac40d2",
+  "before_git_blob": "c49a8fe267d1a63e35e66c2c798882e23c825339",
+  "before_sha256": "f42e1fd406a61f5ec479d3e7889d42c1880093ac27b21bdd83297e5b3eafbb66",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "declaration_headers_sha256": "fc38a8059f8a2505e98ad6fd398636fa0811839623f5ca74bce4c266b49ec37c",
+  "declaration_headers_unchanged": 71,
+  "diagnostic": {
+    "head": "ec86059a0888c40935cc4439c68841af20e03b17",
+    "job_id": 151305508100,
+    "lines": [
+      395
+    ],
+    "run_id": 49184701618
+  },
+  "effective_inventory_sha256": "7f008f8c9be1a2364a7eafe190e40ea2f61441b81acbb9e823c242d9ffb78e70",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.Eisenstein.CuspHeight",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "e2c293734d3620a75e1d9037987fff46ba44b1d7d55c3e0106369e89a0e32197",
+  "path": "OAI/NumberTheory/DirichletL/Eisenstein/CuspHeight.lean",
+  "proof_acceptance": false,
+  "reason": "SpatialCoordinates is Fin 3 \u2192 \u211d in the pinned QuadraticSieve/SpatialDerivatives.lean. Give contDiff_apply its constant dependent family so the coordinate literal elaborates at Fin 3. This changes one proof-body annotation in fullCuspHeight_chart_contDiffAt; every declaration header, hypothesis, conclusion and other proof-body byte is preserved.",
+  "replacement": {
+    "after": "(contDiff_apply \u211d (fun _ : Fin 3 => \u211d) 2)",
+    "before": "(contDiff_apply \u211d \u211d 2)",
+    "count": 1
+  },
+  "schema": "STEP4_CUSP_HEIGHT_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

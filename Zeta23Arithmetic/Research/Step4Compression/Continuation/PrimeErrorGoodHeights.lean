@@ -59,7 +59,7 @@ theorem primeErrorPerron_good_heights (hNV : SevenEighthsNonvanishing)
       ¬primeErrorZeroSite d s := by
     rintro ⟨ξ,hz⟩
     have hinside := rectangleBorder_subset_rectangle _ _ hs
-    have hr : 1/16≤s.re ∧ s.re≤2 := by
+    have hr : 1/16 ≤ s.re ∧ s.re≤2 := by
       have hh := (Complex.mem_reProdIm.mp hinside).1
       have he : s.re ∈ Set.uIcc (1/16:ℝ) 2 := by simpa using hh
       rw [Set.uIcc_of_le (by norm_num : (1/16:ℝ)≤2)] at he
@@ -82,7 +82,7 @@ theorem primeErrorPerron_good_heights (hNV : SevenEighthsNonvanishing)
         (fun h' => (g ξ n s h hr.1 hr.2).1 ((entireL_zero_off_one _ hne).mp h'))
   let L : ℝ := (∑ ξ, (D ξ+A ξ))/‖(Nat.totient 18480:ℂ)‖
   have hL : 0≤L := div_nonneg (Finset.sum_nonneg fun ξ _ => add_nonneg (hD ξ).le (hA ξ).le) (norm_nonneg _)
-  have bound (n : ℕ) (s : ℂ) (him : |s.im|=T n) (hl : 1/16≤s.re) (hh : s.re≤2) :
+  have bound (n : ℕ) (s : ℂ) (him : |s.im|=T n) (hl : 1/16 ≤ s.re) (hh : s.re≤2) :
       ‖primeErrorPerronSeries (d:ℕ) 18480 s‖ ≤ L*T n := by
     have hne : s≠1 := by rintro rfl; simp at him; linarith [hp n]
     rw [primeErrorPerronSeries_eq_character_average_of_terms (d:ℕ) 18480 hd hc hne

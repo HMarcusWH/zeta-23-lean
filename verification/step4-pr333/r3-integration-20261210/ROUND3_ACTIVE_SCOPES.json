@@ -4,7 +4,7 @@
     "r3": "861cb5ff451f2ef0f5df5b28302223740080d56e3d47b9ecd5e6b67cc7414b3e",
     "r2-successor": "0fc3ba56b233af80dce4334cf8e38495ede81b3d5322965e3a0ccb730c3cd229"
   },
-  "reviewed_predecessor": "04ee6d591b63a7fc11d948e1fa32c10ea5fdfa61",
+  "reviewed_predecessor": "13e4207ddcead55a5bea264cd971a5e405fe0738",
   "scopes": [
     "r3-s3-actual7",
     "r3-relative-period-support",

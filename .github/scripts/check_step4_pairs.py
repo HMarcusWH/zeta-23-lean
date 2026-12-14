@@ -31,13 +31,23 @@ def check_report(path, scope, head, tree, lane):
         return
     require(report.get("scope") == scope, f"scope mismatch in {path}")
     if lane == "compact":
-        require(report.get("schema") == "PR333_COMPACT_PROJECT_REPEAT_V1" and
+        require(report.get("schema") == "PR333_COMPACT_PROJECT_REPEAT_V2" and
                 report.get("fresh_project_repeat") == "PASS_ACTUAL_RETAINED_OBJECTS_AND_REPARSED_EVIDENCE",
                 f"compact comparison failed in {path}")
     elif lane == "native":
-        require(report.get("schema") == "PR333_NATIVE_FULL_SCOPE_V1_REPEAT" and
+        require(report.get("schema") == "PR333_NATIVE_FULL_SCOPE_V2_REPEAT" and
                 report.get("qualification") == "PASS_SCOPED_SUPPORT_GATES_NO_PROJECT_ADMISSION",
                 f"native comparison failed in {path}")
+        if scope == "mandatory":
+            parts = {f"mandatory-part-{index}" for index in range(8)}
+            roots = report.get("roots", [])
+            require(report.get("partition_schema") == "PR333_NATIVE_MANDATORY_PARTITION_JOIN_V1" and
+                    report.get("partition_count") == 8 and
+                    set(report.get("partition_receipt_sha256", {})) == parts and
+                    report.get("root_denominator") == len(roots) == 48 and
+                    len({row["root"] for row in roots}) == 48 and
+                    report.get("unit_denominator") == len({row["unit_id"] for row in roots}) == 46,
+                    f"incomplete mandatory partition union in {path}")
     elif path.name == "r3-dependency-repeat.json":
         require(report.get("schema") == "PR333_R3_COMPACT_CLEAN_DEPENDENCY_REPEAT_V1" and
                 report.get("both_repeats_reuse_authenticated_clean_compact_preparation") is True and

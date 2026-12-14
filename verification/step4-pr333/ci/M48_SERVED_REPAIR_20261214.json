@@ -1,0 +1,26 @@
+{
+  "after_git_blob": "759cb116be5e63d5668d90953f7354e40dd9cb16",
+  "after_sha256": "f15c1ed94aa31095f4f5616e32cde25343c4a37a1e2e1b34fbe63cbe0f56a101",
+  "before_git_blob": "a19aa84460261eb985b5e863c69f9567b573a622",
+  "before_sha256": "9a0e0b682ced5d9a88f8ff28281cb9b80e7cf68676de315e0ed769a74672ab9c",
+  "canonical_admission": false,
+  "compiler": "leanprover/lean4:v4.35.0",
+  "declaration_header_count": 12,
+  "declaration_headers_sha256": "c2452e4679e1946278b260b7457d00ec42574d572776ebdc8f869bc6efa76307",
+  "diagnostic": {
+    "job_id": 151435110169,
+    "line": 76,
+    "reason": "decide selected Classical.decEq (ZMod 18480), which does not reduce through Classical.choice",
+    "run_id": 49192569281
+  },
+  "independent_approval": false,
+  "literal_headers_unchanged": true,
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M48ServedObstruction.lean",
+  "predecessor": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+  "predecessor_tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09",
+  "proof_acceptance": false,
+  "repair": "Use ZMod.intCast_eq_intCast_iff_dvd_sub with the explicit witness 29 for 18480 dividing 1 - (-535919).",
+  "schema": "PR333_M48_SERVED_CONGRUENCE_REPAIR_V1",
+  "scope": "Proof-body compatibility only; universal M48 normalization remains OPEN."
+}

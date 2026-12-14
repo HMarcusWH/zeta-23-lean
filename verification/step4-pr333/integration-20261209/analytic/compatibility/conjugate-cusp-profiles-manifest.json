@@ -1,0 +1,38 @@
+{
+  "after_git_blob": "db5bd3da6bab91e42c0c30565631d153f9af5c00",
+  "after_sha256": "464f0333d6cd1d4cf99727886a1d741baaae4ba15fc03acd88b57ae2a11237d0",
+  "before_git_blob": "93f2f164581b36ac6dcd27e0fb54685a26ea5381",
+  "before_sha256": "c935e1e023e9217bc4f2d5d0d4eea6537d5d9ad789f418566ce9e38a504fb3e3",
+  "canonical_admission": false,
+  "compiler": "leanprover/lean4:v4.35.0",
+  "declaration_headers_sha256": "a4306c8623beb90e896d9882eb166cba563f6df0718588379656ec73726b282f",
+  "declaration_headers_unchanged": 42,
+  "discovery": {
+    "compiler_failure_observed": false,
+    "kind": "STATIC_API_AUDIT",
+    "lines": [
+      260
+    ],
+    "same_api_as": "OAI.NumberTheory.DirichletL.Eisenstein.SeedHeight"
+  },
+  "effective_inventory_sha256": "6868570249e16d3818f185dadfd2f0283a90bf79419d5b96c8458dbd55ef7474",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateCuspProfiles",
+  "original_revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "original_sources_changed": false,
+  "original_tree": "a5b0bb52896770a26d9f7f02c1e5f78238a4aff7",
+  "parent_effective_inventory_sha256": "46e871d6e2f0564cc1cf782e4b8e33fdaf829499d90161e19615073759ac72ca",
+  "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V8",
+  "path": "OAI/NumberTheory/DirichletL/Eisenstein/ConjugateCuspProfiles.lean",
+  "proof_acceptance": false,
+  "reason": "The pinned Mathlib contDiff_apply API takes a dependent family. Give the unchanged coordinate projection its constant Fin 3 real family and explicit finite coordinate; SeedHeight also gives its existing Fin 2 complex projection the constant family. Only the listed proof-body expressions change. All declaration headers, hypotheses, conclusions, imports and other source bytes are preserved. Both V9 modules are applied together over the complete V8 inventory.",
+  "replacements": [
+    {
+      "after": "(contDiff_apply \u211d (fun _ : Fin 3 => \u211d) (2 : Fin 3))",
+      "before": "(contDiff_apply \u211d \u211d 2)",
+      "count": 1
+    }
+  ],
+  "schema": "STEP4_CONJUGATE_CUSP_PROFILES_COMPATIBILITY_V1",
+  "status": "SOURCE_COMPATIBILITY_ONLY_FULL_REPLAY_PENDING"
+}

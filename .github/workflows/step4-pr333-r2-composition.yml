@@ -106,6 +106,7 @@ jobs:
             if test "$mode" = optimized; then flags=(-O -B); fi
             python3 "${flags[@]}" "$root/test_supplemental.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/r3-routing-$mode.log"
             python3 "${flags[@]}" "$root/test_campaign_activation.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/r3-activation-$mode.log"
+            python3 "${flags[@]}" "$root/test_supplemental_execution.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/r3-canonical-activation-$mode.log"
             python3 "${flags[@]}" "$root/test_compact_dependency_transfer.py" 2>&1 | tee "$RUNNER_TEMP/r2-source/r3-dependency-transfer-$mode.log"
             # These controls use the composed checkout, never the historical R2 worktree.
             verify=verification/step4-pr333
@@ -136,7 +137,7 @@ jobs:
           matrix="$RUNNER_TEMP/r2-source/r3-matrix.json"
           if test "$GITHUB_EVENT_NAME" = pull_request && test "$PR_ACTION" = synchronize &&
               test -f "$root/ROUND3_ACTIVE_SCOPES.json"; then
-            python3 -B "$root/supplemental.py" matrix --head "$SOURCE_SHA" \
+            python3 -B "$root/supplemental_execution.py" matrix --head "$SOURCE_SHA" \
               --previous-head "$PREVIOUS_HEAD" --out "$matrix"
           fi
           python3 - "$matrix" "$GITHUB_OUTPUT" <<'PY'

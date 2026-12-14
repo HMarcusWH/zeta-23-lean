@@ -22,7 +22,7 @@ theorem m53_empty_fixed_completion (D : Data P) (n : ℕ) (y : Fin n → D.rows)
   let w : M49FixedCompletion D n y V δ :=
     { k:=0, z:=Fin.elim0, period:=1,
       period_cost:=fun θ hfit => (Data.CostsSquares.one (D:=D) θ hfit).mono
-        (by positivity) (fun _ => le_rfl),
+        (by simp only [Nat.cast_zero, zero_mul]; positivity) (fun _ => le_rfl),
       generator:=Fin.elim0,
       generator_eq:=fun i => Fin.elim0 i,
       generator_integral:=fun i => Fin.elim0 i,
