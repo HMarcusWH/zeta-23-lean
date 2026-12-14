@@ -1,0 +1,704 @@
+{
+  "alternate_kernel": "NOT_RUN",
+  "axiom_probe_sha256": "2e1e78ec0d7e062eba379e18fe7b35a9681dd35f2e1760f4d3f92b6c99d614d7",
+  "axioms": {
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis00_coefficient_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis01_coefficient_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis10_coefficient_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.commonPeriod_pos": [],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.conditioning_lower_of_overlapping_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_norm_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_sos_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.one_twelfth_le_repairGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawMoment_eq_parity_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawTotal_eq_parity_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_even_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_odd_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_ratCast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repair_constants_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_abs_le_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_ratCast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_moment_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_sum_eq_neg_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_eq_fract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integer_mean_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_periodic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_unit_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_idempotent_taylor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_one_flatness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_zero_multiplicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_idempotent_taylor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_one_flatness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_zero_multiplicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.dwork_first_tight_slope": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.delta_for_right_zero_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.hoeffding_margin_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_horizon_pow_scaleA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_power_margin_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.scale_parameter_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.sensor_cost_exponent_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "closed_work_packages": [],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "lean-version",
+      "log": "000-lean-version.log",
+      "log_sha256": "d2b0b0a275a0c043b1650ebc4faf0b9c9c686656f0b0f066fc6f77df4f135d3a",
+      "seconds": 0.118
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "lake-version",
+      "log": "001-lake-version.log",
+      "log_sha256": "abd8547a8f6e029f20d64517bae0a45e1b0919687b46da415852161ade3b88d5",
+      "seconds": 0.065
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.olean",
+        "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-0",
+      "log": "002-compile-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.997
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.olean",
+        "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-1",
+      "log": "003-compile-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.196
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.olean",
+        "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-2",
+      "log": "004-compile-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.273
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.olean",
+        "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-3",
+      "log": "005-compile-3.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.048
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.olean",
+        "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-4",
+      "log": "006-compile-4.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.395
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.olean",
+        "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-5",
+      "log": "007-compile-5.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.274
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.olean",
+        "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-6",
+      "log": "008-compile-6.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.66
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.olean",
+        "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-7",
+      "log": "009-compile-7.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.093
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/verification/round8-native-20261214/Round8AnalyticExpected.olean",
+        "verification/round8-native-20261214/Round8AnalyticExpected.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-8",
+      "log": "010-compile-8.log",
+      "log_sha256": "41aedfb92da89754cd435f350c8ce16acaf759638ffd954060f33edc8bd9c52e",
+      "seconds": 3.42
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/verification/round8-native-20261214/Round8FiniteExpected.olean",
+        "verification/round8-native-20261214/Round8FiniteExpected.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-9",
+      "log": "011-compile-9.log",
+      "log_sha256": "5cf3129a6920f3472dc6ca94aff418f48a819c04be919825c7276d9fed4aed43",
+      "seconds": 2.545
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/verification/round8-native-20261214/Round8ScaleExpected.olean",
+        "verification/round8-native-20261214/Round8ScaleExpected.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-10",
+      "log": "012-compile-10.log",
+      "log_sha256": "11f63f857fd71ea52456fa0fc97b8ebb0ae389ee256a16580a7f6e7ddd400b52",
+      "seconds": 3.57
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/verification/round8-native-20261214/Round8SourceExpected.olean",
+        "verification/round8-native-20261214/Round8SourceExpected.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "compile-11",
+      "log": "013-compile-11.log",
+      "log_sha256": "f256ffc58d33f382d01c3ce9e3ae2aa6dfa91327c89371c5d123c8a6449f9716",
+      "seconds": 2.38
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "Round8FoundationsAxiomAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "axioms",
+      "log": "014-axioms.log",
+      "log_sha256": "e6e78f6d69f59138fb890d0db975429575d5491beff1dfb4862260d56b12bf82",
+      "seconds": 3.244
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "negative_raw_sign.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "label": "negative-raw-sign",
+      "log": "015-negative-raw-sign.log",
+      "log_sha256": "14c736c0e5892823a47972f582a27f9686d24414dfbf01f89864bd3603ac56ff",
+      "seconds": 3.057
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "negative_repaired_mass.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "label": "negative-repaired-mass",
+      "log": "016-negative-repaired-mass.log",
+      "log_sha256": "f0daa66115f7e01889f46efb2670b2d36b5404179ac749861fde67095910a145",
+      "seconds": 2.17
+    },
+    {
+      "command": [
+        "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+        "env",
+        "lean",
+        "negative_bit_coefficient.lean"
+      ],
+      "cwd": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "label": "negative-bit-coefficient",
+      "log": "017-negative-bit-coefficient.log",
+      "log_sha256": "86d04c0d6c2872aeae0288366439661c7ceace9d239fa79e5222f506ad8f7568",
+      "seconds": 1.999
+    }
+  ],
+  "context": {
+    "baseline": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+    "config_hashes": {
+      "lake-manifest.json": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448",
+      "lakefile.toml": "d25733c0d58c0bf748e4205e1f1353ac690d6d85cecac434d0da4af76f91a001",
+      "lean-toolchain": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+    },
+    "head": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+    "host_support_hashes": {
+      ".github/actions/step4-runtime/action.yml": "51e86223b9fa594e31628c22b6a8e177b2f624ee389fe22ea044629ff681e633",
+      "verification/step4-pr333/integration-20261209/bootstrap_runtime.sh": "a92a76caf0a5ee4c60b4eafaa9cae3b92dfb9c6f66d42c5813d5f5c79bba412c",
+      "verification/step4-pr333/integration-20261209/native/authenticate_runtime.py": "a03f244f2d5e41223b45de791220caa78be03dbded3bf870963062edc4502d66",
+      "verification/step4-pr333/integration-20261209/native/fetch_dependencies.py": "bfa9d43b3b0ec9bb705e75e0dc6bafbdedf61fef26639d41cacc952999b4f559",
+      "verification/step4-pr333/integration-20261209/native/qualify.py": "352ea753d6ef4fb11ad3033774f15735c8cc28f9834fe53cc4cea47926bc1f05",
+      "verification/step4-pr333/s4q-review-20261209/authenticate_pinned_lean.py": "382ca16324dd0d5b53805f33dc86bdd68e0888765ceddb9d9356606d27b29696"
+    },
+    "source_mode": "HASH_BOUND_LOCAL_SOURCE_ONLY",
+    "tree": "1c768958c7d18b37036d3f760123636c3958f968",
+    "working_tree_dirty": false
+  },
+  "dependency_sources_sha256": "0345781621fabf217789a0cca8dd862050c7266ab3e7d62be0f97f5270244c8e",
+  "driver_sha256": "12ada17a54aa0e4d18287dfa2bf0f43bf56c970539807345b7fe6c9a27da6f68",
+  "objects_sha256": {
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean": "181f064a5c231082c14de9646510c762784e13c65cb5d5456029c64e80d8c5ed",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean": "c3c9e95be0d7e961061b700a761b4c6147130db3cdb818eedd2461b3722a017b",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean": "1df708db5b6006f62fbdc935f9766e2da1c73816be837ee12b0e552fb2859b47",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean": "702427b2d343b2907a85592618fa151cdb6ca1e96ebf73b731bdacdeed053082",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean": "452d4da7a5486d207aadbed3bb8e19843ba982da1a47715321df70c3ccb32a11",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean": "620c84386a9cd964fb202e72c01e0999b5da90fbcb22f86c98c4b8c24dc7fcb0",
+    "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean": "6024b8351e36528ceed6ebf6d5d7e57418a1c932a71222da9f4aaec8e1176126",
+    "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean": "5eca57a0715f908a2d025fbb40a40ff1640ff4c81e60f1de56fae2222f5cdf58",
+    "verification/round8-native-20261214/Round8AnalyticExpected.lean": "7462db387bdd2cb3767448c6e70c74f203e1256fa6c614d947021a62f4169940",
+    "verification/round8-native-20261214/Round8FiniteExpected.lean": "72f7440aec20ac38eabce4f1d19161561510aa65fd8fc9f498abfdeeda47acb1",
+    "verification/round8-native-20261214/Round8ScaleExpected.lean": "a16e70b46e6264748c184e76fafeda01c968a97176dca976519966d9df94b10d",
+    "verification/round8-native-20261214/Round8SourceExpected.lean": "09259396f04e3cfd1e5e32f623c501458e05d65d5e2a15f12a13f35d61e07a30"
+  },
+  "proof_acceptance": false,
+  "qualification": "LOCAL_OR_CI_NATIVE_FOUNDATIONS_ONLY",
+  "registry_sha256": "a28f504fc6792b5fd359bfc654678490eb5fd484c3894c89df95ee9e285a5315",
+  "runtime": {
+    "lake_sha256": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+    "lean_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "root": "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux",
+    "version": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)"
+  },
+  "runtime_authentication": {
+    "members_sha256": "476b1b67030a966d456e0f2125e3197daa185c3095fde60e50f3d4d5297d6350",
+    "profile": "LEAN433RC2_BIN_SHARED_LIBRARIES_AND_LEAN_OBJECTS_V1",
+    "receipt_sha256": "e49039c1c131f112bc905724ff15427c6882760821e071c8653cee701ec9aad6",
+    "status": "PASS"
+  },
+  "schema": "ROUND8_NATIVE_FOUNDATIONS_RESULT_V1",
+  "semantic_negative_control_count": 3,
+  "semantic_negative_controls": {
+    "negative-bit-coefficient": {
+      "exit_code": 1,
+      "line": 5,
+      "source_sha256": "53772bd4cef68473b9db5653f749f68b33c2530d3672b083127d66674b14caaf",
+      "status": "PASS_EXPECTED_TYPE_REJECTION",
+      "theorem": "bit2_zero_multiplicity"
+    },
+    "negative-raw-sign": {
+      "exit_code": 1,
+      "line": 5,
+      "source_sha256": "5e7d48e391a47cfcc22e5200026b8b4c8c0a02115dd5b9ec93790ee26f15e862",
+      "status": "PASS_EXPECTED_TYPE_REJECTION",
+      "theorem": "rawWeight_prefix"
+    },
+    "negative-repaired-mass": {
+      "exit_code": 1,
+      "line": 6,
+      "source_sha256": "7635b1c7cd6bb624b82ce9b6b17613781eb6554d6fcb280e0834d65d0fbb9752",
+      "status": "PASS_EXPECTED_TYPE_REJECTION",
+      "theorem": "repaired_sum_eq_neg_two"
+    }
+  },
+  "source_epoch_admission": "NOT_RUN",
+  "sources": {
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums",
+        "Mathlib.Algebra.Order.Floor.Ring",
+        "Mathlib.Algebra.Order.Floor.Semifield",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic"
+      ],
+      "sha256": "7ded71b63506e6b4e77b4e5bf0cd57ce86efea59fbe874215c931ef8b5e5c6e7"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean": {
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "70fe159cd1b7643ec5a6520c0a3bf2c0c1ccd8fa1f8e64e393a19d827ed58927"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "sha256": "93d008d4f9eb1423d7757dc3c832d0422f07c5d279c52bf6dc9d7dab7e1e191f"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "01c5dc94cb67dbb57dafa8f9443542565b70d5bd67bb314cb2c23c20a36748ce"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums",
+        "Mathlib.Algebra.Order.Floor.Ring",
+        "Mathlib.Algebra.Order.Floor.Semifield",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Ring.Periodic",
+        "Mathlib.Data.Nat.Factorial.Basic"
+      ],
+      "sha256": "6e196364bfde186671496a8cde1357be2c881ba8815aa7d9fd7c0c8df862fadb"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean": {
+      "imports": [
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "sha256": "26444b8cfb4b4ee8dc12f0404a0ad0d9700b01d1c4a5aa4e39895c6ff64163ab"
+    },
+    "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean": {
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "d2d46499a0196c21ff3baf5b21c470179ffe8fd26e675e8d291dc49106f21408"
+    },
+    "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean": {
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "90ca27a70a85a5e5841579b8ea850463cca702852aa12447443dee206634b2cf"
+    },
+    "verification/round8-native-20261214/Round8AnalyticExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.CoefficientBounds",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Residual",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.GramAlgebra"
+      ],
+      "sha256": "4a0a2b45efe9061e0aa35239193551ccda0c02e95bbf47a0d1ce911573289a5f"
+    },
+    "verification/round8-native-20261214/Round8FiniteExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities"
+      ],
+      "sha256": "6c721515f0b1d4d45f63f277e1326ebc50940bbe8849b2fa3826281e63e3333e"
+    },
+    "verification/round8-native-20261214/Round8ScaleExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ThetaPrimeBands.Scale"
+      ],
+      "sha256": "fb098716cdff79df7f176bb16245a46317658b2db6f0ac9814465fe1d3d11c6a"
+    },
+    "verification/round8-native-20261214/Round8SourceExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source"
+      ],
+      "sha256": "9149c8209e3e45a5353480df7df980a6bd7cf7a91a7def5362cad3a5d5c31ff6"
+    }
+  },
+  "status": "PASS",
+  "two_dependency_rebuilds": "NOT_RUN"
+}

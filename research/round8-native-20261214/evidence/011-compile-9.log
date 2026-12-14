@@ -1,0 +1,20 @@
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_zero_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_one_flatness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_idempotent_taylor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_zero_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_one_flatness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_idempotent_taylor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.dwork_first_tight_slope' depends on axioms: [propext,
+ Quot.sound]

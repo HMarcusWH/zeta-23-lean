@@ -1,0 +1,6 @@
+negative_repaired_mass.lean:6:2: error: Type mismatch
+  repaired_sum_eq_neg_two J o e hJ heven
+has type
+  ∑ d ∈ sourceSupport J, repairedWeight J o e d = -2
+but is expected to have type
+  ∑ d ∈ sourceSupport J, repairedWeight J o e d = 2

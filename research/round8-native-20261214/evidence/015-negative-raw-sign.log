@@ -1,0 +1,6 @@
+negative_raw_sign.lean:5:2: error: Type mismatch
+  rawWeight_prefix J d o e hd hdJ
+has type
+  rawWeight J o e d = ↑(ArithmeticFunction.moebius d)
+but is expected to have type
+  rawWeight J o e d = -↑(ArithmeticFunction.moebius d)

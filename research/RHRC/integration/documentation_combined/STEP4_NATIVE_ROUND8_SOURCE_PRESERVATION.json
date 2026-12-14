@@ -1,0 +1,54 @@
+{
+  "schema": "RHRC_STEP4_NATIVE_ROUND8_SOURCE_V1_PRESERVATION",
+  "baseline": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+  "baseline_tree": "1c768958c7d18b37036d3f760123636c3958f968",
+  "baseline_policy_sha256": "03919581a607941bbb18a7ae3e3099e57d7aea65637ee31633eca2e058a50244",
+  "preserved_baseline_entries": 9235,
+  "reviewed_shared_postimages": [
+    "research/RHRC/graph/FILE_CLASSES.json",
+    "research/RHRC/graph/SEMANTIC_CLOSURE_CONFIG.json",
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py"
+  ],
+  "live_native_modules": [
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean",
+    "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean",
+    "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+  ],
+  "literal_fixtures": [
+    "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+    "verification/round8-native-20261214/Round8FiniteExpected.lean",
+    "verification/round8-native-20261214/Round8ScaleExpected.lean",
+    "verification/round8-native-20261214/Round8SourceExpected.lean"
+  ],
+  "standalone_module_roles": {
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.CoefficientBounds": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.GramAlgebra": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Residual": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE",
+    "Zeta23.Step4Compression.Native.ThetaPrimeBands.Scale": "STEP4_UNQUALIFIED_SOURCE_CANDIDATE"
+  },
+  "specification_files": 53,
+  "specification_archive_sha256": "8b14f72a7021d29eb60854060dd3fe1a1de110e9171ae30aeb6d558953f6c52b",
+  "specification_manifest_sha256": "8a1c9917b24b03be458f32eb5e15c44aa27ea5a7ef0504f22935c8105a364d9f",
+  "canonical_products": 77,
+  "protected_canonical_products": 16,
+  "mutable_canonical_products": 61,
+  "compiler_qualification": "SEPARATE_EXACT_HEAD_FOUNDATIONS_RECEIPT_REQUIRED",
+  "generated_freshness": "SEPARATE_CANONICAL_CHECK_REQUIRED",
+  "proof_acceptance": false,
+  "step4_proof_acceptance": false,
+  "canonical_admission": false,
+  "independent_approval": false,
+  "full_round8_proof_complete": false,
+  "RH": "OPEN",
+  "C1": "OPEN",
+  "Step4": "OPEN"
+}

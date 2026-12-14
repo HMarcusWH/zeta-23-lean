@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "tests_per_mode": 13,
+  "modes": [
+    {
+      "mode": "normal",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "verification/round8-native-20261214/test_foundations.py"
+      ],
+      "exit_code": 0,
+      "log": "self-tests-normal.log",
+      "sha256": "30fa1362474ee738c349fcea39c1e6d0d595b24f7b0823c2b44ea063dc066468"
+    },
+    {
+      "mode": "optimized",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-O",
+        "-B",
+        "verification/round8-native-20261214/test_foundations.py"
+      ],
+      "exit_code": 0,
+      "log": "self-tests-optimized.log",
+      "sha256": "aa3a110b7f1c15708847211693153fe229a8f782a882363c57e4e52cd1966739"
+    }
+  ],
+  "scope": "Verifier rejection tests; separate from actual 44 positive roots and 3 semantic negative consumers"
+}

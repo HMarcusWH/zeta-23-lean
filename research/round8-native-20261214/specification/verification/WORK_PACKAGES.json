@@ -1,0 +1,932 @@
+{
+  "schema": "zeta23.proposed-native-work-packages.v1",
+  "status": "SPECIFICATION_ONLY",
+  "repository": "HMarcusWH/zeta-23-lean",
+  "pins": {
+    "pr333": "3dc1cc3f0bceb11f34ac222ca4088a6de350395b",
+    "pr340": "da429f767bc4bad8d815f7aed2b85982ad15f237",
+    "merge_base": "600018f35a5da7b1c6d51570ea089be75bc88ec0",
+    "lean": "leanprover/lean4:v4.33.0-rc2",
+    "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+    "external_papers": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+  },
+  "packages": [
+    {
+      "id": "A01",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean",
+      "proposed_root": "rawWeight_source_identity",
+      "depends_on": [],
+      "source": "Round 8 §1–2",
+      "contract": "Actual dyadic Möbius prefix, fixed parity tails, zero outside range; exact rational/real correspondence.",
+      "acceptance": "Literal fixture with all denominators, signs, o/e rule; d=0 and n=0 guards.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A02",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean",
+      "proposed_root": "raw_totals_and_odd_recurrence",
+      "depends_on": [
+        "A01"
+      ],
+      "source": "Round 8 §2, §5.4",
+      "contract": "Exact raw totals P,L and finite odd/even Dirichlet recurrences, including N=0.",
+      "acceptance": "Compare independently generated μ sums and repair raw totals; prove all N.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A03",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean",
+      "proposed_root": "unique_repair_balance_and_cap",
+      "depends_on": [
+        "A01",
+        "A02"
+      ],
+      "source": "Round 8 §2",
+      "contract": "Explicit unique repair; both equalities; coefficient cap 49 on basis, fixed-parameter cap generally.",
+      "acceptance": "Rational exact equations, D≥1/12, both repair interval boundaries; no feasible-vector substitution.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A04",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean",
+      "proposed_root": "residual_prefix_periodic_bounded",
+      "depends_on": [
+        "A03"
+      ],
+      "source": "Round 8 §2",
+      "contract": "Actual residual vanishes [1,J+1), bounded, periodic and mean zero.",
+      "acceptance": "All scale theorem, integer/real floor bridge, sign/balance mutation rejected.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A05",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean",
+      "proposed_root": "energy_eq_complete_integral",
+      "depends_on": [
+        "A04"
+      ],
+      "source": "Round 8 §3.1",
+      "contract": "Summability and exact equality of complete energy with integral; positivity.",
+      "acceptance": "Complete tsum not finite cutoff, correct 1/[k(k+1)] and measure.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A06",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean",
+      "proposed_root": "residual_mellin_eq",
+      "depends_on": [
+        "A04",
+        "A05"
+      ],
+      "source": "Round 8 §3.2",
+      "contract": "For Re s>0 off 1, exact residual transform; removable product at 1 equals W′(1).",
+      "acceptance": "Domination, exact floor transform, no junk pole value or missing tail.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A07",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean",
+      "proposed_root": "energy_eq_mellin_plancherel",
+      "depends_on": [
+        "A05",
+        "A06"
+      ],
+      "source": "Round 8 §3.3",
+      "contract": "Exact full weighted critical-line integral, correct Fourier convention and 2π factor.",
+      "acceptance": "L1/L2 proofs, change t=2πξ if needed, full height domain.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A08",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean",
+      "proposed_root": "energy_lower_at_actual_right_zero",
+      "depends_on": [
+        "A05",
+        "A06"
+      ],
+      "source": "Round 8 §7.1",
+      "contract": "For each fixed actual ρ with σ>1/2, E_J≥(2σ−1)|ρ|⁻²(J+1)^(2σ−1); cofinal receiver.",
+      "acceptance": "Use existing actual zero carrier and positive constant; all dyadic J.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A09",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ReciprocalZeta.lean",
+      "proposed_root": "reciprocal_zeta_uniform_height",
+      "depends_on": [
+        "A06"
+      ],
+      "source": "Round 8 §4",
+      "contract": "For Θ<1, σ0>Θ, η>0, uniform reciprocal bound in Re s≥σ0 and all t.",
+      "acceptance": "Euler-product branch normalization, Borel–Carathéodory and three circles, bounded-height pole removal; no RH.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A10",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/SharpPerron.lean",
+      "proposed_root": "sharp_mobius_dirichlet_bound",
+      "depends_on": [
+        "A09"
+      ],
+      "source": "Round 8 §5.1–5.3",
+      "contract": "Uniform sharp cutoff N+1/2 with U=X² and actual μ Dirichlet series, loss r and height r/8.",
+      "acceptance": "Exact half-integer kernel error, both horizontal edges, all t, no Perron pole crossing.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A11",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/RepairedDirichlet.lean",
+      "proposed_root": "repaired_dirichlet_uniform_bound",
+      "depends_on": [
+        "A02",
+        "A03",
+        "A10"
+      ],
+      "source": "Round 8 §5.4–5.8",
+      "contract": "Odd/even recurrence, M(N), reciprocal-weight tail, repair magnitudes, full W_J.",
+      "acceptance": "Bound both actual repairs and odd restriction, prove inverse ζ tail at 1.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A12",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/EnergyRate.lean",
+      "proposed_root": "exact_parity_energy_growth_rate",
+      "depends_on": [
+        "A07",
+        "A08",
+        "A11"
+      ],
+      "source": "Round 8 §6–7",
+      "contract": "Upper E_J≤Cε J^(2Θ−1+ε), Θ=1 branch, limit=2 displacement.",
+      "acceptance": "ε quantifier and all dyadic levels; no preexisting RH in closure.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A13",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/PeriodCovariance.lean",
+      "proposed_root": "period_covariance_gcd",
+      "depends_on": [
+        "A03",
+        "A04"
+      ],
+      "source": "Round 8 §8.1",
+      "contract": "Actual discrete-period covariance of centered fractional parts, gcd formula; continuous equality for unit cells.",
+      "acceptance": "CRT conditional uniformity, LCM positivity; arbitrary real α.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A14",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/JordanCofactors.lean",
+      "proposed_root": "period_gram_jordan_decomposition",
+      "depends_on": [
+        "A13"
+      ],
+      "source": "Round 8 §8.1",
+      "contract": "Jordan-totient positive cofactor sum, κq>1/24, odd κq>1/16.",
+      "acceptance": "Exact rational finite matrix fixtures, actual Bq convention and q=1 omitted.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A15",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/SquarefreeCounts.lean",
+      "proposed_root": "dyadic_tail_squarefree_counts",
+      "depends_on": [
+        "A01"
+      ],
+      "source": "Round 8 §8.1–8.2",
+      "contract": "Squarefree and nonsquarefree counts in both parity halves, odd squarefree pair count.",
+      "acceptance": "Elementary all-scale counts at J≥256, not finite search; test boundary thresholds.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A16",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramBounds.lean",
+      "proposed_root": "actual_three_source_gram_conditioning",
+      "depends_on": [
+        "A03",
+        "A14",
+        "A15"
+      ],
+      "source": "Round 8 §8.2–8.3",
+      "contract": "J/98304 I₃≤A_J≤(12005/2)J I₃ for all dyadic J≥256.",
+      "acceptance": "Both parity/prefix directions, overlap half-sum, coefficient cap, all α including negative.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A17",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CompressionRate.lean",
+      "proposed_root": "exact_three_source_compression_rate",
+      "depends_on": [
+        "A12",
+        "A16"
+      ],
+      "source": "Round 8 §8.4",
+      "contract": "G PSD, Rayleigh factor finite and exact growth 2 displacement.",
+      "acceptance": "Trace upper and basis lower with constants; no affine-only domain.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "A18",
+      "module": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CompressionRate.lean",
+      "proposed_root": "rayleigh_eq_inverse_sqrt_operator_norm",
+      "depends_on": [
+        "A17"
+      ],
+      "source": "Round 8 §8.4",
+      "contract": "Matrix formulation equivalent to Rayleigh definition for positive definite A.",
+      "acceptance": "Check matrix normalization and scalar J, operator norm on real Euclidean 3-space.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P00",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean",
+      "proposed_root": "regular_band_contracts",
+      "depends_on": [],
+      "source": "ERH Def 3.2; Bridge §2–5",
+      "contract": "Fixed parameters, actual regular bands and separate PrimeExcess predicate; no existence assumed.",
+      "acceptance": "Exact quantifiers and geometry; no prime-excess field in regularity.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P01",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Kernel.lean",
+      "proposed_root": "tilted_theta_density_transform",
+      "depends_on": [],
+      "source": "Bridge §1; Theta.md",
+      "contract": "Actual positive theta kernel, ξ normalization, all exponential moments and two-sided tails.",
+      "acceptance": "No synthetic kernel, actual completed zeta equality and multiplicities.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P02",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/ZeroTrace.lean",
+      "proposed_root": "zero_trace_mean_zero",
+      "depends_on": [
+        "P01"
+      ],
+      "source": "Bridge §1 eq (1)",
+      "contract": "K period sum, B nonvanishing/decay, actual zero trace absolute convergence and mean zero.",
+      "acceptance": "All zeros with multiplicity; verify complex shift/sign.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P03",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/DensityDivision.lean",
+      "proposed_root": "density_divide_preserves_envelope",
+      "depends_on": [
+        "P01"
+      ],
+      "source": "Bridge §1",
+      "contract": "Density division by a transform zero, both tails and removable transform; iterated multiplicities.",
+      "acceptance": "Fix c first, left-tail sign, realness by conjugation.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P04",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/FixedZeroWitness.lean",
+      "proposed_root": "fixed_right_zero_positive_band",
+      "depends_on": [
+        "P00",
+        "P02",
+        "P03"
+      ],
+      "source": "README D1; Bridge §1–2",
+      "contract": "One fixed density isolating chosen pair; entire log band with ≥4η for large u.",
+      "acceptance": "δ chosen relative to displacement; q fixed; amplitudes not required uniform.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P05",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/ExplicitFormula.lean",
+      "proposed_root": "trace_prime_formula_lipschitz_test",
+      "depends_on": [
+        "P02"
+      ],
+      "source": "Bridge §3 eq (6); Shell.md",
+      "contract": "Unconditional explicit formula for translated K, mollification and trivial-zero term.",
+      "acceptance": "Actual von Mangoldt, multiplicity, sign, pole and support away from origin.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P06",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/PrimeWeights.lean",
+      "proposed_root": "smoothed_prime_excess_uniform",
+      "depends_on": [
+        "P04",
+        "P05"
+      ],
+      "source": "Bridge §3 eq (7)",
+      "contract": "Truncated density, period-one partition, prime powers/reweighting errors o(η), simultaneous excess.",
+      "acceptance": "Y/Z endpoints and strict exponent X^-δ; uniform over whole band.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P07",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RationalMesh.lean",
+      "proposed_root": "regular_rational_phase_mesh",
+      "depends_on": [
+        "P00",
+        "P06"
+      ],
+      "source": "Bridge §4",
+      "contract": "Explicit phase mesh and lift probabilities; exact fundamental domain and B=26 trim conditions.",
+      "acceptance": "All possible lifts; closed vs half-open endpoint convention; exact rational heights.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P08",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/EndpointSeparation.lean",
+      "proposed_root": "prime_cell_and_endpoint_separation",
+      "depends_on": [
+        "P07"
+      ],
+      "source": "Bridge §4",
+      "contract": "Distinct prime cells, at most one endpoint exception, expectation bound.",
+      "acceptance": "Nonzero valuation argument incl coincident endpoints and zero-probability lifts.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P09",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/CommonDilation.lean",
+      "proposed_root": "one_domain_all_dilations",
+      "depends_on": [
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "source": "Bridge §5",
+      "contract": "Hoeffding, all-outcome breakpoint sweep, existence of one common trimmed L° for every s.",
+      "acceptance": "Polynomial list frozen before draws; exact endpoint plus cell representatives.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "P10",
+      "module": "Zeta23/Step4Compression/Native/ThetaPrimeBands/PrimeExcess.lean",
+      "proposed_root": "actual_right_zero_to_regular_prime_excess",
+      "depends_on": [
+        "P04",
+        "P09"
+      ],
+      "source": "README D; Bridge §5",
+      "contract": "For each fixed right zero/δ and fixed prime q, regular data with prime excess eventually.",
+      "acceptance": "Do not consume geometric lower or a preproved RH; q chosen before bands.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T01",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean",
+      "proposed_root": "placed_tensor_semiring",
+      "depends_on": [],
+      "source": "Geom §2; ATG §3; ERH §4.1",
+      "contract": "Finite based placed tensors, restriction, grouping, direct sum, shared labels, tensor semiring.",
+      "acceptance": "Exact zero/unit and reindexing; coefficient and label alphabet distinct.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T02",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/StrictComparison.lean",
+      "proposed_root": "strict_spectral_comparison",
+      "depends_on": [
+        "T01"
+      ],
+      "source": "Geom Lem 2.2; ATG Prop 3.1",
+      "contract": "Compact spectrum; strict comparison gives one constant integer for every tensor power.",
+      "acceptance": "Order-unit/separation/multiplicative state argument; fixed catalyst, no asymptotic assumption.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T03",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/ScalarClosure.lean",
+      "proposed_root": "spectral_scalar_extension_and_closure",
+      "depends_on": [
+        "T01",
+        "T02"
+      ],
+      "source": "Geom Lem 2.1–2.3",
+      "contract": "Field extension preserves joint evaluations; fixed-format Zariski closure monotonicity.",
+      "acceptance": "Arbitrary contractions and field specialization; polynomial span dimension; limit order.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T04",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/Extension.lean",
+      "proposed_root": "price_preserving_joint_geodesic_extension",
+      "depends_on": [
+        "T01",
+        "T02"
+      ],
+      "source": "Geom Thm 3.1, Prop 3.3, Cor 3.4",
+      "contract": "Exact extension and arbitrary-coupling joint convexity via exterior creation/contraction.",
+      "acceptance": "Old prices retained, integral identity, repeated points and completion.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T05",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/Curvature.lean",
+      "proposed_root": "spectral_space_cat0",
+      "depends_on": [
+        "T04"
+      ],
+      "source": "Geom shifted crossing, norm rigidity, Thm 4.3 + appendices",
+      "contract": "Integral crossing construction, norm rigidity, tangent sector and squared midpoint inequality.",
+      "acceptance": "Unimodular integral pairing, no inference CAT(0) from Busemann alone.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T06",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/Width.lean",
+      "proposed_root": "flat_diagonal_mean_width",
+      "depends_on": [
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "source": "Geom Prop 5.2, Thm 5.3; ATG 4.2",
+      "contract": "Readable-label copy bound and exact Euclidean mean width, half-perimeter.",
+      "acceptance": "Binary/natural log adapter; arbitrary nonhomogeneous-to-homogeneous step.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T07",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/CodeCut.lean",
+      "proposed_root": "abelian_code_gaussian_cut_value",
+      "depends_on": [
+        "T03",
+        "T06"
+      ],
+      "source": "ATG Appendix A, Thm A.1",
+      "contract": "Exact Gaussian-cut price on abelian subgroup-code tensors, all fields needed.",
+      "acceptance": "Rank in finite fields with coefficient char, not generic rank-integral price.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T08",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/Routing.lean",
+      "proposed_root": "maximal_flat_routing_compression",
+      "depends_on": [
+        "T02",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "source": "Geom §§7–16 incl port/probe/routing/compaction/catalyst/descent",
+      "contract": "Missing-cube local geometry, sparse ports, advised permutation routing and compression primitives.",
+      "acceptance": "Uniform thresholds, actual integral tensor identities, budgets and selected field.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T09",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/ExteriorScores.lean",
+      "proposed_root": "scored_exterior_power_value",
+      "depends_on": [
+        "T02",
+        "T03",
+        "T06"
+      ],
+      "source": "ATG Appendix B, Thm B.1; Geom exterior identities",
+      "contract": "Exterior-power score formulas on actual finite bases and asymptotic comparisons where required.",
+      "acceptance": "Exact identities plus proof of asymptotic/entropy statement; no approximation as equality.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T10",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Modular/Comparison.lean",
+      "proposed_root": "modular_preorder_and_spectrum",
+      "depends_on": [
+        "T01",
+        "T02"
+      ],
+      "source": "ATG §§5.1–5.3, Lem 5.2–5.4, 5.10–5.11",
+      "contract": "Two-error modular semiring comparison, even radix, finite templates and independent precision bounds.",
+      "acceptance": "All large powers, selectors subexp, dyadic heights, separate high/low errors.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T11",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Modular/Extension.lean",
+      "proposed_root": "modular_line_and_cube_gap",
+      "depends_on": [
+        "T04",
+        "T05",
+        "T10"
+      ],
+      "source": "ATG Lem 5.5–5.7",
+      "contract": "Exact modular extension, modular line, uniform missing-cube gap and fill.",
+      "acceptance": "Retain modular comparison, not ordinary-only extension.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T12",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Modular/BoundaryFlux.lean",
+      "proposed_root": "high_precision_boundary_lower",
+      "depends_on": [
+        "T02",
+        "T03",
+        "T05",
+        "T06",
+        "T10",
+        "T11"
+      ],
+      "source": "ATG Thm 6.1, Lem 6.2, 7.1, §§6–7",
+      "contract": "High-precision lower bound in existing flat, boundary flux and catalyst decoding.",
+      "acceptance": "Uniform error and denominator exponent, support bijection, integer map stability.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T13",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Modular/TwoError.lean",
+      "proposed_root": "modular_two_error_bound",
+      "depends_on": [
+        "T12",
+        "T07"
+      ],
+      "source": "ATG Thm 8.1; Lem 8.2",
+      "contract": "Two-error bound in already-existing k-flat, probe extension and box amplification.",
+      "acceptance": "Group Z+G before norm estimates, count corrections before selector sums.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T14",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Modular/Plane.lean",
+      "proposed_root": "modular_rational_plane_exists",
+      "depends_on": [
+        "T08",
+        "T10",
+        "T11",
+        "T13"
+      ],
+      "source": "ATG Thm 5.8, §§9–15; Geom routing",
+      "contract": "Induction from line to modular plane by compression and identity-on-rails contradiction.",
+      "acceptance": "Use only previous dimension bound; no circular next-flat assumption.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T15",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Adelic/BlockedComparison.lean",
+      "proposed_root": "minimal_blocked_modular_plane",
+      "depends_on": [
+        "T02",
+        "T04",
+        "T10",
+        "T14"
+      ],
+      "source": "ACH A.2–A.5",
+      "contract": "Blocked comparison respecting seeds, spectral comparison/extension, minimal homogeneous plane over E.",
+      "acceptance": "All seeds and powers, finite composita, extension proof; minimality and scaling.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T16",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Adelic/Height.lean",
+      "proposed_root": "adelic_height_estimate",
+      "depends_on": [
+        "T03",
+        "T05",
+        "T06",
+        "T15"
+      ],
+      "source": "ACH A.6–A.9, §§A3–A6",
+      "contract": "Weighted log norm obstruction via square amplification, boundary simulations, randomized lifts and trace.",
+      "acceptance": "Common unit, microscopic bounds, fixed field/precision/block order, trace and CRT; not scalar determinant only.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T17",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Adelic/Envelope.lean",
+      "proposed_root": "adelic_tensor_comparison",
+      "depends_on": [
+        "T07",
+        "T09",
+        "T15",
+        "T16"
+      ],
+      "source": "ACH A.1(1)–(3), A.10–A.11, §§A7–A9",
+      "contract": "Envelope and additive local functionals, shared-label parity gain, simultaneous distributions, exact soft scales.",
+      "acceptance": "Support-wide comparison, expected product inequality, local completions; no per-tensor H.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T18",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Adelic/CommonFunctional.lean",
+      "proposed_root": "common_geometric_functional",
+      "depends_on": [
+        "T06",
+        "T17"
+      ],
+      "source": "ERH Thm 4.2; README E1",
+      "contract": "One H over Qbar, all fields/places/λ; global finite-place sup inequality and convergence.",
+      "acceptance": "Exact scope of local admissibility, field-degree weights, compact finite-list compositum.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T19",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Adelic/ResidueFunctional.lean",
+      "proposed_root": "associated_residue_functional",
+      "depends_on": [
+        "T18"
+      ],
+      "source": "ERH Lem 4.3; README E2",
+      "contract": "Fixed P at q gives associated J by dilation derivative, lift independence and J≤P≤H.",
+      "acceptance": "Same H/J, coefficient-only reduction, zero and nonzero lift cases.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T20",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Admissibility.lean",
+      "proposed_root": "admissibility_and_virtual_spectrum_contracts",
+      "depends_on": [
+        "P00",
+        "T01",
+        "T06",
+        "T19"
+      ],
+      "source": "ERH Def 4.1, §5, Defs 5.1/5.3",
+      "contract": "Actual family type, compactified momenta/addition, universal tags, QP and angular budgets, common excess.",
+      "acceptance": "No comparison conclusion in definition; geometric input no prime excess; every splitting incl 0+0.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T21",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/FiniteReads.lean",
+      "proposed_root": "baseline_corrected_finite_reads",
+      "depends_on": [
+        "T03",
+        "T06",
+        "T07",
+        "T20"
+      ],
+      "source": "ERH Lem 6.1, Thm 6.3, 6.6; §6",
+      "contract": "Finite reveal and Witt interpolation, normalized increments and knowledge rules.",
+      "acceptance": "Exact common baseline on H/J, no label merging or unproved entropy formula.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T22",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/BoseMasks.lean",
+      "proposed_root": "bose_pressure_and_mask",
+      "depends_on": [
+        "T09",
+        "T21"
+      ],
+      "source": "ERH Thms 7.8, 7.12, §7",
+      "contract": "Homogeneous translation sector and Bose pressure, exact mask comparisons.",
+      "acceptance": "Fixed finite data first, consistent degree slopes, no arbitrary pressure surrogate.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T23",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/ProbeRecovery.lean",
+      "proposed_root": "radial_probe_rules",
+      "depends_on": [
+        "T22"
+      ],
+      "source": "ERH Thm 8.2, §8",
+      "contract": "Recover finite read increments from joint limiting radial probes.",
+      "acceptance": "Same limiting measure, joint increments; exact limit and sup order.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T24",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkTags.lean",
+      "proposed_root": "tag_pressure_inequality",
+      "depends_on": [
+        "T18",
+        "T20",
+        "T22"
+      ],
+      "source": "ERH Thm 9.2, Cor 9.4",
+      "contract": "Actual local Dwork slope (p−1)/p² and tag pressure/envelope comparison.",
+      "acceptance": "All admissible local P, actual unramified p and m<p, correct 0+0 exception.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T25",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/VirtualTransfer.lean",
+      "proposed_root": "virtual_to_finite_tag_program",
+      "depends_on": [
+        "T20",
+        "T24"
+      ],
+      "source": "ERH Thm 10.1",
+      "contract": "Universal virtual tag test implies finite simultaneous cut-program certificates.",
+      "acceptance": "Limit of failing programs yields actual virtual algebra; no lost splitting.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T26",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/Activation.lean",
+      "proposed_root": "common_sector_activation",
+      "depends_on": [
+        "T18",
+        "T23",
+        "T24",
+        "T25"
+      ],
+      "source": "ERH Lem 11.1, Thm 11.2, Cor 11.3",
+      "contract": "Common characteristic-zero near-optimal sector; summed local savings and pressure derivative.",
+      "acceptance": "All primes same sector, field extension, uniform errors, limit order.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T27",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/Sensors.lean",
+      "proposed_root": "prime_sensor_stage_descent",
+      "depends_on": [
+        "T20",
+        "T25",
+        "T26"
+      ],
+      "source": "ERH Lem 12.1, 12.2, §§12.1–12.2",
+      "contract": "Actual sensor lists, low expense ≤n m^(2+60κ), uniform prime excess and stage descent.",
+      "acceptance": "No downstream short-interval ERH, actual dilation quantifiers and per-lane errors.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T28",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/ArithmeticUpper.lean",
+      "proposed_root": "arithmetic_excess_upper",
+      "depends_on": [
+        "T19",
+        "T21",
+        "T23",
+        "T27"
+      ],
+      "source": "ERH §12.3, Thm 5.5",
+      "contract": "Exact-label interpolation/catalyst and every admissible family limsup excess≤0 under PrimeExcess.",
+      "acceptance": "Recover exact labels before reduction; common H/J, all n_T, correct allowance.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T29",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Parameters.lean",
+      "proposed_root": "digit_precision_and_read_contracts",
+      "depends_on": [
+        "T20",
+        "T21",
+        "T23"
+      ],
+      "source": "ERH Def 13.1, eq 13.1–13.2, §15",
+      "contract": "Digit target/profile, width, depth and directional splitting of integer signals.",
+      "acceptance": "Actual digit types and simultaneous tag/free-read requirements, threshold q before bands.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T30",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Mirror.lean",
+      "proposed_root": "reflected_diagonal_gain",
+      "depends_on": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T21",
+        "T29"
+      ],
+      "source": "ERH Thm 16.1, Cor 16.9",
+      "contract": "Price-preserving reflected strip and controlled permutation producing finite mirror gain.",
+      "acceptance": "Lane count chosen after fixed data; preserve original prices, finite arbitrary tolerance.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T31",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FilteredPowers.lean",
+      "proposed_root": "filtered_power_construction",
+      "depends_on": [
+        "T20",
+        "T23",
+        "T29",
+        "T30"
+      ],
+      "source": "ERH Thm 17.1 and §17",
+      "contract": "Filtered powers satisfying all tag splittings at required horizontal component.",
+      "acceptance": "Exact circuit; universal tags, all m factors, not equal-split assumption.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T32",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Saturation.lean",
+      "proposed_root": "filtered_power_joint_residue_gain",
+      "depends_on": [
+        "T31",
+        "T21",
+        "T23"
+      ],
+      "source": "ERH Lem 18.1, 18.2, Prop 18.3",
+      "contract": "Graded depth ideal and joint residue/free-read lower bound.",
+      "acceptance": "Formal vs genuine Frobenius, cσ error factor, baseline retained.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T33",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/OrderedBits.lean",
+      "proposed_root": "ordered_bit_window_identity",
+      "depends_on": [
+        "T20",
+        "T29"
+      ],
+      "source": "ERH §19, Lem 19.3",
+      "contract": "Ordered angular factorization, window identities and actual bit operators.",
+      "acceptance": "Idempotent tag model vs shift model, window cancellation.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T34",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/HighDigit.lean",
+      "proposed_root": "high_digit_construction",
+      "depends_on": [
+        "T29",
+        "T32",
+        "T33"
+      ],
+      "source": "ERH Thm 20.1, §20",
+      "contract": "Actual high-digit correction circuit with integral coefficients, preserved tag and residue gain.",
+      "acceptance": "Denominator clearance, carry bound and common low-signal reuse.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T35",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/Digits/DigitTheorem.lean",
+      "proposed_root": "full_digit_theorem",
+      "depends_on": [
+        "T29",
+        "T32",
+        "T34"
+      ],
+      "source": "ERH Thm 13.2",
+      "contract": "Combine low and high digit suppliers with correct precision, lanes and all regular parameters.",
+      "acceptance": "Both ranges required; exact signals, no assumption of lower assembly result.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "T36",
+      "module": "Zeta23/Step4Compression/Native/TensorComparison/GeometricLower.lean",
+      "proposed_root": "geometric_excess_lower",
+      "depends_on": [
+        "T19",
+        "T20",
+        "T21",
+        "T35"
+      ],
+      "source": "ERH Lem 14.1, Prop 14.3, §14, Thm 5.6",
+      "contract": "For sufficiently large fixed q every regular family and H/J has an actual admissible family with e≥c_q A−o(A).",
+      "acceptance": "Lower has no PrimeExcess premise; subtract both losses, all lanes, q threshold before bands.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "C01",
+      "module": "Zeta23/Step4Compression/Native/R8Closure/NoDisplacedZero.lean",
+      "proposed_root": "native_displacement_zero",
+      "depends_on": [
+        "P10",
+        "T18",
+        "T19",
+        "T28",
+        "T36"
+      ],
+      "source": "README B,E6; ERH 5.4",
+      "contract": "No right zero by actual common-family contradiction; existing displacement zero.",
+      "acceptance": "Select fixed q before bands, same family and H/J; no imported RH endpoint.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "C02",
+      "module": "Zeta23/Step4Compression/Native/R8Closure/Terminal.lean",
+      "proposed_root": "native_riemann_hypothesis",
+      "depends_on": [
+        "C01"
+      ],
+      "source": "Existing Common/Displacement.lean",
+      "contract": "Stock Mathlib RiemannHypothesis using existing iff.",
+      "acceptance": "Exact comparator type, standard axioms only, terminal-specific origin/closure audit.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "C03",
+      "module": "Zeta23/Step4Compression/Native/R8Closure/EnergyConsequences.lean",
+      "proposed_root": "native_parity_energy_subpower",
+      "depends_on": [
+        "A12",
+        "C01"
+      ],
+      "source": "Round 8 §9; README C",
+      "contract": "For every fixed source, all sufficiently large dyadic J E_J≤CεJ^ε.",
+      "acceptance": "No assumption of new bound; all ε>0 and full infinite energy.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    },
+    {
+      "id": "C04",
+      "module": "Zeta23/Step4Compression/Native/R8Closure/EnergyConsequences.lean",
+      "proposed_root": "native_three_source_compression_bound",
+      "depends_on": [
+        "A16",
+        "A17",
+        "C01"
+      ],
+      "source": "Round 8 §9; README C4",
+      "contract": "Subpower compression and G_J≤Cε J^(-1+ε) A_J for actual span.",
+      "acceptance": "No fixed-factor or polylog claim, all real α, sufficient dyadic quantifier.",
+      "status": "OPEN_NATIVE_FORMALIZATION"
+    }
+  ],
+  "note": "Proposed work-package graph; no theorem marked compiled or admitted. Dependencies are coarse reconstruction order, not an extracted kernel graph."
+}
