@@ -1,0 +1,28 @@
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_zero_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_one_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_flatness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_all_exponent_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.frobenius_phase_split' depends on axioms: [propext,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.paired_row_translation' depends on axioms: [propext,
+ Quot.sound]

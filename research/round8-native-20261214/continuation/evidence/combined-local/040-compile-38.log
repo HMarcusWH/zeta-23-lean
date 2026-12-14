@@ -1,0 +1,34 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_period_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integral_unit_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.integral_inverse_square_unit_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_hasSum_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_complete_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_eq_complete_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,36 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_residualBound_sq_div_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_linear_coefficientCap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_add_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_eq_halved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_sub_halved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_finite_halving_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_term_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_complete_halving_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

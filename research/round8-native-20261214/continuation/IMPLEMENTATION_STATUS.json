@@ -1,0 +1,872 @@
+{
+  "schema": "ROUND8_NATIVE_CONTINUATION_IMPLEMENTATION_STATUS_V1",
+  "baseline": "96555f1f47974e1844dbc74b44d289c1f386f297",
+  "specification": "research/round8-native-20261214/specification/verification/WORK_PACKAGES.json",
+  "specification_sha256": "0275d0646c1b249fa1f454001e631702164e43e0edfb493984d4550458907dd3",
+  "native_modules": 32,
+  "new_native_modules": 24,
+  "expected_consumers": 15,
+  "registered_roots": 185,
+  "registry_sha256": "d43f0517774418c4bbfd306429fff74d3595faf4134c904646c7e4091453d0dc",
+  "local_combined_qualification": "PASS",
+  "qualification_level": "LOCAL_OR_CI_NATIVE_CONTINUATION_ONLY",
+  "proof_acceptance": false,
+  "full_round8_proof_complete": false,
+  "closed_work_packages": [],
+  "RH": "OPEN",
+  "Step4": "OPEN",
+  "C1": "OPEN",
+  "note": "Implementation status describes proved native suppliers and literal contracts. It is not package admission or terminal proof acceptance. The original 69-package specification is byte-preserved.",
+  "packages": [
+    {
+      "id": "A01",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Preserved exact repaired-source predecessor: actual Mobius prefix, parity tails and rational-real correspondence.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": []
+    },
+    {
+      "id": "A02",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Preserved raw totals plus new complex odd/even Dirichlet recurrences for every natural cutoff, including zero, and explicit finite-support halving tsum.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A01"
+      ]
+    },
+    {
+      "id": "A03",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Preserved unique actual repair, both moment equalities, determinant lower bound and coefficient caps.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "id": "A04",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Actual prefix vanishing, periodicity and boundedness preserved; continuous full-period integral mean zero now proved.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A03"
+      ]
+    },
+    {
+      "id": "A05",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Complete positive-index energy tsum, absolute cross-term summability, full half-line integral equality and strict positivity proved.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A04"
+      ]
+    },
+    {
+      "id": "A06",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Actual full Mellin transform on Re(s)>0 off 1, entire real-coefficient Dirichlet polynomial, and punctured zeta-product limit equal to W derivative at 1.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A04",
+        "A05"
+      ]
+    },
+    {
+      "id": "A07",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Actual log-residual L1/L2, full critical-line Plancherel integral with 1/(2*pi), denominator 1/4+t^2 and full-height integrability proved.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A05",
+        "A06"
+      ]
+    },
+    {
+      "id": "A08",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_MATHEMATICAL_CONTRACT",
+      "note": "Actual right-zero energy lower bound with positive constant and tail J+1; dyadic cofinal energy divergence proved.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A05",
+        "A06"
+      ]
+    },
+    {
+      "id": "A09",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "OPEN_MATHEMATICAL_SUPPLIER",
+      "note": "First analytic frontier: normalized holomorphic-log, Borel-Caratheodory/three-circles bound with every positive height loss and bounded-height removable-pole control.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A06"
+      ]
+    },
+    {
+      "id": "A10",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "OPEN_MATHEMATICAL_SUPPLIER",
+      "note": "Sharp half-integer Mobius Perron cutoff with U=X^2, uniform truncation error and both horizontal contour edges is absent.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A09"
+      ]
+    },
+    {
+      "id": "A11",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Actual parity/halving algebra is present; analytic M(N), reciprocal tail and repair magnitude estimates still require A09/A10.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A02",
+        "A03",
+        "A10"
+      ]
+    },
+    {
+      "id": "A12",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Actual lower detector and coarse O(J) upper endpoint bound present; displacement-dependent upper rate and exact growth limit remain open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A07",
+        "A08",
+        "A11"
+      ]
+    },
+    {
+      "id": "A13",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A03",
+        "A04"
+      ]
+    },
+    {
+      "id": "A14",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A13"
+      ]
+    },
+    {
+      "id": "A15",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A01"
+      ]
+    },
+    {
+      "id": "A16",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Preserved finite Gram receivers retain the actual arithmetic covariance/counting premises; no unconditional actual-source Gram bound.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A03",
+        "A14",
+        "A15"
+      ]
+    },
+    {
+      "id": "A17",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A12",
+        "A16"
+      ]
+    },
+    {
+      "id": "A18",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A17"
+      ]
+    },
+    {
+      "id": "P00",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "IMPLEMENTED_DEFINITIONAL_CONTRACT",
+      "note": "Actual finite rational regular bands, fixed parameters and uniform family geometry; PrimeExcess separate. Exact all-prime sum and cutoff independence; no existence assumed.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": []
+    },
+    {
+      "id": "P01",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": []
+    },
+    {
+      "id": "P02",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P01"
+      ]
+    },
+    {
+      "id": "P03",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P01"
+      ]
+    },
+    {
+      "id": "P04",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Exact printed scale relation and growth are proved; actual fixed-zero theta density/witness and positive band remain absent.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P00",
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "P05",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P02"
+      ]
+    },
+    {
+      "id": "P06",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Printed scale relation and actual prime-weight contract only; no analytic smoothed prime-excess estimate.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "id": "P07",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Actual rational phase node, offset, increment and strict monotonicity; full lifts, probabilities, height/trim bounds remain open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P00",
+        "P06"
+      ]
+    },
+    {
+      "id": "P08",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Actual prime cross-numerator nonvanishing, rational spacing and at-most-one endpoint exception under explicit bounds; binding to every lifted endpoint and expectation remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P07"
+      ]
+    },
+    {
+      "id": "P09",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P06",
+        "P07",
+        "P08"
+      ]
+    },
+    {
+      "id": "P10",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P04",
+        "P09"
+      ]
+    },
+    {
+      "id": "T01",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Actual finite arrays/restrictions/grouping/shared labels and constructed noncollapsed fixed-site quotient semiring. Varying support/padding and arbitrary grouped contractions at coincident geometric placements remain open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": []
+    },
+    {
+      "id": "T02",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T01"
+      ]
+    },
+    {
+      "id": "T03",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "T04",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "T05",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T04"
+      ]
+    },
+    {
+      "id": "T06",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "T07",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T03",
+        "T06"
+      ]
+    },
+    {
+      "id": "T08",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T02",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "T09",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T02",
+        "T03",
+        "T06"
+      ]
+    },
+    {
+      "id": "T10",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "T11",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T04",
+        "T05",
+        "T10"
+      ]
+    },
+    {
+      "id": "T12",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T02",
+        "T03",
+        "T05",
+        "T06",
+        "T10",
+        "T11"
+      ]
+    },
+    {
+      "id": "T13",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T12",
+        "T07"
+      ]
+    },
+    {
+      "id": "T14",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T08",
+        "T10",
+        "T11",
+        "T13"
+      ]
+    },
+    {
+      "id": "T15",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T02",
+        "T04",
+        "T10",
+        "T14"
+      ]
+    },
+    {
+      "id": "T16",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T03",
+        "T05",
+        "T06",
+        "T15"
+      ]
+    },
+    {
+      "id": "T17",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T07",
+        "T09",
+        "T15",
+        "T16"
+      ]
+    },
+    {
+      "id": "T18",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T06",
+        "T17"
+      ]
+    },
+    {
+      "id": "T19",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T18"
+      ]
+    },
+    {
+      "id": "T20",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P00",
+        "T01",
+        "T06",
+        "T19"
+      ]
+    },
+    {
+      "id": "T21",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T03",
+        "T06",
+        "T07",
+        "T20"
+      ]
+    },
+    {
+      "id": "T22",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T09",
+        "T21"
+      ]
+    },
+    {
+      "id": "T23",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T22"
+      ]
+    },
+    {
+      "id": "T24",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Finite all-exponent Dwork identities and real slope inequality only; valuation/integrality and actual tag pressure comparison remain open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T18",
+        "T20",
+        "T22"
+      ]
+    },
+    {
+      "id": "T25",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T20",
+        "T24"
+      ]
+    },
+    {
+      "id": "T26",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T18",
+        "T23",
+        "T24",
+        "T25"
+      ]
+    },
+    {
+      "id": "T27",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T20",
+        "T25",
+        "T26"
+      ]
+    },
+    {
+      "id": "T28",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T19",
+        "T21",
+        "T23",
+        "T27"
+      ]
+    },
+    {
+      "id": "T29",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T20",
+        "T21",
+        "T23"
+      ]
+    },
+    {
+      "id": "T30",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T21",
+        "T29"
+      ]
+    },
+    {
+      "id": "T31",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T20",
+        "T23",
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "id": "T32",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T31",
+        "T21",
+        "T23"
+      ]
+    },
+    {
+      "id": "T33",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "PARTIAL_SUPPLIERS_ONLY",
+      "note": "Universal commutative bit polynomial and actual noncommutative windows/cancellation proved. Ordered coefficient assembly, actual tag/shift models, circuit correspondence and quantitative bounds remain open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T20",
+        "T29"
+      ]
+    },
+    {
+      "id": "T34",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T29",
+        "T32",
+        "T33"
+      ]
+    },
+    {
+      "id": "T35",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T29",
+        "T32",
+        "T34"
+      ]
+    },
+    {
+      "id": "T36",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "T19",
+        "T20",
+        "T21",
+        "T35"
+      ]
+    },
+    {
+      "id": "C01",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "P10",
+        "T18",
+        "T19",
+        "T28",
+        "T36"
+      ]
+    },
+    {
+      "id": "C02",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "C01"
+      ]
+    },
+    {
+      "id": "C03",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A12",
+        "C01"
+      ]
+    },
+    {
+      "id": "C04",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_CONTINUATION",
+      "note": "The original native mathematical contract remains open.",
+      "package_closed": false,
+      "full_qualification": "PENDING",
+      "depends_on": [
+        "A16",
+        "A17",
+        "C01"
+      ]
+    }
+  ],
+  "local_source_mode": "HASH_BOUND_LOCAL_SOURCE_ONLY",
+  "exact_published_head_qualification": "SEPARATE_POST_PUBLICATION_RUN_REQUIRED",
+  "combined_evidence": "research/round8-native-20261214/continuation/evidence/combined-local/result.json"
+}

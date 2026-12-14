@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    native_continuation_base = "96555f1f47974e1844dbc74b44d289c1f386f297"
+    if head != native_continuation_base and composition_ancestor(native_continuation_base):
+        from . import step4_native_continuation_scope
+        return step4_native_continuation_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_NATIVE_CONTINUATION_SCOPE.json" not in tree(repo, head),
+            "Unreviewed native continuation source marker")
+
     native_round8_base = "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee"
     if head != native_round8_base and composition_ancestor(native_round8_base):
         from . import step4_native_round8_scope

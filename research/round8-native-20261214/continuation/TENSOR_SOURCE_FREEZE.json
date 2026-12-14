@@ -1,0 +1,289 @@
+{
+  "schema": "zeta23-native-tensor-continuation-source-freeze-v1",
+  "status": "LOCAL_CANDIDATE_COMPILES_PASS_SUPPORT_SCOPE",
+  "date": "2026-12-14",
+  "comparison_baseline_commit": "96555f1f47974e1844dbc74b44d289c1f386f297",
+  "source_state": "Persistent continuation stage before integration; no remote ref changes by this lane",
+  "lean_version": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "mathlib_revision": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "compile_mode": "Fresh candidate native objects with pinned dependency cache. Not a full dependency rebuild, independent-consumer receipt, alternate-kernel receipt, or scientific admission.",
+  "final_semiring_compile": {
+    "command": [
+      "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.olean",
+      "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    ],
+    "exit_code": 0,
+    "log": "research/round8-native-20261214/continuation/evidence/tensor-author/tensor_semiring_compile.log"
+  },
+  "final_semiring_type_axiom_probe": {
+    "command": [
+      "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+      "env",
+      "lean",
+      "--stdin"
+    ],
+    "exit_code": 0,
+    "log": "research/round8-native-20261214/continuation/evidence/tensor-author/tensor_semiring_probe.log",
+    "observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "modules": [
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean",
+      "sha256": "735a8a4e5f0a02823e1d5647f04d23c91086ff0871ef19c04b3b574bd16eee62",
+      "bytes": 7094,
+      "lines": 190,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.Algebra.BigOperators.Intervals"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "b428d5b6a15e1a1490cbcd91780c900e610a6dce5df99162faa474069ca4f5a8"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean",
+      "sha256": "0587ecbf6ee6652ef759add4b80fd914775463a403843c39cd0ffe6641c9bf22",
+      "bytes": 2825,
+      "lines": 73,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "f6c755d0d9e585a27ade9bed62beac3499292cbaf770255bca74a8fa25238695"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean",
+      "sha256": "b3c357fa191e5981d46957438bda619db629d9164e9b70f814343ac5b7607ad0",
+      "bytes": 11596,
+      "lines": 321,
+      "direct_imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Logic.Equiv.Basic"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "a6215341b53f78284233050018311681bcfc1787e3d7c76e7e994f3b98bb4d3f"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean",
+      "sha256": "2a3584ad21dd687820c4455bae80f32bd01387a0ade4fee38c34d70ee8732cc6",
+      "bytes": 8431,
+      "lines": 222,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Geometry.PlacedTensor",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sum",
+        "Mathlib.Data.Fintype.BigOperators"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "1af20b8ed382b303a8c03cafde06b089d7e7c5d3dd2b38761f0a8d7171aa3761"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean",
+      "sha256": "58b1539143ff55137041c1ead1b17c884ce057436d2c93afee266c72d7d50ac7",
+      "bytes": 8456,
+      "lines": 194,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Geometry.TensorOperations"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "9a1f88a65941ec31fffa700fbb8a0261c6411fa5f435d43120bbb9d4b4af98ed"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean",
+      "sha256": "a7dc2e2218ececc69a73821581b916c7218448d90059230f0f46cefa4774c510",
+      "bytes": 8839,
+      "lines": 230,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Geometry.TensorLaws"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "ecd5e147e8a84b9db355eb14845eb9f5644cc02cb6e238de7c875e8bcf763f18"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Series.lean",
+      "sha256": "14aca5065e3d0ac1ecfe31de794ce22b3277d84ea999e8e29544e8b478817f92",
+      "bytes": 8545,
+      "lines": 248,
+      "direct_imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Multiset",
+        "Mathlib.Algebra.Ring.Pi",
+        "Mathlib.Algebra.BigOperators.Group.List.Lemmas"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "060249e5009c5b6d09773d2c36dea6ffee16442506ba8a59bc9859aaf0681460"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Definitions.lean",
+      "sha256": "0791d49a6142ea7a173a49aba518e47672bb521b1c3043ab0ddf9e9dffdcf9a1",
+      "bytes": 4556,
+      "lines": 120,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Series",
+        "Mathlib.Algebra.Group.Subgroup.Defs",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "8cb00b6dafbcbfd3ab47b7643055e82eeb4c9052ec43e1565e7faec4535c1967"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Newton.lean",
+      "sha256": "baf2c8d7d16a5987e8eb37571c568298e5927d0a686e87c85828cb72e3d3f14e",
+      "bytes": 7103,
+      "lines": 198,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Definitions",
+        "Mathlib.Tactic.NoncommRing"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "cacc560a74ac024c530c4f87b942fb70c88d1d81467ba7d56715a695799ff57e"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean",
+      "sha256": "7406040382a5ed21d83e2c8fdf57aa81c4e58b9d5f7c40f1c234e1a84487a5a8",
+      "bytes": 9317,
+      "lines": 252,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Newton",
+        "Mathlib.Algebra.GradedMonoid",
+        "Mathlib.Algebra.Group.Submonoid.BigOperators"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "5a009f8bf3a8a9e25169aa787610e114adfd448883ae2b79a0149fbbbd27f648"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean",
+      "sha256": "ed7521816daef4dd1cf2733157d176767c1b100759117d852591721883bc9e0b",
+      "bytes": 7186,
+      "lines": 177,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Slope"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "4e5b956f75cdb238593a4ebf963651ae89f5051eb03ac2373da635c1b5f2150d"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean",
+      "sha256": "3b81d165e0c7aad5daf2bdeeae9aac480c4a230bcd83845e197198073bd80f63",
+      "bytes": 4976,
+      "lines": 128,
+      "direct_imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Cancellation"
+      ],
+      "observed_candidate_compile_exit": 0,
+      "compiled_object_sha256": "f06d0ee4e7f3db8b25855eb52d38882587fd790a0eb37deb89a773e42f904c34"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/round8-native-20261214/continuation/TENSOR_CONTRACTS.md",
+      "sha256": "3d9c792a4705c3f741ae6282be920211a1dbeeda329f201b8612b137db1175f7",
+      "bytes": 11624
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/TENSOR_AUDIT.md",
+      "sha256": "49caf51c3dfcb72881491232d51f11bf38da081a4ecdaa3ceaad0ff7ab842102",
+      "bytes": 8180
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/UPSTREAM_WINDOWS.json",
+      "sha256": "a007f0fbe411dad4d1e42ad130e0a914b1ab6e38c3596a1e76fbbb9453588f2c",
+      "bytes": 3849
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/UPSTREAM_WINDOW_LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/evidence/tensor-author/tensor_semiring_compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/evidence/tensor-author/tensor_semiring_probe.log",
+      "sha256": "3f0199cf04a5d1e740732c31c732f8ffe5bc6d2c2ca630fe815d681af39fec88",
+      "bytes": 4020
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/upstream-windows/API.lean.txt",
+      "sha256": "bbb3db1056b82d8f876ff9d96abd7dcbe1f2adf1dfa7f00747ac52b8d31715d0",
+      "bytes": 4902
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/upstream-windows/Cancellation.lean.txt",
+      "sha256": "7b10da4a26b7564e86c1d13bffc20bf064727af8b8f1b3c8675ca3f1f7370dfa",
+      "bytes": 6769
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/upstream-windows/Definitions.lean.txt",
+      "sha256": "3561d8e37b5bb114eb270e16eb51534fc87e16c46af47eae3d4d75fc730c88a7",
+      "bytes": 5221
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/upstream-windows/Newton.lean.txt",
+      "sha256": "e44b36c0eae5b53acfde74a8af2939c5cfbeba5c6223135c84c6cab83d755136",
+      "bytes": 6692
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/upstream-windows/Series.lean.txt",
+      "sha256": "d25d8b19a006f7016123bb0c5edfbe38dd3ce931c724e7e5fe8f3a7e2b86c2c4",
+      "bytes": 8148
+    },
+    {
+      "path": "research/round8-native-20261214/continuation/upstream-windows/Slope.lean.txt",
+      "sha256": "3f19603f3993a0c4cefb22c16a2e36c0a2560151adea1c5f67cfabd276b66505",
+      "bytes": 8925
+    }
+  ],
+  "preserved_baseline_import": {
+    "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean",
+    "sha256": "d2d46499a0196c21ff3baf5b21c470179ffe8fd26e675e8d291dc49106f21408"
+  },
+  "first_remaining_T01_supplier": "Connect exact grouped representatives and arbitrary local contractions at coincident geometric placements to compatible quotient maps under varying finite support, padding and trivial-leg changes. The fixed-site quotient is proved; this geometric extension is not.",
+  "package_status": {
+    "T01": "OPEN_NATIVE_FORMALIZATION",
+    "T24": "OPEN_NATIVE_FORMALIZATION",
+    "T33": "OPEN_NATIVE_FORMALIZATION"
+  },
+  "forbidden_claims": [
+    "RH_PROVED",
+    "T01_COMPLETE",
+    "T24_COMPLETE",
+    "T33_COMPLETE",
+    "FULL_RELEASE_QUALIFIED"
+  ],
+  "integration_relocation": {
+    "date": "2026-12-14",
+    "reason": "Source authority permits .log artifacts only under continuation/evidence/.",
+    "scope": "Metadata-only relocation: log contents, all recorded artifact hashes, all Lean source bytes and compiled objects are unchanged.",
+    "previous_manifest_sha256": "34b3fc845e8b9f3ed48db0408a4c78c61deb24387810afa30d145cb7d3224671",
+    "moves": [
+      {
+        "from": "research/round8-native-20261214/continuation/tensor_semiring_compile.log",
+        "to": "research/round8-native-20261214/continuation/evidence/tensor-author/tensor_semiring_compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "from": "research/round8-native-20261214/continuation/tensor_semiring_probe.log",
+        "to": "research/round8-native-20261214/continuation/evidence/tensor-author/tensor_semiring_probe.log",
+        "sha256": "3f0199cf04a5d1e740732c31c732f8ffe5bc6d2c2ca630fe815d681af39fec88"
+      }
+    ]
+  }
+}

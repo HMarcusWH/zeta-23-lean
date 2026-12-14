@@ -1,0 +1,67 @@
+{
+  "repository": "openai/math",
+  "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "license": "Apache-2.0",
+  "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+  "upstream_notice_file": "No root NOTICE file in pinned repository listing",
+  "files": [
+    {
+      "name": "Series",
+      "upstream_path": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Window/Series.lean",
+      "upstream_blob_sha": "7535e6a0743d858b180d3a02a9efd64a58e6a7ab",
+      "raw_path": "research/round8-native-20261214/continuation/upstream-windows/Series.lean.txt",
+      "native_path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Series.lean",
+      "raw_sha256": "d25d8b19a006f7016123bb0c5edfbe38dd3ce931c724e7e5fe8f3a7e2b86c2c4"
+    },
+    {
+      "name": "Definitions",
+      "upstream_path": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Window/Definitions.lean",
+      "upstream_blob_sha": "7566f34f0d45b9d48a53b7a39aaf6adaff6b4197",
+      "raw_path": "research/round8-native-20261214/continuation/upstream-windows/Definitions.lean.txt",
+      "native_path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Definitions.lean",
+      "raw_sha256": "3561d8e37b5bb114eb270e16eb51534fc87e16c46af47eae3d4d75fc730c88a7"
+    },
+    {
+      "name": "Newton",
+      "upstream_path": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Window/Newton.lean",
+      "upstream_blob_sha": "4b192dc15690e7162b4582d1719f6afbf76486fb",
+      "raw_path": "research/round8-native-20261214/continuation/upstream-windows/Newton.lean.txt",
+      "native_path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Newton.lean",
+      "raw_sha256": "e44b36c0eae5b53acfde74a8af2939c5cfbeba5c6223135c84c6cab83d755136"
+    },
+    {
+      "name": "Slope",
+      "upstream_path": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Window/Slope.lean",
+      "upstream_blob_sha": "34c6e903a48a352a50a5ed38ac08872cec99d7fb",
+      "raw_path": "research/round8-native-20261214/continuation/upstream-windows/Slope.lean.txt",
+      "native_path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean",
+      "raw_sha256": "3f19603f3993a0c4cefb22c16a2e36c0a2560151adea1c5f67cfabd276b66505"
+    },
+    {
+      "name": "Cancellation",
+      "upstream_path": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Window/Cancellation.lean",
+      "upstream_blob_sha": "c3e721eebc1fd6bf5f5ccfdea7e1dbbd17b72ce6",
+      "raw_path": "research/round8-native-20261214/continuation/upstream-windows/Cancellation.lean.txt",
+      "native_path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean",
+      "raw_sha256": "7b10da4a26b7564e86c1d13bffc20bf064727af8b8f1b3c8675ca3f1f7370dfa"
+    }
+  ],
+  "scope": "Source-only general algebra/matrix proofs. No upstream mathematical endpoint or synthetic law package imported.",
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "additional_source": {
+    "path": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Window/API.lean",
+    "raw_path": "research/round8-native-20261214/continuation/upstream-windows/API.lean.txt",
+    "ported_declarations": [
+      "mask",
+      "mask_apply"
+    ],
+    "raw_sha256": "bbb3db1056b82d8f876ff9d96abd7dcbe1f2adf1dfa7f00747ac52b8d31715d0",
+    "upstream_blob_sha": "84c812969d8e5365ee32f17e433a279cb760cffa"
+  },
+  "compatibility_changes": [
+    "Module namespace and import path remapping to native scope",
+    "Remove upstream module/public visibility syntax",
+    "Definitions: include only source constructs through insertWindow; include mask/mask_apply from API; exclude unrelated Term/WindowTest/Pot/Criterion",
+    "Slope: replace unavailable ite_eq_right/ite_eq_left aliases with if_neg/if_pos; theorem statements unchanged"
+  ]
+}

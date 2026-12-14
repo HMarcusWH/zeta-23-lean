@@ -1,0 +1,43 @@
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.group_apply_grouping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.reindex_trans' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_comm' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_assoc' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_tensor' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_nonconstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_sharedLabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

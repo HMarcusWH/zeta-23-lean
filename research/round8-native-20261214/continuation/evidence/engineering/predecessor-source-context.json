@@ -1,0 +1,10 @@
+{
+  "baseline": "96555f1f47974e1844dbc74b44d289c1f386f297",
+  "tree": "469b1b8b576a63eeb8a88b4016f8f437fab4b050",
+  "preserved_entries": 9354,
+  "canonical_products": 77,
+  "mutable_products": 61,
+  "parent_policy": "799a2e822d9d64003715629a0584ea4fcef7a2f98de6f931a6476f3845e7a771",
+  "status": "PASS_EXACT_PREDECESSOR_SOURCE_AUTHORITY",
+  "proof_acceptance": false
+}

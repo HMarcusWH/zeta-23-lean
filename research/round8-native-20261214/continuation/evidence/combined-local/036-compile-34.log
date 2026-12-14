@@ -1,0 +1,24 @@
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.delta_for_right_zero_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.scale_parameter_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.sensor_cost_exponent_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_horizon_pow_scaleA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_power_margin_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.hoeffding_margin_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

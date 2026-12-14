@@ -1,0 +1,8 @@
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.WindowLaws
+open Zeta23.Step4Compression.Native.TensorComparison.Digits.Window
+-- The same diagnostic opacity hint used by the reversed-factor control.
+attribute [local irreducible] window
+example {C R α : Type*} [Fintype C] [DecidableEq C] [Ring R]
+    (t : C → ℝ) (T : α → Matrix C C R) (a b c : ℝ) :
+    window t a c T = window t a b T * window t b c T := by
+  exact window_refine t T a b c

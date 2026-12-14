@@ -1,0 +1,18 @@
+{
+  "archive_bytes": 574905502,
+  "archive_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+  "comparison_helper_sha256": "382ca16324dd0d5b53805f33dc86bdd68e0888765ceddb9d9356606d27b29696",
+  "installed_root": "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux",
+  "limitations": [
+    "Selected runtime bytes authenticated; external system libraries and sandbox not authenticated.",
+    "Static libraries, C sources and headers remain outside the selected profile."
+  ],
+  "member_count": 12462,
+  "members_sha256": "476b1b67030a966d456e0f2125e3197daa185c3095fde60e50f3d4d5297d6350",
+  "profile": "LEAN433RC2_BIN_SHARED_LIBRARIES_AND_LEAN_OBJECTS_V1",
+  "proof_acceptance": false,
+  "release_url": "https://github.com/leanprover/lean4/releases/download/v4.33.0-rc2/lean-4.33.0-rc2-linux.tar.zst",
+  "schema": "PR333_NATIVE_RUNTIME_AUTHENTICATION_V1",
+  "status": "PASS",
+  "verifier_sha256": "a03f244f2d5e41223b45de791220caa78be03dbded3bf870963062edc4502d66"
+}

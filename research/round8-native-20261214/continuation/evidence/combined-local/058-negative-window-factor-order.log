@@ -1,0 +1,6 @@
+negative_window_factor_order.lean:8:2: error: Type mismatch
+  window_refine t T a b c
+has type
+  window t a c T = window t a b T * window t b c T
+but is expected to have type
+  window t a c T = window t b c T * window t a b T

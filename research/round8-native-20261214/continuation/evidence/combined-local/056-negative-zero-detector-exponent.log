@@ -1,0 +1,6 @@
+negative_zero_detector_exponent.lean:7:2: error: Type mismatch
+  energy_lower_at_actual_right_zero J o e hJ heven ρ hzero hhalf hone
+has type
+  (2 * ρ.re - 1) / ‖ρ‖ ^ 2 * (↑J + 1) ^ (2 * ρ.re - 1) ≤ energy J o e
+but is expected to have type
+  (4 * ρ.re - 1) / ‖ρ‖ ^ 2 * (↑J + 1) ^ (4 * ρ.re - 1) ≤ energy J o e

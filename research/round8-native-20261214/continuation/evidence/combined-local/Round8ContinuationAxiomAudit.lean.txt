@@ -1,0 +1,218 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.GramAlgebra
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Series
+import Zeta23.Step4Compression.Native.TensorComparison.Geometry.PlacedTensor
+import Zeta23.Step4Compression.Native.ThetaPrimeBands.EndpointSeparation
+import Zeta23.Step4Compression.Native.ThetaPrimeBands.MeshArithmetic
+import Zeta23.Step4Compression.Native.ThetaPrimeBands.Scale
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.BitPolynomial
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Definitions
+import Zeta23.Step4Compression.Native.TensorComparison.Geometry.TensorOperations
+import Zeta23.Step4Compression.Native.TensorComparison.Pressure.DworkFinite
+import Zeta23.Step4Compression.Native.ThetaPrimeBands.RegularData
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.CoefficientBounds
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.DirichletParity
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Residual
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Newton
+import Zeta23.Step4Compression.Native.TensorComparison.Geometry.TensorLaws
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.ContinuousMean
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Slope
+import Zeta23.Step4Compression.Native.TensorComparison.Geometry.TensorSemiring
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.StepIntegral
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.Cancellation
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.ZetaBernoulli
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.Windows.WindowLaws
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Mellin
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.ZeroDetector
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.EnergyUpper
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.FourierPlancherel
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Plancherel
+
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_prefix
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_odd_tail
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_even_tail
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_outside
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_prefix
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_outside
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_ratCast
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_ratCast
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawTotal_eq_parity_formula
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawMoment_eq_parity_formula
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.one_twelfth_le_repairGap
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_sum_eq_neg_two
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_moment_eq_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repair_constants_unique
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_prefix
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_eq_fract
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_abs_le
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.commonPeriod_pos
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_periodic
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integer_mean_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_unit_cell
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_abs_le_cap
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis00_coefficient_cap
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis10_coefficient_cap
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis01_coefficient_cap
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_sos_identity
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_norm_bound
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.conditioning_lower_of_overlapping_bounds
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.delta_for_right_zero_valid
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.scale_parameter_bounds
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_pos
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.sensor_cost_exponent_lt_one
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_horizon_pow_scaleA
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_power_margin_ratio
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.hoeffding_margin_identity
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_ratio
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_zero_multiplicity
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_one_flatness
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_idempotent_taylor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_zero_multiplicity
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_one_flatness
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_idempotent_taylor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.dwork_first_tight_slope
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_zero_factor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_complement
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_one_factor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_expansion
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_flatness
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_sum
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_nonneg
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_all_exponent_slope
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Pressure.frobenius_phase_split
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Pressure.paired_row_translation
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_residualBound_sq_div_prefix
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_linear_coefficientCap
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_add_even
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_eq_halved
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_sub_halved
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_finite_halving_sum
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_term_eq_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_summable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_complete_halving_sum
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_period_mean_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integral_unit_cell
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.integral_inverse_square_unit_cell
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_hasSum_integral
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_summable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_integrable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_complete_integral
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_pos
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable_abs
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_integrable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_eq_complete_integral
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_integrable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.MellinFoundation.zeta_eq_bernoulli
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_one_eq_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_differentiable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_eq
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.zeta_sourceDirichlet_removable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.fract_mellin_scaled
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integrable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.FourierFoundation.logFourier_plancherel
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_memLp_two
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_sq_integrable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integral_norm_sq
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_logFourier_eq_mellin
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.critical_line_norm_sq
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.mellin_plancherel_integrable
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_mellin_plancherel
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.ClosedIntervalBand.compact
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.printed_scale_exact
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.multiplicity_scale_tendsto_atTop
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.horizon_scale_tendsto_atTop
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.eligible_prime_in_range
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_hasSum
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_sum_independent_of_bound
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.regular_H_nonempty
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_excess_has_eligible
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_offset
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_increment
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_strictMono
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_cross_numerator_ne
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.rational_cross_spacing
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_endpoint_spacing
+#print axioms Zeta23.Step4Compression.Native.ThetaPrimeBands.distinct_primes_not_both_near_endpoints
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.group_apply_grouping
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.reindex_trans
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_id
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_comp
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_add
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.trans
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_restrict
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inl
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inr
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_mixed
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_directSum
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_comm
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_assoc
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_tensor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_constant
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_nonconstant
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_sharedLabel
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_tensor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.tensor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_reindex
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_pushforward
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_directSum
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.directSum
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.mapCoefficient
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_localPushforward
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.pushforward_comp
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_pushforward
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_comm
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_assoc
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_directSum_left
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_directSum_right
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_zero_reindex
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_one_reindex
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_zero_reindex
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_iff
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_of_reindex
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_one
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_add
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_mul
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.placed_tensor_semiring
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.zero_res_iff
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.Res.to_zero
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_zero_iff
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero_ne_one
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Series.D_mul
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Series.D_expo
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.coeff_iterate
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.coeff_iterate_empty
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.sandwich
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.factorization
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_fast
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_slow
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_fastFactor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_slowFactor
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.X_mask
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Y_mask
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.D_window_fast
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.D_window_slow
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.insertWindow_eq
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_self
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_refine
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_block_slope
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_slot_zero_of_below
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_slot_zero_of_above
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_coeff_zero_of_below
+#print axioms Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_coeff_zero_of_above
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_integral_tail
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_eq_integral_tail
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_at_actual_right_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_norm_sq_le_energy
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_lower_at_actual_right_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.right_zero_energy_constant_pos
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_lower_at_actual_right_zero
+#print axioms Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_tendsto_atTop_of_actual_right_zero
