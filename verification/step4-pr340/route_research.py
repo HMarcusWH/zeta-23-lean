@@ -215,17 +215,24 @@ def source_authority(repo, head):
     sys.path.insert(0, str(repo))
     from research.RHRC.integration.documentation_combined import merge_all_scope, step4_research_composition_scope
     report = merge_all_scope.validate_descendant(repo, require_clean=True)
-    validate_source_report(report, head, step4_research_composition_scope.REPAIRED_HEAD)
+    epoch = report.get("composition_source_epoch")
+    if epoch == "RHRC_STEP4_RESEARCH_COMPOSITION_V2":
+        from research.RHRC.integration.documentation_combined import step4_research_composition_v2_scope
+        repaired = step4_research_composition_v2_scope.REPAIRED_HEAD
+    else:
+        repaired = step4_research_composition_scope.REPAIRED_HEAD
+    validate_source_report(report, head, repaired, epoch=epoch)
     return report
 
 
-def validate_source_report(report, head, repaired):
+def validate_source_report(report, head, repaired, *, epoch="RHRC_STEP4_RESEARCH_COMPOSITION_V1"):
     require(isinstance(repaired, str) and re.fullmatch(r"[0-9a-f]{40}", repaired)
             and repaired not in {"0" * 40, research.BASE, research.RESEARCH}
             and report["checked_commit"] == head
             and report["schema"] == "RHRC_INTEGRATED_PROOF_STACK_SOURCE_V1"
             and report["status"] == "PASS_SOURCE_SCOPE_ONLY"
-            and report.get("composition_source_epoch") == "RHRC_STEP4_RESEARCH_COMPOSITION_V1"
+            and isinstance(epoch, str) and epoch in research.COMPOSITION_POLICIES
+            and report.get("composition_source_epoch") == epoch
             and report["composition_research"] == research.RESEARCH
             and report["composition_repaired"] == repaired
             and re.fullmatch(r"[0-9a-f]{40}", report["checked_tree"])
@@ -239,6 +246,13 @@ def validate_source_report(report, head, repaired):
                      "canonical_admission", "independent_approval"))
             and all(report.get(key) == "OPEN" for key in ("RH", "C1", "Step4")),
             "Inherited execution lacks complete current composition authority")
+    if epoch == "RHRC_STEP4_RESEARCH_COMPOSITION_V2":
+        require(report.get("composition_predecessor") == research.PREVIOUS_COMPOSITION
+                and report.get("composition_predecessor_path_policy") == research.PREVIOUS_COMPOSITION_POLICY
+                and isinstance(report.get("composition_seal_commit"), str)
+                and re.fullmatch(r"[0-9a-f]{40}", report["composition_seal_commit"])
+                and report["composition_seal_commit"] != "0" * 40,
+                "Inherited V2 execution lost prior composition authority or a separate seal")
 
 
 def full_selection(campaign, selected):
@@ -274,8 +288,10 @@ def check(repo, head, key):
             "The inherited contract copy is restricted to qualification staging pushes")
     report = source_authority(repo, head)
     routes = authenticate_copies(repo, report)
-    return {"schema": "PR340_INHERITED_WORKFLOW_ROUTE_V1", "head": head, "tree": report["checked_tree"],
+    version = "V2" if report["composition_source_epoch"] == "RHRC_STEP4_RESEARCH_COMPOSITION_V2" else "V1"
+    return {"schema": "PR340_INHERITED_WORKFLOW_ROUTE_" + version, "head": head, "tree": report["checked_tree"],
             "path_policy": report["path_policy"], "composition_authored": report["composition_authored"],
+            "composition_source_epoch": report["composition_source_epoch"],
             "repaired": report["composition_repaired"], "event": event, "workflow": key,
             "reviewed_routes": routes, "status": "PASS_SOURCE_AND_EXECUTION_ROUTE_ONLY",
             "proof_acceptance": False, "canonical_admission": False, "independent_approval": False,
@@ -311,7 +327,9 @@ def supplemental(repo, head):
             "registry_sha256_by_scope": {name: digests[name] for name in selected},
             "scopes": selected, "campaign": original.MIXED_CAMPAIGN,
             "execution_routes": {name: scopes[name] for name in selected},
-            "activation": {"schema": "PR340_COMPOSED_INHERITED_FULL_CAMPAIGN_V1", "head": head,
+            "activation": {"schema": "PR340_COMPOSED_INHERITED_FULL_CAMPAIGN_" +
+                           ("V2" if report["composition_source_epoch"] == "RHRC_STEP4_RESEARCH_COMPOSITION_V2" else "V1"),
+                           "head": head, "composition_source_epoch": report["composition_source_epoch"],
                            "tree": report["checked_tree"], "path_policy": report["path_policy"],
                            "composition_authored": report["composition_authored"],
                            "repaired": report["composition_repaired"],
@@ -338,9 +356,15 @@ def main():
             "Routing evidence must be new and outside source")
     if args.mode == "render":
         sys.path.insert(0, str(repo))
-        from research.RHRC.integration.documentation_combined import step4_repair_scope
+        from research.RHRC.integration.documentation_combined import step4_repair_scope, step4_repair_scope_v2
         require(args.repaired is not None, "Missing repaired parent")
-        parent = step4_repair_scope.inspect(repo, args.repaired)
+        ancestry = subprocess.run(["git", "--no-replace-objects", "-C", str(repo), "merge-base",
+                                   "--is-ancestor", step4_repair_scope_v2.BASE, args.repaired],
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        require(ancestry.returncode in (0, 1), "Cannot authenticate repaired workflow source ancestry")
+        scope = step4_repair_scope_v2 if ancestry.returncode == 0 and args.repaired != step4_repair_scope_v2.BASE \
+            else step4_repair_scope
+        parent = scope.inspect(repo, args.repaired)
         require(parent["checked_commit"] == args.repaired and parent["proof_acceptance"] is False,
                 "Unqualified repaired source identity")
         output.mkdir(parents=True)

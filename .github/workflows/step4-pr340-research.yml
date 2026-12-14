@@ -50,11 +50,12 @@ jobs:
           for mode in normal optimized; do
             args=(-B)
             if [ "$mode" = optimized ]; then args=(-O -B); fi
-            python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_local_scope research.RHRC.integration.documentation_combined.test_step4_research_composition_scope
+            python3 "${args[@]}" -m unittest research.RHRC.integration.documentation_combined.test_step4_local_scope research.RHRC.integration.documentation_combined.test_step4_research_composition_scope research.RHRC.integration.documentation_combined.test_step4_research_composition_v2_scope
             python3 "${args[@]}" verification/step4-pr340/test_research_scope.py
             python3 "${args[@]}" verification/step4-pr340/test_research_aggregate.py
             python3 "${args[@]}" verification/step4-pr340/test_research_workflow.py
             python3 "${args[@]}" verification/step4-pr340/test_route_research.py
+            python3 "${args[@]}" verification/step4-pr340/test_composition_successor.py
             python3 "${args[@]}" research/step4-local-20261212/check.py --inventory-only
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

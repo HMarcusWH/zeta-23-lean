@@ -23,6 +23,13 @@ SCHEMA = "PR340_NATIVE_RESEARCH_SCOPE_V1"
 RESEARCH = "22f55b2e145b5b2c665d023a842163ef700ed67e"
 BASE = "d50f2d2131e7ea8579773dffb3b2b1ada46a4101"
 COMPOSITION_POLICY = "research/RHRC/integration/documentation_combined/STEP4_RESEARCH_COMPOSITION_SCOPE.json"
+COMPOSITION_POLICIES = {
+    "RHRC_STEP4_RESEARCH_COMPOSITION_V1": COMPOSITION_POLICY,
+    "RHRC_STEP4_RESEARCH_COMPOSITION_V2":
+        "research/RHRC/integration/documentation_combined/STEP4_RESEARCH_COMPOSITION_V2_SCOPE.json",
+}
+PREVIOUS_COMPOSITION = "da429f767bc4bad8d815f7aed2b85982ad15f237"
+PREVIOUS_COMPOSITION_POLICY = "7a60a3275f61e05d31e39c06290c88cf417c151cedba36b29eaf84141d5d8f67"
 SCOPES = ("pr340-local-scale", "pr340-reciprocal-blocks", "pr340-scalar-dual")
 COUNTS = dict(zip(SCOPES, (13, 19, 17)))
 PARTITIONS = tuple(f"{scope}-part-{index}" for scope in SCOPES
@@ -64,6 +71,46 @@ def git(repo, *args):
 
 def blob(raw):
     return sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def composition_policy_path(report):
+    epoch = report.get("composition_source_epoch")
+    require(isinstance(epoch, str) and epoch in COMPOSITION_POLICIES,
+            "Unknown authenticated research composition epoch")
+    return COMPOSITION_POLICIES[epoch]
+
+
+def composition_record(report, raw, head, tree):
+    composition_policy_path(report)
+    epoch = report["composition_source_epoch"]
+    require(report.get("checked_commit") == head and report.get("checked_tree") == tree,
+            "Research source is outside the complete authenticated composition")
+    composition = read(raw)
+    require(composition.get("schema") == epoch and composition.get("research") == RESEARCH
+            and report.get("composition_research") == RESEARCH
+            and report.get("composition_repaired") == composition.get("repaired")
+            and isinstance(composition.get("repaired"), str)
+            and re.fullmatch(r"[0-9a-f]{40}", composition["repaired"])
+            and composition["repaired"] not in {"0" * 40, BASE, RESEARCH}
+            and all(composition.get(key) is False for key in (
+                "proof_acceptance", "step4_proof_acceptance", "independent_approval", "canonical_admission")),
+            "Research source is not an authenticated nonaccepting composition")
+    authored = composition.get("authored")
+    require(isinstance(authored, str) and re.fullmatch(r"[0-9a-f]{40}", authored)
+            and authored != "0" * 40, "Research authored fixture epoch differs")
+    require(report.get("composition_authored") == authored
+            and report.get("path_policy") == sha256(raw).hexdigest(),
+            "Research composition policy differs from complete source inspection")
+    if epoch == "RHRC_STEP4_RESEARCH_COMPOSITION_V2":
+        require(composition.get("previous") == PREVIOUS_COMPOSITION
+                and composition.get("previous_policy_sha256") == PREVIOUS_COMPOSITION_POLICY
+                and report.get("composition_predecessor") == PREVIOUS_COMPOSITION
+                and report.get("composition_predecessor_path_policy") == PREVIOUS_COMPOSITION_POLICY
+                and isinstance(report.get("composition_seal_commit"), str)
+                and re.fullmatch(r"[0-9a-f]{40}", report["composition_seal_commit"])
+                and report["composition_seal_commit"] != "0" * 40,
+                "V2 research composition lost its preserved predecessor or separate seal")
+    return composition
 
 
 def validate_catalog(data):
@@ -179,21 +226,9 @@ class ResearchScope:
         head, tree = original["head"], original["tree"]
         from research.RHRC.integration.documentation_combined.merge_all_scope import validate_descendant
         source_gate = validate_descendant(repo, require_clean=True)
-        require(source_gate["checked_commit"] == head and source_gate["checked_tree"] == tree
-                and source_gate.get("composition_source_epoch") == "RHRC_STEP4_RESEARCH_COMPOSITION_V1",
-                "Research source is outside the complete authenticated composition")
-        composition = read((repo / COMPOSITION_POLICY).read_bytes())
-        require(composition["schema"] == "RHRC_STEP4_RESEARCH_COMPOSITION_V1"
-                and composition["research"] == RESEARCH
-                and all(composition.get(key) is False for key in (
-                    "proof_acceptance", "step4_proof_acceptance", "independent_approval", "canonical_admission")),
-                "Research source is not an authenticated nonaccepting composition")
+        policy_path = composition_policy_path(source_gate)
+        composition = composition_record(source_gate, (repo / policy_path).read_bytes(), head, tree)
         authored = composition["authored"]
-        require(isinstance(authored, str) and re.fullmatch(r"[0-9a-f]{40}", authored),
-                "Research authored fixture epoch differs")
-        require(source_gate["composition_authored"] == authored
-                and source_gate["path_policy"] == sha256((repo / COMPOSITION_POLICY).read_bytes()).hexdigest(),
-                "Research composition policy differs from complete source inspection")
         git(repo, "merge-base", "--is-ancestor", authored, head)
         git(repo, "merge-base", "--is-ancestor", RESEARCH, head)
         catalog_raw = (repo / CATALOG_PATH).read_bytes()
