@@ -29,7 +29,7 @@ theorem m25_attributed_common_candidate (P : Parameters) (D : Data P) :
     norm_num at h
     linarith
   have h5 : 5*(D.b^4)⁻¹≤(1/2:ℝ) := by
-    rw [mul_inv_eq_div]
+    rw [← div_eq_mul_inv]
     apply (div_le_iff₀ (by positivity)).mpr
     linarith
   have h := mul_le_mul_of_nonneg_right

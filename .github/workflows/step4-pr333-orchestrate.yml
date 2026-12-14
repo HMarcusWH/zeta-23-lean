@@ -613,12 +613,8 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/step4-receipt"
-          archived="c96129d922b43a20e2a7bc4d795bb03dc84347e3"
-          while read -r old active path; do
-            test "$(git rev-parse "$archived:$path")" = "$old"
-            test "$(git rev-parse "HEAD:$path")" = "$active"
-            printf "%s %s %s\n" "$old" "$active" "$path"
-          done >"$out/m48-m49-retained-donor-pins.txt" <<'PINS'
+          python3 -B verification/step4-pr333/ci/retained_donor_transition.py \
+            --repo . --out "$out/m48-m49-retained-donor-transition.json" <<'PINS'
           aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 aba5b2c3e83f04a0fb70f36401a5bf825e0779e2 Zeta23Arithmetic/Lib/Adelic/CuspForms/LevelForms.lean
           6a50a8625395accdb37ea57a49296ee8c326fb1b 6a50a8625395accdb37ea57a49296ee8c326fb1b Zeta23Arithmetic/New/Columns/LocalStatement.lean
           a496a09556c5c51eb339c80cae73a6d849b2d8db a496a09556c5c51eb339c80cae73a6d849b2d8db Zeta23Arithmetic/New/Data/AdmissibleData.lean
@@ -1052,7 +1048,7 @@ jobs:
           cd "$RUNNER_TEMP/step4-stage"
           python3 "$GITHUB_WORKSPACE/verification/step4-pr333/test_replay_checks.py" --lean lean > "$RUNNER_TEMP/step4-receipt/checker-canary.json"
       - name: Replay frozen expected statements and stock axioms
-        run: python3 -B .github/scripts/build_telemetry.py phase proof -- python3 verification/step4-pr333/replay_successor.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
+        run: python3 -B .github/scripts/build_telemetry.py phase proof -- python3 verification/step4-pr333/replay_execution.py "$STEP4_REPLAY_EPOCH" "$RUNNER_TEMP/step4-stage" "$RUNNER_TEMP/step4-receipt" replay
       - name: Check all three same-head M51 handoff proof values
         if: matrix.scope == 'continuation-m51-m50-handoff-attributed'
         env:

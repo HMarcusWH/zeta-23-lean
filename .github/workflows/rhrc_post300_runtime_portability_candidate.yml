@@ -16,6 +16,8 @@ on:
       - 'research/RHRC/integration/opica_composition/post299/release_review_gate.py'
       - 'research/RHRC/integration/opica_composition/post299/source_checker_v2.py'
       - 'research/RHRC/integration/opica_composition/post299/CROSS_RUNNER_V2_REPAIR.md'
+      - 'verification/step4-pr333/integration-20261209/check_legacy_source.py'
+      - 'verification/step4-pr333/integration-20261209/test_legacy_source.py'
       - '.github/workflows/rhrc_post300_runtime_portability_candidate.yml'
   workflow_dispatch:
 
@@ -82,18 +84,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m research.RHRC.integration.opica_composition.post299.descendant --selftest
+          python3 -O -B -m research.RHRC.integration.opica_composition.post299.descendant --selftest
+          python3 -B verification/step4-pr333/integration-20261209/test_legacy_source.py
+          python3 -O -B verification/step4-pr333/integration-20261209/test_legacy_source.py
           python3 -B -m research.RHRC.integration.opica_composition.cli inspect --repo . \
             --output "$RUNNER_TEMP/post299-source-review-pending.json"
-          python3 -B - <<'PY'
-          import json,os
-          from pathlib import Path
-          x=json.loads((Path(os.environ['RUNNER_TEMP'])/'post299-source-review-pending.json').read_text())
-          assert x['schema']=='OPICA5_POST299_SUCCESSOR_SOURCE_INSPECTION_V3'
-          assert x['full_round4_accepted'] is False
-          assert x['successor_human_review']=='PENDING'
-          assert x['RH']=='OPEN' and x['Step4']=='OPEN'
-          print('Exact candidate path whitelist PASS, external review PENDING.')
-          PY
+          python3 -B verification/step4-pr333/integration-20261209/check_legacy_source.py \
+            --repo . --inspection "$RUNNER_TEMP/post299-source-review-pending.json" \
+            --out "$RUNNER_TEMP/post299-source-compatibility.json"
       - name: Download exactly one prior SOURCE_NUMERICS artifact (diagnostic only)
         if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093

@@ -1,0 +1,92 @@
+name: Step 4 Family003 development compilation
+
+on:
+  push:
+    branches: [ops/step4-family003-development-20261214]
+
+permissions:
+  contents: read
+
+jobs:
+  family003:
+    name: Compile the authenticated Family003 dependency chain
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      LEAN_NUM_THREADS: '2'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Authenticate the sealed source and reviewed file classes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source-checks"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check \
+            > "$RUNNER_TEMP/source-checks/source.json"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification \
+            > "$RUNNER_TEMP/source-checks/classification.json"
+          python3 -B verification/step4-pr333/integration-20261209/analytic/test_checks.py
+          python3 -O -B verification/step4-pr333/integration-20261209/analytic/test_checks.py
+      - name: Prepare the current proofs in the pinned arithmetic build
+        run: bash verification/step4-pr333/integration-20261209/prepare_compact.sh "$RUNNER_TEMP/stage" "$RUNNER_TEMP/receipts" "$RUNNER_TEMP/historical-checkouts"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ runner.temp }}/stage
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Compile the original dependency chain and compare composed endpoint types
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage"
+          receipts="$RUNNER_TEMP/receipts"
+          compact=verification/step4-pr333/integration-20261209
+          if ! test -d "$stage/.lake/packages/mathlib/.git"; then
+            python3 -B "$compact/bootstrap_packages.py" "$stage" "$receipts/compact-packages"
+          fi
+          python3 -B "$compact/analytic/compatibility/apply.py" "$stage" \
+            "$receipts/s3-source.json" "$receipts/compatibility"
+          timeout --signal=TERM --kill-after=60s 330m \
+            python3 -B verification/step4-pr333/qualify_family003.py \
+              "$stage" "$receipts/family003" \
+              --source-receipt "$receipts/compatibility/source-effective.json"
+      - name: Record the limited development scope
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          receipt = {
+              "schema": "STEP4_FAMILY003_DEVELOPMENT_COMPILATION_V1",
+              "head": os.environ["GITHUB_SHA"],
+              "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "status": "PASS_DEVELOPMENT_COMPILATION_ONLY",
+              "full_qualification": False,
+              "proof_acceptance": False,
+              "canonical_admission": False,
+          }
+          path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "receipts/development-scope.json"
+          path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Preserve source checks, receipts and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: family003-development-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/source-checks
+            ${{ runner.temp }}/receipts
+          if-no-files-found: warn

@@ -1,0 +1,52 @@
+{
+  "archived": "c96129d922b43a20e2a7bc4d795bb03dc84347e3",
+  "baseline": "d50f2d2131e7ea8579773dffb3b2b1ada46a4101",
+  "baseline_workflow_sha256": "64593093392b842d6fed688f782ac3043fbcecad843af6457730fce68aa22bd2",
+  "legacy_row_count": 34,
+  "proof_acceptance": false,
+  "schema": "PR333_RETAINED_DONOR_TRANSITION_V1",
+  "scope": "continuation-m48-m49-tagged-handoff",
+  "transitions": [
+    {
+      "archived_blob": "66f290bfe0f67f1f78f3ad31aab75f4730ae9d99",
+      "baseline_blob": "4549ee6cb822029e6ae1ec26f621dd1e4f053f4b",
+      "current_blob": "4549ee6cb822029e6ae1ec26f621dd1e4f053f4b",
+      "legacy_active_pin": "9a83e98d9e21c1a3b6753fd1e867564d1e7e9b95",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M22DefectCompletionCandidate.lean",
+      "reason": "Workflow pin predates the already authenticated predecessor source"
+    },
+    {
+      "archived_blob": "bbfca56e140cfe521e2e45c759c4e0a34db48f1b",
+      "baseline_blob": "dca2d9e3bfb50b01266852e2562c8dfc00f9c47d",
+      "current_blob": "dca2d9e3bfb50b01266852e2562c8dfc00f9c47d",
+      "legacy_active_pin": "a55eba8c5ddf38e6bf27ccf18858e04badcc2fe2",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M24AttributedShortNormalization.lean",
+      "reason": "Workflow pin predates the already authenticated predecessor source"
+    },
+    {
+      "archived_blob": "bd34fe89fead685b338b12d246a582cc120baed2",
+      "baseline_blob": "6ce0bbe0591e195b73a9750201231e66035833ec",
+      "current_blob": "6ce0bbe0591e195b73a9750201231e66035833ec",
+      "legacy_active_pin": "003022220e7aa737b804e41c3ab075db1a2b44a0",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AggregateComposition.lean",
+      "reason": "Workflow pin predates the already authenticated predecessor source"
+    },
+    {
+      "archived_blob": "cee476a90d7c3b5c9b874e64ac1f6e19876817d6",
+      "baseline_blob": "cee476a90d7c3b5c9b874e64ac1f6e19876817d6",
+      "current_blob": "93da802f65c7433c99ab6b544e16dbebc6e2c5a4",
+      "legacy_active_pin": "cee476a90d7c3b5c9b874e64ac1f6e19876817d6",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25AttributedComposition.lean",
+      "reason": "Mathlib identifier compatibility; theorem statement preserved"
+    },
+    {
+      "archived_blob": "af468d160ba4903548a59286a5ee9a056fbe62d1",
+      "baseline_blob": "3397a7912ff8aff8b9267defd2ed07c73bad3f04",
+      "current_blob": "3397a7912ff8aff8b9267defd2ed07c73bad3f04",
+      "legacy_active_pin": "beade4cd856d705ec158e43d8d31a5b55bc84a98",
+      "path": "Zeta23Arithmetic/Research/Step4Compression/Continuation/M25CommonCompletion.lean",
+      "reason": "Workflow pin predates the already authenticated predecessor source"
+    }
+  ],
+  "workflow": ".github/workflows/step4-pr333-orchestrate.yml"
+}

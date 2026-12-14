@@ -16,14 +16,14 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import socket
 import shutil
 import traceback
 
 HERE = Path(__file__).resolve().parent
 VERIFY = HERE.parents[1]
 REPO = VERIFY.parents[1]
-sys.path[:0] = [str(HERE), str(VERIFY), str(REPO)]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(VERIFY), str(REPO)]
+from execution_identity import host_identity, different_hosts
 import replay_successor as inherited
 from scope import (load, supplemental, s1_generic, blob, require, SUPPLEMENTAL_COMMIT,
                    SUPPLEMENTAL_FILE, SUPPLEMENTAL_FIXTURE, recovered, RECOVERED_DIR,
@@ -37,7 +37,17 @@ CHECKER_COMMIT = "5518bf83860bab48e8d53f1f447cdd6c50c30c3f"
 CHECKER_TREE = "f6dc8afe8c916c03f89fe94a4ae7150da28f9e37"
 CHECKER_REPLAY_BLOB = "c311f8b6218e4b06f90c341b4a5c918ee6a49cfa"
 CHECKER_BATTERIES = "76e1c118b0700b4ceafe99532e887d6431625e1a"
-SCHEMA = "PR333_NATIVE_FULL_SCOPE_V1"
+SCHEMA = "PR333_NATIVE_FULL_SCOPE_V2"
+MANDATORY_PARTITIONS = tuple(f"mandatory-part-{index}" for index in range(8))
+
+
+def mandatory_partition(rows, name):
+    require(name in MANDATORY_PARTITIONS, "unknown mandatory partition")
+    ordered = sorted(rows, key=lambda row: row["root"])
+    require(len(ordered) == len({row["root"] for row in ordered}) == 48 and
+            len({row["unit_id"] for row in ordered}) == 46,
+            "partitioning requires the unchanged 48-root/46-unit denominator")
+    return ordered[MANDATORY_PARTITIONS.index(name)::len(MANDATORY_PARTITIONS)]
 
 
 def digest(path):
@@ -64,7 +74,9 @@ def module(path):
 
 def rows_for(repo, scope):
     mandatory, data = load(repo)
-    if scope in RECOVERED_ROOTS:
+    if scope in MANDATORY_PARTITIONS:
+        rows = mandatory_partition(mandatory, scope)
+    elif scope in RECOVERED_ROOTS:
         rows = recovered(scope)
     else:
         require(scope in {"mandatory", "cofactor", "s1-generic"}, "unsupported host scope")
@@ -361,7 +373,7 @@ def dependency_identity(execution, rebuild=False, runtime_receipt=None):
             "before_build_sha256": before_build,
             "object_provenance": "BUILT_FROM_CLEAN_PINNED_SOURCES" if rebuild else "INHERITED_OBJECTS_INVENTORIED_NOT_AUTHENTICATED",
             "runtime_authentication": runtime,
-            "execution_context": {"hostname": socket.gethostname(),
+            "execution_context": {**host_identity(),
                                   "runner_name": os.environ.get("RUNNER_NAME"),
                                   "run_id": os.environ.get("GITHUB_RUN_ID"),
                                   "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
@@ -529,6 +541,15 @@ def alternate(args):
         write(ex.out / "receipt.json", state)
 
 
+def require_independent_dependency_executions(first, second):
+    different_host = different_hosts(first["execution_context"], second["execution_context"])
+    require(bool(first["packages"]) and first["packages"].keys() == second["packages"].keys(),
+            "dependency rebuild package identities differ")
+    separate_paths = all(first["packages"][name]["path"] != second["packages"][name]["path"]
+                         for name in first["packages"])
+    require(different_host or separate_paths, "dependency rebuilds share the same host and paths")
+
+
 def compare(first, second, output, repo=REPO, full=False):
     require(first.resolve() != second.resolve(), "repeat directory equals original")
     records = [json.loads((p / "receipt.json").read_bytes()) for p in (first, second)]
@@ -569,12 +590,10 @@ def compare(first, second, output, repo=REPO, full=False):
         require(a[key] == b[key], "repeat differs: " + key)
     independent = all(r["environment"]["object_provenance"] == "BUILT_FROM_CLEAN_PINNED_SOURCES" for r in records)
     if independent:
-        different_host = a["environment"]["execution_context"]["hostname"] != b["environment"]["execution_context"]["hostname"]
-        separate_paths = all(a["environment"]["packages"][name]["path"] != b["environment"]["packages"][name]["path"]
-                             for name in a["environment"]["packages"])
-        require(different_host or separate_paths, "dependency rebuilds share the same host and paths")
+        require_independent_dependency_executions(a["environment"], b["environment"])
     result = {"schema": SCHEMA + "_REPEAT", "head": a["head"], "tree": a["tree"], "scope": a["scope"],
               "root_denominator": a["root_denominator"],
+              "unit_denominator": a["unit_denominator"], "roots": a["rows"],
               "repeat": "PASS_INDEPENDENT_DEPENDENCY_REBUILD" if independent else "PASS_FRESH_PROJECT_REPEAT_ONLY",
               "alternate": "PASS_BOTH" if all(r["alternate"] == "PASS_ALL_ROOTS_FRESH_LEAN4LEAN" for r in records) else "INCOMPLETE",
               "runtime_authentication": "PASS_BOTH" if all(isinstance(r["environment"]["runtime_authentication"],dict) and r["environment"]["runtime_authentication"].get("status") == "PASS" for r in records) else "REQUIRES_SEPARATE_RELEASE_AUTHENTICATION",
@@ -596,7 +615,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("inventory", "prepare", "stock", "alternate", "compare", "verify"))
     parser.add_argument("--repo", type=Path, default=REPO)
-    parser.add_argument("--scope", choices=("mandatory", "cofactor", "s1-generic", *RECOVERED_ROOTS), default="mandatory")
+    parser.add_argument("--scope", choices=("mandatory", *MANDATORY_PARTITIONS, "cofactor", "s1-generic",
+                                           *RECOVERED_ROOTS), default="mandatory")
     parser.add_argument("--stage", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--second", type=Path)

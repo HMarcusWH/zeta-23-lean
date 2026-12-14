@@ -123,8 +123,8 @@ theorem recombine_pair (ι : PrimePadicIso) (j : ℂ →+* ℂ_[ι.1]) :
           ‖j' (m49Gamma D c θ ι)‖ ^ r.completion.k *
           ‖j (m49Gamma D c θ ι)‖ ^ r.completion.k ≤
         ‖j' M'.det‖ * ‖j M.det‖ := by
-  simpa only [r.period_eq, r.fit_eq] using
-    m49_recombine_pair r.completion ι j
+  rcases r with ⟨w, rfl, rfl⟩
+  exact m49_recombine_pair w ι j
 
 /-- Actual forward volume ratio on the preselected fitted family. -/
 theorem forward_height :

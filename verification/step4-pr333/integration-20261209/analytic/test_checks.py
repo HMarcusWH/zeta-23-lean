@@ -313,15 +313,35 @@ class RellichCompatibilityControls(unittest.TestCase):
         self.assertEqual(upstream, before)
         self.assertFalse(receipt["proof_acceptance"])
         self.assertFalse(receipt["canonical_admission"])
-        self.assertEqual(receipt["source_change_count"], 5)
+        self.assertEqual(receipt["source_change_count"], 8)
+        self.assertEqual(receipt["schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V8")
         sources = receipt["effective_source_sha256"]
         self.assertEqual(len(sources), 2943)
         self.assertEqual({m for m, sha in sources.items() if upstream["source_sha256"][m] != sha},
-                         {port.MODULE, port.SMOOTHING, port.FREQUENCY, port.GLOBAL_ENCODING, port.ROW_CAPS})
+                         {port.MODULE, port.SMOOTHING, port.FREQUENCY, port.GLOBAL_ENCODING,
+                          port.ROW_CAPS, port.SMOOTH_TESTS, port.CUSP_HEIGHT, port.COMPACT_ENERGY})
         self.assertEqual(sources[port.FREQUENCY], row["after_sha256"])
         global_encoding = port.global_encoding_manifest()
         self.assertEqual(sources[port.GLOBAL_ENCODING], global_encoding["after_sha256"])
         self.assertEqual(receipt["global_encoding_manifest_sha256"], port.GLOBAL_ENCODING_SHA256)
+        smooth = port.smooth_tests_manifest()
+        self.assertEqual(sources[port.SMOOTH_TESTS], smooth["after_sha256"])
+        self.assertEqual(receipt["smooth_tests_manifest_sha256"], port.SMOOTH_TESTS_SHA256)
+        cusp = port.cusp_height_manifest()
+        self.assertEqual(sources[port.CUSP_HEIGHT], cusp["after_sha256"])
+        self.assertEqual(receipt["cusp_height_manifest_sha256"], port.CUSP_HEIGHT_SHA256)
+        energy = port.compact_energy_manifest()
+        self.assertEqual(sources[port.COMPACT_ENERGY], energy["after_sha256"])
+        self.assertEqual(receipt["compact_energy_manifest_sha256"], port.COMPACT_ENERGY_SHA256)
+        self.assertEqual(energy["parent_effective_source_schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7")
+        parent_sources = dict(sources, **{port.COMPACT_ENERGY: energy["before_sha256"]})
+        self.assertEqual(port.digest(port.record_bytes(parent_sources)), cusp["effective_inventory_sha256"])
+        self.assertEqual(port.digest(port.record_bytes(parent_sources)), energy["parent_effective_inventory_sha256"])
+        parent_sources[port.CUSP_HEIGHT] = cusp["before_sha256"]
+        self.assertEqual(port.digest(port.record_bytes(parent_sources)), smooth["effective_inventory_sha256"])
+        parent_sources[port.SMOOTH_TESTS] = smooth["before_sha256"]
+        self.assertEqual(port.digest(port.record_bytes(parent_sources)),
+                         port.row_caps_manifest()["effective_inventory_sha256"])
         for field in ("module", "revision", "lakefile_sha256", "source_modules", "source_sha256"):
             bad = copy.deepcopy(upstream)
             if field == "source_modules":
@@ -356,7 +376,9 @@ class RellichCompatibilityControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp).resolve()
             original, effective = base / "source", base / "overlay"
-            for row, field in ((port.frequency_manifest(), "product"), (port.global_encoding_manifest(), "element")):
+            for row, field in ((port.frequency_manifest(), "product"),
+                               (port.global_encoding_manifest(), "element"),
+                               (port.smooth_tests_manifest(), "element")):
                 module, element = row["module"], row[field]
                 before = ("Ideal.span {" + element + "}").encode()
                 after = ("Ideal.span (Singleton.singleton (" + element + ") : Set O)").encode()
@@ -385,6 +407,92 @@ class RellichCompatibilityControls(unittest.TestCase):
             (effective / row["path"]).write_bytes(before)
             with self.assertRaisesRegex(ValueError, "effective OAI sources changed"):
                 port.verify_oai(effective, expected)
+
+    def test_cusp_height_coordinate_transform_and_staging(self):
+        port = self.port
+        row = port.cusp_height_manifest()
+        before = row["replacement"]["before"].encode()
+        after = row["replacement"]["after"].encode()
+        sample = dict(row, before_git_blob=port.blob(before), before_sha256=port.digest(before),
+                      after_git_blob=port.blob(after), after_sha256=port.digest(after))
+        with self.assertRaisesRegex(ValueError, "preimage"):
+            port.cusp_height_transform(before, row)  # A fragment is not the authenticated file.
+        self.assertEqual(port.cusp_height_transform(before, sample), after)
+        for value in (after, before + b"\n"):
+            with self.assertRaisesRegex(ValueError, "preimage"):
+                port.cusp_height_transform(value, sample)
+        with self.assertRaisesRegex(ValueError, "coordinate count"):
+            port.cusp_height_transform(before, dict(sample, replacement={**row["replacement"], "count": 2}))
+        with self.assertRaisesRegex(ValueError, "postimage"):
+            port.cusp_height_transform(before, dict(sample, after_sha256="0" * 64))
+        with tempfile.TemporaryDirectory() as work:
+            original, effective = Path(work).resolve() / "source", Path(work).resolve() / "overlay"
+            source = original / row["path"]
+            source.parent.mkdir(parents=True)
+            source.write_bytes(before)
+            port.stage_oai(original, effective, {"source_sha256": {port.CUSP_HEIGHT: port.digest(before)}},
+                           {port.CUSP_HEIGHT: (sample, None)})
+            port.verify_oai(original, {port.CUSP_HEIGHT: port.digest(before)})
+            port.verify_oai(effective, {port.CUSP_HEIGHT: port.digest(after)})
+
+    def test_compact_energy_indicator_transport_and_staging(self):
+        port = self.port
+        row = port.compact_energy_manifest()
+        old, new = (row["replacement"][key].encode() for key in ("before", "after"))
+        before, after = b"\n".join([old] * 2), b"\n".join([new] * 2)
+        sample = dict(row, before_git_blob=port.blob(before), before_sha256=port.digest(before),
+                      after_git_blob=port.blob(after), after_sha256=port.digest(after))
+        with self.assertRaisesRegex(ValueError, "preimage"):
+            port.compact_energy_transform(before, row)  # Fragments cannot replace the pinned upstream file.
+        self.assertEqual(port.compact_energy_transform(before, sample), after)
+        for value in (after, before + b"\n"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "preimage"):
+                port.compact_energy_transform(value, sample)
+        for count in (1, 3):
+            raw, target = b"\n".join([old] * count), b"\n".join([new] * count)
+            widened = dict(sample, before_git_blob=port.blob(raw), before_sha256=port.digest(raw),
+                           after_git_blob=port.blob(target), after_sha256=port.digest(target),
+                           replacement={**row["replacement"], "count": count})
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "indicator count"):
+                port.compact_energy_transform(raw, widened)
+        with self.assertRaisesRegex(ValueError, "postimage"):
+            port.compact_energy_transform(before, dict(sample, after_sha256="0" * 64))
+        with tempfile.TemporaryDirectory() as work:
+            original, effective = Path(work).resolve() / "source", Path(work).resolve() / "overlay"
+            source = original / row["path"]
+            source.parent.mkdir(parents=True)
+            source.write_bytes(before)
+            port.stage_oai(original, effective, {"source_sha256": {port.COMPACT_ENERGY: port.digest(before)}},
+                           {port.COMPACT_ENERGY: (sample, None)})
+            port.verify_oai(original, {port.COMPACT_ENERGY: port.digest(before)})
+            port.verify_oai(effective, {port.COMPACT_ENERGY: port.digest(after)})
+            (effective / row["path"]).write_bytes(before)
+            with self.assertRaisesRegex(ValueError, "effective OAI sources changed"):
+                port.verify_oai(effective, {port.COMPACT_ENERGY: port.digest(after)})
+
+    def test_compact_energy_manifest_and_parent_inventory_cannot_drift(self):
+        from unittest.mock import patch
+        port = self.port
+        row = port.compact_energy_manifest()
+        with tempfile.TemporaryDirectory() as work:
+            directory = Path(work)
+            data = (port.HERE / port.COMPACT_ENERGY_MANIFEST).read_bytes()
+            (directory / port.COMPACT_ENERGY_MANIFEST).write_bytes(data + b"\n")
+            with patch.object(port, "HERE", directory), self.assertRaisesRegex(ValueError, "manifest changed"):
+                port.compact_energy_manifest()
+        upstream = json.loads((checks.VERIFY / "gwin-review-20261209/family003-upstream.json").read_bytes())
+        upstream["lakefile_sha256"] = port.frequency_manifest()["original_config_sha256"]
+        for field in ("parent_effective_inventory_sha256", "original_revision", "original_tree"):
+            bad = dict(row, **{field: "unreviewed"})
+            with self.subTest(field=field), patch.object(port, "compact_energy_manifest", return_value=bad), \
+                    self.assertRaisesRegex(ValueError, "CompactEnergyFamilies parent inventory"):
+                port.external_receipt(upstream, {})
+        for field, failure in (("before_sha256", "CompactEnergyFamilies source differs"),
+                               ("after_sha256", "effective inventory differs")):
+            bad = dict(row, **{field: "0" * 64})
+            with self.subTest(field=field), patch.object(port, "compact_energy_manifest", return_value=bad), \
+                    self.assertRaisesRegex(ValueError, failure):
+                port.external_receipt(upstream, {})
 
     def test_oai_and_rellich_lake_mappings_use_only_the_reviewed_paths(self):
         from unittest.mock import patch
