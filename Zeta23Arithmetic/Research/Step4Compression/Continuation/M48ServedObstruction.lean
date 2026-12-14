@@ -72,8 +72,9 @@ theorem m48_served_order (D : Data m48ServedParameters) : D.o₀ 535919 = 1 := b
     (m48ServedParameters.N₀.dvd_mul_right (towerDeg D.s))
     (m48ServedParameters.placeOfInt D.s (-535919)) : ZMod m48ServedParameters.N₀) = 1
   rw [Parameters.placeClass_placeOfInt (P := m48ServedParameters) hc]
-  change ((-535919 : ℤ) : ZMod 18480) = 1
-  decide +kernel
+  change ((-535919 : ℤ) : ZMod 18480) = ((1 : ℤ) : ZMod 18480)
+  rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
+  exact ⟨29, by norm_num⟩
 
 theorem m48_served_example (D : Data m48ServedParameters) :
     535919 ∈ D.nonsplitPrimes ∧ D.IsServed 535919 := by

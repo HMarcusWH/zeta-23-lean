@@ -93,7 +93,8 @@ def verify_inspection(repo, record):
     # Never trust a file merely because it names a recognized schema. Re-run
     # the complete source policy and require the exact result for this checkout.
     current = cli.validate_descendant(repo, require_clean=True)
-    require(record == current, "source inspection differs from fresh current-source authentication")
+    require(canonical_bytes(record) == canonical_bytes(current),
+            "source inspection differs from fresh current-source authentication")
     result = project_inspection(record)
     history = historical_contract(repo, record["checked_commit"])
     require(record["manifest_sha256"] == history["manifest_sha256"],

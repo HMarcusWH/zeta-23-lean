@@ -18,6 +18,8 @@ on:
       - 'research/RHRC/integration/opica_composition/post299/CROSS_RUNNER_V2_REPAIR.md'
       - 'verification/step4-pr333/integration-20261209/check_legacy_source.py'
       - 'verification/step4-pr333/integration-20261209/test_legacy_source.py'
+      - 'verification/step4-pr333/integration-20261209/check_pr300_candidate.py'
+      - 'verification/step4-pr333/integration-20261209/test_pr300_candidate.py'
       - '.github/workflows/rhrc_post300_runtime_portability_candidate.yml'
   workflow_dispatch:
 
@@ -87,6 +89,8 @@ jobs:
           python3 -O -B -m research.RHRC.integration.opica_composition.post299.descendant --selftest
           python3 -B verification/step4-pr333/integration-20261209/test_legacy_source.py
           python3 -O -B verification/step4-pr333/integration-20261209/test_legacy_source.py
+          python3 -B verification/step4-pr333/integration-20261209/test_pr300_candidate.py
+          python3 -O -B verification/step4-pr333/integration-20261209/test_pr300_candidate.py
           python3 -B -m research.RHRC.integration.opica_composition.cli inspect --repo . \
             --output "$RUNNER_TEMP/post299-source-review-pending.json"
           python3 -B verification/step4-pr333/integration-20261209/check_legacy_source.py \
@@ -212,17 +216,9 @@ jobs:
           set -euo pipefail
           python3 -B -m research.RHRC.integration.opica_composition.post299.descendant --selftest
           python3 -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$RUNNER_TEMP/current-source.json"
-          python3 -B - <<'PY'
-          import json,os
-          from pathlib import Path
-          v=json.loads((Path(os.environ["RUNNER_TEMP"])/"current-source.json").read_text())
-          assert v["schema"]=="OPICA5_POST299_SUCCESSOR_SOURCE_INSPECTION_V3"
-          assert v["status"]=="PASS_SOURCE_SCOPE_ONLY"
-          assert v["full_round4_accepted"] is False
-          assert v["successor_human_review"]=="PENDING"
-          assert v["RH"]=="OPEN" and v["Step4"]=="OPEN"
-          print("Closed successor source scope checked: candidate only")
-          PY
+          python3 -B verification/step4-pr333/integration-20261209/check_legacy_source.py \
+            --repo . --inspection "$RUNNER_TEMP/current-source.json" \
+            --out "$RUNNER_TEMP/current-source-compatibility.json"
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:
           auto-config: false
@@ -240,6 +236,10 @@ jobs:
           python3 research/RHRC/closure_batch/check_lean_proof_escapes.py --scope promoted
           test -z "$(git status --porcelain --untracked-files=all)"
           echo "Historical V1 regression + current-head theorem + V2 numerical candidate only"
+          python3 -B verification/step4-pr333/integration-20261209/check_pr300_candidate.py bind \
+            --repo . --role formal --directory "$RUNNER_TEMP" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/formal-binding.json"
       - name: Preserve all candidate receipts
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -248,7 +248,9 @@ jobs:
           path: |
             ${{ runner.temp }}/historical-v1.json
             ${{ runner.temp }}/current-source.json
+            ${{ runner.temp }}/current-source-compatibility.json
             ${{ runner.temp }}/current-parity-axioms.txt
+            ${{ runner.temp }}/formal-binding.json
           if-no-files-found: warn
 
   fresh-v2-producer:
@@ -352,6 +354,10 @@ jobs:
             'containments':record['contained_interval_comparisons'],
             'release':False,'RH':'OPEN','Step4':'OPEN'}))
           PY
+          python3 -B verification/step4-pr333/integration-20261209/check_pr300_candidate.py bind \
+            --repo . --role numeric --directory "$RUNNER_TEMP" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/numeric-binding.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
@@ -359,6 +365,7 @@ jobs:
           path: |
             ${{ runner.temp }}/fresh-refined/
             ${{ runner.temp }}/fresh-result.json
+            ${{ runner.temp }}/numeric-binding.json
           if-no-files-found: warn
 
   current-generated-state-gate:
@@ -395,7 +402,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B research/RHRC/tools/materialize_derived_state.py --check
+          python3 -B research/RHRC/tools/materialize_derived_state.py --check 2>&1 | tee "$RUNNER_TEMP/rhkg-derived-check.log"
           # The governed materializer traverses every declared RHKG/generated product.
           # Do not conditionally hide a missing or failing second checker.
           python3 -B -m research.RHRC.integration.opica_composition.cli inspect --repo . --output "$RUNNER_TEMP/post299-source-rhkg.json"
@@ -403,6 +410,10 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/rhkg-checked-head.txt"
           printf '%s\n' "$(git rev-parse 'HEAD^{tree}')" > "$RUNNER_TEMP/rhkg-checked-tree.txt"
+          python3 -B verification/step4-pr333/integration-20261209/check_pr300_candidate.py bind \
+            --repo . --role generated --directory "$RUNNER_TEMP" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/generated-binding.json"
       - name: Preserve generated-state receipt
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -412,6 +423,8 @@ jobs:
             ${{ runner.temp }}/post299-source-rhkg.json
             ${{ runner.temp }}/rhkg-checked-head.txt
             ${{ runner.temp }}/rhkg-checked-tree.txt
+            ${{ runner.temp }}/rhkg-derived-check.log
+            ${{ runner.temp }}/generated-binding.json
           if-no-files-found: warn
 
   post299-composite-evidence:
@@ -438,12 +451,13 @@ jobs:
           set -euo pipefail
           python3 -B - <<'PY'
           import json,os
+          from research.RHRC.integration.opica_composition.canonical import require
           jobs=json.loads(os.environ['JOBS_JSON'])
           expected={'candidate-portability-only','fresh-v2-independent',
              'accepted-baseline-and-current-parity-candidate',
              'current-generated-state-gate'}
-          assert set(jobs)==expected
-          assert all(x['result']=='success' for x in jobs.values()),jobs
+          require(set(jobs)==expected, 'Mandatory prerequisite inventory differs')
+          require(all(x['result']=='success' for x in jobs.values()), 'A mandatory prerequisite did not pass')
           print('Every mandatory successor research/formal/generated prerequisite is success')
           PY
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -460,28 +474,27 @@ jobs:
           path: ${{ runner.temp }}/composite-generated
       - name: Strictly join individually accepted historical, numeric, current theorem and generated receipts
         shell: bash
+        env:
+          PREREQUISITES: ${{ toJSON(needs) }}
         run: |
           set -euo pipefail
-          test "$(cat "$RUNNER_TEMP/composite-generated/rhkg-checked-head.txt")" = "$(git rev-parse HEAD)"
-          test "$(cat "$RUNNER_TEMP/composite-generated/rhkg-checked-tree.txt")" = "$(git rev-parse 'HEAD^{tree}')"
           python3 -B -m research.RHRC.integration.opica_composition.post299.composite_candidate --selftest
-          python3 -B -m research.RHRC.integration.opica_composition.post299.composite_candidate \
+          python3 -B verification/step4-pr333/integration-20261209/check_pr300_candidate.py assemble \
             --repo . \
-            --baseline "$RUNNER_TEMP/composite-formal/historical-v1.json" \
-            --current-source "$RUNNER_TEMP/composite-formal/current-source.json" \
-            --independent-source "$RUNNER_TEMP/composite-numeric/fresh-result.json" \
-            --axioms "$RUNNER_TEMP/composite-formal/current-parity-axioms.txt" \
-            --head "$(git rev-parse HEAD)" \
-            --tree "$(git rev-parse 'HEAD^{tree}')" \
+            --formal "$RUNNER_TEMP/composite-formal" \
+            --numeric "$RUNNER_TEMP/composite-numeric" \
+            --generated "$RUNNER_TEMP/composite-generated" \
+            --prerequisites "$PREREQUISITES" \
             --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
             --output "$RUNNER_TEMP/composite-candidate-evidence.json"
           python3 -B - <<'PY'
           import json,os
           from pathlib import Path
+          from research.RHRC.integration.opica_composition.canonical import require
           v=json.loads((Path(os.environ["RUNNER_TEMP"])/"composite-candidate-evidence.json").read_text())
-          assert v['merge_ready'] is False and v['independent_release_review']=='PENDING'
-          assert v['generated_state_release_check']=='SEPARATE_REQUIRED_GATE'
-          assert v['RH']=='OPEN' and v['Step4']=='OPEN'
+          require(v['merge_ready'] is False and v['independent_release_review']=='PENDING', 'Aggregate promoted review authority')
+          require(v['generated_state_release_check']=='SEPARATE_REQUIRED_GATE', 'Aggregate promoted release authority')
+          require(v['RH']=='OPEN' and v['C1']=='OPEN' and v['Step4']=='OPEN', 'Aggregate changed scientific holds')
           print('Successor aggregate is evidence only; no human review has been presumed')
           PY
       - name: Preserve full versioned aggregate receipt

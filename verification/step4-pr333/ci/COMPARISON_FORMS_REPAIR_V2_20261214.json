@@ -1,0 +1,29 @@
+{
+  "detail": "Adapt the retained ComparisonForms goal-directed surjectivity proof so its expected type fixes the inner-product module instance throughout. Retain the explicit positive-row hypothesis and its use in hκ; the public theorem header is unchanged.",
+  "diagnostic": ":40:21: error: Application type mismatch",
+  "diagnostic_head": "13e4207ddcead55a5bea264cd971a5e405fe0738",
+  "diagnostic_tree": "ae54c358778d8dd466e0e8378bec50c8364f3f09",
+  "expected_fixture": {
+    "declaration": "Step4PR333Expected.ComparisonFormsOfRowPos",
+    "path": "expected/ComparisonFormsOfRowPosExpected.lean",
+    "sha256": "9684c49f02e894fbe596fd878c9000c75f5a48a4b3dbf050c72c227cc02c840b"
+  },
+  "fresh_exact_compact_replay": "PENDING",
+  "historical_ledger_sha256": "a598d34a2aa7f684e7f4fb65bf5b4908a9f0caf0ec267403958746d6ecd378a3",
+  "job": 151330968356,
+  "literal_header_sha256": "b46f2ee305691ba4c0fcf4824a8b77b37ce4c21f4a4ee64686b04f71137fbba4",
+  "literal_headers_unchanged": true,
+  "path": "Zeta23Arithmetic/Research/Step4Compression/S3/ComparisonFormsOfRowPos.lean",
+  "postimage_blob": "993ea1d2f49999bfac0cf1ff8fa666438cbc3a9e",
+  "postimage_sha256": "81b1edc7054273ffdf12083416af63cebd6a6ec6dfd07e76587637a841b126b2",
+  "preimage_blob": "0f415c695838e0aa31301bd2041a9f4004a17754",
+  "preimage_sha256": "dd3783b08456f2eecab7a7ebf2e901261e29bbef2ff5a2ab7492c857c5bba937",
+  "previous_repair": {
+    "path": "ci/COMPARISON_FORMS_REPAIR_20261214.json",
+    "sha256": "29ecfe1cf679d7bd49c0b8d4ab5a607dae39658630bbe263a567060edb5aa844"
+  },
+  "proof_acceptance": false,
+  "raw_log_sha256": "7dae813cfc3f4bf278bbaac9db2cc35d13f2ffd66506e1858989a42e9e569348",
+  "run": 49192569224,
+  "schema": "STEP4_COMPARISON_FORMS_REPAIR_V2"
+}

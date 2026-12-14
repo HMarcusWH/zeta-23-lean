@@ -1,5 +1,6 @@
 """Regression controls for ordinary transfers, preflight diagnostics and batch reads."""
 import copy
+from contextlib import redirect_stdout
 import hashlib
 import io
 import json
@@ -7,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -110,6 +112,141 @@ class Controls(unittest.TestCase):
         with patch.object(probes, "sha256", return_value="0" * 64):
             with self.assertRaisesRegex(ValueError, "transition changed"):
                 probes.repair_record(probes.ROW)
+
+    def test_comparison_successor_preserves_both_failures_and_the_header(self):
+        records = probes.repair_records(probes.ROW)
+        self.assertEqual([r["diagnostic_head"] for r in records], [
+            "d50f2d2131e7ea8579773dffb3b2b1ada46a4101",
+            "13e4207ddcead55a5bea264cd971a5e405fe0738"])
+        self.assertEqual([r["diagnostic"] for r in records], [
+            ":40:32: error: Type mismatch", ":40:21: error: Application type mismatch"])
+        latest = records[-1]
+        after = (REPO / latest["path"]).read_bytes()
+        for row in records:
+            before = git("show", row["diagnostic_head"] + ":" + row["path"])
+            self.assertEqual(hashlib.sha256(before).hexdigest(), row["preimage_sha256"])
+            probes.check_row_header(latest, before, after)
+        self.assertIn(b"hrow.ne'", after)
+        self.assertNotIn(b"D.finrank_rows_ne_zero", after)
+        self.assertEqual((HERE / probes.ROW_REPAIR).read_bytes(),
+                         git("show", latest["diagnostic_head"] +
+                             ":verification/step4-pr333/" + probes.ROW_REPAIR))
+
+    def probe_records_copy(self):
+        base = self.temp / "probe-records"
+        for path in (probes.ROW_REPAIR, probes.ROW_SUCCESSOR,
+                     "r3-research-intake-20261212/CI_REPAIRS.json",
+                     "expected/ComparisonFormsOfRowPosExpected.lean"):
+            target = base / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((HERE / path).read_bytes())
+        return base
+
+    def test_comparison_successor_rejects_wrong_chain_and_authority(self):
+        base = self.probe_records_copy()
+        latest_path = base / probes.ROW_SUCCESSOR
+        original = json.loads(latest_path.read_bytes())
+        changes = {
+            "schema": "STEP4_COMPARISON_FORMS_REPAIR_V1",
+            "path": probes.SELECTOR.replace(".", "/") + ".lean",
+            "proof_acceptance": True,
+            "literal_headers_unchanged": False,
+            "previous_repair": {"path": probes.ROW_REPAIR, "sha256": "0" * 64},
+            "historical_ledger_sha256": "0" * 64,
+            "preimage_blob": "0" * 40,
+            "preimage_sha256": "0" * 64,
+            "diagnostic": probes.ERRORS[probes.ROW],
+            "diagnostic_tree": "0" * 40,
+        }
+        for key, value in changes.items():
+            latest_path.write_text(json.dumps({**original, key: value}))
+            digest = t.sha256(latest_path)
+            with self.subTest(field=key), patch.object(probes, "HERE", base), \
+                    patch.object(probes, "ROW_SUCCESSOR_SHA256", digest):
+                with self.assertRaisesRegex(ValueError, "predecessor differs|diagnostic tree differs"):
+                    probes.repair_record(probes.ROW)
+
+    def test_comparison_fixture_is_literal_and_bound_to_the_global_candidate(self):
+        _, row = probes.repair_record(probes.ROW)
+        fixture = (HERE / row["expected_fixture"]["path"]).read_text()
+        root, = probes.DECLS[probes.ROW]
+        self.assertNotIn("import " + probes.ROW, fixture)
+        self.assertNotIn(root, fixture)
+        consumer = probes.row_consumer(row)
+        self.assertIn("(hrow : 0 < D.rowDim)", fixture)
+        self.assertIn("Meta.isDefEq actual wanted", consumer)
+        self.assertIn("getConstInfo `" + root, consumer)
+        self.assertIn("mkConst `" + root, consumer)
+        self.assertNotIn("Step4PR333Preflight.", consumer)
+        self.assertNotIn("#check @", consumer)
+        self.assertEqual(consumer.count(probes.MARKER), 1)
+        base = self.probe_records_copy()
+        expected = base / row["expected_fixture"]["path"]
+        expected.write_text(fixture.replace("0 < D.rowDim", "0 ≤ D.rowDim"))
+        with patch.object(probes, "HERE", base), self.assertRaisesRegex(ValueError, "fixture changed"):
+            probes.row_consumer(row)
+
+    def test_comparison_header_rejects_changed_row_premise(self):
+        head, row = probes.repair_record(probes.ROW)
+        before = git("show", head + ":" + row["path"])
+        after = (REPO / row["path"]).read_bytes()
+        for replacement in (b"(hrow : 0 <= D.rowDim)", b"(hrow : D.rowDim = 0)"):
+            changed = after.replace(b"(hrow : 0 < D.rowDim)", replacement)
+            with self.subTest(premise=replacement), self.assertRaisesRegex(ValueError, "header changed"):
+                probes.check_row_header(row, before, changed)
+
+    def test_comparison_preflight_requires_both_rejections_and_exact_type_evidence(self):
+        records = probes.repair_records(probes.ROW)
+        row = records[-1]
+        stage = self.temp / "stage"
+        source = stage / row["path"]
+        source.parent.mkdir(parents=True)
+        source.write_bytes((REPO / row["path"]).read_bytes())
+        obj = stage / ".lake/build/lib/lean" / Path(row["path"]).with_suffix(".olean")
+        obj.parent.mkdir(parents=True)
+        obj.write_bytes(b"mock compiler object")
+        (stage / "lakefile.toml").write_text("mock compact configuration")
+        by_head = {r["diagnostic_head"]: r for r in records}
+        real_run = subprocess.run
+        for mode in ("valid", "missing-type", "unexpected-axiom", "control-succeeds", "wrong-diagnostic"):
+            out = self.temp / mode
+            out.mkdir()
+            seen = []
+
+            def consumer_run(_stage, _out, name, _command):
+                log = _out / (name + ".log")
+                root, = probes.DECLS[probes.ROW]
+                text = "" if mode == "missing-type" else probes.MARKER + "\n"
+                axiom = "sorryAx" if mode == "unexpected-axiom" else "Classical.choice"
+                log.write_text(text + f"'{root}' depends on axioms: [{axiom}]\n")
+                return log
+
+            def historical_run(command, **kwargs):
+                if command[0] == "git":
+                    return real_run(command, **kwargs)
+                head = Path(next(s.removeprefix("--root=") for s in command if s.startswith("--root="))).name
+                seen.append(head)
+                error = "wrong error" if mode == "wrong-diagnostic" else by_head[head]["diagnostic"]
+                kwargs["stdout"].write(("ComparisonFormsOfRowPos.lean" + error + "\n").encode())
+                return SimpleNamespace(returncode=0 if mode == "control-succeeds" else 1)
+
+            with self.subTest(mode=mode), \
+                    patch.object(probes, "direct_elaboration_profile", return_value={"epoch": "compact"}), \
+                    patch.object(probes, "direct_elaboration_args", return_value=[]), \
+                    patch.object(probes, "run", side_effect=consumer_run), \
+                    patch.object(probes.subprocess, "run", side_effect=historical_run), \
+                    redirect_stdout(io.StringIO()):
+                if mode == "valid":
+                    probes.check_leaf(stage, out, probes.ROW)
+                    self.assertEqual(seen, list(by_head))
+                    receipt = json.loads((out / "ComparisonFormsOfRowPos-preflight.json").read_bytes())
+                    self.assertEqual(len(receipt["historical_controls"]), 2)
+                    self.assertEqual(receipt["consumer"]["kind"], "literal-exact-type-and-axioms")
+                    self.assertFalse(receipt["proof_acceptance"])
+                else:
+                    with self.assertRaisesRegex(ValueError, "type or axiom check failed|wrong failure"):
+                        probes.check_leaf(stage, out, probes.ROW)
+                    self.assertFalse((out / "ComparisonFormsOfRowPos-preflight.json").exists())
 
     def historical_repository(self):
         root = self.temp / "historical-source"

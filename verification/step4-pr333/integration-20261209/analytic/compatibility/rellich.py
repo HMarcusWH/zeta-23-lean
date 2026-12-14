@@ -2,7 +2,8 @@
 
 Retain the upstream checkout, its original patch/index tree, configuration and
 receipt. Compile separate trees for two Rellich API edits, three explicit
-OAI singletons and the finite RowCaps/CuspHeight coordinate families. The
+OAI singletons, the finite RowCaps/CuspHeight/SeedHeight/ConjugateCuspProfiles
+coordinate families and two CompactEnergyFamilies indicator arguments. The
 arithmetic hypotheses and dependency pins are unchanged.
 """
 import copy
@@ -10,6 +11,7 @@ import hashlib
 import io
 import json
 from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import tarfile
 
@@ -41,6 +43,26 @@ SMOOTH_TESTS_SHA256 = "06bdd0a3bdcec43b832940d3dc9f7678be03048c321360e94181e3eec
 CUSP_HEIGHT = "OAI.NumberTheory.DirichletL.Eisenstein.CuspHeight"
 CUSP_HEIGHT_MANIFEST = "cusp-height-manifest.json"
 CUSP_HEIGHT_SHA256 = "fe0cce6062a25f3b045431d0bde3ef63739cdce6fb091bb4459992de202a9403"
+COMPACT_ENERGY = "OAI.NumberTheory.DirichletL.Eisenstein.CompactEnergyFamilies"
+COMPACT_ENERGY_MANIFEST = "compact-energy-families-manifest.json"
+COMPACT_ENERGY_SHA256 = "c12216dec73c28edbd0a4f4662200e764b4967f9f227d3102e7189bc4d580c44"
+SEED_HEIGHT = "OAI.NumberTheory.DirichletL.Eisenstein.SeedHeight"
+SEED_HEIGHT_MANIFEST = "seed-height-manifest.json"
+SEED_HEIGHT_SHA256 = "9ac737b5039ac331972077ef2b6e8b5a619efa4f224900faee7fccc3ccf53ddc"
+CONJUGATE_CUSP = "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateCuspProfiles"
+CONJUGATE_CUSP_MANIFEST = "conjugate-cusp-profiles-manifest.json"
+CONJUGATE_CUSP_SHA256 = "9d079b5f64d22c25891af233aef4f729ecde9fde895eb74d0de0caa8ec4dc4c6"
+COORDINATE_EDITS = {
+    SEED_HEIGHT: (
+        ("(contDiff_apply ℝ ℝ 2)", "(contDiff_apply ℝ (fun _ : Fin 3 => ℝ) (2 : Fin 3))"),
+        ("(contDiff_apply ℝ ℂ j)", "(contDiff_apply ℝ (fun _ : Fin 2 => ℂ) j)"),
+    ),
+    CONJUGATE_CUSP: (
+        ("(contDiff_apply ℝ ℝ 2)", "(contDiff_apply ℝ (fun _ : Fin 3 => ℝ) (2 : Fin 3))"),
+    ),
+}
+DECLARATION_HEADER = (r"^(?:(?:private|noncomputable)\s+)*"
+                      r"(?:def|lemma|theorem|abbrev|instance|structure|class)\s+.*?(?=\s*(?::=|where\b))")
 OAI_STAGE = ".family003/oai-lean435"
 
 
@@ -203,6 +225,82 @@ def cusp_height_transform(data, row):
     return result
 
 
+def compact_energy_manifest():
+    data = (HERE / COMPACT_ENERGY_MANIFEST).read_bytes()
+    value = json.loads(data)
+    require(digest(data) == COMPACT_ENERGY_SHA256
+            and value["schema"] == "STEP4_COMPACT_ENERGY_FAMILIES_COMPATIBILITY_V1"
+            and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
+            and value["module"] == COMPACT_ENERGY and value["path"] == COMPACT_ENERGY.replace(".", "/") + ".lean"
+            and value["parent_effective_source_schema"] == "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7"
+            and value["original_sources_changed"] is False and value["proof_acceptance"] is False,
+            "CompactEnergyFamilies compatibility manifest changed")
+    return value
+
+
+def compact_energy_transform(data, row):
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
+            "wrong CompactEnergyFamilies source preimage")
+    edit = row["replacement"]
+    before, after = edit["before"].encode(), edit["after"].encode()
+    require(edit["count"] == data.count(before) == 2, "unexpected CompactEnergyFamilies indicator count")
+    result = data.replace(before, after)
+    require(blob(result) == row["after_git_blob"] and digest(result) == row["after_sha256"],
+            "wrong CompactEnergyFamilies source postimage")
+    return result
+
+
+def coordinate_family_manifest(name, expected_hash, module, schema, header_count):
+    data = (HERE / name).read_bytes()
+    value = json.loads(data)
+    require(digest(data) == expected_hash and value["schema"] == schema
+            and value["compiler"] == "leanprover/lean4:v4.35.0" and value["mathlib_commit"] == MATHLIB
+            and value["module"] == module and value["path"] == module.replace(".", "/") + ".lean"
+            and value["parent_effective_source_schema"] == "STEP4_FAMILY003_EFFECTIVE_SOURCE_V8"
+            and value["declaration_headers_unchanged"] == header_count
+            and value["original_sources_changed"] is False and value["proof_acceptance"] is False
+            and value["canonical_admission"] is False,
+            "Family003 coordinate compatibility manifest changed: " + module)
+    return value
+
+
+def seed_height_manifest():
+    return coordinate_family_manifest(SEED_HEIGHT_MANIFEST, SEED_HEIGHT_SHA256, SEED_HEIGHT,
+                                      "STEP4_SEED_HEIGHT_COMPATIBILITY_V1", 50)
+
+
+def conjugate_cusp_manifest():
+    return coordinate_family_manifest(CONJUGATE_CUSP_MANIFEST, CONJUGATE_CUSP_SHA256, CONJUGATE_CUSP,
+                                      "STEP4_CONJUGATE_CUSP_PROFILES_COMPATIBILITY_V1", 42)
+
+
+def declaration_headers(data):
+    return re.findall(DECLARATION_HEADER, data.decode(), re.M | re.S)
+
+
+def coordinate_family_transform(data, row):
+    module = row["module"]
+    require(module in COORDINATE_EDITS, "unreviewed Family003 coordinate module")
+    require(blob(data) == row["before_git_blob"] and digest(data) == row["before_sha256"],
+            "wrong coordinate source preimage: " + module)
+    require(row["replacements"] == [{"before": before, "after": after, "count": 1}
+                                    for before, after in COORDINATE_EDITS[module]],
+            "coordinate edit scope differs: " + module)
+    headers = declaration_headers(data)
+    require(len(headers) == row["declaration_headers_unchanged"]
+            and digest(record_bytes(headers)) == row["declaration_headers_sha256"],
+            "coordinate declaration headers differ: " + module)
+    result = data
+    for edit in row["replacements"]:
+        before, after = edit["before"].encode(), edit["after"].encode()
+        require(result.count(before) == 1, "unexpected coordinate application count: " + module)
+        result = result.replace(before, after)
+    require(declaration_headers(result) == headers, "coordinate declaration headers changed: " + module)
+    require(blob(result) == row["after_git_blob"] and digest(result) == row["after_sha256"],
+            "wrong coordinate source postimage: " + module)
+    return result
+
+
 def singleton_transform(data, row, element):
     # Lean's singleton syntax expands to this same application. Avoid the
     # competing set-builder parse without changing the element or the proof.
@@ -224,7 +322,7 @@ def record_bytes(record):
 
 
 def external_receipt(record, source_identity):
-    """Reconstruct all seven edited modules independently of supplied results."""
+    """Reconstruct all ten edited modules independently of supplied results."""
     row = frequency_manifest()
     require(digest(record_bytes(record)) == row["original_upstream_receipt_sha256"]
             and record["revision"] == row["original_revision"] and record["tree"] == row["original_tree"]
@@ -268,19 +366,46 @@ def external_receipt(record, source_identity):
     require(sources[CUSP_HEIGHT] == cusp["before_sha256"], "CuspHeight source differs")
     sources[CUSP_HEIGHT] = cusp["after_sha256"]
     require(digest(record_bytes(sources)) == cusp["effective_inventory_sha256"],
+            "Family003 CuspHeight inventory differs")
+    energy = compact_energy_manifest()
+    require(digest(record_bytes(sources)) == energy["parent_effective_inventory_sha256"]
+            and record["revision"] == energy["original_revision"]
+            and record["tree"] == energy["original_tree"], "CompactEnergyFamilies parent inventory differs")
+    require(sources[COMPACT_ENERGY] == energy["before_sha256"], "CompactEnergyFamilies source differs")
+    sources[COMPACT_ENERGY] = energy["after_sha256"]
+    require(digest(record_bytes(sources)) == energy["effective_inventory_sha256"],
             "Family003 effective inventory differs")
-    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7",
+    # Both remaining coordinate modules are one V9 transition from the same
+    # authenticated V8 inventory. No intermediate receipt implies acceptance.
+    parent_inventory = digest(record_bytes(sources))
+    coordinates = (seed_height_manifest(), conjugate_cusp_manifest())
+    for coordinate in coordinates:
+        module = coordinate["module"]
+        require(parent_inventory == coordinate["parent_effective_inventory_sha256"]
+                and record["revision"] == coordinate["original_revision"]
+                and record["tree"] == coordinate["original_tree"],
+                "Family003 coordinate parent inventory differs: " + module)
+        require(sources[module] == coordinate["before_sha256"], "coordinate source differs: " + module)
+        sources[module] = coordinate["after_sha256"]
+    require(all(digest(record_bytes(sources)) == coordinate["effective_inventory_sha256"]
+                for coordinate in coordinates), "Family003 coordinate effective inventory differs")
+    return {**source_identity, "schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V9",
             "status": "APPLIED_SOURCE_ONLY", "manifest_sha256": MANIFEST_SHA256,
             "frequency_manifest_sha256": FREQUENCY_SHA256, "global_encoding_manifest_sha256": GLOBAL_ENCODING_SHA256,
             "row_caps_manifest_sha256": ROW_CAPS_SHA256,
             "smooth_tests_manifest_sha256": SMOOTH_TESTS_SHA256,
             "cusp_height_manifest_sha256": CUSP_HEIGHT_SHA256,
+            "compact_energy_manifest_sha256": COMPACT_ENERGY_SHA256,
+            "seed_height_manifest_sha256": SEED_HEIGHT_SHA256,
+            "conjugate_cusp_manifest_sha256": CONJUGATE_CUSP_SHA256,
+            "parent_effective_source_schema": "STEP4_FAMILY003_EFFECTIVE_SOURCE_V8",
+            "parent_effective_inventory_sha256": parent_inventory,
             "oai_revision": row["original_revision"],
             "original_upstream_receipt_sha256": row["original_upstream_receipt_sha256"],
             "original_config_sha256": row["original_config_sha256"],
             "effective_config_sha256": row["effective_config_sha256"],
             "original_revision": REVISION, "original_patched_tree": BEFORE_TREE, "effective_tree": AFTER_TREE,
-            "effective_source_sha256": sources, "source_change_count": 7, "restrict_only_tree": RESTRICT_TREE,
+            "effective_source_sha256": sources, "source_change_count": 10, "restrict_only_tree": RESTRICT_TREE,
             "proof_acceptance": False, "canonical_admission": False}
 
 
@@ -311,6 +436,10 @@ def stage_oai(root, destination, record, overlays):
             row, element = overlays[module]
             if module == CUSP_HEIGHT:
                 data = cusp_height_transform(data, row)
+            elif module == COMPACT_ENERGY:
+                data = compact_energy_transform(data, row)
+            elif module in COORDINATE_EDITS:
+                data = coordinate_family_transform(data, row)
             else:
                 data = coordinate_transform(data, row) if module == ROW_CAPS else singleton_transform(data, row, element)
         target.write_bytes(data)
@@ -338,7 +467,8 @@ def prepare(stage, out, config, libraries, record, source_identity):
     frequency = frequency_manifest()
     global_encoding = global_encoding_manifest()
     for name in (FREQUENCY_MANIFEST, GLOBAL_ENCODING_MANIFEST, ROW_CAPS_MANIFEST,
-                 SMOOTH_TESTS_MANIFEST, CUSP_HEIGHT_MANIFEST):
+                 SMOOTH_TESTS_MANIFEST, CUSP_HEIGHT_MANIFEST, COMPACT_ENERGY_MANIFEST,
+                 SEED_HEIGHT_MANIFEST, CONJUGATE_CUSP_MANIFEST):
         require(git(REPO, "show", "HEAD:" + (HERE / name).relative_to(REPO).as_posix()) ==
                 (HERE / name).read_bytes(), "OAI compatibility manifest not sealed: " + name)
     result = external_receipt(record, source_identity)
@@ -375,6 +505,9 @@ def prepare(stage, out, config, libraries, record, source_identity):
         ROW_CAPS: (row_caps_manifest(), None),
         SMOOTH_TESTS: (smooth_tests_manifest(), smooth_tests_manifest()["element"]),
         CUSP_HEIGHT: (cusp_height_manifest(), None),
+        COMPACT_ENERGY: (compact_energy_manifest(), None),
+        SEED_HEIGHT: (seed_height_manifest(), None),
+        CONJUGATE_CUSP: (conjugate_cusp_manifest(), None),
     })
     new_config.write_bytes(external_configuration(config, stage, effective, frequency))
     with (out / "family003-original.toml").open("xb") as stream:
@@ -387,7 +520,9 @@ def prepare(stage, out, config, libraries, record, source_identity):
     # Check every transported OAI leaf first, with precisely the final config.
     from s3_execution import run
     for name, module in (("frequency-blocks", FREQUENCY), ("global-encoding", GLOBAL_ENCODING),
-                         ("row-caps", ROW_CAPS), ("smooth-tests", SMOOTH_TESTS), ("cusp-height", CUSP_HEIGHT)):
+                         ("row-caps", ROW_CAPS), ("smooth-tests", SMOOTH_TESTS), ("cusp-height", CUSP_HEIGHT),
+                         ("compact-energy-families", COMPACT_ENERGY), ("seed-height", SEED_HEIGHT),
+                         ("conjugate-cusp-profiles", CONJUGATE_CUSP)):
         run(stage, out, "openai-" + name, ["lake", "--file", new_config.name, "--fail-fast",
                                           "build", "+" + module + ":olean"])
     return new_config
