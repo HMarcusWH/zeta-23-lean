@@ -313,13 +313,13 @@ class RellichCompatibilityControls(unittest.TestCase):
         self.assertEqual(upstream, before)
         self.assertFalse(receipt["proof_acceptance"])
         self.assertFalse(receipt["canonical_admission"])
-        self.assertEqual(receipt["source_change_count"], 6)
-        self.assertEqual(receipt["schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V6")
+        self.assertEqual(receipt["source_change_count"], 7)
+        self.assertEqual(receipt["schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V7")
         sources = receipt["effective_source_sha256"]
         self.assertEqual(len(sources), 2943)
         self.assertEqual({m for m, sha in sources.items() if upstream["source_sha256"][m] != sha},
                          {port.MODULE, port.SMOOTHING, port.FREQUENCY, port.GLOBAL_ENCODING,
-                          port.ROW_CAPS, port.SMOOTH_TESTS})
+                          port.ROW_CAPS, port.SMOOTH_TESTS, port.CUSP_HEIGHT})
         self.assertEqual(sources[port.FREQUENCY], row["after_sha256"])
         global_encoding = port.global_encoding_manifest()
         self.assertEqual(sources[port.GLOBAL_ENCODING], global_encoding["after_sha256"])
@@ -327,7 +327,12 @@ class RellichCompatibilityControls(unittest.TestCase):
         smooth = port.smooth_tests_manifest()
         self.assertEqual(sources[port.SMOOTH_TESTS], smooth["after_sha256"])
         self.assertEqual(receipt["smooth_tests_manifest_sha256"], port.SMOOTH_TESTS_SHA256)
-        parent_sources = dict(sources, **{port.SMOOTH_TESTS: smooth["before_sha256"]})
+        cusp = port.cusp_height_manifest()
+        self.assertEqual(sources[port.CUSP_HEIGHT], cusp["after_sha256"])
+        self.assertEqual(receipt["cusp_height_manifest_sha256"], port.CUSP_HEIGHT_SHA256)
+        parent_sources = dict(sources, **{port.CUSP_HEIGHT: cusp["before_sha256"]})
+        self.assertEqual(port.digest(port.record_bytes(parent_sources)), smooth["effective_inventory_sha256"])
+        parent_sources[port.SMOOTH_TESTS] = smooth["before_sha256"]
         self.assertEqual(port.digest(port.record_bytes(parent_sources)),
                          port.row_caps_manifest()["effective_inventory_sha256"])
         for field in ("module", "revision", "lakefile_sha256", "source_modules", "source_sha256"):
@@ -395,6 +400,33 @@ class RellichCompatibilityControls(unittest.TestCase):
             (effective / row["path"]).write_bytes(before)
             with self.assertRaisesRegex(ValueError, "effective OAI sources changed"):
                 port.verify_oai(effective, expected)
+
+    def test_cusp_height_coordinate_transform_and_staging(self):
+        port = self.port
+        row = port.cusp_height_manifest()
+        before = row["replacement"]["before"].encode()
+        after = row["replacement"]["after"].encode()
+        sample = dict(row, before_git_blob=port.blob(before), before_sha256=port.digest(before),
+                      after_git_blob=port.blob(after), after_sha256=port.digest(after))
+        with self.assertRaisesRegex(ValueError, "preimage"):
+            port.cusp_height_transform(before, row)  # A fragment is not the authenticated file.
+        self.assertEqual(port.cusp_height_transform(before, sample), after)
+        for value in (after, before + b"\n"):
+            with self.assertRaisesRegex(ValueError, "preimage"):
+                port.cusp_height_transform(value, sample)
+        with self.assertRaisesRegex(ValueError, "coordinate count"):
+            port.cusp_height_transform(before, dict(sample, replacement={**row["replacement"], "count": 2}))
+        with self.assertRaisesRegex(ValueError, "postimage"):
+            port.cusp_height_transform(before, dict(sample, after_sha256="0" * 64))
+        with tempfile.TemporaryDirectory() as work:
+            original, effective = Path(work).resolve() / "source", Path(work).resolve() / "overlay"
+            source = original / row["path"]
+            source.parent.mkdir(parents=True)
+            source.write_bytes(before)
+            port.stage_oai(original, effective, {"source_sha256": {port.CUSP_HEIGHT: port.digest(before)}},
+                           {port.CUSP_HEIGHT: (sample, None)})
+            port.verify_oai(original, {port.CUSP_HEIGHT: port.digest(before)})
+            port.verify_oai(effective, {port.CUSP_HEIGHT: port.digest(after)})
 
     def test_oai_and_rellich_lake_mappings_use_only_the_reviewed_paths(self):
         from unittest.mock import patch

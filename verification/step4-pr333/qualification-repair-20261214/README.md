@@ -26,6 +26,7 @@ The original mathematical hypotheses and scientific holds remain in force.
 | S3 forms | Explicit bottom-submodule instance differs from the orthogonal-complement instance | Infer the consistent instance while retaining the theorem statement |
 | S3 execution | An optimization changed the driver authenticated by the supplemental checker | Restore the frozen driver; route current execution to a separate successor |
 | Family 003 | A product singleton in the pinned external `SmoothTests` source fails to parse | Exact before/after compatibility overlay; all 37 declaration headers preserved |
+| Family 003 follow-up | `CuspHeight` coordinate projection infers a natural-number index instead of `Fin 3` | One explicit constant-family annotation in an additional authenticated overlay; all 71 declaration headers preserved |
 | Prime error chain | `≤s.re` is parsed as graph notation | Whitespace-only repair at four occurrences |
 | M25 | Pinned Mathlib lacks the referenced multiplication/division rewrite | Use the available reverse division identity |
 | M48 and common-prefix | Dependent rewriting and normalization failures | Expose the intended dependent representation and transport equalities together |
@@ -70,6 +71,12 @@ the same boundary selector. A small two-root test calls the complete report
 producer with its real dependency views; it reproduces the former failure and
 checks deterministic output, explicit-import authority and `RH_OPEN`.
 This regression check does not replace full canonical regeneration.
+
+Paper run `49184701618`, Family 003 job `151305508100`, progressed past
+`SmoothTests` and exposed the `CuspHeight` coordinate failure. Effective-source
+receipt V7 adds this seventh changed dependency module after the exact V6
+inventory. All six existing compatibility manifests remain byte-identical;
+the new manifest binds the original and repaired complete source bytes.
 
 ## Source authentication
 
