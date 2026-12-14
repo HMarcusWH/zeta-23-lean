@@ -159,14 +159,18 @@ jobs:
   native:
     if: inputs.lane == 'native'
     # These jobs are isolated; stable paths preserve raw object reproducibility.
+    # Mandatory support is split into eight exact six-root scopes so the fresh
+    # dependency build and independent replay fit separate hosted job budgets.
+    # Each scope still has both rebuilds; mandatory-comparison requires all 48.
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
         repeat: [a, b]
+        scope: ${{ fromJSON(inputs.scope == 'mandatory' && '["mandatory-part-0","mandatory-part-1","mandatory-part-2","mandatory-part-3","mandatory-part-4","mandatory-part-5","mandatory-part-6","mandatory-part-7"]' || format('["{0}"]', inputs.scope)) }}
     env:
-      NATIVE_SCOPE: ${{ inputs.scope }}
+      NATIVE_SCOPE: ${{ matrix.scope }}
       REPEAT: ${{ matrix.repeat }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -203,7 +207,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: integrated-native-${{ inputs.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: integrated-native-${{ matrix.scope }}-${{ matrix.repeat }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/proof
             ${{ runner.temp }}/runtime-evidence
@@ -211,6 +215,41 @@ jobs:
 
   native-comparison:
     needs: native
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: ${{ fromJSON(inputs.scope == 'mandatory' && '["mandatory-part-0","mandatory-part-1","mandatory-part-2","mandatory-part-3","mandatory-part-4","mandatory-part-5","mandatory-part-6","mandatory-part-7"]' || format('["{0}"]', inputs.scope)) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: integrated-native-${{ matrix.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/repeat-a
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: integrated-native-${{ matrix.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/repeat-b
+      - name: Require both complete source-bound formal support receipts
+        run: python3 -B verification/step4-pr333/integration-20261209/native/qualify.py verify --repo . --out "$RUNNER_TEMP/repeat-a/proof" --second "$RUNNER_TEMP/repeat-b/proof" --stage "$RUNNER_TEMP/native-full-gate.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ inputs.scope == 'mandatory' && 'integrated-native-partition' || 'integrated-native-full' }}-${{ matrix.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-full-gate.json
+          if-no-files-found: warn
+
+  mandatory-comparison:
+    if: inputs.lane == 'native' && inputs.scope == 'mandatory'
+    needs: native-comparison
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
@@ -224,17 +263,17 @@ jobs:
           python-version: '3.13'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: integrated-native-${{ inputs.scope }}-a-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/repeat-a
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: integrated-native-${{ inputs.scope }}-b-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/repeat-b
-      - name: Require both complete source-bound formal support receipts
-        run: python3 -B verification/step4-pr333/integration-20261209/native/qualify.py verify --repo . --out "$RUNNER_TEMP/repeat-a/proof" --second "$RUNNER_TEMP/repeat-b/proof" --stage "$RUNNER_TEMP/native-full-gate.json"
+          pattern: integrated-native-partition-mandatory-part-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mandatory-partitions
+      - name: Require all 48 original roots and 46 units across both complete repeats
+        run: |
+          python3 -B verification/step4-pr333/integration-20261209/native/aggregate_mandatory.py \
+            --repo . --root "$RUNNER_TEMP/mandatory-partitions" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --out "$RUNNER_TEMP/native-full-gate.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: integrated-native-full-${{ inputs.scope }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: integrated-native-full-mandatory-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/native-full-gate.json
           if-no-files-found: warn

@@ -37,7 +37,7 @@ theorem s3_exists_comparison_forms_of_row_pos {P : Parameters} {D : Data P}
   let A : Tables j →ₗ[ℂ] D.goodForms (D.spaceW j) :=
     LinearMap.adjoint (𝕜 := ℂ) (E := D.goodForms (D.spaceW j))
       (F := (D.auxPair (1 : D.Twist) j).FormV) (D.goodLift (1 : D.Twist) j) ∘ₗ comparisonForm j 1
-  have hOrthogonal : A.rangeᗮ = (⊥ : Submodule ℂ (D.goodForms (D.spaceW j))) := by
+  have hOrthogonal : A.rangeᗮ = ⊥ := by
     apply bot_unique
     intro F m
     apply Submodule.mem_bot.mpr

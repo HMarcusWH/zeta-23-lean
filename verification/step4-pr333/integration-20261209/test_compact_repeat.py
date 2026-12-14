@@ -104,7 +104,9 @@ class CompactRepeatControls(unittest.TestCase):
                       "closure": closure, "alternate": alternate or "PASS_RETAINED_EXPORTS_AND_ACTUAL_KERNEL_LOGS",
                       "proof_acceptance": False}
         return {"schema": gate.SCHEMA + "_CAPTURE", "head": "a" * 40, "tree": "b" * 40, "scope": "s34",
-                "normalized": normalized, "execution": {"hostname": "host", "stage": stage}}
+                "normalized": normalized, "execution": {
+                    "host_schema": "PR333_EXECUTION_HOST_V1", "hostname": "host", "stage": stage,
+                    "kernel_boot_id": "11111111-1111-4111-8111-111111111111"}}
 
     def test_complete_project_repeat_still_not_full_dependency_qualification(self):
         result = gate.compare_records(self.record(), self.record("/private/b"))
@@ -171,6 +173,30 @@ class CompactRepeatControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same execution"):
             gate.compare_records(self.record(), self.record())
 
+    def test_equal_logical_paths_on_distinct_kernel_boots_are_independent(self):
+        a, b = self.record(), self.record()
+        b["execution"]["kernel_boot_id"] = "22222222-2222-4222-8222-222222222222"
+        result = gate.compare_records(a, b)
+        self.assertEqual(result["fresh_project_repeat"], "PASS_ACTUAL_RETAINED_OBJECTS_AND_REPARSED_EVIDENCE")
+        self.assertFalse(result["full_qualification"])
+
+    def test_different_job_labels_do_not_create_independence(self):
+        a, b = self.record(), self.record()
+        a["execution"]["run_id"], b["execution"]["run_id"] = "1", "2"
+        a["execution"]["repeat"], b["execution"]["repeat"] = "a", "b"
+        with self.assertRaisesRegex(ValueError, "same execution"):
+            gate.compare_records(a, b)
+
+    def test_old_capture_cannot_be_relabelled_as_new_execution_evidence(self):
+        a, b = self.record(), self.record("/private/b")
+        b["schema"] = "PR333_COMPACT_PROJECT_REPEAT_V1_CAPTURE"
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            gate.compare_records(a, b)
+        b["schema"] = a["schema"]
+        del b["execution"]["kernel_boot_id"]
+        with self.assertRaisesRegex(ValueError, "kernel boot ID"):
+            gate.compare_records(a, b)
+
     def test_unknown_schema_rejected(self):
         a, b = self.record(), self.record("/private/b")
         b["schema"] = "FUTURE_GREEN_WRAPPER"
@@ -182,6 +208,17 @@ class CompactRepeatControls(unittest.TestCase):
         for rows in (["a"], ["a", "a"], ["a", "c"]):
             with self.assertRaises(ValueError):
                 gate.exact_population(rows, ["a", "b"], "roots")
+
+    def test_module_inventory_counts_mapping_keys_not_metadata_as_counts(self):
+        objects = {"A": {"sha256": "a" * 64, "archive": "A.olean"},
+                   "B": {"sha256": "b" * 64, "archive": "B.olean"}}
+        gate.exact_population(objects, ["A", "B"], "analytic object modules")
+        gate.exact_population({k: v["sha256"] for k, v in objects.items()}, ["A", "B"],
+                              "selected-index object modules")
+        for bad in ({"A": objects["A"]}, {**objects, "C": objects["A"]},
+                    {"A": objects["A"], "C": objects["B"]}):
+            with self.assertRaisesRegex(ValueError, "object modules"):
+                gate.exact_population(bad, ["A", "B"], "analytic object modules")
 
     def test_fabricated_pass_without_actual_axiom_reports_rejected(self):
         with self.assertRaisesRegex(ValueError, "axiom roots"):

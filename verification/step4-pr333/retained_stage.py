@@ -20,7 +20,7 @@ import time
 from closure_successor import sha256
 from m36_policy import require
 from replay_successor import direct_elaboration_profile, tracked_inventory
-from s3_direct import identity, run, save, timing
+from s3_execution import identity, run, save, timing
 
 ROOT = "Zeta23Arithmetic.New.Endgame.LongForms"
 COMMAND = ["lake", "build", "+" + ROOT + ":olean"]

@@ -1,0 +1,121 @@
+{
+  "schema": "PR333_QUALIFICATION_BASELINE_AUDIT_V1",
+  "head": "d50f2d2131e7ea8579773dffb3b2b1ada46a4101",
+  "tree": "dcc6826a53ded515ac119e8e3b0c81c348c8fb75",
+  "successor_research_head": "22f55b2e145b5b2c665d023a842163ef700ed67e",
+  "tracked_path_count": 8851,
+  "workflow_runs": 43,
+  "workflow_conclusions": {
+    "success": 30,
+    "failure": 10,
+    "skipped": 3
+  },
+  "failed_jobs_in_failed_workflows": 67,
+  "cancelled_jobs_in_failed_workflows": 2,
+  "failing_workflows": [
+    {
+      "name": "Step 4 canonical product review",
+      "id": 48912948251,
+      "rows": 3,
+      "counts": {
+        "failure": 1,
+        "skipped": 2
+      }
+    },
+    {
+      "name": "PR300 portable runtime V2 candidate - nonaccepting",
+      "id": 48912948098,
+      "rows": 8,
+      "counts": {
+        "failure": 3,
+        "success": 2,
+        "skipped": 3
+      }
+    },
+    {
+      "name": "Step 4 direct S3 family and terminal",
+      "id": 48912948187,
+      "rows": 1,
+      "counts": {
+        "failure": 1
+      }
+    },
+    {
+      "name": "Step 4 paper proofs",
+      "id": 48912948133,
+      "rows": 12,
+      "total": 12,
+      "counts": {
+        "failure": 8,
+        "success": 4
+      }
+    },
+    {
+      "name": "OPICA Round4 governed deduction and independent source gates",
+      "id": 48912948110,
+      "rows": 16,
+      "counts": {
+        "success": 10,
+        "failure": 5,
+        "skipped": 1
+      }
+    },
+    {
+      "name": "Step 4 shared family, coverage and prime populations",
+      "id": 48912948096,
+      "rows": 6,
+      "counts": {
+        "success": 3,
+        "failure": 3
+      }
+    },
+    {
+      "name": "RHRC research and Lean checks",
+      "id": 48912948136,
+      "rows": 4,
+      "counts": {
+        "success": 3,
+        "failure": 1
+      }
+    },
+    {
+      "name": "Step 4 Round 2 composition and supplemental checks",
+      "id": 48912948131,
+      "rows": 4,
+      "total": 4,
+      "counts": {
+        "failure": 1,
+        "skipped": 3
+      }
+    },
+    {
+      "name": "Step 4 integrated research qualification",
+      "id": 48912948193,
+      "rows": 122,
+      "counts": {
+        "success": 25,
+        "failure": 35,
+        "cancelled": 2,
+        "skipped": 60
+      },
+      "total": 122
+    },
+    {
+      "name": "Step4 successor - contract replay",
+      "id": 48912948169,
+      "rows": 100,
+      "total": 100,
+      "counts": {
+        "success": 91,
+        "failure": 9
+      }
+    }
+  ],
+  "selected_index_failure_reason": "UNDETERMINED_LOGS_UNAVAILABLE",
+  "science": {
+    "RH": "OPEN",
+    "C1": "OPEN",
+    "Step4": "OPEN"
+  },
+  "proof_acceptance": false
+}

@@ -313,15 +313,23 @@ class RellichCompatibilityControls(unittest.TestCase):
         self.assertEqual(upstream, before)
         self.assertFalse(receipt["proof_acceptance"])
         self.assertFalse(receipt["canonical_admission"])
-        self.assertEqual(receipt["source_change_count"], 5)
+        self.assertEqual(receipt["source_change_count"], 6)
+        self.assertEqual(receipt["schema"], "STEP4_FAMILY003_EFFECTIVE_SOURCE_V6")
         sources = receipt["effective_source_sha256"]
         self.assertEqual(len(sources), 2943)
         self.assertEqual({m for m, sha in sources.items() if upstream["source_sha256"][m] != sha},
-                         {port.MODULE, port.SMOOTHING, port.FREQUENCY, port.GLOBAL_ENCODING, port.ROW_CAPS})
+                         {port.MODULE, port.SMOOTHING, port.FREQUENCY, port.GLOBAL_ENCODING,
+                          port.ROW_CAPS, port.SMOOTH_TESTS})
         self.assertEqual(sources[port.FREQUENCY], row["after_sha256"])
         global_encoding = port.global_encoding_manifest()
         self.assertEqual(sources[port.GLOBAL_ENCODING], global_encoding["after_sha256"])
         self.assertEqual(receipt["global_encoding_manifest_sha256"], port.GLOBAL_ENCODING_SHA256)
+        smooth = port.smooth_tests_manifest()
+        self.assertEqual(sources[port.SMOOTH_TESTS], smooth["after_sha256"])
+        self.assertEqual(receipt["smooth_tests_manifest_sha256"], port.SMOOTH_TESTS_SHA256)
+        parent_sources = dict(sources, **{port.SMOOTH_TESTS: smooth["before_sha256"]})
+        self.assertEqual(port.digest(port.record_bytes(parent_sources)),
+                         port.row_caps_manifest()["effective_inventory_sha256"])
         for field in ("module", "revision", "lakefile_sha256", "source_modules", "source_sha256"):
             bad = copy.deepcopy(upstream)
             if field == "source_modules":
@@ -356,7 +364,9 @@ class RellichCompatibilityControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp).resolve()
             original, effective = base / "source", base / "overlay"
-            for row, field in ((port.frequency_manifest(), "product"), (port.global_encoding_manifest(), "element")):
+            for row, field in ((port.frequency_manifest(), "product"),
+                               (port.global_encoding_manifest(), "element"),
+                               (port.smooth_tests_manifest(), "element")):
                 module, element = row["module"], row[field]
                 before = ("Ideal.span {" + element + "}").encode()
                 after = ("Ideal.span (Singleton.singleton (" + element + ") : Set O)").encode()

@@ -36,4 +36,4 @@ case "$epoch" in
     exit 2
     ;;
 esac
-python3 "$repo/verification/step4-pr333/replay_successor.py" "$epoch" "$stage" "$out" prepare
+python3 "$repo/verification/step4-pr333/replay_execution.py" "$epoch" "$stage" "$out" prepare

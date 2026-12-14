@@ -14,7 +14,7 @@ from closure_successor import AXIOMS, sha256
 from m36_policy import require
 from qualify_shared import COMPILER, FREEZE, GROUPS, MATHLIB, fixture, roots, source, verify_inputs
 from replay_successor import tracked_inventory
-from s3_direct import REPO, git, run, save, timing
+from s3_execution import REPO, git, run, save, timing
 
 
 # leanexport needs the same built-in constants as the direct S3 comparator.
