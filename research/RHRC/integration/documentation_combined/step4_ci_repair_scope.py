@@ -13,7 +13,7 @@ BASE_TREE = "a78fe6e1510760dbd7b71772c446ec47ca0203b1"
 PUBLICATION_BASE = "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee"
 # The first commit contains the exact reviewed changes including this template.
 # Its single-child seal substitutes only the commit ID below.
-AUTHORED = "0000000000000000000000000000000000000000"
+AUTHORED = "a97acb8eeca77d7ce1bd5d5fd402b39abdcaf0ec"
 SCHEMA = "RHRC_STEP4_NATIVE_CI_REPAIR_V1"
 SELF = PREFIX + "step4_ci_repair_scope.py"
 ADDED = frozenset({
