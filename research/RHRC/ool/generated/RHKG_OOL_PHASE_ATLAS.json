@@ -58,14 +58,14 @@
     "right_claim_id": "EZ_GLOBAL_BOTTOM_ARITHMETIC_RESIDUAL"
   },
   "input_snapshot": {
-    "ffbbp_assurance_sha256": "5ce79e80d23724733327cdd7569cd46cf334856e2d246f73ca3666fd5cb6c448",
+    "ffbbp_assurance_sha256": "65daa00115fda90ab6d269827558f7966f829424e27845343e09a50485226f22",
     "ffbbp_selected_reduction": "MODULE_VISIBILITY_SNAPSHOT",
     "ffbbp_source_only_module_cohort_count": 436,
     "ool_reference_sha256": "29661d7205b5044fc6fda4c9e733095a2196ba3ce682ed21bef4824616db9bca",
     "projection_frontiers_sha256": "9a05c8b8192f8d6ce8405b657d1f539b7116a48fb6466556c1a4a83342cf89ee",
     "registered_dependency_sha256": "0d40e4a8343f60b5260fe5a5a3c65f88dda51665d14b271d0fb23fd13328bc41",
     "source_only_candidate_count": 1744,
-    "source_only_candidate_sha256": "8181f43bed4fd1189a49153b6146c9d7a6cc57f2ff2525a41ca944868027a7c2",
+    "source_only_candidate_sha256": "5b0a2bf9f57522eab713df4b1cbd0847e35d2a4da7fc7b09e269becda5da28b1",
     "source_only_dependency_sha256": "af2a714ff0b73df528970f542bfd82394789b92fe663dd583fe6b8d4e272f1ef"
   },
   "interface_families": {
