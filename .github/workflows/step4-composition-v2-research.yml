@@ -190,7 +190,8 @@ jobs:
           if-no-files-found: warn
 
   aggregate:
-    if: ${{ always() }}
+    if: >-
+      always() && (github.repository == 'HMarcusWH/zeta-23-lean' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && ((github.event.pull_request.number == 340 && github.event.pull_request.head.ref == 'research/step4-local-paths-20261212' && github.event.pull_request.base.ref == 'research/step4-closure-routes-20261201') || (github.event.pull_request.number == 333 && github.event.pull_request.head.ref == 'research/step4-closure-routes-20261201' && github.event.pull_request.base.ref == 'main'))) || (github.event_name == 'push' && github.ref == 'refs/heads/ops/step4-composition-v2-qualification')))
     needs: [source, stock, alternate, research]
     runs-on: ubuntu-22.04
     timeout-minutes: 30

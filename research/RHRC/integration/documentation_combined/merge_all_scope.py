@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    ci_repair_base = "c69804f399839dec6ea972bca4a7b0cab49d9092"
+    if head != ci_repair_base and composition_ancestor(ci_repair_base):
+        from . import step4_ci_repair_scope
+        return step4_ci_repair_scope.inspect(repo, head)
+    require(combined.PREFIX + "step4_ci_repair_scope.py" not in tree(repo, head),
+            "Unreviewed native CI repair source marker")
+
     native_continuation_base = "96555f1f47974e1844dbc74b44d289c1f386f297"
     if head != native_continuation_base and composition_ancestor(native_continuation_base):
         from . import step4_native_continuation_scope

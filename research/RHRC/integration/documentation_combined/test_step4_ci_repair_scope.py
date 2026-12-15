@@ -1,0 +1,74 @@
+"""Negative controls for the native CI repair and generated publication."""
+
+import unittest
+from . import step4_ci_repair_scope as scope
+
+
+class RepairControls(unittest.TestCase):
+    def setUp(self):
+        self.old = scope.row(b"old")
+        self.new = scope.row(b"new")
+        self.proof = "Zeta23/Proof.lean"
+        self.shard = next(iter(scope.integrated.REGISTERED_SHARDS))
+        self.active = {"generated", self.shard}
+        self.base = dict.fromkeys(scope.EDITED | self.active | {self.proof}, self.old)
+        self.authored = {**self.base, **dict.fromkeys(scope.ADDED | scope.EDITED, self.new)}
+        self.sealed = {**self.authored, scope.SELF: scope.row(b"sealed")}
+        self.generated = {**self.sealed, "generated": self.new}
+
+    def test_exact_review_inventory_and_ancestry(self):
+        scope.check_authored([scope.BASE], self.base, self.authored)
+        for parents in ([], [scope.PUBLICATION_BASE], [scope.BASE, "second"]):
+            with self.assertRaises(ValueError):
+                scope.check_authored(parents, self.base, self.authored)
+        for bad in ({**self.authored, self.proof: self.new}, {**self.authored, "extra": self.new},
+                    {**self.authored, scope.SELF: ("100755", *self.new[1:])},
+                    {**self.authored, scope.prior.DISPATCHER: self.old},
+                    {p: r for p, r in self.authored.items() if p != self.proof},
+                    {p: r for p, r in self.authored.items() if p != scope.SELF}):
+            with self.assertRaises(ValueError):
+                scope.check_authored([scope.BASE], self.base, bad)
+
+    def test_seal_substitutes_exactly_one_pin(self):
+        template = b'AUTHORED = "' + b'0' * 40 + b'"'
+        self.assertEqual(scope.seal(template, "a" * 40), template.replace(b"0", b"a"))
+        for raw, pin in ((template * 2, "a" * 40), (b"", "a" * 40),
+                         (template, "0" * 40), (template, "a" * 39), (template, "g" * 40)):
+            with self.assertRaises(ValueError):
+                scope.seal(raw, pin)
+
+    def test_generated_and_publication_boundaries(self):
+        def check(kind, before, after):
+            scope.check_transition(kind, before, after, self.sealed[scope.SELF], self.active)
+        check("seal", self.authored, self.sealed)
+        check("generated", self.sealed, self.generated)
+        check("publication", self.generated, self.generated)
+        with self.assertRaises(ValueError):
+            check("seal", self.authored, self.generated)
+        with self.assertRaises(ValueError):
+            check("publication", self.generated, self.sealed)
+        for bad in (self.sealed, {**self.generated, self.proof: self.new},
+                    {**self.generated, self.shard: self.new}, {**self.generated, "extra": self.new},
+                    {**self.generated, "generated": ("100755", *self.new[1:])},
+                    {p: r for p, r in self.generated.items() if p != "generated"}):
+            with self.assertRaises(ValueError):
+                check("generated", self.sealed, bad)
+
+    def test_publication_order_and_exact_parents(self):
+        seal = ["seal", "authored"]
+        child = ["generated", "seal"]
+        merge = ["merge", scope.PUBLICATION_BASE, "generated"]
+        full = [seal, child, merge]
+        for n in (1, 2, 3):
+            self.assertEqual([x["kind"] for x in scope.commit_sequence(
+                "authored", full[n-1][0], full[:n])], ["seal", "generated", "publication"][:n])
+        for bad in ([], [child], [seal, ["merge", scope.PUBLICATION_BASE, "seal"]],
+                    [seal, child, ["merge", scope.prior.BASE, "generated"]],
+                    [seal, child, ["merge", scope.PUBLICATION_BASE, "seal"]],
+                    [seal, child, ["merge", "generated", scope.PUBLICATION_BASE]],
+                    [seal, child, ["again", "generated"]], [*full, ["again", "merge"]],
+                    [*full, ["again", scope.PUBLICATION_BASE, "merge"]]):
+            with self.assertRaises(ValueError):
+                scope.commit_sequence("authored", bad[-1][0] if bad else "authored", bad)
+        with self.assertRaises(ValueError):
+            scope.commit_sequence("authored", "other", full)
