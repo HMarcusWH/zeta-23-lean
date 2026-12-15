@@ -72,3 +72,31 @@ class RepairControls(unittest.TestCase):
                 scope.commit_sequence("authored", bad[-1][0] if bad else "authored", bad)
         with self.assertRaises(ValueError):
             scope.commit_sequence("authored", "other", full)
+
+    def test_round4_receipt_successor_is_separate_and_exact(self):
+        from . import step4_opica_receipt_scope as receipt
+        before = dict.fromkeys(receipt.EDITED | {scope.SELF, self.shard, self.proof, "generated"}, self.old)
+        authored = {**before, **dict.fromkeys(receipt.EDITED | {receipt.SELF}, self.new)}
+        receipt.check_authored([receipt.BASE], before, authored)
+        for parents in ([], [scope.BASE], [scope.AUTHORED], [receipt.BASE, "second"]):
+            with self.assertRaises(ValueError):
+                receipt.check_authored(parents, before, authored)
+        for bad in ({**authored, path: self.new} for path in (scope.SELF, self.shard, self.proof, "extra")):
+            with self.assertRaises(ValueError):
+                receipt.check_authored([receipt.BASE], before, bad)
+        for path in receipt.EDITED | {receipt.SELF}:
+            with self.assertRaises(ValueError):
+                receipt.check_authored([receipt.BASE], before,
+                                       {k: v for k, v in authored.items() if k != path})
+        pin = scope.row(b"sealed")
+        sealed = {**authored, receipt.SELF: pin}
+        generated = {**sealed, "generated": self.new}
+        receipt.check_transition("seal", authored, sealed, pin, self.active)
+        receipt.check_transition("generated", sealed, generated, pin, self.active)
+        receipt.check_transition("publication", generated, generated, pin, self.active)
+        for kind, old, bad in (("seal", authored, {**authored, scope.SELF: pin}),
+                               ("seal", authored, generated), ("generated", sealed, sealed),
+                               ("generated", sealed, {**generated, self.shard: self.new}),
+                               ("publication", generated, {**generated, self.proof: self.new})):
+            with self.assertRaises(ValueError):
+                receipt.check_transition(kind, old, bad, pin, self.active)

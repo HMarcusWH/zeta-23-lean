@@ -1,4 +1,4 @@
-"""Check historical Step 4 job eligibility and the four required results."""
+"""Check historical Step 4 eligibility and Round 4 archive boundaries."""
 
 import ast
 from pathlib import Path
@@ -86,6 +86,78 @@ class HistoricalGuards(unittest.TestCase):
                 for result in ("success", "failure", "skipped", "cancelled"):
                     run = subprocess.run(["bash", "-e", "-c", script], env={**success, key: result})
                     self.assertEqual(run.returncode, 0 if result == "success" else 1, (name, key, result))
+
+
+class ArchivedMathematicsReceipts(unittest.TestCase):
+    """Only the nested mathematics result uses the native evidence codec."""
+
+    def check_rejection(self, raw, expected, *, stale=False, worker=b'{"production":true}', outer=None):
+        import json
+        from hashlib import sha256
+        from tempfile import TemporaryDirectory
+        from research.RHRC.integration.opica_composition import cli
+        from research.RHRC.integration.opica_composition.canonical import ContractError
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            folder = root / ("mathematics-native-independent-" + "a" * 32)
+            (folder / "native").mkdir(parents=True)
+            result = folder / "native/result.json"
+            result.write_bytes(raw)
+            (folder / "worker-config.json").write_bytes(worker)
+            report = {
+                "schema": "OPICA_MATHEMATICAL_SUPPORT_QUALIFICATION_V2",
+                "status": "PASS_MATHEMATICAL_SUPPORT",
+                "gate_sha256": cli.file_hash(cli.REPO / "research/RHRC/integration/opica_round4/math_gate.py"),
+                "worker_config_sha256": sha256(worker).hexdigest(),
+                "native_result_sha256": sha256(raw).hexdigest(),
+                "native_result_binding": {"path": "native/result.json", "module_count": 0,
+                                          "declaration_count": 0, "semantic_mutation_count": 0},
+            }
+            (folder / "result.json").write_bytes(json.dumps(report).encode() if outer is None else outer)
+            manifest, _ = cli.seal_evidence_tree(root)
+            if stale:
+                result.write_bytes(raw + b" ")
+            exp = {"requested_commit": "a" * 40, "requested_tree": "b" * 40}
+            with self.assertRaisesRegex(ContractError, expected):
+                cli._verify_archived_native_receipts(cli.REPO, "MATHEMATICAL_SUPPORT", root, manifest, exp, {})
+
+    def test_large_native_result_reaches_census_without_passing(self):
+        from research.RHRC.integration.opica_composition import canonical as c
+
+        # Deliberately incomplete. Its zero counts bind to the outer receipt but fail the real census.
+        payload = {"schema": "OPICA4_CURRENT_SOURCE_MATH_GATE_V1", "module_count": 0,
+                   "declaration_count": 0, "semantic_mutation_count": 0, "worker": {"production": True},
+                   "status": "PASS", "execution_mode": "PRODUCTION_ISOLATED",
+                   "authority": "CURRENT_SOURCE_ISOLATED_NATIVE_SUPPORT",
+                   "head": "a" * 40, "committed_tree": "b" * 40}
+        large = c.native_evidence_bytes({**payload, "module_records": [0] * c.MAX_NODES})
+        with self.assertRaisesRegex(c.ContractError, "JSON structural budget exceeded"):
+            c.load_bytes(large)
+        census = "Independent complete mathematical census/authority differs"
+        self.check_rejection(large, census)
+        self.check_rejection(c.canonical_bytes(payload) + b" " * c.MAX_BYTES, census)
+        self.check_rejection(large, "Archived native record changed", stale=True)
+
+    def test_ordinary_envelope_and_worker_retain_small_budget(self):
+        from research.RHRC.integration.opica_composition import canonical as c
+
+        large = c.native_evidence_bytes({"items": [0] * c.MAX_NODES})
+        for field in ("outer", "worker"):
+            with self.subTest(field=field):
+                self.check_rejection(b"{}", "JSON structural budget exceeded", **{field: large})
+
+    def test_native_receipt_rejects_malformed_and_wrong_schema(self):
+        for raw, reason in ((b'{"x":0,"x":1}', "duplicate native JSON key"),
+                            (b'{"x":1.5}', "native floats/nonfinite forbidden"),
+                            (b'{"x":NaN}', "native floats/nonfinite forbidden"),
+                            (b"9" * 257, "native integer budget exceeded"),
+                            (b"[" * 65 + b"0" + b"]" * 65, "native evidence structural budget exceeded"),
+                            (b"\xff", "invalid native evidence JSON"),
+                            (b'{"schema":"wrong"}', "Independent mathematical result schema differs"),
+                            (b"[]", "Independent mathematical result schema differs")):
+            with self.subTest(raw=raw):
+                self.check_rejection(raw, reason)
 
 
 if __name__ == "__main__":

@@ -25,6 +25,12 @@
   "rules": [
     {
       "file_class": "RESEARCH_EXECUTABLE",
+      "id": "step4_opica_receipt_20261215_research_executable",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/step4_opica_receipt_scope\\.py\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
       "id": "step4_ci_repair_20261215_research_executable",
       "pattern": "\\A(?:research/RHRC/integration/documentation_combined/check_round8_publication\\.py|research/RHRC/integration/documentation_combined/step4_ci_repair_scope\\.py|research/RHRC/integration/documentation_combined/test_round8_publication\\.py|research/RHRC/integration/documentation_combined/test_step4_ci_guards\\.py|research/RHRC/integration/documentation_combined/test_step4_ci_repair_scope\\.py)\\Z",
       "trust_zone": "AUDIT_ONLY"

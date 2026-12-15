@@ -38,12 +38,12 @@ jobs:
         run: |
           python3 -B - <<'PY'
           import os
-          from research.RHRC.integration.documentation_combined import merge_all_scope, step4_ci_repair_scope
+          from research.RHRC.integration.documentation_combined import merge_all_scope, step4_opica_receipt_scope
           report = merge_all_scope.validate_descendant(require_clean=True)
           if (report["checked_commit"] != os.environ["SOURCE_SHA"]
-                  or report.get("ci_repair_epoch") != step4_ci_repair_scope.SCHEMA
-                  or [step["kind"] for step in report["ci_repair_transitions"]] != ["seal"]):
-              raise SystemExit("Expected the sealed native CI repair")
+                  or report.get("receipt_repair_epoch") != step4_opica_receipt_scope.SCHEMA
+                  or [step["kind"] for step in report["receipt_repair_transitions"]] != ["seal"]):
+              raise SystemExit("Expected the sealed Round 4 archive reader repair")
           PY
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:

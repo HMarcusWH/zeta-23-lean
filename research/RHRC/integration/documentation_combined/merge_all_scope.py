@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    receipt_base = "89af0fdf0049086224ba67548c8889fc1aa911bb"
+    if head != receipt_base and composition_ancestor(receipt_base):
+        from . import step4_opica_receipt_scope
+        return step4_opica_receipt_scope.inspect(repo, head)
+    require(combined.PREFIX + "step4_opica_receipt_scope.py" not in tree(repo, head),
+            "Unreviewed Round 4 archive reader marker")
+
     ci_repair_base = "c69804f399839dec6ea972bca4a7b0cab49d9092"
     if head != ci_repair_base and composition_ancestor(ci_repair_base):
         from . import step4_ci_repair_scope
