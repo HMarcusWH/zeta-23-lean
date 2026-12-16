@@ -41,9 +41,9 @@ jobs:
           from research.RHRC.integration.documentation_combined import merge_all_scope, step4_opica_receipt_scope
           report = merge_all_scope.validate_descendant(require_clean=True)
           if (report["checked_commit"] != os.environ["SOURCE_SHA"]
-                  or report.get("receipt_repair_epoch") != step4_opica_receipt_scope.SCHEMA
-                  or [step["kind"] for step in report["receipt_repair_transitions"]] != ["seal"]):
-              raise SystemExit("Expected the sealed Round 4 archive reader repair")
+                  or report.get("period_repair_epoch") != step4_opica_receipt_scope.PERIOD_SCHEMA
+                  or [step["kind"] for step in report["period_repair_transitions"]] != ["seal"]):
+              raise SystemExit("Expected the sealed M53/M54 period replay repair")
           PY
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
         with:

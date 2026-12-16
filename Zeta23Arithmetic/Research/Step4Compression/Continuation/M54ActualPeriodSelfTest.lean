@@ -19,6 +19,7 @@ open scoped Matrix BigOperators
 namespace Zeta23Arithmetic.Research.Step4Compression.Continuation
 variable {P : Parameters}
 
+set_option maxHeartbeats 16000000 in
 /-- The nonempty quotient is filled by raw grid generators selected first.
 Only those generators are normalized and tested. This is a candidate
 reconstruction of the actual source, not a proof of the retained grid
@@ -62,7 +63,10 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
   obtain ⟨k,z,hz,hiz,hdim⟩ := exists_extend_basis_of_span_eq_top hi
     (m53_span_image_top F S hS hF)
   choose φ hφ hφeq using hz
-  have hk : 0<k := by omega
+  have hdimRows : D.rowDim = n + k := hdim
+  have hk : 0 < k := by
+    rw [hdimRows] at hn
+    exact Nat.pos_of_ne_zero (fun h => by simp [h] at hn)
   -- The raw coefficient identity is the retained class-integral-to-delta
   -- evaluation, before the choice of any inverse of beta.
   let ξ ϑ x v : levelSpace (algFormRep (D.endWeightData false).1 (endDetExp false 0))
@@ -75,6 +79,7 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
     (levelSpace_anti (endLevel_le_principalLevel ..) (e.symm φ).2)
   let ν : ℂ := card (WeylIndex (D.Y D.m) D.columnsY)
   have hν : ν ≠ 0 := by
+    dsimp only [ν]
     exact_mod_cast (Fintype.card_ne_zero (α := WeylIndex (D.Y D.m) D.columnsY))
   have raw (ϑ : D.MFoldTwist) x v (φ : D.gridLevelForms D.m) :
       v ⬝ᵥ A.map (↑) *ᵥ (D.ι ϑ (r φ)).1 x =

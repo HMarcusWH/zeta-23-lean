@@ -100,3 +100,39 @@ class RepairControls(unittest.TestCase):
                                ("publication", generated, {**generated, self.proof: self.new})):
             with self.assertRaises(ValueError):
                 receipt.check_transition(kind, old, bad, pin, self.active)
+
+    def test_period_inventory(self):
+        from . import step4_opica_receipt_scope as period
+        before = dict.fromkeys(period.PERIOD_EDITS | {self.shard}, self.old)
+        after = {**before, **dict.fromkeys(period.PERIOD_EDITS, self.new)}
+        period.check_period_edits([period.PERIOD_BASE], before, after)
+        for bad in ({**after, self.shard: self.new}, {**after, "extra": self.new},
+                    *({**after, path: self.old} for path in period.PERIOD_EDITS)):
+            with self.assertRaises(ValueError):
+                period.check_period_edits([period.PERIOD_BASE], before, bad)
+        with self.assertRaises(ValueError):
+            period.check_period_edits([period.BASE], before, after)
+
+    def test_shared_provider_stage(self):
+        from pathlib import Path
+        import sys
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[4]
+        with patch.object(sys, "path", [str(root / "verification/step4-pr333"), *sys.path]):
+            import replay_execution as replay
+            import replay_intake_transition as transition
+        prefix = transition.PREFIX
+        empty = prefix + "M53EmptyCompletion.lean"
+        other = prefix + "M53ActualPeriodComplement.lean"
+        def authenticate(head, provider, records):
+            if empty in provider["source_blobs"]:
+                self.assertIn(other, provider["source_blobs"])
+                records.update({p: {"effective_blob": "checked"} for p in (empty, other)})
+        with patch.object(replay, "authenticate_research_intake", authenticate):
+            transitions = {}
+            shared = replay.authenticate_shared_sources("head", "continuation-m54-sharp-handoff", transitions)
+            self.assertEqual(shared[empty], "checked")
+            self.assertEqual(set(transitions), {empty})
+            self.assertNotIn(other, shared)
+        for path, digest in transition.PERIOD_BLOBS.items():
+            self.assertEqual(transition.git(root, "hash-object", path).decode().strip(), digest)

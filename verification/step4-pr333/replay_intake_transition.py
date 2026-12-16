@@ -28,6 +28,12 @@ OWNERS = {
 }
 SOURCES = frozenset(OWNERS)
 
+PERIOD_BASE = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
+PERIOD_BLOBS = {
+    PREFIX + "M53ActualPeriodComplement.lean": "d5a3b73e30a79370f73efdf3ca4862c1ff669f25",
+    PREFIX + "M54ActualPeriodSelfTest.lean": "d72df5f0b46e9c8f0c8fbb9a9d274fdf7a322a71",
+}
+
 
 def require(condition, message):
     if not condition:
@@ -121,4 +127,12 @@ def authenticate(repo, head, source, frozen_blob, owner):
         "after": git(repo, "show", REPAIR + ":" + source),
         "current": git(repo, "show", head + ":" + source),
     }
+    if source in PERIOD_BLOBS and head != PERIOD_BASE and is_ancestor(repo, PERIOD_BASE, head):
+        # Validate the original transition at its exact pre-update checkout.
+        original = authenticate(repo, PERIOD_BASE, source, frozen_blob, owner)
+        require(original and view["active_blob"] == PERIOD_BLOBS[source]
+                and declaration_headers(view["current"]) == declaration_headers(view["after"]),
+                "Period replay candidate differs from the reviewed successor")
+        return {**original, "intermediate_blob": original["effective_blob"],
+                "period_predecessor": PERIOD_BASE, "effective_blob": view["active_blob"]}
     return checked_transition(rows[source], owner, frozen_blob, view)

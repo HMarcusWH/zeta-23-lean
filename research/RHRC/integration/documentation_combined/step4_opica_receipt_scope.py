@@ -1,6 +1,7 @@
 """An exact successor for the Round 4 archive reader on the qualified PR 341 tree."""
 
 from hashlib import sha256
+import subprocess
 
 from . import merge_all_scope as integrated
 from . import step4_ci_repair_scope as prior
@@ -38,7 +39,7 @@ def check_transition(kind, previous, current, sealed_row, active):
         prior.check_transition(kind, previous, current, sealed_row, active)
 
 
-def inspect(repo, head):
+def inspect_receipt(repo, head):
     require(AUTHORED != "0" * 40, "Unsealed receipt repair")
     git(repo, "merge-base", "--is-ancestor", AUTHORED, head)
     report = prior.inspect(repo, BASE)
@@ -66,4 +67,55 @@ def inspect(repo, head):
                   receipt_repair_transitions=steps,
                   delta={"added": sorted(added), "edited": sorted(edited), "deleted": [],
                          "generated": sorted(p for p in active if previous[p] != legacy[p])})
+    return report
+
+# Preserve the complete archive-reader lineage before admitting the period repair.
+PERIOD_BASE = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
+PERIOD_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V1"
+PERIOD_EDITS = frozenset({
+    SELF, PREFIX + "test_step4_ci_repair_scope.py",
+    "verification/step4-pr333/replay_execution.py",
+    "verification/step4-pr333/replay_intake_transition.py",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean",
+    ".github/workflows/step4-pr341-canonical.yml",
+})
+
+
+def check_period_edits(parents, before, after):
+    require(parents == [PERIOD_BASE] and before.keys() == after.keys(),
+            "Period replay parent or inventory differs")
+    require({p for p in before if before[p] != after[p]} == PERIOD_EDITS
+            and all(after[p][:2] == REGULAR for p in PERIOD_EDITS),
+            "Period replay edits differ")
+
+
+def inspect(repo, head):
+    if head == PERIOD_BASE or subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor",
+             PERIOD_BASE, head], capture_output=True).returncode != 0:
+        return inspect_receipt(repo, head)
+    report = inspect_receipt(repo, PERIOD_BASE)
+    require(report["receipt_repair_transitions"][-1]["kind"] == "generated",
+            "Period replay requires the generated archive-reader baseline")
+    git(repo, "merge-base", "--is-ancestor", PERIOD_AUTHORED, head)
+    before, previous = tree(repo, PERIOD_BASE), tree(repo, PERIOD_AUTHORED)
+    check_period_edits(value(repo, "show", "-s", "--format=%P", PERIOD_AUTHORED).split(), before, previous)
+    sealed = prior.seal(blob(repo, previous, SELF), PERIOD_AUTHORED)
+    legacy, active, _ = integrated.baseline(repo)
+    records = [line.split() for line in value(repo, "rev-list", "--ancestry-path", "--reverse",
+               "--topo-order", "--parents", PERIOD_AUTHORED + ".." + head).splitlines()]
+    steps = prior.commit_sequence(PERIOD_AUTHORED, head, records)
+    for step in steps:
+        current = tree(repo, step["commit"])
+        check_transition(step["kind"], previous, current, row(sealed), active)
+        previous = current
+    delta = report["delta"]
+    delta["edited"] = sorted((set(delta["edited"]) | PERIOD_EDITS) - set(delta["added"]))
+    delta["generated"] = sorted(p for p in active if previous[p] != legacy[p])
+    report.update(checked_commit=head, checked_tree=value(repo, "rev-parse", head + "^{tree}"),
+                  path_policy=sha256(sealed).hexdigest(), period_repair_epoch=PERIOD_SCHEMA,
+                  period_repair_baseline=PERIOD_BASE, period_repair_authored=PERIOD_AUTHORED,
+                  period_repair_transitions=steps)
     return report
