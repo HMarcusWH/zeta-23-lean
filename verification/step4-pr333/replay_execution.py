@@ -3999,6 +3999,20 @@ def materialize(source, destination):
     destination.write_bytes(source)
 
 
+def authenticate_shared_sources(head, scope, source_transitions):
+    shared_sources = {}
+    for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
+        provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
+        # Authenticate the whole provider at HEAD. Only the requested file
+        # belongs to this stage (M54 takes M53EmptyCompletion alone).
+        provider_transitions = {}
+        authenticate_research_intake(head, provider, provider_transitions)
+        if path in provider_transitions:
+            source_transitions[path] = provider_transitions[path]
+        shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
+    return shared_sources
+
+
 def verify_transition_stage(head, stage, transitions):
     paths = set(transitions)
     if M55_INVARIANTS in transitions:
@@ -4103,11 +4117,7 @@ def main():
     if scope in RESEARCH_INTAKES:
         record = RESEARCH_INTAKES[scope]
         expected_sources[record["expected_file"]] = authenticate_research_intake(head, record, source_transitions)
-    shared_sources = {}
-    for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
-        provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
-        authenticate_research_intake(head, provider, source_transitions)
-        shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
+    shared_sources = authenticate_shared_sources(head, scope, source_transitions)
     retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
     elaboration = replay_elaboration_profile(epoch, scope, (stage / "lakefile.toml").read_bytes())

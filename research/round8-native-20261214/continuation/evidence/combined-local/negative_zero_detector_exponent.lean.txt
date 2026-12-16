@@ -1,0 +1,7 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.ZeroDetector
+open Zeta23.Step4Compression.Native.ExactPrefixEnergy
+example (J : ℕ) (o e : ℝ) (hJ : 0 < J) (heven : Even J) (ρ : ℂ)
+    (hzero : riemannZeta ρ = 0) (hhalf : 1 / 2 < ρ.re) (hone : ρ.re < 1) :
+    (4 * ρ.re - 1) / ‖ρ‖ ^ 2 *
+      ((J : ℝ) + 1) ^ (4 * ρ.re - 1) ≤ energy J o e := by
+  exact energy_lower_at_actual_right_zero J o e hJ heven ρ hzero hhalf hone

@@ -1,0 +1,135 @@
+"""Bind pre-authored expected consumers to their reviewed source modules.
+
+This authoring helper never reads candidate theorem types and never generates
+an expected consumer. The frozen source-to-consumer map is explicit below.
+The verifier independently checks the resulting hashes and compilation.
+"""
+from pathlib import Path
+from copy import deepcopy
+import hashlib
+import json
+import re
+import shutil
+
+ROOT = Path('/workspace/scratch/1bd08c5a1158')
+REPO = ROOT / 'zeta-23-lean'
+STAGE = ROOT / 'continuation-stage'
+OLD = 'verification/round8-native-20261214/FOUNDATIONS_REGISTRY.json'
+NEW = 'verification/round8-native-continuation-20261214/CONTINUATION_REGISTRY.json'
+NATIVE = 'Zeta23/Step4Compression/Native/'
+BASE = '96555f1f47974e1844dbc74b44d289c1f386f297'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source(fixture, root):
+    name = root.rsplit('.', 1)[-1]
+    if fixture == 'EnergyExpected':
+        return NATIVE + 'ExactPrefixEnergy/' + (
+            'ContinuousMean.lean' if name in {'residual_period_mean_zero',
+                'residual_integral_unit_cell'} else 'StepIntegral.lean')
+    if fixture == 'BitDworkExpected':
+        return NATIVE + 'TensorComparison/' + (
+            'Pressure/DworkFinite.lean' if '.Pressure.' in root else 'Digits/BitPolynomial.lean')
+    if fixture == 'PrimeBandsExpected':
+        module = ('MeshArithmetic' if name.startswith('phase_node_') else
+                  'EndpointSeparation' if name in {'prime_cross_numerator_ne',
+                    'rational_cross_spacing', 'prime_endpoint_spacing',
+                    'distinct_primes_not_both_near_endpoints'} else 'RegularData')
+        return NATIVE + 'ThetaPrimeBands/' + module + '.lean'
+    if fixture == 'MellinExpected':
+        return NATIVE + 'ExactPrefixEnergy/' + (
+            'ZetaBernoulli.lean' if '.MellinFoundation.' in root else 'Mellin.lean')
+    if fixture == 'ZeroDetectorExpected':
+        return NATIVE + 'ExactPrefixEnergy/ZeroDetector.lean'
+    if fixture == 'PlancherelExpected':
+        return NATIVE + 'ExactPrefixEnergy/' + (
+            'FourierPlancherel.lean' if '.FourierFoundation.' in root else 'Plancherel.lean')
+    if fixture == 'EnergyCompletionExpected':
+        return NATIVE + 'ExactPrefixEnergy/' + (
+            'EnergyUpper.lean' if name.startswith('energy_le_') else 'DirichletParity.lean')
+    if fixture == 'TensorArrayExpected':
+        return NATIVE + 'TensorComparison/Geometry/PlacedTensor.lean'
+    if fixture == 'TensorOperationsExpected':
+        operation_roots = {'restrict_tensor', 'tensor', 'restrict_reindex',
+            'restrict_pushforward', 'restrict_directSum', 'directSum', 'mapCoefficient'}
+        return NATIVE + 'TensorComparison/Geometry/' + (
+            'TensorOperations.lean' if name in operation_roots else 'TensorLaws.lean')
+    if fixture == 'TensorSemiringExpected':
+        return NATIVE + 'TensorComparison/Geometry/TensorSemiring.lean'
+    if fixture == 'WindowsExpected':
+        if '.Series.' in root:
+            module = 'Series'
+        elif name == 'coeff_iterate_empty':
+            module = 'Definitions'
+        elif name in {'coeff_iterate', 'sandwich'}:
+            module = 'Newton'
+        elif name in {'factorization', 'onSide_fast', 'onSide_slow',
+                      'onSide_fastFactor', 'onSide_slowFactor'}:
+            module = 'Slope'
+        elif name in {'X_mask', 'Y_mask', 'D_window_fast', 'D_window_slow', 'insertWindow_eq'}:
+            module = 'Cancellation'
+        elif name in {'window_self', 'window_refine', 'window_block_slope',
+                      'window_slot_zero_of_below', 'window_slot_zero_of_above',
+                      'window_coeff_zero_of_below', 'window_coeff_zero_of_above'}:
+            module = 'WindowLaws'
+        else:
+            raise ValueError('Unreviewed window root: ' + root)
+        return NATIVE + 'TensorComparison/Digits/Windows/' + module + '.lean'
+    raise ValueError('Unreviewed consumer: ' + fixture)
+
+
+def main():
+    previous = json.loads((REPO / OLD).read_bytes())
+    for row in previous['modules']:
+        if digest(STAGE / row['path']) != row['sha256']:
+            raise ValueError('Preserved module changed: ' + row['path'])
+    for row in previous['fixtures']:
+        target = STAGE / row['path']
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists() and digest(target) != row['sha256']:
+            raise ValueError('Preserved fixture would change: ' + row['path'])
+        shutil.copyfile(REPO / row['path'], target)
+    old_target = STAGE / OLD
+    old_target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(REPO / OLD, old_target)
+    result = deepcopy(previous)
+    result.update(schema='ROUND8_NATIVE_CONTINUATION_REGISTRY_V1', baseline=BASE,
+        preserved_scope={'source_seal': BASE, 'registry': OLD,
+            'registry_sha256': digest(REPO / OLD), 'modules': 8, 'fixtures': 4, 'roots': 44})
+    result['authorship'] = {
+        'candidate': 'Energy and tensor agents; root authored the rational band and endpoint modules.',
+        'fixtures': 'Root transcribed separate expected consumers from the frozen mathematical contracts; no candidate-type generator was used.',
+        'prime_band_review': 'The prime-band source and consumer share an author; a separate runtime agent audited the literal geometry and quantifiers against the original PDF.',
+        'cross_review': 'The energy agent independently reviewed the tensor/window model boundary.',
+        'native_specification_packages': 69, 'original_pr333_contract_units': 186,
+        'original_pr340_research_roots': 49,
+        'transitive_closure_and_alternate_qualification': 'SEPARATE_PENDING_GATES'}
+    original_paths = {row['path'] for row in previous['modules']}
+    new_modules = sorted(p.relative_to(STAGE).as_posix()
+        for p in (STAGE / NATIVE).rglob('*.lean')
+        if p.relative_to(STAGE).as_posix() not in original_paths)
+    result['modules'] += [{'path': p, 'sha256': digest(STAGE / p)} for p in new_modules]
+    for fixture in sorted((STAGE / Path(NEW).parent).glob('*Expected.lean')):
+        relative = fixture.relative_to(STAGE).as_posix()
+        roots = re.findall(r'^#print axioms ([A-Za-z0-9_.\']+)$', fixture.read_text(), re.M)
+        if not roots:
+            raise ValueError('Consumer has no explicit axiom roots: ' + relative)
+        result['fixtures'].append({'path': relative, 'sha256': digest(fixture)})
+        for root in roots:
+            result['roots'].append({'fixture': relative, 'name': root,
+                                    'source': source(fixture.stem, root)})
+    if {r['source'] for r in result['roots']} != {r['path'] for r in result['modules']}:
+        raise ValueError('Module/root census differs')
+    if len({r['name'] for r in result['roots']}) != len(result['roots']):
+        raise ValueError('Duplicate root')
+    (STAGE / NEW).write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
+    print(json.dumps({'modules': len(result['modules']), 'fixtures': len(result['fixtures']),
+        'roots': len(result['roots']), 'registry_sha256': digest(STAGE / NEW),
+        'proof_acceptance': result['proof_acceptance']}))
+
+
+if __name__ == '__main__':
+    main()

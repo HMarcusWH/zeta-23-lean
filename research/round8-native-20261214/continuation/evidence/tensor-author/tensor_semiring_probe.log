@@ -1,0 +1,57 @@
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.{r, u, v} (R : Type r) (S : Type u) :
+  Type (max (max r u) (v + 1))
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.TensorClass.{r, u, v} (R : Type r) (S : Type u)
+  [CommSemiring R] [Fintype S] : Type (max (max r u) (v + 1))
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.placed_tensor_semiring.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] : CommSemiring (TensorClass R S)
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_iff.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] (x y : FiniteTensor R S) : tensorClass x = tensorClass y ↔ x.Res y ∧ y.Res x
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_of_reindex.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] {x y : FiniteTensor R S} (e : (s : S) → x.Alphabet s ≃ y.Alphabet s)
+  (h : reindex e x.coeff = y.coeff) : tensorClass x = tensorClass y
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] : tensorClass FiniteTensor.zero = 0
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_one.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] : tensorClass FiniteTensor.one = 1
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_add.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] (x y : FiniteTensor R S) : tensorClass (x.add y) = tensorClass x + tensorClass y
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_mul.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] (x y : FiniteTensor R S) : tensorClass (x.mul y) = tensorClass x * tensorClass y
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.zero_res_iff.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] (x : FiniteTensor R S) : FiniteTensor.zero.Res x ↔ x.coeff = 0
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.Res.to_zero.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] [Nonempty S] (x : FiniteTensor R S) : x.Res FiniteTensor.zero
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_zero_iff.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] [Nonempty S] (x : FiniteTensor R S) : tensorClass x = 0 ↔ x.coeff = 0
+Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero_ne_one.{r, u, v} {R : Type r} {S : Type u}
+  [CommSemiring R] [Fintype S] [Nontrivial R] : 0 ≠ 1
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.placed_tensor_semiring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.zero_res_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.Res.to_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

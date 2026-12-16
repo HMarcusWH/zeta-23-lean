@@ -1,0 +1,14 @@
+negative_plancherel_normalization.lean:9:2: error: Type mismatch
+  energy_eq_mellin_plancherel J o e hJ heven
+has type
+  energy J o e =
+    1 / (2 * Real.pi) *
+      ∫ (t : ℝ),
+        ‖1 - riemannZeta (1 / 2 + ↑t * Complex.I) * sourceDirichlet J o e (1 / 2 + ↑t * Complex.I)‖ ^ 2 /
+          (1 / 4 + t ^ 2)
+but is expected to have type
+  energy J o e =
+    1 / Real.pi *
+      ∫ (t : ℝ),
+        ‖1 - riemannZeta (1 / 2 + ↑t * Complex.I) * sourceDirichlet J o e (1 / 2 + ↑t * Complex.I)‖ ^ 2 /
+          (1 / 4 + t ^ 2)

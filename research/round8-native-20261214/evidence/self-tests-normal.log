@@ -1,0 +1,6 @@
+.negative-control: exit 17; log /tmp/tmpbso4t8gg/000-negative-control.log
+............
+----------------------------------------------------------------------
+Ran 13 tests in 0.024s
+
+OK

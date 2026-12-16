@@ -40,7 +40,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:README.md",
-      "heading_count": 14,
+      "heading_count": 12,
       "path": "README.md",
       "route_mentions": []
     },
@@ -140,8 +140,18 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/CURRENT_STATE.md",
-      "heading_count": 17,
+      "heading_count": 18,
       "path": "docs/CURRENT_STATE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:docs/DOCUMENTATION_AUDIT_2026-12-05.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/DOCUMENTATION_AUDIT_2026-12-05.md",
+      "heading_count": 5,
+      "path": "docs/DOCUMENTATION_AUDIT_2026-12-05.md",
       "route_mentions": []
     },
     {
@@ -208,7 +218,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/REPRODUCIBILITY.md",
-      "heading_count": 21,
+      "heading_count": 22,
       "path": "docs/REPRODUCIBILITY.md",
       "route_mentions": []
     },
@@ -228,7 +238,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/RESULTS_AND_FORMALIZATION.md",
-      "heading_count": 59,
+      "heading_count": 61,
       "path": "docs/RESULTS_AND_FORMALIZATION.md",
       "route_mentions": []
     },
@@ -294,6 +304,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:docs/round8-reader-errata.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:docs/round8-reader-errata.md",
+      "heading_count": 4,
+      "path": "docs/round8-reader-errata.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:papers/2026-11-26/Paper_XXXIII_Compact_Arithmetic_and_Native_Terminal_Closure_v0_1.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -324,11 +344,111 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/README.md",
+      "heading_count": 2,
+      "path": "papers/2026-12-04/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/RELEASE_PROOFREAD.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/RELEASE_PROOFREAD.md",
+      "heading_count": 4,
+      "path": "papers/2026-12-04/RELEASE_PROOFREAD.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md",
+      "heading_count": 7,
+      "path": "papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md",
+      "heading_count": 7,
+      "path": "papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Canonical_Weil_Release_Proofread.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Canonical_Weil_Release_Proofread.md",
+      "heading_count": 4,
+      "path": "papers/2026-12-04/master/Canonical_Weil_Release_Proofread.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Publication_Link_Audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Publication_Link_Audit.md",
+      "heading_count": 1,
+      "path": "papers/2026-12-04/master/Publication_Link_Audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/Publication_Readiness.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/Publication_Readiness.md",
+      "heading_count": 6,
+      "path": "papers/2026-12-04/master/Publication_Readiness.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/README.md",
+      "heading_count": 3,
+      "path": "papers/2026-12-04/master/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/REPRODUCE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/REPRODUCE.md",
+      "heading_count": 1,
+      "path": "papers/2026-12-04/master/REPRODUCE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:papers/2026-12-04/master/companion-download/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:papers/2026-12-04/master/companion-download/README.md",
+      "heading_count": 1,
+      "path": "papers/2026-12-04/master/companion-download/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:papers/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:papers/README.md",
-      "heading_count": 8,
+      "heading_count": 13,
       "path": "papers/README.md",
       "route_mentions": []
     },
@@ -522,7 +642,7 @@
       "document_role": "LIVING_VALIDATION_PROTOCOL",
       "file_class": "LIVING_SSOT",
       "file_id": "rh:file:research/RHRC/VALIDATION_PROTOCOL.md",
-      "heading_count": 42,
+      "heading_count": 43,
       "path": "research/RHRC/VALIDATION_PROTOCOL.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -4145,6 +4265,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/opica_round6/evidence/step4-external-claims-2026-11-20/EXTERNAL_CLAIMS_STEP4_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:research/RHRC/integration/opica_round6/evidence/step4-harmonic-recovery-2026-11-19/DELAYED_GAIN.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6266,6 +6396,986 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/R3_B051_B052_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/R3_B051_B052_handback_2026-12-10.md",
+      "heading_count": 20,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/R3_B051_B052_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/INTERMEDIATE_DEPTH_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/INTERMEDIATE_DEPTH_DERIVATION.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/INTERMEDIATE_DEPTH_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/PHYSICAL_FILTRATION_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/PHYSICAL_FILTRATION_DERIVATION.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052/derivations/PHYSICAL_FILTRATION_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/R3_B051_B052_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/R3_B051_B052_followup_handback_2026-12-10.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/R3_B051_B052_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/evidence/feasibility/FEASIBILITY_AND_INTERFACES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/evidence/feasibility/FEASIBILITY_AND_INTERFACES.md",
+      "heading_count": 14,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/evidence/feasibility/FEASIBILITY_AND_INTERFACES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/ACTUAL_MARKED_QUOTIENT_RESEARCH.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/ACTUAL_MARKED_QUOTIENT_RESEARCH.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/ACTUAL_MARKED_QUOTIENT_RESEARCH.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/global_candidate_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/global_candidate_review.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/kernel-work/global_candidate_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/ACTUAL_LIFT_COORDINATE_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/ACTUAL_LIFT_COORDINATE_DERIVATION.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/ACTUAL_LIFT_COORDINATE_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/independent_depth_agent_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/independent_depth_agent_review.md",
+      "heading_count": 1,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_B051_B052_followup/followup/lift-work/independent_depth_agent_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/delivery/R3_GWIN_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/delivery/R3_GWIN_handback_2026-12-10.md",
+      "heading_count": 14,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/delivery/R3_GWIN_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/family003/FAMILY003_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/family003/FAMILY003_AUDIT.md",
+      "heading_count": 9,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/family003/FAMILY003_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/gamma/GAMMA_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/gamma/GAMMA_AUDIT.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/gamma/GAMMA_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/APVK_literature_and_formal_gap_audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/APVK_literature_and_formal_gap_audit.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/APVK_literature_and_formal_gap_audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/PrimePowerProgressions_independent_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/PrimePowerProgressions_independent_review.md",
+      "heading_count": 13,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/PrimePowerProgressions_independent_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/final_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/final_review.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN/evidence/literature/final_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/delivery/R3_GWIN_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/delivery/R3_GWIN_handback_2026-12-10.md",
+      "heading_count": 11,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/delivery/R3_GWIN_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/family003/R3_GWIN_family003_and_gamma_audit_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/family003/R3_GWIN_family003_and_gamma_audit_2026-12-10.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/family003/R3_GWIN_family003_and_gamma_audit_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/research/concurrent_gwin_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/research/concurrent_gwin_review.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_canonical/research/concurrent_gwin_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/R3_GWIN_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/R3_GWIN_followup_handback_2026-12-10.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/R3_GWIN_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/README_EVIDENCE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/README_EVIDENCE.md",
+      "heading_count": 1,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/README_EVIDENCE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FAMILY003_FOLLOWUP_REPORT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FAMILY003_FOLLOWUP_REPORT.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FAMILY003_FOLLOWUP_REPORT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FINAL_EXECUTION_ADDENDUM.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FINAL_EXECUTION_ADDENDUM.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/FINAL_EXECUTION_ADDENDUM.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/IMPORT_MODE_AND_SCOPE_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/IMPORT_MODE_AND_SCOPE_REVIEW.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/family003/IMPORT_MODE_AND_SCOPE_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/gamma/GAMMA_FOLLOWUP_REPORT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/gamma/GAMMA_FOLLOWUP_REPORT.md",
+      "heading_count": 3,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/gamma/GAMMA_FOLLOWUP_REPORT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/qualification/IMPLEMENTATION_HANDOFF.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/qualification/IMPLEMENTATION_HANDOFF.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_GWIN_followup/evidence/qualification/IMPLEMENTATION_HANDOFF.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/INDEPENDENT_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/INDEPENDENT_REVIEW.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/INDEPENDENT_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/SATURATION_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/SATURATION_DERIVATION.md",
+      "heading_count": 9,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/analysis-arithmetic/SATURATION_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/delivery/R3_S1-N2_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/delivery/R3_S1-N2_handback_2026-12-10.md",
+      "heading_count": 21,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2/delivery/R3_S1-N2_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/delivery/R3_S1-N2_selected_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/delivery/R3_S1-N2_selected_followup_handback_2026-12-10.md",
+      "heading_count": 21,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/delivery/R3_S1-N2_selected_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/ANALYTIC_INTERFACE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/ANALYTIC_INTERFACE.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/ANALYTIC_INTERFACE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/GRID_INTERFACE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/GRID_INTERFACE.md",
+      "heading_count": 14,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/GRID_INTERFACE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/SELECTED_ARITHMETIC.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/SELECTED_ARITHMETIC.md",
+      "heading_count": 20,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/SELECTED_ARITHMETIC.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/VK_ENVELOPE_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/VK_ENVELOPE_REVIEW.md",
+      "heading_count": 1,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/analysis/VK_ENVELOPE_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/qualification/selected_prime_power_static_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/qualification/selected_prime_power_static_review.md",
+      "heading_count": 1,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S1-N2_selected_followup/followup/qualification/selected_prime_power_static_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/delivery/R3_S2_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/delivery/R3_S2_handback_2026-12-10.md",
+      "heading_count": 27,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/delivery/R3_S2_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/arithmetic/all_height_reduction.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/arithmetic/all_height_reduction.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/arithmetic/all_height_reduction.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/endpoint/boundary_budget_derivation.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/endpoint/boundary_budget_derivation.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/endpoint/boundary_budget_derivation.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/verification/VERIFICATION_SUMMARY.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/verification/VERIFICATION_SUMMARY.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2/evidence/verification/VERIFICATION_SUMMARY.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/R3_S2_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/R3_S2_followup_handback_2026-12-10.md",
+      "heading_count": 39,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/R3_S2_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/psd/UniformDensity_followup.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/psd/UniformDensity_followup.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/psd/UniformDensity_followup.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/tail_math.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/tail_math.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/tail_math.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/uniform_strip_audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/uniform_strip_audit.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/tail/uniform_strip_audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/verification/VERIFICATION_SUMMARY.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/verification/VERIFICATION_SUMMARY.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S2_followup/evidence/verification/VERIFICATION_SUMMARY.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/R3_S3_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/R3_S3_handback_2026-12-10.md",
+      "heading_count": 18,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/R3_S3_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/narrow_cones.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/narrow_cones.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/narrow_cones.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/new_rank_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/new_rank_review.md",
+      "heading_count": 4,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/new_rank_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/strong_blocks_audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/strong_blocks_audit.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-blocks/strong_blocks_audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/contract_terminal_audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/contract_terminal_audit.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/contract_terminal_audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/original_22_unit_disposition.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/original_22_unit_disposition.md",
+      "heading_count": 2,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-contracts/original_22_unit_disposition.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-rank/MathematicalHandback.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-rank/MathematicalHandback.md",
+      "heading_count": 14,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3/agent-rank/MathematicalHandback.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_RankProfileDerivation_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_RankProfileDerivation_2026-12-10.md",
+      "heading_count": 9,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_RankProfileDerivation_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_handback_2026-12-10.md",
+      "heading_count": 21,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/R3_S34plus_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/FINAL_SOURCE_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/FINAL_SOURCE_REVIEW.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/FINAL_SOURCE_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/depth_cost_note.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/depth_cost_note.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/depth_cost/depth_cost_note.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/finite_validation/NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/finite_validation/NOTES.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/finite_validation/NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/handback_main.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/handback_main.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/handback_main.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/qualification_audit/QUALIFICATION_HANDOFF.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/qualification_audit/QUALIFICATION_HANDOFF.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus/qualification_audit/QUALIFICATION_HANDOFF.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/delivery/R3_S34plus_S_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/delivery/R3_S34plus_S_handback_2026-12-10.md",
+      "heading_count": 16,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/delivery/R3_S34plus_S_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/MANUAL_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/MANUAL_REVIEW.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/MANUAL_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/QUALIFICATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/QUALIFICATION.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S/qualification/QUALIFICATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/delivery/R3_S34plus_S_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/delivery/R3_S34plus_S_followup_handback_2026-12-10.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/delivery/R3_S34plus_S_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/balanced_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/balanced_review.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/balanced_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/driver_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/driver_review.md",
+      "heading_count": 9,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/driver_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/final_delivery_consistency.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/final_delivery_consistency.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/final_delivery_consistency.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/population_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/population_review.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_S_followup/followup/review/population_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_handback_2026-12-10.md",
+      "heading_count": 9,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_mathematics_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_mathematics_2026-12-10.md",
+      "heading_count": 38,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/R3_S34plus_followup_mathematics_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/ENDPOINT_MATH_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/ENDPOINT_MATH_AUDIT.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/ENDPOINT_MATH_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SUPPLIER_CROSS_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SUPPLIER_CROSS_REVIEW.md",
+      "heading_count": 7,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SUPPLIER_CROSS_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SelectedEndpointSupply_review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SelectedEndpointSupply_review.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/audit/SelectedEndpointSupply_review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/filtration/SHORT_CORE_MULTIPLIER_FILTRATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/filtration/SHORT_CORE_MULTIPLIER_FILTRATION.md",
+      "heading_count": 17,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/filtration/SHORT_CORE_MULTIPLIER_FILTRATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/historical/ORIGINAL_17_DISPOSITIONS.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/historical/ORIGINAL_17_DISPOSITIONS.md",
+      "heading_count": 21,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/historical/ORIGINAL_17_DISPOSITIONS.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/quotient/ENDPOINT_AFFORDABILITY_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/quotient/ENDPOINT_AFFORDABILITY_DERIVATION.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/quotient/ENDPOINT_AFFORDABILITY_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/rank/ActualRestrictedRank.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/rank/ActualRestrictedRank.md",
+      "heading_count": 9,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S34plus_followup/rank/ActualRestrictedRank.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/R3_S3_followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/R3_S3_followup_handback_2026-12-10.md",
+      "heading_count": 16,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/R3_S3_followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/chain_audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/chain_audit.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/chain_audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted-preparation/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted-preparation/README.md",
+      "heading_count": 5,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted-preparation/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted_alternate_routes.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted_alternate_routes.md",
+      "heading_count": 3,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/hosted_alternate_routes.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/kernel-adapter-draft/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/kernel-adapter-draft/README.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/kernel-adapter-draft/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/source-chain-handback-draft.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/source-chain-handback-draft.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-chain/source-chain-handback-draft.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-evidence/compact-stage/source-stage-preparation.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-evidence/compact-stage/source-stage-preparation.md",
+      "heading_count": 4,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-evidence/compact-stage/source-stage-preparation.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/FollowupRankPhysicalAudit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/FollowupRankPhysicalAudit.md",
+      "heading_count": 14,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/FollowupRankPhysicalAudit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/physical-draft/PhysicalTransportHandback.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/physical-draft/PhysicalTransportHandback.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S3_followup/followup-rank/physical-draft/PhysicalTransportHandback.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/delivery/R3_S4_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/delivery/R3_S4_handback_2026-12-10.md",
+      "heading_count": 23,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/delivery/R3_S4_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/independent-review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/independent-review.md",
+      "heading_count": 14,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/independent-review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/physical-analysis.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/physical-analysis.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/physical-analysis.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/qualification/QUALIFICATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/qualification/QUALIFICATION.md",
+      "heading_count": 4,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/qualification/QUALIFICATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/scale-analysis.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/scale-analysis.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4/evidence/scale-analysis.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/R3_S4_Followup_handback_2026-12-10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/R3_S4_Followup_handback_2026-12-10.md",
+      "heading_count": 47,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/R3_S4_Followup_handback_2026-12-10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/independent-marked-cost-review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/independent-marked-cost-review.md",
+      "heading_count": 6,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/independent-marked-cost-review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/physical-ramification-and-quotient.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/physical-ramification-and-quotient.md",
+      "heading_count": 15,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/physical-ramification-and-quotient.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/ramifying-periodic-saturation-analysis.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/ramifying-periodic-saturation-analysis.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/ramifying-periodic-saturation-analysis.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/sharper-marked-source-cost.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/sharper-marked-source-cost.md",
+      "heading_count": 13,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/sharper-marked-source-cost.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/whole-source-index-review.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/whole-source-index-review.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/R3_S4_Followup/evidence/whole-source-index-review.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_handbacks_20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_handbacks_20261210/README.md",
+      "heading_count": 1,
+      "path": "research/RHRC/integration/step4_r3_handbacks_20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_s2_followup_20261210/BOUNDARY_FREQUENCY_THEOREM.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_s2_followup_20261210/BOUNDARY_FREQUENCY_THEOREM.md",
+      "heading_count": 8,
+      "path": "research/RHRC/integration/step4_r3_s2_followup_20261210/BOUNDARY_FREQUENCY_THEOREM.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_s2_followup_20261210/SIGNED_BOUNDARY_RESEARCH.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_s2_followup_20261210/SIGNED_BOUNDARY_RESEARCH.md",
+      "heading_count": 10,
+      "path": "research/RHRC/integration/step4_r3_s2_followup_20261210/SIGNED_BOUNDARY_RESEARCH.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/RHRC/integration/step4_r3_s2_followup_20261210/UNIFORM_TWIST_DENSITY.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/RHRC/integration/step4_r3_s2_followup_20261210/UNIFORM_TWIST_DENSITY.md",
+      "heading_count": 12,
+      "path": "research/RHRC/integration/step4_r3_s2_followup_20261210/UNIFORM_TWIST_DENSITY.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:research/RHRC/interventions/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6836,6 +7946,1915 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/README.md",
+      "heading_count": 5,
+      "path": "research/round8-native-20261214/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/audit/CAST_CONTRACT_AUDIT_CORRECTION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/audit/CAST_CONTRACT_AUDIT_CORRECTION.md",
+      "heading_count": 1,
+      "path": "research/round8-native-20261214/audit/CAST_CONTRACT_AUDIT_CORRECTION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/audit/EXPECTED_A01_A04_BEFORE_IMPLEMENTATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/audit/EXPECTED_A01_A04_BEFORE_IMPLEMENTATION.md",
+      "heading_count": 7,
+      "path": "research/round8-native-20261214/audit/EXPECTED_A01_A04_BEFORE_IMPLEMENTATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/audit/FOUNDATION_DISPOSITION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/audit/FOUNDATION_DISPOSITION.md",
+      "heading_count": 7,
+      "path": "research/round8-native-20261214/audit/FOUNDATION_DISPOSITION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/audit/FiniteIdentities.contracts.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/audit/FiniteIdentities.contracts.md",
+      "heading_count": 1,
+      "path": "research/round8-native-20261214/audit/FiniteIdentities.contracts.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/audit/NATIVE_PLAN_AUDIT_2026-12-14.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/audit/NATIVE_PLAN_AUDIT_2026-12-14.md",
+      "heading_count": 9,
+      "path": "research/round8-native-20261214/audit/NATIVE_PLAN_AUDIT_2026-12-14.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/audit/Scale.contracts.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/audit/Scale.contracts.md",
+      "heading_count": 1,
+      "path": "research/round8-native-20261214/audit/Scale.contracts.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/ENERGY_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/ENERGY_AUDIT.md",
+      "heading_count": 6,
+      "path": "research/round8-native-20261214/continuation/ENERGY_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/ENERGY_CONTRACTS.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/ENERGY_CONTRACTS.md",
+      "heading_count": 9,
+      "path": "research/round8-native-20261214/continuation/ENERGY_CONTRACTS.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/ENERGY_TENSOR_CROSS_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/ENERGY_TENSOR_CROSS_REVIEW.md",
+      "heading_count": 9,
+      "path": "research/round8-native-20261214/continuation/ENERGY_TENSOR_CROSS_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/FINAL_ANALYTIC_STATUS_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/FINAL_ANALYTIC_STATUS_REVIEW.md",
+      "heading_count": 5,
+      "path": "research/round8-native-20261214/continuation/FINAL_ANALYTIC_STATUS_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/PRIME_BAND_CONTRACTS.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/PRIME_BAND_CONTRACTS.md",
+      "heading_count": 2,
+      "path": "research/round8-native-20261214/continuation/PRIME_BAND_CONTRACTS.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/PRIME_BAND_FRONTIER.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/PRIME_BAND_FRONTIER.md",
+      "heading_count": 8,
+      "path": "research/round8-native-20261214/continuation/PRIME_BAND_FRONTIER.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/README.md",
+      "heading_count": 6,
+      "path": "research/round8-native-20261214/continuation/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/REGULAR_DATA_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/REGULAR_DATA_AUDIT.md",
+      "heading_count": 5,
+      "path": "research/round8-native-20261214/continuation/REGULAR_DATA_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/TENSOR_AUDIT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/TENSOR_AUDIT.md",
+      "heading_count": 9,
+      "path": "research/round8-native-20261214/continuation/TENSOR_AUDIT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/TENSOR_CONTRACTS.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/TENSOR_CONTRACTS.md",
+      "heading_count": 7,
+      "path": "research/round8-native-20261214/continuation/TENSOR_CONTRACTS.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/round8-native-20261214/continuation/UPSTREAM_WINDOW_LICENSE",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/round8-native-20261214/continuation/UPSTREAM_WINDOW_LICENSE",
+      "heading_count": 0,
+      "path": "research/round8-native-20261214/continuation/UPSTREAM_WINDOW_LICENSE",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/README.md",
+      "heading_count": 16,
+      "path": "research/step4-local-20261212/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Comparison.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Comparison.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/proofs/Comparison.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Descent.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Descent.md",
+      "heading_count": 17,
+      "path": "research/step4-local-20261212/advances/proofs/Descent.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Marked.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Marked.md",
+      "heading_count": 16,
+      "path": "research/step4-local-20261212/advances/proofs/Marked.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Mass.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Mass.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/proofs/Mass.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Native.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Native.md",
+      "heading_count": 13,
+      "path": "research/step4-local-20261212/advances/proofs/Native.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Peak.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Peak.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/proofs/Peak.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Periods.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Periods.md",
+      "heading_count": 16,
+      "path": "research/step4-local-20261212/advances/proofs/Periods.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Prime.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Prime.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/advances/proofs/Prime.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [
+        "C_RH",
+        "R001_PRIME_UPPER",
+        "R002_WINDOWED_VISIBILITY",
+        "R003_COFINAL_CANONICAL_ARITHMETIC_CERTIFICATES"
+      ],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/proofs/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/SchurLocal.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/SchurLocal.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/proofs/SchurLocal.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Short.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Short.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/proofs/Short.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Sieve.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Sieve.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/advances/proofs/Sieve.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Unfolding.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Unfolding.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/proofs/Unfolding.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Vacuum.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Vacuum.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/proofs/Vacuum.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/Weil.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/Weil.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/proofs/Weil.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/WeilIndex.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/WeilIndex.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/advances/proofs/WeilIndex.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/WeilInterpolation.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/WeilInterpolation.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/proofs/WeilInterpolation.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/proofs/WeilWindow.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/proofs/WeilWindow.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/proofs/WeilWindow.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/PairArithmetic-20261201.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/PairArithmetic-20261201.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/advances/study/PairArithmetic-20261201.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/AB.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/AB.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/advances/study/continuation/AB.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Attachment.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Attachment.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/advances/study/continuation/Attachment.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Correction.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Correction.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/study/continuation/Correction.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/D2.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/D2.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/study/continuation/D2.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/GWIN.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/GWIN.md",
+      "heading_count": 13,
+      "path": "research/step4-local-20261212/advances/study/continuation/GWIN.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Gauge.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Gauge.md",
+      "heading_count": 20,
+      "path": "research/step4-local-20261212/advances/study/continuation/Gauge.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Grid.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Grid.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/study/continuation/Grid.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Heights.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Heights.md",
+      "heading_count": 12,
+      "path": "research/step4-local-20261212/advances/study/continuation/Heights.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/I19.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/I19.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/advances/study/continuation/I19.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Interpolation.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Interpolation.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/study/continuation/Interpolation.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Join.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Join.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/study/continuation/Join.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Local.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Local.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/advances/study/continuation/Local.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/M48.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/M48.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/advances/study/continuation/M48.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Native.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Native.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/advances/study/continuation/Native.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Orbital.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Orbital.md",
+      "heading_count": 15,
+      "path": "research/step4-local-20261212/advances/study/continuation/Orbital.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/P12.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/P12.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/study/continuation/P12.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Prolate.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Prolate.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/study/continuation/Prolate.md",
+      "route_mentions": [
+        "R004_prolate_v2"
+      ]
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Quartic.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Quartic.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/advances/study/continuation/Quartic.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/study/continuation/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Rebase.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Rebase.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/advances/study/continuation/Rebase.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/S12.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/S12.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/study/continuation/S12.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/S34.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/S34.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/advances/study/continuation/S34.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/S5.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/S5.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/advances/study/continuation/S5.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/S5_field.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/S5_field.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/advances/study/continuation/S5_field.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Schur.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Schur.md",
+      "heading_count": 14,
+      "path": "research/step4-local-20261212/advances/study/continuation/Schur.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Skips.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Skips.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/study/continuation/Skips.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Synthesis.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Synthesis.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/study/continuation/Synthesis.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/TableCost.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/TableCost.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/advances/study/continuation/TableCost.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Taper.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Taper.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/advances/study/continuation/Taper.md",
+      "route_mentions": [
+        "R002_multi_probe"
+      ]
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Ties.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Ties.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/advances/study/continuation/Ties.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/advances/study/continuation/Window.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/advances/study/continuation/Window.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/advances/study/continuation/Window.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/Blocks.tex",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/Blocks.tex",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/blocks/Blocks.tex",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/Dual.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/Dual.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/blocks/Dual.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/Szego.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/Szego.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/blocks/Szego.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/Uniform.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/Uniform.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/blocks/Uniform.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/cutoff.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/cutoff.md",
+      "heading_count": 14,
+      "path": "research/step4-local-20261212/blocks/cutoff.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/literature.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/literature.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/blocks/literature.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/matrix.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/matrix.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/blocks/matrix.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/ramp.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/ramp.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/blocks/ramp.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/blocks/theta.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/blocks/theta.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/blocks/theta.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/descent/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/average/Average.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/average/Average.md",
+      "heading_count": 14,
+      "path": "research/step4-local-20261212/descent/average/Average.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/filter/Filter.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/filter/Filter.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/descent/filter/Filter.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/filter/Slopes.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/filter/Slopes.md",
+      "heading_count": 1,
+      "path": "research/step4-local-20261212/descent/filter/Slopes.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/filter/results.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/filter/results.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/descent/filter/results.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/moments/Moments.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/moments/Moments.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/descent/moments/Moments.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/moments/moments.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/moments/moments.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/descent/moments/moments.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/multi/History.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/multi/History.md",
+      "heading_count": 13,
+      "path": "research/step4-local-20261212/descent/multi/History.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/multi/results.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/multi/results.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/descent/multi/results.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/native.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/native.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/descent/native.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/scattering/Scattering.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/scattering/Scattering.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/descent/scattering/Scattering.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/scattering/checks.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/scattering/checks.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/descent/scattering/checks.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/tilt/Descent.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/tilt/Descent.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/descent/tilt/Descent.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/tilt/Theta.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/tilt/Theta.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/descent/tilt/Theta.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/xi/Xi.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/xi/Xi.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/descent/xi/Xi.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/descent/xi/replay.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/descent/xi/replay.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/descent/xi/replay.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/dual/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/Scalar.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/Scalar.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/dual/Scalar.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/Transfer.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/Transfer.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/dual/Transfer.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/analytic/Analysis.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/analytic/Analysis.md",
+      "heading_count": 12,
+      "path": "research/step4-local-20261212/dual/analytic/Analysis.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/audit/Audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/audit/Audit.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/dual/audit/Audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/audit/checked.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/audit/checked.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/dual/audit/checked.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/contour/Contour.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/contour/Contour.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/dual/contour/Contour.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/contour/samples.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/contour/samples.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/dual/contour/samples.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/contour/upper.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/contour/upper.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/dual/contour/upper.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/mesh/Mesh.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/mesh/Mesh.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/dual/mesh/Mesh.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/operator/Native.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/operator/Native.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/dual/operator/Native.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/source/Source.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/source/Source.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/dual/source/Source.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/dual/source/source.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/dual/source/source.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/dual/source/source.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/encabulator/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/encabulator/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/encabulator/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/encabulator/filter/Filter.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/encabulator/filter/Filter.md",
+      "heading_count": 15,
+      "path": "research/step4-local-20261212/encabulator/filter/Filter.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/encabulator/products/Products.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/encabulator/products/Products.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/encabulator/products/Products.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/encabulator/ramp/Oscillation.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/encabulator/ramp/Oscillation.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/encabulator/ramp/Oscillation.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/encabulator/weil/Stencil.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/encabulator/weil/Stencil.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/encabulator/weil/Stencil.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Brief.tex",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Brief.tex",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/linkup/Brief.tex",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Cofinal.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Cofinal.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/linkup/Cofinal.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/CombEnergy.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/CombEnergy.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/linkup/CombEnergy.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Deficit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Deficit.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/linkup/Deficit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Finite.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Finite.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/linkup/Finite.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Matrix.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Matrix.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/linkup/Matrix.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Overview.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Overview.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/linkup/Overview.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Quarter.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Quarter.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/linkup/Quarter.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/RotatedComb.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/RotatedComb.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/linkup/RotatedComb.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/linkup/Split.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/linkup/Split.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/linkup/Split.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/native/guesses.txt",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/native/guesses.txt",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/local/native/guesses.txt",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Audit.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/local/proofs/Audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Comparison.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Comparison.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/local/proofs/Comparison.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Divisor.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Divisor.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/local/proofs/Divisor.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Insufficiency.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Insufficiency.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/local/proofs/Insufficiency.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/LargeWidth.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/LargeWidth.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/LargeWidth.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Local.tex",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Local.tex",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/local/proofs/Local.tex",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/LongField.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/LongField.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/local/proofs/LongField.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Lower.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Lower.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/Lower.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Moving.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Moving.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/local/proofs/Moving.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/OnePrime.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/OnePrime.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/local/proofs/OnePrime.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Overview.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Overview.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/Overview.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Pair.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Pair.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/Pair.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Prediction.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Prediction.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/local/proofs/Prediction.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Regular.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Regular.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/Regular.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Ribet.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Ribet.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/Ribet.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Scale.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Scale.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/local/proofs/Scale.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Shell.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Shell.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/local/proofs/Shell.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Sphere.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Sphere.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/local/proofs/Sphere.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/local/proofs/Theta.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/local/proofs/Theta.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/local/proofs/Theta.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/origin/Band.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/origin/Band.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/origin/Band.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/origin/Integer.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/origin/Integer.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/origin/Integer.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/origin/endpoint.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/origin/endpoint.md",
+      "heading_count": 20,
+      "path": "research/step4-local-20261212/origin/endpoint.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/origin/entropy.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/origin/entropy.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/origin/entropy.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/origin/lattice.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/origin/lattice.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/origin/lattice.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/origin/replace.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/origin/replace.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/origin/replace.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/research/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/Research.tex",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/Research.tex",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/research/Research.tex",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/det2/Aperture.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/det2/Aperture.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/research/det2/Aperture.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/det2/Cayley.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/det2/Cayley.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/research/det2/Cayley.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/det2/DegreeThree.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/det2/DegreeThree.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/research/det2/DegreeThree.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/det2/Edge272.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/det2/Edge272.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/research/det2/Edge272.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/det2/HighJets.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/det2/HighJets.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/research/det2/HighJets.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/det2/Packet.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/det2/Packet.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/research/det2/Packet.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/m48/ArithmeticClasses.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/m48/ArithmeticClasses.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/research/m48/ArithmeticClasses.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/m48/Seesaw.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/m48/Seesaw.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/research/m48/Seesaw.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/m48/Transfer.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/m48/Transfer.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/research/m48/Transfer.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/m48/TwistedLetters.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/m48/TwistedLetters.md",
+      "heading_count": 13,
+      "path": "research/step4-local-20261212/research/m48/TwistedLetters.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/rows/FixedWindow.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/rows/FixedWindow.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/research/rows/FixedWindow.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/rows/OneDegree.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/rows/OneDegree.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/research/rows/OneDegree.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/rows/Rows.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/rows/Rows.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/research/rows/Rows.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/s12/DoubleRange.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/s12/DoubleRange.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/research/s12/DoubleRange.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/s12/FilteredJet.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/s12/FilteredJet.md",
+      "heading_count": 12,
+      "path": "research/step4-local-20261212/research/s12/FilteredJet.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/s34/Coverage.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/s34/Coverage.md",
+      "heading_count": 11,
+      "path": "research/step4-local-20261212/research/s34/Coverage.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/s5/Divisibility.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/s5/Divisibility.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/research/s5/Divisibility.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/s5/Gaussian.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/s5/Gaussian.md",
+      "heading_count": 9,
+      "path": "research/step4-local-20261212/research/s5/Gaussian.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/s5/Saddle.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/s5/Saddle.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/research/s5/Saddle.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/schur/SchurBounds.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/schur/SchurBounds.md",
+      "heading_count": 6,
+      "path": "research/step4-local-20261212/research/schur/SchurBounds.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/schur/SchurShrinking.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/schur/SchurShrinking.md",
+      "heading_count": 5,
+      "path": "research/step4-local-20261212/research/schur/SchurShrinking.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/research/schur/SchurThree.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/research/schur/SchurThree.md",
+      "heading_count": 3,
+      "path": "research/step4-local-20261212/research/schur/SchurThree.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/sources/spectral/Determinant.tex",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/sources/spectral/Determinant.tex",
+      "heading_count": 0,
+      "path": "research/step4-local-20261212/sources/spectral/Determinant.tex",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/README.md",
+      "heading_count": 4,
+      "path": "research/step4-local-20261212/spectral/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/boot/Barrier.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/boot/Barrier.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/spectral/boot/Barrier.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/cayley/Pivot.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/cayley/Pivot.md",
+      "heading_count": 12,
+      "path": "research/step4-local-20261212/spectral/cayley/Pivot.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/jet/Orders.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/jet/Orders.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/spectral/jet/Orders.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/jet/Strict.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/jet/Strict.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/spectral/jet/Strict.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/matrix/Index.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/matrix/Index.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/spectral/matrix/Index.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/spectral/sign/Events.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/spectral/sign/Events.md",
+      "heading_count": 15,
+      "path": "research/step4-local-20261212/spectral/sign/Events.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/transfer/Bridge.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/transfer/Bridge.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/transfer/Bridge.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/transfer/Leakage.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/transfer/Leakage.md",
+      "heading_count": 8,
+      "path": "research/step4-local-20261212/transfer/Leakage.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/transfer/Matrix.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/transfer/Matrix.md",
+      "heading_count": 10,
+      "path": "research/step4-local-20261212/transfer/Matrix.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-local-20261212/transfer/Radical.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-local-20261212/transfer/Radical.md",
+      "heading_count": 7,
+      "path": "research/step4-local-20261212/transfer/Radical.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-s34plus-20261209/HANDOFF.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-s34plus-20261209/HANDOFF.md",
+      "heading_count": 14,
+      "path": "research/step4-s34plus-20261209/HANDOFF.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-s34plus-20261209/R3_DISCOUNTED_WHOLE_SOURCE_TERMINAL_20261210.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-s34plus-20261209/R3_DISCOUNTED_WHOLE_SOURCE_TERMINAL_20261210.md",
+      "heading_count": 1,
+      "path": "research/step4-s34plus-20261209/R3_DISCOUNTED_WHOLE_SOURCE_TERMINAL_20261210.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-s34plus-20261209/R3_SELECTED_ENDPOINT_TERMINAL_20261210.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-s34plus-20261209/R3_SELECTED_ENDPOINT_TERMINAL_20261210.md",
+      "heading_count": 1,
+      "path": "research/step4-s34plus-20261209/R3_SELECTED_ENDPOINT_TERMINAL_20261210.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-s34plus-20261209/R3_SELECTED_INDEX_COMPLETION_20261210.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-s34plus-20261209/R3_SELECTED_INDEX_COMPLETION_20261210.md",
+      "heading_count": 6,
+      "path": "research/step4-s34plus-20261209/R3_SELECTED_INDEX_COMPLETION_20261210.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/step4-s34plus-20261209/math-research.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/step4-s34plus-20261209/math-research.md",
+      "heading_count": 9,
+      "path": "research/step4-s34plus-20261209/math-research.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/README.md",
+      "heading_count": 1,
+      "path": "verification/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:verification/compact-window/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -6893,9 +9912,599 @@
       "heading_count": 3,
       "path": "verification/opica-strict-step4/README.md",
       "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/round8-native-20261214/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/round8-native-20261214/README.md",
+      "heading_count": 5,
+      "path": "verification/round8-native-20261214/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/round8-native-continuation-20261214/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/round8-native-continuation-20261214/README.md",
+      "heading_count": 4,
+      "path": "verification/round8-native-continuation-20261214/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/s4-m48-generic/REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/s4-m48-generic/REVIEW.md",
+      "heading_count": 13,
+      "path": "verification/s4-m48-generic/REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/s4-s34plus-integration/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/s4-s34plus-integration/README.md",
+      "heading_count": 5,
+      "path": "verification/s4-s34plus-integration/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/CONTINUATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/CONTINUATION.md",
+      "heading_count": 21,
+      "path": "verification/step4-pr333/CONTINUATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M29_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M36_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M37_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/M39_REPAIR_NOTES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/PAPER_IMPLEMENTATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/PAPER_IMPLEMENTATION.md",
+      "heading_count": 11,
+      "path": "verification/step4-pr333/PAPER_IMPLEMENTATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/ci/OPTIMIZATION_REVIEW.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/ci/OPTIMIZATION_REVIEW.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/ci/OPTIMIZATION_REVIEW.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/ci/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/ci/README.md",
+      "heading_count": 4,
+      "path": "verification/step4-pr333/ci/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/gwin-review-20261209/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/gwin-review-20261209/README.md",
+      "heading_count": 16,
+      "path": "verification/step4-pr333/gwin-review-20261209/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/gwin-review-20261209/signed-window-audit.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/gwin-review-20261209/signed-window-audit.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/gwin-review-20261209/signed-window-audit.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/integration-20261209/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/integration-20261209/README.md",
+      "heading_count": 7,
+      "path": "verification/step4-pr333/integration-20261209/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/integration-20261209/analytic/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/integration-20261209/analytic/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/integration-20261209/analytic/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/integration-20261209/analytic/compatibility/README_V10.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/integration-20261209/analytic/compatibility/README_V10.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/integration-20261209/analytic/compatibility/README_V10.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/integration-20261209/geometry/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/integration-20261209/geometry/README.md",
+      "heading_count": 4,
+      "path": "verification/step4-pr333/integration-20261209/geometry/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/integration-20261209/native/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/integration-20261209/native/README.md",
+      "heading_count": 7,
+      "path": "verification/step4-pr333/integration-20261209/native/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/qualification-repair-20261214/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/qualification-repair-20261214/README.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/qualification-repair-20261214/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/qualification-repair-20261214/SECOND_PASS.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/qualification-repair-20261214/SECOND_PASS.md",
+      "heading_count": 3,
+      "path": "verification/step4-pr333/qualification-repair-20261214/SECOND_PASS.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/qualification-repair-20261214/THIRD_PASS.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/qualification-repair-20261214/THIRD_PASS.md",
+      "heading_count": 8,
+      "path": "verification/step4-pr333/qualification-repair-20261214/THIRD_PASS.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r2-b051-b052/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r2-b051-b052/README.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/r2-b051-b052/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r2-integration-20261210/PROBES.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r2-integration-20261210/PROBES.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/r2-integration-20261210/PROBES.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r2-integration-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r2-integration-20261210/README.md",
+      "heading_count": 7,
+      "path": "verification/step4-pr333/r2-integration-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r2-s34slack-20261209/ACTUAL_CLEARANCE_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r2-s34slack-20261209/ACTUAL_CLEARANCE_DERIVATION.md",
+      "heading_count": 10,
+      "path": "verification/step4-pr333/r2-s34slack-20261209/ACTUAL_CLEARANCE_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r2-s34slack-20261209/COMPLETE_WINDOW_OBSTRUCTION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r2-s34slack-20261209/COMPLETE_WINDOW_OBSTRUCTION.md",
+      "heading_count": 9,
+      "path": "verification/step4-pr333/r2-s34slack-20261209/COMPLETE_WINDOW_OBSTRUCTION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-b051-b052-followup-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-b051-b052-followup-20261210/README.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/r3-b051-b052-followup-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-b051-b052/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-b051-b052/README.md",
+      "heading_count": 4,
+      "path": "verification/step4-pr333/r3-b051-b052/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-central-completion-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-central-completion-20261210/README.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/r3-central-completion-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-gwin-alternative-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-gwin-alternative-20261210/README.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/r3-gwin-alternative-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-gwin-followup-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-gwin-followup-20261210/README.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/r3-gwin-followup-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-gwin-followup-20261210/gamma-provenance/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-gwin-followup-20261210/gamma-provenance/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/r3-gwin-followup-20261210/gamma-provenance/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-gwin-followup-20261210/tools/CACHE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-gwin-followup-20261210/tools/CACHE.md",
+      "heading_count": 7,
+      "path": "verification/step4-pr333/r3-gwin-followup-20261210/tools/CACHE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-gwin-followup-20261210/tools/REPLAY.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-gwin-followup-20261210/tools/REPLAY.md",
+      "heading_count": 7,
+      "path": "verification/step4-pr333/r3-gwin-followup-20261210/tools/REPLAY.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-handback-contracts-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-handback-contracts-20261210/README.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/r3-handback-contracts-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-integration-20261210/SUPPLEMENTAL.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-integration-20261210/SUPPLEMENTAL.md",
+      "heading_count": 2,
+      "path": "verification/step4-pr333/r3-integration-20261210/SUPPLEMENTAL.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-research-intake-20261212/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-research-intake-20261212/README.md",
+      "heading_count": 9,
+      "path": "verification/step4-pr333/r3-research-intake-20261212/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s1-n2-selected-20261210/QUALIFICATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s1-n2-selected-20261210/QUALIFICATION.md",
+      "heading_count": 7,
+      "path": "verification/step4-pr333/r3-s1-n2-selected-20261210/QUALIFICATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s1-n2-selected-20261210/RESEARCH_NOTE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s1-n2-selected-20261210/RESEARCH_NOTE.md",
+      "heading_count": 20,
+      "path": "verification/step4-pr333/r3-s1-n2-selected-20261210/RESEARCH_NOTE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s3-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s3-20261210/README.md",
+      "heading_count": 1,
+      "path": "verification/step4-pr333/r3-s3-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s3-followup-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s3-followup-20261210/README.md",
+      "heading_count": 9,
+      "path": "verification/step4-pr333/r3-s3-followup-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34plus-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34plus-20261210/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/r3-s34plus-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34plus-followup-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34plus-followup-20261210/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/r3-s34plus-followup-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-20261210/ACTUAL_CLIPPED_GRID_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-20261210/ACTUAL_CLIPPED_GRID_DERIVATION.md",
+      "heading_count": 8,
+      "path": "verification/step4-pr333/r3-s34slack-20261210/ACTUAL_CLIPPED_GRID_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-20261210/README.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/r3-s34slack-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-20261210/SIGNED_AGGREGATE_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-20261210/SIGNED_AGGREGATE_DERIVATION.md",
+      "heading_count": 8,
+      "path": "verification/step4-pr333/r3-s34slack-20261210/SIGNED_AGGREGATE_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-followup-20261210/CHEAPER_PRICE_RECEIVING_INTERFACE.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-followup-20261210/CHEAPER_PRICE_RECEIVING_INTERFACE.md",
+      "heading_count": 11,
+      "path": "verification/step4-pr333/r3-s34slack-followup-20261210/CHEAPER_PRICE_RECEIVING_INTERFACE.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-followup-20261210/ONE_SIDED_SECOND_SCALE_DERIVATION.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-followup-20261210/ONE_SIDED_SECOND_SCALE_DERIVATION.md",
+      "heading_count": 9,
+      "path": "verification/step4-pr333/r3-s34slack-followup-20261210/ONE_SIDED_SECOND_SCALE_DERIVATION.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-followup-20261210/POPULATION_ARGUMENT.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-followup-20261210/POPULATION_ARGUMENT.md",
+      "heading_count": 13,
+      "path": "verification/step4-pr333/r3-s34slack-followup-20261210/POPULATION_ARGUMENT.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s34slack-followup-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s34slack-followup-20261210/README.md",
+      "heading_count": 5,
+      "path": "verification/step4-pr333/r3-s34slack-followup-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s4-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s4-20261210/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/r3-s4-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/r3-s4-followup-20261210/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/r3-s4-followup-20261210/README.md",
+      "heading_count": 6,
+      "path": "verification/step4-pr333/r3-s4-followup-20261210/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/reviews/s34slack_20261209/HANDOFF.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/reviews/s34slack_20261209/HANDOFF.md",
+      "heading_count": 16,
+      "path": "verification/step4-pr333/reviews/s34slack_20261209/HANDOFF.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/s1-n2-successor/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/s1-n2-successor/README.md",
+      "heading_count": 16,
+      "path": "verification/step4-pr333/s1-n2-successor/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/s2-selected-consequences/HANDBACK.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/s2-selected-consequences/HANDBACK.md",
+      "heading_count": 14,
+      "path": "verification/step4-pr333/s2-selected-consequences/HANDBACK.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/s4q-review-20261209/HANDBACK.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/s4q-review-20261209/HANDBACK.md",
+      "heading_count": 15,
+      "path": "verification/step4-pr333/s4q-review-20261209/HANDBACK.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/README.md",
+      "heading_count": 20,
+      "path": "verification/step4-pr333/supplemental/s5-prefix-cofactor-budget/README.md",
+      "route_mentions": []
     }
   ],
-  "entry_count": 667,
+  "entry_count": 1027,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",

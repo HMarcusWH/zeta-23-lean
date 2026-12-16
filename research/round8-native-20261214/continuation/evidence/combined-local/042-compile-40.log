@@ -1,0 +1,27 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.FourierFoundation.logFourier_plancherel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_sq_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integral_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_logFourier_eq_mellin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.critical_line_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.mellin_plancherel_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_mellin_plancherel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

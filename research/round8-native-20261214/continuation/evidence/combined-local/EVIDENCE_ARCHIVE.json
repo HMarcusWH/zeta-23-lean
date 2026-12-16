@@ -1,0 +1,454 @@
+{
+  "schema": "ROUND8_CONTINUATION_EVIDENCE_ARCHIVE_V1",
+  "original_directory": "/workspace/library-files/zeta23-continuation-build-20261214/qualification-evidence",
+  "qualification": "LOCAL_OR_CI_NATIVE_CONTINUATION_ONLY",
+  "source_mode": "HASH_BOUND_LOCAL_SOURCE_ONLY",
+  "proof_acceptance": false,
+  "note": "Exact original bytes. Probe source files retain contents with .lean.txt archive suffix; compiler commands refer to original private-stage names.",
+  "files": [
+    {
+      "original_name": "000-lean-version.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/000-lean-version.log",
+      "sha256": "d2b0b0a275a0c043b1650ebc4faf0b9c9c686656f0b0f066fc6f77df4f135d3a",
+      "bytes": 110
+    },
+    {
+      "original_name": "001-lake-version.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/001-lake-version.log",
+      "sha256": "abd8547a8f6e029f20d64517bae0a45e1b0919687b46da415852161ade3b88d5",
+      "bytes": 57
+    },
+    {
+      "original_name": "002-compile-0.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/002-compile-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "003-compile-1.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/003-compile-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "004-compile-2.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/004-compile-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "005-compile-3.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/005-compile-3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "006-compile-4.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/006-compile-4.log",
+      "sha256": "a63fc25f943a65df8c98931faf07a15558a30b54b9ee115d2def1870811bce2b",
+      "bytes": 2841
+    },
+    {
+      "original_name": "007-compile-5.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/007-compile-5.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "008-compile-6.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/008-compile-6.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "009-compile-7.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/009-compile-7.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "010-compile-8.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/010-compile-8.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "011-compile-9.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/011-compile-9.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "012-compile-10.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/012-compile-10.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "013-compile-11.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/013-compile-11.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "014-compile-12.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/014-compile-12.log",
+      "sha256": "3325aba1d9769297d321c0ea2dc6f602b9e952eefebb918cee1806c32ec67a93",
+      "bytes": 2637
+    },
+    {
+      "original_name": "015-compile-13.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/015-compile-13.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "016-compile-14.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/016-compile-14.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "017-compile-15.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/017-compile-15.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "018-compile-16.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/018-compile-16.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "019-compile-17.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/019-compile-17.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "020-compile-18.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/020-compile-18.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "021-compile-19.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/021-compile-19.log",
+      "sha256": "f91d0d9e2f11569bdb7d3860794ec2146d034e48b2ce0790094cf4ba42af86a5",
+      "bytes": 4946
+    },
+    {
+      "original_name": "022-compile-20.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/022-compile-20.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "023-compile-21.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/023-compile-21.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "024-compile-22.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/024-compile-22.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "025-compile-23.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/025-compile-23.log",
+      "sha256": "71a5d17e1f1a422fbbbfc9545dbed384f400e752a0977ec96c6a1983c3115b69",
+      "bytes": 992
+    },
+    {
+      "original_name": "026-compile-24.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/026-compile-24.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "027-compile-25.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/027-compile-25.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "028-compile-26.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/028-compile-26.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "029-compile-27.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/029-compile-27.log",
+      "sha256": "4b80711839832bad8e344e57694454d201341cc90fecf447665209637ceb4ab9",
+      "bytes": 1095
+    },
+    {
+      "original_name": "030-compile-28.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/030-compile-28.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "031-compile-29.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/031-compile-29.log",
+      "sha256": "0b6c42651027e2374ae137b502acf431e2f0d2c2596ff68869eb8eac8d771fb7",
+      "bytes": 224
+    },
+    {
+      "original_name": "032-compile-30.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/032-compile-30.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "033-compile-31.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/033-compile-31.log",
+      "sha256": "3bbddd9ad52d88c51431471763842a9217b13af3908066e8abe28f62f8e76def",
+      "bytes": 412
+    },
+    {
+      "original_name": "034-compile-32.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/034-compile-32.log",
+      "sha256": "41aedfb92da89754cd435f350c8ce16acaf759638ffd954060f33edc8bd9c52e",
+      "bytes": 2677
+    },
+    {
+      "original_name": "035-compile-33.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/035-compile-33.log",
+      "sha256": "5cf3129a6920f3472dc6ca94aff418f48a819c04be919825c7276d9fed4aed43",
+      "bytes": 959
+    },
+    {
+      "original_name": "036-compile-34.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/036-compile-34.log",
+      "sha256": "11f63f857fd71ea52456fa0fc97b8ebb0ae389ee256a16580a7f6e7ddd400b52",
+      "bytes": 1080
+    },
+    {
+      "original_name": "037-compile-35.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/037-compile-35.log",
+      "sha256": "f256ffc58d33f382d01c3ce9e3ae2aa6dfa91327c89371c5d123c8a6449f9716",
+      "bytes": 1183
+    },
+    {
+      "original_name": "038-compile-36.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/038-compile-36.log",
+      "sha256": "b83b9fd36dc3b9f481a7a2df91e94be6b3d9a09144dc32044011ade917a9d06a",
+      "bytes": 1410
+    },
+    {
+      "original_name": "039-compile-37.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/039-compile-37.log",
+      "sha256": "1f7b11a5d17f35684d54b43d4375b80bba6b269581bcee46ba7587d4c78f26e9",
+      "bytes": 1730
+    },
+    {
+      "original_name": "040-compile-38.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/040-compile-38.log",
+      "sha256": "e071f708239b6fd2f8fc6e66b9e00967e115527cec797e75e13a570a1c9af674",
+      "bytes": 1632
+    },
+    {
+      "original_name": "041-compile-39.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/041-compile-39.log",
+      "sha256": "6f229515d93bfc7380b3073ac8167fd634804ede8fe6d6541393fe73ad57a296",
+      "bytes": 975
+    },
+    {
+      "original_name": "042-compile-40.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/042-compile-40.log",
+      "sha256": "c024a3299bedfb2913214d8f40e5d238bccc2f5b7f2985f67d4c69d908e42635",
+      "bytes": 1260
+    },
+    {
+      "original_name": "043-compile-41.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/043-compile-41.log",
+      "sha256": "8348e548d916b0ccf5a9f51c732e740ff4cd0f60c6147646ffc5485356843a43",
+      "bytes": 2163
+    },
+    {
+      "original_name": "044-compile-42.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/044-compile-42.log",
+      "sha256": "6940bed54a32c729ec2d8a424f35c61ab73a60017c2f6b3aa4e70cf386118ba9",
+      "bytes": 2226
+    },
+    {
+      "original_name": "045-compile-43.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/045-compile-43.log",
+      "sha256": "68339fcc438625dca3f93591564fc778ca378c26c4f3b238932727e59ad62a29",
+      "bytes": 2375
+    },
+    {
+      "original_name": "046-compile-44.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/046-compile-44.log",
+      "sha256": "eef3f74cefe2bb1f9771f7f1bb716902a13ba56b6cb5d4a384f91f5c71864d07",
+      "bytes": 1552
+    },
+    {
+      "original_name": "047-compile-45.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/047-compile-45.log",
+      "sha256": "47cae7ce52620ea31c803abd18f3c831732064b47d20ac51a1dfb4fb0fb22cce",
+      "bytes": 3103
+    },
+    {
+      "original_name": "048-compile-46.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/048-compile-46.log",
+      "sha256": "146d6d7f2a7ead130663c5d419c0d97b3b869f3e5ea499c00caa69bf0dfa526b",
+      "bytes": 1176
+    },
+    {
+      "original_name": "049-axioms.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/049-axioms.log",
+      "sha256": "57bfd46bfb07ee523e21e296a63603cdb873a2940a043b911dead1ce93fb1e13",
+      "bytes": 25501
+    },
+    {
+      "original_name": "050-positive-window-factor-order.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/050-positive-window-factor-order.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_name": "051-negative-raw-sign.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/051-negative-raw-sign.log",
+      "sha256": "14c736c0e5892823a47972f582a27f9686d24414dfbf01f89864bd3603ac56ff",
+      "bytes": 234
+    },
+    {
+      "original_name": "052-negative-repaired-mass.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/052-negative-repaired-mass.log",
+      "sha256": "f0daa66115f7e01889f46efb2670b2d36b5404179ac749861fde67095910a145",
+      "bytes": 246
+    },
+    {
+      "original_name": "053-negative-bit-coefficient.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/053-negative-bit-coefficient.log",
+      "sha256": "86d04c0d6c2872aeae0288366439661c7ceace9d239fa79e5222f506ad8f7568",
+      "bytes": 201
+    },
+    {
+      "original_name": "054-negative-energy-truncation.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/054-negative-energy-truncation.log",
+      "sha256": "f0d4eae4ddef38d964d2e8958dc4331c300288a50eafd09269e46758ed1984c4",
+      "bytes": 389
+    },
+    {
+      "original_name": "055-negative-mellin-removable-zero.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/055-negative-mellin-removable-zero.log",
+      "sha256": "c543ff6f6b2ffa69d571ca6084a90f352eaf89efd5262c62bd7671e7798f8b46",
+      "bytes": 348
+    },
+    {
+      "original_name": "056-negative-zero-detector-exponent.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/056-negative-zero-detector-exponent.log",
+      "sha256": "03c987a236394b49d1dcd22501c4d0d0fb4ced58be4a29bc46cf33fdc6ea8a4c",
+      "bytes": 334
+    },
+    {
+      "original_name": "057-negative-plancherel-normalization.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/057-negative-plancherel-normalization.log",
+      "sha256": "1b1b1a586a9a4cc1a8a50e91949eb81bf36cf9ab6dba0366bbe1e932a252c0cd",
+      "bytes": 546
+    },
+    {
+      "original_name": "058-negative-window-factor-order.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/058-negative-window-factor-order.log",
+      "sha256": "4f37e5d85b5b4f165423b2e47d4aa450da8754e68bf10fb0fca638298e29295a",
+      "bytes": 226
+    },
+    {
+      "original_name": "059-negative-shared-label-nonconstant.log",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/059-negative-shared-label-nonconstant.log",
+      "sha256": "82e6bd01f9d047c27e16b0d2c29064153669cd6a5d418abef69d13edd16a57de",
+      "bytes": 174
+    },
+    {
+      "original_name": "Round8ContinuationAxiomAudit.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/Round8ContinuationAxiomAudit.lean.txt",
+      "sha256": "fb41a3a8d79e9f23fa2e7b2bb36d2d0f3492c93e3439abb82687ac49f14a9504",
+      "bytes": 18953
+    },
+    {
+      "original_name": "dependency-sources.json",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/dependency-sources.json",
+      "sha256": "949f694c799960a8f9fc5f6b11aae01d050e2f9a1322c6855575466c893a5060",
+      "bytes": 2257
+    },
+    {
+      "original_name": "negative_bit_coefficient.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_bit_coefficient.lean.txt",
+      "sha256": "53772bd4cef68473b9db5653f749f68b33c2530d3672b083127d66674b14caaf",
+      "bytes": 265
+    },
+    {
+      "original_name": "negative_energy_truncation.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_energy_truncation.lean.txt",
+      "sha256": "a6aa0b4ad05205c2e2af78507a63baa8129ec51851eead11e06bf9f05b4e2ee3",
+      "bytes": 346
+    },
+    {
+      "original_name": "negative_mellin_removable_zero.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_mellin_removable_zero.lean.txt",
+      "sha256": "6c623776d5bc5186533f7fcd605a08db82ad7fb6d76a346b3f49844e373aad18",
+      "bytes": 378
+    },
+    {
+      "original_name": "negative_plancherel_normalization.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_plancherel_normalization.lean.txt",
+      "sha256": "68b0181d024b5fdaa127aaa5399c27fc70bd62e829180c4824094180e4eae2ca",
+      "bytes": 483
+    },
+    {
+      "original_name": "negative_raw_sign.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_raw_sign.lean.txt",
+      "sha256": "5e7d48e391a47cfcc22e5200026b8b4c8c0a02115dd5b9ec93790ee26f15e862",
+      "bytes": 288
+    },
+    {
+      "original_name": "negative_repaired_mass.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_repaired_mass.lean.txt",
+      "sha256": "7635b1c7cd6bb624b82ce9b6b17613781eb6554d6fcb280e0834d65d0fbb9752",
+      "bytes": 317
+    },
+    {
+      "original_name": "negative_shared_label_nonconstant.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_shared_label_nonconstant.lean.txt",
+      "sha256": "74a8fe69cfdd6ec7c9269c883574432734d50400fdbf75c89416231177118003",
+      "bytes": 336
+    },
+    {
+      "original_name": "negative_window_factor_order.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_window_factor_order.lean.txt",
+      "sha256": "5ca58c785c289771c2f32a753087d4123878f1d9cd974cefa883239fb210679b",
+      "bytes": 497
+    },
+    {
+      "original_name": "negative_zero_detector_exponent.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/negative_zero_detector_exponent.lean.txt",
+      "sha256": "da6b70286fc22c5154fedb713ca0e9ecfb2606b893f5085d1813b66f2238555e",
+      "bytes": 449
+    },
+    {
+      "original_name": "positive_window_factor_order.lean",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/positive_window_factor_order.lean.txt",
+      "sha256": "b3f9a2796e3582e1be5a99c7a62bad78f6b23e2c4bd329e16e27d9cceb906b2e",
+      "bytes": 473
+    },
+    {
+      "original_name": "preparation.json",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/preparation.json",
+      "sha256": "79aee0533c3bd6667b665b47a1bae051764e2bcf844e63ebe32b5a1b9f5a8120",
+      "bytes": 23790
+    },
+    {
+      "original_name": "result.json",
+      "archived_path": "research/round8-native-20261214/continuation/evidence/combined-local/result.json",
+      "sha256": "4805fe7e526ec946659e15b00441981459e08e4e8948ac70aeffabb6f28a728c",
+      "bytes": 97707
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_odd_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_even_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_ratCast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_ratCast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawTotal_eq_parity_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawMoment_eq_parity_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.one_twelfth_le_repairGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_sum_eq_neg_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_moment_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repair_constants_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_eq_fract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.commonPeriod_pos' does not depend on any axioms
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integer_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_unit_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_abs_le_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis00_coefficient_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis10_coefficient_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis01_coefficient_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_sos_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_norm_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.conditioning_lower_of_overlapping_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.delta_for_right_zero_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.scale_parameter_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.sensor_cost_exponent_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_horizon_pow_scaleA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_power_margin_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.hoeffding_margin_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_zero_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_one_flatness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_idempotent_taylor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_zero_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_one_flatness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_idempotent_taylor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.dwork_first_tight_slope' depends on axioms: [propext,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_zero_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_one_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_flatness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_all_exponent_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.frobenius_phase_split' depends on axioms: [propext,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Pressure.paired_row_translation' depends on axioms: [propext,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_residualBound_sq_div_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_linear_coefficientCap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_add_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_eq_halved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_sub_halved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_finite_halving_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_term_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_complete_halving_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_period_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integral_unit_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.integral_inverse_square_unit_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_hasSum_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_complete_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_eq_complete_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.MellinFoundation.zeta_eq_bernoulli' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_one_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_differentiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.zeta_sourceDirichlet_removable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.fract_mellin_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.FourierFoundation.logFourier_plancherel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_sq_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integral_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_logFourier_eq_mellin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.critical_line_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.mellin_plancherel_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_mellin_plancherel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.ClosedIntervalBand.compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.printed_scale_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.multiplicity_scale_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.horizon_scale_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.eligible_prime_in_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_sum_independent_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.regular_H_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_excess_has_eligible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_offset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_cross_numerator_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.rational_cross_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_endpoint_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.distinct_primes_not_both_near_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.group_apply_grouping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.reindex_trans' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_comm' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_assoc' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_tensor' depends on axioms: [Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_nonconstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_sharedLabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_pushforward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.mapCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_localPushforward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.pushforward_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_pushforward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_directSum_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_directSum_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_zero_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_one_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_zero_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_of_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.placed_tensor_semiring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.zero_res_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.Res.to_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Series.D_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Series.D_expo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.coeff_iterate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.coeff_iterate_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_fast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_slow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_fastFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_slowFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.X_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Y_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.D_window_fast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.D_window_slow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.insertWindow_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_refine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_block_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_slot_zero_of_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_slot_zero_of_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_coeff_zero_of_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_coeff_zero_of_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_integral_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_eq_integral_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_at_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_norm_sq_le_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_lower_at_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.right_zero_energy_constant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_lower_at_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_tendsto_atTop_of_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

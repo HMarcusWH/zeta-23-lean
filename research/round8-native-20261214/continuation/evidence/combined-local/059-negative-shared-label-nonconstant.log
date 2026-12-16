@@ -1,0 +1,6 @@
+negative_shared_label_nonconstant.lean:5:2: error: Type mismatch
+  sharedLabel_nonconstant x hx
+has type
+  sharedLabel x = 0
+but is expected to have type
+  sharedLabel x = 1

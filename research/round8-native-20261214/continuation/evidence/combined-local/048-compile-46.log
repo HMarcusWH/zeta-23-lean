@@ -1,0 +1,24 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_integral_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_eq_integral_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_at_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_norm_sq_le_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_lower_at_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.right_zero_energy_constant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_lower_at_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_tendsto_atTop_of_actual_right_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

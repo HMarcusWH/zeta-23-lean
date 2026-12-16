@@ -11,7 +11,8 @@ import subprocess
 import sys
 import uuid
 from contextlib import contextmanager
-from .canonical import require,canonical_bytes,load_bytes,digest,MAX_BYTES,closed_keys,ContractError
+from .canonical import (require,canonical_bytes,load_bytes,digest,MAX_BYTES,closed_keys,ContractError,
+                        load_native_evidence,NATIVE_MAX_BYTES)
 from .snapshot import (file_hash,unlinked,seal_evidence_tree,copy_evidence_tree,verify_evidence_tree,evidence_bytes,
                        pack_evidence_bundle,unpack_evidence_bundle,_evidence_directory,_transport_new_directory,_transport_seal,
                        _evidence_file,_evidence_identity,_evidence_regular,_transport_new_file,
@@ -1121,9 +1122,12 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
         require(name in hashes,'Archived required native file absent: '+name)
         return hashes[name]
     def read(name):
-        raw=evidence_bytes(root,name,MAX_BYTES)
+        # Match qualification.check_mathematical_support only for its nested native census.
+        # The envelope, worker config and type audit keep the control-record limits.
+        census=lane=='MATHEMATICAL_SUPPORT' and name==prefix+'native/result.json'
+        raw=evidence_bytes(root,name,NATIVE_MAX_BYTES if census else MAX_BYTES)
         require(hashlib.sha256(raw).hexdigest()==hashed(name),'Archived native record changed')
-        return load_bytes(raw)
+        return load_native_evidence(raw) if census else load_bytes(raw)
     report=read(prefix+'result.json')
     if lane=='CURRENT_COMPATIBILITY':
         atlas=q.frozen_atlas(Path(repo))
@@ -1158,6 +1162,9 @@ def _verify_archived_native_receipts(repo,lane,root,manifest,exp,producer_result
             report.get('native_result_sha256')==hashed(prefix+'native/result.json'),
             'Independent mathematical qualification binding differs')
     native_result=read(prefix+'native/result.json');worker=read(prefix+'worker-config.json')
+    require(type(native_result) is dict and native_result.get('schema')=='OPICA4_CURRENT_SOURCE_MATH_GATE_V1' and
+            {'module_count','declaration_count','semantic_mutation_count'}<=native_result.keys(),
+            'Independent mathematical result schema differs')
     math_modules=q.current_math_modules(repo)
     binding_ok=(report.get('native_result')==native_result if report['schema'].endswith('_V1') else
         report.get('native_result_binding')=={'path':'native/result.json','module_count':native_result['module_count'],

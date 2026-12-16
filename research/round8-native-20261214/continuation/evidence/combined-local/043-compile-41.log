@@ -1,0 +1,48 @@
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.ClosedIntervalBand.compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.printed_scale_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.multiplicity_scale_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.horizon_scale_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.eligible_prime_in_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_sum_independent_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.regular_H_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_excess_has_eligible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_offset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_cross_numerator_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.rational_cross_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_endpoint_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ThetaPrimeBands.distinct_primes_not_both_near_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,45 @@
+{
+  "papers": [
+    {
+      "file": "upload/paper (5)(2).pdf",
+      "sha256": "95af7eae4661b66b4a4b2e21ca84f96dcb7558a5cde6b7ef7611898bea903ac1",
+      "pages": 145,
+      "bytes": 1280080,
+      "text": "round8/corpus/paper_5.txt",
+      "git_blob": "6d405a2fb3399f6a47c2b7ce703a712a78b405cd",
+      "official_pin": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "official_git_blob": "6d405a2fb3399f6a47c2b7ce703a712a78b405cd",
+      "official_bytes": 1280080,
+      "official_exact_match": true
+    },
+    {
+      "file": "upload/paper (6)(2).pdf",
+      "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+      "pages": 104,
+      "bytes": 1113805,
+      "text": "round8/corpus/paper_6.txt",
+      "git_blob": "cb65493f4f15f8bfd72137a14c37a96dae2e2c3e",
+      "official_pin": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "official_git_blob": "cb65493f4f15f8bfd72137a14c37a96dae2e2c3e",
+      "official_bytes": 1113805,
+      "official_exact_match": true
+    },
+    {
+      "file": "upload/paper (7)(2).pdf",
+      "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+      "pages": 218,
+      "bytes": 2118817,
+      "text": "round8/corpus/paper_7.txt",
+      "git_blob": "f0c06d5cc92f3feba11e4b48a36d86a559be1d62",
+      "official_pin": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "official_git_blob": "f0c06d5cc92f3feba11e4b48a36d86a559be1d62",
+      "official_bytes": 2118817,
+      "official_exact_match": true
+    }
+  ],
+  "proposal": {
+    "file": "upload/Pasted text(20261214-185634).txt",
+    "sha256": "a2c938666d15523072e385b2138c66bb46f948838d79f67d22ca929005198418",
+    "copy": "round8/corpus/proposed_path.txt"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "context": {
+    "baseline": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+    "config_hashes": {
+      "lake-manifest.json": "1847b362e15efd927e75aa8b5442e491f998e4a3f730f9dcaca9841f2957c448",
+      "lakefile.toml": "d25733c0d58c0bf748e4205e1f1353ac690d6d85cecac434d0da4af76f91a001",
+      "lean-toolchain": "0d3c76ccd8772d8bcbe207241421a760312b71a6aa82f84194391fdf5cb026d6"
+    },
+    "head": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+    "host_support_hashes": {
+      ".github/actions/step4-runtime/action.yml": "51e86223b9fa594e31628c22b6a8e177b2f624ee389fe22ea044629ff681e633",
+      "verification/step4-pr333/integration-20261209/bootstrap_runtime.sh": "a92a76caf0a5ee4c60b4eafaa9cae3b92dfb9c6f66d42c5813d5f5c79bba412c",
+      "verification/step4-pr333/integration-20261209/native/authenticate_runtime.py": "a03f244f2d5e41223b45de791220caa78be03dbded3bf870963062edc4502d66",
+      "verification/step4-pr333/integration-20261209/native/fetch_dependencies.py": "bfa9d43b3b0ec9bb705e75e0dc6bafbdedf61fef26639d41cacc952999b4f559",
+      "verification/step4-pr333/integration-20261209/native/qualify.py": "352ea753d6ef4fb11ad3033774f15735c8cc28f9834fe53cc4cea47926bc1f05",
+      "verification/step4-pr333/s4q-review-20261209/authenticate_pinned_lean.py": "382ca16324dd0d5b53805f33dc86bdd68e0888765ceddb9d9356606d27b29696"
+    },
+    "source_mode": "HASH_BOUND_LOCAL_SOURCE_ONLY",
+    "tree": "1c768958c7d18b37036d3f760123636c3958f968",
+    "working_tree_dirty": false
+  },
+  "dependencies_reused": true,
+  "driver_sha256": "12ada17a54aa0e4d18287dfa2bf0f43bf56c970539807345b7fe6c9a27da6f68",
+  "module_order": [
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean",
+    "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean",
+    "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+  ],
+  "proof_acceptance": false,
+  "qualification": "LOCAL_OR_CI_NATIVE_FOUNDATIONS_ONLY",
+  "registry": "/workspace/scratch/1bd08c5a1158/native-stage/verification/round8-native-20261214/FOUNDATIONS_REGISTRY.json",
+  "registry_sha256": "a28f504fc6792b5fd359bfc654678490eb5fd484c3894c89df95ee9e285a5315",
+  "repo": "/workspace/scratch/1bd08c5a1158/zeta-23-lean",
+  "schema": "ROUND8_NATIVE_FOUNDATIONS_PREPARATION_V1",
+  "source_root": "/workspace/scratch/1bd08c5a1158/native-stage",
+  "sources": {
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums",
+        "Mathlib.Algebra.Order.Floor.Ring",
+        "Mathlib.Algebra.Order.Floor.Semifield",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic"
+      ],
+      "sha256": "7ded71b63506e6b4e77b4e5bf0cd57ce86efea59fbe874215c931ef8b5e5c6e7"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean": {
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "70fe159cd1b7643ec5a6520c0a3bf2c0c1ccd8fa1f8e64e393a19d827ed58927"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "sha256": "93d008d4f9eb1423d7757dc3c832d0422f07c5d279c52bf6dc9d7dab7e1e191f"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "01c5dc94cb67dbb57dafa8f9443542565b70d5bd67bb314cb2c23c20a36748ce"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums",
+        "Mathlib.Algebra.Order.Floor.Ring",
+        "Mathlib.Algebra.Order.Floor.Semifield",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Ring.Periodic",
+        "Mathlib.Data.Nat.Factorial.Basic"
+      ],
+      "sha256": "6e196364bfde186671496a8cde1357be2c881ba8815aa7d9fd7c0c8df862fadb"
+    },
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean": {
+      "imports": [
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "sha256": "26444b8cfb4b4ee8dc12f0404a0ad0d9700b01d1c4a5aa4e39895c6ff64163ab"
+    },
+    "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean": {
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "d2d46499a0196c21ff3baf5b21c470179ffe8fd26e675e8d291dc49106f21408"
+    },
+    "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean": {
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "sha256": "90ca27a70a85a5e5841579b8ea850463cca702852aa12447443dee206634b2cf"
+    },
+    "verification/round8-native-20261214/Round8AnalyticExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.ParitySums",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.CoefficientBounds",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Residual",
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.GramAlgebra"
+      ],
+      "sha256": "4a0a2b45efe9061e0aa35239193551ccda0c02e95bbf47a0d1ce911573289a5f"
+    },
+    "verification/round8-native-20261214/Round8FiniteExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities"
+      ],
+      "sha256": "6c721515f0b1d4d45f63f277e1326ebc50940bbe8849b2fa3826281e63e3333e"
+    },
+    "verification/round8-native-20261214/Round8ScaleExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ThetaPrimeBands.Scale"
+      ],
+      "sha256": "fb098716cdff79df7f176bb16245a46317658b2db6f0ac9814465fe1d3d11c6a"
+    },
+    "verification/round8-native-20261214/Round8SourceExpected.lean": {
+      "imports": [
+        "Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source"
+      ],
+      "sha256": "9149c8209e3e45a5353480df7df980a6bd7cf7a91a7def5362cad3a5d5c31ff6"
+    }
+  },
+  "stage": "/workspace/scratch/1bd08c5a1158/native-qualification-stage",
+  "status": "PREPARED_NOT_COMPILED"
+}

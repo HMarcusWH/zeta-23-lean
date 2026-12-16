@@ -1,0 +1,19 @@
+{
+  "schema": "STEP4_EMERGENCY_MERGE_RECEIPT_V1",
+  "repaired": "3dc1cc3f0bceb11f34ac222ca4088a6de350395b",
+  "research": "da429f767bc4bad8d815f7aed2b85982ad15f237",
+  "main_before": "f6471f0e2027e2aaaca1315e0768826ee01e5840",
+  "authored": "d5cf88cbbd89f98b770ae535af3063899af8591c",
+  "seal": "3f46783d75a6360aa69bd470fc5071bdb16c9107",
+  "pr340_merge": "815e887364b2d21c317d287d13664c6a4bba3647",
+  "pr333_merge": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+  "sealed_and_published_tree": "1c768958c7d18b37036d3f760123636c3958f968",
+  "source_preservation": "PASS",
+  "canonical_freshness": "PENDING_SEPARATE_CANONICAL_PIPELINE",
+  "full_compiler_qualification": "PENDING",
+  "proof_acceptance": false,
+  "RH": "OPEN",
+  "C1": "OPEN",
+  "Step4": "OPEN"
+}
+

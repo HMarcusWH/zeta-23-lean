@@ -1,0 +1,6 @@
+negative_mellin_removable_zero.lean:8:2: error: Type mismatch
+  zeta_sourceDirichlet_removable J o e hJ heven
+has type
+  Tendsto (fun s => riemannZeta s * sourceDirichlet J o e s) (𝓝[≠] 1) (𝓝 (deriv (sourceDirichlet J o e) 1))
+but is expected to have type
+  Tendsto (fun s => riemannZeta s * sourceDirichlet J o e s) (𝓝[≠] 1) (𝓝 0)

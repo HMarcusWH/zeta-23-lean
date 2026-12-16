@@ -205,7 +205,19 @@ jobs:
           out="$RUNNER_TEMP/documentation-review"
           python3 -B -m research.RHRC.integration.documentation_2026_11_21.check_documentation | tee "$out/links.log"
           if git merge-base --is-ancestor 1da0bcb38aad454cb84682053bccc2118dcfe065 HEAD; then
-            python3 -B -m research.RHRC.integration.documentation_combined.check_publication --fetch-pins | tee "$out/publication-links.log"
+            if [[ "$(git rev-parse HEAD)" != c69804f399839dec6ea972bca4a7b0cab49d9092 ]] &&
+               git merge-base --is-ancestor c69804f399839dec6ea972bca4a7b0cab49d9092 HEAD; then
+              python3 -B -m research.RHRC.integration.documentation_combined.check_round8_publication --fetch-pins | tee "$out/publication-links.log"
+              suites=(
+                research.RHRC.integration.documentation_combined.test_round8_publication
+                research.RHRC.integration.documentation_combined.test_step4_ci_guards
+                research.RHRC.integration.documentation_combined.test_step4_ci_repair_scope
+              )
+              python3 -B -m unittest "${suites[@]}"
+              python3 -O -B -m unittest "${suites[@]}"
+            else
+              python3 -B -m research.RHRC.integration.documentation_combined.check_publication --fetch-pins | tee "$out/publication-links.log"
+            fi
             python3 -B -m unittest research.RHRC.integration.documentation_combined.test_december_publication_scope
             python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_december_publication_scope
           fi

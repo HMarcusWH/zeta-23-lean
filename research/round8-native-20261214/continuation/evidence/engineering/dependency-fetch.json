@@ -1,0 +1,61 @@
+{
+  "packages": [
+    {
+      "name": "plausible",
+      "revision": "123d15766ba49356c02ebad2a4462dfe12d79899",
+      "tree": "1df1ffdb3d662200ad45e410c68aacff76d1fbc1",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "f5c090429dff3cf66cb65562526c9ea6e8edfbcb",
+      "tree": "431681acd0fc1410d3db4eb89752018bd399b14e",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "revision": "bb3469a87774349fe01898d8bf2fc6a1ce6411ca",
+      "tree": "0891265502eb6718a14fd40760e762f371b4a72f",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "222c58dad7706a6e7cae46c0edd65ea881d3ee27",
+      "tree": "410ccf8617a53af7c5534455b0d80cc702e837f4",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "aesop",
+      "revision": "7db8190085343afde2f5d2cdcc9bac719b6ec02c",
+      "tree": "cfffae8acc28cb304ff1cb24afcbba0cdf957557",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "Qq",
+      "revision": "ef42f8944eaf5b6cbfbe75d1917d824c7dd6cf33",
+      "tree": "c15652868106a96765c25dfeed01025e2a8cdc49",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "name": "batteries",
+      "revision": "76e1c118b0700b4ceafe99532e887d6431625e1a",
+      "tree": "9d0aee6b2d05b2bb599f5e0c35617ef602f2e6c5",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "revision": "1319485273bf87833fa472afbcefdedecb16b45f",
+      "tree": "422055578e0ada4db1e19c027ced577439d34820",
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "mathlib",
+      "revision": "51e6992efd06126df61a496bebf8f49482a4e129",
+      "tree": "e7bfd7bc39c98874e58fa69f2644bb0fa9c0e5bf",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    }
+  ],
+  "proof_acceptance": false,
+  "schema": "PR333_NATIVE_DEPENDENCY_SOURCES_V1",
+  "status": "PINNED_SOURCES_ONLY_NO_OBJECTS"
+}

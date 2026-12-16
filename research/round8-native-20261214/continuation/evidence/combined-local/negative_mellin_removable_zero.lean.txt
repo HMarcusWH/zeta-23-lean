@@ -1,0 +1,8 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Mellin
+open scoped Topology
+open Filter
+open Zeta23.Step4Compression.Native.ExactPrefixEnergy
+example (J : ℕ) (o e : ℝ) (hJ : 0 < J) (heven : Even J) :
+    Tendsto (fun s : ℂ => riemannZeta s * sourceDirichlet J o e s)
+      (𝓝[≠] 1) (𝓝 (0 : ℂ)) := by
+  exact zeta_sourceDirichlet_removable J o e hJ heven

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+    "env",
+    "/home/agent/zeta23-continuation-env/.lake/packages/mathlib/.lake/build/bin/cache",
+    "get",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "Mathlib.NumberTheory.AbelSummation",
+    "Mathlib.Analysis.MellinTransform",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Convex.PathConnected",
+    "Mathlib.Topology.Algebra.Order.Floor",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Data.Real.Archimedean",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Algebra.Order.Group.Unbundled.Int",
+    "Mathlib.Algebra.BigOperators.Ring.Multiset",
+    "Mathlib.Algebra.Ring.Pi",
+    "Mathlib.Algebra.BigOperators.Group.List.Lemmas",
+    "Mathlib.Algebra.Group.Subgroup.Defs",
+    "Mathlib.Data.Matrix.Mul",
+    "Mathlib.Tactic.NoncommRing",
+    "Mathlib.Algebra.GradedMonoid",
+    "Mathlib.Algebra.Group.Submonoid.BigOperators"
+  ],
+  "cwd": "/home/agent/zeta23-continuation-env",
+  "exit_code": 0,
+  "seconds": 14.772,
+  "proof_acceptance": false,
+  "dependency_objects": "SELECTIVE_PUBLIC_CACHE"
+}

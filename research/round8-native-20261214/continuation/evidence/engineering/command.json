@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/agent/zeta23-runtime/lean-4.33.0-rc2-linux/bin/lake",
+    "env",
+    "lean",
+    "/workspace/library-files/zeta23-continuation-build-20261214/registry-origin-audit/RegistryOriginAudit.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 12.349,
+  "registry_sha256": "d43f0517774418c4bbfd306429fff74d3595faf4134c904646c7e4091453d0dc",
+  "probe_sha256": "d1659c9a4cdd7a39d1ae85ab75163baac720cd9e54627c2f4b3e957591d7fd21",
+  "proof_acceptance": false
+}

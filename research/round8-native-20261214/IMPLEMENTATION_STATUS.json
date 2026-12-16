@@ -1,0 +1,567 @@
+{
+  "C1": "OPEN",
+  "RH": "OPEN",
+  "Step4": "OPEN",
+  "baseline": "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee",
+  "closed_work_packages": [],
+  "expected_consumers": 4,
+  "native_modules": 8,
+  "packages": [
+    {
+      "full_qualification": "PENDING",
+      "id": "A01",
+      "implementation_status": "IMPLEMENTED_FOUNDATION_CONTRACT",
+      "note": "Actual prefix/tails/support and genuine rational-real transport; independent literal constructors checked.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A02",
+      "implementation_status": "IMPLEMENTED_SUBSET",
+      "note": "Finite real parity/halving identities and divisor-floor inversion; complex Dirichlet recurrence remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A03",
+      "implementation_status": "IMPLEMENTED_FOUNDATION_CONTRACT",
+      "note": "Actual determinant D>=1/12, both repaired moments, uniqueness, general coefficient cap and all three cap49 roots.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A04",
+      "implementation_status": "IMPLEMENTED_SUBSET",
+      "note": "Prefix, bound, periodicity, unit-cell constancy and integer-period zero mean; continuous integral mean remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A05",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A06",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A07",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A08",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A09",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A10",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A11",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A12",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A13",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A14",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A15",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A16",
+      "implementation_status": "ALGEBRAIC_SUPPORT_ONLY",
+      "note": "Coordinate SOS and overlapping-bound receiver; actual source covariance/conditioning still open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A17",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "A18",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P00",
+      "implementation_status": "NUMERICAL_SUPPORT_ONLY",
+      "note": "Scale arithmetic and delta selection; no actual regular-band structure construction.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P01",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P02",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P03",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P04",
+      "implementation_status": "NUMERICAL_SUPPORT_ONLY",
+      "note": "Positive separation exponent for an arbitrary real beta>1/2; no analytic fixed-zero band witness.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P05",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P06",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P07",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P08",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P09",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "P10",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T01",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T02",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T03",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T04",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T05",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T06",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T07",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T08",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T09",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T10",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T11",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T12",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T13",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T14",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T15",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T16",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T17",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T18",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T19",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T20",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T21",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T22",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T23",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T24",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T25",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T26",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T27",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T28",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T29",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T30",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T31",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T32",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T33",
+      "implementation_status": "FINITE_INSTANCES_ONLY",
+      "note": "Actual bit polynomial at k=2,3 and one Dwork identity; full ordered-bit theorem remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T34",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T35",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "T36",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "C01",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "C02",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "C03",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    },
+    {
+      "full_qualification": "PENDING",
+      "id": "C04",
+      "implementation_status": "NOT_IMPLEMENTED_IN_THIS_TRANCHE",
+      "note": "The original contract remains open.",
+      "original_status": "OPEN_NATIVE_FORMALIZATION",
+      "package_closed": false
+    }
+  ],
+  "proof_acceptance": false,
+  "schema": "ROUND8_NATIVE_IMPLEMENTATION_STATUS_V1",
+  "selected_roots": 44,
+  "work_package_count": 69
+}

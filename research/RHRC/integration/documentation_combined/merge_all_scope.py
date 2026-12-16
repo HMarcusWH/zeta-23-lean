@@ -269,6 +269,34 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    receipt_base = "89af0fdf0049086224ba67548c8889fc1aa911bb"
+    if head != receipt_base and composition_ancestor(receipt_base):
+        from . import step4_opica_receipt_scope
+        return step4_opica_receipt_scope.inspect(repo, head)
+    require(combined.PREFIX + "step4_opica_receipt_scope.py" not in tree(repo, head),
+            "Unreviewed Round 4 archive reader marker")
+
+    ci_repair_base = "c69804f399839dec6ea972bca4a7b0cab49d9092"
+    if head != ci_repair_base and composition_ancestor(ci_repair_base):
+        from . import step4_ci_repair_scope
+        return step4_ci_repair_scope.inspect(repo, head)
+    require(combined.PREFIX + "step4_ci_repair_scope.py" not in tree(repo, head),
+            "Unreviewed native CI repair source marker")
+
+    native_continuation_base = "96555f1f47974e1844dbc74b44d289c1f386f297"
+    if head != native_continuation_base and composition_ancestor(native_continuation_base):
+        from . import step4_native_continuation_scope
+        return step4_native_continuation_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_NATIVE_CONTINUATION_SCOPE.json" not in tree(repo, head),
+            "Unreviewed native continuation source marker")
+
+    native_round8_base = "ea9772aebc3abed9c655dfa9068ad52c26a3e3ee"
+    if head != native_round8_base and composition_ancestor(native_round8_base):
+        from . import step4_native_round8_scope
+        return step4_native_round8_scope.inspect(repo, head)
+    require(combined.PREFIX + "STEP4_NATIVE_ROUND8_SCOPE.json" not in tree(repo, head),
+            "Unreviewed native Round8 source marker")
+
     composed_v2_repair = "3dc1cc3f0bceb11f34ac222ca4088a6de350395b"
     composed_v2_research = "da429f767bc4bad8d815f7aed2b85982ad15f237"
     if composition_ancestor(composed_v2_repair) and composition_ancestor(composed_v2_research):
