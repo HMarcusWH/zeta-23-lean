@@ -71,7 +71,7 @@ def inspect_receipt(repo, head):
 
 # Preserve the complete archive-reader lineage before admitting the period repair.
 PERIOD_BASE = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
-PERIOD_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_AUTHORED = "f8d126b9c002be96714cbef333684ce5ac381bc7"
 PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V1"
 PERIOD_EDITS = frozenset({
     SELF, PREFIX + "test_step4_ci_repair_scope.py",
