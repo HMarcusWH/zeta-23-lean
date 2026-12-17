@@ -39,22 +39,23 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
   choose Φ hΦ H using H _ Λ q
   choose A L l m o using
     exists_dual_pairing_of_isHCParam D.isHCParam_Y ((D.endWeightData false).2.2.2 0 bot_le)
-  choose β H using H _ (D.gridPeriod_eq_endPeriod Φ) g
+  choose β₀ H using H _ (D.gridPeriod_eq_endPeriod Φ) g
   simp_rw [H] at J
-  set β := α * β
-  choose a b _ using boxes_endWeightData_le
+  let β := α * β₀
+  choose a b _ using boxes_endWeightData_le (D := D)
   let e := (D.gridSpace 0 ..).algFormEquiv ((D.endWeightData true).2.2.2 0 bot_le)
     (principalLevel _ D.gridLevelGen)
   let S := {φ : D.gridLevelForms D.m | IsShort (exp (D.x^99*D.b^2)) (e.symm φ).1}
   have hS : span ℂ S = ⊤ := by
-    have hs := span_isShort_eq_top (B := (D.x^99*D.b^2).exp)
-      (classAut_eq_bot_of_le_chosenLevel (principalLevel_le_chosenLevel
-        piGBar_dvd_gridLevelGen) (a _ zero_le)) P.cycloConductor_mem_different
-      (by grw [b,a] <;> simp)
-      (by grw [shortBasisConst,a _ zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound)
-    have he := congrArg (fun U => U.map e.toLinearMap) hs
-    rw [Submodule.map_span,Submodule.map_top] at he
-    simpa [S,e.image_eq_preimage_symm,LinearMap.range_eq_top.mpr e.surjective] using he
+    -- Rewrite in the space of e, so the level, weight and determinant
+    -- character are fixed before the two numerical obligations are solved.
+    symm
+    erw [← e.range, e.range_eq_map, ← span_isShort_eq_top (B := (D.x^99*D.b^2).exp)
+      (D.classAut_eq_bot_of_le_chosenLevel (D.principalLevel_le_chosenLevel
+        D.piGBar_dvd_gridLevelGen) (a true zero_le)) P.cycloConductor_mem_different
+      (by grw [b, a] <;> simp)
+      (by grw [shortBasisConst, a true zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound),
+      map_span, e.image_eq_preimage_symm] <;> rfl
   let F := (D.goodProjTranslate 1).comp r
   have hF : F.range = ⊤ := by
     dsimp [F]
@@ -88,30 +89,30 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
     erw [← ofAlgForm_toAlgForm D.isHCParam_Y (liftChainY _ _ _),
       integral_mul_eq_classIntegral D.isHCParam_Y (D.levelY ϑ _) (isAutomorphic_algFormCoeff _) _
       (l _ _), classIntegral_eq_classSum, classSum_deltaForm fun _ ↦ .mk' (· ⬝ᵥ _) (by simp)] at p
-    · apply m54_level_index_cancel ν (stdLevelIndex (D.levelY ϑ D.m):ℂ)
-          _ β (c ϑ:ℂ) _ hν (by simp)
-      simpa [ν,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm,-card_pi] using p
+    · refine m54_level_index_cancel ν (stdLevelIndex (D.levelY ϑ D.m) : ℂ)
+        _ β (c ϑ : ℂ) _ hν (by simp) ?_
+      exact p.trans (mul_assoc α β₀ _).symm
     · intros; rw [levelSpace_smoothFormRep_apply (χ := 1) (by simpa)]; simpa using! L ..
     · intro _ h g; simpa using! congr($((ξ ..).2 ⟨_,h⟩).1 g ⬝ᵥ _ *ᵥ $(q _ h).1 g)
   -- The scaled left inverse of A and a single nonzero selected generator
   -- exclude beta=0. No unconditional division or chosen Associated unit.
+  let h : ℂ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
+  have hh : h ≠ 0 := by dsimp [h]; simp
   have hβ : β ≠ 0 := by
     intro hb
     let i : Fin k := ⟨0,hk⟩
-    have hzero : D.iotaAtLevel 1 (r (φ i)) = D.iotaAtLevel 1 0 := by
+    have hrzero : r (φ i) = 0 := by
+      apply D.iotaAtLevel_injective 1
+      rw [map_zero]
       apply Subtype.ext
       apply Subtype.ext
       funext x
-      change (D.ι 1 (r (φ i))).1 x = 0
-      apply m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) _ (by simp)
-      · intro w; simpa only [Matrix.mulVec_mulVec] using m.choose_spec w
-      · intro v
-        simpa [hb] using raw 1 x v (φ i)
-    have hrzero := D.iotaAtLevel_injective 1 hzero
+      change (D.ι .one (r (φ i))).1 x = 0
+      refine m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) h hh m.choose_spec _ ?_
+      intro v
+      simpa only [hb, zero_div, mul_zero, zero_mul] using! raw 1 x v (φ i)
     have hz0 : z i = 0 := by rw [← hφeq i]; simp [F,hrzero]
-    exact hiz.ne_zero (Sum.inr i) (by simpa using hz0)
-  let h : ℂ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
-  have hh : h ≠ 0 := by dsimp [h]; simp
+    exact hiz.ne_zero (Sum.inr i) hz0
   let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
   have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
   let ψ : Fin k → D.principalForms (D.spaceY 0) := fun i => scale • r (φ i)
@@ -134,15 +135,15 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
         integralForms (l:=p) ι := by
     intro i ϑ p _ ι q
     have hs : IsShort (exp (D.x^99*D.b^2)) (e.symm (φ i)).1 := hφ i
-    apply weylGauge_le_one_of_integralAbove _
-    intro x hx j
-    have he := congr($(m.choose_spec _) j).symm.trans (ht ϑ x _ (φ i))
+    refine weylGauge_le_one_of_integralAbove _ fun x hx j ↦ ?_
+    have he := congr($(m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm.trans
+      (ht ϑ x ((m.choose.map (↑)) j) (φ i))
     have hcancel := mul_left_cancel₀ hh he
     -- Preserve the literal local test and the single N. Do not equate
     -- valuations at j and j composed with conjugation.
     exact congr($hcancel ∈ embValRing).mpr (B (hΦ ϑ) (E ϑ x _ (φ i)) q
-      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp) ..).trans
-        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff,*]))
+      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp)).trans
+        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff, hx]))
         (by simpa using! hs.1 p ·)))
   -- The actual normalized self-test, with a separate real scalar payment.
   -- No new sharper-norm premise is added to this theorem's interface.
@@ -158,22 +159,22 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
       (B := (ite · (exp G) (weylNormSq w)))
       (Bool.rec (fun _ ↦ h' .. ▸ (weylNormSq_deltaForm_le (by simp) ..).trans
         (by simp [D.classAut_eq_bot_of_le_chosenLevel (levelY_le_chosenLevel ..) (a false zero_le),comp_def])) (hs.2 σ))
-    let p : ℂ := endPeriod (Φ 1) (·.rec (Ξ 1 x (σ.symm ∘ w)) (φ i).1)
-    have htransport : w ⬝ᵥ A.map (↑) *ᵥ (σ ∘ (D.ι 1 (ψ i)).1 x) =
-        σ ((σ.symm ∘ w) ⬝ᵥ A.map (↑) *ᵥ (((c 1/c 1:ℂ) • D.ι 1 (scale • r (φ i))).1 x)) := by
+    let p : ℂ := endPeriod (Φ 1) (·.rec (Ξ .one x (σ.symm ∘ w)) (φ i).1)
+    have htransport : w ⬝ᵥ A.map (↑) *ᵥ (σ ∘ (D.ι .one (ψ i)).1 x) =
+        σ ((σ.symm ∘ w) ⬝ᵥ A.map (↑) *ᵥ (((c 1/c 1:ℂ) • D.ι .one (scale • r (φ i))).1 x)) := by
       simpa [ψ,Function.comp_def] using
         (m54_int_bilinear_map A σ (σ.symm ∘ w)
-          (((c 1/c 1:ℂ) • D.ι 1 (scale • r (φ i))).1 x)).symm
+          (((c 1/c 1:ℂ) • D.ι .one (scale • r (φ i))).1 x)).symm
     have heq : (weylNormSq w:ℂ) = σ (h*((N:ℂ)*p)) :=
       (PolyRep.coe_weylNormSq w).trans ((v w).symm.trans
-        (htransport.trans (by simpa [p] using congrArg σ (ht 1 x (σ.symm ∘ w) (φ i)))))
+        (htransport.trans (congrArg σ (ht 1 x (σ.symm ∘ w) (φ i)))))
     let H0 : ℝ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
     have hH0 : 0≤H0 := by dsimp [H0]; positivity
     have he : weylNormSq w = H0*(N:ℝ)*‖σ p‖ := by
       have hm := congrArg norm heq
       simpa [h,H0,norm_mul,abs_of_nonneg hS0,abs_of_nonneg hH0,mul_assoc] using hm
     have hperiod : ‖σ p‖ ≤ exp P0*sqrt (weylNormSq w)*exp (G/2) := by
-      simpa [p,P0,← Real.exp_half] using hs'
+      simpa [p,P0,← Real.exp_half] using! hs'
     have hbound := m54_paid_self_test (weylNormSq w) H0 (N:ℝ) G P0 ‖σ p‖
       hS0 hH0 (by positivity) (m54_actual_hook D) hNsize he hperiod
     exact hbound.trans (Real.exp_le_exp.mpr (m53_price_three D.x D.b D.le_of_hasLogBound))
@@ -201,6 +202,6 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
       independent := m53_scale_append y z scale hscale hiz
       dim_eq := hdim
       prefix_cov := hy }
-  exact ⟨w, by simpa [w] using hnorm⟩
+  exact ⟨w, hnorm⟩
 
 end Zeta23Arithmetic.Research.Step4Compression.Continuation
