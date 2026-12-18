@@ -22,6 +22,9 @@ jobs:
           - epoch: compact
             scope: continuation-m54-sharp-handoff
             purpose: stock
+          - epoch: compact
+            scope: continuation-m54-sharp-period
+            purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
       STEP4_REPLAY_SCOPE: ${{ matrix.scope }}

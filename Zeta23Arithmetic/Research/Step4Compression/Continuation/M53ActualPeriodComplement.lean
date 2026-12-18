@@ -149,9 +149,16 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
     have hcancel := mul_left_cancel₀ hh he
     -- Preserve the literal local test and the single N. Do not equate
     -- valuations at j and j composed with conjugation.
+    -- Resolve the level and its instances on Y before transporting the
+    -- bound to the definitionally equal false grid index.
+    have hδ (g : Gf D.E (D.Y D.m)) :
+        weylGauge (D.endWeightData false).1 (endDetExp false 0) g
+          ((ξ ϑ x (fun l ↦ (m.choose j l : ℂ))).1.1 g) ≤ 1 := by
+      refine (weylGauge_deltaForm_le (n := D.Y D.m) (K := D.levelY ϑ D.m)
+        (χ := 1) (p := p) (by simp)).trans ?_
+      exact (weylGauge_le_one_iff _ hx).2 (fun l ↦ by simp [IsUltrametricDist.norm_intCast_le_one])
     exact congr($hcancel ∈ embValRing).mpr (B (hΦ ϑ) (E ϑ x _ (φ i)) q
-      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp)).trans
-        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff, hx]))
+      (Bool.rec (fun y ↦ h' .. ▸ hδ y)
         (by simpa using! hs.1 p ·)))
   -- Retained dual-isometry self-test, with the original safe output
   -- bound for M49 compatibility. The sharper numerical bound is proved
