@@ -43,6 +43,11 @@ HANDOFFS = {
     PREFIX + "M54SharpHandoff.lean": ("M54-SHARP-HANDOFF", "69869652149a2a8adbdd854da86a1c4831bd9fcb", 2),
 }
 SOURCES = frozenset(OWNERS) | frozenset(HANDOFFS)
+PERIOD_V3_BASE = "77e705cddb6cde8d29e1888fd1dac6fc9fb7b966"
+PERIOD_V3_BLOBS = {
+    PREFIX + "M53ActualPeriodComplement.lean": "da2558221fe5d4b7fc85469a0af80f81179e1196",
+    PREFIX + "M54ActualPeriodSelfTest.lean": "1275cac2ff265723af896068f3230daafac535a0",
+}
 
 
 def require(condition, message):
@@ -126,6 +131,17 @@ def authenticate(repo, head, source, frozen_blob, owner):
     revision = lambda ref: git(repo, "rev-parse", ref).decode().strip()
     active = revision(head + ":" + source)
     current = git(repo, "show", head + ":" + source)
+    if source in PERIOD_V3_BLOBS and head != PERIOD_V3_BASE and is_ancestor(repo, PERIOD_V3_BASE, head):
+        # Recheck the complete period or handoff history at the generated V2
+        # commit before accepting a new proof body under the same declarations.
+        original = authenticate(repo, PERIOD_V3_BASE, source, frozen_blob, owner)
+        previous = PERIOD_V3_BASE + ":" + source
+        require(original and original["effective_blob"] == revision(previous)
+                and active == PERIOD_V3_BLOBS[source] and active != original["effective_blob"]
+                and declaration_headers(current) == declaration_headers(git(repo, "show", previous)),
+                "Period replay candidate differs from the third reviewed repair")
+        return {**original, "period_v3_predecessor": PERIOD_V3_BASE,
+                "period_v2_blob": original["effective_blob"], "effective_blob": active}
     if source in HANDOFFS:
         expected_owner, expected_blob, count = HANDOFFS[source]
         require((owner, frozen_blob) == (expected_owner, expected_blob),

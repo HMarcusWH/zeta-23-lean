@@ -54,12 +54,13 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
         D.piGBar_dvd_gridLevelGen) (a true zero_le)) P.cycloConductor_mem_different
       (by grw [b, a] <;> simp)
       (by grw [shortBasisConst, a true zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound),
-      map_span, e.image_eq_preimage_symm] <;> rfl
+      Submodule.map_span, e.image_eq_preimage_symm]
+    rfl
   let F := (D.goodProjTranslate 1).comp r
   have hF : F.range = ⊤ := by
     dsimp [F]
     rw [LinearMap.range_comp_of_range_eq_top _ R]
-    simp [range_smul,NeZero.ne,Module.End.one_eq_id] <;> rfl
+    simp [range_smul, NeZero.ne, Module.End.one_eq_id]
   obtain ⟨k,z,hz,hiz,hdim⟩ := exists_extend_basis_of_span_eq_top hi
     (m53_span_image_top F S hS hF)
   choose φ hφ hφeq using hz
@@ -85,7 +86,7 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
   have cancel (I a t d : ℂ) (hI : I ≠ 0)
       (he : I * ((ν * I)⁻¹ * a) = β * (t / d)) : a = ν * (β / d) * t := by
     calc
-      a = ν * (I * ((ν * I)⁻¹ * a)) := by field_simp [hν, hI] <;> ring
+      a = ν * (I * ((ν * I)⁻¹ * a)) := by field_simp [hν, hI]
       _ = ν * (β * (t / d)) := by rw [he]
       _ = ν * (β / d) * t := by simp only [div_eq_mul_inv]; ring
   have raw (ϑ : D.MFoldTwist) x v (φ : D.gridLevelForms D.m) :
@@ -116,7 +117,10 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
       refine m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) h hh m.choose_spec _ ?_
       intro v
       simpa only [hb, zero_div, mul_zero, zero_mul] using! raw 1 x v (φ i)
-    have hz0 : z i = 0 := by rw [← hφeq i]; simp [F,hrzero]
+    have hz0 : z i = 0 := by
+      rw [← hφeq i]
+      simp [F, hrzero]
+      rfl
     exact hiz.ne_zero (Sum.inr i) hz0
   let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
   have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
@@ -141,14 +145,22 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
     intro i ϑ p _ ι q
     have hs : IsShort (exp (D.x^99*D.b^2)) (e.symm (φ i)).1 := hφ i
     refine weylGauge_le_one_of_integralAbove _ fun x hx j ↦ ?_
-    have he := congr($(m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm.trans
-      (ht ϑ x ((m.choose.map (↑)) j) (φ i))
+    have hleft := (congrFun (m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm
+    have htest := ht ϑ x (fun l ↦ (m.choose j l : ℂ)) (φ i)
+    have he := hleft.trans htest
     have hcancel := mul_left_cancel₀ hh he
     -- Preserve the literal local test and the single N. Do not equate
     -- valuations at j and j composed with conjugation.
+    -- Resolve the level and its instances on Y before transporting the
+    -- bound to the definitionally equal false grid index.
+    have hδ (g : Gf D.E (D.Y D.m)) :
+        weylGauge (D.endWeightData false).1 (endDetExp false 0) g
+          ((ξ ϑ x (fun l ↦ (m.choose j l : ℂ))).1.1 g) ≤ 1 := by
+      refine (weylGauge_deltaForm_le (n := D.Y D.m) (K := D.levelY ϑ D.m)
+        (χ := 1) (p := p) (by simp)).trans ?_
+      exact (weylGauge_le_one_iff _ hx).2 (fun l ↦ by simp [IsUltrametricDist.norm_intCast_le_one])
     exact congr($hcancel ∈ embValRing).mpr (B (hΦ ϑ) (E ϑ x _ (φ i)) q
-      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp)).trans
-        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff, hx]))
+      (Bool.rec (fun y ↦ h' .. ▸ hδ y)
         (by simpa using! hs.1 p ·)))
   -- Retained dual-isometry self-test, with the original safe output
   -- bound for M49 compatibility. The sharper numerical bound is proved
@@ -163,8 +175,8 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
       (Bool.rec (fun _ ↦ h' .. ▸ (weylNormSq_deltaForm_le (by simp) ..).trans
         (by simp [D.classAut_eq_bot_of_le_chosenLevel (levelY_le_chosenLevel ..) (a false zero_le),comp_def])) (hs.2 σ))
     have he := congr(‖$((PolyRep.coe_weylNormSq w).trans ((v w).symm.trans (.trans
-      (by simp [dotProduct,mulVec]; rfl) congr(σ $(ht 1 x (σ.symm ∘ w) (φ i))))))‖).le
-    simp [h,ψ,abs_of_nonneg,← mul_assoc,le_of_lt] at he hs'
+      (by simp [ψ, dotProduct, mulVec]; rfl) congr(σ $(ht 1 x (σ.symm ∘ w) (φ i))))))‖).le
+    simp [h, abs_of_nonneg, ← mul_assoc, le_of_lt] at he hs'
     nth_grw 1 [hookNumber_le (by exact b false zero_le),hs',hNsize,← mul_assoc,
       ← mul_assoc,mul_right_comm] at he
     exact (sqrt_le_iff.1 (div_sqrt ▸ div_le_of_le_mul₀ (by simp) (by positivity) he)).2.trans

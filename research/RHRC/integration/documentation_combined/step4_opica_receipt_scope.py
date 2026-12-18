@@ -87,7 +87,7 @@ PERIOD_EDITS = frozenset({
 # distinct, including their source inventories and their seal-only children.
 PERIOD_V2_BASE = "acae20522c6194f331d6a83fd6e79174afb25f9f"
 PERIOD_V2_AUTHORED = "f53669295f4484c6a28e87bc0e2389a4b25c413d"
-PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V2"
+PERIOD_V2_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V2"
 PERIOD_V2_EDITS = frozenset({
     SELF, PREFIX + "test_step4_ci_repair_scope.py",
     "verification/step4-pr333/replay_intake_transition.py",
@@ -98,11 +98,27 @@ PERIOD_V2_EDITS = frozenset({
     "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean",
 })
 
+# V3 starts only after the reviewed V2 seal and its generated child.
+PERIOD_V3_BASE = "77e705cddb6cde8d29e1888fd1dac6fc9fb7b966"
+PERIOD_V3_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V3"
+PERIOD_V3_EDITS = frozenset({
+    SELF, PREFIX + "test_step4_ci_repair_scope.py",
+    "verification/step4-pr333/replay_intake_transition.py",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean",
+})
+PERIOD_INVENTORIES = {
+    PERIOD_BASE: PERIOD_EDITS,
+    PERIOD_V2_BASE: PERIOD_V2_EDITS,
+    PERIOD_V3_BASE: PERIOD_V3_EDITS,
+}
+
 
 def check_period_edits(parents, before, after, *, base=PERIOD_BASE):
-    require(base in (PERIOD_BASE, PERIOD_V2_BASE) and parents == [base]
+    require(base in PERIOD_INVENTORIES and parents == [base]
             and before.keys() == after.keys(), "Period replay parent or inventory differs")
-    edits = PERIOD_EDITS if base == PERIOD_BASE else PERIOD_V2_EDITS
+    edits = PERIOD_INVENTORIES[base]
     require({p for p in before if before[p] != after[p]} == edits
             and all(after[p][:2] == REGULAR for p in edits), "Period replay edits differ")
 
@@ -147,12 +163,20 @@ def inspect(repo, head):
     report = inspect_receipt(repo, PERIOD_BASE)
     require(report["receipt_repair_transitions"][-1]["kind"] == "generated",
             "Period replay requires the generated archive-reader baseline")
-    if not descendant(repo, PERIOD_V2_BASE, head):
-        return inspect_period(repo, head, report, PERIOD_BASE, PERIOD_AUTHORED, PERIOD_V1_SCHEMA)
-    inspect_period(repo, PERIOD_V2_BASE, report, PERIOD_BASE, PERIOD_AUTHORED, PERIOD_V1_SCHEMA)
-    steps = report["period_repair_transitions"]
-    require([(step["kind"], step["commit"]) for step in steps] == [
-        ("seal", "225323f54a1b750fcbc642261d77af4072fea5a1"), ("generated", PERIOD_V2_BASE)],
-        "Period replay requires the reviewed V1 seal and generation")
-    report["period_v1_transitions"] = steps
-    return inspect_period(repo, head, report, PERIOD_V2_BASE, PERIOD_V2_AUTHORED, PERIOD_SCHEMA)
+    # Each predecessor must end at its exact generated child. Preserve its
+    # evidence before inspect_period records the next epoch in the report.
+    for version, base, authored, schema, seal, generated in (
+        ("v1", PERIOD_BASE, PERIOD_AUTHORED, PERIOD_V1_SCHEMA,
+         "225323f54a1b750fcbc642261d77af4072fea5a1", PERIOD_V2_BASE),
+        ("v2", PERIOD_V2_BASE, PERIOD_V2_AUTHORED, PERIOD_V2_SCHEMA,
+         "4f0d04e94eb7a28c6ace5c9a7ee5516b574fd5df", PERIOD_V3_BASE),
+    ):
+        if not descendant(repo, generated, head):
+            return inspect_period(repo, head, report, base, authored, schema)
+        inspect_period(repo, generated, report, base, authored, schema)
+        steps = report["period_repair_transitions"]
+        require([(step["kind"], step["commit"]) for step in steps] ==
+                [("seal", seal), ("generated", generated)],
+                f"Period replay requires the reviewed {version} seal and generation")
+        report[f"period_{version}_transitions"] = steps
+    return inspect_period(repo, head, report, PERIOD_V3_BASE, PERIOD_V3_AUTHORED, PERIOD_SCHEMA)

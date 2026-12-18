@@ -55,12 +55,13 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
         D.piGBar_dvd_gridLevelGen) (a true zero_le)) P.cycloConductor_mem_different
       (by grw [b, a] <;> simp)
       (by grw [shortBasisConst, a true zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound),
-      map_span, e.image_eq_preimage_symm] <;> rfl
+      Submodule.map_span, e.image_eq_preimage_symm]
+    rfl
   let F := (D.goodProjTranslate 1).comp r
   have hF : F.range = ⊤ := by
     dsimp [F]
     rw [LinearMap.range_comp_of_range_eq_top _ R]
-    simp [range_smul,NeZero.ne,Module.End.one_eq_id] <;> rfl
+    simp [range_smul, NeZero.ne, Module.End.one_eq_id]
   obtain ⟨k,z,hz,hiz,hdim⟩ := exists_extend_basis_of_span_eq_top hi
     (m53_span_image_top F S hS hF)
   choose φ hφ hφeq using hz
@@ -111,7 +112,10 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
       refine m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) h hh m.choose_spec _ ?_
       intro v
       simpa only [hb, zero_div, mul_zero, zero_mul] using! raw 1 x v (φ i)
-    have hz0 : z i = 0 := by rw [← hφeq i]; simp [F,hrzero]
+    have hz0 : z i = 0 := by
+      rw [← hφeq i]
+      simp [F, hrzero]
+      rfl
     exact hiz.ne_zero (Sum.inr i) hz0
   let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
   have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
@@ -136,14 +140,22 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
     intro i ϑ p _ ι q
     have hs : IsShort (exp (D.x^99*D.b^2)) (e.symm (φ i)).1 := hφ i
     refine weylGauge_le_one_of_integralAbove _ fun x hx j ↦ ?_
-    have he := congr($(m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm.trans
-      (ht ϑ x ((m.choose.map (↑)) j) (φ i))
+    have hleft := (congrFun (m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm
+    have htest := ht ϑ x (fun l ↦ (m.choose j l : ℂ)) (φ i)
+    have he := hleft.trans htest
     have hcancel := mul_left_cancel₀ hh he
     -- Preserve the literal local test and the single N. Do not equate
     -- valuations at j and j composed with conjugation.
+    -- Resolve the level and its instances on Y before transporting the
+    -- bound to the definitionally equal false grid index.
+    have hδ (g : Gf D.E (D.Y D.m)) :
+        weylGauge (D.endWeightData false).1 (endDetExp false 0) g
+          ((ξ ϑ x (fun l ↦ (m.choose j l : ℂ))).1.1 g) ≤ 1 := by
+      refine (weylGauge_deltaForm_le (n := D.Y D.m) (K := D.levelY ϑ D.m)
+        (χ := 1) (p := p) (by simp)).trans ?_
+      exact (weylGauge_le_one_iff _ hx).2 (fun l ↦ by simp [IsUltrametricDist.norm_intCast_le_one])
     exact congr($hcancel ∈ embValRing).mpr (B (hΦ ϑ) (E ϑ x _ (φ i)) q
-      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp)).trans
-        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff, hx]))
+      (Bool.rec (fun y ↦ h' .. ▸ hδ y)
         (by simpa using! hs.1 p ·)))
   -- The actual normalized self-test, with a separate real scalar payment.
   -- No new sharper-norm premise is added to this theorem's interface.
@@ -169,7 +181,7 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
       (PolyRep.coe_weylNormSq w).trans ((v w).symm.trans
         (htransport.trans (congrArg σ (ht 1 x (σ.symm ∘ w) (φ i)))))
     let H0 : ℝ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
-    have hH0 : 0≤H0 := by dsimp [H0]; positivity
+    have hH0 : 0 ≤ H0 := Int.cast_nonneg hookNumber_pos.le
     have he : weylNormSq w = H0*(N:ℝ)*‖σ p‖ := by
       have hm := congrArg norm heq
       simpa [h,H0,norm_mul,abs_of_nonneg hS0,abs_of_nonneg hH0,mul_assoc] using hm
