@@ -86,7 +86,7 @@ PERIOD_EDITS = frozenset({
 # The second pass starts at the generated V1 tree. Keep the two contracts
 # distinct, including their source inventories and their seal-only children.
 PERIOD_V2_BASE = "acae20522c6194f331d6a83fd6e79174afb25f9f"
-PERIOD_V2_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_V2_AUTHORED = "f53669295f4484c6a28e87bc0e2389a4b25c413d"
 PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V2"
 PERIOD_V2_EDITS = frozenset({
     SELF, PREFIX + "test_step4_ci_repair_scope.py",
