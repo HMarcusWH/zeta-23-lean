@@ -54,7 +54,7 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
         D.piGBar_dvd_gridLevelGen) (a true zero_le)) P.cycloConductor_mem_different
       (by grw [b, a] <;> simp)
       (by grw [shortBasisConst, a true zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound),
-      map_span, e.image_eq_preimage_symm] <;> rfl
+      Submodule.map_span, e.image_eq_preimage_symm] <;> rfl
   let F := (D.goodProjTranslate 1).comp r
   have hF : F.range = ⊤ := by
     dsimp [F]
@@ -116,7 +116,9 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
       refine m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) h hh m.choose_spec _ ?_
       intro v
       simpa only [hb, zero_div, mul_zero, zero_mul] using! raw 1 x v (φ i)
-    have hz0 : z i = 0 := by rw [← hφeq i]; simp [F,hrzero]
+    have hz0 : z i = 0 := by
+      rw [← hφeq i]
+      simp [F, hrzero] <;> rfl
     exact hiz.ne_zero (Sum.inr i) hz0
   let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
   have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
@@ -141,8 +143,9 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
     intro i ϑ p _ ι q
     have hs : IsShort (exp (D.x^99*D.b^2)) (e.symm (φ i)).1 := hφ i
     refine weylGauge_le_one_of_integralAbove _ fun x hx j ↦ ?_
-    have he := congr($(m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm.trans
-      (ht ϑ x ((m.choose.map (↑)) j) (φ i))
+    have hleft := (congrFun (m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm
+    have htest := ht ϑ x (fun l ↦ (m.choose j l : ℂ)) (φ i)
+    have he := hleft.trans htest
     have hcancel := mul_left_cancel₀ hh he
     -- Preserve the literal local test and the single N. Do not equate
     -- valuations at j and j composed with conjugation.

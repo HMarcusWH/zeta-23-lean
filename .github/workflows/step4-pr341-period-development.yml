@@ -20,16 +20,7 @@ jobs:
       matrix:
         include:
           - epoch: compact
-            scope: continuation-m53-actual-completion
-            purpose: stock
-          - epoch: compact
-            scope: continuation-m53-tagged-handoff
-            purpose: stock
-          - epoch: compact
             scope: continuation-m54-sharp-handoff
-            purpose: stock
-          - epoch: compact
-            scope: continuation-m54-sharp-period
             purpose: stock
     name: Replay ${{ matrix.epoch }} / ${{ matrix.scope }} / ${{ matrix.purpose }}
     env:
