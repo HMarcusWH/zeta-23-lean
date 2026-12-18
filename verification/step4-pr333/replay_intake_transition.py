@@ -35,8 +35,8 @@ PERIOD_BLOBS = {
 
 PERIOD_V2_BASE = "acae20522c6194f331d6a83fd6e79174afb25f9f"
 PERIOD_V2_BLOBS = {
-    PREFIX + "M53ActualPeriodComplement.lean": "c0fc346c3c993e77e2834090ca8fe0ba422490fa",
-    PREFIX + "M54ActualPeriodSelfTest.lean": "223a2ed7cd797a929941bbd00d8e51cc63ab04ca",
+    PREFIX + "M53ActualPeriodComplement.lean": "e5c58332263e288f43861e726eef832537ecb768",
+    PREFIX + "M54ActualPeriodSelfTest.lean": "1275cac2ff265723af896068f3230daafac535a0",
 }
 HANDOFFS = {
     PREFIX + "M53Handoff.lean": ("M53-TAGGED-HANDOFF", "6447aab5656db259f554ebda2fc967cab9bdf84d", 1),

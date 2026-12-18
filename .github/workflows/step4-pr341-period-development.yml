@@ -20,6 +20,9 @@ jobs:
       matrix:
         include:
           - epoch: compact
+            scope: continuation-m53-actual-completion
+            purpose: stock
+          - epoch: compact
             scope: continuation-m54-sharp-handoff
             purpose: stock
           - epoch: compact

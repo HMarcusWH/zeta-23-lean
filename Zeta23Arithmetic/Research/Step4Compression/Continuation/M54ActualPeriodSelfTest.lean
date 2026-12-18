@@ -55,12 +55,13 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
         D.piGBar_dvd_gridLevelGen) (a true zero_le)) P.cycloConductor_mem_different
       (by grw [b, a] <;> simp)
       (by grw [shortBasisConst, a true zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound),
-      Submodule.map_span, e.image_eq_preimage_symm] <;> rfl
+      Submodule.map_span, e.image_eq_preimage_symm]
+    rfl
   let F := (D.goodProjTranslate 1).comp r
   have hF : F.range = ⊤ := by
     dsimp [F]
     rw [LinearMap.range_comp_of_range_eq_top _ R]
-    simp [range_smul,NeZero.ne,Module.End.one_eq_id] <;> rfl
+    simp [range_smul, NeZero.ne, Module.End.one_eq_id]
   obtain ⟨k,z,hz,hiz,hdim⟩ := exists_extend_basis_of_span_eq_top hi
     (m53_span_image_top F S hS hF)
   choose φ hφ hφeq using hz
@@ -113,7 +114,8 @@ theorem m54_selected_period_completion_sharp (D : Data P) (n : ℕ)
       simpa only [hb, zero_div, mul_zero, zero_mul] using! raw 1 x v (φ i)
     have hz0 : z i = 0 := by
       rw [← hφeq i]
-      simp [F, hrzero] <;> rfl
+      simp [F, hrzero]
+      rfl
     exact hiz.ne_zero (Sum.inr i) hz0
   let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
   have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
