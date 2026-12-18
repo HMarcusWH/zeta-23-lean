@@ -5,12 +5,16 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import replay_intake_transition as transition
 import replay_execution as replay
 
 
 FROZEN_REPLAY_SHA256 = "b09c4897378f6356e8f013f273baa78919b3a9b4e6833a2754580536b82715ab"
+INTAKE_RUNNER_COMMIT = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
+# f8d126b9 isolates shared provider transitions when staging a subset of its files.
+SHARED_RUNNER_SHA256 = "10b19f42b9c2a3065f06e31fb5f8e77ed11025d5720ed14f4b1cb07561f59f4e"
 REPAIR_IMPORT = (b"from replay_intake_transition import SOURCES as REPAIRED_INTAKE_SOURCES, "
                  b"authenticate as authenticate_repaired_intake\n")
 REPAIR_BRANCH = (b"    if source in REPAIRED_INTAKE_SOURCES:\n"
@@ -18,7 +22,7 @@ REPAIR_BRANCH = (b"    if source in REPAIRED_INTAKE_SOURCES:\n"
 
 
 def authenticate_execution_payload(original, successor):
-    """The active runner differs only at the two reviewed extension sites."""
+    """The first intake runner differs only at the two reviewed extension sites."""
     if sha256(original).hexdigest() != FROZEN_REPLAY_SHA256:
         raise ValueError("Frozen replay helper changed")
     import_site = b"from m37_policy import check_lexical\n"
@@ -32,10 +36,18 @@ def authenticate_execution_payload(original, successor):
         raise ValueError("Execution runner differs beyond its reviewed source-authentication branch")
 
 
+def authenticate_shared_runner(payload):
+    if sha256(payload).hexdigest() != SHARED_RUNNER_SHA256:
+        raise ValueError("Shared provider runner differs from the reviewed repair")
+
+
 class ReplayIntakeTransitionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.repo = Path(__file__).resolve().parents[2]
+        runner = "verification/step4-pr333/replay_execution.py"
+        cls.intake_runner = transition.git(cls.repo, "show", INTAKE_RUNNER_COMMIT + ":" + runner)
+        cls.active_runner = (cls.repo / runner).read_bytes()
         cls.rows = transition.manifest()
         cls.views = {}
         for path, row in cls.rows.items():
@@ -59,7 +71,7 @@ class ReplayIntakeTransitionTests(unittest.TestCase):
     def test_execution_successor_preserves_exact_original_runner(self):
         policy = self.repo / "verification/step4-pr333"
         original = (policy / "replay_successor.py").read_bytes()
-        successor = (policy / "replay_execution.py").read_bytes()
+        successor = self.intake_runner
         self.assertEqual(original, transition.git(self.repo, "show",
             transition.BASE + ":verification/step4-pr333/replay_successor.py"))
         authenticate_execution_payload(original, successor)
@@ -68,7 +80,7 @@ class ReplayIntakeTransitionTests(unittest.TestCase):
     def test_execution_successor_unrelated_changes_and_missing_branch_reject(self):
         policy = self.repo / "verification/step4-pr333"
         original = (policy / "replay_successor.py").read_bytes()
-        successor = (policy / "replay_execution.py").read_bytes()
+        successor = self.intake_runner
         for altered in (successor + b"\n", successor.replace(REPAIR_IMPORT, b""),
                         successor.replace(REPAIR_BRANCH, b""),
                         successor.replace(b"provisionally.", b"accepted.")):
@@ -76,6 +88,29 @@ class ReplayIntakeTransitionTests(unittest.TestCase):
                 authenticate_execution_payload(original, altered)
         with self.assertRaises(ValueError):
             authenticate_execution_payload(original + b"\n", successor)
+
+    def test_shared_provider_runner_is_exact(self):
+        authenticate_shared_runner(self.active_runner)
+
+    def test_shared_provider_runner_rejects_rollback_and_mutations(self):
+        active = self.active_runner
+        for altered in (self.intake_runner, active + b"\n", active.replace(REPAIR_BRANCH, b""),
+                        active.replace(b"provider_transitions = {}", b"provider_transitions = source_transitions"),
+                        active.replace(b"authenticate_research_intake(head, provider, provider_transitions)", b"pass")):
+            self.assertNotEqual(altered, active)
+            with self.subTest(payload=sha256(altered).hexdigest()), self.assertRaises(ValueError):
+                authenticate_shared_runner(altered)
+
+    def test_failed_provider_cannot_stage_partial_transitions(self):
+        def reject(head, provider, records):
+            records[transition.PREFIX + "M53EmptyCompletion.lean"] = {"effective_blob": "unverified"}
+            raise ValueError("provider rejected")
+
+        staged = {}
+        with patch.object(replay, "authenticate_research_intake", reject):
+            with self.assertRaisesRegex(ValueError, "provider rejected"):
+                replay.authenticate_shared_sources("head", "continuation-m54-sharp-handoff", staged)
+        self.assertEqual(staged, {})
 
     def test_exact_four_repairs_preserve_ten_public_headers(self):
         records = [self.check(path) for path in self.rows]

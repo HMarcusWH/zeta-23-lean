@@ -132,7 +132,7 @@
   "semantic_accounting_status": "FILE_MODULE_DOCUMENT_AND_NAMED_SOURCE_SURFACE_CLOSED",
   "source_surface_module_count": 2719,
   "source_surface_nonempty_module_count": 2683,
-  "subject_digest_sha256": "1241717173f5a52f53a88658b4847b2b148e377a2f071397de6e76ec192ac864",
+  "subject_digest_sha256": "05a01d445b733fa43eab75c3fa81a84dc80362568499dc07dcb4aece1975ae2d",
   "subject_file_count": 9443,
   "terminal_claim": "RH_OPEN",
   "tracked_file_count": 9520,

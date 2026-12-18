@@ -103,15 +103,24 @@ class RepairControls(unittest.TestCase):
 
     def test_period_inventory(self):
         from . import step4_opica_receipt_scope as period
-        before = dict.fromkeys(period.PERIOD_EDITS | {self.shard}, self.old)
-        after = {**before, **dict.fromkeys(period.PERIOD_EDITS, self.new)}
-        period.check_period_edits([period.PERIOD_BASE], before, after)
-        for bad in ({**after, self.shard: self.new}, {**after, "extra": self.new},
-                    *({**after, path: self.old} for path in period.PERIOD_EDITS)):
-            with self.assertRaises(ValueError):
-                period.check_period_edits([period.PERIOD_BASE], before, bad)
+        epochs = [(period.PERIOD_BASE, period.PERIOD_EDITS),
+                  (period.PERIOD_V2_BASE, period.PERIOD_V2_EDITS),
+                  (period.PERIOD_V3_BASE, period.PERIOD_V3_EDITS)]
+        self.assertEqual(len(period.PERIOD_INVENTORIES), len(epochs))
         with self.assertRaises(ValueError):
-            period.check_period_edits([period.BASE], before, after)
+            period.check_period_edits(["unknown"], {}, {}, base="unknown")
+        for base, edits in epochs:
+            before = dict.fromkeys(edits | {self.shard}, self.old)
+            after = {**before, **dict.fromkeys(edits, self.new)}
+            period.check_period_edits([base], before, after, base=base)
+            for bad in ({**after, self.shard: self.new}, {**after, "extra": self.new},
+                        {**after, period.SELF: ("100755", *self.new[1:])},
+                        *({**after, path: self.old} for path in edits)):
+                with self.assertRaises(ValueError):
+                    period.check_period_edits([base], before, bad, base=base)
+            for parents in ([period.BASE], [base, "second"]):
+                with self.assertRaises(ValueError):
+                    period.check_period_edits(parents, before, after, base=base)
 
     def test_shared_provider_stage(self):
         from pathlib import Path
@@ -134,5 +143,65 @@ class RepairControls(unittest.TestCase):
             self.assertEqual(shared[empty], "checked")
             self.assertEqual(set(transitions), {empty})
             self.assertNotIn(other, shared)
-        for path, digest in transition.PERIOD_BLOBS.items():
-            self.assertEqual(transition.git(root, "hash-object", path).decode().strip(), digest)
+
+    def test_period_replay_and_handoff_sources(self):
+        from pathlib import Path
+        import sys
+        from unittest.mock import patch
+        from . import step4_opica_receipt_scope as period
+        root = Path(__file__).resolve().parents[4]
+        with patch.object(sys, "path", [str(root / "verification/step4-pr333"), *sys.path]):
+            import replay_execution as replay
+            import replay_intake_transition as transition
+        self.assertEqual(transition.PERIOD_V2_BASE, period.PERIOD_V2_BASE)
+        self.assertEqual(transition.PERIOD_V3_BASE, period.PERIOD_V3_BASE)
+        head = transition.git(root, "rev-parse", "HEAD").decode().strip()
+        paths = {path for path in period.PERIOD_V2_EDITS if path.endswith(".lean")}
+        changed = {path for path in period.PERIOD_V3_EDITS if path.endswith(".lean")}
+        self.assertEqual(paths, transition.PERIOD_V2_BLOBS.keys() | transition.HANDOFFS.keys())
+        self.assertEqual(transition.PERIOD_BLOBS.keys(), transition.PERIOD_V2_BLOBS.keys())
+        self.assertEqual(changed, transition.PERIOD_V3_BLOBS.keys())
+        self.assertTrue(transition.PERIOD_V2_BLOBS.keys() <= changed <= paths)
+
+        def check_successor(base, target, path, frozen, owner):
+            current = transition.authenticate(root, target, path, frozen, owner)
+            self.assertEqual(current["effective_blob"],
+                             transition.git(root, "rev-parse", target + ":" + path).decode().strip())
+            self.assertFalse(current["proof_acceptance"])
+            self.assertFalse(current["scientific_admission"])
+            for blob, who in [(frozen, "other"), ("0" * 40, owner)]:
+                with self.assertRaises(ValueError):
+                    transition.authenticate(root, target, path, blob, who)
+            # Reverting the proof at this target must fail, even though the
+            # same bytes were valid at its exact predecessor.
+            real_git = transition.git
+            def rollback(repo, *args):
+                return real_git(repo, *(base + ":" + path if a == target + ":" + path else a
+                                        for a in args))
+            with patch.object(transition, "git", rollback), self.assertRaises(ValueError):
+                transition.authenticate(root, target, path, frozen, owner)
+            return current
+
+        for path in sorted(paths):
+            provider = replay.RESEARCH_INTAKES[replay.RESEARCH_SOURCE_SCOPES[path]]
+            frozen = provider["source_blobs"][path]
+            owner = provider["owner"]
+            with self.subTest(path=path):
+                prior = transition.authenticate(root, period.PERIOD_V2_BASE, path, frozen, owner)
+                v2 = check_successor(period.PERIOD_V2_BASE, period.PERIOD_V3_BASE, path, frozen, owner)
+                if path in transition.PERIOD_BLOBS:
+                    self.assertEqual(prior["effective_blob"], transition.PERIOD_BLOBS[path])
+                    self.assertEqual(v2["period_v1_blob"], prior["effective_blob"])
+                    self.assertEqual(v2["effective_blob"], transition.PERIOD_V2_BLOBS[path])
+                else:
+                    self.assertIsNone(prior)
+                if path in changed:
+                    current = check_successor(period.PERIOD_V3_BASE, head, path, frozen, owner)
+                    self.assertEqual(current, {**v2, "period_v3_predecessor": period.PERIOD_V3_BASE,
+                                               "period_v2_blob": v2["effective_blob"],
+                                               "effective_blob": transition.PERIOD_V3_BLOBS[path]})
+                else:
+                    current = check_successor(period.PERIOD_V2_BASE, head, path, frozen, owner)
+                    self.assertEqual(current, v2)
+                self.assertEqual(current["effective_blob"],
+                                 transition.git(root, "hash-object", path).decode().strip())

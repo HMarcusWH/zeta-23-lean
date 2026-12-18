@@ -86,7 +86,7 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
   have cancel (I a t d : ℂ) (hI : I ≠ 0)
       (he : I * ((ν * I)⁻¹ * a) = β * (t / d)) : a = ν * (β / d) * t := by
     calc
-      a = ν * (I * ((ν * I)⁻¹ * a)) := by field_simp [hν, hI] <;> ring
+      a = ν * (I * ((ν * I)⁻¹ * a)) := by field_simp [hν, hI]
       _ = ν * (β * (t / d)) := by rw [he]
       _ = ν * (β / d) * t := by simp only [div_eq_mul_inv]; ring
   have raw (ϑ : D.MFoldTwist) x v (φ : D.gridLevelForms D.m) :
@@ -176,7 +176,7 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
         (by simp [D.classAut_eq_bot_of_le_chosenLevel (levelY_le_chosenLevel ..) (a false zero_le),comp_def])) (hs.2 σ))
     have he := congr(‖$((PolyRep.coe_weylNormSq w).trans ((v w).symm.trans (.trans
       (by simp [ψ, dotProduct, mulVec]; rfl) congr(σ $(ht 1 x (σ.symm ∘ w) (φ i))))))‖).le
-    simp [h,ψ,abs_of_nonneg,← mul_assoc,le_of_lt] at he hs'
+    simp [h, abs_of_nonneg, ← mul_assoc, le_of_lt] at he hs'
     nth_grw 1 [hookNumber_le (by exact b false zero_le),hs',hNsize,← mul_assoc,
       ← mul_assoc,mul_right_comm] at he
     exact (sqrt_le_iff.1 (div_sqrt ▸ div_le_of_le_mul₀ (by simp) (by positivity) he)).2.trans
