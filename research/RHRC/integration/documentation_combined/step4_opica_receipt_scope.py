@@ -100,7 +100,7 @@ PERIOD_V2_EDITS = frozenset({
 
 # V3 starts only after the reviewed V2 seal and its generated child.
 PERIOD_V3_BASE = "77e705cddb6cde8d29e1888fd1dac6fc9fb7b966"
-PERIOD_V3_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_V3_AUTHORED = "18ee0c474492a1ed6230d256c54926e33ccfa3e4"
 PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V3"
 PERIOD_V3_EDITS = frozenset({
     SELF, PREFIX + "test_step4_ci_repair_scope.py",
