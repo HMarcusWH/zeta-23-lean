@@ -72,7 +72,7 @@ def inspect_receipt(repo, head):
 # Preserve the complete archive-reader lineage before admitting the period repair.
 PERIOD_BASE = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
 PERIOD_AUTHORED = "f8d126b9c002be96714cbef333684ce5ac381bc7"
-PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V1"
+PERIOD_V1_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V1"
 PERIOD_EDITS = frozenset({
     SELF, PREFIX + "test_step4_ci_repair_scope.py",
     "verification/step4-pr333/replay_execution.py",
@@ -83,39 +83,76 @@ PERIOD_EDITS = frozenset({
 })
 
 
-def check_period_edits(parents, before, after):
-    require(parents == [PERIOD_BASE] and before.keys() == after.keys(),
-            "Period replay parent or inventory differs")
-    require({p for p in before if before[p] != after[p]} == PERIOD_EDITS
-            and all(after[p][:2] == REGULAR for p in PERIOD_EDITS),
-            "Period replay edits differ")
+# The second pass starts at the generated V1 tree. Keep the two contracts
+# distinct, including their source inventories and their seal-only children.
+PERIOD_V2_BASE = "acae20522c6194f331d6a83fd6e79174afb25f9f"
+PERIOD_V2_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V2"
+PERIOD_V2_EDITS = frozenset({
+    SELF, PREFIX + "test_step4_ci_repair_scope.py",
+    "verification/step4-pr333/replay_intake_transition.py",
+    "verification/step4-pr333/test_replay_intake_transition.py",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53Handoff.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean",
+    "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54SharpHandoff.lean",
+})
 
 
-def inspect(repo, head):
-    if head == PERIOD_BASE or subprocess.run(
-            ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor",
-             PERIOD_BASE, head], capture_output=True).returncode != 0:
-        return inspect_receipt(repo, head)
-    report = inspect_receipt(repo, PERIOD_BASE)
-    require(report["receipt_repair_transitions"][-1]["kind"] == "generated",
-            "Period replay requires the generated archive-reader baseline")
-    git(repo, "merge-base", "--is-ancestor", PERIOD_AUTHORED, head)
-    before, previous = tree(repo, PERIOD_BASE), tree(repo, PERIOD_AUTHORED)
-    check_period_edits(value(repo, "show", "-s", "--format=%P", PERIOD_AUTHORED).split(), before, previous)
-    sealed = prior.seal(blob(repo, previous, SELF), PERIOD_AUTHORED)
+def check_period_edits(parents, before, after, *, base=PERIOD_BASE):
+    require(base in (PERIOD_BASE, PERIOD_V2_BASE) and parents == [base]
+            and before.keys() == after.keys(), "Period replay parent or inventory differs")
+    edits = PERIOD_EDITS if base == PERIOD_BASE else PERIOD_V2_EDITS
+    require({p for p in before if before[p] != after[p]} == edits
+            and all(after[p][:2] == REGULAR for p in edits), "Period replay edits differ")
+
+
+def inspect_period(repo, head, report, base, authored, schema):
+    require(authored != "0" * 40, "Unsealed period replay repair")
+    git(repo, "merge-base", "--is-ancestor", authored, head)
+    before, previous = tree(repo, base), tree(repo, authored)
+    check_period_edits(value(repo, "show", "-s", "--format=%P", authored).split(),
+                       before, previous, base=base)
+    sealed = prior.seal(blob(repo, previous, SELF), authored)
     legacy, active, _ = integrated.baseline(repo)
     records = [line.split() for line in value(repo, "rev-list", "--ancestry-path", "--reverse",
-               "--topo-order", "--parents", PERIOD_AUTHORED + ".." + head).splitlines()]
-    steps = prior.commit_sequence(PERIOD_AUTHORED, head, records)
+               "--topo-order", "--parents", authored + ".." + head).splitlines()]
+    steps = prior.commit_sequence(authored, head, records)
     for step in steps:
         current = tree(repo, step["commit"])
         check_transition(step["kind"], previous, current, row(sealed), active)
         previous = current
     delta = report["delta"]
-    delta["edited"] = sorted((set(delta["edited"]) | PERIOD_EDITS) - set(delta["added"]))
+    edited = {p for p in before if before[p] != previous[p] and p not in active}
+    delta["edited"] = sorted((set(delta["edited"]) | edited) - set(delta["added"]))
     delta["generated"] = sorted(p for p in active if previous[p] != legacy[p])
     report.update(checked_commit=head, checked_tree=value(repo, "rev-parse", head + "^{tree}"),
-                  path_policy=sha256(sealed).hexdigest(), period_repair_epoch=PERIOD_SCHEMA,
-                  period_repair_baseline=PERIOD_BASE, period_repair_authored=PERIOD_AUTHORED,
+                  path_policy=sha256(sealed).hexdigest(), period_repair_epoch=schema,
+                  period_repair_baseline=base, period_repair_authored=authored,
                   period_repair_transitions=steps)
     return report
+
+
+def descendant(repo, base, head):
+    result = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(repo), "merge-base", "--is-ancestor",
+         base, head], capture_output=True)
+    require(result.returncode in (0, 1), "Cannot authenticate period replay ancestry")
+    return head != base and result.returncode == 0
+
+
+def inspect(repo, head):
+    if not descendant(repo, PERIOD_BASE, head):
+        return inspect_receipt(repo, head)
+    report = inspect_receipt(repo, PERIOD_BASE)
+    require(report["receipt_repair_transitions"][-1]["kind"] == "generated",
+            "Period replay requires the generated archive-reader baseline")
+    if not descendant(repo, PERIOD_V2_BASE, head):
+        return inspect_period(repo, head, report, PERIOD_BASE, PERIOD_AUTHORED, PERIOD_V1_SCHEMA)
+    inspect_period(repo, PERIOD_V2_BASE, report, PERIOD_BASE, PERIOD_AUTHORED, PERIOD_V1_SCHEMA)
+    steps = report["period_repair_transitions"]
+    require([(step["kind"], step["commit"]) for step in steps] == [
+        ("seal", "225323f54a1b750fcbc642261d77af4072fea5a1"), ("generated", PERIOD_V2_BASE)],
+        "Period replay requires the reviewed V1 seal and generation")
+    report["period_v1_transitions"] = steps
+    return inspect_period(repo, head, report, PERIOD_V2_BASE, PERIOD_V2_AUTHORED, PERIOD_SCHEMA)

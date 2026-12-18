@@ -38,22 +38,23 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
   choose Φ hΦ H using H _ Λ q
   choose A L l m o using
     exists_dual_pairing_of_isHCParam D.isHCParam_Y ((D.endWeightData false).2.2.2 0 bot_le)
-  choose β H using H _ (D.gridPeriod_eq_endPeriod Φ) g
+  choose β₀ H using H _ (D.gridPeriod_eq_endPeriod Φ) g
   simp_rw [H] at J
-  set β := α * β
-  choose a b _ using boxes_endWeightData_le
+  let β := α * β₀
+  choose a b _ using boxes_endWeightData_le (D := D)
   let e := (D.gridSpace 0 ..).algFormEquiv ((D.endWeightData true).2.2.2 0 bot_le)
     (principalLevel _ D.gridLevelGen)
   let S := {φ : D.gridLevelForms D.m | IsShort (exp (D.x^99*D.b^2)) (e.symm φ).1}
   have hS : span ℂ S = ⊤ := by
-    have hs := span_isShort_eq_top (B := (D.x^99*D.b^2).exp)
-      (classAut_eq_bot_of_le_chosenLevel (principalLevel_le_chosenLevel
-        piGBar_dvd_gridLevelGen) (a _ zero_le)) P.cycloConductor_mem_different
-      (by grw [b,a] <;> simp)
-      (by grw [shortBasisConst,a _ zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound)
-    have he := congrArg (fun U => U.map e.toLinearMap) hs
-    rw [Submodule.map_span,Submodule.map_top] at he
-    simpa [S,e.image_eq_preimage_symm,LinearMap.range_eq_top.mpr e.surjective] using he
+    -- Rewrite in the space of e, so the level, weight and determinant
+    -- character are fixed before the two numerical obligations are solved.
+    symm
+    erw [← e.range, e.range_eq_map, ← span_isShort_eq_top (B := (D.x^99*D.b^2).exp)
+      (D.classAut_eq_bot_of_le_chosenLevel (D.principalLevel_le_chosenLevel
+        D.piGBar_dvd_gridLevelGen) (a true zero_le)) P.cycloConductor_mem_different
+      (by grw [b, a] <;> simp)
+      (by grw [shortBasisConst, a true zero_le]; exact le_exp_of_log_le D.le_of_hasLogBound),
+      map_span, e.image_eq_preimage_symm] <;> rfl
   let F := (D.goodProjTranslate 1).comp r
   have hF : F.range = ⊤ := by
     dsimp [F]
@@ -80,6 +81,13 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
   have hν : ν ≠ 0 := by
     dsimp only [ν]
     exact_mod_cast (Fintype.card_ne_zero (α := WeylIndex (D.Y D.m) D.columnsY))
+  -- Isolate the scalar cancellation from the dependent class-sum terms.
+  have cancel (I a t d : ℂ) (hI : I ≠ 0)
+      (he : I * ((ν * I)⁻¹ * a) = β * (t / d)) : a = ν * (β / d) * t := by
+    calc
+      a = ν * (I * ((ν * I)⁻¹ * a)) := by field_simp [hν, hI] <;> ring
+      _ = ν * (β * (t / d)) := by rw [he]
+      _ = ν * (β / d) * t := by simp only [div_eq_mul_inv]; ring
   have raw (ϑ : D.MFoldTwist) x v (φ : D.gridLevelForms D.m) :
       v ⬝ᵥ A.map (↑) *ᵥ (D.ι ϑ (r φ)).1 x =
       ν * (β/(c ϑ:ℂ)) * endPeriod (Φ ϑ) (·.rec (Ξ ϑ x v) φ.1) := by
@@ -87,28 +95,29 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
     erw [← ofAlgForm_toAlgForm D.isHCParam_Y (liftChainY _ _ _),
       integral_mul_eq_classIntegral D.isHCParam_Y (D.levelY ϑ _) (isAutomorphic_algFormCoeff _) _
       (l _ _), classIntegral_eq_classSum, classSum_deltaForm fun _ ↦ .mk' (· ⬝ᵥ _) (by simp)] at p
-    · simpa [ν,field,-card_pi,mul_comm (c ϑ).1,mul_assoc] using! congr(ν * $p)
+    · refine cancel (stdLevelIndex (D.levelY ϑ D.m) : ℂ) _ _ (c ϑ : ℂ) (by simp) ?_
+      exact p.trans (mul_assoc α β₀ _).symm
     · intros; rw [levelSpace_smoothFormRep_apply (χ := 1) (by simpa)]; simpa using! L ..
     · intro _ h g; simpa using! congr($((ξ ..).2 ⟨_,h⟩).1 g ⬝ᵥ _ *ᵥ $(q _ h).1 g)
   -- The scaled left inverse of A and a single nonzero selected generator
   -- exclude beta=0. No unconditional division or chosen Associated unit.
+  let h : ℂ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
+  have hh : h ≠ 0 := by dsimp [h]; simp
   have hβ : β ≠ 0 := by
     intro hb
     let i : Fin k := ⟨0,hk⟩
-    have hzero : D.iotaAtLevel 1 (r (φ i)) = D.iotaAtLevel 1 0 := by
+    have hrzero : r (φ i) = 0 := by
+      apply D.iotaAtLevel_injective 1
+      rw [map_zero]
       apply Subtype.ext
       apply Subtype.ext
       funext x
-      change (D.ι 1 (r (φ i))).1 x = 0
-      apply m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) _ (by simp)
-      · intro w; simpa only [Matrix.mulVec_mulVec] using m.choose_spec w
-      · intro v
-        simpa [hb] using raw 1 x v (φ i)
-    have hrzero := D.iotaAtLevel_injective 1 hzero
+      change (D.ι .one (r (φ i))).1 x = 0
+      refine m53_dual_test_separates (A.map (↑)) (m.choose.map (↑)) h hh m.choose_spec _ ?_
+      intro v
+      simpa only [hb, zero_div, mul_zero, zero_mul] using! raw 1 x v (φ i)
     have hz0 : z i = 0 := by rw [← hφeq i]; simp [F,hrzero]
-    exact hiz.ne_zero (Sum.inr i) (by simpa using hz0)
-  let h : ℂ := hookNumber (D.endWeightData false).1 (rankAt (D.Y D.m))
-  have hh : h ≠ 0 := by dsimp [h]; simp
+    exact hiz.ne_zero (Sum.inr i) hz0
   let scale : ℂ := h*(N:ℂ)*(c 1:ℂ)/(β*ν)
   have hscale : scale ≠ 0 := by dsimp [scale]; simp [hh,hN,hβ,hν]
   let ψ : Fin k → D.principalForms (D.spaceY 0) := fun i => scale • r (φ i)
@@ -131,15 +140,15 @@ theorem m53_selected_period_completion (D : Data P) (n : ℕ)
         integralForms (l:=p) ι := by
     intro i ϑ p _ ι q
     have hs : IsShort (exp (D.x^99*D.b^2)) (e.symm (φ i)).1 := hφ i
-    apply weylGauge_le_one_of_integralAbove _
-    intro x hx j
-    have he := congr($(m.choose_spec _) j).symm.trans (ht ϑ x _ (φ i))
+    refine weylGauge_le_one_of_integralAbove _ fun x hx j ↦ ?_
+    have he := congr($(m.choose_spec (((c ϑ / c 1 : ℂ) • D.ι ϑ (ψ i)).1 x)) j).symm.trans
+      (ht ϑ x ((m.choose.map (↑)) j) (φ i))
     have hcancel := mul_left_cancel₀ hh he
     -- Preserve the literal local test and the single N. Do not equate
     -- valuations at j and j composed with conjugation.
     exact congr($hcancel ∈ embValRing).mpr (B (hΦ ϑ) (E ϑ x _ (φ i)) q
-      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp) ..).trans
-        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff,*]))
+      (Bool.rec (fun y ↦ h' .. ▸ (weylGauge_deltaForm_le (by simp)).trans
+        (by simp [IsUltrametricDist.norm_intCast_le_one,weylGauge_le_one_iff, hx]))
         (by simpa using! hs.1 p ·)))
   -- Retained dual-isometry self-test, with the original safe output
   -- bound for M49 compatibility. The sharper numerical bound is proved

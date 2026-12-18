@@ -63,7 +63,7 @@ theorem m53_lower_of_sharp_generators (D : Data P) (n : ℕ) (y : Fin n → D.ro
   have hf := S4Q.heightLe_volume_rows_of_quotient_receipt P D n w.k y w.z V Q δ (m49G D)
     w.θ (m49Gamma D w.period w.θ) w.e (m49Lattice D w.θ)
     (m49_theta_injective w) w.independent w.dim_eq hv
-    (m49_gamma_nonzero w) (m49_gamma_height w) w.sum_e (m49_pairing_integral w) (m49_recombine w)
+    (m49_gamma_nonzero w) (m49_gamma_height_donor w) w.sum_e (m49_pairing_integral w) (m49_recombine w)
   have hf' : HeightLe (V+2*δ+(Q+(w.k:ℝ)*m49G D))
       (fun ι=>D.𝔷 (w.θ ι)/D.𝔷 1) := by convert hf using 1 <;> ring
   have hl := S4.defect_priced_height_cancel D.rowDim D.mainHeight (D.logB*D.budget)

@@ -51,7 +51,7 @@ theorem m54_sharp_quotient_receipt (w : M49FixedCompletion D n y V δ)
     m49_theta_injective w,w.independent,w.dim_eq,w.fit,(m49_vol_nonzero w).1,
     (m49_vol_nonzero w).2,D.heightLe_volume_ratio_sq w.fit,w.prefix_cov,
     m25_schur_price_of_complement_norms P D n w.k y w.z (m54Beta D)
-      (m54_complement_norm w hsharp),m49_gamma_nonzero w,m49_gamma_height w,w.sum_e,
+      (m54_complement_norm w hsharp),m49_gamma_nonzero w,m49_gamma_height_donor w,w.sum_e,
     m49_pairing_integral w,m49_recombine w⟩
 
 theorem m54_sharp_paired_lower (w : M49FixedCompletion D n y V δ)
@@ -64,7 +64,7 @@ theorem m54_sharp_paired_lower (w : M49FixedCompletion D n y V δ)
   have hf := S4Q.heightLe_volume_rows_of_quotient_receipt P D n w.k y w.z V (m54Q D w.k) δ (m49G D)
     w.θ (m49Gamma D w.period w.θ) w.e (m49Lattice D w.θ)
     (m49_theta_injective w) w.independent w.dim_eq hv
-    (m49_gamma_nonzero w) (m49_gamma_height w) w.sum_e (m49_pairing_integral w) (m49_recombine w)
+    (m49_gamma_nonzero w) (m49_gamma_height_donor w) w.sum_e (m49_pairing_integral w) (m49_recombine w)
   have hf' : HeightLe (V+2*δ+(m54Q D w.k+(w.k:ℝ)*m49G D))
       (fun ι=>D.𝔷 (w.θ ι)/D.𝔷 1) := by convert hf using 1 <;> ring
   have hl := S4.defect_priced_height_cancel D.rowDim D.mainHeight (D.logB*D.budget)
