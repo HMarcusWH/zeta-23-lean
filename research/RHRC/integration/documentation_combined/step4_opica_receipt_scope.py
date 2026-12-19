@@ -111,7 +111,7 @@ PERIOD_V3_EDITS = frozenset({
 
 # V4 adds independent checks only after the generated V3 proof repair.
 PERIOD_V4_BASE = "279598484d0934b70af7d85bdbecb607520e25d7"
-PERIOD_V4_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_V4_AUTHORED = "8560b9a7712fb34008936676944a167cec2e3e0b"
 PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V4"
 PERIOD_V4_ADDED = frozenset({"verification/round8_native_audit.py"})
 PERIOD_V4_EDITS = frozenset({
