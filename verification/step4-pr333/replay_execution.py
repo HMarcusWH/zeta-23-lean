@@ -4054,6 +4054,25 @@ REPAIR_PREFLIGHTS = {
     "compact-support-gamma-slack": ("S34Slack/RebaseReceivers.lean",),
 }
 
+LEAN_ERROR = re.compile(
+    r"(?m)^[^\n]+?:\d+:\d+:\s*error(?:\([^()\r\n]+\)|\[[^\]\r\n]+\])?:[^\n]*"
+)
+
+
+def failure_excerpt(log):
+    """Report every located error in order, even when the first goal is very long."""
+    errors = list(LEAN_ERROR.finditer(log))
+    if not errors or len(log) <= 6000:
+        return log[-6000:]
+    headers = "\n".join(error.group() for error in errors)
+    # Keep the full log on disk. Avoid reprinting headers in either excerpt.
+    start = errors[0].end()
+    stop = min(start + 3000, errors[1].start() if len(errors) > 1 else len(log))
+    tail = max(stop, len(log) - 3000)
+    return (headers + "\nFirst diagnostic context:" + log[start:stop] +
+            "\nLog tail:\n" + LEAN_ERROR.sub("", log[tail:]))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("epoch", choices=sorted({epoch for epoch, _ in ROOT_COUNTS}))
@@ -4176,7 +4195,8 @@ def main():
         if progress:
             print("BUILD END", name, run.returncode, flush=True)
         if run.returncode:
-            print("FAILED", name, path.read_text(encoding="utf-8", errors="replace")[-6000:], flush=True)
+            print("FAILED", name, flush=True)
+            print(failure_excerpt(path.read_text(encoding="utf-8", errors="replace")), flush=True)
         return run.returncode == 0
 
     require(logrun(["lean", "--version"], "lean-version"), "Lean unavailable")

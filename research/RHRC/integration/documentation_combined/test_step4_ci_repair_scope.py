@@ -105,13 +105,24 @@ class RepairControls(unittest.TestCase):
         from . import step4_opica_receipt_scope as period
         epochs = [(period.PERIOD_BASE, period.PERIOD_EDITS),
                   (period.PERIOD_V2_BASE, period.PERIOD_V2_EDITS),
-                  (period.PERIOD_V3_BASE, period.PERIOD_V3_EDITS)]
+                  (period.PERIOD_V3_BASE, period.PERIOD_V3_EDITS),
+                  (period.PERIOD_V4_BASE, period.PERIOD_V4_EDITS)]
         self.assertEqual(len(period.PERIOD_INVENTORIES), len(epochs))
         with self.assertRaises(ValueError):
             period.check_period_edits(["unknown"], {}, {}, base="unknown")
         for base, edits in epochs:
             before = dict.fromkeys(edits | {self.shard}, self.old)
-            after = {**before, **dict.fromkeys(edits, self.new)}
+            added = period.PERIOD_V4_ADDED if base == period.PERIOD_V4_BASE else frozenset()
+            after = {**before, **dict.fromkeys(edits | added, self.new)}
+            for path in added:
+                with self.assertRaises(ValueError):
+                    period.check_period_edits([base], {**before, path: self.old}, after, base=base)
+                with self.assertRaises(ValueError):
+                    period.check_period_edits([base], before,
+                                              {k: v for k, v in after.items() if k != path}, base=base)
+                with self.assertRaises(ValueError):
+                    period.check_period_edits([base], before,
+                                              {**after, path: ("100755", *self.new[1:])}, base=base)
             period.check_period_edits([base], before, after, base=base)
             for bad in ({**after, self.shard: self.new}, {**after, "extra": self.new},
                         {**after, period.SELF: ("100755", *self.new[1:])},
@@ -205,3 +216,92 @@ class RepairControls(unittest.TestCase):
                     self.assertEqual(current, v2)
                 self.assertEqual(current["effective_blob"],
                                  transition.git(root, "hash-object", path).decode().strip())
+
+
+class IndependentAuditControls(unittest.TestCase):
+    def test_complete_replay_diagnostics(self):
+        import runpy
+        import sys
+        from unittest.mock import patch
+        from verification import round8_native_audit as audit
+        with patch.object(sys, "path", [str(audit.ROOT / "verification/step4-pr333"), *sys.path]):
+            import replay_execution as replay
+        telemetry = runpy.run_path(str(audit.ROOT / ".github/scripts/build_telemetry.py"))
+        for module, count, line in (("M53", 9, 142), ("M54", 7, 145)):
+            errors = [f"{module}.lean:{line}:76: error: unexpected token ',*'"]
+            for i in range(count - 1):
+                tag = "(lean.synthInstanceFailed)" if module == "M53" and 4 <= i < 7 else ""
+                errors.append(f"{module}.lean:{i}:2: error{tag}: failed")
+            log = ("\nfirst goal\n" + "x" * 8000 + "\n").join(errors) + "\nlast goal"
+            summary = replay.failure_excerpt(log)
+            self.assertEqual(replay.LEAN_ERROR.findall(summary), errors)
+            self.assertIn("first goal", summary)
+            self.assertIn("last goal", summary)
+            self.assertLess(len(summary), 8000)
+            for error in errors + ["Test.lean:5:0: error[lean.other]: failed"]:
+                self.assertRegex(error.encode(), telemetry["ERROR"])
+                self.assertRegex(error, replay.LEAN_ERROR)
+        self.assertEqual(replay.failure_excerpt("no location"), "no location")
+
+    def test_strict_axiom_records(self):
+        from verification import round8_native_audit as audit
+        good = "'A' depends on axioms: [propext,\n Classical.choice, Quot.sound]\n"
+        names = ["A", "B"]
+        log = good + "'B' does not depend on any axioms\n"
+        self.assertEqual(audit.parse_axioms(log, names),
+                         {"A": ["propext", "Classical.choice", "Quot.sound"], "B": []})
+        for bad in (good, log + good, log + "junk", "junk" + log, log + "'A' depends on axioms: [",
+                    *(log.replace("propext", item) for item in
+                      ("propext,propext", "sorryAx", "", "propext,"))):
+            with self.assertRaises(ValueError):
+                audit.parse_axioms(bad, names)
+
+    def test_mixed_rejection_diagnostics(self):
+        from verification import round8_native_audit as audit
+        name = "negative_raw_sign.lean"
+        good = (name + ":5:2: error: Type mismatch\n  rawWeight_prefix J d o e hd hdJ\n"
+                "has type\n  w = m\nbut is expected to have type\n  w = -m\n")
+        for profile in audit.PROFILES:
+            driver, _, _ = audit.profile(profile)
+            def check(log):
+                audit.check_rejection(driver, log, name, 5, "rawWeight_prefix", 1)
+            check(good)
+            for suffix in ("", "(lean.invalidField)", "[lean.invalidField]"):
+                extra = f"{name}:7:2: error{suffix}: Invalid field thisField\n"
+                for bad in (good + extra, extra + good, good + "  " + extra):
+                    with self.assertRaises(ValueError):
+                        check(bad)
+            for bad in (good.replace("prefix", "prefix_other"), good.replace("5:2", "5:3"),
+                        good.replace("w = -m", "w = m"), good.replace("  w = -m", ""),
+                        good.replace("  rawWeight_prefix", "  other rawWeight_prefix"),
+                        good + "timeout\n"):
+                with self.assertRaises(ValueError):
+                    check(bad)
+
+    def test_rederive_order_and_bindings(self):
+        from verification import round8_native_audit as audit
+        for profile in audit.PROFILES:
+            driver, registry, _ = audit.profile(profile)
+            data = driver.read_json(registry)
+            sources = driver.authenticate_source(audit.ROOT, data)
+            order = driver.module_order(data, sources)
+            def check(paths):
+                return audit.check_order(driver, data, sources, {"sources": sources, "module_order": paths})
+            paths = check(order)
+            self.assertEqual(set(paths), set(sources))
+            for bad in (order[:-1], order + order[:1], order + ["extra"], order[::-1]):
+                with self.assertRaises(ValueError):
+                    check(bad)
+            for bad in (paths[:-1], paths + ["extra"]):
+                with self.assertRaises(ValueError):
+                    audit.check_objects(paths, dict.fromkeys(bad), None, driver)
+            roots = data["roots"]
+            audit.check_bindings(driver, audit.ROOT, roots)
+            self.assertEqual(audit.origin_probe(data).count("run_cmd checkNativeOrigin "), len(roots))
+            a, b = roots[0], roots[-1]
+            if profile == "continuation":
+                a, b = [next(r for r in roots if r["name"].endswith("." + n)) for n in
+                        ("dyadic_energy_tendsto_atTop_of_actual_right_zero", "bitPolynomial_complement")]
+            for key in ("source", "fixture"):
+                with self.assertRaises(ValueError):
+                    audit.check_bindings(driver, audit.ROOT, [{**a, key: b[key]}, {**b, key: a[key]}])

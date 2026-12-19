@@ -101,26 +101,44 @@ PERIOD_V2_EDITS = frozenset({
 # V3 starts only after the reviewed V2 seal and its generated child.
 PERIOD_V3_BASE = "77e705cddb6cde8d29e1888fd1dac6fc9fb7b966"
 PERIOD_V3_AUTHORED = "18ee0c474492a1ed6230d256c54926e33ccfa3e4"
-PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V3"
+PERIOD_V3_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V3"
 PERIOD_V3_EDITS = frozenset({
     SELF, PREFIX + "test_step4_ci_repair_scope.py",
     "verification/step4-pr333/replay_intake_transition.py",
     "Zeta23Arithmetic/Research/Step4Compression/Continuation/M53ActualPeriodComplement.lean",
     "Zeta23Arithmetic/Research/Step4Compression/Continuation/M54ActualPeriodSelfTest.lean",
 })
+
+# V4 adds independent checks only after the generated V3 proof repair.
+PERIOD_V4_BASE = "279598484d0934b70af7d85bdbecb607520e25d7"
+PERIOD_V4_AUTHORED = "0000000000000000000000000000000000000000"
+PERIOD_SCHEMA = "RHRC_STEP4_PERIOD_REPLAY_V4"
+PERIOD_V4_ADDED = frozenset({"verification/round8_native_audit.py"})
+PERIOD_V4_EDITS = frozenset({
+    SELF, PREFIX + "test_step4_ci_repair_scope.py",
+    "verification/step4-pr333/replay_execution.py",
+    "verification/step4-pr333/test_replay_intake_transition.py",
+    ".github/scripts/build_telemetry.py",
+    ".github/workflows/step4-round8-native-foundations.yml",
+    ".github/workflows/step4-round8-native-continuation.yml",
+    "research/RHRC/graph/FILE_CLASSES.json",
+})
 PERIOD_INVENTORIES = {
     PERIOD_BASE: PERIOD_EDITS,
     PERIOD_V2_BASE: PERIOD_V2_EDITS,
     PERIOD_V3_BASE: PERIOD_V3_EDITS,
+    PERIOD_V4_BASE: PERIOD_V4_EDITS,
 }
 
 
 def check_period_edits(parents, before, after, *, base=PERIOD_BASE):
+    added = PERIOD_V4_ADDED if base == PERIOD_V4_BASE else frozenset()
     require(base in PERIOD_INVENTORIES and parents == [base]
-            and before.keys() == after.keys(), "Period replay parent or inventory differs")
+            and not added.intersection(before) and before.keys() | added == after.keys(),
+            "Period replay parent or inventory differs")
     edits = PERIOD_INVENTORIES[base]
     require({p for p in before if before[p] != after[p]} == edits
-            and all(after[p][:2] == REGULAR for p in edits), "Period replay edits differ")
+            and all(after[p][:2] == REGULAR for p in edits | added), "Period replay edits differ")
 
 
 def inspect_period(repo, head, report, base, authored, schema):
@@ -139,6 +157,7 @@ def inspect_period(repo, head, report, base, authored, schema):
         check_transition(step["kind"], previous, current, row(sealed), active)
         previous = current
     delta = report["delta"]
+    delta["added"] = sorted(set(delta["added"]) | (previous.keys() - before.keys()))
     edited = {p for p in before if before[p] != previous[p] and p not in active}
     delta["edited"] = sorted((set(delta["edited"]) | edited) - set(delta["added"]))
     delta["generated"] = sorted(p for p in active if previous[p] != legacy[p])
@@ -170,6 +189,8 @@ def inspect(repo, head):
          "225323f54a1b750fcbc642261d77af4072fea5a1", PERIOD_V2_BASE),
         ("v2", PERIOD_V2_BASE, PERIOD_V2_AUTHORED, PERIOD_V2_SCHEMA,
          "4f0d04e94eb7a28c6ace5c9a7ee5516b574fd5df", PERIOD_V3_BASE),
+        ("v3", PERIOD_V3_BASE, PERIOD_V3_AUTHORED, PERIOD_V3_SCHEMA,
+         "e03fbaa75da4442228a485f54d8c3346322eec4d", PERIOD_V4_BASE),
     ):
         if not descendant(repo, generated, head):
             return inspect_period(repo, head, report, base, authored, schema)
@@ -179,4 +200,4 @@ def inspect(repo, head):
                 [("seal", seal), ("generated", generated)],
                 f"Period replay requires the reviewed {version} seal and generation")
         report[f"period_{version}_transitions"] = steps
-    return inspect_period(repo, head, report, PERIOD_V3_BASE, PERIOD_V3_AUTHORED, PERIOD_SCHEMA)
+    return inspect_period(repo, head, report, PERIOD_V4_BASE, PERIOD_V4_AUTHORED, PERIOD_SCHEMA)

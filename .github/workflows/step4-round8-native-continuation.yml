@@ -7,6 +7,7 @@ on:
       - 'research/RHRC/integration/documentation_combined/step4_native_continuation_scope.py'
       - 'research/RHRC/integration/documentation_combined/STEP4_NATIVE_CONTINUATION_SCOPE.json'
       - 'verification/round8-native-continuation-20261214/**'
+      - 'verification/round8_native_audit.py'
       - '.github/workflows/step4-round8-native-continuation.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
@@ -18,6 +19,7 @@ on:
       - 'research/RHRC/integration/documentation_combined/step4_native_continuation_scope.py'
       - 'research/RHRC/integration/documentation_combined/STEP4_NATIVE_CONTINUATION_SCOPE.json'
       - 'verification/round8-native-continuation-20261214/**'
+      - 'verification/round8_native_audit.py'
       - '.github/workflows/step4-round8-native-continuation.yml'
       - 'lean-toolchain'
       - 'lakefile.toml'
@@ -79,6 +81,8 @@ jobs:
           epoch: host
           runtime: ${{ runner.temp }}/round8-runtime
           evidence: ${{ runner.temp }}/round8-runtime-evidence
+      - name: Independently rederive the native compilation order and consumer bindings
+        run: python3 -B verification/round8_native_audit.py continuation prepare "$RUNNER_TEMP"
       - name: Compile selected continuation and independent consumers
         # Exact Git source pins; cached dependency objects are allowed. This is
         # one stock compilation, not two dependency rebuilds or alternate-kernel
@@ -97,6 +101,8 @@ jobs:
               '--runtime-receipt', str(temporary / 'round8-runtime-evidence/authentication/runtime-receipt.json'),
               '--require-clean', '--require-runtime-auth', '--fetch-dependencies', '--fetch-cache'], check=True)
           PY
+      - name: Check object hashes, complete diagnostics, axioms and defining modules
+        run: python3 -B verification/round8_native_audit.py continuation verify "$RUNNER_TEMP"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

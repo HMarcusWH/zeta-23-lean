@@ -15,6 +15,8 @@ FROZEN_REPLAY_SHA256 = "b09c4897378f6356e8f013f273baa78919b3a9b4e6833a2754580536
 INTAKE_RUNNER_COMMIT = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
 # f8d126b9 isolates shared provider transitions when staging a subset of its files.
 SHARED_RUNNER_SHA256 = "10b19f42b9c2a3065f06e31fb5f8e77ed11025d5720ed14f4b1cb07561f59f4e"
+SHARED_RUNNER_COMMIT = "279598484d0934b70af7d85bdbecb607520e25d7"
+DIAGNOSTIC_RUNNER_SHA256 = "f6e283ad6d1de60fb7ba30dc9201bcbf33251dfacd0a351df24ac6e5b71b07a0"
 REPAIR_IMPORT = (b"from replay_intake_transition import SOURCES as REPAIRED_INTAKE_SOURCES, "
                  b"authenticate as authenticate_repaired_intake\n")
 REPAIR_BRANCH = (b"    if source in REPAIRED_INTAKE_SOURCES:\n"
@@ -41,12 +43,27 @@ def authenticate_shared_runner(payload):
         raise ValueError("Shared provider runner differs from the reviewed repair")
 
 
+def authenticate_diagnostic_runner(shared, payload):
+    """Pin both versions and reconstruct the exact predecessor outside failure reporting."""
+    authenticate_shared_runner(shared)
+    if sha256(payload).hexdigest() != DIAGNOSTIC_RUNNER_SHA256:
+        raise ValueError("Diagnostic runner differs from the reviewed repair")
+    start = payload.index(b"LEAN_ERROR = re.compile(")
+    stop = payload.index(b"def main():", start)
+    old = b'print("FAILED", name, path.read_text(encoding="utf-8", errors="replace")[-6000:], flush=True)'
+    new = (b'print("FAILED", name, flush=True)\n'
+           b'            print(failure_excerpt(path.read_text(encoding="utf-8", errors="replace")), flush=True)')
+    if payload.count(new) != 1 or (payload[:start] + payload[stop:]).replace(new, old) != shared:
+        raise ValueError("Diagnostic change affected the execution path")
+
+
 class ReplayIntakeTransitionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.repo = Path(__file__).resolve().parents[2]
         runner = "verification/step4-pr333/replay_execution.py"
         cls.intake_runner = transition.git(cls.repo, "show", INTAKE_RUNNER_COMMIT + ":" + runner)
+        cls.shared_runner = transition.git(cls.repo, "show", SHARED_RUNNER_COMMIT + ":" + runner)
         cls.active_runner = (cls.repo / runner).read_bytes()
         cls.rows = transition.manifest()
         cls.views = {}
@@ -90,10 +107,20 @@ class ReplayIntakeTransitionTests(unittest.TestCase):
             authenticate_execution_payload(original + b"\n", successor)
 
     def test_shared_provider_runner_is_exact(self):
-        authenticate_shared_runner(self.active_runner)
+        authenticate_shared_runner(self.shared_runner)
+        authenticate_diagnostic_runner(self.shared_runner, self.active_runner)
+
+    def test_diagnostic_runner_rejects_rollback_and_mutations(self):
+        for altered in (self.shared_runner, self.intake_runner, self.active_runner + b"\n",
+                        self.active_runner.replace(REPAIR_BRANCH, b""),
+                        self.active_runner.replace(b"return run.returncode == 0", b"return True"),
+                        self.active_runner.replace(b"provider_transitions = {}", b"provider_transitions = source_transitions")):
+            self.assertNotEqual(altered, self.active_runner)
+            with self.assertRaises(ValueError):
+                authenticate_diagnostic_runner(self.shared_runner, altered)
 
     def test_shared_provider_runner_rejects_rollback_and_mutations(self):
-        active = self.active_runner
+        active = self.shared_runner
         for altered in (self.intake_runner, active + b"\n", active.replace(REPAIR_BRANCH, b""),
                         active.replace(b"provider_transitions = {}", b"provider_transitions = source_transitions"),
                         active.replace(b"authenticate_research_intake(head, provider, provider_transitions)", b"pass")):
