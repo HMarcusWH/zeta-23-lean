@@ -1,0 +1,5 @@
+import Zeta23.Step4Compression.Native.TensorComparison.Digits.FiniteIdentities
+import Mathlib.Data.Real.Basic
+open Zeta23.Step4Compression.Native.TensorComparison.Digits
+example (x : ℝ) : bitPolynomial 2 x = x ^ 2 * (3 - x) := by
+  exact bit2_zero_multiplicity x

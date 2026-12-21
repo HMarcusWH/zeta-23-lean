@@ -1,4 +1,4 @@
-"""Authenticate four reviewed proof-body repairs without retargeting old intakes.
+"""Authenticate reviewed proof-body repairs without retargeting old intakes.
 
 Every other owner/source remains under replay_successor's original checks.
 The original records retain their historical blobs. A repaired descendant must
@@ -26,7 +26,28 @@ OWNERS = {
     PREFIX + "M53EmptyCompletion.lean": "M53-ACTUAL-COMPLETION",
     PREFIX + "M54ActualPeriodSelfTest.lean": "M54-SHARP-PERIOD",
 }
-SOURCES = frozenset(OWNERS)
+PERIOD_BASE = "6ac0d1b41d77f40bc446dd6c17273e24cb218457"
+PERIOD_BLOBS = {
+    PREFIX + "M53ActualPeriodComplement.lean": "d5a3b73e30a79370f73efdf3ca4862c1ff669f25",
+    PREFIX + "M54ActualPeriodSelfTest.lean": "d72df5f0b46e9c8f0c8fbb9a9d274fdf7a322a71",
+}
+
+
+PERIOD_V2_BASE = "acae20522c6194f331d6a83fd6e79174afb25f9f"
+PERIOD_V2_BLOBS = {
+    PREFIX + "M53ActualPeriodComplement.lean": "55c9397d447b00986497116fd5804617375716ea",
+    PREFIX + "M54ActualPeriodSelfTest.lean": "3da4a71bdbb5770174eb5ba9d6a56c4733bef69a",
+}
+HANDOFFS = {
+    PREFIX + "M53Handoff.lean": ("M53-TAGGED-HANDOFF", "6447aab5656db259f554ebda2fc967cab9bdf84d", 1),
+    PREFIX + "M54SharpHandoff.lean": ("M54-SHARP-HANDOFF", "69869652149a2a8adbdd854da86a1c4831bd9fcb", 2),
+}
+SOURCES = frozenset(OWNERS) | frozenset(HANDOFFS)
+PERIOD_V3_BASE = "77e705cddb6cde8d29e1888fd1dac6fc9fb7b966"
+PERIOD_V3_BLOBS = {
+    PREFIX + "M53ActualPeriodComplement.lean": "da2558221fe5d4b7fc85469a0af80f81179e1196",
+    PREFIX + "M54ActualPeriodSelfTest.lean": "1275cac2ff265723af896068f3230daafac535a0",
+}
 
 
 def require(condition, message):
@@ -76,7 +97,7 @@ def declaration_headers(data):
 
 def checked_transition(row, owner, frozen_blob, view):
     path = row["path"]
-    require(path in SOURCES and owner == OWNERS[path] == row["owner"]
+    require(path in OWNERS and owner == OWNERS[path] == row["owner"]
             and frozen_blob == row["frozen_blob"], "Replay intake owner or original pin differs")
     if view["active_blob"] == frozen_blob:
         require(not view["repair_ancestor"], "Replay intake rollback after reviewed repair")
@@ -105,11 +126,50 @@ def checked_transition(row, owner, frozen_blob, view):
 
 def authenticate(repo, head, source, frozen_blob, owner):
     rows = manifest()
-    require(source in rows, "Unregistered replay intake transition")
+    require(source in SOURCES, "Unregistered replay intake transition")
     require(re.fullmatch(r"[0-9a-f]{40}", head), "Replay intake head must be an exact commit")
     revision = lambda ref: git(repo, "rev-parse", ref).decode().strip()
+    active = revision(head + ":" + source)
+    current = git(repo, "show", head + ":" + source)
+    if source in PERIOD_V3_BLOBS and head != PERIOD_V3_BASE and is_ancestor(repo, PERIOD_V3_BASE, head):
+        # Recheck the complete period or handoff history at the generated V2
+        # commit before accepting a new proof body under the same declarations.
+        original = authenticate(repo, PERIOD_V3_BASE, source, frozen_blob, owner)
+        previous = PERIOD_V3_BASE + ":" + source
+        require(original and original["effective_blob"] == revision(previous)
+                and active == PERIOD_V3_BLOBS[source] and active != original["effective_blob"]
+                and declaration_headers(current) == declaration_headers(git(repo, "show", previous)),
+                "Period replay candidate differs from the third reviewed repair")
+        return {**original, "period_v3_predecessor": PERIOD_V3_BASE,
+                "period_v2_blob": original["effective_blob"], "effective_blob": active}
+    if source in HANDOFFS:
+        expected_owner, expected_blob, count = HANDOFFS[source]
+        require((owner, frozen_blob) == (expected_owner, expected_blob),
+                "Period handoff owner or original pin differs")
+        if head == PERIOD_V2_BASE or not is_ancestor(repo, PERIOD_V2_BASE, head):
+            require(active == frozen_blob, "Unexpected historical period handoff")
+            return None
+        # The determinant interfaces take the inverse in ℂ. Only these
+        # applications may change, with no edits to the surrounding proof.
+        before = git(repo, "show", PERIOD_V2_BASE + ":" + source)
+        call = b"m49_gamma_height w"
+        require(revision(PERIOD_V2_BASE + ":" + source) == frozen_blob
+                and before.count(call) == count
+                and current == before.replace(call, b"m49_gamma_height_donor w")
+                and declaration_headers(before) == declaration_headers(current),
+                "Period handoff differs from the reviewed height conversion")
+        return {"predecessor": PERIOD_V2_BASE, "historical_blob": frozen_blob,
+                "effective_blob": active, "proof_acceptance": False, "scientific_admission": False}
+    if source in PERIOD_V2_BLOBS and head != PERIOD_V2_BASE and is_ancestor(repo, PERIOD_V2_BASE, head):
+        original = authenticate(repo, PERIOD_V2_BASE, source, frozen_blob, owner)
+        require(original and original["effective_blob"] == PERIOD_BLOBS[source]
+                and active == PERIOD_V2_BLOBS[source]
+                and declaration_headers(current) == declaration_headers(git(repo, "show", PERIOD_V2_BASE + ":" + source)),
+                "Period replay candidate differs from the second reviewed repair")
+        return {**original, "period_v2_predecessor": PERIOD_V2_BASE,
+                "period_v1_blob": original["effective_blob"], "effective_blob": active}
     view = {
-        "active_blob": revision(head + ":" + source),
+        "active_blob": active,
         "base_ancestor": is_ancestor(repo, BASE, head),
         "repair_ancestor": is_ancestor(repo, REPAIR, head),
         "baseline_tree": revision(BASE + "^{tree}"),
@@ -119,6 +179,14 @@ def authenticate(repo, head, source, frozen_blob, owner):
         "repair_blob": revision(REPAIR + ":" + source),
         "before": git(repo, "show", BASE + ":" + source),
         "after": git(repo, "show", REPAIR + ":" + source),
-        "current": git(repo, "show", head + ":" + source),
+        "current": current,
     }
+    if source in PERIOD_BLOBS and head != PERIOD_BASE and is_ancestor(repo, PERIOD_BASE, head):
+        # Validate the original transition at its exact pre-update checkout.
+        original = authenticate(repo, PERIOD_BASE, source, frozen_blob, owner)
+        require(original and view["active_blob"] == PERIOD_BLOBS[source]
+                and declaration_headers(view["current"]) == declaration_headers(view["after"]),
+                "Period replay candidate differs from the reviewed successor")
+        return {**original, "intermediate_blob": original["effective_blob"],
+                "period_predecessor": PERIOD_BASE, "effective_blob": view["active_blob"]}
     return checked_transition(rows[source], owner, frozen_blob, view)

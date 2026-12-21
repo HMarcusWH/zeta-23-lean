@@ -1,0 +1,114 @@
+name: Step 4 Round 8 native foundations only
+
+on:
+  pull_request:
+    paths:
+      - 'Zeta23/Step4Compression/Native/ExactPrefixEnergy/**'
+      - 'Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean'
+      - 'Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean'
+      - 'verification/round8-native-20261214/**'
+      - 'verification/round8_native_audit.py'
+      - '.github/workflows/step4-round8-native-foundations.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  push:
+    branches: [main]
+    paths:
+      - 'Zeta23/Step4Compression/Native/ExactPrefixEnergy/**'
+      - 'Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean'
+      - 'Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean'
+      - 'verification/round8-native-20261214/**'
+      - 'verification/round8_native_audit.py'
+      - '.github/workflows/step4-round8-native-foundations.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: round8-native-foundations-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  REGISTRY: verification/round8-native-20261214/FOUNDATIONS_REGISTRY.json
+
+jobs:
+  foundations:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Check the separate native source epoch
+        run: |
+          mkdir -p "$RUNNER_TEMP/round8-source-review"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check > "$RUNNER_TEMP/round8-source-review/source.json"
+          python3 -B -m research.RHRC.integration.documentation_combined.merge_all_scope --check-classification > "$RUNNER_TEMP/round8-source-review/classification.json"
+          python3 -B -m unittest research.RHRC.integration.documentation_combined.test_step4_native_round8_scope
+          python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_step4_native_round8_scope
+      - name: Test rejection gates
+        run: |
+          python3 -B verification/round8-native-20261214/test_foundations.py
+          python3 -O -B verification/round8-native-20261214/test_foundations.py
+      - name: Authenticate frozen source and prepare a private stage
+        run: |
+          python3 -B - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          registry = pathlib.Path(os.environ['REGISTRY'])
+          baseline = json.loads(registry.read_text())['baseline']
+          temporary = pathlib.Path(os.environ['RUNNER_TEMP'])
+          subprocess.run([sys.executable, '-B',
+              'verification/round8-native-20261214/verify_foundations.py', 'prepare',
+              '--repo', '.', '--registry', str(registry), '--baseline', baseline,
+              '--stage', str(temporary / 'round8-native-stage'),
+              '--out', str(temporary / 'round8-native-evidence'), '--require-clean'], check=True)
+          PY
+      - name: Authenticate the unchanged host runtime
+        uses: ./.github/actions/step4-runtime
+        with:
+          epoch: host
+          runtime: ${{ runner.temp }}/round8-runtime
+          evidence: ${{ runner.temp }}/round8-runtime-evidence
+      - name: Independently rederive the native compilation order and consumer bindings
+        run: python3 -B verification/round8_native_audit.py foundations prepare "$RUNNER_TEMP"
+      - name: Compile selected foundations and independent consumers
+        # Exact Git source pins; cached dependency objects are allowed. This is
+        # one stock compilation, not two dependency rebuilds or alternate-kernel
+        # qualification, and it does not admit a source epoch or close a claim.
+        run: |
+          python3 -B - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          baseline = json.loads(pathlib.Path(os.environ['REGISTRY']).read_text())['baseline']
+          temporary = pathlib.Path(os.environ['RUNNER_TEMP'])
+          subprocess.run([sys.executable, '-B',
+              'verification/round8-native-20261214/verify_foundations.py', 'run',
+              '--baseline', baseline,
+              '--stage', str(temporary / 'round8-native-stage'),
+              '--out', str(temporary / 'round8-native-evidence'),
+              '--runtime-root', str(temporary / 'round8-runtime/lean-4.33.0-rc2-linux'),
+              '--runtime-receipt', str(temporary / 'round8-runtime-evidence/authentication/runtime-receipt.json'),
+              '--require-clean', '--require-runtime-auth', '--fetch-dependencies', '--fetch-cache'], check=True)
+          PY
+      - name: Check object hashes, complete diagnostics, axioms and defining modules
+        run: python3 -B verification/round8_native_audit.py foundations verify "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round8-native-foundations-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/round8-native-evidence
+            ${{ runner.temp }}/round8-runtime-evidence
+            ${{ runner.temp }}/round8-source-review
+          if-no-files-found: warn

@@ -1,0 +1,6 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Repair
+open scoped BigOperators
+open Zeta23.Step4Compression.Native.ExactPrefixEnergy
+example (J : ℕ) (o e : ℝ) (hJ : 0 < J) (heven : Even J) :
+    (∑ d ∈ sourceSupport J, repairedWeight J o e d) = 2 := by
+  exact repaired_sum_eq_neg_two J o e hJ heven

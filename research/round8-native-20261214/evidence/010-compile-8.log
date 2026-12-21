@@ -1,0 +1,58 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawTotal_eq_parity_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawMoment_eq_parity_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.one_twelfth_le_repairGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_sum_eq_neg_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_moment_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repair_constants_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_eq_fract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.commonPeriod_pos' does not depend on any axioms
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integer_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_unit_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_sos_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_norm_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.conditioning_lower_of_overlapping_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_abs_le_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis00_coefficient_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis10_coefficient_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis01_coefficient_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

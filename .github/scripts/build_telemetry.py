@@ -21,6 +21,9 @@ import sys
 import time
 
 
+ERROR = re.compile(rb"\berror(?:\([^()\r\n]+\)|\[[^\]\r\n]+\])?:|::error|Traceback \(", re.I)
+
+
 def measure(stage, cmd):
     """Stream phase output, preserve status and emit Linux process accounting to the job log."""
     start = datetime.now(timezone.utc)
@@ -32,7 +35,7 @@ def measure(stage, cmd):
         for line in proc.stdout:
             sys.stdout.buffer.write(line)
             sys.stdout.buffer.flush()
-            if first is None and re.search(rb"\berror:|::error|Traceback \(", line, re.I):
+            if first is None and ERROR.search(line):
                 first = line[:500].decode(errors="replace").strip()
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     env = os.environ

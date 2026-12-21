@@ -1,0 +1,6 @@
+negative_energy_truncation.lean:6:2: error: Type mismatch
+  energy_eq_complete_integral J o e hJ heven
+has type
+  energy J o e = ∫ (x : ℝ) in Set.Ioi 1, Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual J o e x ^ 2 / x ^ 2
+but is expected to have type
+  energy J o e = ∫ (x : ℝ) in 1..↑J + 1, Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual J o e x ^ 2 / x ^ 2

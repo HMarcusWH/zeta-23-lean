@@ -1,0 +1,5 @@
+import Zeta23.Step4Compression.Native.TensorComparison.Geometry.PlacedTensor
+open Zeta23.Step4Compression.Native.TensorComparison.Geometry
+example {S L R : Type*} [Fintype S] [Fintype L] [CommSemiring R]
+    (x : S → L) (hx : ∀ j, x ≠ (fun _ => j)) : sharedLabel (R := R) x = 1 := by
+  exact sharedLabel_nonconstant (R := R) x hx

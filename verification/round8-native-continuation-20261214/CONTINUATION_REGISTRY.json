@@ -1,0 +1,1145 @@
+{
+  "authorship": {
+    "candidate": "Energy and tensor agents; root authored the rational band and endpoint modules.",
+    "cross_review": "The energy agent independently reviewed the tensor/window model boundary.",
+    "fixtures": "Root transcribed separate expected consumers from the frozen mathematical contracts; no candidate-type generator was used.",
+    "native_specification_packages": 69,
+    "original_pr333_contract_units": 186,
+    "original_pr340_research_roots": 49,
+    "prime_band_review": "The prime-band source and consumer share an author; a separate runtime agent audited the literal geometry and quantifiers against the original PDF.",
+    "transitive_closure_and_alternate_qualification": "SEPARATE_PENDING_GATES"
+  },
+  "baseline": "96555f1f47974e1844dbc74b44d289c1f386f297",
+  "closed_work_packages": [],
+  "fixtures": [
+    {
+      "path": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "sha256": "4a0a2b45efe9061e0aa35239193551ccda0c02e95bbf47a0d1ce911573289a5f"
+    },
+    {
+      "path": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "sha256": "6c721515f0b1d4d45f63f277e1326ebc50940bbe8849b2fa3826281e63e3333e"
+    },
+    {
+      "path": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "sha256": "fb098716cdff79df7f176bb16245a46317658b2db6f0ac9814465fe1d3d11c6a"
+    },
+    {
+      "path": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "sha256": "9149c8209e3e45a5353480df7df980a6bd7cf7a91a7def5362cad3a5d5c31ff6"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "sha256": "95bebffc705946954e05f31d787b6843699684a137b865958598a30286f23adf"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "sha256": "d3c9aa223a58ec452860236be1caaecf1db724e6ed29bf61f980c61dfb61d399"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "sha256": "801a37e5a7e1268e632cbecc6c891e8f14787b1c6198a927b65cc02354fddced"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "sha256": "cc81c39f3f2e7623f18817359eb865e0a423b73a516288843a58e90d9fd1ce3a"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "sha256": "05c396d1b2ec1b451925e15b412275c39e918396502c63834b9d31b926c03a1a"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "sha256": "8fa5c997449215ea2ed3b928ad9fd557401d0e4f9727d95a9e38bdb4f60029b4"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "sha256": "fb358f7b33609c3128b372926e53958cbaa0f01fcefecb4398a89c6dc02738fa"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "sha256": "e59244bf1efa8bdb8b3afd8b4d16f6df5d504ecdb511912776b7ebfe7c598b6f"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "sha256": "4821d824caa6f8f5d19153c88c7242ca3f4c80cae647fe6d983ac0ad05c878dd"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "sha256": "7a32c024457f171be5e8c0f01256b1d1a5254efee67eadd8fb16db20520711ab"
+    },
+    {
+      "path": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "sha256": "36130fc563952e17fd87db0ad1b8155f53b981400b6ed973f7da88bb0a57c93b"
+    }
+  ],
+  "lean": "leanprover/lean4:v4.33.0-rc2",
+  "mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "modules": [
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean",
+      "sha256": "26444b8cfb4b4ee8dc12f0404a0ad0d9700b01d1c4a5aa4e39895c6ff64163ab"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean",
+      "sha256": "93d008d4f9eb1423d7757dc3c832d0422f07c5d279c52bf6dc9d7dab7e1e191f"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean",
+      "sha256": "01c5dc94cb67dbb57dafa8f9443542565b70d5bd67bb314cb2c23c20a36748ce"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean",
+      "sha256": "6e196364bfde186671496a8cde1357be2c881ba8815aa7d9fd7c0c8df862fadb"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean",
+      "sha256": "7ded71b63506e6b4e77b4e5bf0cd57ce86efea59fbe874215c931ef8b5e5c6e7"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean",
+      "sha256": "70fe159cd1b7643ec5a6520c0a3bf2c0c1ccd8fa1f8e64e393a19d827ed58927"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean",
+      "sha256": "90ca27a70a85a5e5841579b8ea850463cca702852aa12447443dee206634b2cf"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean",
+      "sha256": "d2d46499a0196c21ff3baf5b21c470179ffe8fd26e675e8d291dc49106f21408"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ContinuousMean.lean",
+      "sha256": "c221b8ea93f91944d0862fd3a0d82b6939e569525f0bb472be362ba1526575fc"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean",
+      "sha256": "3296b871c689fda0ccea6baadde62f9b9541ae218f62bea12b01bd0f2c64918d"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/EnergyUpper.lean",
+      "sha256": "25f80680957f30a11a81dedea41145e47fd72de3d7d8190dbaad6d9e26bd5857"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/FourierPlancherel.lean",
+      "sha256": "f78f59638df2839891688e3686171d7ecf30fcc19ad29450d9121dc4f9969e8b"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean",
+      "sha256": "8fd21013916ba5d16dee51ca3ad9295724a2300fd025edd0c6a812712745290d"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean",
+      "sha256": "eb1f3cff62eb9e54663540990f9451d4ec7a3bf29a7af36572d39b93a5e641f7"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean",
+      "sha256": "3474b5376b0ccfddd1923456d4a8ab52f0266ea3a2bded947cb402c6e11d0ece"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean",
+      "sha256": "745d52f3c675318648dc653cace2bb03de69ed8d0f34f30bd553c6f1a6e9b230"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZetaBernoulli.lean",
+      "sha256": "b20a1d61a4dbf6cb1e9b74b68401ae83d7ed350b8e6311cf592e262fc5cadf3f"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean",
+      "sha256": "735a8a4e5f0a02823e1d5647f04d23c91086ff0871ef19c04b3b574bd16eee62"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean",
+      "sha256": "ed7521816daef4dd1cf2733157d176767c1b100759117d852591721883bc9e0b"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Definitions.lean",
+      "sha256": "0791d49a6142ea7a173a49aba518e47672bb521b1c3043ab0ddf9e9dffdcf9a1"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Newton.lean",
+      "sha256": "baf2c8d7d16a5987e8eb37571c568298e5927d0a686e87c85828cb72e3d3f14e"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Series.lean",
+      "sha256": "14aca5065e3d0ac1ecfe31de794ce22b3277d84ea999e8e29544e8b478817f92"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean",
+      "sha256": "7406040382a5ed21d83e2c8fdf57aa81c4e58b9d5f7c40f1c234e1a84487a5a8"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean",
+      "sha256": "3b81d165e0c7aad5daf2bdeeae9aac480c4a230bcd83845e197198073bd80f63"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean",
+      "sha256": "b3c357fa191e5981d46957438bda619db629d9164e9b70f814343ac5b7607ad0"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean",
+      "sha256": "58b1539143ff55137041c1ead1b17c884ce057436d2c93afee266c72d7d50ac7"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean",
+      "sha256": "2a3584ad21dd687820c4455bae80f32bd01387a0ade4fee38c34d70ee8732cc6"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean",
+      "sha256": "a7dc2e2218ececc69a73821581b916c7218448d90059230f0f46cefa4774c510"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean",
+      "sha256": "0587ecbf6ee6652ef759add4b80fd914775463a403843c39cd0ffe6641c9bf22"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ThetaPrimeBands/EndpointSeparation.lean",
+      "sha256": "5e67640484d8a361837c839907f9e90ce19d5bdd4ff2d8f4cb21b9c8a56e2b22"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ThetaPrimeBands/MeshArithmetic.lean",
+      "sha256": "7d5723dd3bf19d7192363e13a79748277a18561ec8a3e3b4e6c8d18671ceb703"
+    },
+    {
+      "path": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean",
+      "sha256": "9b4eb81215d40fe18c2ed6c542d4d9cfdc96715be22b87fc01478097fc417670"
+    }
+  ],
+  "preserved_scope": {
+    "fixtures": 4,
+    "modules": 8,
+    "registry": "verification/round8-native-20261214/FOUNDATIONS_REGISTRY.json",
+    "registry_sha256": "a28f504fc6792b5fd359bfc654678490eb5fd484c3894c89df95ee9e285a5315",
+    "roots": 44,
+    "source_seal": "96555f1f47974e1844dbc74b44d289c1f386f297"
+  },
+  "proof_acceptance": false,
+  "roots": [
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_prefix",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_odd_tail",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_even_tail",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_outside",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_prefix",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_outside",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawWeight_ratCast",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8SourceExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_ratCast",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawTotal_eq_parity_formula",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.rawMoment_eq_parity_formula",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ParitySums.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.one_twelfth_le_repairGap",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_sum_eq_neg_two",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repaired_moment_eq_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repair_constants_unique",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Repair.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_prefix",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_eq_fract",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_abs_le",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.commonPeriod_pos",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_periodic",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integer_mean_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_unit_cell",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.repairedWeight_abs_le_cap",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis00_coefficient_cap",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis10_coefficient_cap",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.basis01_coefficient_cap",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/CoefficientBounds.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_sos_identity",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.coordinate_norm_bound",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8AnalyticExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.conditioning_lower_of_overlapping_bounds",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/GramAlgebra.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.delta_for_right_zero_valid",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.scale_parameter_bounds",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_pos",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.sensor_cost_exponent_lt_one",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_horizon_pow_scaleA",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_power_margin_ratio",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.hoeffding_margin_identity",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8ScaleExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.fixed_zero_margin_ratio",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/Scale.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_zero_multiplicity",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_one_flatness",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit2_idempotent_taylor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_zero_multiplicity",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_one_flatness",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bit3_idempotent_taylor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-20261214/Round8FiniteExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.dwork_first_tight_slope",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/FiniteIdentities.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_zero_factor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_complement",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_one_factor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_expansion",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.bitPolynomial_idempotent_flatness",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/BitPolynomial.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_sum",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_remainder_nonneg",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Pressure.dwork_all_exponent_slope",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Pressure.frobenius_phase_split",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/BitDworkExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Pressure.paired_row_translation",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Pressure/DworkFinite.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_residualBound_sq_div_prefix",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/EnergyUpper.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_le_linear_coefficientCap",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/EnergyUpper.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_add_even",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.evenMoebiusDirichlet_eq_halved",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.moebiusDirichlet_eq_odd_sub_halved",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_finite_halving_sum",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_term_eq_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.dirichlet_halving_summable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyCompletionExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.oddMoebiusDirichlet_eq_complete_halving_sum",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_period_mean_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ContinuousMean.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_integral_unit_cell",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ContinuousMean.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.integral_inverse_square_unit_cell",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_hasSum_integral",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_summable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_integrable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_complete_integral",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_pos",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable_abs",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_summable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_integrable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/EnergyExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.cross_energy_eq_complete_integral",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_integrable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.MellinFoundation.zeta_eq_bernoulli",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZetaBernoulli.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_one_eq_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_differentiable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_eq",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.zeta_sourceDirichlet_removable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/MellinExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.fract_mellin_scaled",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integrable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.FourierFoundation.logFourier_plancherel",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/FourierPlancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_memLp_two",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_sq_integrable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_integral_norm_sq",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.logResidual_logFourier_eq_mellin",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.critical_line_norm_sq",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.mellin_plancherel_integrable",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PlancherelExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_mellin_plancherel",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.ClosedIntervalBand.compact",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.printed_scale_exact",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.multiplicity_scale_tendsto_atTop",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.horizon_scale_tendsto_atTop",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.eligible_prime_in_range",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_hasSum",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_band_sum_independent_of_bound",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.regular_H_nonempty",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_excess_has_eligible",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/RegularData.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_offset",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/MeshArithmetic.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_increment",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/MeshArithmetic.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.phase_node_strictMono",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/MeshArithmetic.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_cross_numerator_ne",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/EndpointSeparation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.rational_cross_spacing",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/EndpointSeparation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.prime_endpoint_spacing",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/EndpointSeparation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/PrimeBandsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ThetaPrimeBands.distinct_primes_not_both_near_endpoints",
+      "source": "Zeta23/Step4Compression/Native/ThetaPrimeBands/EndpointSeparation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.group_apply_grouping",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.reindex_trans",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_id",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_comp",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_add",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.trans",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_restrict",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inl",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_inr",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_mixed",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_directSum",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_comm",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_assoc",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_tensor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_constant",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.sharedLabel_nonconstant",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorArrayExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.mapCoefficient_sharedLabel",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/PlacedTensor.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_tensor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.tensor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_reindex",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_pushforward",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_directSum",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.directSum",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.Restricts.mapCoefficient",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_localPushforward",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.pushforward_comp",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_pushforward",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_comm",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_assoc",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_directSum_left",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_directSum_right",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.directSum_zero_reindex",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_one_reindex",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorOperationsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensor_zero_reindex",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_iff",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_of_reindex",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_one",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_add",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_mul",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.placed_tensor_semiring",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.zero_res_iff",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.Res.to_zero",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_zero_iff",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/TensorSemiringExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero_ne_one",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorSemiring.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Series.D_mul",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Series.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Series.D_expo",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Series.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.coeff_iterate",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Newton.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.coeff_iterate_empty",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Definitions.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.sandwich",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Newton.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.factorization",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_fast",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_slow",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_fastFactor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.onSide_slowFactor",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Slope.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.X_mask",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.Y_mask",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.D_window_fast",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.D_window_slow",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.insertWindow_eq",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/Cancellation.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_self",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_refine",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_block_slope",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_slot_zero_of_below",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_slot_zero_of_above",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_coeff_zero_of_below",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/WindowsExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.TensorComparison.Digits.Window.window_coeff_zero_of_above",
+      "source": "Zeta23/Step4Compression/Native/TensorComparison/Digits/Windows/WindowLaws.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_eq_integral_tail",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_eq_integral_tail",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_at_actual_right_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.residualMellin_norm_sq_le_energy",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.energy_lower_at_actual_right_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.right_zero_energy_constant_pos",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_lower_at_actual_right_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    },
+    {
+      "fixture": "verification/round8-native-continuation-20261214/ZeroDetectorExpected.lean",
+      "name": "Zeta23.Step4Compression.Native.ExactPrefixEnergy.dyadic_energy_tendsto_atTop_of_actual_right_zero",
+      "source": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean"
+    }
+  ],
+  "schema": "ROUND8_NATIVE_CONTINUATION_REGISTRY_V1"
+}

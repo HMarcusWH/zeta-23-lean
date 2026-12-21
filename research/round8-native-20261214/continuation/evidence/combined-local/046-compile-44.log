@@ -1,0 +1,33 @@
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_of_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.placed_tensor_semiring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.zero_res_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.FiniteTensor.Res.to_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.TensorComparison.Geometry.tensorClass_zero_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

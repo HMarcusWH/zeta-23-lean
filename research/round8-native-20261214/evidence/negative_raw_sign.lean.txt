@@ -1,0 +1,5 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Source
+open Zeta23.Step4Compression.Native.ExactPrefixEnergy
+example (J d : ℕ) (o e : ℝ) (hd : 0 < d) (hdJ : d ≤ J) :
+    rawWeight J o e d = -(ArithmeticFunction.moebius d : ℝ) := by
+  exact rawWeight_prefix J d o e hd hdJ

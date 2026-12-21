@@ -1,0 +1,261 @@
+{
+  "pin": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "files": [
+    {
+      "name": "catalysts.tex",
+      "status": "saved",
+      "chars": 5356,
+      "git_blob": "b3d11c19cc6966defa3a1db4a1015e4e19748a2d",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/catalysts.tex",
+      "local_sha256": "30efc0d823d20ab04f6d39efd50dd75d2c7a7cea65cb10cf73798ffc94caadec",
+      "local_bytes": 5356,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "compaction.tex",
+      "status": "saved",
+      "chars": 3151,
+      "git_blob": "d507fd728ba34a7b656f7cc62d6d1e3b2e9f489f",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compaction.tex",
+      "local_sha256": "bfec64b362c98701dfb0d719462e5845cfd6598c53d6444badae132d1ee3a207",
+      "local_bytes": 3151,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "compressor-appendix.tex",
+      "status": "saved",
+      "chars": 6082,
+      "git_blob": "b620f6fd0aa309d4bb79ee3386833265c99819ed",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor-appendix.tex",
+      "local_sha256": "6e177ef89069ad9a468644d285744ba5b241b1174553eec0432df1949ca9ce9f",
+      "local_bytes": 6082,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "compressor.tex",
+      "status": "saved",
+      "chars": 36011,
+      "git_blob": "a5368884147dca2dac0442f715ac8727ed60bd29",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex",
+      "local_sha256": "1e71b7e2f42fbef493f5d2ce81f75cf8da8962a709abbb9ee78162db6265cf27",
+      "local_bytes": 36011,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "crossing-appendix.tex",
+      "status": "saved",
+      "chars": 9103,
+      "git_blob": "188af506e2a3abde8732967a0a6f69ea22e77970",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/crossing-appendix.tex",
+      "local_sha256": "a7a7466f6a7e3b4eed5d8ed02b45a8228de225a79752f74f1abb8092c2577d02",
+      "local_bytes": 9103,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "curvature.tex",
+      "status": "saved",
+      "chars": 15749,
+      "git_blob": "9269654e26f361ff7b130ae3adcc8007db719a04",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex",
+      "local_sha256": "917a2c4cfd3a17f2a3feadceb4a30067061e7963d140f3a0cf90aee1cab19bd1",
+      "local_bytes": 15749,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "descent.tex",
+      "status": "saved",
+      "chars": 12246,
+      "git_blob": "5cb781b316dd549f789f528e639fbaba64fb5433",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex",
+      "local_sha256": "26867c00ed067eaa95326e15111707e203985ac9a20db4890fa0182fbb3b49ed",
+      "local_bytes": 12246,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "diagonal.tex",
+      "status": "saved",
+      "chars": 17534,
+      "git_blob": "e69332dc1b12d4c5bc4033b6a38262b9aececb09",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/diagonal.tex",
+      "local_sha256": "8b3c04de3d98467850fb17e449cd1888bd679f7986c16bc35125e9b12f12cd0e",
+      "local_bytes": 17534,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "ew.tex",
+      "status": "saved",
+      "chars": 14595,
+      "git_blob": "d01621a9ee40b50e75f67fb29fc972f6affb6eda",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex",
+      "local_sha256": "c32803ed338b4a1a98aba982eda5dae4b71bdda5f6789868d7734c342da64c3c",
+      "local_bytes": 14595,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "exact.tex",
+      "status": "saved",
+      "chars": 14576,
+      "git_blob": "b15103db171da47d6d3292d3d0126d1c8a98b9c8",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/exact.tex",
+      "local_sha256": "4c117e5c81545968d813a26e964b0c955afb80cb91ee15c51ea8f4e9e52ee7b4",
+      "local_bytes": 14576,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "hilbert.tex",
+      "status": "saved",
+      "chars": 9191,
+      "git_blob": "0eb6c62cecf2c2efd56adab4b84eb10b47a493ee",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex",
+      "local_sha256": "1747ba055ba8375259d39b2f5194108efdb6ef0190f0f42094e2655047d0dde3",
+      "local_bytes": 9191,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "intro.tex",
+      "status": "saved",
+      "chars": 17497,
+      "git_blob": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex",
+      "local_sha256": "d954afc0f54489e16d5e16b2b3df701f89653bed99e6c6dab822b0637b6b5ccf",
+      "local_bytes": 17497,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "main.tex",
+      "status": "saved",
+      "chars": 1509,
+      "git_blob": "724e7c8cb2e5fa6f7045d4698225bab7dc5f214b",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/main.tex",
+      "local_sha256": "97ca6821da2c20587dda3b9a3d56f1813292b118fd198287952521a8fcb86d0a",
+      "local_bytes": 1509,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "port-graphs.tex",
+      "status": "saved",
+      "chars": 3053,
+      "git_blob": "418a2e0442817bb69cbbd22abbf8b3009624c289",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/port-graphs.tex",
+      "local_sha256": "e723c3f81c1b8feaae99ab86b5bbe0c81ae34c366426b559f6f9aa705916d394",
+      "local_bytes": 3053,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "ports-appendix.tex",
+      "status": "saved",
+      "chars": 13073,
+      "git_blob": "2a796f6fa252feab37f094cf58f37f0d1c5bcabc",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ports-appendix.tex",
+      "local_sha256": "db6bad346a8e6a66e5844a31e1e70426747674f6fd142c2cc1341f2142aea290",
+      "local_bytes": 13073,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "ports.tex",
+      "status": "saved",
+      "chars": 3533,
+      "git_blob": "80a62e15556f00d5b48d4260cb5559d09b50745a",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ports.tex",
+      "local_sha256": "a834dff84d256a69aee8e14af69bbcbcfc77a1f011823b6bff7c1dfc2de26068",
+      "local_bytes": 3533,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "prices.tex",
+      "status": "saved",
+      "chars": 31658,
+      "git_blob": "408773173318cb2dc09b5d288d021c969b7fed76",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex",
+      "local_sha256": "46297bc9dde7ccd5e3ceccdad65b08eafde0fc269593d42835d28b8b52180243",
+      "local_bytes": 31658,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "probing-appendix.tex",
+      "status": "saved",
+      "chars": 12008,
+      "git_blob": "832e41116d9da31622aa3788fa06e9df96be72c1",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/probing-appendix.tex",
+      "local_sha256": "ce33b2183567ed41157a8af8cd2830957487725a451263cfd2d5cd2a68d6bd1d",
+      "local_bytes": 12008,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "protocol.tex",
+      "status": "saved",
+      "chars": 35385,
+      "git_blob": "b43f29840dd3f5d34a75da4fdfaf49e3a1b63d2d",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex",
+      "local_sha256": "ecc15dcbcf1511eb5b1adfff68aae8eb770246dfbeb00f90ccc31eaf7eb227ba",
+      "local_bytes": 35385,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "references.bib",
+      "status": "saved",
+      "chars": 11438,
+      "git_blob": "587442cc4a212325f9bdbf8f6fd123807522e683",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/references.bib",
+      "local_sha256": "72d4dd1e3c10cb2e71b0a9fc9ce6fa050bc3dc7f3fac5407bb752db7381395ef",
+      "local_bytes": 11438,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "style.tex",
+      "status": "saved",
+      "chars": 2277,
+      "git_blob": "8dbb26ee32f18907cda37f1894fef3da6a991978",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/style.tex",
+      "local_sha256": "635a3f396e00d3c80bbed343432d058e13e49a77c6e40e6d4a8e58831675ee5f",
+      "local_bytes": 2277,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "trace-appendix.tex",
+      "status": "saved",
+      "chars": 6485,
+      "git_blob": "652ecbca74d8f0466ea39fcf7dfd00db5444e893",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/trace-appendix.tex",
+      "local_sha256": "ebe26324f439ce802028104558e8629bcd017f570e976b2c213806721658e8e8",
+      "local_bytes": 6485,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "two.tex",
+      "status": "saved",
+      "chars": 6461,
+      "git_blob": "38cda4ec6e76bc5d1da8ca0feb6f9fb0930b446f",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/two.tex",
+      "local_sha256": "e3cbb1727d3baee66ac2c7e703eadbfc41469c812d7548bfc2f06d017ca587e9",
+      "local_bytes": 6461,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "width.tex",
+      "status": "saved",
+      "chars": 24560,
+      "git_blob": "9284d3abd9a8e50a835e7fa9d5e5a363fd119dd1",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex",
+      "local_sha256": "c2ef6da6927f19ee94b78ace414d4f691502d92f6ad2399dd1ed5f635bb6e4a9",
+      "local_bytes": 24560,
+      "exact_git_blob_match": true
+    },
+    {
+      "name": "locators.tex",
+      "status": "saved",
+      "chars": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/locators.tex",
+      "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_bytes": 0,
+      "exact_git_blob_match": true
+    }
+  ],
+  "prior_failed_fetches": [
+    {
+      "name": "locators.tex",
+      "status": "failed"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "fixtures": {
+    "verification/round8-native-20261214/Round8AnalyticExpected.lean": "4a0a2b45efe9061e0aa35239193551ccda0c02e95bbf47a0d1ce911573289a5f",
+    "verification/round8-native-20261214/Round8FiniteExpected.lean": "6c721515f0b1d4d45f63f277e1326ebc50940bbe8849b2fa3826281e63e3333e",
+    "verification/round8-native-20261214/Round8ScaleExpected.lean": "fb098716cdff79df7f176bb16245a46317658b2db6f0ac9814465fe1d3d11c6a",
+    "verification/round8-native-20261214/Round8SourceExpected.lean": "9149c8209e3e45a5353480df7df980a6bd7cf7a91a7def5362cad3a5d5c31ff6"
+  },
+  "method": "Root independently transcribed literal mathematical contracts and definitions. Candidate statements were not extracted to generate expected propositions. Numeric transport consumers exposed and caused correction of an implicit-field coercion defect.",
+  "proof_acceptance": false,
+  "schema": "ROUND8_INDEPENDENT_CONTRACT_PROVENANCE_V1",
+  "source_contracts": {
+    "CAST_CONTRACT_AUDIT_CORRECTION.md": "c8c4465785ebda7d9d563ae9603b9fcae82d175438ae25c18315d48714abed5c",
+    "EXPECTED_A01_A04_BEFORE_IMPLEMENTATION.md": "f1ed3607c26d402d6a0b45d34fe4e598d5225e5ac4716b9d53dae52139afb0b3",
+    "FiniteIdentities.contracts.md": "46ed76bb213c70d2e78528d7c7256d810696e204e95aaad313814897f60940ee",
+    "NATIVE_PLAN_AUDIT_2026-12-14.md": "caff3b4e435c63f8f508ff82426a65b98f508b96b5958d58667f5bd4b42042fc",
+    "Scale.contracts.md": "5cd2283d57555f5b4a82565216e195120d1fa669fbe6d000ec649fc48c87a5d6"
+  },
+  "status": "FROZEN_EXPECTED_STATEMENTS_NOT_PROOF_ADMISSION"
+}

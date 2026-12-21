@@ -1,0 +1,52 @@
+{
+  "schema": "zeta23-native-energy-extraction-v1",
+  "source_base": "96555f1f47974e1844dbc74b44d289c1f386f297",
+  "pinned_mathlib": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "lean_toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "extractions": [
+    {
+      "upstream_path": "Zeta23/OPICAFollowup/ProfileEulerMaclaurin.lean",
+      "upstream_commit": "96555f1f47974e1844dbc74b44d289c1f386f297",
+      "upstream_blob": "3de2243c14159d56ad109b644bcdd487073cb4a7",
+      "upstream_sha256": "c4ee9e0c04d0f7c53b26c92dee78287800e6ddd331377832cb8b271885441c8b",
+      "upstream_license": "Apache-2.0; repository LICENSE",
+      "retained_proof_span": {
+        "first_line": 115,
+        "last_line": 412
+      },
+      "retained_proof_text_sha256": "8da5fc5e0e4c8c0b6bbfae2a5371aec9a11f9122ea1e57e750efbfd7d204207c",
+      "retained_proof_text_byte_equal": true,
+      "native_path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZetaBernoulli.lean",
+      "native_source_sha256": "b20a1d61a4dbf6cb1e9b74b68401ae83d7ed350b8e6311cf592e262fc5cadf3f",
+      "changes": "Native namespace, narrow imports, provenance commentary; unused source sections omitted. Retained proof text unchanged."
+    },
+    {
+      "upstream_path": "Zeta23/OPICAFollowup/LogFourierSobolev.lean",
+      "upstream_commit": "96555f1f47974e1844dbc74b44d289c1f386f297",
+      "upstream_blob": "2a111657aa7fbddea13a83c2a8d811884a389bac",
+      "upstream_sha256": "e83a452a615021238d912756f608ad346dd87187f70d0a177db6a2581e9afd9a",
+      "upstream_license": "Apache-2.0; repository LICENSE",
+      "retained_proof_span": {
+        "first_line": 590,
+        "last_line": 679
+      },
+      "retained_proof_text_sha256": "ce282dcff0771200fdc2467a975fcb3e7805eaade9a15da93dda8427ad8a86e6",
+      "retained_proof_text_byte_equal": true,
+      "native_path": "Zeta23/Step4Compression/Native/ExactPrefixEnergy/FourierPlancherel.lean",
+      "native_source_sha256": "f78f59638df2839891688e3686171d7ecf30fcc19ad29450d9121dc4f9969e8b",
+      "changes": "Native namespace, narrow imports, provenance commentary; unused source sections omitted. Retained proof text unchanged."
+    }
+  ],
+  "frozen_owned_sources_sha256": {
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ContinuousMean.lean": "c221b8ea93f91944d0862fd3a0d82b6939e569525f0bb472be362ba1526575fc",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean": "3474b5376b0ccfddd1923456d4a8ab52f0266ea3a2bded947cb402c6e11d0ece",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZetaBernoulli.lean": "b20a1d61a4dbf6cb1e9b74b68401ae83d7ed350b8e6311cf592e262fc5cadf3f",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Mellin.lean": "8fd21013916ba5d16dee51ca3ad9295724a2300fd025edd0c6a812712745290d",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean": "745d52f3c675318648dc653cace2bb03de69ed8d0f34f30bd553c6f1a6e9b230",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/FourierPlancherel.lean": "f78f59638df2839891688e3686171d7ecf30fcc19ad29450d9121dc4f9969e8b",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/Plancherel.lean": "eb1f3cff62eb9e54663540990f9451d4ec7a3bf29a7af36572d39b93a5e641f7",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/EnergyUpper.lean": "25f80680957f30a11a81dedea41145e47fd72de3d7d8190dbaad6d9e26bd5857",
+    "Zeta23/Step4Compression/Native/ExactPrefixEnergy/DirichletParity.lean": "3296b871c689fda0ccea6baadde62f9b9541ae218f62bea12b01bd0f2c64918d"
+  },
+  "verification_boundary": "Each owned module freshly compiled locally. Root/runtime independent fixture and authority receipts remain authoritative."
+}

@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_FOR_INTEGRATION",
+  "proof_acceptance": false,
+  "baseline": "96555f1f47974e1844dbc74b44d289c1f386f297",
+  "potential_new_modules": 24,
+  "potential_new_fixtures": 11,
+  "original_denominator": {
+    "source_seal": "96555f1f47974e1844dbc74b44d289c1f386f297",
+    "registry": "verification/round8-native-20261214/FOUNDATIONS_REGISTRY.json",
+    "registry_sha256": "a28f504fc6792b5fd359bfc654678490eb5fd484c3894c89df95ee9e285a5315",
+    "modules": 8,
+    "fixtures": 4,
+    "roots": 44
+  },
+  "semantic_negative_controls_all_activated": 9,
+  "semantic_positive_controls_all_activated": 1,
+  "rejection_tests": {
+    "qualifier_normal": 15,
+    "qualifier_optimized": 15,
+    "source_authority_normal": 22,
+    "source_authority_optimized": 22
+  },
+  "preservation_review": "EXACT_ORIGINAL_REGISTRY_ROWS_AND_HASH_VERIFIED",
+  "negative_control_review": "FULL_QUALIFIED_ROOT_BINDINGS_AND_CONDITIONAL_DENOMINATORS",
+  "source_authority_pin": "UNSEALED_TEMPLATE_REQUIRES_NORMAL_POLICY_PIN_ONLY_SEAL",
+  "files": {
+    "verification/round8-native-continuation-20261214/verify_continuation.py": "d33d1fecef4405e64133fc3c636f6867a834be8e97c5a2e0ad8c1930b9ee9b7f",
+    "research/RHRC/integration/documentation_combined/step4_native_continuation_scope.py": "1fd498de37e2cb41213326bddf2ef2dd14da0104702ab6734db98dc16f421904",
+    "verification/round8-native-continuation-20261214/test_continuation.py": "1e2c69ae7ff7bd62ee6d41165e5890a5c975a71cc94f9194fb908ecf021e76ac",
+    "research/RHRC/integration/documentation_combined/test_step4_native_continuation_scope.py": "0df2dbd4a6188c53c97d8635680042ca6c64a37140c31942f3b34f0b78807167",
+    "research/RHRC/integration/documentation_combined/STEP4_NATIVE_CONTINUATION_SOURCE_PRESERVATION.json": "d22005228835c83a05162fec1c225c30fd21e435b15294485f400a1e18fd78c5",
+    ".github/workflows/step4-round8-native-continuation.yml": "d2fa203a73d4f81a0b9ec4b1dee5ae8c2d6c11fe98cbb65316d5d4ab79c7807d"
+  }
+}

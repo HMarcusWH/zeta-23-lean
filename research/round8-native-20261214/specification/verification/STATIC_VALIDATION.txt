@@ -1,0 +1,9 @@
+$ python3 verification/validate_spec.py
+PASS: 69 proposed open packages; topological order; independent support and lower-branch separation
+PASS: 5 original SHA-256 matches; 25 Geom source Git-blob and SHA-256 matches
+SPECIFICATION_ONLY: no Lean build, proof validation, or theorem admission performed.
+
+$ python3 -O verification/validate_spec.py
+PASS: 69 proposed open packages; topological order; independent support and lower-branch separation
+PASS: 5 original SHA-256 matches; 25 Geom source Git-blob and SHA-256 matches
+SPECIFICATION_ONLY: no Lean build, proof validation, or theorem admission performed.

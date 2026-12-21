@@ -1,0 +1,6 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.StepIntegral
+open MeasureTheory
+open Zeta23.Step4Compression.Native.ExactPrefixEnergy
+example (J : ℕ) (o e : ℝ) (hJ : 0 < J) (heven : Even J) :
+    energy J o e = ∫ x in (1 : ℝ)..((J : ℝ) + 1), residual J o e x ^ 2 / x ^ 2 := by
+  exact energy_eq_complete_integral J o e hJ heven

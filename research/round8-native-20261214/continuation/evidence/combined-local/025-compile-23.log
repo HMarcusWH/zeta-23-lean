@@ -1,0 +1,16 @@
+Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean:62:13: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_div, abs_of_nonneg (sq_nonneg x)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean:81:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean:124:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Zeta23/Step4Compression/Native/ExactPrefixEnergy/StepIntegral.lean:124:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

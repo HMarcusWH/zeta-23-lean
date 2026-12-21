@@ -1,0 +1,25 @@
+{
+  "schema": "RHRC_COMPOSITION_V2_AUTHORED_SOURCE_CHECK",
+  "checked_tree": "3a703474e944d32c2ebd284cbcb2a8cb87fac985",
+  "parents": [
+    "3dc1cc3f0bceb11f34ac222ca4088a6de350395b",
+    "da429f767bc4bad8d815f7aed2b85982ad15f237"
+  ],
+  "entry_count": 9234,
+  "source_union_entries": 9216,
+  "new_support": 18,
+  "conflict_postimages": [
+    "research/RHRC/graph/FILE_CLASSES.json",
+    "research/RHRC/integration/documentation_combined/merge_all_scope.py"
+  ],
+  "canonical_products": 77,
+  "protected_canonical_products": 16,
+  "status": "PASS_EXACT_AUTHORED_SOURCE_SCOPE_ONLY",
+  "proof_acceptance": false,
+  "canonical_admission": false,
+  "independent_approval": false,
+  "RH": "OPEN",
+  "C1": "OPEN",
+  "Step4": "OPEN",
+  "elapsed_seconds": 52.259
+}

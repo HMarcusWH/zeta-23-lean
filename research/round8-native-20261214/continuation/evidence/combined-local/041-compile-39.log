@@ -1,0 +1,21 @@
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.MellinFoundation.zeta_eq_bernoulli' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_one_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.sourceDirichlet_differentiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.residual_mellin_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.zeta_sourceDirichlet_removable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zeta23.Step4Compression.Native.ExactPrefixEnergy.fract_mellin_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

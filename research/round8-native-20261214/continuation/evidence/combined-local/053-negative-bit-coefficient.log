@@ -1,0 +1,6 @@
+negative_bit_coefficient.lean:5:2: error: Type mismatch
+  bit2_zero_multiplicity x
+has type
+  bitPolynomial 2 x = x ^ 2 * (3 - 2 * x)
+but is expected to have type
+  bitPolynomial 2 x = x ^ 2 * (3 - x)

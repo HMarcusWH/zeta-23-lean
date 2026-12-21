@@ -1,0 +1,31 @@
+Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean:37:0: warning: automatically included section variable(s) unused in theorem `Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_tensor`:
+  [(s : S) → Fintype (B s)]
+  [(s : S) → Fintype (D s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(s : S) → Fintype (B s)] [(s : S) → Fintype (D s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean:64:0: warning: automatically included section variable(s) unused in theorem `Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_reindex`:
+  [(s : S) → Fintype (B s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(s : S) → Fintype (B s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean:90:0: warning: automatically included section variable(s) unused in theorem `Zeta23.Step4Compression.Native.TensorComparison.Geometry.pushforward_apply_injective`:
+  [(s : S) → Fintype (B s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(s : S) → Fintype (B s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean:102:0: warning: automatically included section variable(s) unused in theorem `Zeta23.Step4Compression.Native.TensorComparison.Geometry.pushforward_eq_zero`:
+  [(s : S) → Fintype (B s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(s : S) → Fintype (B s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Zeta23/Step4Compression/Native/TensorComparison/Geometry/TensorOperations.lean:108:0: warning: automatically included section variable(s) unused in theorem `Zeta23.Step4Compression.Native.TensorComparison.Geometry.restrict_pushforward`:
+  [(s : S) → Fintype (C s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(s : S) → Fintype (C s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

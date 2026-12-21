@@ -3999,6 +3999,20 @@ def materialize(source, destination):
     destination.write_bytes(source)
 
 
+def authenticate_shared_sources(head, scope, source_transitions):
+    shared_sources = {}
+    for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
+        provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
+        # Authenticate the whole provider at HEAD. Only the requested file
+        # belongs to this stage (M54 takes M53EmptyCompletion alone).
+        provider_transitions = {}
+        authenticate_research_intake(head, provider, provider_transitions)
+        if path in provider_transitions:
+            source_transitions[path] = provider_transitions[path]
+        shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
+    return shared_sources
+
+
 def verify_transition_stage(head, stage, transitions):
     paths = set(transitions)
     if M55_INVARIANTS in transitions:
@@ -4039,6 +4053,25 @@ REPAIR_PREFLIGHTS = {
     "continuation-m35-actual-physical-attributed": ("Continuation/M35PhysicalEnergy.lean",),
     "compact-support-gamma-slack": ("S34Slack/RebaseReceivers.lean",),
 }
+
+LEAN_ERROR = re.compile(
+    r"(?m)^[^\n]+?:\d+:\d+:\s*error(?:\([^()\r\n]+\)|\[[^\]\r\n]+\])?:[^\n]*"
+)
+
+
+def failure_excerpt(log):
+    """Report every located error in order, even when the first goal is very long."""
+    errors = list(LEAN_ERROR.finditer(log))
+    if not errors or len(log) <= 6000:
+        return log[-6000:]
+    headers = "\n".join(error.group() for error in errors)
+    # Keep the full log on disk. Avoid reprinting headers in either excerpt.
+    start = errors[0].end()
+    stop = min(start + 3000, errors[1].start() if len(errors) > 1 else len(log))
+    tail = max(stop, len(log) - 3000)
+    return (headers + "\nFirst diagnostic context:" + log[start:stop] +
+            "\nLog tail:\n" + LEAN_ERROR.sub("", log[tail:]))
+
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
@@ -4103,11 +4136,7 @@ def main():
     if scope in RESEARCH_INTAKES:
         record = RESEARCH_INTAKES[scope]
         expected_sources[record["expected_file"]] = authenticate_research_intake(head, record, source_transitions)
-    shared_sources = {}
-    for path in RESEARCH_SHARED_SOURCES.get(scope, ()):
-        provider = RESEARCH_INTAKES[RESEARCH_SOURCE_SCOPES[path]]
-        authenticate_research_intake(head, provider, source_transitions)
-        shared_sources[path] = source_transitions.get(path, {}).get("effective_blob", provider["source_blobs"][path])
+    shared_sources = authenticate_shared_sources(head, scope, source_transitions)
     retained_core = authenticate_retained_core_sources(head, epoch, scope, staged_intake)
     expected_files = sorted({expected_name(r) for r in roots})
     elaboration = replay_elaboration_profile(epoch, scope, (stage / "lakefile.toml").read_bytes())
@@ -4166,7 +4195,8 @@ def main():
         if progress:
             print("BUILD END", name, run.returncode, flush=True)
         if run.returncode:
-            print("FAILED", name, path.read_text(encoding="utf-8", errors="replace")[-6000:], flush=True)
+            print("FAILED", name, flush=True)
+            print(failure_excerpt(path.read_text(encoding="utf-8", errors="replace")), flush=True)
         return run.returncode == 0
 
     require(logrun(["lean", "--version"], "lean-version"), "Lean unavailable")

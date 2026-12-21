@@ -1,0 +1,9 @@
+import Zeta23.Step4Compression.Native.ExactPrefixEnergy.Plancherel
+open MeasureTheory
+open Zeta23.Step4Compression.Native.ExactPrefixEnergy
+example (J : ℕ) (o e : ℝ) (hJ : 0 < J) (heven : Even J) :
+    energy J o e = 1 / Real.pi * ∫ t : ℝ,
+      ‖1 - riemannZeta ((1 / 2 : ℂ) + (t : ℂ) * Complex.I) *
+        sourceDirichlet J o e ((1 / 2 : ℂ) + (t : ℂ) * Complex.I)‖ ^ 2 /
+        ((1 / 4 : ℝ) + t ^ 2) := by
+  exact energy_eq_mellin_plancherel J o e hJ heven
