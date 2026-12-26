@@ -1,5 +1,28 @@
 # Reproducing a result or a research check
 
+## Offline S5 build
+
+From the repository root, Python 3.11 or later can check the [26 December records](../research/S5Transfer/verification/result.json) and rerun the finite experiments. No package install or repository fetch occurs.
+
+```sh
+S5=research/S5Transfer
+python3 -I -B "$S5/test_build.py"
+python3 -I -B "$S5/build.py" sources
+python3 -I -B "$S5/verify_receipt.py"
+python3 -I -B "$S5/build.py" replay
+python3 -I -B "$S5/build.py" reconstruct
+```
+
+The receipt check validates the archived module inventory, source hashes and axiom reports. The last two commands check the finite certificates and regenerate all nine evidence files in a temporary directory. To compile Lean afresh, point `LEAN_HOME` at a local Linux Lean 4.34.1 distribution and `MATHLIB_HOME` at prebuilt Mathlib revision `d13f23b723b8a846827a245b89c10fc7d3f11612` with its dependencies. Use a new output directory.
+
+```sh
+python3 -I -B research/S5Transfer/build.py full \
+  --lean-home "$LEAN_HOME" --mathlib "$MATHLIB_HOME" \
+  --out /tmp/zeta23-s5-full --jobs 3
+```
+
+Check `success.json` for task `full` and the [source lock](../research/S5Transfer/sources.json) digest. Consult `modules.jsonl` and the per-module logs for the declarations. The [build guide](../research/S5Transfer/README.md#run-offline) explains the smaller targets. The root Lean 4.33.0-rc2 project and the referee-edition stages keep their own pins.
+
 ## December publication and source checks
 
 To reproduce the **4 December 2026 referee edition**, extract the [editable source ZIP](../papers/2026-12-04/master/Canonical_Weil_Editable_Source.zip) and follow the [layout recipe](../papers/2026-12-04/master/REPRODUCE.md) from its publication directory. The [master manifest](../papers/2026-12-04/master/MANIFEST.json) records the four PDF digests. For the corrected research papers, the [40-paper manifest](../papers/2026-12-04/MANIFEST.json) records the original and release digests together.

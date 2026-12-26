@@ -1,0 +1,410 @@
+[
+  {
+    "A": 2,
+    "M": 1,
+    "Y": 7,
+    "coeff": "2f82e2971623f001b6bdb4651c365b0d7dd3530315648513dbbe8907887a9f6b"
+  },
+  {
+    "A": 3,
+    "M": 2,
+    "Y": 10,
+    "coeff": "476dfc1dcb44428367cffdb81ae9ba181de81627b8d47a6f050deae835918dc9"
+  },
+  {
+    "A": 4,
+    "M": 2,
+    "Y": 13,
+    "coeff": "9d15cac8466091815bb71f878399d1cb95cef7cea7fbf21c22b95bf46acd6a43"
+  },
+  {
+    "A": 5,
+    "M": 3,
+    "Y": 16,
+    "coeff": "0350ca367054514100dfbc7caba37d4476a2574af7fb138ee53f5bfb474a37b7"
+  },
+  {
+    "A": 6,
+    "M": 3,
+    "Y": 19,
+    "coeff": "311b64155388ab95286eae85eb8756d4941dbcb4584d4ff0135884072d5e7d48"
+  },
+  {
+    "A": 7,
+    "M": 4,
+    "Y": 22,
+    "coeff": "92a49f84e67f923b492d16cb873ce669119ec8b64ade05396a7d5d559e2bfe0b"
+  },
+  {
+    "A": 8,
+    "M": 4,
+    "Y": 25,
+    "coeff": "defa79df2ea9318e0ed0f6c0214bf8b087d03a5993b9af30a91fcd13fc839ad8"
+  },
+  {
+    "A": 9,
+    "M": 5,
+    "Y": 28,
+    "coeff": "f442269c2e465608cb8153b9ac7c4cab6d14a7a64f9989d035e20ff96e3a6cbb"
+  },
+  {
+    "A": 10,
+    "M": 5,
+    "Y": 31,
+    "coeff": "2e73ab84f8f76aeb395794e20415eeee6d59b87af7cb266ccdeb9303380e1548"
+  },
+  {
+    "A": 11,
+    "M": 6,
+    "Y": 34,
+    "coeff": "743aa6a3833b4318160e6ee8dc8a231d408245ab0e8111b0d56a2a7749995bf2"
+  },
+  {
+    "A": 12,
+    "M": 6,
+    "Y": 37,
+    "coeff": "568ae6f33de908d28909511bc02f70b0dae2648d842028fe377e00171fe76eef"
+  },
+  {
+    "A": 13,
+    "M": 6,
+    "Y": 40,
+    "coeff": "9ce5348e6d89ab711f3419d003dc13d82cc1e34e5a1845c6bd8ec21e937a4580"
+  },
+  {
+    "A": 14,
+    "M": 7,
+    "Y": 43,
+    "coeff": "731b536042a63bd878db9be44dc65f7cf36abeb0be04f9b737355c2520f772fd"
+  },
+  {
+    "A": 15,
+    "M": 7,
+    "Y": 46,
+    "coeff": "fb4a922b2ad75adbe39bc5a9b0f0098d50222b17da1e47c24072c94480925d25"
+  },
+  {
+    "A": 16,
+    "M": 8,
+    "Y": 49,
+    "coeff": "3edf1d411e7f74893fab19758068a7f99c9fe5a73817164cdda41353003cea87"
+  },
+  {
+    "A": 17,
+    "M": 8,
+    "Y": 52,
+    "coeff": "b96039b811bdda956c986a2d3deab45dc3175f6381d51b68a6012ca507a3b4cc"
+  },
+  {
+    "A": 18,
+    "M": 8,
+    "Y": 55,
+    "coeff": "b8f94957e1c26ee104dbb0b7666c4fae8de31f86a0f534987d3071c68f2fbc16"
+  },
+  {
+    "A": 19,
+    "M": 9,
+    "Y": 58,
+    "coeff": "ee1e37b24e7e12890fdf8bcb1d5673afb0fb74983b71dbcce5305454e75a5aae"
+  },
+  {
+    "A": 20,
+    "M": 9,
+    "Y": 61,
+    "coeff": "22e645ba9cbdec8c8a279feafea92bfc622e39d73f993821a1268dda961415a9"
+  },
+  {
+    "A": 21,
+    "M": 9,
+    "Y": 64,
+    "coeff": "b7e34a44b386213ddd67533b56f7fa57f286ac8dccd538c70d7f776aea30196b"
+  },
+  {
+    "A": 22,
+    "M": 10,
+    "Y": 67,
+    "coeff": "f081ee9c277f4a5728111db1886c709204fc5342e521b7c89426cccaf6943a88"
+  },
+  {
+    "A": 23,
+    "M": 10,
+    "Y": 70,
+    "coeff": "1a94ddd1232faab974602df11e6308faebe0523fec185e029ba32362d342f3bb"
+  },
+  {
+    "A": 24,
+    "M": 10,
+    "Y": 73,
+    "coeff": "cf3ed4c17b8323db9ae97b8d4d70ed53557ae08381ba89dae6715c95a300cc34"
+  },
+  {
+    "A": 25,
+    "M": 11,
+    "Y": 76,
+    "coeff": "86699cf0e261d5b1aea8fda6dddd25500c86872fc3958beab57502ac0689f7ce"
+  },
+  {
+    "A": 26,
+    "M": 11,
+    "Y": 79,
+    "coeff": "37a61de898bbe38c2759eadc96edcaf26b28f0f9667eee80e1d32a3eb78fe7ed"
+  },
+  {
+    "A": 27,
+    "M": 11,
+    "Y": 82,
+    "coeff": "4930c602eabd4e9ac40e733daf686998343dd6e2f8c4d05e3866fc183e41337f"
+  },
+  {
+    "A": 28,
+    "M": 12,
+    "Y": 85,
+    "coeff": "254a007731a91f1cb4200b2b88098148f9bba2fe8bb3a882b688f5f0431b32b5"
+  },
+  {
+    "A": 29,
+    "M": 12,
+    "Y": 88,
+    "coeff": "55b37ef58aba0894a2806a053da605474f668c640585aecc4959a4a292b2173e"
+  },
+  {
+    "A": 30,
+    "M": 12,
+    "Y": 91,
+    "coeff": "27c138d9b238f80636d351a73d04829a43ad87e0d5c49dce5c89c2f4ad144056"
+  },
+  {
+    "A": 31,
+    "M": 13,
+    "Y": 94,
+    "coeff": "42ec43a68399d72ffc72a52e7243221890b738c00a85f50f4caf22468cef44a8"
+  },
+  {
+    "A": 32,
+    "M": 13,
+    "Y": 97,
+    "coeff": "d0909a2af485c742973031123022629862ae869a0b2dac5d84159f96fb759e9d"
+  },
+  {
+    "A": 33,
+    "M": 13,
+    "Y": 100,
+    "coeff": "59bd1a468f76fce16fdca5a5535de93d36dc495141f3e2ec009b1eb5490bf0d6"
+  },
+  {
+    "A": 34,
+    "M": 14,
+    "Y": 103,
+    "coeff": "52096ec8f6e8886d78a4085946b1841f08853b6bf456c9646c41abf2361ac4da"
+  },
+  {
+    "A": 35,
+    "M": 14,
+    "Y": 106,
+    "coeff": "2eef4aa104c1b7a51f23e46e509e3ac873fb5d0b01939365cc12c0def214ad54"
+  },
+  {
+    "A": 36,
+    "M": 14,
+    "Y": 109,
+    "coeff": "4a9e66d34914a0f64bfdf31170df6cc918d5eccda2fc319aeb6eb76395bd389e"
+  },
+  {
+    "A": 37,
+    "M": 15,
+    "Y": 112,
+    "coeff": "a5b66b5c70d9b43695776e7f48ba1d77a86d4c8bca1eb599232b6a78e30d92c0"
+  },
+  {
+    "A": 38,
+    "M": 15,
+    "Y": 115,
+    "coeff": "f4c7fb6b78e7684f2eadee0c637e60bc5e500d1c0faf1fb81d433c40d13a037f"
+  },
+  {
+    "A": 39,
+    "M": 15,
+    "Y": 118,
+    "coeff": "527a63a4b14c05d25c7a1b6053ed7b8a7382127322f353eb80d522f02440d0b5"
+  },
+  {
+    "A": 40,
+    "M": 15,
+    "Y": 121,
+    "coeff": "894bee2b13d8cac7a609ddc6309b72386f7b9c94fbbd90aaff933d8156141f06"
+  },
+  {
+    "A": 41,
+    "M": 16,
+    "Y": 124,
+    "coeff": "9c56aeefe4083cd67699f17652057ee6ef88fcd0de71e3ad78ca7c2ba9a831cc"
+  },
+  {
+    "A": 42,
+    "M": 16,
+    "Y": 127,
+    "coeff": "7b1d566f30b0c0c8de749111611d6fef89226b688ac783586bf9f40ad8899e46"
+  },
+  {
+    "A": 43,
+    "M": 16,
+    "Y": 130,
+    "coeff": "329f21c8c60d4c96671028ba7d889cb3a13b6b9b43f5048b447ba78cb15a314b"
+  },
+  {
+    "A": 44,
+    "M": 17,
+    "Y": 133,
+    "coeff": "06ed2e27fe05684537b5362037aa198c4257966245adf51d4f892966374cd13d"
+  },
+  {
+    "A": 45,
+    "M": 17,
+    "Y": 136,
+    "coeff": "a462c48955338c59f87ca8a4999e0eb832aaad78565da98c59888cf901f855cf"
+  },
+  {
+    "A": 46,
+    "M": 17,
+    "Y": 139,
+    "coeff": "24fbdfd3e363416b7bcf9f1395641143eebb9e0fb4725552c1a9cb89cea17a84"
+  },
+  {
+    "A": 47,
+    "M": 17,
+    "Y": 142,
+    "coeff": "e92c681c73d229070908f09f723166e1604956577c7eea6311cc6986b7fdf208"
+  },
+  {
+    "A": 48,
+    "M": 18,
+    "Y": 145,
+    "coeff": "c215b418d62a0d48e701cb89f2ced51bfd65758d68903d2d7ae971cd26af1ab9"
+  },
+  {
+    "A": 49,
+    "M": 18,
+    "Y": 148,
+    "coeff": "7c232ef25e610af1c19e04e96a58f0c5ca5deb855bda0b05d9325f9bb2b215cc"
+  },
+  {
+    "A": 50,
+    "M": 18,
+    "Y": 151,
+    "coeff": "7f136a9b82f2da78f6e54d11706fdad56c07385f04a638ef6f91d56a0cb112fb"
+  },
+  {
+    "A": 51,
+    "M": 19,
+    "Y": 154,
+    "coeff": "5abaa5f7e6ce2027b8a700db3520ab9c4f8725407d3e9e21b95bd9c4b50f4d54"
+  },
+  {
+    "A": 52,
+    "M": 19,
+    "Y": 157,
+    "coeff": "f1ac96110fbf8388326141106f0b24d5d35a519e3bd7a611a178598adcc700e9"
+  },
+  {
+    "A": 53,
+    "M": 19,
+    "Y": 160,
+    "coeff": "6065e202f787815e8867e7e42de2da2415f7c8d442ecc3d9d3798b06aebcdc26"
+  },
+  {
+    "A": 54,
+    "M": 19,
+    "Y": 163,
+    "coeff": "5264448184f83d62f9c66d27d6cf1287085bda6f4e3d30ac1af60c6f027e43a8"
+  },
+  {
+    "A": 55,
+    "M": 20,
+    "Y": 166,
+    "coeff": "b3ed9cc391497d17fdcbcc19a2be5bca271b90d8d7d338cde866bb588906fe4a"
+  },
+  {
+    "A": 56,
+    "M": 20,
+    "Y": 169,
+    "coeff": "b4a9ef5e865a2ab5dfb1fecbee233c41996f22a7805a11adc7d29eaf59b51bec"
+  },
+  {
+    "A": 57,
+    "M": 20,
+    "Y": 172,
+    "coeff": "5d36df20539887ee5ab0e084e81f543db2939c38be6d5ec003537b9b6494f0d2"
+  },
+  {
+    "A": 58,
+    "M": 21,
+    "Y": 175,
+    "coeff": "c35cac4adad031edb19ba0090b334f7865f54fac0ee44fd3ee333f320996a89d"
+  },
+  {
+    "A": 59,
+    "M": 21,
+    "Y": 178,
+    "coeff": "9065187ab839080cdf3cb9fedb7c6c2b1229af7ebbdb9e46309fd981d2df765b"
+  },
+  {
+    "A": 60,
+    "M": 21,
+    "Y": 181,
+    "coeff": "d674a720488bddf289c44f4c8b9deca0fd60b08cb1addc9422528d3f40c0a054"
+  },
+  {
+    "A": 61,
+    "M": 21,
+    "Y": 184,
+    "coeff": "69f08c7a841d190d92b2f13cd14fbf9f6ef1bbc4ebbb3163b7b42b8ebcc27d25"
+  },
+  {
+    "A": 62,
+    "M": 22,
+    "Y": 187,
+    "coeff": "a7714ccb12e61308c50a9f18f3003479b25a5d035b34dc02dadf09ac60a70b0e"
+  },
+  {
+    "A": 63,
+    "M": 22,
+    "Y": 190,
+    "coeff": "c886bcadd54f98c6d922a3bc516d1eef2129d5088c44745bff3d400fedb9d38a"
+  },
+  {
+    "A": 64,
+    "M": 22,
+    "Y": 193,
+    "coeff": "7b7b20b4e0a962d9d28de21cf0f1621081a509ed13bcc859764a94e2ef47d01b"
+  },
+  {
+    "A": 65,
+    "M": 22,
+    "Y": 196,
+    "coeff": "b3d4586db660ba73c6a6c488fc855342eb9b6347ddee1e19e750aec11e5a5df2"
+  },
+  {
+    "A": 66,
+    "M": 23,
+    "Y": 199,
+    "coeff": "6bbeef6cf6a1fe7ab5f0230e91d51ecf4e9417814caa7159114709311144595f"
+  },
+  {
+    "A": 67,
+    "M": 23,
+    "Y": 202,
+    "coeff": "4dea669a618846860d9fe4d66599d6037301cb021833aa114f96eab71f6211ff"
+  },
+  {
+    "A": 68,
+    "M": 23,
+    "Y": 205,
+    "coeff": "0efab2373abf45d4e4a25106fb302915015fe84002ea1cfd573a6336dc2e12fa"
+  },
+  {
+    "A": 69,
+    "M": 23,
+    "Y": 208,
+    "coeff": "a4b1fbab7dc0f44d2e048611ff194e81167ba4353a8611b2f6ba3b527c4f7bd1"
+  }
+]

@@ -1,5 +1,11 @@
 # Fork history and provenance
 
+## Sources for the 26 December S5 build
+
+[The transfer](research/S5Transfer/README.md#provenance) includes the import closure of four OpenAI tensor theorems and the finite solvers used by the Riemann Encabulator. It reuses Zeta23’s own OPICA code. [Source revisions and file hashes](research/S5Transfer/sources.json), the [tensor license](research/S5Transfer/OAI/LICENSE), and the [Encabulator license](research/S5Transfer/replay/LICENSE) and [notice](research/S5Transfer/replay/NOTICE) travel with the code. The comparison in [Tensor.lean](research/S5Transfer/S5Transfer/Tensor.lean) adapts OpenAI’s argument. The local build has no runtime dependency on either project’s repository.
+
+## Earlier editions
+
 The [4 December 2026 referee edition](papers/2026-12-04/master/README.md) and
 [revised paper collection](papers/2026-12-04/README.md) follow the
 [21 November research archive](docs/RESEARCH_ARCHIVE_2026-11-21.md). Use the

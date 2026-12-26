@@ -13,6 +13,7 @@ RH, C1 and Step 4 remain OPEN under manual project admission.
 
 | Purpose | Entry point |
 | --- | --- |
+| Check the 26 December S5 result | [Local transfer](../S5Transfer/README.md), [native supplier statements](../S5Transfer/S5Transfer/Closed.lean) and [separate moment implication](../S5Transfer/S5Transfer/Check.lean) |
 | Understand the mathematical attempt | [Project guide](../../docs/PROJECT_GUIDE.md), [glossary](../../docs/MATHEMATICAL_GLOSSARY.md) |
 | Locate a reusable result | [Component catalogue](../../docs/REUSABLE_COMPONENTS.md), [examples](../../docs/EXAMPLES.md) |
 | Connect written results to formal source | [Result map](../../docs/RESULTS_AND_FORMALIZATION.md), [referee correspondence report](../../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) |

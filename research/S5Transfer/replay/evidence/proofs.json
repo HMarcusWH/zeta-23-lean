@@ -1,0 +1,1932 @@
+{
+  "10-0": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "4d1a3bd36e118d4dd816a953230dc53ad77cee54a985cc313fc85d960ca56871": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-77370981496609211910363183/77371252455336267181195264",
+                "-16460824009/77371252455336267181195264",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "4d1a3bd36e118d4dd816a953230dc53ad77cee54a985cc313fc85d960ca56871"
+          }
+        },
+        "target": "4d1a3bd36e118d4dd816a953230dc53ad77cee54a985cc313fc85d960ca56871"
+      },
+      "positive": {}
+    },
+    "target": "fc2595870dfbb4694b369aa1e027be6513419b1d18b8d8338d794f78bec58513"
+  },
+  "10-1": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "c4fbebfefe05cc5c116e25d501e9c801862f9469c2196fe717105909ec3b374c": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309484998734710185539765431/309485009821345068724781056",
+                "-3329659875/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "c4fbebfefe05cc5c116e25d501e9c801862f9469c2196fe717105909ec3b374c"
+          }
+        },
+        "target": "c4fbebfefe05cc5c116e25d501e9c801862f9469c2196fe717105909ec3b374c"
+      },
+      "positive": {}
+    },
+    "target": "486e035733b9d84c3f88fdf25e1e1fbb9f5062c65dcedd027d35f55281ef269b"
+  },
+  "10-2": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "519af799ab895fb04b569e3a5c2d95a9ae14536e1d922125dd098a4378e28dc6": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309485006617928364791515431/309485009821345068724781056",
+                "-1789809125/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "519af799ab895fb04b569e3a5c2d95a9ae14536e1d922125dd098a4378e28dc6"
+          }
+        },
+        "target": "519af799ab895fb04b569e3a5c2d95a9ae14536e1d922125dd098a4378e28dc6"
+      },
+      "positive": {}
+    },
+    "target": "10ed3be20afeded6221ccb2ae0be1a5ee53e42cf7dfde63905e16940c958ea64"
+  },
+  "10-3": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "df4d051a25675e65a23951343be5f429d73762398ffe559c49644ba6120c4c69": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309485006297090015264577087/309485009821345068724781056",
+                "-1877299937/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "df4d051a25675e65a23951343be5f429d73762398ffe559c49644ba6120c4c69"
+          }
+        },
+        "target": "df4d051a25675e65a23951343be5f429d73762398ffe559c49644ba6120c4c69"
+      },
+      "positive": {}
+    },
+    "target": "faf21562d6e14c1f9d8d5ab8ade5ee938571c8f8737b898f5bc037e1b55ad14b"
+  },
+  "10-4": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "4413bd6a21004d7b120f4fda1a459914d8b52a89598c736c1f19204faf6e6ea8": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309485005730939898605330935/309485009821345068724781056",
+                "-2022475011/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "4413bd6a21004d7b120f4fda1a459914d8b52a89598c736c1f19204faf6e6ea8"
+          }
+        },
+        "target": "4413bd6a21004d7b120f4fda1a459914d8b52a89598c736c1f19204faf6e6ea8"
+      },
+      "positive": {}
+    },
+    "target": "f199d1fc8095e09d4270db57c3de11d8336b546c80e311f9b39b738cc24d25cd"
+  },
+  "4-0": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "48957cf817f34370f784a648d9e2ae4b0df921601a592fc403594fb79416ab77": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-308473475249537607216166135/309485009821345068724781056",
+                "1005750750339/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "48957cf817f34370f784a648d9e2ae4b0df921601a592fc403594fb79416ab77"
+          }
+        },
+        "target": "48957cf817f34370f784a648d9e2ae4b0df921601a592fc403594fb79416ab77"
+      },
+      "positive": {}
+    },
+    "target": "fa8c3e169f1e6dba62143f3a2733bde65b7e1c365df3e413f2240f09cdfe9572"
+  },
+  "4-1": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "6a1fa9cdd99ac4d9f6ac2203d959dea96b7e61cea99d649afa24b5a02e71741b": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-308715441012245996393215831/309485009821345068724781056",
+                "877250710515/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "6a1fa9cdd99ac4d9f6ac2203d959dea96b7e61cea99d649afa24b5a02e71741b"
+          }
+        },
+        "target": "6a1fa9cdd99ac4d9f6ac2203d959dea96b7e61cea99d649afa24b5a02e71741b"
+      },
+      "positive": {}
+    },
+    "target": "b5e76f2f843c222adb5b83a163225dae736ece3f12f8cb2e4d8a47cab5ef52fd"
+  },
+  "4-2": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "459e347d209cd64b0190d7437c4c3d4687dad4a028b19b00bd0645064e0525d6": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-19303992399780603856772367/19342813113834066795298816",
+                "197029728857/38685626227668133590597632",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "459e347d209cd64b0190d7437c4c3d4687dad4a028b19b00bd0645064e0525d6"
+          }
+        },
+        "target": "459e347d209cd64b0190d7437c4c3d4687dad4a028b19b00bd0645064e0525d6"
+      },
+      "positive": {}
+    },
+    "target": "76d023cd659f9581c0b02623dd5e63a8d2935a3de9958f43b9bcc39b6fcb98dc"
+  },
+  "6-0": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "a4ae17e18364867fd9efef5ca8e9514c35e41ae4d5db5345ace7c1c4f5e541e1": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-77371235287679896771881039/77371252455336267181195264",
+                "-4143387065/77371252455336267181195264",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "a4ae17e18364867fd9efef5ca8e9514c35e41ae4d5db5345ace7c1c4f5e541e1"
+          }
+        },
+        "target": "a4ae17e18364867fd9efef5ca8e9514c35e41ae4d5db5345ace7c1c4f5e541e1"
+      },
+      "positive": {}
+    },
+    "target": "9f4e83c97dbd4dbf9c28be2e39e6f69b81231bded10650f47920ba5fc72b2cba"
+  },
+  "6-1": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "3417df39dd1aa223c5cf5a34e93e5b21bdd0d7f2b93d715b7166cc46b59339c6": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309484910278316036321447535/309485009821345068724781056",
+                "-9977125289/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "3417df39dd1aa223c5cf5a34e93e5b21bdd0d7f2b93d715b7166cc46b59339c6"
+          }
+        },
+        "target": "3417df39dd1aa223c5cf5a34e93e5b21bdd0d7f2b93d715b7166cc46b59339c6"
+      },
+      "positive": {}
+    },
+    "target": "d3c182ea750dce90cae564fdc799664920a49203a143de15ba52ee0b5f7329fe"
+  },
+  "6-2": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "dec055f5209eb2de087574b42e454cc89bacbf8d6a1dd26e47b21245bec10e02": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-4835701988983494617836335/4835703278458516698824704",
+                "-1135550537/19342813113834066795298816",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "dec055f5209eb2de087574b42e454cc89bacbf8d6a1dd26e47b21245bec10e02"
+          }
+        },
+        "target": "dec055f5209eb2de087574b42e454cc89bacbf8d6a1dd26e47b21245bec10e02"
+      },
+      "positive": {}
+    },
+    "target": "4f3b405415adbb29de67335877fe4c4aa0cfe7685dc1a8cb6a969e0ef968dfa7"
+  },
+  "6-3": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "0bd45e63cc5c04273a7d1953a4afe0ca2576b027c0e40d07bb40b5545a5c45da": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-4835702248674976126489623/4835703278458516698824704",
+                "-1014782509/19342813113834066795298816",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "0bd45e63cc5c04273a7d1953a4afe0ca2576b027c0e40d07bb40b5545a5c45da"
+          }
+        },
+        "target": "0bd45e63cc5c04273a7d1953a4afe0ca2576b027c0e40d07bb40b5545a5c45da"
+      },
+      "positive": {}
+    },
+    "target": "bf0720bdf0aa5254f339ceccd0444ae137d4798386d2453897e4f2cc4e5368e8"
+  },
+  "8-0": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "ec4ca542dd677889f17a0148858237e367ec0d58d59cc20d1e7a3b33c55ac478": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309484941202608505221351535/309485009821345068724781056",
+                "8283642711/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "ec4ca542dd677889f17a0148858237e367ec0d58d59cc20d1e7a3b33c55ac478"
+          }
+        },
+        "target": "ec4ca542dd677889f17a0148858237e367ec0d58d59cc20d1e7a3b33c55ac478"
+      },
+      "positive": {}
+    },
+    "target": "85f68cb905e8f8bb9dbc43269f23da8eeadd5185553bdfedf51c415d238b953c"
+  },
+  "8-1": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "59d7d493d27c5ec1aabe69306aa1aea5a3ff85126b5667a134dd371d6a57a8db": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309485009816085288687296775/309485009821345068724781056",
+                "-72524341/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "59d7d493d27c5ec1aabe69306aa1aea5a3ff85126b5667a134dd371d6a57a8db"
+          }
+        },
+        "target": "59d7d493d27c5ec1aabe69306aa1aea5a3ff85126b5667a134dd371d6a57a8db"
+      },
+      "positive": {}
+    },
+    "target": "048838a576777c733a6de9966df59e14534328e6d3f330fe18aa9be27ac93d1a"
+  },
+  "8-2": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "3529205b059a620296a4225c5db97c0f1752198583cbe5d971ae29e36ff2f7fc": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-19342813113770213447191575/19342813113834066795298816",
+                "7990829/38685626227668133590597632",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "3529205b059a620296a4225c5db97c0f1752198583cbe5d971ae29e36ff2f7fc"
+          }
+        },
+        "target": "3529205b059a620296a4225c5db97c0f1752198583cbe5d971ae29e36ff2f7fc"
+      },
+      "positive": {}
+    },
+    "target": "81e1106c18c2a143e1728df8f9be5aa35b7de574a73679ac3315ac55ce87f8d7"
+  },
+  "8-3": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "610c97d8487d5962424b87e629a0b4456535a7880777757f1eb7cdcb3a209fca": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-309485009805119659338539055/309485009821345068724781056",
+                "127378999/154742504910672534362390528",
+                "1/309485009821345068724781056"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "610c97d8487d5962424b87e629a0b4456535a7880777757f1eb7cdcb3a209fca"
+          }
+        },
+        "target": "610c97d8487d5962424b87e629a0b4456535a7880777757f1eb7cdcb3a209fca"
+      },
+      "positive": {}
+    },
+    "target": "c1bb781fb7f0f135bf37a3b309fb89d7b4b23462823d4cba2d6bf56a60a842c7"
+  },
+  "center": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "d30ab0a3e212e02eb83a24c2f1d6bc9c9eb49b3d47c2cb10fb2abe22ae1550fa": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "8227620996378633/9007199254740992"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "d30ab0a3e212e02eb83a24c2f1d6bc9c9eb49b3d47c2cb10fb2abe22ae1550fa"
+          }
+        },
+        "target": "d30ab0a3e212e02eb83a24c2f1d6bc9c9eb49b3d47c2cb10fb2abe22ae1550fa"
+      },
+      "positive": {}
+    },
+    "target": "46855d83e64dcc34e1cc2af2691337dea11d4aca9d2201b5812660f652887364"
+  },
+  "chebyshev-base": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "cc06486e7c3da0b1e43703324a204bc000a77c5f7e2e9a873d25eb418682c147": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "35308221078584689/36028797018963968"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "cc06486e7c3da0b1e43703324a204bc000a77c5f7e2e9a873d25eb418682c147"
+          }
+        },
+        "target": "cc06486e7c3da0b1e43703324a204bc000a77c5f7e2e9a873d25eb418682c147"
+      },
+      "positive": {}
+    },
+    "target": "3b430f41f0590be6d0e925817f8ee33a21a1b3847f17f91d0f7bd654cd239e48"
+  },
+  "chebyshev-rate": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "84c88eee2cdefa594f6f06976ff36f4cb1a73c2054dbd30cb1028dc673384306": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "68544679227517657/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "84c88eee2cdefa594f6f06976ff36f4cb1a73c2054dbd30cb1028dc673384306"
+          }
+        },
+        "target": "84c88eee2cdefa594f6f06976ff36f4cb1a73c2054dbd30cb1028dc673384306"
+      },
+      "positive": {}
+    },
+    "target": "4723c1e56d87cd95d09983adb7d4a56fec8c42432ccbf6696286efbd08cdf28d"
+  },
+  "disk": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "fd1df2d1cddbc4e987eafabacbf5833bce93f756c4084729c90bb3b3f7f36e60": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "36048813017307837/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "fd1df2d1cddbc4e987eafabacbf5833bce93f756c4084729c90bb3b3f7f36e60"
+          }
+        },
+        "target": "fd1df2d1cddbc4e987eafabacbf5833bce93f756c4084729c90bb3b3f7f36e60"
+      },
+      "positive": {}
+    },
+    "target": "2e0e704b68611e3ed2c40379aec1030bb4a067488957bfb733a0f8115bd0f176"
+  },
+  "eta": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "e0e09f123744476f5d283a82bd8688cf0252aacd691a664899f5fbec57eaecfd": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "4280014690706101/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "e0e09f123744476f5d283a82bd8688cf0252aacd691a664899f5fbec57eaecfd"
+          }
+        },
+        "target": "e0e09f123744476f5d283a82bd8688cf0252aacd691a664899f5fbec57eaecfd"
+      },
+      "positive": {}
+    },
+    "target": "c3a932d546b69b30b5efa3de3560d7863faeac03beddd032b0489ea77121665e"
+  },
+  "first": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "793ae6d57fdb40a32ec6c924eb3e9caac88848420aaccfb1dfa0fcc6282704ff": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "33982123692406143/36028797018963968"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "793ae6d57fdb40a32ec6c924eb3e9caac88848420aaccfb1dfa0fcc6282704ff"
+          }
+        },
+        "target": "793ae6d57fdb40a32ec6c924eb3e9caac88848420aaccfb1dfa0fcc6282704ff"
+      },
+      "positive": {}
+    },
+    "target": "7513d773656db2a8d7b7d80578012bf3509613aa4498ea3413c7eae7fbabd896"
+  },
+  "grid": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "a2c522c7ee76667f7b4f8d4ff8321158335eb5eaeaa25535139d7f95f54f017f": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "10808783220877267/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "a2c522c7ee76667f7b4f8d4ff8321158335eb5eaeaa25535139d7f95f54f017f"
+          }
+        },
+        "target": "a2c522c7ee76667f7b4f8d4ff8321158335eb5eaeaa25535139d7f95f54f017f"
+      },
+      "positive": {}
+    },
+    "target": "721ac24be285d0115b9a1240ade1b14b8759bcd4739dc32a50f71561c49264de"
+  },
+  "jensen": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "bd983b01c3e0cb777910b71bf2a659fe4a2df805b5cda622ef0c6cd34f88c2d7": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "69642987230707447/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "bd983b01c3e0cb777910b71bf2a659fe4a2df805b5cda622ef0c6cd34f88c2d7"
+          }
+        },
+        "target": "bd983b01c3e0cb777910b71bf2a659fe4a2df805b5cda622ef0c6cd34f88c2d7"
+      },
+      "positive": {}
+    },
+    "target": "22f9227d28a5ba781c14d53ef1f75ed2aadde3e00a3b75b78264ae63b854d809"
+  },
+  "jensen-count": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "a31bb527702a68c368221017b2ead800bf0791ce18b4302774d8614b51a823bb": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "12609152849684729/18014398509481984"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "a31bb527702a68c368221017b2ead800bf0791ce18b4302774d8614b51a823bb"
+          }
+        },
+        "target": "a31bb527702a68c368221017b2ead800bf0791ce18b4302774d8614b51a823bb"
+      },
+      "positive": {}
+    },
+    "target": "298044c0ccfbd531e68c8e7244fd4dfe016279bfac03a604cb27379b1062bf6b"
+  },
+  "mesh": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "a73defc5e3590808bf756a205ef8acd32cf2499e933fcc62515603baed191aee": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "48134713394393311/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "a73defc5e3590808bf756a205ef8acd32cf2499e933fcc62515603baed191aee"
+          }
+        },
+        "target": "a73defc5e3590808bf756a205ef8acd32cf2499e933fcc62515603baed191aee"
+      },
+      "positive": {}
+    },
+    "target": "093c2fa7aa45ffabb2e313e37b14f5d615e8765f85efea7ed3008c102dde9cd0"
+  },
+  "minimum": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "46b070b51789e9fa3bd32af31e3ad8df691d2228e0f6ccc7b728588458c968b4": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "16028264117233071/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "46b070b51789e9fa3bd32af31e3ad8df691d2228e0f6ccc7b728588458c968b4"
+          }
+        },
+        "target": "46b070b51789e9fa3bd32af31e3ad8df691d2228e0f6ccc7b728588458c968b4"
+      },
+      "positive": {}
+    },
+    "target": "2daf8a7bf545980be63150ac1c8caa470fd0a6b00e8ae3e9d74754c9aab80a42"
+  },
+  "prime-slack": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "84cc3fd056333b028569a4c052004d030bfca79c51d5b9de81911113e3739ae2": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-13999/2000",
+                "-1/1000"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2000",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "84cc3fd056333b028569a4c052004d030bfca79c51d5b9de81911113e3739ae2"
+          }
+        },
+        "target": "84cc3fd056333b028569a4c052004d030bfca79c51d5b9de81911113e3739ae2"
+      },
+      "positive": {}
+    },
+    "target": "6e03e233074f6d3521b5b4515ffd06e058a396f3fc94d74fcee14cae311ef2fe"
+  },
+  "ratio": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "54868febfc5a7ff2ee90a8eee8fe64cd87c477062b97a625aaf1f20034d0b3a6": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "28719885100044433/36028797018963968"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "54868febfc5a7ff2ee90a8eee8fe64cd87c477062b97a625aaf1f20034d0b3a6"
+          }
+        },
+        "target": "54868febfc5a7ff2ee90a8eee8fe64cd87c477062b97a625aaf1f20034d0b3a6"
+      },
+      "positive": {}
+    },
+    "target": "fb4e8be661d67ca65f450b445a3bcddd45e88b9f621040d05ca70fe199416cc1"
+  },
+  "slope": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "edc3a14b6e10315ef3c1e26c21bbd4baf5d00f3e755c718987eaf397d7e23bea": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "17255291828594311/18014398509481984"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "edc3a14b6e10315ef3c1e26c21bbd4baf5d00f3e755c718987eaf397d7e23bea"
+          }
+        },
+        "target": "edc3a14b6e10315ef3c1e26c21bbd4baf5d00f3e755c718987eaf397d7e23bea"
+      },
+      "positive": {}
+    },
+    "target": "ac4d823ef7d2f3af62b401f8851c48d52d526483abd24063c643dacc05c4dce9"
+  },
+  "tail": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "d6593f8d9c688ff5c4e4e9850deb76f9668a3485fcbf380b5d6f67f35ec5abe6": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "69388442877590595/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "d6593f8d9c688ff5c4e4e9850deb76f9668a3485fcbf380b5d6f67f35ec5abe6"
+          }
+        },
+        "target": "d6593f8d9c688ff5c4e4e9850deb76f9668a3485fcbf380b5d6f67f35ec5abe6"
+      },
+      "positive": {}
+    },
+    "target": "82727b1ceafffad9f665e7537156b7b9ab5aaa1aa650d22943df7b270ca66510"
+  },
+  "tensor-expense": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "e070673601c3bba58c9aa00633dbdc9e178f3a670c8180c8bb4504d93b36352b": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-197/100",
+                "-3/50"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2000",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "e070673601c3bba58c9aa00633dbdc9e178f3a670c8180c8bb4504d93b36352b"
+          }
+        },
+        "target": "e070673601c3bba58c9aa00633dbdc9e178f3a670c8180c8bb4504d93b36352b"
+      },
+      "positive": {}
+    },
+    "target": "6aacad4e1bb27d32bb59cdb65ec18dbe8c1b7c24fbae7923594e2891a0b5844c"
+  },
+  "theta-positive": {
+    "format": "encabulator/analysis-graph-proof/1",
+    "proofs": {
+      "inertia": {
+        "format": "encabulator/analysis/1",
+        "proofs": {
+          "f146026a5fbb9625917dc70a40892f07dbc6549f6448df71f0013df4b96390a8": {
+            "boxes": [],
+            "charpoly": [
+              [
+                "1"
+              ],
+              [
+                "-1",
+                "52983525027888189/72057594037927936"
+              ]
+            ],
+            "result": {
+              "endpoints": [
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "contactOrders": [],
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "exceptional": [],
+              "genericRank": 1,
+              "openCells": [
+                {
+                  "at": "1/2",
+                  "inertia": [
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "source": "f146026a5fbb9625917dc70a40892f07dbc6549f6448df71f0013df4b96390a8"
+          }
+        },
+        "target": "f146026a5fbb9625917dc70a40892f07dbc6549f6448df71f0013df4b96390a8"
+      },
+      "positive": {}
+    },
+    "target": "be373cf2b39d2fb0ea394bb15586fef911d6b2e22fe5d927ba5a4bf8f42b9e44"
+  }
+}

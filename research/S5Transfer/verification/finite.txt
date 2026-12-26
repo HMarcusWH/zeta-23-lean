@@ -1,0 +1,30 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+OAI 1015 modules
+S5Transfer 7 modules
+Zeta23 375 modules
+37 OPICA queries over 219 nodes
+12 Toeplitz solves and 68 native identities
+Low-zero grid and disk checked
+4 8 [0.0571703112, 0.0498659296, 0.0447993736]
+6 53 [-0.0004710486, -0.0005671339, -0.0005163886, -0.0004614697]
+8 83 [0.0004708706, -4.1225e-06, 1.8169e-06, 7.2407e-06]
+10 115 [-0.001871379, -0.0001892693, -0.0001017389, -0.0001067121, -0.0001149644]
+33 inequality certificates, 55 negative controls
+PASS for finite evidence. For Lean theorem checks run build.py full.
+OAI 1015 modules
+S5Transfer 7 modules
+Zeta23 375 modules
+37 OPICA queries over 219 nodes
+12 Toeplitz solves and 68 native identities
+Low-zero grid and disk checked
+4 8 [0.0571703112, 0.0498659296, 0.0447993736]
+6 53 [-0.0004710486, -0.0005671339, -0.0005163886, -0.0004614697]
+8 83 [0.0004708706, -4.1225e-06, 1.8169e-06, 7.2407e-06]
+10 115 [-0.001871379, -0.0001892693, -0.0001017389, -0.0001067121, -0.0001149644]
+33 inequality certificates, 55 negative controls
+PASS for finite evidence. For Lean theorem checks run build.py full.
+PASS regenerated 9 evidence files byte for byte

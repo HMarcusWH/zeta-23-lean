@@ -1,0 +1,1419 @@
+{
+  "catalog": "e32ef8cce285866558c0c73e9dee4b0e6ee3bab3be159d3acb5fdd1846f0f5bb",
+  "nodes": 219,
+  "queries": {
+    "ACTUAL_FIELD_TRANSFER": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [
+        "Zeta23.ExceptionalZero.riemannHypothesis_of_step4_AX"
+      ],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:Zeta23/ExceptionalZero/Step4OutputSufficiency.lean"
+      ],
+      "statement": "The all-damping bound on the original prime field suffices for RH.",
+      "status": "PROVED",
+      "target": "ACTUAL_FIELD_TRANSFER"
+    },
+    "ACTUAL_UPPER": {
+      "alternatives": [],
+      "context": [
+        "NORM_LOSS",
+        "ONE_POLARITY",
+        "SELECTED_SUPPORT",
+        "SIGNED_PACKET"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/LOCAL_POLARITY_WINDOWS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/PACKET_WIDTH_AND_NATIVE_NORM.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/PRIME_FACTOR_PATHS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/WHOLE_COARSE_SURPLUS.md"
+      ],
+      "statement": "On complete native shells and the original signs, prove an independent cofinal bound for every positive exponent on the positive or negative weighted sum of squared residual node counts; include used donors, boundary regimes and actual quantifiers. Then discharge the native transfer and exact formal claim gates.",
+      "status": "OPEN",
+      "target": "ACTUAL_UPPER"
+    },
+    "AREA_LOCALIZATION": {
+      "alternatives": [],
+      "context": [
+        "PRIMORIAL"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/ETA_FILTERED_PRIME_LOCALIZATION.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/FACTORIAL_PRIME_PROJECTIONS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/FIRST_BAND_OSCILLATION.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/OLD_PRIME_LOCALIZATION.md"
+      ],
+      "statement": "Factorial and eta projections reconstruct the centered area from explicit old-prime ranges with signed weights. The eta version is unconditional in its stated cutoff range. Stronger factorial power localization uses the supplied project zero ceiling.",
+      "status": "DERIVED",
+      "target": "AREA_LOCALIZATION"
+    },
+    "AREA_ROWS": {
+      "alternatives": [],
+      "context": [
+        "AREA_LOCALIZATION"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/BOTH_ROW_ENERGIES.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/SHARED_PRODUCT_COVARIANCE.md"
+      ],
+      "statement": "Disjoint prime summation ranges provide two coupled reconstructions with controlled row energy and signed shared-product covariance. Both use related Möbius coefficient systems. Disjoint outer variables give no independence.",
+      "status": "DERIVED",
+      "target": "AREA_ROWS"
+    },
+    "AREA_SIGNS": {
+      "alternatives": [],
+      "context": [
+        "SIGNED_PRIME_AREA"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/DENSITY_ISOLATOR.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/LOCAL_FILTER_COST.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/NATIVE_SIGNED_AREA_RUNS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-area-runs-2026-11-19/ORDINARY_POWER_WINDOWS.md"
+      ],
+      "statement": "At a hypothetical rightward zero, true integrated ordinary-prime errors take both signs in prescribed late windows. Zero-density isolators, attained vs unattained edge and signed filter cost distinguish uniform power windows from constant ratio windows.",
+      "status": "DERIVED",
+      "target": "AREA_SIGNS"
+    },
+    "A_SIGNED_OBSERVATION": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json"
+      ],
+      "statement": "Complete signed observation estimate including all cross terms and recovery budgets. OPEN_FULL_SOURCE_ANALYTIC_ESTIMATE No complete new Lean route contract is supplied by this extension",
+      "status": "OPEN",
+      "target": "A_SIGNED_OBSERVATION"
+    },
+    "B_CAUSAL": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json"
+      ],
+      "statement": "Actual source-preserving causal Gram residual tends to zero. OPEN_FULL_SOURCE_ANALYTIC_ESTIMATE No complete new Lean route contract is supplied by this extension",
+      "status": "OPEN",
+      "target": "B_CAUSAL"
+    },
+    "C1_COFINAL_MOMENT_SLICES": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json"
+      ],
+      "statement": "CofinalMomentSliceVanishingErrorBounds. for every n>=1 an aperture L>=n+2 and one parity covering its entire moment slice at the literal quartic cutoff with tolerance 1/n Read full compiler-exported Lean type; metadata is not a substitute",
+      "status": "OPEN",
+      "target": "C1_COFINAL_MOMENT_SLICES"
+    },
+    "COMPLETE_WEIGHTED_UPPER": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-complete-residual-round4-2026-11-10/WEIGHTED_TARGET_TRANSFER.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-weighted-response-2026-11-10/COMBINED_FINITE_TARGET.md"
+      ],
+      "statement": "For every η>0 fix Cη before the lower horizon R. Find T≥max(R,16) with the integrated complete signed prime-power response, weighted by exp(−(T−t)/2), at most Cη exp(ηT).",
+      "status": "OPEN",
+      "target": "COMPLETE_WEIGHTED_UPPER"
+    },
+    "HIST-S-CUTOFF": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "PROVED_LOCAL_LINUX_PINNED_COMPILE_CURRENT_HEAD_CI_REQUIRED",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round4/arithmetic_frontier/OPEN_PREMISES.json"
+      ],
+      "statement": "A cutoff-3 bottom below -D/2 forces least-crossing cutoff 3 and an empty predecessor (CR45, M61).",
+      "status": "SOURCE_RECORD",
+      "target": "HIST-S-CUTOFF"
+    },
+    "HIST-S-POLE": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "PROVED_CI_GREEN_AT_b3afa61_RUN_42539385910",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round4/arithmetic_frontier/OPEN_PREMISES.json"
+      ],
+      "statement": "Pole-channel annihilation and Q = -arch - prime on both pole-neutral carriers and moment slices (CR17, M50).",
+      "status": "SOURCE_RECORD",
+      "target": "HIST-S-POLE"
+    },
+    "HIST-S-TRACE": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "OPEN",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round4/arithmetic_frontier/OPEN_PREMISES.json"
+      ],
+      "statement": "Formal trace identity for the core residual (CR14) and a rigorous enclosure.",
+      "status": "SOURCE_RECORD",
+      "target": "HIST-S-TRACE"
+    },
+    "N20_COARSE_GRID_CONTROL": {
+      "alternatives": [],
+      "context": [
+        "N20_FINITE_CELL_BRACKET",
+        "NATIVE_TREE"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:Zeta23/OPICARound6/PrimeFactorPaths/NativeGeometry.lean",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/NESTED_SIGNED_OBSTRUCTION.md"
+      ],
+      "statement": "When the boundary convention shifts the base by one depth, coarse one-sided energies on the same field satisfy the stated transfer with finite additive error. Literal cells at equal numeric depths can differ. The native grid uses floor log₂ inside the square root and a ceiling separately for the roughness.",
+      "status": "DERIVED",
+      "target": "N20_COARSE_GRID_CONTROL"
+    },
+    "N20_JOINT_ARITHMETIC_UPPER": {
+      "alternatives": [],
+      "context": [
+        "N20_ANGULAR_COMPENSATION",
+        "N20_BUCHSTAB_CAP",
+        "N20_COARSE_GRID_CONTROL",
+        "N20_CUT_COMPARISON",
+        "N20_DETECTOR_PATH",
+        "N20_FINGERPRINT_WITNESS",
+        "N20_FINITE_CELL_BRACKET",
+        "N20_FINITE_SELECTOR_COST",
+        "N20_LOCAL_PRIME_GRAPH_CUT",
+        "N20_PAID_PRIME_GRAPHS",
+        "N20_PUNCTURED_PATH_CONTROL",
+        "N20_RAW_SPARSE_SECTOR",
+        "N20_SHARED_ANCESTOR",
+        "N20_SHIFTED_RETIREMENT",
+        "N20_TOTAL_CUT_DETECTOR",
+        "P303_OPPOSED_PRODUCT_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/DISJOINT_CUT_DISCREPANCY.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/LOCAL_PRIME_GRAPH_CUTS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/NESTED_SIGNED_OBSTRUCTION.md"
+      ],
+      "statement": "Independently prove S*≤C_i X^λ_i at arbitrarily late native horizons with one polarity, a fixed α>0 below 1/2, a valid uniform degree schedule, a_i=c_i/2, c_i↓0 and λ_i↓0 chosen before the horizons. A small ordinary total cut is sufficient via empty graphs, as is a small ordinary maximum-path cut at vanishing window depth loss. The optimized input permits a shared graph for all rows of each cell and charges its full arithmetic complement.",
+      "status": "OPEN",
+      "target": "N20_JOINT_ARITHMETIC_UPPER"
+    },
+    "N20_LOCAL_PRIME_GRAPH_CUT": {
+      "alternatives": [],
+      "context": [
+        "N20_PAID_PRIME_GRAPHS",
+        "N20_SHARED_ANCESTOR"
+      ],
+      "declarations": [],
+      "depends_on": [
+        "N20_DISJOINT_DISCREPANCY",
+        "N20_FINITE_POLARITY_COST",
+        "N20_RAW_SPARSE_SECTOR",
+        "N20_TOTAL_CUT_DETECTOR"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/DISJOINT_CUT_DISCREPANCY.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/LOCAL_PRIME_GRAPH_CUTS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/SPARSE_PRIME_FACTOR_CHARGES.md"
+      ],
+      "statement": "For raw whole-shell cells, fix α>0 below 1/2 and a uniform subpower maximum-degree schedule. A different single shared graph per stopped cell can delete all its actual collision labels, with their complete signed contribution accounted for and true removed counts in the center. Optimized total cost S* is at most the ordinary total cut cost. If a cofinal S*≤C X^λ is proved, the paper detector gives B≤1/2+max(c/(2α),(c+λ)/2). A common graph per cell and a fixed degree schedule are essential. No measured choice achieves the cofinal upper here.",
+      "status": "DERIVED",
+      "target": "N20_LOCAL_PRIME_GRAPH_CUT"
+    },
+    "N20_NEUTRAL_BAND": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [
+        "P303_CORRECTED_SURVIVOR_HISTOGRAM",
+        "SELECTED_SUPPORT"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/NEUTRAL_PRIME_TRANSPORT.md"
+      ],
+      "statement": "For a protected common cofactor core and unchanged survivor selection, all true insertions over the first marked interval of reciprocal mass one leave signed imbalance of order H/log U on long cells. Each true component has order H/log y. The union has full native squared energy of order H₀/log² U, with its actual complement compensating at the base.",
+      "status": "DERIVED",
+      "target": "N20_NEUTRAL_BAND"
+    },
+    "N20_PUNCTURED_PATH_CONTROL": {
+      "alternatives": [],
+      "context": [
+        "N20_DETECTOR_PATH"
+      ],
+      "declarations": [],
+      "depends_on": [
+        "P303_SINGLE_COFACTOR_PRECISION"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/NESTED_SIGNED_OBSTRUCTION.md"
+      ],
+      "statement": "On the separate aligned subpower selection, deleting the known negative fibre without payment makes the altered path diagnostic attain exponent 1−2c. This is a quantitative test of a dropped-complement argument on a different graph.",
+      "status": "DERIVED",
+      "target": "N20_PUNCTURED_PATH_CONTROL"
+    },
+    "N20_SHARED_ANCESTOR": {
+      "alternatives": [],
+      "context": [
+        "N20_PAID_PRIME_GRAPHS",
+        "N20_SHIFTED_RETIREMENT"
+      ],
+      "declarations": [],
+      "depends_on": [
+        "N20_FINITE_POLARITY_COST"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/DISJOINT_CUT_DISCREPANCY.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/NESTED_SIGNED_OBSTRUCTION.md"
+      ],
+      "statement": "At all tested widths above the finishing stage, r_J=f_J and the raw D_J is shared by every matching whose paired endpoints are internal to each stage-three cell. The opposed cost, bottleneck and cut totals there are invariant. Two such selectors can still leave different sets of signed vertices at smaller depths.",
+      "status": "DERIVED",
+      "target": "N20_SHARED_ANCESTOR"
+    },
+    "N20_TOTAL_CUT_DETECTOR": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [
+        "N20_DETECTOR_PATH",
+        "N20_DISJOINT_DISCREPANCY",
+        "N20_FINITE_POLARITY_COST"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/DISJOINT_CUT_DISCREPANCY.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-nested-cuts-2026-11-20/NESTED_SIGNED_OBSTRUCTION.md"
+      ],
+      "statement": "For one fixed polarity and 0<a<c<1/4 the paper detector lower on an early native node, with disjoint-cut discrepancy and Cauchy over the descendant pieces, gives liminf exponent at least (2b−c)_+ for the summed minimum total native cut cost. Its limsup is at most 2b. Both the analytic detector and these asymptotics have paper authority.",
+      "status": "DERIVED",
+      "target": "N20_TOTAL_CUT_DETECTOR"
+    },
+    "NORM_LOSS": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [
+        "SIGNED_PACKET"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/PACKET_WIDTH_AND_NATIVE_NORM.md"
+      ],
+      "statement": "An X^−1/2-width integrated signed packet recovers the native square root of the one-sided energy up to subpower additive error. Actual primes plus selected true positive semiprimes defeat uniform transfer from coarse packets through X^−2/5. This is a comparator, not the full prime/Möbius field.",
+      "status": "DERIVED",
+      "target": "NORM_LOSS"
+    },
+    "PAPER_ROUTE_VALIDATION": {
+      "alternatives": [],
+      "context": [
+        "FORMAL_GAP",
+        "ROUGHNODECHARGES"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:Zeta23/ExceptionalZero/Step4OutputSufficiency.lean",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/PRIME_FACTOR_PATHS.md"
+      ],
+      "statement": "Supply a complete kernel-checked transfer of the independent signed survivor estimate through the actual arithmetic source to the Step 4 statement. The finite selector lemma pays only its finite part.",
+      "status": "OPEN",
+      "target": "PAPER_ROUTE_VALIDATION"
+    },
+    "PARITY_BARRIER": {
+      "alternatives": [],
+      "context": [
+        "SELECTED_SUPPORT"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/COMPLEMENT_POSITIVE_ENERGY.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/PARITY_MAJORANTS.md"
+      ],
+      "statement": "High factor-count layers have a subpower-cost majorant. Low divisor level alone leaves the parity problem open. For the deterministic large-cofactor complement R, its entire positive node energy has upper exponent max(0,min(1/6,2B−17/12)) on complete shells, strictly smaller than 2B−1 for B>1/2. The positive part of the full source includes the cone too.",
+      "status": "DERIVED",
+      "target": "PARITY_BARRIER"
+    },
+    "PRIMEAREAINTEGRAL": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [
+        "Zeta23.OPICARound6.PrimeFactorPaths.PrimeAreaIntegral.integral_negative_iff_squarefree_prime_cost",
+        "Zeta23.OPICARound6.PrimeFactorPaths.PrimeAreaIntegral.integral_theta_eq_first_moment",
+        "Zeta23.OPICARound6.PrimeFactorPaths.PrimeAreaIntegral.integral_theta_sub_id_eq_rampArea"
+      ],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:Zeta23/OPICARound6/PrimeFactorPaths/PrimeAreaIntegral.lean"
+      ],
+      "statement": "The declared finite integral identities identify the genuine Chebyshev prime area with its sum representation under the source hypotheses.",
+      "status": "PROVED",
+      "target": "PRIMEAREAINTEGRAL"
+    },
+    "PRIME_GRID": {
+      "alternatives": [],
+      "context": [
+        "PRIME_VARIANCE"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-strip-2026-11-19/COUNT_SAVING_SCOPE.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-strip-2026-11-19/ENDPOINT_CHECK.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-strip-2026-11-19/QUARTIC_SIGNED_COUNTS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-strip-2026-11-19/RAW_POWER_GRID_QUADRATURE.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-strip-2026-11-19/TRANSLATED_GRIDS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-strip-2026-11-19/VAUGHAN_GRID_BOUND.md"
+      ],
+      "statement": "Sawtooth estimates via Vaughan on true prime-power cells, translated grids, endpoint interpolation and raw fixed power grids preserve the true signed endpoint problem. Thresholds, shifts and real-cutoff versus active-source qualifications differ across these results.",
+      "status": "DERIVED",
+      "target": "PRIME_GRID"
+    },
+    "PRIME_VARIANCE": {
+      "alternatives": [],
+      "context": [
+        "HEIGHT"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-height-window-2026-11-19/INTERVAL_VARIANCE.md"
+      ],
+      "statement": "Square-root short-interval variance up to subpower on the specified genuine additive scale would control the published one-copy field. The notes derive the transfer, not this variance bound.",
+      "status": "OPEN",
+      "target": "PRIME_VARIANCE"
+    },
+    "RETAINED_TRIAL_BOUND": {
+      "alternatives": [],
+      "context": [
+        "RETAINED_TRIAL_IFF"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:Zeta23/ExceptionalZero/CanonicalArithmeticCriterion.lean"
+      ],
+      "statement": "Prove domination for the actual generated retained cubic trial at every eligible certificate beyond a single fixed aperture.",
+      "status": "OPEN",
+      "target": "RETAINED_TRIAL_BOUND"
+    },
+    "RH": {
+      "alternatives": [],
+      "context": [
+        "ACTUAL_FIELD_TRANSFER",
+        "RETAINED_TRIAL_IFF"
+      ],
+      "declarations": [],
+      "depends_on": [
+        "STEP4"
+      ],
+      "open_in_every_catalog_route": [
+        "STEP4"
+      ],
+      "open_on_any_input_branch": [
+        "A-X",
+        "ACTUAL_UPPER",
+        "A_SIGNED_OBSERVATION",
+        "B-Y",
+        "B_CAUSAL",
+        "C-Schur",
+        "C1_COFINAL_MOMENT_SLICES",
+        "C2_ACTUAL_LONG_TERM_LOWER",
+        "C_DIRECT_COMPLEMENT",
+        "D1_ACTUAL_RAYS",
+        "D2_NEGATIVE_GROUNDS",
+        "D3_NATIVE_JOINT_INDEX",
+        "D4_DIRECT",
+        "FRONT-C2-SE",
+        "FRONT-DD",
+        "FRONT-ND",
+        "FRONT-PG",
+        "FRONT-SB",
+        "FRONT-SE",
+        "FRONT-SG",
+        "N20_JOINT_ARITHMETIC_UPPER",
+        "N20_NESTED_ROUTE",
+        "P1_SELECTED_PACKET_GROUND_RESPONSE",
+        "P303_OPPOSED_PRODUCT_ROUTE",
+        "P303_OPPOSED_PRODUCT_UPPER",
+        "PAPER_ROUTE_VALIDATION",
+        "RETAINED_TRIAL_BOUND",
+        "STEP4",
+        "SURVIVOR_ROUTE"
+      ],
+      "open_on_joint_edges_only": [
+        "STEP4"
+      ],
+      "shortest_open_routes": {
+        "A-X": [
+          {
+            "from": "A-X",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "ACTUAL_UPPER": [
+          {
+            "from": "ACTUAL_UPPER",
+            "kind": "JOINT_INPUT",
+            "to": "SURVIVOR_ROUTE"
+          },
+          {
+            "from": "SURVIVOR_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "A_SIGNED_OBSERVATION": [
+          {
+            "from": "A_SIGNED_OBSERVATION",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "B-Y": [
+          {
+            "from": "B-Y",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "B_CAUSAL": [
+          {
+            "from": "B_CAUSAL",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "C-Schur": [
+          {
+            "from": "C-Schur",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "C1_COFINAL_MOMENT_SLICES": [
+          {
+            "from": "C1_COFINAL_MOMENT_SLICES",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "C2_ACTUAL_LONG_TERM_LOWER": [
+          {
+            "from": "C2_ACTUAL_LONG_TERM_LOWER",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "C_DIRECT_COMPLEMENT": [
+          {
+            "from": "C_DIRECT_COMPLEMENT",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "D1_ACTUAL_RAYS": [
+          {
+            "from": "D1_ACTUAL_RAYS",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "D2_NEGATIVE_GROUNDS": [
+          {
+            "from": "D2_NEGATIVE_GROUNDS",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "D3_NATIVE_JOINT_INDEX": [
+          {
+            "from": "D3_NATIVE_JOINT_INDEX",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "D4_DIRECT": [
+          {
+            "from": "D4_DIRECT",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-C2-SE": [
+          {
+            "from": "FRONT-C2-SE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-DD": [
+          {
+            "from": "FRONT-DD",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-ND": [
+          {
+            "from": "FRONT-ND",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-PG": [
+          {
+            "from": "FRONT-PG",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-SB": [
+          {
+            "from": "FRONT-SB",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-SE": [
+          {
+            "from": "FRONT-SE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "FRONT-SG": [
+          {
+            "from": "FRONT-SG",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "N20_JOINT_ARITHMETIC_UPPER": [
+          {
+            "from": "N20_JOINT_ARITHMETIC_UPPER",
+            "kind": "JOINT_INPUT",
+            "to": "N20_NESTED_ROUTE"
+          },
+          {
+            "from": "N20_NESTED_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "N20_NESTED_ROUTE": [
+          {
+            "from": "N20_NESTED_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "P1_SELECTED_PACKET_GROUND_RESPONSE": [
+          {
+            "from": "P1_SELECTED_PACKET_GROUND_RESPONSE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "P303_OPPOSED_PRODUCT_ROUTE": [
+          {
+            "from": "P303_OPPOSED_PRODUCT_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "P303_OPPOSED_PRODUCT_UPPER": [
+          {
+            "from": "P303_OPPOSED_PRODUCT_UPPER",
+            "kind": "JOINT_INPUT",
+            "to": "P303_OPPOSED_PRODUCT_ROUTE"
+          },
+          {
+            "from": "P303_OPPOSED_PRODUCT_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "PAPER_ROUTE_VALIDATION": [
+          {
+            "from": "PAPER_ROUTE_VALIDATION",
+            "kind": "JOINT_INPUT",
+            "to": "N20_NESTED_ROUTE"
+          },
+          {
+            "from": "N20_NESTED_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "RETAINED_TRIAL_BOUND": [
+          {
+            "from": "RETAINED_TRIAL_BOUND",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "STEP4": [
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ],
+        "SURVIVOR_ROUTE": [
+          {
+            "from": "SURVIVOR_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          },
+          {
+            "from": "STEP4",
+            "kind": "JOINT_INPUT",
+            "to": "RH"
+          }
+        ]
+      },
+      "source_files": [
+        "rh:file:Zeta23/ExceptionalZero/CanonicalArithmeticCriterion.lean",
+        "rh:file:research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json"
+      ],
+      "statement": "An unconditional exact RH statement still requires a complete validated proof. Each graph route includes its own original hypotheses.",
+      "status": "OPEN",
+      "target": "RH"
+    },
+    "SELECTED_SUPPORT": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [
+        "CONE_MATCH",
+        "SELECTOR_ALGEBRA",
+        "WHOLE_SHELLS"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/PRIME_FACTOR_PATHS.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/SMALL_PART_LARGE_PART.md"
+      ],
+      "statement": "After opposite-sign compensation with O(1) change per whole shell, all remaining rough squarefree labels can satisfy a cofactor floor, a uniform bound on running prime-factor discrepancy, and an explicit small/large-factor split. No equidistribution of final factor parity follows.",
+      "status": "DERIVED",
+      "target": "SELECTED_SUPPORT"
+    },
+    "SIGNED_PACKET": {
+      "alternatives": [],
+      "context": [
+        "ONE_POLARITY"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/FIXED_LOCAL_COMPENSATION.md",
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/LOCAL_POLARITY_WINDOWS.md"
+      ],
+      "statement": "All-pole positive filters bound truly unopposed charge after subtracting opposite charge in a local neighborhood, with a uniform fixed compensation allowance and explicit support cost. Spared poles force both signs in fixed-width windows under the stated edge hypotheses. The native unweighted norm still needs compensation. A positive surplus after charging three times the opposing neighboring mass has subpower weighted energy under the stated interior-shell conditions.",
+      "status": "DERIVED",
+      "target": "SIGNED_PACKET"
+    },
+    "STEP4": {
+      "alternatives": [
+        "A-X",
+        "A_SIGNED_OBSERVATION",
+        "B-Y",
+        "B_CAUSAL",
+        "C-Schur",
+        "C1_COFINAL_MOMENT_SLICES",
+        "C2_ACTUAL_LONG_TERM_LOWER",
+        "C_DIRECT_COMPLEMENT",
+        "D1_ACTUAL_RAYS",
+        "D2_NEGATIVE_GROUNDS",
+        "D3_NATIVE_JOINT_INDEX",
+        "D4_DIRECT",
+        "FRONT-C2-SE",
+        "FRONT-DD",
+        "FRONT-ND",
+        "FRONT-PG",
+        "FRONT-SB",
+        "FRONT-SE",
+        "FRONT-SG",
+        "N20_NESTED_ROUTE",
+        "P1_SELECTED_PACKET_GROUND_RESPONSE",
+        "P303_OPPOSED_PRODUCT_ROUTE",
+        "RETAINED_TRIAL_BOUND",
+        "SURVIVOR_ROUTE"
+      ],
+      "context": [
+        "COMPLETE_WEIGHTED_UPPER",
+        "FINITE_K5",
+        "FRONT-CAUSAL",
+        "FRONT-K3",
+        "SMOOTH_UPPER",
+        "SOURCE_LOADING_DEFECT"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [
+        "A-X",
+        "ACTUAL_UPPER",
+        "A_SIGNED_OBSERVATION",
+        "B-Y",
+        "B_CAUSAL",
+        "C-Schur",
+        "C1_COFINAL_MOMENT_SLICES",
+        "C2_ACTUAL_LONG_TERM_LOWER",
+        "C_DIRECT_COMPLEMENT",
+        "D1_ACTUAL_RAYS",
+        "D2_NEGATIVE_GROUNDS",
+        "D3_NATIVE_JOINT_INDEX",
+        "D4_DIRECT",
+        "FRONT-C2-SE",
+        "FRONT-DD",
+        "FRONT-ND",
+        "FRONT-PG",
+        "FRONT-SB",
+        "FRONT-SE",
+        "FRONT-SG",
+        "N20_JOINT_ARITHMETIC_UPPER",
+        "N20_NESTED_ROUTE",
+        "P1_SELECTED_PACKET_GROUND_RESPONSE",
+        "P303_OPPOSED_PRODUCT_ROUTE",
+        "P303_OPPOSED_PRODUCT_UPPER",
+        "PAPER_ROUTE_VALIDATION",
+        "RETAINED_TRIAL_BOUND",
+        "SURVIVOR_ROUTE"
+      ],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {
+        "A-X": [
+          {
+            "from": "A-X",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "ACTUAL_UPPER": [
+          {
+            "from": "ACTUAL_UPPER",
+            "kind": "JOINT_INPUT",
+            "to": "SURVIVOR_ROUTE"
+          },
+          {
+            "from": "SURVIVOR_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "A_SIGNED_OBSERVATION": [
+          {
+            "from": "A_SIGNED_OBSERVATION",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "B-Y": [
+          {
+            "from": "B-Y",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "B_CAUSAL": [
+          {
+            "from": "B_CAUSAL",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "C-Schur": [
+          {
+            "from": "C-Schur",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "C1_COFINAL_MOMENT_SLICES": [
+          {
+            "from": "C1_COFINAL_MOMENT_SLICES",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "C2_ACTUAL_LONG_TERM_LOWER": [
+          {
+            "from": "C2_ACTUAL_LONG_TERM_LOWER",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "C_DIRECT_COMPLEMENT": [
+          {
+            "from": "C_DIRECT_COMPLEMENT",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "D1_ACTUAL_RAYS": [
+          {
+            "from": "D1_ACTUAL_RAYS",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "D2_NEGATIVE_GROUNDS": [
+          {
+            "from": "D2_NEGATIVE_GROUNDS",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "D3_NATIVE_JOINT_INDEX": [
+          {
+            "from": "D3_NATIVE_JOINT_INDEX",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "D4_DIRECT": [
+          {
+            "from": "D4_DIRECT",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-C2-SE": [
+          {
+            "from": "FRONT-C2-SE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-DD": [
+          {
+            "from": "FRONT-DD",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-ND": [
+          {
+            "from": "FRONT-ND",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-PG": [
+          {
+            "from": "FRONT-PG",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-SB": [
+          {
+            "from": "FRONT-SB",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-SE": [
+          {
+            "from": "FRONT-SE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "FRONT-SG": [
+          {
+            "from": "FRONT-SG",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "N20_JOINT_ARITHMETIC_UPPER": [
+          {
+            "from": "N20_JOINT_ARITHMETIC_UPPER",
+            "kind": "JOINT_INPUT",
+            "to": "N20_NESTED_ROUTE"
+          },
+          {
+            "from": "N20_NESTED_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "N20_NESTED_ROUTE": [
+          {
+            "from": "N20_NESTED_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "P1_SELECTED_PACKET_GROUND_RESPONSE": [
+          {
+            "from": "P1_SELECTED_PACKET_GROUND_RESPONSE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "P303_OPPOSED_PRODUCT_ROUTE": [
+          {
+            "from": "P303_OPPOSED_PRODUCT_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "P303_OPPOSED_PRODUCT_UPPER": [
+          {
+            "from": "P303_OPPOSED_PRODUCT_UPPER",
+            "kind": "JOINT_INPUT",
+            "to": "P303_OPPOSED_PRODUCT_ROUTE"
+          },
+          {
+            "from": "P303_OPPOSED_PRODUCT_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "PAPER_ROUTE_VALIDATION": [
+          {
+            "from": "PAPER_ROUTE_VALIDATION",
+            "kind": "JOINT_INPUT",
+            "to": "N20_NESTED_ROUTE"
+          },
+          {
+            "from": "N20_NESTED_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "RETAINED_TRIAL_BOUND": [
+          {
+            "from": "RETAINED_TRIAL_BOUND",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ],
+        "SURVIVOR_ROUTE": [
+          {
+            "from": "SURVIVOR_ROUTE",
+            "kind": "ALTERNATIVE_INPUT",
+            "to": "STEP4"
+          }
+        ]
+      },
+      "source_files": [
+        "rh:file:Zeta23/ExceptionalZero/CanonicalArithmeticCriterion.lean",
+        "rh:file:research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json",
+        "rh:file:research/RHRC/integration/opica_round4/arithmetic_frontier/OPEN_PREMISES.json",
+        "rh:file:research/RHRC/integration/post290/STEP4_CUTS.json"
+      ],
+      "statement": "Establish one complete, same-source closing route. Independent alternatives have their own horizons, cutoffs and carrier conditions.",
+      "status": "OPEN",
+      "target": "STEP4"
+    },
+    "SURVEY-BANDWIDTH_MOMENTS": {
+      "alternatives": [],
+      "context": [
+        "COMPLETE_WEIGHTED_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "Paper-level result in RH_Step4_Uniform_Bandwidth_and_Prime_Centering_2026-11-13.md",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_RESEARCH_MAP.md",
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_SOURCE_SURVEY.json"
+      ],
+      "statement": "The K-linear normalized derivative estimate pays the prime-power and archimedean errors at order K/L² in the barycentric hierarchy. Three K real Dirichlet moments represent the ordinary-prime contribution. Their joint value at the required cutoff is the arithmetic input.",
+      "status": "SOURCE_RECORD",
+      "target": "SURVEY-BANDWIDTH_MOMENTS"
+    },
+    "SURVEY-EULER_VARIATION": {
+      "alternatives": [],
+      "context": [
+        "COMPLETE_WEIGHTED_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "Paper-level result in RH Step 4 — Prime-Power Variation Elimination and Euler-Factor Stability — 2026-11-13",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_RESEARCH_MAP.md",
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_SOURCE_SURVEY.json"
+      ],
+      "statement": "Proper prime powers have a polylogarithmic variation budget for the normalized finite prime sum. A change of a single Euler factor preserves the nontrivial zero set in the comparison and disrupts the finite monotonicity test. The all-late ordinary-prime variation bound remains open.",
+      "status": "SOURCE_RECORD",
+      "target": "SURVEY-EULER_VARIATION"
+    },
+    "SURVEY-HANKEL_DIRECTION": {
+      "alternatives": [],
+      "context": [
+        "ACTUAL_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "Paper-level result in STEP4_PASS8_DISCRETE_HANKEL_AND_MOMENT_COMPRESSION_2026-11-01.md",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_RESEARCH_MAP.md",
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_SOURCE_SURVEY.json"
+      ],
+      "statement": "The discrete-cutoff form admits a negative eigenvalue of order N even after restricting to squarefree indices. Polynomial moment compression controls the representation error and leaves the signed projection of the actual Möbius vector open.",
+      "status": "SOURCE_RECORD",
+      "target": "SURVEY-HANKEL_DIRECTION"
+    },
+    "SURVEY-HYPERBOLA_ALIAS": {
+      "alternatives": [],
+      "context": [
+        "ACTUAL_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "Paper-level result in STEP4_PASS7_HYPERBOLA_BOUNDARY_ALIAS_AND_ONE_SIDED_CRITERION_2026-11-01.md",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_RESEARCH_MAP.md",
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_SOURCE_SURVEY.json"
+      ],
+      "statement": "The short contribution decays faster than every power in the fixed smooth source. The long signed Hankel form retains the Möbius vector. Positivity of the full periodization fails.",
+      "status": "SOURCE_RECORD",
+      "target": "SURVEY-HYPERBOLA_ALIAS"
+    },
+    "SURVEY-SQUARE_MAIN": {
+      "alternatives": [],
+      "context": [
+        "COMPLETE_WEIGHTED_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "Paper-level result in RH Step4 — Prime-square main-term rigidity and ordinary-prime renormalization — 2026-11-13",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_RESEARCH_MAP.md",
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_SOURCE_SURVEY.json"
+      ],
+      "statement": "For the specific normalized carrier in this paper, the prime-square main term has order L¹⁴, the L¹² coefficient vanishes, and the contribution is eventually positive. The ordinary-prime compensation uses the same carrier.",
+      "status": "SOURCE_RECORD",
+      "target": "SURVEY-SQUARE_MAIN"
+    },
+    "SURVEY-STATIONARY_ORIGIN": {
+      "alternatives": [],
+      "context": [
+        "ACTUAL_UPPER"
+      ],
+      "declarations": [],
+      "depends_on": [],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_disposition": "Paper-level result in RH_Step4_Stationary_Covariance_and_Fixed_Origin_Gap_2026-11-06.md",
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_RESEARCH_MAP.md",
+        "rh:file:research/RHRC/integration/opica_round6/DRIVE_SOURCE_SURVEY.json"
+      ],
+      "statement": "The complete increment has a summable stationary second moment after averaging the starting point. The constant-one transfer from the average to the required fixed origin fails a native check.",
+      "status": "SOURCE_RECORD",
+      "target": "SURVEY-STATIONARY_ORIGIN"
+    },
+    "WHOLE_SHELLS": {
+      "alternatives": [],
+      "context": [],
+      "declarations": [],
+      "depends_on": [
+        "ONE_POLARITY"
+      ],
+      "open_in_every_catalog_route": [],
+      "open_on_any_input_branch": [],
+      "open_on_joint_edges_only": [],
+      "shortest_open_routes": {},
+      "source_files": [
+        "rh:file:research/RHRC/integration/opica_round6/evidence/step4-one-sided-sieve-2026-11-19/WHOLE_COARSE_SURPLUS.md"
+      ],
+      "statement": "Complete shells in any fixed interior power interval suffice with the appropriate scaled exponent. Actual finite whole and clipped positive cells have different onsets; any fixed prime-factor truncation alone carries a large signed bias.",
+      "status": "DERIVED",
+      "target": "WHOLE_SHELLS"
+    }
+  }
+}

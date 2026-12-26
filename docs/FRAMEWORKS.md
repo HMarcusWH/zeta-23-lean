@@ -1,5 +1,13 @@
 # Frameworks and governed deduction
 
+## Encabulator and OPICA in the S5 build
+
+The [December replay](../research/S5Transfer/replay/verify.py) queries the existing Round 6 graph and checks the dependency order of the paper argument. The local Encabulator code verifies the Toeplitz systems and inequality certificates. The [finite log](../research/S5Transfer/verification/finite.txt) records 37 queries over 219 nodes, 12 systems, 68 Möbius identities, 33 inequalities and 55 rejection tests.
+
+The [Lean consumer](../research/S5Transfer/S5Transfer/Check.lean) separately checks the quantified bounds. A successful finite replay cannot supply the uniform contour expansion used for the last moment estimate.
+
+## Historical framework overview
+
 The framework descriptions below use the **21 November 2026** research snapshot. For the later proof integrations, the 1 December native endpoint receipts and the 4 December referee edition, see [current state](CURRENT_STATE.md).
 
 FFBBP, OoL-MVS and Permansson help this project organize research, preserve

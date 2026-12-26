@@ -1,0 +1,88 @@
+{
+  "excluded": [
+    "inherit_Zeta23Arithmetic",
+    "assume_RH",
+    "assume_equation10",
+    "assume_S5Abs",
+    "choose_new_L_per_dilation",
+    "different_tensor_family"
+  ],
+  "external": [
+    "ACH.A1",
+    "T4.2",
+    "L4.3",
+    "T5.5",
+    "T5.6"
+  ],
+  "graph": {
+    "ACH.A1": [],
+    "L4.3": [
+      "T4.2"
+    ],
+    "S5Abs1": [
+      "ramp",
+      "sampling"
+    ],
+    "S5_rate": [
+      "S5Abs1",
+      "low_root",
+      "mertens"
+    ],
+    "T4.2": [
+      "ACH.A1"
+    ],
+    "T5.5": [
+      "T4.2",
+      "L4.3"
+    ],
+    "T5.6": [
+      "T4.2",
+      "L4.3"
+    ],
+    "compact_spline": [
+      "local_complex_analysis",
+      "moment_weights"
+    ],
+    "equation10": [
+      "short_polynomial",
+      "line_consequence"
+    ],
+    "line_consequence": [
+      "simultaneous_lifts",
+      "same_family"
+    ],
+    "local_complex_analysis": [],
+    "low_root": [
+      "local_complex_analysis"
+    ],
+    "mertens": [
+      "line_consequence"
+    ],
+    "moment_weights": [],
+    "ramp": [
+      "line_consequence"
+    ],
+    "same_family": [
+      "T5.5",
+      "T5.6"
+    ],
+    "sampling": [],
+    "short_polynomial": [
+      "moment_weights",
+      "local_complex_analysis"
+    ],
+    "simultaneous_lifts": [
+      "compact_spline"
+    ],
+    "two_endpoints": [
+      "equation10",
+      "low_root"
+    ]
+  },
+  "scope": "Paper implications with external theorem inputs. The finite replay does not verify theorems or Lean.",
+  "sources": [
+    "cabedaba3501a3aabae2c39324dec284e6f44c65",
+    "d82dd20609d5e47e27e48c5f14e6cf6b3fd72994",
+    "0a7d702ba75db81ba09de7600adeefcd637588c1"
+  ]
+}

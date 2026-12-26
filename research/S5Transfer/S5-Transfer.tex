@@ -1,0 +1,536 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,fancyhdr,booktabs,hyperref}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=7mm,footskip=11mm}
+\definecolor{ink}{HTML}{15313C}
+\definecolor{teal}{HTML}{02685C}
+\definecolor{pale}{HTML}{EBF5F1}
+\definecolor{rulegray}{HTML}{98B5B4}
+\hypersetup{colorlinks,linkcolor=teal,urlcolor=teal,pdftitle={An independent tensor route to order-one S5},pdfauthor={Zeta23 research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} ZETA23\quad / \quad INDEPENDENT STEP 4}
+\fancyhead[R]{\sffamily\small\color{ink} S5\quad $\cdot$\quad 26 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Research note\quad / \quad Proof using external tensor theorems}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\linespread{1.105}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{s#1}{\sffamily\bfseries\color{teal}\small #1\quad /\quad #2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rh}{\mathrm{RH}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dint}{\displaystyle\int}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\coef}{\mathcal A}
+\newcommand{\td}{\mathrm d}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\zbase}{../..}
+\newcommand{\sbase}{\zbase/Zeta23/Step4Compression/Native/S5}
+\newcommand{\ebase}{replay}
+\begin{document}
+\color{ink}\raggedbottom
+\newcommand{\rpath}{\zbase/research/RHRC}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vk}{\href{https://personal.science.psu.edu/rcv4/Vol3/Vol3.pdf}{Montgomery and Vaughan, \emph{Multiplicative Number Theory III}, Theorem 24.18}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+\newcommand{\prior}{\emph{Cancellation in the S5 prime sums}}
+\newcommand{\Wh}{\overline W}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\mb}{\mathfrak b}
+\newcommand{\bd}{\mathcal B}
+\newcommand{\mboxw}{\mathcal R}
+\newcommand{\vecnorm}[1]{\|#1\|_\infty}
+\newcommand{\etaD}{\eta_{\mathrm D}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\hd{01}{What is proved}
+\newcommand{\tensorurl}{../round8-native-20261214/specification/sources/ERH.pdf}
+\newcommand{\achurl}{../round8-native-20261214/specification/sources/ACH.pdf}
+\newcommand{\Tm}{\href{\tensorurl}{[T]}}
+\newcommand{\Ac}{\href{\achurl}{[A]}}
+\newcommand{\ww}{\overline W}
+\newcommand{\mf}{\mathfrak F}
+\newcommand{\ga}{\gamma}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\e}{\mathrm e}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont An independent tensor route to order-one S5\par}
+\vspace{3pt}
+The requested inequality follows at every sufficiently large horizon from the tensor theorems of OpenAI \Tm. The argument below bypasses the project's inherited Alp\"oge--Claude arithmetic. The deep input is external. This is a paper proof, with a separate replay for finite computations.
+
+\subt{The final moments}
+Use the original coefficients, cutoff and averaging law of \emph{Cancellation across the sparse S5 sums}, reproduced on page 2. Let
+\[
+ H=4^N,\quad K=\left\lceil N/\lfloor\log_2N\rfloor\right\rceil,\quad
+ D=\left\lceil1000\sqrt N\log N\right\rceil,\quad
+ J_N=[K-2D,K]\cap\{0,\ldots,K\}.
+\]
+\panel{\textbf{Theorem 1.} For all sufficiently large integers $N$,
+\[
+ \max_{j\in J_N}|S_{N,j}|
+ \ll \sqrt H\,e^{-\sqrt N/4}\frac{\log^2 N}{N^{3/2}},
+ \qquad
+ \max_{0\le j\le K}|S_{N,j}|\ll\sqrt H\,e^{-\sqrt N/4}.
+ \tag{1}
+\]
+Thus equation (10) on page 13 of the preceding note holds. Even when the last entry nearly cancels, the two endpoints of $J_N$ capture the maximum up to a factor $1+o(1)$.}
+
+\subt{The native target}
+For the exact real-horizon quotient \href{\sbase/Targets.lean}{\texttt{longStandard 1 X}}, the same input gives
+\[
+ \boxed{\quad L_1(X)=(2c_\star+o(1))\log\log X,\qquad
+       0<c_\star<\infty .\quad} \tag{2}
+\]
+Pages 12--14 compute the constant as a mean and prove the estimate directly for the allowed background space. In particular \texttt{S5Abs 1} follows.
+
+\subt{Dependency boundary}
+Pages 3--6 use four numbered results from \Tm\ to exclude a zero to the right of the line. The proof uses a compact convolution of the actual final kernel and a simultaneous choice of prime intervals. It derives RH for $\mathbb Q$ along the way, without taking RH, an S5 equivalence or an inherited prime estimate as an input. The arithmetic content of the imported results is essential. Pages 15--16 describe the evidence and its limits.
+
+\newpage
+\hd{02}{The test being bounded}
+\tit{Keeping the original averaging law}
+For $N\ge3$ let $a=1/(16N)$, $h=\log(16N)$ and $m=\lceil 2N/5\rceil$. Use independent random variables
+\[
+ V_N=\tfrac12+\sum_{i=1}^N {\rm Unif}[0,1/(2N)],
+ \qquad U_N=\sum_{i=1}^N{\rm Unif}[0,1/\sqrt N].
+\]
+Write $\eta_N(y)=\Pr(V_N\ge y)$. For $y>0$ define
+\[
+ W_j(y)=\one_{y\ge a}\sum_{d y\le1}(-1)^{d-1}\eta_N(dy)
+  \left(\frac{\log(1/(dy))}{h}\right)^j,\qquad
+ \ww_j(y)=\Ex W_j(ye^{U_N}).
+\]
+The zeroth power is one. Alternation gives
+$0\le W_j(y)\le (\log(1/y)/h)^j$ on $[a,1]$ and $W_j=0$ elsewhere. Put
+\[
+ M_j(s)=\int_a^1 W_j(y)y^{s-1}dy,\qquad
+ B_N(s)=\left(\frac{1-e^{-s/\sqrt N}}{s/\sqrt N}\right)^N.
+\]
+The transform of $\ww_j$ is $B_N M_j$. These transforms are entire.
+
+\subt{The finite arithmetic}
+Let $T_m(\cos v)=\cos(mv)$. With Dirichlet convolution $*$, point mass $\delta_k$ at $k$, and $\partial f(n)=f(n)\log n$, set
+\[
+ \frac{T_m(1-2z)}{T_m(3)}=\sum_{k=0}^m(-1)^kp_kz^k,\qquad
+ L(n)=(-1)^{n-1}\sum_{k=n}^m p_k+p_0\one_{n=1},
+\]
+\[
+ b=\delta_1-2\delta_2,\qquad
+ C_N=b*(\partial L)*L^{-1}-\partial b,\qquad
+ S_{N,j}=\sum_{n\le H} C_N(n)\ww_j(n/H).
+\]
+Here $L(1)=1$ and the inverse exists recursively. We use $b(s)=1-2^{1-s}$ for the Dirichlet series of $b$. The term $-\partial b$ is retained.
+
+\subt{A useful endpoint estimate}
+For fixed $s$ with $\Re s>0$ and uniformly in $j\in J_N$,
+\[
+ M_j(s)=\frac{h a^s}{j+1}(1+o(1)).
+\]
+Indeed put $v=\log(1/y)/h$. Keeping $d=1$ with spline one gives $h\int_0^1 v^j e^{-shv}dv$. After dividing by $ha^s/(j+1)$ the integral tends to one by the beta estimate on page 9. On the omitted terms the base of the power is at most $1-\log 2/h$, and there are at most $16N$ dilations.
+
+\newpage
+\hd{03}{The external arithmetic input}
+\tit{What one family of tensors rules out}
+We use \Tm, Definition 3.2 and equation (3.4), over $\mathbb Q$. In this section $X$ is the auxiliary prime scale. Fix $0<\delta<10^{-3}$, $\alpha=1/2-\delta$, $\xi=\delta/1000$, then a sufficiently large fixed prime $q$. Put
+\[
+ b_0=\log q,\qquad M=q^{\lfloor\alpha\log X/b_0\rfloor}\asymp X^\alpha,\qquad
+ D_0=M^{-1+\xi}.
+\]
+Here $M$ is called $m$ in \Tm. The group is trivial, its degree is one, and $(q)$ is principal. A regular family consists of bands $L^\circ\subset L$ and $\mathcal H$ in $[M^{-\xi},M^\xi]$, with the following properties for some fixed $B$.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Each band has at most $M^B$ closed interval components and all lengths and gaps are at least $M^{-B}$. In logarithmic coordinates $\mathcal H$ has $\asymp\log M$ components, with lengths and gaps bounded above and below by positive constants.
+\item $\log L$ tiles the line by shifts of $b_0$ up to endpoints. The core is at least $M^{-B}$ from the complement of $L$, and $\int_{L\setminus L^\circ}dv/v\le M^{-3}$.
+\end{itemize}
+
+\panel{\textbf{Tensor consequence.} No such family as $X\to\infty$ can satisfy, at each scale, the simultaneous inequalities
+\[
+ \sum_{p:\,sp/X\in L^\circ}\frac{(p-1)\log p}{p^2}
+       \ge b_0+D_0 \qquad(s\in\mathcal H). \tag{3}
+\]}
+
+\subt{Proof from the named inputs}
+Fix the geometric functional of \Tm, Theorem 4.2, and one associated residue functional at $(q)$ by Lemma 4.3. The first result draws on \Ac, Theorem A.1(1)--(3). With this pair fixed, Theorem 5.6 constructs an admissible family whose excess per output, in the normalization of (5.1) there, satisfies
+\[
+ e(T)\ge\frac{\Delta\log q}{100}\lfloor\sqrt{\log M}\rfloor
+          -o(\sqrt{\log M}),\qquad
+ \Delta=\tfrac12\int_2^3(1+t^2)^{-3/2}dt>0 .
+\]
+Under (3), Theorem 5.5 applies to this very family and gives $\limsup e(T)\le0$. This is impossible. The threshold for $q$ precedes the choice of bands. We use the theorems as external results, including their admissibility conditions.
+
+\newpage
+\hd{04}{A compact probe made from the final moment}
+\tit{From a rightward zero to a prime excess}
+We adapt the principle of \Tm, Sections 3.3--3.4. The following proof uses a compact convolution and a separated mesh. Assume a zero $\rho_*=\beta_*+i\ga_*$ with $\beta_*>1/2$. We use standard elementary zeta facts. The Euler product excludes $\Re s>1$, and the nonnegative polynomial $3+4\cos x+\cos2x$ applied to the logarithmic derivative excludes zeros on $\Re s=1$. Indeed the pole gives coefficient $3$ while a zero at height $t\ne0$ contributes at most $-4$ as $\sigma\downarrow1$, and the term at $2t$ cannot increase the limiting coefficient. The alternating series excludes real zeros in $(0,1)$.
+
+Take $\delta$ on page 3 so small that $10\delta<\beta_*-1/2$. Use $T=\log X$, $N=\lfloor T/\log4\rfloor$, $j=K$, and the density
+\[
+ P_N(v)=\frac{e^v\ww_K(e^v)}{B_N(1)M_K(1)},\qquad -h-\sqrt N\le v\le0,
+\]
+extended by zero. Its transform in the convention $\widehat f(z)=\int e^{zv}f(v)\,dv$ is
+\[
+ \widehat P_N(z)=\frac{B_N(1+z)M_K(1+z)}{B_N(1)M_K(1)}.
+\]
+At each fixed $z$ with $\Re(1+z)>0$ this has modulus $\exp(o(T))$, in the two-sided sense. Indeed page 2 applies and $\log B_N(s)=-s\sqrt N/2+s^2/24+O_s(N^{-1})$ for fixed $s$ with the logarithm chosen from the individual factors. On $|\Re z|\le1$ the support gives a uniform upper bound $e^{h+\sqrt N}$.
+
+\subt{A periodized window}
+Let $U_c$ be the uniform probability density on $[-c/2,c/2]$. Convolution here is ordinary additive convolution. Take $R=\lfloor T\rfloor$ and set
+\[
+ W=\one_{[0,b_0]}*P_N*U_c^{*R},\qquad
+ \widehat W(z)=J(z)\widehat P_N(z)k_c(z)^R,\]
+\[
+ J(z)=\int_0^{b_0} e^{zv}dv,\quad
+ k_c(z)=\frac{\sinh(cz/2)}{cz/2}.
+\]
+Take $c\in[c_0,2c_0]$ with $c_0>0$ sufficiently small, $2c_0<\alpha\xi/4$. The support lies inside $[-\xi\log M/2,\xi\log M/2]$ eventually. We have $\sum_{r\in\mathbb Z} W(v+r b_0)=1$ everywhere by tiling and convolution with a density. The Lipschitz constant is at most $2/c_0$, using one uniform factor.
+
+\newpage
+\hd{05}{Choosing a phase uniformly}
+\tit{Only finitely many zeros compete}
+Put $t=T-\log s$, $w=t/T$, with $|w-1|\le0.01$. For $\mathcal L(s)=-\zeta'(s)/\zeta(s)$, inversion on $\Re z=1/10$ gives
+\[
+ \sum_n\frac{\Lambda(n)}n W(\log n-t)
+ =\frac{1}{2\pi i}\int_{(1/10)}
+       \mathcal L(1+z)\widehat W(z)e^{tz}dz .
+\]
+Choose a fixed height $Y>\max(100/c_0,|\ga_*|+1)$ off all ordinates. Truncate there and shift to $\Re z=-\lambda$ for some $\lambda\in[0.7,0.8]$ avoiding all poles on that segment. On the tails and horizontal sides $|k_c|\le 2e^{c/2}/(c_0|\Im z|)$, so their cost is $O(X^{-2})$. The new vertical costs $O(X^{-0.65})$ by $|k_c|\le e^{c/2}$ and page 4. All bounds for $\mathcal L$ on the shifted sides involve only fixed compact sets. With multiplicities $\nu_\rho$, the residues give
+\[
+ b_0-\sum_{\rho\ {\rm crossed}}\nu_\rho\widehat W(\rho-1)e^{t(\rho-1)}
+              +O(X^{-0.65}).
+\]
+For each zero the rate per $T$ in absolute value is, up to $o(1)$,
+\[
+ f_\rho(w)=(\Re\rho-1)w+\log|k_c(\rho-1)|.
+\]
+Neither $J$ nor $k_c$ vanishes there. Choose $c_0$ small enough before fixing $Y$ that $f_{\rho_*}(1)>-1/2+9\delta$ throughout the allowed range. Take $c$ avoiding ties at $w=1$ except conjugates. The rates are real analytic in $c$ and the constant and quadratic terms at zero, $\beta-1$ and $((\beta-1)^2-\ga^2)/24$, distinguish distinct pairs.
+
+\subt{The same prime weight on a whole band}
+A single pair therefore dominates with a fixed gap for $|\log s|\le c_1 T$, with $c_1$ small enough that this lies inside $|\log s|\le\xi\log M$ and its rate exceeds $-1/2+8\delta$. Its contribution is a positive amplitude times $\cos(\theta_X-\ga\log s)$, with the sign included in the phase. Keep the complete components where this cosine is at least $1/2$. They form a regular $\mathcal H$ since $\ga\ne0$ is fixed.
+
+Only $XM^{-2\xi}\le n\le XM^{2\xi}$ occur. Proper powers cost $O(X^{-1/2}M^\xi\log^2X)$ by counting in dyadic intervals. Replacing $1/p$ by $(p-1)/p^2$ costs $O(X^{-1}M^{2\xi}\log X)$. Hence uniformly on $\mathcal H$,
+\[
+ \sum_p \omega_p W(\log(sp/X))\ge b_0+X^{-1/2+7\delta},
+ \qquad \omega_p=(p-1)\log p/p^2 . \tag{4}
+\]
+
+\newpage
+\hd{06}{A single set for all dilations}
+\tit{Rounding the probability weights}
+Write $Y_1=XM^{2\xi}\le M^3$ eventually. Consider only primes in the range of page 5, so $p>q$. Their logarithms modulo $b_0$ are separated by $\ge1/(2Y_1)$. Indeed compare $p$ with the distinct integer $q^k p'$ for $k\ge0$, interchanging the primes for negative $k$. The log distance is at least $\log(1+1/Y_1)$ if the larger integer exceeds the range, and at least $1/Y_1$ otherwise.
+
+Make $\lceil M^8\rceil$ equal cells on this circle. Move each cut by at most one tenth of a cell so that differences of distinct cuts avoid every $\log(p/p')$ modulo $b_0$ by at least $M^{-40}$. Choose cuts successively. At each step the excluded length is $O(M^8Y_1^2M^{-40})=o(M^{-8})$. Thus at any dilation at most one prime is within $M^{-41}$ of a cut, and each cell contains at most one projected prime.
+
+\subt{Selecting one lift per cell}
+For each cell independently choose a lift from the circle to the line with probabilities $W$ at its lifted midpoints. These sum to one. Use the exponential of the closed lifted cells for $L$ and trim $M^{-41}$ at both ends in log coordinates for $L^\circ$. All possible choices are regular. Indeed the support has room for a cell width, positive gaps before trimming contain at least one full cell, and the total trim is $O(M^{-33})$. After exponentiation $B=45$ suffices for the separation and size requirements.
+
+For fixed $s$ the expected trimmed weight is bounded below by the left side of (4) minus
+\[
+ O\left(M^{-8}\sum\omega_p+\max\omega_p\right).
+\]
+Use the Lipschitz bound at every untrimmed point and charge the single possible boundary loss in full. Since $\sum\omega_p\ll\log^2 M$ and $\max\omega_p\ll M^{2\xi}\log M/X$, the error is $o(D_0)$. Also $X^{-1/2+7\delta}/D_0\to\infty$.
+
+\panel{At fixed $s$ the surviving prime indicators use distinct cells. Hoeffding's inequality bounds the probability of failing (3) by
+$\exp(-2D_0^2/\sum\omega_p^2)\le\exp(-c_2 X/(M^2\log^3 M))$.
+There are only $O(Y_1 M^8\log M)$ breakpoints in $\log s$ from every prime and every possible trimmed lift. Check the breakpoints and a representative of each intervening interval, including band endpoints. A union bound tends to zero since $X/M^2\gg X^{2\delta}$. One choice works everywhere.}
+
+This contradicts page 3. There is no rightward zero. By the zeta functional equation every nontrivial zero has real part $1/2$.
+
+\newpage
+\hd{07}{Transfer to the actual sparse coefficients}
+\tit{A comparison below the square-root scale}
+We include the comparison from \emph{Cancellation in the S5 prime sums}, pages 9--11, to specify the precision needed here. Let $e(n)=(-1)^{n-1}$, so $e=b*\mathbf1$ for the constant arithmetic function $\mathbf1$. With $\Lambda$ the von Mangoldt function, the identity $\partial\mathbf1=\mathbf1*\Lambda$ gives
+\[
+ b*\Lambda-C_N=b*\big((\partial e)*e^{-1}-(\partial L)*L^{-1}\big).
+\]
+Put $\lambda=4\log\log N/\log N$, $\sigma=1+\lambda$, and
+$\|f\|_\sigma=\sum_n|f(n)|n^{-\sigma}$. This norm is submultiplicative.
+
+Factoring $T_m(1+2z)/T_m(3)$ gives independent Bernoulli factors with probabilities $1/(1+z_i)>1/2$, where $z_i\in(0,1)$ are the roots of $T_m(1-2z)$. Thus $p_k$ is the law of their sum $Y$. By taking $\Ex 2^{-Y}$, $\Pr(Y<m/4)\le e^{-c m}$ for some $c>0$. Hence with $D'=e-L$,
+\[
+ \|e^{-1}\|_\sigma\ll\lambda^{-2},\qquad
+ \|D'*e^{-1}\|_\sigma\ll\lambda^{-3}
+       (e^{-cm}+(m/4)^{-\lambda})=o(1).
+\]
+The first bound uses $e^{-1}=\mu*b^{-1}$. A geometric series controls $\|L^{-1}\|_\sigma$. All norms in the comparison are polynomial in $N$.
+
+\subt{Chebyshev precision on the central segment}
+For the Dirichlet series $\widetilde D'(s)$ of $D'$, summing the alternating tail after $Y$ terms under the gamma integral gives
+\[
+ \widetilde D'(s)=
+ \frac1{\Gamma(s)}\int_0^\infty
+   \frac{x^{s-1}e^{-x}}{1+e^{-x}}
+   \frac{T_m(1-2e^{-x})}{T_m(3)}\,dx-p_0 .
+\]
+This continues the difference to $\Re s>0$. On $\Re s=\sigma$, $|\Im s|\le8\sqrt N$, its value and first derivative are $\ll e^{O(\sqrt N)}(3+\sqrt8)^{-m}$ by the gamma reflection formula and Cauchy's estimate on fixed small disks. Subtract the logarithmic derivatives using the inverse bounds above.
+
+Mellin inversion is absolutely integrable since $|M_j|\le1/\sigma$ and $|B_N|\le\min(1,(2\sqrt N/|\Im s|)^N)$. Outside the segment the integral costs $H^{1+o(1)}4^{-N}$. Since $(3+\sqrt8)^2>32$, for some fixed $\eta>0$ we obtain, uniformly in $j$,
+\[
+ S_{N,j}=\frac1{2\pi i}\int_{(\sigma)}
+ H^s B_N(s) M_j(s)b(s)\mathcal L(s)\,ds+O(H^{1/2-\eta}).\tag{5}
+\]
+
+\newpage
+\hd{08}{The cofinal bound}
+\tit{A square-root estimate at every large horizon}
+We give the contour details used here and on page 12. On disks of radius 12 centered at $2+2ki$, the function $f(s)=(s-1)\zeta(s)$ has polynomial growth in $2+|k|$ by Euler summation with sufficiently many terms. Its value at the center is bounded below by the Euler product. Jensen's formula counts $O(\log(2+|k|))$ zeros in the concentric disk of radius 6. In radius 3,
+\[
+ \frac{f'}{f}(s)=\sum_{|\rho-(2+2ki)|\le6}\frac{\nu_\rho}{s-\rho}
+                     +O(\log(2+|k|)).
+\]
+For this estimate divide out the disk Blaschke factors for the indicated zeros. Their boundary moduli are one. Normalize the resulting function at the center, take its analytic logarithm on radius 6, and apply Borel--Carath\'eodory and Cauchy. The regular parts of the removed logarithmic derivatives cost $O(1)$ each. Here and below $\nu_\rho$ denotes multiplicity and sums use distinct zeros.
+
+Shift (5) to $\Re s=1/4$. The pole at one cancels against $b(s)$. Page 6 and the disk bound give $O(\log(2+|t|))$ for $\mathcal L$ on the new line. Horizontal heights tending to infinity can avoid all ordinates by $\gg1/\log^2 |t|$ by the local count, giving $O(\log^3 |t|)$ there. Thus for some $\eta'>0$
+\[
+ S_{N,j}=-\sum_{\rho=1/2+i\ga}\nu_\rho b(\rho)H^\rho B_N(\rho)M_j(\rho)
+                          +O(H^{1/2-\eta'}).\tag{6}
+\]
+Indeed $|M_j|\le4$ on the new line, and the integral there costs $O(H^{1/4}N^{O(1)})$.
+
+\subt{Summing without a logarithmic loss}
+For $|\ga|\le 8\sqrt N$,
+\[
+ |B_N(1/2+i\ga)|\le C e^{-\sqrt N/4} e^{-c\ga^2}.
+\]
+Divide by $B_N(1/2)=e^{-\sqrt N/4+O(1)}$. Each factor is the characteristic function at $\ga/\sqrt N$ of a law on $[0,1]$ with density proportional to $e^{-v/(2\sqrt N)}$. A uniform positive variance gives the bound near zero. Away from zero up to 8, uniform convergence to the uniform law gives modulus bounded strictly below one. Beyond this range the power bound on page 7 and local zero counts give total $O(N^{O(1)}4^{-N})$ for the multipliers with multiplicity.
+
+\panel{For every $j$, $|M_j(\rho)|\le2$. For $j\in J_N$, alternation gives
+$|M_j(\rho)|\le h\sqrt a\int_0^1 v^j e^{h(1-v)/2}dv\le h\sqrt a/(j-h/2)$.
+Since $j\sim K$, (6) proves both estimates in (1).}
+
+\newpage
+\hd{09}{The shape of the final moments}
+\tit{What survives the cancellation}
+Write $x_N=\log H-\sqrt N/2-h$ and define
+\[
+ R_j=\frac{(j+1)S_{N,j}}{h e^{x_N/2}},\qquad
+ F(x)=\sum_{\rho=1/2+i\ga} c_\ga e^{i\ga x},\qquad
+ c_\ga=-\nu_\rho b(\rho)e^{\rho^2/24}.
+\]
+The Gaussian decay makes the series and every derivative absolutely and uniformly convergent on the real axis. Conjugation makes $F$ real. Uniformly for $j\in J_N$, and for differences when $j-1\in J_N$,
+\[
+ \begin{aligned}
+ R_j&=F(x_N)+o(1),\\
+ \frac{(j+1)(j+2)}{h}(R_{j-1}-R_j)&=F'(x_N)+\tfrac12 F(x_N)+o(1).
+ \end{aligned} \tag{7}
+\]
+
+\subt{A beta integral for each difference}
+Set $A_j(s)=(j+1)e^{sh}M_j(s)/h$. On the line $1/2$ the dilation and spline errors of page 2 cost $O(e^{-cK/h})$ even after any fixed polynomial scaling. Thus
+\[
+ A_j(s)=(j+1)\int_0^1(1-v)^j e^{shv}dv+O(e^{-cK/h}).
+\]
+The difference of the two adjacent densities is $-[v(1-v)^j]'$. Integrating by parts gives
+\[
+ \frac{(j+1)(j+2)}{h}(A_{j-1}-A_j)
+ =s(j+1)(j+2)\int_0^1 v(1-v)^j e^{shv}dv+O(e^{-c'K/h}).
+\]
+Both normalized integrals differ from one by $O(|s|h/K)$ for $|\Im s|\le8\sqrt N$. Indeed the $l$th moments of the two beta laws are bounded by $(l+1)!/(j+1)^l$ for $l\ge1$. The exponential series gives the bound since $|s|h/K=o(1)$. The same argument for fixed positive real part proves the estimate on page 2.
+
+For fixed $\rho$, $e^{\rho\sqrt N/2}B_N(\rho)\to e^{\rho^2/24}$. The summable bound of page 8 now applies with an extra factor $1+|\ga|$. Above $8\sqrt N$ even polynomial factors from the difference and the normalization $e^{\sqrt N/4}$ are absorbed by the geometric tail. This proves (7) by first keeping finitely many zeros and then taking the uniform tail small.
+
+\newpage
+\hd{10}{Two entries suffice after the arithmetic estimate}
+\tit{Uniform control through phase cancellation}
+On page 11 we certify one simple positive ordinate $\ga_1\in(14,15)$ and no other positive ordinate through 20. The following loose constants suffice. For $k\ge20$ the number of ordinates in $[k,k+1]$ counted with multiplicity is at most $2k$. Apply Jensen to $\zeta$ around $2+i(k+1/2)$ with radii $\sqrt{5/2}$ and $1.9$. The center modulus exceeds $1/2$. On the larger disk
+\[
+ |\zeta(s)|\le |s/(s-1)|+|s|/\Re s\le11(k+5)
+\]
+by Euler summation. The count is at most $6\log(22(k+5))\le2k$.
+
+Since $\ga_1\log2\in(5\pi/2,7\pi/2)$, $|b(\rho_1)|\ge1$ and $|c_{\ga_1}|>8\cdot10^{-5}$. For the pair of coordinates $(F,F'/\ga_1)$ the first conjugate pair contributes a vector of constant length $2|c_{\ga_1}|$. Half the norm of the remaining sum is at most
+\[
+ \sum_{k\ge20} 2k\cdot 2.5\,\frac{k+1}{14} e^{-k^2/24}<1.2\cdot10^{-5}.
+\]
+We used $(1+\sqrt2)e^{1/96}<2.5$ and a ratio below $1/4$. Thus $\|(F,F'/\ga_1)\|_2>10^{-4}$ everywhere.
+
+\subt{Returning to the raw entries}
+Put $r_0=2D$ and $u_r=rh/[(K-r+2)(K+2)]$. For $1\le r\le r_0$, summing the second line of (7) gives uniformly
+\[
+ R_{K-r}=R_K+u_r\left(F'(x_N)+\tfrac12F(x_N)+o(1)\right).
+\]
+Thus $\max(|R_K|,|R_{K-r_0}|)\gg u_{r_0}$. Indeed $R_K$ and the difference quotient determine $(F,F')$ up to $o(1)$, and $u_{r_0}\to0$. Every intermediate $R_{K-r}$ is within $o(u_{r_0})$ of the convex combination of the endpoints with second weight $u_r/u_{r_0}$. The factors $j+1$ differ by ratios $1+o(1)$. Consequently
+\[
+ \boxed{\quad\max_{j\in J_N}|S_{N,j}|=(1+o(1))\max(|S_{N,K}|,|S_{N,K-2D}|).\quad}
+\]
+In particular the maximum is $\gg e^{x_N/2}h^2D/K^3$, so its logarithm is $\frac12\log H-\sqrt N/4+O(\log N)$. This refinement is downstream of the tensor input. It was not used to obtain (1).
+
+\newpage
+\hd{11}{An independent low-zero certificate}
+\tit{Checking the first oscillation}
+This finite check is needed only for the two-endpoint refinement and for an explicit witness that the mean on page 14 is positive. Put $\eta(s)=b(s)\zeta(s)$ and
+\[
+ P(s)=\sum_{n=1}^{128}(-1)^{n-1}n^{-s}\Pr({\rm Bin}(128,1/2)\ge n).
+\]
+Here we keep the binomial tail even at one. As on page 7, the gamma integral for the difference contains $e^{-x}((1-e^{-x})/2)^{128}/(1+e^{-x})$. Thus on $|\Re s-1/2|\le0.002$, $|\Im s|\le20.002$,
+\[
+ |\eta(s)-P(s)|\le 2^{-128}\frac{|\sin\pi s|}{\sin(\pi\Re s)}<10^{-10}.
+\]
+This uses reflection and $|\Gamma(1-s)|\le\Gamma(1-\Re s)$. For the second derivative of the finite sum we have $|P''|\le128^{0.002}(\log 128)^2\cdot 2\sqrt{128}<600$.
+
+\subt{A disk and the rest of the line segment}
+At $z=1/2+14.135i$ the replay gives $|\Re P|+|\Im P|<0.0006$ and $\Re P'>1.8$. On the circle of radius $0.002$, the constant, quadratic remainder and approximation error cost less than $0.000601+300(0.002)^2<1.8(0.002)$. Rouch\'e gives one simple zero of $\eta$. The factor $b$ is nonzero there, and page 6 puts the zero on the line.
+
+For all $s=1/2+ik/1000$, $0\le k\le20000$ except $14134,14135,14136$, the replay gives
+\[
+ 2000\max(|\Re P|,|\Im P|)-|\Re P'|-|\Im P'|>1.
+\]
+Taylor's inequality excludes a zero within $0.0005$ at each such point. The omitted intervals lie in the preceding disk.
+
+\subt{Rounding in the replay}
+The file \texttt{low.py} uses units $2^{-96}$. After extracting a power of two, sum $2\operatorname{atanh}(v)$ through degree 99 for $0\le v\le1/3$. The log tail including the power of two is below $10^{-45}$. For the step phase $e^{-i\log n/1000}$ the degree-15 Taylor tail is below $10^{-48}$. Each step factor has error below three units. Integer square root and rounding give initial coefficient errors below three units and derivative coefficient errors below 16 units. Each complex multiplication loses at most two further units. Iteration through 20\,000 steps gives phase error below $2\cdot10^5$ units. After summing, all component errors are below $10^{-12}$, within the recorded margins.
+
+\newpage
+\hd{12}{The repository's long history}
+\tit{A direct calculation for order one}
+Use the definitions in \href{\sbase/Targets.lean}{\texttt{Targets.lean}}. In this section $X$ is any sufficiently large real number, $A=X/\log^2 X$, $M=\lfloor A^{3/4}\rfloor$, $t\in I=[\log A,\log X]$, $Y=e^t$. Because the Green kernel is $e^{u/2}-e^{-u/2}$ for $u\ge0$, the literal long field is
+\[
+ \mathcal D_X(t)=
+ \sum_{\substack{m>M,\ k\ge1\\A<mk\le Y}}\mu(m)\log k
+      \left(\frac{\sqrt Y}{mk}-\frac1{\sqrt Y}\right).
+\]
+The space $\mathcal B$ of backgrounds consists of $\sqrt Y\,p(t)+Y^{-1/2}q(t)$ with both degrees at most two and arbitrary real coefficients allowed to depend on $X$. Set $L_1(X)=\inf_{B\in\mathcal B}\int_I|\mathcal D_X-B|$.
+
+Extending down to $mk=1$ changes the field by a background, since all $mk\le A$ remain below $Y$. By $\mu*\log=\Lambda$, modulo $\mathcal B$ we therefore get
+\[
+ \mathcal D_X(t)\equiv
+ \underbrace{\sum_{n\le Y}\Lambda(n)(\sqrt Y/n-Y^{-1/2})}_{\mathcal P(t)}
+ -Y^{-1/2}\sum_{m\le M}\mu(m)\,D(Y/m),\quad
+ D(v)=\sum_{k\le v}\log k\,(v/k-1).
+ \tag{8}
+\]
+
+\subt{The full term}
+For $v>0$ the inverse Mellin integral of $v^s/[s(s-1)]$ on $\Re s=2$ is $(v-1)_+$ by the residues at zero and one and continuity. Consequently
+\[
+ \mathcal P(t)=\frac{1}{2\pi i}\int_{(2)}
+     \frac{\mathcal L(s)Y^{s-1/2}}{s(s-1)}\,ds .
+\]
+Shift to $1/4$ as on page 8. The heights there make horizontal errors vanish, and the new line costs $O(Y^{-1/4})$. The double pole at one gives a background $\sqrt Y(t+c)$. Since $\rho(\rho-1)=-(1/4+\ga^2)$, the remaining terms give
+\[
+ \mathcal P(t)\equiv G(t)+O(Y^{-1/4}),\qquad
+ G(t)=\sum_{\rho=1/2+i\ga}\frac{\nu_\rho e^{i\ga t}}{1/4+\ga^2}. \tag{9}
+\]
+The series is real, bounded and uniformly absolutely convergent by the local count. This calculation fixes the sign and normalization of the limiting field.
+
+\newpage
+\hd{13}{The short factor and its boundary terms}
+\tit{Removing the prefix at the actual cutoff}
+For $v\ge2$ write $b_v=1/2-\{v\}$. Euler summation gives constants $C_1,C_2$ with
+\[
+ \begin{aligned}
+ \sum_{k\le v}\frac{\log k}{k}
+ &=\tfrac12\log^2v+C_1+b_v\frac{\log v}{v}
+     +O((1+\log v)/v^2),\\
+ \sum_{k\le v}\log k
+ &=v\log v-v+C_2+b_v\log v+O(1/v).
+ \end{aligned}
+\]
+Indeed the error after the displayed endpoint is a constant plus $O(|f'(v)|+\int_v^\infty|f''|)$, by the bounded periodic second Bernoulli polynomial. In $D(v)$ the two moving endpoints cancel exactly. Thus
+\[
+ D(v)=v\big(\tfrac12\log^2v-\log v+1+C_1\big)-C_2+r(v),
+\quad |r(v)|+|r'(v)|\ll(1+\log v)/v ,
+\]
+where the derivative estimate holds almost everywhere by the first sum. The remainder is locally absolutely continuous since the entering summand is zero.
+
+In (8) the displayed main terms give a background. Summing the remainder absolutely already costs $\ll M^2\log X/Y^{3/2}\le(A/Y)^{3/2}\log X$. Its integral in $t$ is $O(\log X)$. This proves \texttt{S5Abs 1} without needing any reciprocal-zeta estimate.
+
+\subt{A sharper uniform error}
+For (2) use $\sum_{m\le u}\mu(m)\ll_\epsilon u^{1/2+\epsilon}$. Here is a derivation after page 6. At large height $t$ center disks at $2+it$, and fix $0<\sigma<1/4$. Choose the logarithm of $\zeta$ agreeing with the Euler product there. It is analytic up to radius $3/2-\sigma/4$. Borel--Carath\'eodory and polynomial growth bound its modulus on radius $3/2-\sigma/2$ by $O_\sigma(\log |t|)$, and it is bounded on radius $1/2$. Three circles at radius $3/2-\sigma$ give $O_\sigma((\log|t|)^\theta)$ with $\theta<1$. Thus $1/\zeta$ is $\ll_{\sigma,\eta}(1+|t|)^\eta$ for $\Re s\ge1/2+\sigma$ and every $\eta>0$.
+
+At $x=\lfloor u\rfloor+1/2$ truncate Perron for $1/\zeta$ at height $x^2$ on $1+1/\log x$. The error is $O(x^{-1}\log x)$ by summing $(x/n)^{1+1/\log x}/(x^2|\log(x/n)|)$, using half-integer spacing near $x$. Shift to $1/2+\sigma$. The vertical costs $O(x^{1/2+\sigma+2\eta}\log x)$ and horizontals $O(x^{-1+2\eta})$. Taking $\sigma,\eta$ small proves the claim.
+
+\newpage
+\hd{14}{Computing the quotient}
+\tit{The limiting mean is strictly positive}
+Apply partial summation to $r(Y/m)$ in (8). Its derivative with respect to the real variable $m$ is $O(\log X/m)$ almost everywhere, and the value is $O(\log X)$. Thus uniformly on $I$ the short remainder is
+\[
+ \ll_\epsilon Y^{-1/2}M^{1/2+\epsilon}\log X=o(1)
+\]
+for fixed $0<\epsilon<1/6$, since $M\le A^{3/4}$ and $Y\ge A$. Combining with (9) gives $\mathcal D_X\equiv G+o(1)$ in uniform norm modulo the backgrounds.
+
+\subt{What fitting the backgrounds can remove}
+Let $l=|I|=2\log\log X$ and translate $I$ to $[0,l]$. Every admissible background on this interval is
+\[
+ B(u)=e^{-u/2}P(u)+e^{-(l-u)/2}Q(l-u)
+\]
+for arbitrary polynomials of degree at most two. The sum of the coefficient norms is at most $C\|B\|_1$ uniformly for large $l$. Indeed on the first unit interval the first term controls the coefficients of $P$ by equivalence of norms on a fixed finite-dimensional space. The other term costs $O(l^2 e^{-l/2})$ times the coefficients of $Q$. Use the last unit interval for the reverse estimate and absorb the two errors.
+
+Choose a fixed $R$ large enough. Integration of the two exponential tails now gives $\int_R^{l-R}|B|\le\|B\|_1/3$. For the translate of $G$, the gain in absolute error on the two end intervals is at most $4R\|G\|_\infty$ minus the mass of $B$ there. On the interior it is at most the interior mass of $B$. Therefore
+\[
+ \int_I |G|-4R\|G\|_\infty\le
+ \inf_{B\in\mathcal B}\int_I|G-B|\le\int_I|G|.
+\]
+A uniform $o(1)$ perturbation changes the infimum by $o(l)$.
+
+\panel{Define $c_\star=\lim_{l\to\infty}l^{-1}\int_z^{z+l}|G(t)|\,dt$. The limit exists uniformly in $z$. Approximate $G$ uniformly by finite exponential sums, then approximate absolute value on the real bounded range by polynomials. Every nonconstant frequency averages to zero uniformly in $z$. Multiplication by $e^{-i\ga_1t}$ before averaging $G$ shows that $c_\star\ge1/(1/4+\ga_1^2)>0$. This proves (2).}
+
+For every $\epsilon>0$, all sufficiently large real $X$ are admissible and satisfy $L_1(X)\le X^\epsilon$. Also $\log(1+L_1(X))/\log X\to0$. This gives both \texttt{S5Abs 1} and \texttt{S5Contract 1 0}, hence both existential supplier propositions in \texttt{Targets.lean}.
+
+\newpage
+\hd{15}{The arithmetic replay}
+\tit{Evaluating the actual last entries}
+The table gives signed values divided by $\sqrt H$. The replay encloses all 16 entries across these four horizons with widths below $10^{-60}$, before rounding to the digits shown. At these sizes $J_N$ still includes the whole list. The endpoint comparison on page 10 is asymptotic.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$&$K$& Active indices & $S_{N,0}/\sqrt H$&$S_{N,K-1}/\sqrt H$&$S_{N,K}/\sqrt H$\\
+\midrule
+4 & 2 & 8 & $0.0571703112$ & $0.0498659296$ & $0.0447993736$\\
+6 & 3 & 53 & $-0.0004710486$ & $-0.0005163886$ & $-0.0004614697$\\
+8 & 3 & 83 & $0.0004708706$ & $0.0000018169$ & $0.0000072407$\\
+10 & 4 & 115 & $-0.0018713790$ & $-0.0001067121$ & $-0.0001149644$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Taking the average before adding the signed terms}
+For the dilation $d$ and the $i$th knot of the density of $U_N$, write $v=\log(H/(dn))-i/\sqrt N$, $u=\log(16N/d)$. Changing variables to $w=\log(H/(dn))-U_N$ gives the contribution to $\ww_j(n/H)$
+\[
+ \frac{(-1)^{d-1+i}\binom Ni N^{N/2}}{(N-1)!\,h^j}
+  \int_0^{\min(u,v)}\eta_N(e^{-w})\,w^j(v-w)^{N-1}dw ,
+\]
+interpreted as zero when $\min(u,v)\le0$. Sum over $0\le i\le N$ and $1\le d\le16N$. Before multiplying by the signed factor the integral increases with $v$. Thus outward bounds at the argument endpoints suffice even across knots.
+
+Expand $N!\eta_N(e^{-w})=\sum_{l=0}^N(-1)^l\binom Nl(2N-l-2Ne^{-w})_+^N$. Its pieces are polynomials in $e^{-w}$. For $k>0$ the primitive of $e^{-kw}w^r/r!$ has the form $e^{-kw}P(w)$. In the divided-power basis $P'-kP=w^r/r!$ is triangular Toeplitz. For $r=15$ and $1\le k\le12$ the Encabulator recovered the coefficients $-k^{i-r-1}$ at $w^i/i!$ for $0\le i\le r$. The lower degrees follow since differentiation commutes with $P\mapsto P'-kP$. Integrate the constant exponential term separately and enforce continuity at each knot.
+
+The sums use directed integer arithmetic with 288 fractional bits. The zeroth intervals at $N=6,8,10$ intersect the independent earlier enclosures. The other moments use the log powers shown here, including the $d$ inside the logarithm.
+
+\newpage
+\hd{16}{Sources and proof status}
+\tit{What the comparison depends on}
+\textbf{\Tm}\quad OpenAI, \href{\tensorurl}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}, 11 December 2026. Definition 3.2 and equation (3.4) specify the input on page 3. Theorem 4.2, Lemma 4.3 and Theorems 5.5--5.6 are the imported results. See also Sections 12.2--12.3 and 14 for the application of prime excess and the construction. Pages 4--6 here adapt the strategy of Sections 3.3--3.4 to the rational field, with compact smoothing using $\ww_K$, separated cuts and a finite arrangement of all possible interval endpoints.
+
+\textbf{\Ac}\quad OpenAI, \href{\achurl}{\emph{Adelic comparison for tensors and Hodge filtrations}}, 11 December 2026. Theorem A.1(1)--(3) is used by \Tm, Theorem 4.2. Both linked documents are local copies from the Round 8 specification. Their full proofs are external to this note.
+
+\subt{Project definitions and proof direction}
+The \href{\zbase/Zeta23/Step4Compression/Common/Definitions.lean}{Green kernel} and \href{\sbase/Targets.lean}{S5 target} are read at revision \texttt{cabedaba3501}. The proof of (2) uses the explicit history in (8) and the permitted six-dimensional space. It does not appeal to \href{\sbase/LongRateComplete.lean}{the repository's exact-rate implication}. Both (1) and (2) follow from the same analytic conclusion on page 6. In particular there is no use of S5 to discharge a hypothesis of the tensor comparison.
+
+\subt{What the programs establish}
+The replay runs 37 queries on the 219-node \href{\zbase/research/RHRC/integration/opica_round6/CONSTRAINT_GRAPH.json}{OPICA catalogue}, including the original signs, joint upper bounds, fixed versus averaged origins and proof status. A separate local graph records the tensor inputs, the shared choice of intervals and the two conclusions. It checks dependency order and rejects missing inputs and cycles. The historical catalogue is unchanged.
+
+The \href{\ebase/strategy/engine.py}{Encabulator strategy engine} and \href{\ebase/enc/proof_graph.py}{proof graph} check 12 systems and 33 rational inequalities. A separate exact test checks (8)'s arithmetic split for 68 integer choices of the lower boundary by comparing coefficients of every $\log p$. The replay includes 55 negative controls.
+
+\panel{\textbf{Scope.} This supplies a paper proof relative to the named tensor theorems. The published \href{https://math.mit.edu/~drew/erh/index.html}{independent checks of the external Lean development} concern its endpoint statements. This note and the finite replay do not certify a Lean build. The separate Lean implementation uses the source theorem scales and its own verification procedure. See the accompanying README for the distinction.}
+\end{document}

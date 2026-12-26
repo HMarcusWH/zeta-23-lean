@@ -1,0 +1,388 @@
+{
+  "OAI.Analysis.AffineBernstein.SphereIsometry": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.LinearAlgebra.SpectralBooks.WidthSphere": [
+    [
+      "import OAI.Analysis.AffineBernstein.SphereIsometry\n",
+      "import Mathlib.Analysis.Normed.Module.Normalize\nimport OAI.Analysis.AffineBernstein.SphereIsometry\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Brownian.GaussianField": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Cascade.PoissonLaplace": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.ProductMeasure\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Cascade.StableCascade": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.MeasureTheory.Category.MeasCat\nimport Mathlib.MeasureTheory.Integral.Gamma\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Cascade.StablePoissonTotalLogMemLpTwo": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Cascade.WeightedTotalBiasedLaw": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Control.ControlDrift": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Interpolation.FiniteOverlap": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Interpolation.TiltReplicaCoordinate": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Model": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Pressure.FiniteTerminal": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Topology.ContinuousMap.BoundedCompactlySupported\nimport Mathlib.Geometry.Manifold.SmoothApprox\nimport Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Pressure.TerminalVariational": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Independence.BoundedContinuousFunction\nimport Mathlib.MeasureTheory.Order.Group.Lattice\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Sphere.GaussianPolar": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Sphere.SphereBridge": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Sphere.SphereHeat": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Sphere.SphereIsometryMap": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.BcfEvalRingHom": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.BoundedC1": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.CovarianceMatrix": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.MeasureTheory.Measure.LevyConvergence\nimport Mathlib.MeasureTheory.Measure.Prokhorov\nimport Mathlib.MeasureTheory.Measure.LevyProkhorovMetric\nimport Mathlib.MeasureTheory.Measure.Portmanteau\nimport Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd\nimport Mathlib.MeasureTheory.Function.Floor\nimport Mathlib.MeasureTheory.Constructions.UnitInterval\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.EntropicHeat": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.EntropicParameter": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.FocusedShapeProbability": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.GaussianAverage": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.HeatLogBCF": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.HeatTilt": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.IntegrableProdConditionalSquare": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.MarkedTotalBiasedLaw": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.NormSquareBand": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.PiMarkLaw": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.ProductMarkLaw": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.StableLaplaceConstant": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.StableLogIntensity": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.StableMassKernel": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Kernel.WithDensity\nimport Mathlib.Probability.Kernel.Composition.WithDensity\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "OAI.Probability.Perceptron.Variational.Trial": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.MeasureTheory.Constructions.UnitInterval\nimport Mathlib.Probability.Distributions.Gaussian.Multivariate\nimport Mathlib.Probability.Distributions.Gaussian.Fernique\nimport Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence\nimport Mathlib.Probability.Moments.SubGaussian\nimport Mathlib.Probability.BrownianMotion.Basic\nimport Mathlib.Probability.Distributions.Poisson.Basic\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Deriv\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Calculus.ParametricIntegral\nimport Mathlib.Tactic\n"
+    ]
+  ],
+  "Zeta23.Analytic.RectangleLogDeriv": [
+    [
+      "          rw [hF, logDeriv_mul (f := fun s : ℂ => (s - q) ^ m q) (g := f) s\n",
+      "          erw [hF, logDeriv_mul (f := fun s : ℂ => (s - q) ^ m q) (g := f) s\n"
+    ],
+    [
+      "          rw [e1, logDeriv_mul (f := fun s : ℂ => (s - q) ^ analyticOrderNatAt f q) (g := h) s\n",
+      "          erw [e1, logDeriv_mul (f := fun s : ℂ => (s - q) ^ analyticOrderNatAt f q) (g := h) s\n"
+    ]
+  ],
+  "Zeta23.CCM.DictionaryArchDiagonal": [
+    [
+      "      logDeriv_mul q hG2q hp hdComp2q hdp,\n",
+      "      logDeriv_fun_mul q hG2q hp hdComp2q hdp,\n"
+    ],
+    [
+      "    rw [logDeriv_mul q hGq hG3q hdGq hdComp3q,\n",
+      "    rw [logDeriv_fun_mul q hGq hG3q hdGq hdComp3q,\n"
+    ],
+    [
+      "    rw [logDeriv_div q (by exact_mod_cast Real.pi_ne_zero) hsin\n",
+      "    rw [logDeriv_fun_div q (by exact_mod_cast Real.pi_ne_zero) hsin\n"
+    ],
+    [
+      "    rw [logDeriv_mul q hGq hG1q hdGq hdComp,\n",
+      "    rw [logDeriv_fun_mul q hGq hG1q hdGq hdComp,\n"
+    ]
+  ],
+  "Zeta23.CCM.NativeDampedCompletionResidual": [
+    [
+      "  rw [map_sub, (nativeCompletionAdjointKernel epsilon hepsilon).orthogonalProjectionOnto_eq_zero_iff.mpr hz,\n    sub_zero]\n",
+      "  rw [map_sub, (nativeCompletionAdjointKernel epsilon hepsilon).orthogonalProjectionOnto_eq_zero_iff.mpr hz]\n  exact sub_zero ((nativeCompletionAdjointKernel epsilon hepsilon).orthogonalProjectionOnto e)\n"
+    ]
+  ],
+  "Zeta23.CCM.UniversalSincSourceCharacteristic": [
+    [
+      "    Measure.isProbabilityMeasure_map measurable_neg.aemeasurable\n",
+      "    (Measure.isProbabilityMeasure_map_iff measurable_neg.aemeasurable).mpr inferInstance\n"
+    ]
+  ],
+  "Zeta23.CCM.UniversalSincSourceLaw": [
+    [
+      "  Measure.isProbabilityMeasure_map (measurable_sourceSampleSum hs).aemeasurable\n",
+      "  (Measure.isProbabilityMeasure_map_iff (measurable_sourceSampleSum hs).aemeasurable).mpr inferInstance\n"
+    ]
+  ],
+  "Zeta23.CCM.UniversalSincSourceTail": [
+    [
+      "    Measure.isProbabilityMeasure_map (measurable_sourceSamplePartialSum s N).aemeasurable\n",
+      "    (Measure.isProbabilityMeasure_map_iff (measurable_sourceSamplePartialSum s N).aemeasurable).mpr inferInstance\n"
+    ],
+    [
+      "  Measure.isProbabilityMeasure_map (measurable_sourceSampleTail hs N).aemeasurable\n",
+      "  (Measure.isProbabilityMeasure_map_iff (measurable_sourceSampleTail hs N).aemeasurable).mpr inferInstance\n"
+    ]
+  ],
+  "Zeta23.FromPNTPlus.StrongPNTPrefix": [
+    [
+      "      apply Finset.prod_le_prod\n",
+      "      apply Finset.prod_le_prod₀\n"
+    ],
+    [
+      "  apply Finset.prod_le_prod\n",
+      "  apply Finset.prod_le_prod₀\n"
+    ]
+  ],
+  "Zeta23.OPICAFollowup.AuxiliaryCompletions": [
+    [
+      "    _ ≤ ∏ _j∈Finset.range (k+2), (2*(1+‖p+1/2‖)*(k+1)) := by\n      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)\n",
+      "    _ ≤ ∏ _j∈Finset.range (k+2), (2*(1+‖p+1/2‖)*(k+1)) := by\n      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)\n"
+    ],
+    [
+      "      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)\n",
+      "      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)\n"
+    ]
+  ],
+  "Zeta23.OPICAFollowup.NativeSourceTransforms": [
+    [
+      "      rw [he,logDeriv_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n",
+      "      rw [he,logDeriv_fun_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n"
+    ]
+  ],
+  "Zeta23.OPICAFollowup.UniformSourceBounds": [
+    [
+      "        rw [eLpNorm_exponent_top]\n",
+      "        rw [eLpNorm_exponent_top (sourceFamily_jet_integrable d k).aestronglyMeasurable]\n"
+    ],
+    [
+      "    · rw [eLpNorm_exponent_top]\n",
+      "    · rw [eLpNorm_exponent_top (sourceFamily_jet_integrable d k).aestronglyMeasurable]\n"
+    ]
+  ],
+  "Zeta23.OPICATerminal.Analytic.CharFamily": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.RvM.GammaSide": [
+    [
+      "  rw [e, logDeriv_mul (f := fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) (g := fun s : ℂ => Complex.Gamma (s / 2)) s hf hg hdf hdg]\n",
+      "  erw [e, logDeriv_mul (f := fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) (g := fun s : ℂ => Complex.Gamma (s / 2)) s hf hg hdf hdg]\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Common.Definitions": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Common.RateLemmas": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Native.ParityInterpolation.FinitePopulation": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Native.S5.GreenJets": [
+    [
+      "import Zeta23.Step4Compression.Native.S5.GreenPolynomial\n",
+      "import Mathlib.Analysis.Calculus.ContDiff.Polynomial\nimport Zeta23.Step4Compression.Native.S5.GreenPolynomial\n"
+    ]
+  ],
+  "Zeta23.WeilEF.GammaRBracket": [
+    [
+      "  rw [hfun, logDeriv_mul s hpow_ne (by exact hGne) hdiff_pow hdiff_G,\n",
+      "  erw [hfun, logDeriv_mul s hpow_ne (by exact hGne) hdiff_pow hdiff_G,\n"
+    ]
+  ],
+  "Zeta23.WeilEF.Landau": [
+    [
+      "      refine Finset.prod_le_one (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n",
+      "      refine Finset.prod_le_one₀ (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n"
+    ],
+    [
+      "      refine Finset.prod_le_prod (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n",
+      "      refine Finset.prod_le_prod₀ (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n"
+    ],
+    [
+      "  rw [logDeriv_prod (f := fun ρ w => (w - ρ) ^ m ρ)\n",
+      "  rw [logDeriv_fun_prod (f := fun ρ w => (w - ρ) ^ m ρ)\n"
+    ],
+    [
+      "(Mathlib's `logDeriv_prod` + `logDeriv_fun_pow`). -/\n",
+      "(Mathlib's `logDeriv_fun_prod` + `logDeriv_fun_pow`). -/\n"
+    ]
+  ],
+  "Zeta23.XiPrime.ExplicitFormula.ZeroFree": [
+    [
+      "      rw [e1, logDeriv_mul (f := fun s : ℂ => (s - ρ) ^ analyticOrderNatAt f ρ) (g := h) s\n",
+      "      rw [e1, logDeriv_fun_mul (f := fun s : ℂ => (s - ρ) ^ analyticOrderNatAt f ρ) (g := h) s\n"
+    ]
+  ]
+}

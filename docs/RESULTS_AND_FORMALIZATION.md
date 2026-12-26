@@ -1,5 +1,18 @@
 # Results, manuscripts and formalization
 
+## Order-one S5
+
+The [26 December note](../research/S5Transfer/S5-Transfer.pdf) and the [Lean build](../research/S5Transfer/README.md) share the order-one targets. The formal comparison uses the upstream Lean scale conventions. The printed theta bands have a separate reconstruction programme.
+
+| Declaration | What Lean checks |
+| --- | --- |
+| [`tensor_rh`](../research/S5Transfer/S5Transfer/Tensor.lean) | Four local tensor inputs imply Mathlib’s `RiemannHypothesis`. |
+| [`order_one_bound`](../research/S5Transfer/S5Transfer/Closed.lean) | Fixed nonnegative $K,C$ work for every admissible $X$. The upper bound is $(K+C(1+\log X))(\log X-\log(\mathrm{firstScale}(X)))$. |
+| [`absolute` and `contraction`](../research/S5Transfer/S5Transfer/Closed.lean) | The exact [native predicates](../Zeta23/Step4Compression/Native/S5/Targets.lean) hold at order one, with contraction factor zero. Both existential suppliers follow. |
+| [`final_moments_of_expansion`](../research/S5Transfer/S5Transfer/Check.lean) | Equation (10) follows given [`Expansion`](../research/S5Transfer/S5Transfer/Moments.lean). Equation (6) must save a fixed positive exponent uniformly over the final block. |
+
+The [consumer](../research/S5Transfer/S5Transfer/Check.lean) expands the cofinal quantifiers. Its [axiom report](../research/S5Transfer/verification/Check.txt) and [module records](../research/S5Transfer/verification/result.json) belong to the isolated Lean 4.34.1 build.
+
 ## Referee edition and corrected research papers
 
 The [latest-edition catalog](../papers/README.md#latest-editions) links the 17 foundational tools and Papers I–XXXV. The [December release index](../papers/2026-12-04/README.md) records the corrections to the 40 reissued manuscripts. Each A01–A43 entry below opens the current manuscript first. For the 40 reissued manuscripts, a separate link alongside the theorem and page locators identifies the November copy used for the source mapping.

@@ -4,6 +4,8 @@
 
 | Area | Entry point |
 | --- | --- |
+| Order-one S5, 26 December | [Comparison](../research/S5Transfer/S5Transfer/Tensor.lean) → [native bounds](../research/S5Transfer/S5Transfer/OrderOne.lean) → [suppliers](../research/S5Transfer/S5Transfer/Closed.lean). [Build instructions](REPRODUCIBILITY.md#offline-s5-build) and [verification records](../research/S5Transfer/verification/result.json). |
+| Final moments and finite replay | [Moment definitions](../research/S5Transfer/S5Transfer/Moments.lean), [summability link](../research/S5Transfer/S5Transfer/MomentLink.lean), [typed checks](../research/S5Transfer/S5Transfer/Check.lean) and [OPICA replay](../research/S5Transfer/replay/verify.py). |
 | Referee edition, 4 December 2026 | [Journal, companion, supplement and overview](../papers/2026-12-04/master/README.md), [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) |
 | Research manuscripts | [Latest editions of all 52 manuscripts](../papers/README.md#latest-editions), [4 December corrections](../papers/2026-12-04/RELEASE_PROOFREAD.md), [dated archives](../papers/README.md#dated-manuscript-releases) |
 | Checked terminal proofs | [Current state](CURRENT_STATE.md), [compact/Perron receipt](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728), [native spectral and displacement receipts](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |

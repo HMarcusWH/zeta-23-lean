@@ -1,5 +1,7 @@
 # RHKG: repository knowledge graph
 
+The 26 December [S5 transfer](../../S5Transfer/README.md) has its own import graph and compiler stage. The repository inventory classifies those sources separately from the root Lean modules. To inspect the proof, follow its [locked source inventory](../../S5Transfer/sources.json) and [axiom reports](../../S5Transfer/verification/Check.txt). The [finite replay](../../S5Transfer/replay/verify.py) reads the existing Round 6 constraint graph.
+
 The [current verification guide](../../../docs/CURRENT_STATE.md) identifies the
 proof and paper revisions. At the [merge of the 4 December edition](https://github.com/HMarcusWH/zeta-23-lean/tree/1da0bcb38aad454cb84682053bccc2118dcfe065),
 the committed [file inventory](generated/repository_files.jsonl) covered 7,297

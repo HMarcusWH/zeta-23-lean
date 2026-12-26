@@ -1,5 +1,7 @@
 # Documentation authority and navigation
 
+For the 26 December S5 result, use the [theorem map](../../docs/RESULTS_AND_FORMALIZATION.md#order-one-s5), the [local source lock](../S5Transfer/sources.json) and the [compiler record](../S5Transfer/verification/result.json). The [S5 source policy](integration/documentation_combined/s5_transfer_scope.py) checks the publication boundary. It has no authority to change mathematical admission. The [finite replay](../S5Transfer/verification/finite.txt) and the original Round 8 receipts retain separate scopes.
+
 Use the [README](../../README.md) and [consolidated current state](../../docs/CURRENT_STATE.md)
 for repository-wide routing. Read the [agent guide](../../docs/AGENT_GUIDE.md)
 before edits and the [repository map](../../docs/REPOSITORY_MAP.md) for graphs.

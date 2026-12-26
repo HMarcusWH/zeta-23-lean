@@ -1,5 +1,13 @@
 # Formal audit history and evidence
 
+## 26 December 2026 · S5 transfer
+
+The [archived run](research/S5Transfer/verification/result.json) binds 1,397 Lean modules to source `9b8e3bf5`. The [consumer](research/S5Transfer/S5Transfer/Check.lean) checks both order-one targets and the two existential supplier statements. Only `propext`, `Classical.choice` and `Quot.sound` occur in its [axiom reports](research/S5Transfer/verification/Check.txt).
+
+Read the types alongside the reports. `final_moments_of_expansion` has the same axiom list and still takes an analytic hypothesis. The [reproduction guide](docs/REPRODUCIBILITY.md#offline-s5-build) separates inspection of archived logs, finite checks and a new compiler run. The December 1 alternate-checker receipts apply to their original endpoints.
+
+## Referee edition
+
 The [4 December correspondence report](papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md)
 traces the journal's spectral and displacement deductions to their Lean declarations.
 [Run 46622703003](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003)
