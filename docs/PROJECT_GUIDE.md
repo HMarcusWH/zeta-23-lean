@@ -1,4 +1,17 @@
-# The research programme: from a hypothetical zero to an independent contradiction
+# How the RH arguments fit together
+
+## Two window estimates and two ways to finish
+
+Four of the [six checked endpoints](../PROOFS.md#six-checked-endpoints) answer the same question. Given a bound on complete prime-power windows, how can one exclude a zero away from the critical line? Two proofs use a spectral contradiction and two compare energy growth with the distance of zeros from the line.
+
+| How the window bound is proved | Spectral conclusion | Displacement conclusion |
+| --- | --- | --- |
+| [Compact arithmetic followed by Perron transfer](../Zeta23/RHReference/CompactWindowSource.lean) | [Compact-window spectral](../Zeta23/RHReference/CompactWindowAdapter.lean) | [Compact-window displacement](../Zeta23/RHReference/CompactDisplacementAdapter.lean) |
+| [Native transfer from weighted energy](../Zeta23/RHReference/NativeDirect/WindowSupply.lean) | [Route II](../Zeta23/RHReference/NativeDirectWindowAdapter.lean) | [Route III](../Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) |
+
+Read across a row to hold the arithmetic estimate fixed. The [spectral deduction](../Zeta23/RHReference/CofinalEnergyClosure.lean) uses the estimate to control the even and odd detectors together. The [displacement deduction](../Zeta23/RHReference/DirectDisplacementClosure.lean) compares the resulting upper bound with the growth forced by any positive displacement. Read down a column to see how two constructions meet the same [window contract](../Zeta23/RHReference/DirectWindowContract.lean).
+
+The two remaining endpoints have different structures. [Route I](../Zeta23/RHReference/CompactEnergyAdapter.lean) chooses a fixed strip from the parity comparison and uses Perron transfer at that threshold. It shares the [Alpöge–Claude arithmetic port](../Zeta23Arithmetic/PORT_NOTICE.md) with the four entries in the table. The [tensor argument](../research/S5Transfer/S5Transfer/Tensor.lean) uses OpenAI’s comparison machinery and reaches the critical line by another argument. See the [verification index](../verification/README.md) for the precise revisions.
 
 ## How the local tensor argument reaches S5
 
@@ -8,7 +21,7 @@ Specializing to the rational field gives RH. The [native rate theorem](../Zeta23
 
 ## Historical programme
 
-At the 21 November checkpoint the programme’s independent Step 4 estimates remained open. The [current state](CURRENT_STATE.md) records the later checks of the compact/Perron route and both native endpoints. The [4 December referee edition](../papers/2026-12-04/master/README.md) presents the spectral and displacement deductions. Manual admission and independent mathematical review remain open.
+At the 21 November checkpoint the programme’s independent Step 4 estimates remained open. The [current state](CURRENT_STATE.md) records the later checks of all six endpoints. The [4 December referee edition](../papers/2026-12-04/master/README.md) presents the spectral and displacement deductions. Manual admission and independent mathematical review remain open.
 
 This guide follows the mathematical source preserved in the
 [21 November 2026 historical snapshot](CURRENT_STATE.md#frozen-research-orientation--21-november-2026), including the later arithmetic

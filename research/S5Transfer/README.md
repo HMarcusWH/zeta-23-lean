@@ -1,18 +1,22 @@
 # Order-one S5 in one checkout
 
+Lean checked [`Zeta23.S5Transfer.tensor_rh : RiemannHypothesis`](S5Transfer/Tensor.lean) and then used it to prove the [order-one S5 bounds](S5Transfer/Closed.lean). This is the tensor route in the [six checked endpoints](../../PROOFS.md#six-checked-endpoints). The other five endpoints use compact arithmetic and have separate Lean and Nanoda checks. The local tensor record covers Lean 4.34.1. See the [verification index](../../verification/README.md#six-checked-endpoints) for the corresponding revisions.
+
+To reproduce the RH theorem alone, use the [tensor build](#tensor-rh-only). To include the native suppliers and the conditional final-moment theorem, use the [full S5 build](#full-s5-build). For [other research variants](../../PROOFS.md#research-variants), follow their own evidence records.
+
 This directory contains a standalone Lean build, a [research note](S5-Transfer.pdf) with [source](S5-Transfer.tex), and a finite [Encabulator and OPICA replay](replay/verify.py). All project-specific proof and replay sources live in Zeta23. The commands below run offline. They use no Git, Lake, package installation, submodules or external checkouts of the tensor and Encabulator projects.
 
 This directory implements the reproduction option in [Round 8, §8](../round8-native-20261214/specification/BUILD.md). It keeps the original Zeta23 toolchain, sources, receipts and claim registry intact. The proof uses OpenAI's tensor arithmetic. The independence claim is limited to avoiding the inherited Alpöge–Claude arithmetic route. No new proof of RH by deducing it from S5 is claimed.
 
 ## Verified scope on 26 December 2026
 
-Lean 4.34.1 checked **both order-one native S5 targets without hypotheses** at source commit `9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788`. All 1,397 project modules compiled in the incremental source build. The final consumer reports only `propext`, `Classical.choice` and `Quot.sound`. The separate final-moment result has an explicit analytic premise. This run does not change manual admission for the historical release.
+Lean 4.34.1 checked **the tensor RH theorem and both native order-one S5 targets without hypotheses** at [source commit `9b8e3bf5`](https://github.com/HMarcusWH/zeta-23-lean/tree/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer). All 1,397 project modules compiled in the incremental source build. The final consumer reports only `propext`, `Classical.choice` and `Quot.sound`. The separate final-moment result has an explicit analytic premise. This run does not change manual admission for the historical release.
 
 The [verification results](verification/result.json) give the source tree, toolchain, command templates, lock digest and axiom lists. [Module records](verification/modules.json.gz) include the staged source digest, exit code, diagnostics and artifact digests for every compiled module. The records describe the successful compilations after compatibility fixes. The project object files are excluded from the repository.
 
 After that build, all seven transfer modules were recompiled in a new directory using only the already compiled Zeta23 and tensor dependencies and the standard runtime. Their Lean object files and compiler logs were byte-identical to the first successful build. See the [final consumer output](verification/Check.txt) and [finite check output](verification/finite.txt).
 
-Run the following command from the repository root to check the archived records against the locked sources. A fresh Lean build is described below.
+The [archive commit](https://github.com/HMarcusWH/zeta-23-lean/tree/b22fb725c4956d3a2bf23e2f3bd744fbfbc0ff0f/research/S5Transfer/verification) added the records after the proof build. Run this command from the root of a revision containing those records, such as the current checkout. It compares the saved reports with the locked sources without running Lean.
 
 ```sh
 python3 -I -B research/S5Transfer/verify_receipt.py
@@ -49,13 +53,29 @@ The replay checks the stored certificates. The reconstruction command starts in 
 
 For compilation, supply a local Linux Lean 4.34.1 distribution at `LEAN_HOME` and prebuilt Mathlib at `MATHLIB_HOME`. These standard tools and libraries are prerequisites. The compiler must be the actual binary in `bin/lean`. Mathlib must have its manifest, sources, `.lake/build/lib/lean/Mathlib.olean` and built dependencies under `.lake/packages` or alongside Mathlib in a Lake packages directory. The precise commits are in [sources.json](sources.json). The root Zeta23 toolchain is a different version.
 
+### Tensor RH only
+
+Use a new output path. The builder checks the full source inventory before selecting the imports needed for `tensor_rh`.
+
+```sh
+python3 -I -B research/S5Transfer/build.py tensor \
+  --lean-home "$LEAN_HOME" --mathlib "$MATHLIB_HOME" \
+  --out /tmp/zeta23-tensor-rh --jobs 3
+```
+
+Expect `success.json` to record task `tensor`, root `S5Transfer.Tensor` and count `1016`. The 1,015 upstream modules and the local comparison suffice for this stage. Inspect `logs/S5Transfer.Tensor.log` for the three axiom reports, including the one for `tensor_rh`.
+
+### Full S5 build
+
+This command compiles all 1,397 modules in a separate directory. It does not depend on a previous run of the smaller target.
+
 ```sh
 python3 -I -B research/S5Transfer/build.py full \
   --lean-home "$LEAN_HOME" --mathlib "$MATHLIB_HOME" \
   --out /tmp/zeta23-s5-full --jobs 3
 ```
 
-Always choose a new output directory. Set `--jobs 1` for machines with limited memory. Replace `full` with `moments`, `native`, `tensor` or `suppliers` to check a smaller root. The full command also includes [CheckMoments.lean](S5Transfer/CheckMoments.lean). Each mode verifies only its own scope.
+Check `success.json` for task `full`, root `S5Transfer.Check` and count `1397`. Inspect `logs/S5Transfer.Check.log` for the eight axiom reports. Always choose a new output directory. Set `--jobs 1` for machines with limited memory. Replace `full` with `moments`, `native`, `tensor` or `suppliers` to check a smaller root. The full command also includes [CheckMoments.lean](S5Transfer/CheckMoments.lean). Each mode verifies only its own scope.
 
 The builder stages the locked sources and applies the exact compatibility edits listed in [port.json](port.json) only in the output directory. In the tensor subtree it checks that only Mathlib import lines change. The historical Zeta23 edits include renamed lemmas, explicit measurability witnesses and type annotations. Its search path starts with an empty project object directory. It records compiler invocations, source, object and log digests, exit codes and root axiom lists in `modules.jsonl`. A successful build writes `success.json`. Check the task name and lock digest before using a receipt. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The source inventory, the compiler run and the project's historical admission process are separate checks.
 

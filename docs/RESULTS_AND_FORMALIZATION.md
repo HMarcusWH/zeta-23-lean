@@ -1,12 +1,23 @@
 # Results, manuscripts and formalization
 
+## What the proof records cover
+
+The [proof catalog](../PROOFS.md#six-checked-endpoints) identifies the six checked RH declarations, their shared arithmetic and their exact verification records. This guide connects mathematical statements in the papers with their formal counterparts.
+
+| To trace a result | Start with | Follow through to |
+| --- | --- | --- |
+| The strict Perron argument and the two compact-window conclusions | [Paper XXXIII and related sources](#november-29-terminal-and-generalized-paper-crosswalk) | [Route I](REPRODUCIBILITY.md#route-i) and [compact-window checks](REPRODUCIBILITY.md#compact-window-fallbacks) |
+| The native spectral and displacement deductions | [Referee edition](#referee-edition-and-corrected-research-papers) | [Routes II and III](REPRODUCIBILITY.md#routes-ii-and-iii) |
+| The tensor proof and the order-one consequences | [Tensor comparison](../research/S5Transfer/S5Transfer/Tensor.lean) | [Order-one S5](#order-one-s5) and [proof dependencies](../research/S5Transfer/verification/Check.txt) |
+| A declaration outside the six | [Research variants](../PROOFS.md#research-variants) | [How to read the evidence](#how-to-read-the-evidence) |
+
 ## Order-one S5
 
 The [26 December note](../research/S5Transfer/S5-Transfer.pdf) and the [Lean build](../research/S5Transfer/README.md) share the order-one targets. The formal comparison uses the upstream Lean scale conventions. The printed theta bands have a separate reconstruction programme.
 
 | Declaration | What Lean checks |
 | --- | --- |
-| [`tensor_rh`](../research/S5Transfer/S5Transfer/Tensor.lean) | Four local tensor inputs imply Mathlib’s `RiemannHypothesis`. |
+| [`tensor_rh`](../research/S5Transfer/S5Transfer/Tensor.lean) | The proof combines four theorems in the local OpenAI source tree and specializes the critical-line statement to Mathlib’s `RiemannHypothesis`. It takes no hypotheses. |
 | [`order_one_bound`](../research/S5Transfer/S5Transfer/Closed.lean) | Fixed nonnegative $K,C$ work for every admissible $X$. The upper bound is $(K+C(1+\log X))(\log X-\log(\mathrm{firstScale}(X)))$. |
 | [`absolute` and `contraction`](../research/S5Transfer/S5Transfer/Closed.lean) | The exact [native predicates](../Zeta23/Step4Compression/Native/S5/Targets.lean) hold at order one, with contraction factor zero. Both existential suppliers follow. |
 | [`final_moments_of_expansion`](../research/S5Transfer/S5Transfer/Check.lean) | Equation (10) follows given [`Expansion`](../research/S5Transfer/S5Transfer/Moments.lean). Equation (6) must save a fixed positive exponent uniformly over the final block. |

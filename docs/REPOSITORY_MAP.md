@@ -1,5 +1,16 @@
 # Repository map and graph reading guide
 
+## Find a proof
+
+Start in [PROOFS.md](../PROOFS.md) to look up a theorem by name. The catalog separates six checked endpoints from the other 23 named RH declarations. Each of the six has a source pin in the [verification index](../verification/README.md) and a [reproduction procedure](REPRODUCIBILITY.md#six-checked-endpoints).
+
+| Source | Role |
+| --- | --- |
+| [Zeta23.lean](../Zeta23.lean) | The default build imports the inherited zero-proportion theorems. Use the route-specific builds for the six endpoints. |
+| [RHReference](../Zeta23/RHReference) | Contains the five checked adapters using the Alpöge–Claude arithmetic lineage, plus separate research adapters. |
+| [S5Transfer](../research/S5Transfer/S5Transfer) | `Tensor.lean` proves RH using the [OpenAI sources](../research/S5Transfer/OAI). `Closed.lean` uses that result to obtain the S5 bounds. |
+| [Native terminal](../Zeta23/OPICANativeTerminal), [Step 4](../Zeta23/Step4Compression) and [arithmetic research](../Zeta23Arithmetic/Research/Step4Compression) | Additional compositions and supplier variants. Their assumptions, shared inputs and evidence belong to the [research catalog](../PROOFS.md#research-variants). |
+
 ## Publications and proof sources
 
 | Area | Entry point |
@@ -8,7 +19,6 @@
 | Final moments and finite replay | [Moment definitions](../research/S5Transfer/S5Transfer/Moments.lean), [summability link](../research/S5Transfer/S5Transfer/MomentLink.lean), [typed checks](../research/S5Transfer/S5Transfer/Check.lean) and [OPICA replay](../research/S5Transfer/replay/verify.py). |
 | Referee edition, 4 December 2026 | [Journal, companion, supplement and overview](../papers/2026-12-04/master/README.md), [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) |
 | Research manuscripts | [Latest editions of all 52 manuscripts](../papers/README.md#latest-editions), [4 December corrections](../papers/2026-12-04/RELEASE_PROOFREAD.md), [dated archives](../papers/README.md#dated-manuscript-releases) |
-| Checked terminal proofs | [Current state](CURRENT_STATE.md), [compact/Perron receipt](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728), [native spectral and displacement receipts](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
 | Native analytic energy and rate transfer | [OPICATerminal](../Zeta23/OPICATerminal), [generalized statement map](master-paper-generalizations.md) |
 | Credited arithmetic source ports | [Zeta23Arithmetic](../Zeta23Arithmetic), [Zeta23WindowArithmetic](../Zeta23WindowArithmetic) |
 | Source validation and research tooling | [Integration and maintenance source checks](../research/RHRC/integration/documentation_combined/merge_all_scope.py), [Round 7](../research/RHRC/integration/opica_round7_unified_compression/README.md) |
