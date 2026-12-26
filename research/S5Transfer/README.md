@@ -2,7 +2,7 @@
 
 This directory contains a standalone Lean build, a [research note](S5-Transfer.pdf) with [source](S5-Transfer.tex), and a finite [Encabulator and OPICA replay](replay/verify.py). All project-specific proof and replay sources live in Zeta23. The commands below run offline. They use no Git, Lake, package installation, submodules or external checkouts of the tensor and Encabulator projects.
 
-This is a reproduction branch under [Round 8, §8](../round8-native-20261214/specification/BUILD.md). It keeps the original Zeta23 toolchain, sources, receipts and claim registry intact. The proof uses OpenAI's tensor arithmetic. The independence claim is limited to avoiding the inherited Alpöge–Claude arithmetic route. No new proof of RH by deducing it from S5 is claimed.
+This directory implements the reproduction option in [Round 8, §8](../round8-native-20261214/specification/BUILD.md). It keeps the original Zeta23 toolchain, sources, receipts and claim registry intact. The proof uses OpenAI's tensor arithmetic. The independence claim is limited to avoiding the inherited Alpöge–Claude arithmetic route. No new proof of RH by deducing it from S5 is claimed.
 
 ## Verified scope on 26 December 2026
 

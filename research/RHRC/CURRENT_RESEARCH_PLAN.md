@@ -1,5 +1,11 @@
 # Research plan: current routing and historical frontiers
 
+## S5 after the 26 December build
+
+The [native order-one suppliers](../S5Transfer/S5Transfer/Closed.lean) now have a checked derivation from the local tensor argument. The remaining Lean work on the separate final-moment proof is to establish [`Expansion`](../S5Transfer/S5Transfer/Moments.lean) with a fixed saving uniform over the final block, or to bound those moments directly. The tensor proof uses RH upstream of S5, so the resulting bounds cannot independently establish RH.
+
+Use the [current evidence](../S5Transfer/verification/result.json) for the transfer and the original source pins for the historical work below.
+
 Start with the [current state](../../docs/CURRENT_STATE.md) for repository
 checkpoints and the [4 December referee edition](../../papers/2026-12-04/master/README.md)
 for the published argument. The [project guide](../../docs/PROJECT_GUIDE.md)

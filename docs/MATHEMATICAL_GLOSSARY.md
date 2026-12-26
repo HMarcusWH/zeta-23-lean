@@ -1,5 +1,15 @@
 # Mathematical glossary and historical terminology crosswalk
 
+## S5 terminology · 26 December 2026
+
+| Term | Meaning in the [native definitions](../Zeta23/Step4Compression/Native/S5/Targets.lean) |
+| --- | --- |
+| `S5Abs j` | For every $\varepsilon>0$ and every lower threshold, some admissible $X$ at or above that threshold has $L_j(X)\le X^\varepsilon$, where $L_j(X)$ denotes `longStandard j X`. |
+| `S5Contract j θ` | The same cofinal quantifiers, with $\log(1+L_j(X))/\log X\le \theta\,\delta+\varepsilon$ for displacement $\delta$. The [local proof](../research/S5Transfer/S5Transfer/Closed.lean) takes $j=1$ and $\theta=0$. |
+| [`Expansion`](../research/S5Transfer/S5Transfer/Moments.lean) | In the separate moment argument, one fixed exponent saving bounds the remainder after the spectral sum, uniformly in the final block for all sufficiently large $N$. |
+
+## November terminology
+
 The definitions and status descriptions below use the 21 November research snapshot. For the later strict, native spectral and native displacement receipts, see [current state](CURRENT_STATE.md). For positive-part energy, cofinal literal windows and maximal zero displacement in the referee edition, see the [journal and companion](../papers/2026-12-04/master/README.md). Papers XXXIV and XXXV also have a [generalized source map](master-paper-generalizations.md).
 
 Version 2 — 21 November 2026 research snapshot. This navigation crosswalk

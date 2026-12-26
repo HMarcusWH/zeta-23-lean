@@ -1,5 +1,11 @@
 # Reusable mathematics and research tools
 
+## Native rate transfer
+
+[OrderOne.lean](../research/S5Transfer/S5Transfer/OrderOne.lean) isolates what follows from zero displacement. At any fixed order $j\ge 1$, `eventual_bounds` gives one threshold beyond which every horizon meets the absolute and logarithmic bounds together. Use `suppliers_of_zero_displacement` for the two cofinal predicates, or `long_upper_of_zero_displacement` for the explicit order-one estimate.
+
+The [`native` build](../research/S5Transfer/README.md#run-offline) checks that implication separately from the tensor argument. The [closed specialization](../research/S5Transfer/S5Transfer/Closed.lean) supplies zero displacement from the local tensor proof.
+
 ## Later reusable candidates: Papers XXXIV–XXXV
 
 For the integrated generalized statements, use

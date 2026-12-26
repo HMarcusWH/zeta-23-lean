@@ -1,5 +1,11 @@
 # Zeta23 / RHRC
 
+## Order-one S5 · 26 December 2026
+
+Lean checked **`S5Abs 1` and `S5Contract 1 0` without hypotheses** in the [local S5 build](research/S5Transfer/README.md). The proof uses OpenAI’s tensor arithmetic, included here, to establish Mathlib’s `RiemannHypothesis`. Zeta23 then gives zero displacement and both S5 bounds. This route avoids the inherited Alpöge–Claude arithmetic. Using these bounds to infer RH again would be circular.
+
+The separate final-moment estimate, equation (10), still needs the uniform expansion in equation (6) in Lean. Manual admission of RH, C1 and Step 4 remains open. See the [theorem map](docs/RESULTS_AND_FORMALIZATION.md#order-one-s5), [compiler results](research/S5Transfer/verification/result.json) and [offline instructions](docs/REPRODUCIBILITY.md#offline-s5-build).
+
 ## Referee edition and formal verification
 
 The 4 December 2026 referee edition of *Canonical Weil Forms and Arithmetic Rate Transfer* presents spectral and displacement deductions from a common fixed-modulus arithmetic estimate. The [journal, companion, formal supplement and five-page overview](papers/2026-12-04/master/README.md) are available together. The [40-paper editorial release](papers/2026-12-04/README.md) records the earlier papers and their corrections. The master volumes and the 40-paper release entered `main` on [5 December](https://github.com/HMarcusWH/zeta-23-lean/pull/338). The [latest-edition index](papers/README.md#latest-editions) covers all 52 research manuscripts, comprising 17 foundational tools and Papers I–XXXV.
@@ -13,6 +19,7 @@ On 1 December, stock Lean and Nanoda accepted both native endpoint declarations 
 | I — compact/Perron | [CompactEnergyAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/Zeta23/RHReference/CompactEnergyAdapter.lean) | Fixed-strip estimate and Perron transfer to the spectral contradiction. [27 November Lean and Nanoda checks](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) at `75c200a9`. |
 | II — native spectral | [NativeDirectWindowAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectWindowAdapter.lean) | Complete literal windows feed C1 and the generated even/odd pair. [1 December checks](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) at `4af99494`. |
 | III — native displacement | [NativeDirectDisplacementAdapter](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) | The same windows bound energy growth from zero displacement. [1 December checks](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) at `4af99494`. |
+| Local tensor transfer | [Tensor comparison](research/S5Transfer/S5Transfer/Tensor.lean) and [native suppliers](research/S5Transfer/S5Transfer/Closed.lean) | The tensor route reaches RH before applying the native S5 rate theorem. [Lean 4.34.1 checks](research/S5Transfer/verification/Check.txt) at `9b8e3bf5`. |
 | D3 — weighted benchmark | [NativeWeightedDisplacementAdapter](Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean) | Separate weighted-energy comparison. The December terminal receipts cover II and III. |
 
 Routes II and III share [the window supplier](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirect/WindowSupply.lean) and credited arithmetic inputs. The earlier TopG/VWin candidates have separate [direct-window](docs/direct-arithmetic-window.md) and [direct-displacement](docs/direct-displacement.md) verification profiles. Papers XXXIV and XXXV develop general moment and window results. [29 November manuscripts](papers/2026-11-29/README.md) · [Generalized statement map](docs/master-paper-generalizations.md)
@@ -21,6 +28,7 @@ Routes II and III share [the window supplier](https://github.com/HMarcusWH/zeta-
 
 | I want to… | Start here | Continue with |
 | --- | --- | --- |
+| Reproduce the local S5 result | [Offline build](research/S5Transfer/README.md#run-offline) | [Exact statements](research/S5Transfer/S5Transfer/Check.lean), [finite replay](research/S5Transfer/verification/finite.txt) |
 | Inspect the two journal deductions | [Referee edition](papers/2026-12-04/master/README.md) | [842-entry statement map](papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv), [formal sources and receipts](#integrated-terminal-routes) |
 | Understand what the RH attempt built | [Project guide](docs/PROJECT_GUIDE.md) | [Mathematical glossary](docs/MATHEMATICAL_GLOSSARY.md), [paper/result map](docs/RESULTS_AND_FORMALIZATION.md) |
 | Inspect the consolidated source and historical checkpoints | [Current state](docs/CURRENT_STATE.md) | [Round 6 finite arithmetic](research/RHRC/integration/opica_round6/README.md), [earlier closure alternatives](research/RHRC/integration/opica_round4/CLOSURE_OBLIGATIONS.json) |

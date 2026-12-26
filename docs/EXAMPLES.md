@@ -1,5 +1,19 @@
 # Worked examples
 
+## Reading the S5 evidence
+
+Run this from the repository root with Python 3.11 or later.
+
+```sh
+python3 -I -B research/S5Transfer/verify_receipt.py
+```
+
+Compare [the printed axioms](../research/S5Transfer/verification/Check.txt) with the [statements](../research/S5Transfer/S5Transfer/Check.lean). The consumer can use `absolute` directly for `S5Abs 1`. To use `final_moments_of_expansion` it must first supply a proof of `Expansion`. Both declarations use the same three standard axioms. The statement tells you which input is still required.
+
+For a new compilation, follow the [offline recipe](REPRODUCIBILITY.md#offline-s5-build).
+
+## November examples
+
 These examples show how to use a result, inspect a conditional output and read a
 research tool's evidence. The first four use tiny finite objects. The fifth
 connects exact arithmetic to the actual native filtered certificate. The last

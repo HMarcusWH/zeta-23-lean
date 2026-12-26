@@ -17,6 +17,7 @@ later strict and native endpoints, use the [route receipts](../../../verificatio
 
 | Package | Mathematical or operational role | Read first |
 | --- | --- | --- |
+| Local S5 transfer, 26 December | The local tensor comparison gives RH, then zero displacement and both native order-one suppliers. The finite replay reuses the Round 6 OPICA catalog. | [Build](../../S5Transfer/README.md) · [Typed consumer](../../S5Transfer/S5Transfer/Check.lean) · [Publication boundary](documentation_combined/s5_transfer_scope.py) |
 | Step 1–3 integration | Assemble the hypothetical-zero detector and source-bound outputs | [Complete output](../../../Zeta23/ExceptionalZero/Step123CompleteOutput.lean), [project walkthrough](../../../docs/PROJECT_GUIDE.md#what-is-actually-carried-through-steps-13) |
 | Original OPICA | Obstruction preservation, corrections, rates and independent-constraint interfaces | [Architecture and original programme](opica/README.md) |
 | Native follow-up | Actual-source transforms, explicit formulas, rates, observations, profiles and jets | [100-root programme and scoped receipts](opica_followup/README.md) |

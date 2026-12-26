@@ -25,6 +25,60 @@
   "rules": [
     {
       "file_class": "RESEARCH_EXECUTABLE",
+      "id": "s5_transfer_20261226_policy",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/(?:test_)?s5_transfer_scope\\.py\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "s5_transfer_20261226_build",
+      "pattern": "\\Aresearch/S5Transfer/(?:(?:build|test_build|verify_receipt)|replay/(?:enc/|strategy/)?\\w+)\\.py\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_FIXTURE",
+      "id": "s5_transfer_20261226_isolated_lean",
+      "pattern": "\\Aresearch/S5Transfer/(?:OAI|S5Transfer)/[\\w/]+\\.lean\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "DOCUMENTATION",
+      "id": "s5_transfer_20261226_docs",
+      "pattern": "\\Aresearch/S5Transfer/README\\.md\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_FIXTURE",
+      "id": "s5_transfer_20261226_paper",
+      "pattern": "\\Aresearch/S5Transfer/S5-Transfer\\.(?:tex|pdf)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "BUILD_CONFIGURATION",
+      "id": "s5_transfer_20261226_toolchain",
+      "pattern": "\\Aresearch/S5Transfer/lean-toolchain\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "LICENSE_OR_METADATA",
+      "id": "s5_transfer_20261226_provenance",
+      "pattern": "\\Aresearch/S5Transfer/(?:OAI/LICENSE|replay/(?:LICENSE|NOTICE))\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_FIXTURE",
+      "id": "s5_transfer_20261226_inputs",
+      "pattern": "\\Aresearch/S5Transfer/(?:port|sources|replay/zeroth)\\.json\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_RECEIPT",
+      "id": "s5_transfer_20261226_evidence",
+      "pattern": "\\Aresearch/S5Transfer/(?:replay/evidence/\\w+\\.json|verification/(?:Check\\.txt|finite\\.txt|modules\\.json\\.gz|result\\.json))\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
       "id": "step4_round8_native_audit_v1",
       "pattern": "\\Averification/round8_native_audit\\.py\\Z",
       "trust_zone": "AUDIT_ONLY"

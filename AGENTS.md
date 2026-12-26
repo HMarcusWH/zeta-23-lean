@@ -12,6 +12,8 @@ OPEN under manual admission. Documentation work does not promote a theorem.
 Consult the source validator for the checkpoint being reproduced. Keep historical
 contracts, theorem bodies and generated receipts intact.
 
+For the 26 December [local S5 build](research/S5Transfer/README.md), use its isolated Lean 4.34.1 stage and [offline commands](docs/REPRODUCIBILITY.md#offline-s5-build). The direction is tensor comparison → RH → zero displacement → order-one S5. Keep the `Expansion` premise on equation (10) visible. The inherited proof routes, dated receipts and manual admission records retain their own scopes.
+
 The public source includes the [arithmetic frontier](research/RHRC/integration/opica_round4/arithmetic_frontier/README.md),
 [Round 5 parity bridge](Zeta23/OPICARound5/ParityMomentBridge.lean) and
 [Round 6 finite arithmetic](research/RHRC/integration/opica_round6/README.md).

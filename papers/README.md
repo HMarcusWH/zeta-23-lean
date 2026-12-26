@@ -1,5 +1,7 @@
 # Research manuscripts and dated editions
 
+The [26 December S5 research note](../research/S5Transfer/S5-Transfer.pdf) accompanies the [isolated Lean build](../research/S5Transfer/README.md). It sits outside the four dated manuscript archives indexed below. The [result map](../docs/RESULTS_AND_FORMALIZATION.md#order-one-s5) distinguishes the two checked native targets from the conditional final-moment theorem.
+
 ## Latest editions
 
 The four dated archives contain **52 distinct research manuscripts**. The 17 foundational tools have no series number. The 35 papers in the research chain use the author’s Roman numerals I–XXXV. Each title below opens its latest archived PDF.

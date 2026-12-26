@@ -1,5 +1,13 @@
 # The research programme: from a hypothetical zero to an independent contradiction
 
+## How the local tensor argument reaches S5
+
+The 26 December build takes a different starting point from the four-step programme below. [Tensor.lean](../research/S5Transfer/S5Transfer/Tensor.lean) fixes the digit prime, scale parameters, automorphism and prices. The arithmetic bound caps the gain by $B$ at sufficiently large scales with excess. The geometric theorem constructs an admissible witness with gain at least $B+1$ at the same scales. This excludes the frequent excess that failure of the critical-line statement would force.
+
+Specializing to the rational field gives RH. The [native rate theorem](../Zeta23/Step4Compression/Native/S5/LongRateComplete.lean) then has limit zero. For any fixed positive order and any positive tolerance, both inequalities hold at the same sufficiently large horizons. [The checked suppliers](../research/S5Transfer/S5Transfer/Closed.lean) specialize to order one and contraction factor zero. The [final-moment proof](RESULTS_AND_FORMALIZATION.md#order-one-s5) has a separate premise.
+
+## Historical programme
+
 At the 21 November checkpoint the programme’s independent Step 4 estimates remained open. The [current state](CURRENT_STATE.md) records the later checks of the compact/Perron route and both native endpoints. The [4 December referee edition](../papers/2026-12-04/master/README.md) presents the spectral and displacement deductions. Manual admission and independent mathematical review remain open.
 
 This guide follows the mathematical source preserved in the

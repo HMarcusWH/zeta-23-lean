@@ -1,5 +1,13 @@
 # Contributor and AI-agent guide
 
+## Working on the S5 transfer
+
+Keep the [S5 build](../research/S5Transfer/README.md) isolated from the root Lake project. Run the [offline checks](REPRODUCIBILITY.md#offline-s5-build) in the intended scope. Review [the exact input hashes](../research/S5Transfer/sources.json) and [staged compatibility edits](../research/S5Transfer/port.json) before attributing an old receipt to a checkout. When sources change, retain the previous receipt with its original revision and produce fresh evidence for the changed inputs.
+
+Report the two order-one results separately from `Expansion → Equation10`. The latter’s premise appears in its type even when its axiom list is standard. Keep the tensor sources and their license together.
+
+## Repository-wide guidance
+
 Use the [current source and verification state](CURRENT_STATE.md) to identify a dated manuscript, a proof source and the workflow that checked it. Find individual manuscripts in the [latest-edition index](../papers/README.md#latest-editions). The [4 December editorial manifest](../papers/2026-12-04/MANIFEST.json) identifies the 40 reissued files. For the two native endpoints, consult the [1 December verification run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and the [manuscript-to-Lean correspondence](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [source validator](../research/RHRC/integration/documentation_combined/merge_all_scope.py) checks the exact path and hash policy of the selected maintenance epoch.
 
 Read [AGENTS.md](../AGENTS.md) first. This guide explains the repository workflow;

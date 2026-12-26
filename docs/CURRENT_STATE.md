@@ -1,5 +1,18 @@
 # Current source and verification state
 
+## 26 December 2026 · Local S5 verification
+
+**The two order-one supplier statements passed Lean without premises.** The [checked source](../research/S5Transfer/S5Transfer/Closed.lean) uses the locally included tensor argument to establish Mathlib’s `RiemannHypothesis` first. The displacement equivalence and the native rate theorem then yield `S5Abs 1` and `S5Contract 1 0`. This route is independent of the inherited arithmetic supplier. It does not derive RH from an independent estimate on S5.
+
+| Question | Evidence |
+| --- | --- |
+| What compiled? | The [incremental Lean 4.34.1 build](../research/S5Transfer/verification/result.json) at `9b8e3bf5` covered 1,015 tensor modules, 375 Zeta23 modules and seven transfer modules. Recompiling the seven against the built dependencies reproduced identical objects and logs. |
+| What remains in the moment argument? | The [last theorem](../research/S5Transfer/S5Transfer/Check.lean) proves `Expansion → Equation10`. The uniform contour estimate remains a paper step. Neither native supplier takes this premise. |
+| What did the replay check? | [Nine regenerated evidence files](../research/S5Transfer/verification/finite.txt) matched byte for byte. They cover finite computations and graph checks. |
+| What changed in the historical record? | The project’s manual admission status and the original Round 8 reconstruction remain separate. The [local build](../research/S5Transfer/README.md) follows the reproduction option in [Round 8, §8](../research/round8-native-20261214/specification/BUILD.md). |
+
+## Referee edition
+
 The **4 December 2026 referee edition** of *Canonical Weil Forms and Arithmetic Rate Transfer* includes the journal, companion, formal supplement and short account. [PR #338](https://github.com/HMarcusWH/zeta-23-lean/pull/338) merged the edition and the [40-paper editorial release](../papers/2026-12-04/README.md) on 5 December at [`1da0bcb3`](https://github.com/HMarcusWH/zeta-23-lean/tree/1da0bcb38aad454cb84682053bccc2118dcfe065). The [referee edition](../papers/2026-12-04/master/README.md) and its [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) are the starting points for citations.
 
 The [release documentation audit](DOCUMENTATION_AUDIT_2026-12-05.md) lists the reader-guide changes, gaps found at the publication merge and checks for the documentation update.
@@ -20,6 +33,7 @@ Lean and Nanoda accepted both native endpoints at the pinned revision. The workf
 
 | Checkpoint | Record |
 | --- | --- |
+| 26 December | [Order-one S5](../research/S5Transfer/README.md) on the [Round 8 base](../research/round8-native-20261214/README.md) at `cabedaba`. The [archived checks](../research/S5Transfer/verification/result.json) identify the exact proof revision. |
 | 21 November | [Frozen research archive](RESEARCH_ARCHIVE_2026-11-21.md). |
 | [#323](https://github.com/HMarcusWH/zeta-23-lean/pull/323), [#324](https://github.com/HMarcusWH/zeta-23-lean/pull/324), [#327](https://github.com/HMarcusWH/zeta-23-lean/pull/327) | Strict compact/Perron proof integration, infrastructure and compact-window repair. |
 | [#330](https://github.com/HMarcusWH/zeta-23-lean/pull/330), 29 November UTC | Integrated four proof stacks at `a99ea70eecd9529dcede86d63689df701c938886`, tree `5d5e3ecec13569b5dd8c57375d5eabc1433fec4e`. |

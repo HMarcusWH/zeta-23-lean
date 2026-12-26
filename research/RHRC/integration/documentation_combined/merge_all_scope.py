@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    s5_base = "b22fb725c4956d3a2bf23e2f3bd744fbfbc0ff0f"
+    if head != s5_base and composition_ancestor(s5_base):
+        from . import s5_transfer_scope
+        return s5_transfer_scope.inspect(repo, head)
+    require(combined.PREFIX + "s5_transfer_scope.py" not in tree(repo, head),
+            "Unreviewed S5 transfer source marker")
+
     receipt_base = "89af0fdf0049086224ba67548c8889fc1aa911bb"
     if head != receipt_base and composition_ancestor(receipt_base):
         from . import step4_opica_receipt_scope
