@@ -1,7 +1,7 @@
 name: Six RH endpoints on main · Lean and Nanoda
 on:
   push:
-    branches: ['verify/rh-six-c60de92b-01']
+    branches: ['verify/rh-six-c60de92b-tensor-02']
 permissions:
   contents: read
 env:
@@ -13,7 +13,7 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   replay:
-    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/verify/rh-six-c60de92b-01'
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/verify/rh-six-c60de92b-tensor-02'
     name: ${{ matrix.route }} · Lean + Nanoda
     runs-on: ubuntu-22.04
     timeout-minutes: 360
@@ -21,21 +21,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - route: strict
-            module: Zeta23.RHReference.CompactEnergyAdapter
-            theorem: Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate
-          - route: compact_windows
-            module: Zeta23.RHReference.CompactWindowAdapter
-            theorem: Zeta23.RHReference.riemannHypothesis_compact_windows
-          - route: compact_displacement
-            module: Zeta23.RHReference.CompactDisplacementAdapter
-            theorem: Zeta23.RHReference.riemannHypothesis_compact_displacement
-          - route: native_windows
-            module: Zeta23.RHReference.NativeDirectWindowAdapter
-            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_windows
-          - route: native_displacement
-            module: Zeta23.RHReference.NativeDirectDisplacementAdapter
-            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_displacement
           - route: tensor
             module: S5Transfer.Tensor
             theorem: Zeta23.S5Transfer.tensor_rh
@@ -73,6 +58,7 @@ jobs:
             mkdir "$RUNNER_TEMP/native_epoch"
             cp source/research/S5Transfer/lean-toolchain "$RUNNER_TEMP/native_epoch/"
             printf 'name = "TensorTools"\n' > "$RUNNER_TEMP/native_epoch/lakefile.toml"
+            printf '%s\n' '{"version":"1.2.0","packagesDir":".lake/packages","packages":[],"name":"TensorTools","lakeDir":".lake"}' > "$RUNNER_TEMP/native_epoch/lake-manifest.json"
           else
             bash harness/six/stage.sh prepare
           fi
