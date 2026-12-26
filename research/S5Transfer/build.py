@@ -72,9 +72,14 @@ def apply_port(name, text, patches):
     # The historical sources include CRLF files. Patch contexts use LF.
     if name in patches:
         text = text.replace('\r\n', '\n')
+    original = text
     for before, after in patches.get(name, []):
         check(text.count(before) == 1, 'port context changed for ' + name)
         text = text.replace(before, after)
+    if name.startswith('OAI.') and name in patches:
+        def body(data):
+            return re.sub(r'^import Mathlib(?:\.[\w.]+)?\n', '', data, flags=re.M)
+        check(body(original) == body(text), 'tensor changes must be Mathlib imports only ' + name)
     return text
 
 

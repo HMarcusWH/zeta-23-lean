@@ -19,6 +19,14 @@ class GateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'port context'):
                 build.apply_port('A', s, patches)
 
+    def test_tensor_port(self):
+        src = 'import Mathlib\ntheorem t : True := True.intro'
+        patch = {'OAI.F': [('import Mathlib\n', 'import Mathlib.Tactic\n')]}
+        self.assertIn('Mathlib.Tactic', build.apply_port('OAI.F', src, patch))
+        patch['OAI.F'].append(('True.intro', 'by trivial'))
+        with self.assertRaisesRegex(ValueError, 'Mathlib imports only'):
+            build.apply_port('OAI.F', src, patch)
+
     def test_forbidden_imports(self):
         for name in build.PROHIBITED:
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'unapproved'):

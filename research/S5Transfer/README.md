@@ -43,7 +43,7 @@ python3 -I -B research/S5Transfer/build.py full \
 
 Always choose a new output directory. Set `--jobs 1` for machines with limited memory. Replace `full` with `moments`, `native`, `tensor` or `suppliers` to check a smaller root. The full command also includes [CheckMoments.lean](S5Transfer/CheckMoments.lean). Each mode verifies only its own scope.
 
-The builder stages the locked sources and applies the exact compatibility edits listed in [port.json](port.json) only in the output directory. Its search path starts with an empty project object directory. It records compiler invocations, source, object and log digests, exit codes and root axiom lists in `modules.jsonl`. A successful build writes `success.json`. Check the task name and lock digest before using a receipt. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The source inventory, the compiler run and the project's historical admission process are separate checks.
+The builder stages the locked sources and applies the exact compatibility edits listed in [port.json](port.json) only in the output directory. In the tensor subtree it checks that only Mathlib import lines change. The historical Zeta23 edits include renamed lemmas, explicit measurability witnesses and type annotations. Its search path starts with an empty project object directory. It records compiler invocations, source, object and log digests, exit codes and root axiom lists in `modules.jsonl`. A successful build writes `success.json`. Check the task name and lock digest before using a receipt. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The source inventory, the compiler run and the project's historical admission process are separate checks.
 
 ## Provenance
 

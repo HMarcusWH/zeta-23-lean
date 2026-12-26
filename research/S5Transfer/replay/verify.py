@@ -103,7 +103,7 @@ def plans(z,cases):
     cert('jensen-count',exp_pair(Q(20,3))[0],550)
     cert('theta-positive',2*(Q(8,10**5)-Q(12,10**6)),Q(1,10**4))
     # Parameter checks on d in [0,1/1000], xi=d/1000, a=1/2-d.
-    # (1-a*(2+60*xi))/d=1.97+.06*d; 
+    # (1-a*(2+60*xi))/d=1.97+.06*d;
     # (.5+a*(-1+xi))/d=1+a/1000; X^-1/2+8d has a larger exponent.
     P['tensor-expense']=core.plan([Q(197,100),Q(6,100)],0,Q(1,1000),True)
     P['prime-slack']=core.plan([Q(13999,2000),Q(1,1000)],0,Q(1,1000),True)
@@ -187,4 +187,3 @@ def main():
     print(len(P),'inequality certificates,',len(P)+len(s)+10,'negative controls')
     print('PASS for finite evidence. For Lean theorem checks run build.py full.')
 if __name__=='__main__': main()
-

@@ -487,4 +487,3 @@ theorem equation10_of_expansion (rh : RiemannHypothesis) (hw : Summable zeroWeig
 
 end Zeta23.Step4Compression.Native.S5.Moments
 end
-
