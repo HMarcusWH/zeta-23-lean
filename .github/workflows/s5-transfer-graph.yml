@@ -1,0 +1,50 @@
+name: Stage the reviewed S5 graph for publication
+on:
+  push:
+    branches: [ops/s5-transfer-graph-c4232e6a]
+
+permissions:
+  contents: read
+
+# Keep the transfer patch and workflow off the source branch. This job can only
+# create the review ref for the precomputed tree. Promotion is a separate step.
+jobs:
+  stage:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/ops/s5-transfer-graph-c4232e6a'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      SOURCE: c4232e6a2ad97af820a1dde40d99ee0631879300
+      EXPECTED_TREE: 6a902ed6fe2ad2dd31c6510568ee4240a45b7dbd
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Reproduce the exact 25-file delta against the sealed tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          echo '18c89fd7b7e83478e5e5136cc056702e66e92032bbaacfb56aae235f6b1e5bee  s5-graph.diff.gz' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/s5-stage.index"
+          git read-tree "$SOURCE"
+          gzip -dc s5-graph.diff.gz | git apply --cached --whitespace=nowarn
+          test "$(git write-tree)" = "$EXPECTED_TREE"
+          git diff --cached --name-only "$SOURCE" > "$RUNNER_TEMP/paths"
+          test "$(wc -l < "$RUNNER_TEMP/paths")" = 25
+          test "$(grep -Ec '^research/RHRC/(graph|integration|ffbbp|ool)/generated/' "$RUNNER_TEMP/paths")" = 25
+          git diff --cached --check "$SOURCE"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$EXPECTED_TREE" -p "$SOURCE" -m 'Refresh the repository graph for the local S5 build' > "$RUNNER_TEMP/candidate"
+      - name: Create only the graph review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=$(cat "$RUNNER_TEMP/candidate")
+          test "$(git show -s --format=%P "$candidate")" = "$SOURCE"
+          test "$(git rev-parse "$candidate^{tree}")" = "$EXPECTED_TREE"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "$candidate:refs/heads/ops/s5-graph-candidate-6a902ed6"
