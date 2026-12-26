@@ -75,6 +75,22 @@
       "      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)\n"
     ]
   ],
+  "Zeta23.OPICAFollowup.NativeSourceTransforms": [
+    [
+      "      rw [he,logDeriv_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n",
+      "      rw [he,logDeriv_fun_mul (f := fun u : ℂ => (u-p)^analyticOrderNatAt f p)\n"
+    ]
+  ],
+  "Zeta23.OPICAFollowup.UniformSourceBounds": [
+    [
+      "        rw [eLpNorm_exponent_top]\n",
+      "        rw [eLpNorm_exponent_top (sourceFamily_jet_integrable d k).aestronglyMeasurable]\n"
+    ],
+    [
+      "    · rw [eLpNorm_exponent_top]\n",
+      "    · rw [eLpNorm_exponent_top (sourceFamily_jet_integrable d k).aestronglyMeasurable]\n"
+    ]
+  ],
   "Zeta23.OPICATerminal.Analytic.CharFamily": [
     [
       "import Mathlib\n",
@@ -133,6 +149,12 @@
     [
       "(Mathlib's `logDeriv_prod` + `logDeriv_fun_pow`). -/\n",
       "(Mathlib's `logDeriv_fun_prod` + `logDeriv_fun_pow`). -/\n"
+    ]
+  ],
+  "Zeta23.XiPrime.ExplicitFormula.ZeroFree": [
+    [
+      "      rw [e1, logDeriv_mul (f := fun s : ℂ => (s - ρ) ^ analyticOrderNatAt f ρ) (g := h) s\n",
+      "      rw [e1, logDeriv_fun_mul (f := fun s : ℂ => (s - ρ) ^ analyticOrderNatAt f ρ) (g := h) s\n"
     ]
   ]
 }

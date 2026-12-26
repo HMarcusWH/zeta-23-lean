@@ -28,7 +28,10 @@ S5=research/S5Transfer
 python3 -I -B "$S5/test_build.py"
 python3 -I -B "$S5/build.py" sources
 python3 -I -B "$S5/build.py" replay
+python3 -I -B "$S5/build.py" reconstruct
 ```
+
+The replay checks the stored certificates. The reconstruction command starts in a temporary directory with only the locked solver, OPICA and input files. It generates all nine evidence files from scratch and compares each byte digest to the lock.
 
 For compilation, supply a local Linux Lean 4.34.1 distribution at `LEAN_HOME` and prebuilt Mathlib at `MATHLIB_HOME`. These standard tools and libraries are prerequisites. The compiler must be the actual binary in `bin/lean`. Mathlib must have its manifest, sources, `.lake/build/lib/lean/Mathlib.olean` and built dependencies under `.lake/packages` or alongside Mathlib in a Lake packages directory. The precise commits are in [sources.json](sources.json). The root Zeta23 toolchain is a different version.
 

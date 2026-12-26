@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -68,6 +69,9 @@ def source(name):
 
 
 def apply_port(name, text, patches):
+    # The historical sources include CRLF files. Patch contexts use LF.
+    if name in patches:
+        text = text.replace('\r\n', '\n')
     for before, after in patches.get(name, []):
         check(text.count(before) == 1, 'port context changed for ' + name)
         text = text.replace(before, after)
@@ -263,9 +267,38 @@ def compile_all(args, lock, patches, modules, broad):
     print('PASS', args.task, 'only')
 
 
+def replay(lock, reconstruct=False):
+    """Run isolated Python without site packages or user-provided import paths."""
+    def run(folder, *opts):
+        subprocess.run([sys.executable, '-I', '-B', '-O', '-S', folder / 'verify.py', *opts],
+                       cwd=folder, check=True)
+
+    if not reconstruct:
+        run(HERE / 'replay')
+        return
+    rel = HERE.relative_to(REPO) / 'replay'
+    evidence = rel / 'evidence'
+    expected = {}
+    with tempfile.TemporaryDirectory(prefix='s5-replay-') as tmp:
+        base = Path(tmp)
+        for name, digest in lock['files'].items():
+            f = Path(name)
+            if f.is_relative_to(evidence):
+                expected[name] = digest
+            elif f.is_relative_to(rel) or f.is_relative_to('research/RHRC'):
+                data = (REPO / f).read_bytes()
+                check(hashlib.sha256(data).hexdigest() == digest, 'input changed ' + name)
+                (base / f).parent.mkdir(parents=True, exist_ok=True)
+                (base / f).write_bytes(data)
+        run(base / rel, '--construct')
+        seen = {str(f.relative_to(base)): sha(f) for f in (base / evidence).rglob('*') if f.is_file()}
+        check(seen == expected and seen, 'reconstructed evidence differs from source lock')
+        print('PASS regenerated', len(seen), 'evidence files byte for byte')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task', choices=['sources', 'replay', *ROOTS])
+    parser.add_argument('task', choices=['sources', 'replay', 'reconstruct', *ROOTS])
     parser.add_argument('--mathlib', type=Path)
     parser.add_argument('--lean-home', type=Path)
     parser.add_argument('--out', type=Path)
@@ -274,8 +307,8 @@ def main():
     state = validate_sources()
     if args.task == 'sources':
         print('PASS source inventory only')
-    elif args.task == 'replay':
-        subprocess.run([sys.executable, '-I', '-B', '-O', '-S', HERE / 'replay/verify.py'], cwd=HERE, check=True)
+    elif args.task in ('replay', 'reconstruct'):
+        replay(state[0], args.task == 'reconstruct')
     else:
         if not (args.out and args.mathlib and args.lean_home and 1 <= args.jobs <= 32):
             parser.error('compilation needs --mathlib DIR --lean-home DIR --out NEW_DIR and 1..32 jobs')

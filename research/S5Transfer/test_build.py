@@ -14,6 +14,7 @@ class GateTests(unittest.TestCase):
     def test_exact_context(self):
         patches = {'A': [('theorem one', 'theorem two')]}
         self.assertEqual(build.apply_port('A', 'theorem one', patches), 'theorem two')
+        self.assertEqual(build.apply_port('A', 'theorem one\r\n', patches), 'theorem two\n')
         for s in ['none', 'theorem one\ntheorem one']:
             with self.assertRaisesRegex(ValueError, 'port context'):
                 build.apply_port('A', s, patches)
