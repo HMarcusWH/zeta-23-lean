@@ -1,0 +1,146 @@
+name: Six RH endpoints on main · Lean and Nanoda
+on:
+  push:
+    branches: ['verify/rh-six-c60de92b-01']
+permissions:
+  contents: read
+env:
+  SOURCE: c60de92bdcee566dcf9436fc26fecb2dc8ed09ad
+  SOURCE_TREE: b85e60d623a9e3172e33091a1738de678e2677da
+  LEAN_NUM_THREADS: '2'
+  LEAN_ABORT_ON_PANIC: '1'
+  LAKE_ARTIFACT_CACHE: 'false'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  replay:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/verify/rh-six-c60de92b-01'
+    name: ${{ matrix.route }} · Lean + Nanoda
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - route: strict
+            module: Zeta23.RHReference.CompactEnergyAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate
+          - route: compact_windows
+            module: Zeta23.RHReference.CompactWindowAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_windows
+          - route: compact_displacement
+            module: Zeta23.RHReference.CompactDisplacementAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_displacement
+          - route: native_windows
+            module: Zeta23.RHReference.NativeDirectWindowAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_windows
+          - route: native_displacement
+            module: Zeta23.RHReference.NativeDirectDisplacementAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_displacement
+          - route: tensor
+            module: S5Transfer.Tensor
+            theorem: Zeta23.S5Transfer.tensor_rh
+    env:
+      ROUTE: ${{ matrix.route }}
+      MODULE: ${{ matrix.module }}
+      THEOREM: ${{ matrix.theorem }}
+    steps:
+      - name: Fetch verification scripts only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: six
+          path: harness
+          persist-credentials: false
+      - name: Fetch the unmodified main commit separately
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check both revisions and stage the selected sources
+        run: |
+          set -euo pipefail
+          test "$(git -C harness rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git -C source status --porcelain)"
+          mkdir "$RUNNER_TEMP/evidence"
+          printf '%s\n' "$SOURCE" "$SOURCE_TREE" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$ROUTE" "$MODULE" "$THEOREM" | tee "$RUNNER_TEMP/evidence/inputs.txt"
+          if [[ "$ROUTE" = tensor ]]; then
+            mkdir "$RUNNER_TEMP/native_epoch"
+            cp source/research/S5Transfer/lean-toolchain "$RUNNER_TEMP/native_epoch/"
+            printf 'name = "TensorTools"\n' > "$RUNNER_TEMP/native_epoch/lakefile.toml"
+          else
+            bash harness/six/stage.sh prepare
+          fi
+      - name: Reserve space for Mathlib and kernel exports on the hosted VM
+        env:
+          PLATFORM: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$PLATFORM" = github-hosted
+          for sdk in /usr/local/lib/android /usr/share/dotnet; do
+            if ! test -e "$sdk" && ! test -L "$sdk"; then
+              printf 'Unused SDK absent: %s\n' "$sdk"
+              continue
+            fi
+            test -d "$sdk"
+            test ! -L "$sdk"
+            test "$(realpath -e -- "$sdk")" = "$sdk"
+            for protected in "$GITHUB_WORKSPACE" "$RUNNER_TEMP" "$RUNNER_TOOL_CACHE" "$HOME"; do
+              protected=$(realpath -e -- "$protected")
+              case "$sdk/" in "$protected/"*) echo 'SDK overlaps protected path' >&2; exit 1;; esac
+              case "$protected/" in "$sdk/"*) echo 'Protected path overlaps SDK' >&2; exit 1;; esac
+            done
+            if mountpoint -q -- "$sdk"; then
+              echo 'Refusing SDK mount point' >&2
+              exit 1
+            fi
+            du -sx --block-size=1 -- "$sdk"
+            sudo rm -rf --one-file-system -- "$sdk"
+            test ! -e "$sdk"
+            test ! -L "$sdk"
+          done
+          df -h .
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: ${{ matrix.route != 'tensor' }}
+      - name: Build from source, check exact RH type and axioms, replay with leanchecker
+        if: matrix.route != 'tensor'
+        run: bash harness/six/stage.sh build
+      - name: Compare with the isolated Mathlib statement using Nanoda and Lean
+        if: matrix.route != 'tensor'
+        run: |
+          set -euo pipefail
+          bash harness/six/nanoda/check.sh "$RUNNER_TEMP/native_epoch" "$GITHUB_WORKSPACE/source" "$RUNNER_TEMP/evidence/kernel" "$MODULE" "$THEOREM"
+          bash harness/six/stage.sh verify
+      - name: Test cross-version controls, build the local tensor proof and check both kernels
+        if: matrix.route == 'tensor'
+        run: bash harness/six/tensor/run.sh "$GITHUB_WORKSPACE/source" "$RUNNER_TEMP/evidence/tensor"
+      - name: Bind results to the source, checker and invocation
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git -C source status --porcelain)"
+          python3 -I -B harness/six/seal.py "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rh-six-${{ matrix.route }}-c60de92b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 90
+          if-no-files-found: error
