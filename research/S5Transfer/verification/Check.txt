@@ -1,0 +1,8 @@
+'Zeta23.S5Transfer.tensor_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.displacement_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.order_one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.absolute_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.contraction_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.S5Transfer.final_moments_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]

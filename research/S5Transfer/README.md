@@ -4,6 +4,20 @@ This directory contains a standalone Lean build, a [research note](S5-Transfer.p
 
 This is a reproduction branch under [Round 8, §8](../round8-native-20261214/specification/BUILD.md). It keeps the original Zeta23 toolchain, sources, receipts and claim registry intact. The proof uses OpenAI's tensor arithmetic. The independence claim is limited to avoiding the inherited Alpöge–Claude arithmetic route. No new proof of RH by deducing it from S5 is claimed.
 
+## Verified scope on 26 December 2026
+
+Lean 4.34.1 checked **both order-one native S5 targets without hypotheses** at source commit `9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788`. All 1,397 project modules compiled in the incremental source build. The final consumer reports only `propext`, `Classical.choice` and `Quot.sound`. The separate final-moment result has an explicit analytic premise. This run does not change manual admission for the historical release.
+
+The [verification results](verification/result.json) give the source tree, toolchain, command templates, lock digest and axiom lists. [Module records](verification/modules.json.gz) include the staged source digest, exit code, diagnostics and artifact digests for every compiled module. The records describe the successful compilations after compatibility fixes. The project object files are excluded from the repository.
+
+After that build, all seven transfer modules were recompiled in a new directory using only the already compiled Zeta23 and tensor dependencies and the standard runtime. Their Lean object files and compiler logs were byte-identical to the first successful build. See the [final consumer output](verification/Check.txt) and [finite check output](verification/finite.txt).
+
+Run the following command from the repository root to check the archived records against the locked sources. A fresh Lean build is described below.
+
+```sh
+python3 -I -B research/S5Transfer/verify_receipt.py
+```
+
 ## What to check
 
 | File | Statement or check |

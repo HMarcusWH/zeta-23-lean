@@ -1,0 +1,140 @@
+{
+  "source_commit": "9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788",
+  "source_tree": "c2e6447e423361996d4fd0ee824ff5baa7ca5dc8",
+  "mode": "local incremental compilation from source",
+  "toolchain": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "lock": "c38115fdc383afc8af2319b6d79e26235d93d5e260a1d3c03fb570d937cad44f",
+  "modules": 1397,
+  "roots": {
+    "S5Transfer.CheckMoments": {
+      "Zeta23.Step4Compression.Native.S5.Moments.equation10_of_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.Step4Compression.Native.S5.Moments.short_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.Step4Compression.Native.S5.Moments.averaged_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "S5Transfer.Tensor": {
+      "Zeta23.S5Transfer.eventual_no_excess": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.tensor_critical_line": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.tensor_rh": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "S5Transfer.OrderOne": {
+      "Zeta23.S5Transfer.long_upper_of_zero_displacement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.eventual_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.suppliers_of_zero_displacement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "S5Transfer.Closed": {
+      "Zeta23.S5Transfer.displacement_eq_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.order_one_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.absolute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.contraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.absolute_supplier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.contraction_supplier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "S5Transfer.Check": {
+      "Zeta23.S5Transfer.tensor_rh": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.displacement_eq_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.order_one_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.absolute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.contraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.absolute_supplier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.contraction_supplier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Zeta23.S5Transfer.final_moments_of_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "artifacts_sha256": "57cad7de042f16d3d30c67d6ba6f32315a36555ff13048d4eda17b84369a1d90",
+  "commands": {
+    "OAI": "lean -j1 -s65536 -o <out>.olean -DautoImplicit=false <source>.lean",
+    "Zeta23 and S5Transfer": "lean -j1 -s65536 -o <out>.olean -DrelaxedAutoImplicit=false -DmaxHeartbeats=800000 -Dpp.unicode.fun=true <source>.lean"
+  }
+}
