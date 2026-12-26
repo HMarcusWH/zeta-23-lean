@@ -1,0 +1,132 @@
+name: Check and stage the proof catalog graph
+on:
+  push:
+    branches: [ops/proof-guide-graph-0d5bb71e]
+
+permissions:
+  contents: read
+
+# Only a generated-only review commit may leave staging.
+env:
+  SOURCE: 0d5bb71ea73ee3fabb6401595ac84f80ef2e431f
+  SOURCE_TREE: 7be96e54d40c858ca6583c24d8532bc02b2d34a7
+  LC_ALL: C.UTF-8
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: ${{ github.workspace }}
+
+jobs:
+  regenerate:
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/ops/proof-guide-graph-0d5bb71e'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Confirm the exact documentation source and catalog
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          test "$(git rev-parse HEAD^^)" = "978c13eba5d90393bda7071be921db06e11614d3"
+          python3 -B -m unittest research.RHRC.integration.documentation_combined.test_proof_guide_scope
+          python3 -O -B -m unittest research.RHRC.integration.documentation_combined.test_proof_guide_scope
+          git diff --exit-code HEAD^^ HEAD -- '*.lean' '.github/' 'lean-toolchain' 'lake*'
+      - name: Generate the updated repository graph
+        run: python3 -B research/RHRC/graph/build.py --write
+      - name: Preserve compiler records and update only their repository digest
+        run: |
+          set -euo pipefail
+          cd research/RHRC/integration
+          python3 -B - <<'PY'
+          import candidate_exactify as c
+          import json,hashlib,subprocess
+          prior=json.loads(subprocess.check_output(['git','show','HEAD:research/RHRC/graph/generated/REPOSITORY_COVERAGE.json']))['subject_digest_sha256']
+          now=json.loads(c.RHKG_COVERAGE.read_bytes())['subject_digest_sha256']
+          rows=c.load_jsonl(c.RESOLUTION)
+          assert all(path.read_bytes()==data for path,data in c.outputs(rows).items())
+          sources=c.select_rh_core_theorem_sources(c.load_jsonl(c.SOURCE_DECLARATIONS))
+          assert [r['id'] for r in sources]==[r['source_declaration_id'] for r in rows]
+          srcsha=hashlib.sha256(c.SOURCE_DECLARATIONS.read_bytes()).hexdigest()
+          compilersha=c.REGISTERED_SHARDS.logical_digest(c.REGISTERED_SHARDS.load_rows(c.REPO))[0]
+          for row in rows:
+           assert row['lean_toolchain']==c.LEAN_TOOLCHAIN.read_text().strip() and row['source_surface_sha256']==srcsha
+           assert row['registered_compiler_receipt_sha256']==compilersha and row['rhkg_subject_digest_sha256']==prior
+           row['rhkg_subject_digest_sha256']=now
+          for path,data in c.outputs(rows).items():
+           assert data==path.read_bytes().replace(prior.encode(),now.encode()),path
+           path.write_bytes(data)
+          print(len(rows),srcsha,compilersha)
+          PY
+          cd ../../..
+          for step in ffbbp/rhkg_assurance graph/contact_quotient_view ool/rhkg_phase_atlas; do
+            python3 -B "research/RHRC/$step.py" --write
+            python3 -B "research/RHRC/$step.py" --check
+          done
+      - name: Check graph consistency and all deterministic graph products
+        run: |
+          set -euo pipefail
+          python3 -B research/RHRC/graph/validate.py
+          python3 -B research/RHRC/graph/build.py --check
+      - name: Package the exact generated delta
+        run: |
+          set -euo pipefail
+          python3 -B research/RHRC/graph/build.py --list-products | python3 -c 'import json,sys; print("\n".join(sorted(json.load(sys.stdin))))' > "$RUNNER_TEMP/active.txt"
+          git diff --name-only HEAD | LC_ALL=C sort > "$RUNNER_TEMP/delta.txt"
+          test -s "$RUNNER_TEMP/delta.txt"
+          test -z "$(LC_ALL=C comm -23 "$RUNNER_TEMP/delta.txt" "$RUNNER_TEMP/active.txt")"
+          test -z "$(grep -Ev '^research/RHRC/(graph|integration|ffbbp|ool)/generated/' "$RUNNER_TEMP/delta.txt" || true)"
+          git diff --check
+          git add -u -- research/RHRC
+          mkdir -p "$RUNNER_TEMP/result"
+          git write-tree > "$RUNNER_TEMP/result/tree"
+          cat "$RUNNER_TEMP/result/tree"
+          git diff --cached --binary --no-renames | gzip -n > "$RUNNER_TEMP/result/graph.diff.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-proof-guide-graph
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+  stage:
+    needs: [regenerate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: checked-proof-guide-graph
+          path: ${{ runner.temp }}/result
+      - name: Verify that only existing generated data changed
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          gzip -dc "$RUNNER_TEMP/result/graph.diff.gz" | git apply --cached --whitespace=nowarn
+          test "$(git write-tree)" = "$(cat "$RUNNER_TEMP/result/tree")"
+          git diff --cached --name-status --no-renames > "$RUNNER_TEMP/files"
+          cat "$RUNNER_TEMP/files"
+          test -s "$RUNNER_TEMP/files"
+          test -z "$(grep -Ev '^M[[:space:]]+research/RHRC/(graph|integration|ffbbp|ool)/generated/([a-zA-Z0-9._/-]+)\.jsonl?$' "$RUNNER_TEMP/files" || true)"
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$(git write-tree)" -p "$SOURCE" -m 'Refresh the repository graph and document index for the proof catalog' > "$RUNNER_TEMP/candidate"
+      - name: Create the isolated graph review ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          candidate=$(cat "$RUNNER_TEMP/candidate")
+          test "$(git show -s --format=%P "$candidate")" = "$SOURCE"
+          test "$(git rev-parse "$candidate^{tree}")" = "$(cat "$RUNNER_TEMP/result/tree")"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "$candidate:refs/heads/ops/proof-guide-candidate-0d5bb71e"
