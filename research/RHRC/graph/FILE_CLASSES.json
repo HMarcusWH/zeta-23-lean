@@ -24,6 +24,18 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "file_class": "DOCUMENTATION",
+      "id": "proof_guide_20261226",
+      "pattern": "\\APROOFS\\.md\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "proof_guide_20261226_policy",
+      "pattern": "\\Aresearch/RHRC/integration/documentation_combined/(?:test_)?proof_guide_scope\\.py\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "file_class": "RESEARCH_EXECUTABLE",
       "id": "s5_transfer_20261226_policy",
       "pattern": "\\Aresearch/RHRC/integration/documentation_combined/(?:test_)?s5_transfer_scope\\.py\\Z",

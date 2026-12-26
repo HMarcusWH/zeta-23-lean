@@ -1,6 +1,28 @@
 # Reproducing a result or a research check
 
+## Six checked endpoints
+
+The [proof guide](../PROOFS.md#six-checked-endpoints) identifies six declarations of Mathlib’s `RiemannHypothesis`. Five use the compact arithmetic of Alpöge, Claude and Anthropic. Those checks included Lean and Nanoda. The sixth uses OpenAI’s tensor arithmetic and has a local Lean check. The [verification index](../verification/README.md#six-checked-endpoints) links the results. The [research variants](../PROOFS.md#research-variants) have separate evidence requirements.
+
+For a **fresh check**, choose the revision and procedure below. The root `lake build` uses a different toolchain and does not compile these six endpoints. For a **historical check**, inspect the recorded run or archived compiler reports at their specific revision. Neither operation grants manual admission of RH, C1 or Step 4.
+
+For the first five endpoints, work on Linux from a clean checkout of the indicated commit with the historical Git objects available. The pinned workflows reconstruct separate Lean 4.35.0 stages. Follow the workflow for environment setup, source locks, compiler flags and sandbox checks. Keep every job’s source identity, run number and attempt together. Mixing receipts from different attempts invalidates the aggregate.
+
+### Route I
+
+At [`75c200a9`](https://github.com/HMarcusWH/zeta-23-lean/tree/75c200a9c90f96c5b67e468afd1d8a3afeda4188), follow the [strict compact/Perron procedure](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/verification/opica-strict-step4/README.md#reproduction) and [workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/.github/workflows/opica-strict-step4-review.yml). Check the source, the Perron, native and arithmetic jobs, both stock builds, the checker preflight, Nanoda and the final review packet. The [27 November run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) records all nine jobs.
+
+### Routes II and III
+
+At [`4af99494`](https://github.com/HMarcusWH/zeta-23-lean/tree/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af), reproduce the [staging action](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/.github/actions/native-three-proof-stage/action.yml) in the [qualification workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/.github/workflows/native-three-proof-review.yml). Use `windows` for the spectral argument (II) or `displacement` for the growth argument (III). Both use the same arithmetic window theorem. Each needs its own source, common build, independent build, alternate checker and aggregate. The [1 December run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) records the ten jobs. The weighted benchmark D3 was outside this run.
+
+### Compact window fallbacks
+
+At [`e8626e4f`](https://github.com/HMarcusWH/zeta-23-lean/tree/e8626e4f5545951d74d32d2efa1f8032b25b5b74), follow the [compact window procedure](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/verification/compact-window/README.md#reproduction-and-status) and [workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/.github/workflows/compact-window-review.yml). These two compositions use route I’s fixed-strip/Perron estimate to supply complete windows. The [29 November run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) shares source, common build and independent build jobs, then checks the spectral and displacement endpoints in separate Nanoda jobs before aggregation.
+
 ## Offline S5 build
+
+The [sixth endpoint](../research/S5Transfer/S5Transfer/Tensor.lean) is `Zeta23.S5Transfer.tensor_rh`. The [checked source](https://github.com/HMarcusWH/zeta-23-lean/tree/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer) is at `9b8e3bf5`. The [archive commit](https://github.com/HMarcusWH/zeta-23-lean/tree/b22fb725c4956d3a2bf23e2f3bd744fbfbc0ff0f/research/S5Transfer/verification) adds the compiler records. For the archive check use a checkout containing those records, such as this revision. For fresh compilation either revision with the same source lock works.
 
 From the repository root, Python 3.11 or later can check the [26 December records](../research/S5Transfer/verification/result.json) and rerun the finite experiments. No package install or repository fetch occurs.
 
@@ -15,13 +37,29 @@ python3 -I -B "$S5/build.py" reconstruct
 
 The receipt check validates the archived module inventory, source hashes and axiom reports. The last two commands check the finite certificates and regenerate all nine evidence files in a temporary directory. To compile Lean afresh, point `LEAN_HOME` at a local Linux Lean 4.34.1 distribution and `MATHLIB_HOME` at prebuilt Mathlib revision `d13f23b723b8a846827a245b89c10fc7d3f11612` with its dependencies. Use a new output directory.
 
+### Tensor RH only
+
+Use this smaller target when the question is whether the tensor argument gives RH. It compiles 1,015 OpenAI modules and the local `S5Transfer.Tensor` module. Run from the repository root after setting the two paths above.
+
+```sh
+python3 -I -B research/S5Transfer/build.py tensor \
+  --lean-home "$LEAN_HOME" --mathlib "$MATHLIB_HOME" \
+  --out /tmp/zeta23-tensor-rh --jobs 3
+```
+
+Check `success.json` for task `tensor` and count `1016`. The `logs/S5Transfer.Tensor.log` file reports the axioms of `tensor_rh`. The [archived consumer](../research/S5Transfer/verification/Check.txt) reports `propext`, `Classical.choice` and `Quot.sound`.
+
+### Full S5 build
+
+The full target includes the tensor endpoint, the native S5 deductions and the conditional final-moment result. It also works as a standalone command without a previous tensor build.
+
 ```sh
 python3 -I -B research/S5Transfer/build.py full \
   --lean-home "$LEAN_HOME" --mathlib "$MATHLIB_HOME" \
   --out /tmp/zeta23-s5-full --jobs 3
 ```
 
-Check `success.json` for task `full` and the [source lock](../research/S5Transfer/sources.json) digest. Consult `modules.jsonl` and the per-module logs for the declarations. The [build guide](../research/S5Transfer/README.md#run-offline) explains the smaller targets. The root Lean 4.33.0-rc2 project and the referee-edition stages keep their own pins.
+Check `success.json` for task `full`, count `1397` and the [source lock](../research/S5Transfer/sources.json) digest. Consult `modules.jsonl` and the per-module logs for the declarations. The [build guide](../research/S5Transfer/README.md#run-offline) explains the smaller targets. The root Lean 4.33.0-rc2 project and the referee-edition stages keep their own pins.
 
 ## December publication and source checks
 
@@ -50,7 +88,7 @@ and [generalized statement map](master-paper-generalizations.md). The
 historical TopG/VWin [direct](../verification/direct-arithmetic-window/README.md)
 and [displacement](../verification/direct-displacement/README.md) routes are
 separate. Full resource-gated and dispatch-only checks must be deliberately
-run and their exact-head receipts harvested; a skipped workflow is not a pass.
+run and the receipts checked against the exact revision. A skipped workflow provides no evidence.
 The older workflow inventory below is the historical guide.
 
 Choose the check that answers your question. Reading a declaration, replaying an
