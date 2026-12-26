@@ -1,7 +1,7 @@
 name: Six RH endpoints on main · Lean and Nanoda
 on:
   push:
-    branches: ['verify/rh-six-c60de92b-tensor-02']
+    branches: ['verify/rh-six-c60de92b-03']
 permissions:
   contents: read
 env:
@@ -12,20 +12,54 @@ env:
   LAKE_ARTIFACT_CACHE: 'false'
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
+  controls:
+    name: Summary rejection controls
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: six
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python3 -B six/test_summary.py -v
   replay:
-    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/verify/rh-six-c60de92b-tensor-02'
-    name: ${{ matrix.route }} · Lean + Nanoda
+    needs: controls
+    if: github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/verify/rh-six-c60de92b-03'
+    name: ${{ matrix.route }} · ${{ matrix.part }}
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
+        route: [strict, compact_windows, compact_displacement, native_windows, native_displacement]
+        part: [lean, nanoda]
         include:
+          - route: strict
+            module: Zeta23.RHReference.CompactEnergyAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate
+          - route: compact_windows
+            module: Zeta23.RHReference.CompactWindowAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_windows
+          - route: compact_displacement
+            module: Zeta23.RHReference.CompactDisplacementAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_displacement
+          - route: native_windows
+            module: Zeta23.RHReference.NativeDirectWindowAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_windows
+          - route: native_displacement
+            module: Zeta23.RHReference.NativeDirectDisplacementAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_displacement
           - route: tensor
+            part: both
             module: S5Transfer.Tensor
             theorem: Zeta23.S5Transfer.tensor_rh
     env:
       ROUTE: ${{ matrix.route }}
+      PART: ${{ matrix.part }}
       MODULE: ${{ matrix.module }}
       THEOREM: ${{ matrix.theorem }}
     steps:
@@ -53,7 +87,7 @@ jobs:
           test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
           test -z "$(git -C source status --porcelain)"
           mkdir "$RUNNER_TEMP/evidence"
-          printf '%s\n' "$SOURCE" "$SOURCE_TREE" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$ROUTE" "$MODULE" "$THEOREM" | tee "$RUNNER_TEMP/evidence/inputs.txt"
+          printf '%s\n' "$SOURCE" "$SOURCE_TREE" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$ROUTE" "$PART" "$MODULE" "$THEOREM" | tee "$RUNNER_TEMP/evidence/inputs.txt"
           if [[ "$ROUTE" = tensor ]]; then
             mkdir "$RUNNER_TEMP/native_epoch"
             cp source/research/S5Transfer/lean-toolchain "$RUNNER_TEMP/native_epoch/"
@@ -105,10 +139,13 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: ${{ matrix.route != 'tensor' }}
       - name: Build from source, check exact RH type and axioms, replay with leanchecker
-        if: matrix.route != 'tensor'
+        if: matrix.part == 'lean'
         run: bash harness/six/stage.sh build
+      - name: Build the endpoint for the independent check
+        if: matrix.part == 'nanoda'
+        run: bash harness/six/stage.sh compile
       - name: Compare with the isolated Mathlib statement using Nanoda and Lean
-        if: matrix.route != 'tensor'
+        if: matrix.part == 'nanoda'
         run: |
           set -euo pipefail
           bash harness/six/nanoda/check.sh "$RUNNER_TEMP/native_epoch" "$GITHUB_WORKSPACE/source" "$RUNNER_TEMP/evidence/kernel" "$MODULE" "$THEOREM"
@@ -126,7 +163,34 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rh-six-${{ matrix.route }}-c60de92b-${{ github.run_id }}-${{ github.run_attempt }}
+          name: rh-six-${{ matrix.route }}-${{ matrix.part }}-c60de92b-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/evidence/
+          retention-days: 90
+          if-no-files-found: error
+  summary:
+    needs: replay
+    name: All six routes · Lean and Nanoda
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: six
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check the sealed results of all eleven jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B six/summary.py "$RUNNER_TEMP/summary"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-six-summary-c60de92b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary/
           retention-days: 90
           if-no-files-found: error

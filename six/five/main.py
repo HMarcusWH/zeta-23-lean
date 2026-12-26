@@ -133,7 +133,7 @@ def prepare(stage, head, tree, epoch, native):
                 manifests={p: sha(Path(p)) for p in (overlay_path, strict_path)})
 
 
-def build(stage, out, routes, source):
+def build(stage, out, routes, source, replay=True):
     objects = stage / ".lake/build/lib/lean"
     require(not any(objects.rglob("*.olean")), "preexisting project objects")
     os.environ.update(LAKE_ARTIFACT_CACHE="false", LEAN_ABORT_ON_PANIC="1")
@@ -164,6 +164,8 @@ def build(stage, out, routes, source):
         return path
 
     record("build", "lake", "build", *(ROUTES[k][0] for k in routes))
+    if not replay:
+        return
     for key in routes:
         module, theorem = ROUTES[key]
         check = out / (key + ".lean")
@@ -186,7 +188,7 @@ def build(stage, out, routes, source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("prepare", "build", "verify"))
+    parser.add_argument("phase", choices=("prepare", "compile", "build", "verify"))
     parser.add_argument("--route", default="all")
     for arg in ("repo", "stage", "out"):
         parser.add_argument("--" + arg, required=True, type=lambda s: Path(s).resolve())
@@ -210,8 +212,8 @@ def main():
         require((source["head"], source["tree"]) == (a.head, tree), "wrong receipt source")
         require(native["inventory"](a.stage) == source["files"], "effective source drift")
         epoch["pins"](a.stage)
-        if a.phase == "build":
-            build(a.stage, a.out, routes, source)
+        if a.phase in ("compile", "build"):
+            build(a.stage, a.out, routes, source, replay=a.phase == "build")
             require(native["inventory"](a.stage) == source["files"], "source drift after build")
             epoch["pins"](a.stage)
     print("LEAN435", a.phase, "PASS", a.head, flush=True)
