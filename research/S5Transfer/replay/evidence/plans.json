@@ -1,0 +1,1468 @@
+{
+  "10-0": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "77370981496609211910363183/77371252455336267181195264"
+              ]
+            ],
+            [
+              [
+                "16460824009/77371252455336267181195264"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "10-1": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309484998734710185539765431/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "3329659875/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "10-2": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309485006617928364791515431/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "1789809125/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "10-3": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309485006297090015264577087/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "1877299937/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "10-4": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309485005730939898605330935/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "2022475011/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "4-0": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "308473475249537607216166135/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "-1005750750339/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "4-1": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "308715441012245996393215831/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "-877250710515/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "4-2": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "19303992399780603856772367/19342813113834066795298816"
+              ]
+            ],
+            [
+              [
+                "-197029728857/38685626227668133590597632"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "6-0": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "77371235287679896771881039/77371252455336267181195264"
+              ]
+            ],
+            [
+              [
+                "4143387065/77371252455336267181195264"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "6-1": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309484910278316036321447535/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "9977125289/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "6-2": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "4835701988983494617836335/4835703278458516698824704"
+              ]
+            ],
+            [
+              [
+                "1135550537/19342813113834066795298816"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "6-3": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "4835702248674976126489623/4835703278458516698824704"
+              ]
+            ],
+            [
+              [
+                "1014782509/19342813113834066795298816"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "8-0": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309484941202608505221351535/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "-8283642711/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "8-1": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309485009816085288687296775/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "72524341/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "8-2": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "19342813113770213447191575/19342813113834066795298816"
+              ]
+            ],
+            [
+              [
+                "-7990829/38685626227668133590597632"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "8-3": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "309485009805119659338539055/309485009821345068724781056"
+              ]
+            ],
+            [
+              [
+                "-127378999/154742504910672534362390528"
+              ]
+            ],
+            [
+              [
+                "-1/309485009821345068724781056"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "center": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-8227620996378633/9007199254740992"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "chebyshev-base": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-35308221078584689/36028797018963968"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "chebyshev-rate": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-68544679227517657/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "disk": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-36048813017307837/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "eta": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-4280014690706101/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "first": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-33982123692406143/36028797018963968"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "grid": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-10808783220877267/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "jensen": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-69642987230707447/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "jensen-count": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-12609152849684729/18014398509481984"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "mesh": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-48134713394393311/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "minimum": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-16028264117233071/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "prime-slack": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "13999/2000"
+              ]
+            ],
+            [
+              [
+                "1/1000"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1/1000"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1/1000"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "ratio": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-28719885100044433/36028797018963968"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "slope": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-17255291828594311/18014398509481984"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "tail": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-69388442877590595/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "tensor-expense": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "197/100"
+              ]
+            ],
+            [
+              [
+                "3/50"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1/1000"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1/1000"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  },
+  "theta-positive": {
+    "format": "encabulator/analysis-graph/1",
+    "nodes": [
+      {
+        "goal": {
+          "coefficients": [
+            [
+              [
+                "1"
+              ]
+            ],
+            [
+              [
+                "-52983525027888189/72057594037927936"
+              ]
+            ]
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "kind": "spectral-inertia"
+        },
+        "id": "inertia"
+      },
+      {
+        "id": "positive",
+        "parameters": {
+          "interval": [
+            "0",
+            "1"
+          ],
+          "strict": true
+        },
+        "parents": [
+          "inertia"
+        ],
+        "rule": "inertia-to-positivity"
+      }
+    ],
+    "target": "positive"
+  }
+}

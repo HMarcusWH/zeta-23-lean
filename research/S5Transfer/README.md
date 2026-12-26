@@ -1,0 +1,49 @@
+# Order-one S5 in one checkout
+
+This directory contains a standalone Lean build, a [research note](S5-Transfer.pdf) with [source](S5-Transfer.tex), and a finite [Encabulator and OPICA replay](replay/verify.py). All project-specific proof and replay sources live in Zeta23. The commands below run offline. They use no Git, Lake, package installation, submodules or external checkouts of the tensor and Encabulator projects.
+
+This is a reproduction branch under [Round 8, §8](../round8-native-20261214/specification/BUILD.md). It keeps the original Zeta23 toolchain, sources, receipts and claim registry intact. The proof uses OpenAI's tensor arithmetic. The independence claim is limited to avoiding the inherited Alpöge–Claude arithmetic route. No new proof of RH by deducing it from S5 is claimed.
+
+## What to check
+
+| File | Statement or check |
+| --- | --- |
+| [Tensor.lean](S5Transfer/Tensor.lean) | Uses four local theorems to rule out frequent excess and then specializes the critical line statement to Mathlib's `RiemannHypothesis`. |
+| [OrderOne.lean](S5Transfer/OrderOne.lean) | Starting from zero displacement, obtains an explicit order-one upper bound and both simultaneous inequalities for all sufficiently large horizons at any fixed positive order. |
+| [Closed.lean](S5Transfer/Closed.lean) | Applies Zeta23's zero-displacement equivalence and supplies `S5Abs 1`, `S5Contract 1 0` and both existential [native targets](../../Zeta23/Step4Compression/Native/S5/Targets.lean). |
+| [Moments.lean](S5Transfer/Moments.lean) | Defines the signed final moments, proves kernel and residue estimates, then deduces equation (10) from RH, summability and `Expansion`. |
+| [MomentLink.lean](S5Transfer/MomentLink.lean) | Supplies the zero-weight summability theorem from the in-tree Weil development. |
+| [Check.lean](S5Transfer/Check.lean) | Checks the native types, unfolds the two cofinal bounds and reports transitive axioms. The last theorem has type `Expansion → Equation10`. |
+
+The comparison fixes the digit prime, scale parameters, automorphism, and prices before choosing the admissibility constant. The upper bound gives a cap $B$. The lower bound supplies a witness of gain at least $B+1$ on the same eventual set of scales. At any scale with excess these inequalities contradict one another. The formal proof uses the actual upstream definitions. It does not identify those scales with the printed theta bands or import the upstream terminal theorem.
+
+The logical direction in Lean is **tensor comparison → RH → zero displacement → S5**. No assumption about the contour remainder enters the native S5 theorems. In the separate moment argument, **the uniform expansion in equation (6) is still a paper step**. Its error has a fixed exponent saving uniform in the final block. Checking the conditional theorem or finitely many moments does not establish that expansion.
+
+## Run offline
+
+From the repository root, use Python 3.11 or later with the standard library. The source and replay checks need neither Lean nor Mathlib.
+
+```sh
+S5=research/S5Transfer
+python3 -I -B "$S5/test_build.py"
+python3 -I -B "$S5/build.py" sources
+python3 -I -B "$S5/build.py" replay
+```
+
+For compilation, supply a local Linux Lean 4.34.1 distribution at `LEAN_HOME` and prebuilt Mathlib at `MATHLIB_HOME`. These standard tools and libraries are prerequisites. The compiler must be the actual binary in `bin/lean`. Mathlib must have its manifest, sources, `.lake/build/lib/lean/Mathlib.olean` and built dependencies under `.lake/packages` or alongside Mathlib in a Lake packages directory. The precise commits are in [sources.json](sources.json). The root Zeta23 toolchain is a different version.
+
+```sh
+python3 -I -B research/S5Transfer/build.py full \
+  --lean-home "$LEAN_HOME" --mathlib "$MATHLIB_HOME" \
+  --out /tmp/zeta23-s5-full --jobs 3
+```
+
+Always choose a new output directory. Set `--jobs 1` for machines with limited memory. Replace `full` with `moments`, `native`, `tensor` or `suppliers` to check a smaller root. The full command also includes [CheckMoments.lean](S5Transfer/CheckMoments.lean). Each mode verifies only its own scope.
+
+The builder stages the locked sources and applies the exact compatibility edits listed in [port.json](port.json) only in the output directory. Its search path starts with an empty project object directory. It records compiler invocations, source, object and log digests, exit codes and root axiom lists in `modules.jsonl`. A successful build writes `success.json`. Check the task name and lock digest before using a receipt. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The source inventory, the compiler run and the project's historical admission process are separate checks.
+
+## Provenance
+
+* Zeta23 base `cabedaba3501a3aabae2c39324dec284e6f44c65`. The 375 selected project modules and the OPICA code are used directly from this checkout.
+* OpenAI math `0a7d702ba75db81ba09de7600adeefcd637588c1`. The [OAI](OAI) subtree contains 1,015 original Lean modules and its [Apache 2.0 license](OAI/LICENSE). The local comparison adapts the argument in `Comparison/CriticalLine.lean`. The original comparison terminal, `Main` and `FormalConjectures` are excluded. The [ERH](../round8-native-20261214/specification/sources/ERH.pdf) and [ACH](../round8-native-20261214/specification/sources/ACH.pdf) papers are already in this repository.
+* Riemann-Encabulator-2 `d82dd20609d5e47e27e48c5f14e6cf6b3fd72994` supplies the exact finite solvers and checkers under [replay](replay), with [license](replay/LICENSE) and [notice](replay/NOTICE). The replay checks the paper dependency graph and finite evidence. It does not validate analytic limits or certify the Lean proof.

@@ -1,0 +1,138 @@
+{
+  "Zeta23.Analytic.RectangleLogDeriv": [
+    [
+      "          rw [hF, logDeriv_mul (f := fun s : ℂ => (s - q) ^ m q) (g := f) s\n",
+      "          erw [hF, logDeriv_mul (f := fun s : ℂ => (s - q) ^ m q) (g := f) s\n"
+    ],
+    [
+      "          rw [e1, logDeriv_mul (f := fun s : ℂ => (s - q) ^ analyticOrderNatAt f q) (g := h) s\n",
+      "          erw [e1, logDeriv_mul (f := fun s : ℂ => (s - q) ^ analyticOrderNatAt f q) (g := h) s\n"
+    ]
+  ],
+  "Zeta23.CCM.DictionaryArchDiagonal": [
+    [
+      "      logDeriv_mul q hG2q hp hdComp2q hdp,\n",
+      "      logDeriv_fun_mul q hG2q hp hdComp2q hdp,\n"
+    ],
+    [
+      "    rw [logDeriv_mul q hGq hG3q hdGq hdComp3q,\n",
+      "    rw [logDeriv_fun_mul q hGq hG3q hdGq hdComp3q,\n"
+    ],
+    [
+      "    rw [logDeriv_div q (by exact_mod_cast Real.pi_ne_zero) hsin\n",
+      "    rw [logDeriv_fun_div q (by exact_mod_cast Real.pi_ne_zero) hsin\n"
+    ],
+    [
+      "    rw [logDeriv_mul q hGq hG1q hdGq hdComp,\n",
+      "    rw [logDeriv_fun_mul q hGq hG1q hdGq hdComp,\n"
+    ]
+  ],
+  "Zeta23.CCM.NativeDampedCompletionResidual": [
+    [
+      "  rw [map_sub, (nativeCompletionAdjointKernel epsilon hepsilon).orthogonalProjectionOnto_eq_zero_iff.mpr hz,\n    sub_zero]\n",
+      "  rw [map_sub, (nativeCompletionAdjointKernel epsilon hepsilon).orthogonalProjectionOnto_eq_zero_iff.mpr hz]\n  exact sub_zero ((nativeCompletionAdjointKernel epsilon hepsilon).orthogonalProjectionOnto e)\n"
+    ]
+  ],
+  "Zeta23.CCM.UniversalSincSourceCharacteristic": [
+    [
+      "    Measure.isProbabilityMeasure_map measurable_neg.aemeasurable\n",
+      "    (Measure.isProbabilityMeasure_map_iff measurable_neg.aemeasurable).mpr inferInstance\n"
+    ]
+  ],
+  "Zeta23.CCM.UniversalSincSourceLaw": [
+    [
+      "  Measure.isProbabilityMeasure_map (measurable_sourceSampleSum hs).aemeasurable\n",
+      "  (Measure.isProbabilityMeasure_map_iff (measurable_sourceSampleSum hs).aemeasurable).mpr inferInstance\n"
+    ]
+  ],
+  "Zeta23.CCM.UniversalSincSourceTail": [
+    [
+      "    Measure.isProbabilityMeasure_map (measurable_sourceSamplePartialSum s N).aemeasurable\n",
+      "    (Measure.isProbabilityMeasure_map_iff (measurable_sourceSamplePartialSum s N).aemeasurable).mpr inferInstance\n"
+    ],
+    [
+      "  Measure.isProbabilityMeasure_map (measurable_sourceSampleTail hs N).aemeasurable\n",
+      "  (Measure.isProbabilityMeasure_map_iff (measurable_sourceSampleTail hs N).aemeasurable).mpr inferInstance\n"
+    ]
+  ],
+  "Zeta23.FromPNTPlus.StrongPNTPrefix": [
+    [
+      "      apply Finset.prod_le_prod\n",
+      "      apply Finset.prod_le_prod₀\n"
+    ],
+    [
+      "  apply Finset.prod_le_prod\n",
+      "  apply Finset.prod_le_prod₀\n"
+    ]
+  ],
+  "Zeta23.OPICAFollowup.AuxiliaryCompletions": [
+    [
+      "    _ ≤ ∏ _j∈Finset.range (k+2), (2*(1+‖p+1/2‖)*(k+1)) := by\n      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)\n",
+      "    _ ≤ ∏ _j∈Finset.range (k+2), (2*(1+‖p+1/2‖)*(k+1)) := by\n      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)\n"
+    ],
+    [
+      "      apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)\n",
+      "      apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)\n"
+    ]
+  ],
+  "Zeta23.OPICATerminal.Analytic.CharFamily": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.RvM.GammaSide": [
+    [
+      "  rw [e, logDeriv_mul (f := fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) (g := fun s : ℂ => Complex.Gamma (s / 2)) s hf hg hdf hdg]\n",
+      "  erw [e, logDeriv_mul (f := fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) (g := fun s : ℂ => Complex.Gamma (s / 2)) s hf hg hdf hdg]\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Common.Definitions": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Common.RateLemmas": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Native.ParityInterpolation.FinitePopulation": [
+    [
+      "import Mathlib\n",
+      "import Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts\n"
+    ]
+  ],
+  "Zeta23.Step4Compression.Native.S5.GreenJets": [
+    [
+      "import Zeta23.Step4Compression.Native.S5.GreenPolynomial\n",
+      "import Mathlib.Analysis.Calculus.ContDiff.Polynomial\nimport Zeta23.Step4Compression.Native.S5.GreenPolynomial\n"
+    ]
+  ],
+  "Zeta23.WeilEF.GammaRBracket": [
+    [
+      "  rw [hfun, logDeriv_mul s hpow_ne (by exact hGne) hdiff_pow hdiff_G,\n",
+      "  erw [hfun, logDeriv_mul s hpow_ne (by exact hGne) hdiff_pow hdiff_G,\n"
+    ]
+  ],
+  "Zeta23.WeilEF.Landau": [
+    [
+      "      refine Finset.prod_le_one (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n",
+      "      refine Finset.prod_le_one₀ (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n"
+    ],
+    [
+      "      refine Finset.prod_le_prod (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n",
+      "      refine Finset.prod_le_prod₀ (fun ρ _ => by positivity) (fun ρ hρ => ?_)\n"
+    ],
+    [
+      "  rw [logDeriv_prod (f := fun ρ w => (w - ρ) ^ m ρ)\n",
+      "  rw [logDeriv_fun_prod (f := fun ρ w => (w - ρ) ^ m ρ)\n"
+    ],
+    [
+      "(Mathlib's `logDeriv_prod` + `logDeriv_fun_pow`). -/\n",
+      "(Mathlib's `logDeriv_fun_prod` + `logDeriv_fun_pow`). -/\n"
+    ]
+  ]
+}
