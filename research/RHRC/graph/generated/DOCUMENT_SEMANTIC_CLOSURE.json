@@ -16,7 +16,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:AUDIT.md",
-      "heading_count": 30,
+      "heading_count": 32,
       "path": "AUDIT.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -28,7 +28,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:FORK_NOTES.md",
-      "heading_count": 20,
+      "heading_count": 22,
       "path": "FORK_NOTES.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -40,7 +40,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:README.md",
-      "heading_count": 12,
+      "heading_count": 13,
       "path": "README.md",
       "route_mentions": []
     },
@@ -130,7 +130,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/AGENT_GUIDE.md",
-      "heading_count": 6,
+      "heading_count": 8,
       "path": "docs/AGENT_GUIDE.md",
       "route_mentions": []
     },
@@ -140,7 +140,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/CURRENT_STATE.md",
-      "heading_count": 18,
+      "heading_count": 20,
       "path": "docs/CURRENT_STATE.md",
       "route_mentions": []
     },
@@ -160,7 +160,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/EXAMPLES.md",
-      "heading_count": 10,
+      "heading_count": 12,
       "path": "docs/EXAMPLES.md",
       "route_mentions": []
     },
@@ -170,7 +170,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/FRAMEWORKS.md",
-      "heading_count": 11,
+      "heading_count": 13,
       "path": "docs/FRAMEWORKS.md",
       "route_mentions": []
     },
@@ -180,7 +180,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/MATHEMATICAL_GLOSSARY.md",
-      "heading_count": 8,
+      "heading_count": 10,
       "path": "docs/MATHEMATICAL_GLOSSARY.md",
       "route_mentions": [
         "R001_exceptional_zero",
@@ -194,7 +194,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/PROJECT_GUIDE.md",
-      "heading_count": 19,
+      "heading_count": 21,
       "path": "docs/PROJECT_GUIDE.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -218,7 +218,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/REPRODUCIBILITY.md",
-      "heading_count": 22,
+      "heading_count": 23,
       "path": "docs/REPRODUCIBILITY.md",
       "route_mentions": []
     },
@@ -238,7 +238,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/RESULTS_AND_FORMALIZATION.md",
-      "heading_count": 61,
+      "heading_count": 62,
       "path": "docs/RESULTS_AND_FORMALIZATION.md",
       "route_mentions": []
     },
@@ -248,7 +248,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/REUSABLE_COMPONENTS.md",
-      "heading_count": 30,
+      "heading_count": 31,
       "path": "docs/REUSABLE_COMPONENTS.md",
       "route_mentions": []
     },
@@ -468,7 +468,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:research/RHRC/CURRENT_RESEARCH_PLAN.md",
-      "heading_count": 74,
+      "heading_count": 75,
       "path": "research/RHRC/CURRENT_RESEARCH_PLAN.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -7946,6 +7946,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:research/S5Transfer/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/S5Transfer/README.md",
+      "heading_count": 5,
+      "path": "research/S5Transfer/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:research/round8-native-20261214/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -10504,7 +10514,7 @@
       "route_mentions": []
     }
   ],
-  "entry_count": 1027,
+  "entry_count": 1028,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",
