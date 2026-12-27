@@ -2,7 +2,7 @@
 
 ## Seven checked endpoints
 
-The [proof catalog](../PROOFS.md#seven-checked-endpoints) groups seven RH conclusions without premises by route. The receipts cover two revisions.
+The [proof catalog](../PROOFS.md#seven-checked-endpoints) groups seven RH conclusions without premises by route. The archived receipts cover two revisions. To check a single revision, [run all seven on main](../docs/REPRODUCIBILITY.md#all-seven-on-main). The combined summary requires twelve proof jobs and checks each receipt against the event commit and tree.
 
 | Selection | Source | Evidence |
 | --- | --- | --- |
@@ -44,6 +44,8 @@ The [December referee edition](../papers/2026-12-04/master/README.md) uses II an
 The [new native proof](native-tensor-step4/README.md) supplies S5 and C1 before RH. The [earlier full tensor build](../docs/REPRODUCIBILITY.md#full-s5-build) starts from RH to obtain zero displacement, `S5Abs 1`, `S5Contract 1 0` and both existential suppliers. These are consequences of the sixth endpoint. The separate last-moment result has type `Expansion → Equation10`. [Checking the archive](../research/S5Transfer/README.md#verified-scope-on-26-december-2026) validates the saved compiler records without invoking Lean.
 
 ## Research variants
+
+The [independent prime-ramp and repaired prefix proposals](../docs/PROJECT_GUIDE.md#independent-native-step-4) are open research. Their finite comparisons are separate from kernel receipts.
 
 Use the [research inventory](../PROOFS.md#research-variants) to identify other compositions and their shared arithmetic. The [29 November proof job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257953464) at [`b4e8e58f`](https://github.com/HMarcusWH/zeta-23-lean/tree/b4e8e58f41fcd8fc9c1df1c9ad6c1a16fc37ffe2) passed for the [generalized statements in Papers XXXIV and XXXV](../docs/master-paper-generalizations.md).
 

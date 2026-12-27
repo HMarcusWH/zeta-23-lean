@@ -11,6 +11,12 @@
 
 **Manual admission remains open for RH, C1 and Step 4.** The compiler results above answer a different question from the [independent review of the companion’s geometry](../papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md). The [23 other named RH declarations](../PROOFS.md#research-variants) are cataloged separately.
 
+The [combined replay](REPRODUCIBILITY.md#all-seven-on-main) checks all seven endpoints at one event commit. The historical records above retain their original source revisions. Cite a fresh run only after its complete summary succeeds.
+
+## Independent Step 4 research
+
+**OPEN.** The [new research direction](PROJECT_GUIDE.md#independent-native-step-4) asks for a signed arithmetic estimate that would supply S5 and C1 without the two existing arithmetic inputs. The finite checks concern the convolution identity and sign controls. The cofinal bound is unproved. The [source inventory](../verification/native-tensor-step4/README.md#source-provenance) also identifies inherited analytic dependencies in the checked seventh endpoint.
+
 ## Native tensor Step 4
 
 The [native profile](../research/NativeTensorStep4/README.md) closes the exact order-one S5 conjunction and cofinal moment-slice C1 contract using OpenAI arithmetic. Neither supplier depends on RH or on the other supplier. The existing generated-pair consumer yields RH from C1.

@@ -1,8 +1,20 @@
 # Reproducing a result or a research check
 
+## All seven on main
+
+Select [Seven RH endpoints on main · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/workflows/rh-six-main.yml), choose **Run workflow**, select `main` and leave **endpoints** at `seven`. The equivalent command is
+
+```sh
+gh workflow run rh-six-main.yml --repo HMarcusWH/zeta-23-lean --ref main -f endpoints=seven
+```
+
+The workflow retains its historical filename. It fixes one source commit and tree for every job. The five Lean 4.35.0 endpoints each have separate Lean and Nanoda jobs. Each of the two Lean 4.34.1 tensor routes has a combined job with both Lean kernels and Nanoda. For the seventh, the workflow builds S5, C1 and the generated pair in order without project cache reuse.
+
+A complete run has 14 jobs including controls and the summary. Download `rh-seven-summary-<short SHA>-<run>-<attempt>`. Check the source commit, tree, seven distinct theorem names and 12 job bundles in `index.json`. A partial rerun retains an earlier successful job only when its receipt matches GitHub’s current job record for that run. See the [collector guide](../verification/rh-six/README.md#run-the-kernels-on-main).
+
 ## Native tensor Step 4
 
-The [seventh endpoint](../PROOFS.md#native-tensor-step-4) and the [first six](#six-checked-endpoints) have separate workflows. To check the saved S5 and C1 evidence against the staged inputs, run these commands from the repository root with Python 3.12.
+The [seventh endpoint](../PROOFS.md#native-tensor-step-4) and the [first six](#six-checked-endpoints) have separate historical receipts. To check the saved S5 and C1 evidence against the staged inputs, run these commands from the repository root with Python 3.12.
 
 ```sh
 python3 -I -B verification/native-tensor-step4/verify_archive.py
@@ -30,7 +42,7 @@ Expect six `PASS` lines and a summary of 11 job receipts at [`c60de92b`](https:/
 
 ### Run Lean and Nanoda on main
 
-In GitHub Actions, select [the six-route workflow](../.github/workflows/rh-six-main.yml), choose **Run workflow** and select `main`. The manual trigger (`workflow_dispatch`) fixes the source revision for the run. Follow the [verification guide](../verification/rh-six/README.md) for the pinned dependencies and output files.
+In GitHub Actions, select [the combined workflow](../.github/workflows/rh-six-main.yml), choose **Run workflow**, select `main` and set **endpoints** to `six` for the original selection. The manual trigger (`workflow_dispatch`) fixes the source revision for the run. Follow the [verification guide](../verification/rh-six/README.md) for the pinned dependencies and output files.
 
 * For each of the five compact and native routes, compare the `.olean` SHA-256 values across the two Lean 4.35.0 builds. A mismatch now fails the summary. The archived run recorded all five matches before the check became mandatory.
 * For the tensor route, inspect the combined job. Lean 4.34.1 compiles the theorem, and the Lean 4.36.0 comparator checks the exported solution with Lean default, Lean paranoid and Nanoda.

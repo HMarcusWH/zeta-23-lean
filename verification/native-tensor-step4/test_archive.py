@@ -51,6 +51,30 @@ class EvidenceControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "crossover"):
                     a.check_dependencies(stage, names, origins ^ {"NativeTensor.S5"})
 
+    def test_live_reader_refuses_incremental_archived_modules(self):
+        # The historical ZIP is valid only under the pinned incremental profile.
+        with a.archive(a.ORDERED) as z, self.assertRaisesRegex(ValueError, "unexpected reuse"):
+            a.live(z, a.ORDERED["commit"], a.ORDERED["tree"], a.ORDERED["run"], 1)
+
+    def test_live_summary_reads_the_finish_object_and_rejects_mixed_tools(self):
+        from unittest.mock import patch
+        with a.archive(a.ORDERED) as z:
+            r = a.read(z, "checks/receipt.json")
+            for stage in r["stages"].values():
+                stage["cache_enabled"] = False
+            root = json.loads(z.read("build/modules.jsonl").splitlines()[-1])
+            fixture = (r, [root], {root["module"]: root["objects"]}, [], set())
+            with patch.object(a, "plan", return_value=(None, None)), \
+                    patch.object(a, "check_ordered", return_value=fixture) as check:
+                live = a.live(z, "head", "tree", 100, 2)
+                check.assert_called_once_with(z, None, None, dict(commit="head", tree="tree", run=100),
+                                              attempt=2, expected_reuse=0)
+                self.assertEqual(live["theorem"], a.PREFIX + "throughGeneratedPair")
+                self.assertEqual(live["olean_sha256"], root["objects"]["Finish.olean"])
+                r["tools"]["judge"]["version"] = "different"
+                with self.assertRaisesRegex(ValueError, "toolchain"):
+                    a.live(z, "head", "tree", 100, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

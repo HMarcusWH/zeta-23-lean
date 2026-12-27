@@ -25,6 +25,18 @@ An imported module can supply many declarations or none. The [Lean audit](../../
 
 The roots share 21,497 declarations from 945 OAI modules. Both suppliers use the strict selector, [witness construction](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Witness.lean) and [comparison](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Compare.lean). Neither reaches the other, the earlier tensor endpoint or an unconditional zero-displacement result. Only the final root reaches the stock RH declaration. The parity comparison proves both cases of its split on zero displacement.
 
+## Source provenance
+
+The [original fork inventory](../../UPSTREAM_BASELINE.json) gives the Git baseline. Match the module origins in each `build/audit/*.jsonl` trace to the corresponding Lean paths at that baseline. Compare the repository blobs before any staged compatibility edits.
+
+| Root | `OAI` modules | `Zeta23` modules | `NativeTensor` modules | Fork paths within `Zeta23` | Identical Git blobs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `orderOne` | 945 | 155 | 3 | 43 | 41 |
+| `nativeC1` | 945 | 160 | 3 | 43 | 41 |
+| `throughGeneratedPair` | 945 | 411 | 4 | 46 | 44 |
+
+The last two columns are subsets of the `Zeta23` column. Of the 46 terminal paths, `Zeta23/Poisson/PaperFT.lean` and `Zeta23/ZetaReflect.lean` have changed since the fork. The terminal adds three `XiPrime` paths over C1. This counts reachable source paths, without assigning authorship to every declaration. The [independent route](../../docs/PROJECT_GUIDE.md#independence-checks) must address both the arithmetic input and inherited analytic proofs.
+
 ## Verify the saved evidence
 
 From the repository root with Python 3.12, run
@@ -39,6 +51,6 @@ The [reader](verify_archive.py) pins both artifact hashes and rebuilds the index
 
 Inside the ordered ZIP, inspect `build/modules.jsonl`, the three `build/*-compiled.json` reports and `build/audit/*.jsonl`. See `checks/receipt.json` for the statements, `checks/controls.json` for rejection results and `checks/native-comparator.log` for the three acceptances. The separate challenge and invalid control fixtures are isolated from the proof sources.
 
-For a **fresh kernel check**, dispatch [Native tensor Step 4](../../.github/workflows/native-tensor-step4.yml) on the desired revision. Manual runs start clean. The archives contain digests and logs. A fresh run regenerates the compiled objects and kernel exports. The [build guide](../../research/NativeTensorStep4/README.md#reproduction) also supports stopping after an individual stage.
+For a [fresh run of all seven](../../docs/REPRODUCIBILITY.md#all-seven-on-main), use the combined workflow. For **native Step 4 alone**, dispatch [Native tensor Step 4](../../.github/workflows/native-tensor-step4.yml) on the desired revision. Manual runs start clean. The archives contain digests and logs. A fresh run regenerates the compiled objects and kernel exports. The [build guide](../../research/NativeTensorStep4/README.md#reproduction) also supports stopping after an individual stage.
 
 The result applies to this source port and arithmetic lineage. Manual admission of RH, C1 and Step 4 remains open. The original printed theta-band reconstruction and the separate `Expansion → Equation10` implication retain their own scopes.

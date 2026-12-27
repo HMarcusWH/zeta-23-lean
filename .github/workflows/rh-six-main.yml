@@ -1,11 +1,24 @@
-name: Six RH endpoints on main · Lean and Nanoda
+name: Seven RH endpoints on main · Lean and Nanoda
 on:
   workflow_dispatch:
+    inputs:
+      endpoints:
+        description: Endpoints to verify from this main revision
+        type: choice
+        options: [seven, six]
+        default: seven
+        required: true
+  # The initial merge may opt in explicitly. Ordinary main pushes do not launch builds.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rh-six-main.yml']
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/rh-six-main.yml'
       - 'verification/rh-six/**'
+      - 'verification/native-tensor-step4/**'
+      - 'research/NativeTensorStep4/**'
 permissions:
   contents: read
 env:
@@ -16,12 +29,14 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   controls:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[verify-seven]')
     name: Receipt archive, source staging and rejection controls
     outputs:
+      scope: ${{ steps.pin.outputs.scope }}
       tree: ${{ steps.pin.outputs.tree }}
       short: ${{ steps.pin.outputs.short }}
     runs-on: ubuntu-22.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -32,18 +47,26 @@ jobs:
           python-version: '3.12'
       - name: Bind all jobs to the event commit and its tree
         id: pin
+        env:
+          SCOPE: ${{ inputs.endpoints || 'seven' }}
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" != refs/heads/main ]]; then
             echo "Select main for a full replay" >&2
             exit 1
           fi
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            git log -1 --format=%B | grep -Fxq '[verify-seven]'
+          fi
+          test "$SCOPE" = seven || test "$SCOPE" = six
+          echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
           test "$(git rev-parse HEAD)" = "$SOURCE"
           echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           echo "short=${SOURCE:0:8}" >> "$GITHUB_OUTPUT"
       - name: Check the historical archive and reject inconsistent receipts
         run: |
           set -euo pipefail
+          python3 -I -B verification/native-tensor-step4/verify_archive.py
           python3 -B verification/rh-six/verify_archive.py
           python3 -B -m unittest discover -s verification/rh-six -v
           python3 -O -B -m unittest discover -s verification/rh-six
@@ -57,7 +80,7 @@ jobs:
           test -z "$(git status --porcelain)"
   replay:
     needs: controls
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/main'
     name: ${{ matrix.route }} · ${{ matrix.part }}
     runs-on: ubuntu-22.04
     timeout-minutes: 360
@@ -193,15 +216,100 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rh-six-${{ matrix.route }}-${{ matrix.part }}-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: rh-${{ needs.controls.outputs.scope }}-${{ matrix.route }}-${{ matrix.part }}-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/evidence/
           retention-days: 90
           if-no-files-found: error
-  summary:
-    needs: [controls, replay]
+  native:
+    name: native_tensor · both
+    needs: controls
+    if: >-
+      github.event_name != 'pull_request' && github.repository == 'HMarcusWH/zeta-23-lean' &&
+      github.ref == 'refs/heads/main' && needs.controls.outputs.scope == 'seven'
     env:
       SOURCE_TREE: ${{ needs.controls.outputs.tree }}
-    name: All six routes · Lean and Nanoda
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Bind the native proof to the same event tree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          python3 -I -B research/NativeTensorStep4/build.py sources
+          python3 -I -B research/NativeTensorStep4/test_build.py
+          python3 -I -B -O research/NativeTensorStep4/test_build.py
+          mkdir "$RUNNER_TEMP/epoch"
+          cp research/S5Transfer/lean-toolchain "$RUNNER_TEMP/epoch/"
+          printf 'name = "NativeTensorTools"\n' > "$RUNNER_TEMP/epoch/lakefile.toml"
+          printf '%s\n' '{"version":"1.2.0","packagesDir":".lake/packages","packages":[],"name":"NativeTensorTools","lakeDir":".lake"}' > "$RUNNER_TEMP/epoch/lake-manifest.json"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Ensure the independent checker has its sandbox
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
+      - name: Set up the fixed Mathlib revision
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1
+          echo "PREFIX=$(lean --print-prefix)" >> "$GITHUB_ENV"
+          ml=d13f23b723b8a846827a245b89c10fc7d3f11612
+          git init -q mathlib
+          git -C mathlib remote add origin https://github.com/leanprover-community/mathlib4.git
+          git -C mathlib fetch --no-tags --depth=1 origin "$ml"
+          git -C mathlib checkout -q --detach "$ml"
+          test "$(git -C mathlib rev-parse HEAD)" = "$ml"
+          (cd mathlib && lake exe cache get) >mathlib.log 2>&1 || { tail -c 5000 mathlib.log; exit 1; }
+          df -h .
+      - name: Check S5 first, then C1, then the generated pair without a project cache
+        run: |
+          set -euo pipefail
+          python3 -I -B research/NativeTensorStep4/build.py finish --lean-home "$PREFIX" \
+            --mathlib "$RUNNER_TEMP/mathlib" --out "$RUNNER_TEMP/build" --jobs 3
+          test -z "$(git status --porcelain)"
+      - name: Bind results to the source, checker and invocation
+        run: bash research/NativeTensorStep4/check.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rh-seven-native_tensor-both-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/build/*.json*
+            ${{ runner.temp }}/build/logs
+            ${{ runner.temp }}/build/audit/*.log
+            ${{ runner.temp }}/build/audit/*.jsonl
+            ${{ runner.temp }}/checks
+            ${{ runner.temp }}/mathlib.log
+          if-no-files-found: error
+          retention-days: 90
+  summary:
+    needs: [controls, replay, native]
+    if: >-
+      ${{ !cancelled() && needs.controls.result == 'success' && needs.replay.result == 'success' &&
+      ((needs.controls.outputs.scope == 'seven' && needs.native.result == 'success') ||
+       (needs.controls.outputs.scope == 'six' && needs.native.result == 'skipped')) }}
+    env:
+      SOURCE_TREE: ${{ needs.controls.outputs.tree }}
+    name: All ${{ needs.controls.outputs.scope }} routes · Lean and Nanoda
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     permissions:
@@ -211,18 +319,22 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          sparse-checkout: verification/rh-six
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Check the sealed results of all eleven jobs
+      - name: Verify the complete inventory, source identities and kernel receipts
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B verification/rh-six/summary.py "$RUNNER_TEMP/summary"
+          SCOPE: ${{ needs.controls.outputs.scope }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          python3 -B verification/rh-six/summary.py "$RUNNER_TEMP/summary" --scope "$SCOPE"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-six-summary-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: rh-${{ needs.controls.outputs.scope }}-summary-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/summary/
           retention-days: 90
           if-no-files-found: error

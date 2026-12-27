@@ -4,6 +4,14 @@
 
 The [first six](#six-checked-endpoints) and the [native Step 4 endpoint](#native-tensor-step-4) have the same target and three standard axioms. The two sets have distinct checked revisions. The seven endpoints share two arithmetic inputs.
 
+| Looking for | Read |
+| --- | --- |
+| The tensor route that supplies Step 4 before RH | [Native tensor Step 4](#native-tensor-step-4) |
+| The original five compact or native deductions and the first tensor proof | [Six checked endpoints](#six-checked-endpoints) |
+| A single revision checked with both kernels | [Replay all seven on main](docs/REPRODUCIBILITY.md#all-seven-on-main) |
+| A route independent of both external arithmetic inputs | [Open native research](#independent-step-4-research) |
+| Other named theorems and related assumptions | [23 research variants](#research-variants) |
+
 ## Native tensor Step 4
 
 [Run 52055154725](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52055154725) checked **`Zeta23.NativeTensor.throughGeneratedPair : _root_.RiemannHypothesis`** at [`2a251714`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Finish.lean) on 27 December 2026. Lean default, Lean paranoid and Nanoda accepted a single export with seven statements. Only one concludes RH.
@@ -50,7 +58,7 @@ The spectral argument passes through C1 and the generated pair. The displacement
 
 ## Reproduce the checks
 
-For the seventh endpoint, follow the [native S5 and C1 procedure](docs/REPRODUCIBILITY.md#native-tensor-step-4). Use the [six-route procedure](docs/REPRODUCIBILITY.md#six-checked-endpoints) to audit the archived result or run the checks on a new revision of `main`. The default root build covers only part of the repository.
+For a common source revision, [replay all seven endpoints](docs/REPRODUCIBILITY.md#all-seven-on-main). For the seventh endpoint alone, follow the [native S5 and C1 procedure](docs/REPRODUCIBILITY.md#native-tensor-step-4). Use the [six-route procedure](docs/REPRODUCIBILITY.md#six-checked-endpoints) to audit the archived result or run the checks on a new revision of `main`. The default root build covers only part of the repository.
 
 ### Earlier checks
 
@@ -62,6 +70,12 @@ For [earlier receipts](verification/README.md#earlier-checks), use a clean check
 | Both compact fallbacks | Use the [compact-window instructions](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/verification/compact-window/README.md#reproduction-and-status) and both alternate checks in the [Lean 4.35.0 workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/.github/workflows/compact-window-review.yml). |
 | II and III | Follow the [Lean 4.35.0 qualification workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/.github/workflows/native-three-proof-review.yml) for `windows` and `displacement` separately. |
 | Tensor | Use the [offline Lean 4.34.1 build](https://github.com/HMarcusWH/zeta-23-lean/blob/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer/README.md#run-offline). Select `tensor` for RH or `full` to include S5. [Archived record verification](research/S5Transfer/README.md#verified-scope-on-26-december-2026) checks the stored evidence without recompiling. |
+
+## Independent Step 4 research
+
+**OPEN.** The [direct prime-ramp proposal](docs/PROJECT_GUIDE.md#one-window-for-s5-and-c1) would supply both S5 and C1 from one sequence of full windows. Its missing input is a [signed upper bound](docs/PROJECT_GUIDE.md#the-signed-arithmetic-estimate) on the cross terms between distinct squarefree classes. The [repaired prefix alternative](docs/PROJECT_GUIDE.md#repaired-prefix-alternative) retains the current argument from a failed bound to a specific zero. Both would replace the tensor comparison.
+
+Neither proposal has a terminal Lean declaration. They count toward neither the seven endpoints nor the 23 additional declarations. Full independence also requires an audit of [source provenance](verification/native-tensor-step4/README.md#source-provenance).
 
 ## Research variants
 

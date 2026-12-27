@@ -10,6 +10,7 @@ The [27 December 2026 run](https://github.com/HMarcusWH/zeta-23-lean/actions/run
 | The native spectral and displacement deductions | [Referee edition](#referee-edition-and-corrected-research-papers) | [Routes II and III](REPRODUCIBILITY.md#routes-ii-and-iii) |
 | The tensor proof and the order-one consequences | [Tensor comparison](../research/S5Transfer/S5Transfer/Tensor.lean) | [Order-one S5](#order-one-s5) and [proof dependencies](../research/S5Transfer/verification/Check.txt) |
 | Direct native Step 4 | [Shared comparison](../research/NativeTensorStep4/NativeTensor/Compare.lean) | [S5, C1 and the generated pair](#native-step-4-closure) |
+| Independent Step 4 research | [Signed prime ramp and repaired prefix](PROJECT_GUIDE.md#independent-native-step-4) | Open estimates and finite tests. Neither has a terminal declaration. |
 | A declaration outside the seven | [Research variants](../PROOFS.md#research-variants) | [How to read the evidence](#how-to-read-the-evidence) |
 
 ## Native Step 4 closure

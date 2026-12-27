@@ -15,6 +15,8 @@ Three endpoints use other arguments. [Route I](../Zeta23/RHReference/CompactEner
 
 [Lean and Nanoda checked the first six conclusions](../verification/rh-six/README.md) at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) on 27 December 2026. The [seventh check](../verification/native-tensor-step4/README.md) at `2a251714` uses the second of the same two arithmetic lineages. The [verification index](../verification/README.md) links the earlier checks by revision.
 
+[Independent native Step 4](#independent-native-step-4) is the open research direction. The two tensor routes below explain which external arithmetic it would replace.
+
 ## Native tensor Step 4
 
 Let $D$ denote the actual displacement supremum. Both proofs use a [strict selector](../Zeta23/OPICATerminal/DisplacementCore.lean) once a failed estimate would force $D>t>0$. The selected zero gives a [witness of frequent excess](../research/NativeTensorStep4/NativeTensor/Witness.lean). The [comparison](../research/NativeTensorStep4/NativeTensor/Compare.lean) fixes the two prices before choosing the admissibility budget. The upper bound supplies $B$. At a sufficiently late excess scale the lower construction supplies $B+1$ for the same data, a contradiction.
@@ -28,6 +30,138 @@ Let $D$ denote the actual displacement supremum. Both proofs use a [strict selec
 The 26 December build takes a different starting point from the four-step programme below. [Tensor.lean](../research/S5Transfer/S5Transfer/Tensor.lean) fixes the digit prime, scale parameters, automorphism and prices. The arithmetic bound caps the gain by $B$ at sufficiently large scales with excess. The geometric theorem constructs an admissible witness with gain at least $B+1$ at the same scales. This excludes the frequent excess that failure of the critical-line statement would force.
 
 Specializing to the rational field gives RH. The [native rate theorem](../Zeta23/Step4Compression/Native/S5/LongRateComplete.lean) then has limit zero. For any fixed positive order and any positive tolerance, both inequalities hold at the same sufficiently large horizons. [The checked suppliers](../research/S5Transfer/S5Transfer/Closed.lean) specialize to order one and contraction factor zero. The [final-moment proof](RESULTS_AND_FORMALIZATION.md#order-one-s5) has a separate premise.
+
+## Independent native Step 4
+
+**OPEN · 27 December 2026.** Can the project's own arithmetic supply both native bounds before RH, without either the OpenAI tensor comparison or the Alpöge–Claude arithmetic port? The [seventh endpoint](../PROOFS.md#native-tensor-step-4) gives the right contracts to aim for. It still uses OpenAI arithmetic. The proposal below combines the signed sums of [Path A](#the-modern-paths-ad) with the full detector window of Path C.
+
+| Route under investigation | Input to prove | Where it enters |
+| --- | --- | --- |
+| [Prime ramp](#one-window-for-s5-and-c1) | A one-sided bound on correlations between distinct squarefree classes | Bounds S5 and C1 directly on the same window |
+| [Repaired Möbius prefix](#repaired-prefix-alternative) | Simultaneous cancellation in a finite family of signed moments at arbitrarily late levels | Contradicts a specific right zero selected by either failed bound |
+
+These are alternative research targets. Neither adds a checked RH declaration. The reductions are paper arguments awaiting review and Lean formalization. The missing cancellation estimate in each has the strength of RH. In particular, the [existing exact S5 rate](../Zeta23/Step4Compression/Native/S5/LongRateComplete.lean) already takes a cofinal subpower bound at one fixed order to RH. Invoking a prior RH result to obtain that bound would defeat the purpose of this investigation.
+
+### One window for S5 and C1
+
+Start from the [literal prime ramp](../Zeta23/OPICARound6/PrimeDeficit/Source.lean#L66), including every prime power. For the proposed common input, square the full ramp. The current `literalGEnergy` squares its positive part.
+
+$$
+G(x)=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x,
+\qquad E(Y)=\int_Y^{Y^{3/2}}|G(x)|^2\,\frac{dx}{x^2}.
+$$
+
+For integers $L\ge2$ set $Y=L^2$ and $T=L^3$. Seek $E(Y)\le Y^\eta$ for every $\eta>0$ at arbitrarily large $L$. This single estimate would serve two different purposes.
+
+1. **S5 first.** Set $X=T$, $A=X/\log^2 X$ and $w=\log X-\log A$. Eventually $A\ge Y$. The [order-one background identity](../Zeta23/Step4Compression/Native/S5/LocalVolterra.lean) leaves $e^{-t/2}G(e^t)$ on $[\log A,\log X]$. Use this background in the quotient, then apply Cauchy–Schwarz and [Type I transport](../Zeta23/Step4Compression/Native/S5/TypeITransport.lean) with $\alpha=1/4$. The transport exponent $1/2-2\alpha$ vanishes. The resulting bound is $\operatorname{longStandard}(1,X)\le\sqrt{wE(Y)}+C(1+\log X)w$. For requested tolerance $\varepsilon>0$, take $\eta=\varepsilon$. The power in the first term is at most $X^{\varepsilon/3}$. Absorb the logarithms and the extra 1 to obtain [both order-one targets](../Zeta23/Step4Compression/Native/S5/Targets.lean) at the same $X$.
+2. **C1 second.** Obtain $\delta>0$ from the [both-parity comparison](../Zeta23/OPICATerminal/PowerDetectorSupply.lean). Choose $0<\eta<\delta$. Since `literalGEnergy` is at most $E$, the [cofinal receiver](../Zeta23/RHReference/CofinalEnergyClosure.lean) gives normalized error at most $1/n$ after selecting a window beyond the comparison onset and $\exp(n+2)$. Keep both parity witnesses at $\log Y$ and the original quartic cutoff before taking the C1 disjunction.
+
+For a shared window, take the smaller exponent and the larger onset. This route needs only arbitrarily late good windows. It would leave the [generated trial pair](../Zeta23/RHReference/Step123MomentHandoff.lean) downstream of C1 and avoid selecting a zero to establish the arithmetic estimate.
+
+### The signed arithmetic estimate
+
+For $L^2\le x<L^3$ integral let $R_x=\lfloor\sqrt{x}\rfloor$. With the [kernel defined below](#constructing-the-centered-kernel), form
+
+$$
+W_T(x)=\sum_{1\le a<c\le R_x}\mu(a)\mu(c)B_T(x/(ac)),\qquad
+\mathcal E_L=\sum_{x=L^2}^{L^3-1}\frac{W_T(x)^2}{x^2}.
+$$
+
+**OPEN (W).** Prove that for each $\eta>0$ and each $L_0$ there is an integer $L\ge\max(2,L_0)$ with $\mathcal E_L\le (L^2)^\eta$. One may decrease $\eta$ to absorb constants and logarithms.
+
+Here is the proposed reduction. Write $\mu_R$ for the truncation of $\mu$ through $R=R_x$ and $\mathbf 1$ for the constant-one arithmetic function. In Dirichlet convolution, $(\mu-\mu_R)*\mathbf 1*(\mu-\mu_R)$ is supported from $(R+1)^2$ onwards. Thus $\mu=2\mu_R-\mu_R*\mathbf 1*\mu_R$ through $x$. Using $\mu*\log=\Lambda$ gives the finite identity
+
+$$
+\sum_{n\le x}\Lambda(n)(x/n-1)-F(x)
+=2\sum_{a\le R}\mu(a)H(x/a)
+-\sum_{a\le R}\mu(a)^2 B_T(x/a^2)-2W_T(x).
+$$
+
+The first two sums cost $O(\sqrt x\log^2(2x))$. The difference between $F(x)$ and the main term $x\log x-(1+\gamma)x$ is uniformly bounded. On a unit cell the ramp varies by $O(\log^2(2x))$ using $\Lambda(n)\le\log n$. Squaring and summing yields $E(L^2)\ll\mathcal E_L+\log^5(2T)$. The unchanged interval and its $x^{-2}$ weight matter here.
+
+**Which terms remain?** For a contributing squarefree pair $a,c$, write $ac=g^2s$ with $g=\gcd(a,c)$ and $s$ squarefree. Let $C_s(x)$ sum the kernel entries in that class. Since $\mu(a)\mu(c)=\mu(s)$,
+
+$$
+\mathcal E_L=
+\sum_x x^{-2}\sum_s C_s(x)^2+
+2\sum_x x^{-2}\sum_{s<t}\mu(s)\mu(t)C_s(x)C_t(x).
+$$
+
+The first sum counts every quadruple with square product. There are at most $2^{\omega(s)}\sqrt{x/s}$ pairs in one class, by splitting the distinct primes of $s$ and choosing $g$. Using $4^{\omega(s)}\le\tau_4(s)$ and four harmonic sums gives $\sum_s C_s(x)^2\ll x\log^8(2x)$. Thus the entire first sum costs $O(\log^9(2T))$.
+
+The outstanding theorem is a **one-sided cofinal upper bound on the second sum** with the exponents in (W). Keep the signs through the sum over $x$. Positivity of the Gram matrix alone gives no such upper bound.
+
+### Constructing the centered kernel
+
+Fix $T$ as above. Write $\gamma_T=\sum_{k\le T}1/k-\log T$ and $\alpha=1+\gamma_T$. Set
+
+$$
+c=2\sum_{k\le T}\frac{\log k}{k}-(\log T)^2+\gamma_T^2,\quad
+b(t)=1-4/t+3/t^2,\quad F_1(t)=t\log t-\alpha(t-1)+2c(1-1/t).
+$$
+
+Define $H_1(y)=\sum_{k\le y}[\log k\,(y/k-1)-F_1(y/k)]$ and $Z(y)=\sum_{k\le y}b(y/k)$. New summands enter at zero. Away from the integers,
+
+$$
+H_1'(y)=2\sum_{k\le y}\frac{\log k}{k}
++(\gamma_T-\log y)\sum_{k\le y}\frac1k-\frac{2c}{y^2}\sum_{k\le y}k.
+$$
+
+Comparing the sums against their integrals gives $c=O(1)$ and $H_1'(y)=O(\log(2y)/y)$ uniformly for $1\le y\le T$. The first two power sums give $Z'(y)=O(1/y)$. To center the weighted integral define
+
+$$
+I=\int_1^T H_1(y)\frac{dy}{y^2},\qquad
+S=\frac1T\sum_{k\le T}(1-k/T)^2=\frac{(T-1)(2T-1)}{6T^2}.
+$$
+
+Integrating term by term gives $\int_1^T Z(y)\,dy/y^2=-S$. Since $I=O(1)$ and $S\ge1/8$, take
+
+$$
+F=F_1-(I/S)b,\qquad H=H_1+(I/S)Z,\qquad B_T(z)=\sum_{\ell\le z}H(z/\ell).
+$$
+
+The sup norm and variation of $H$ on $[1,z]$ cost $O(\log^2(2z))$. This bounds the difference between $B_T(z)$ and $\int_1^z H(z/v)\,dv$. The latter equals $-z\int_z^T H(y)\,dy/y^2$ by centering, hence has the same bound. This is the source of the uniform polylogarithmic entry estimate used above.
+
+### Finite checks and falsification
+
+**EXPERIMENTAL SIGNAL.** The 27 December investigation checked the finite convolution identity against direct prime-power summation in 1,698 window samples, counting overlaps separately. The following values are rounded from a rational model. The control keeps the squarefree support and replaces each nonzero Möbius sign by $+1$.
+
+| $L$ | Window samples | Pair energy | Square-product part | Cross terms | Positive signs |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 4 | 0.003604 | 0.003604 | 0 | 0.003604 |
+| 3 | 18 | 0.016897 | 0.024852 | −0.007955 | 0.074077 |
+| 4 | 48 | 0.018307 | 0.053593 | −0.035286 | 0.301490 |
+| 5 | 100 | 0.019095 | 0.074369 | −0.055274 | 0.545455 |
+| 6 | 180 | 0.017271 | 0.082166 | −0.064895 | 0.799826 |
+| 8 | 448 | 0.013594 | 0.079003 | −0.065409 | 1.221226 |
+| 10 | 900 | 0.010658 | 0.067999 | −0.057341 | 1.452291 |
+
+To reproduce the model, use $K=8\,\mathrm{bitlength}(T)$. For each prime $p=2^e u$, $1\le u<2$, replace $\log p$ by $eA_K(2)+A_K(u)$ rounded down to a multiple of $2^{-K}$, where $A_K(v)=2\sum_{j=0}^{K-1}((v-1)/(v+1))^{2j+1}/(2j+1)$. Extend completely additively to integers and by subtraction to ratios. Use these values also at prime powers in the control, with $\Lambda(p^j)$ set to the approximated $\log p$. For $v_k=1-k/T$ and $l_k=\log(T/k)$, use the finite formula
+
+$$
+I=\sum_{k\le T}\frac{(\log k+\alpha)(l_k-v_k)-l_k^2/2-cv_k^2}{k}.
+$$
+
+On $100\le x<1000$ the positive-sign control cost about 136 times the actual pair energy. This makes it useful for testing any proposed cancellation argument. These checks cover finite algebra. They neither imply a sign for all later cross terms nor prove (W).
+
+### Repaired prefix alternative
+
+A second proposal keeps the [strict zero selector](../Zeta23/OPICATerminal/DisplacementCore.lean) used by the checked route. It replaces the number-field witness and both tensor bounds with the local [repaired prefix](../Zeta23/Step4Compression/Native/ExactPrefixEnergy/Source.lean) and [Mellin detector](../Zeta23/Step4Compression/Native/ExactPrefixEnergy/ZeroDetector.lean). The raw coefficients here use the zero-tail rule.
+
+For $J=4^n$, $n\ge2$, put $m=2n$. Let $P_J$ be the [residual](../Zeta23/Step4Compression/Native/ExactPrefixEnergy/Residual.lean). The two tail repairs give mass $-2$ and reciprocal moment zero. The residual vanishes on $[1,J+1)$ and its Mellin integral at an actual right zero $\rho$ is $1/\rho$.
+
+Let $q(k)$ be the fraction of $m$-tuples in $\{0,\ldots,4J-1\}^m$ whose sum plus $4mJ$ is at most $k$. For $A=2^b J$, $0\le b<\lceil\log_2(8m)\rceil$ and $0\le r<m$, take
+
+$$
+V_{b,r}=\frac1A\sum_{k=A}^{2A-1}(1-q(k))
+  \left(\frac{2k+1-3A}{A}\right)^r P_J(k).
+$$
+
+**OPEN.** For every $\eta>0$ find arbitrarily late common levels $n$ with $\max_{b,r}|V_{b,r}|\le J^{1/2+\eta}$. The proposed opposite bound at each fixed right zero is $\max|V_{b,r}|\gg_\rho J^{\Re\rho}$ eventually. To formalize it, bound the discarded Mellin tail by $m$ discrete summations by parts on the centered periodic divisor terms, then expand the Mellin weight to degree $m-1$ on each dyadic block. A fixed zero permits an onset depending on its height. At $J=16,384$ there are 98 tests. No finite level resolves this quantifier.
+
+### Independence checks
+
+Keep the arithmetic proof in a Lean and Mathlib target separate from the adapters to the current declarations. Audit bodies, types and structural rules as well as imports. A strict claim requires replacing or bypassing the [inherited analytic dependencies](../verification/native-tensor-step4/README.md#source-provenance) too. Check the joint S5 target first, then C1 independently, then the generated pair. Preserve the original cutoffs, the exact statements and the axiom audit. Keep research reductions separate from the seven checked endpoints and from manual admission.
 
 ## Historical programme
 
@@ -123,6 +257,8 @@ retain their precise domains. The moving-order schedule must satisfy
 `d(T) log(d(T)+2) = o(T)`. This is not permission to vary every parameter freely.
 
 ## The modern Paths A–D
+
+The [independent prime-ramp proposal](#independent-native-step-4) connects Paths A and C. The four historical labels below retain their original meanings.
 
 These are alternative directions for Step 4. A successful argument can combine
 them, or complete one sufficient route; it does not need to solve every
@@ -502,6 +638,8 @@ Rerunning a counterexample without changing its mathematical premise is not
 that kind of revival.
 
 ## Where further information would matter
+
+The [signed correlation estimate](#the-signed-arithmetic-estimate) is the immediate target for the independent route. A useful next test separates common factors and near-equal products while retaining both signs until after the sum over the full window.
 
 The existing work points to concrete open tasks: a complete signed arithmetic
 upper, a genuine raw or fixed-filter approximation limit, a source-matched

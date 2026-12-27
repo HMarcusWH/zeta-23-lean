@@ -129,11 +129,72 @@ def check_kernels(receipt, controls, log, axioms):
             "root statements")
 
 
-def reconstruct():
+def plan():
     spec = importlib.util.spec_from_file_location("native_build", PORT / "build.py")
     build = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(build)
-    lock, sources, graph, _, stages = build.plan(build.driver(), "finish")
+    return build, build.plan(build.driver(), "finish")
+
+
+def check_ordered(z, build, inputs, pin, *, attempt, expected_reuse, first=None):
+    """Use one set of module, stage, declaration and kernel checks for both profiles."""
+    lock, sources, graph, _, stages = inputs
+    data, rows, objects, axioms = check_modules(z, pin, sources, graph, build.REPORTS)
+    if first is not None:
+        require(first.items() <= objects.items(), "S5 objects differ")
+    r = read(z, "checks/receipt.json")
+    require(r["commit"] == pin["commit"] and r["tree"] == pin["tree"] and
+            r["run_id"] == str(pin["run"]) and r["attempt"] == str(attempt) and
+            r["reused"] == sum(row["cached"] for row in rows) == expected_reuse and
+            r["controls_sha256"] == digest(z.read("checks/controls.json")) and
+            r["exports"] == read(z, "checks/exports.json"), "ordered build identity")
+    check_kernels(r, read(z, "checks/controls.json"), z.read("checks/native-comparator.log"), axioms)
+    audits, arithmetic, total = [], None, 0
+    for stage, members in stages.items():
+        report = read(z, "build/" + stage + "-compiled.json")
+        part = rows[total:total + len(members)]
+        total += len(members)
+        prefix = data[:report["bytes"]]
+        require({row["module"] for row in part} == members and report == r["stages"][stage] and
+                report["commit"] == r["commit"] and report["tree"] == r["tree"] and
+                report["source_lock"] == lock["digest"] and report["stage"] == stage and
+                report["modules"] == len(members) and report["total"] == total and
+                prefix.count(b"\n") == total and report["records"] == digest(prefix), "stage: " + stage)
+        allowed = build.closure(graph, "NativeTensor." + build.STAGES[stage])
+        audit, shared = trace(z, stage, report, allowed)
+        require(arithmetic is None or arithmetic == shared, "arithmetic differs")
+        arithmetic = shared
+        audits.append(audit)
+    require(total == len(rows) and report["bytes"] == len(data), "incomplete ordered records")
+    return r, rows, objects, audits, arithmetic
+
+
+
+def live(z, commit, tree, run, attempt):
+    """Validate a clean job on the event revision. No historical cache exception applies."""
+    build, inputs = plan()
+    r, rows, objects, audits, shared = check_ordered(
+        z, build, inputs, dict(commit=commit, tree=tree, run=run), attempt=attempt, expected_reuse=0)
+    require(all(report["cache_enabled"] is False and report["compiler"] == r["tools"]["source"]["version"]
+                for report in r["stages"].values()), "expected one clean compiler")
+    require(r["mathlib"] == "d13f23b723b8a846827a245b89c10fc7d3f11612" and
+            r["tools"] == read(z, "checks/controls.json")["tools"], "native toolchain differs")
+    root = "NativeTensor.Finish"
+    obj = objects[root]["Finish.olean"]
+    require(len(obj) == 64 and all(c in "0123456789abcdef" for c in obj), "invalid finish object digest")
+    return dict(module=root, theorem=TARGETS[-1], statement="RiemannHypothesis",
+                source="research/NativeTensorStep4/NativeTensor/Finish.lean",
+                source_sha256=next(row["source"] for row in rows if row["module"] == root),
+                olean_sha256=obj, axioms=AXIOMS, accepted_by=KERNELS, mathlib=r["mathlib"],
+                compiler=r["tools"]["source"]["version"], judge=r["tools"]["judge"]["version"],
+                nanoda_sha256=r["tools"]["judge"]["sha256"]["nanoda_bin"],
+                comparator_sha256=r["comparator_log_sha256"], exports=r["exports"],
+                roots=audits, shared_oai_declarations=len(shared), modules=len(rows), reused=0)
+
+
+def reconstruct():
+    build, inputs = plan()
+    lock, sources, graph, _, stages = inputs
     with archive(S5) as z:
         data, rows, first, _ = check_modules(z, S5, sources, {m: graph[m] for m in stages["s5"]},
                                                build.REPORTS)
@@ -142,31 +203,8 @@ def reconstruct():
                 comp["source_lock"] == lock["digest"] and comp["records"] == digest(data) and
                 comp["modules"] == len(rows) == 1391, "initial S5 build")
     with archive(ORDERED) as z:
-        data, rows, objects, axioms = check_modules(z, ORDERED, sources, graph, build.REPORTS)
-        require(first.items() <= objects.items(), "S5 objects differ")
-        r = read(z, "checks/receipt.json")
-        require(r["commit"] == ORDERED["commit"] and r["tree"] == ORDERED["tree"] and
-                r["run_id"] == str(ORDERED["run"]) and r["attempt"] == "1" and
-                r["reused"] == sum(row["cached"] for row in rows) == 1700 and
-                r["controls_sha256"] == digest(z.read("checks/controls.json")) and
-                r["exports"] == read(z, "checks/exports.json"), "ordered build identity")
-        check_kernels(r, read(z, "checks/controls.json"), z.read("checks/native-comparator.log"), axioms)
-        audits, arithmetic, total = [], None, 0
-        for stage, members in stages.items():
-            report = read(z, "build/" + stage + "-compiled.json")
-            part = rows[total:total + len(members)]
-            total += len(members)
-            prefix = data[:report["bytes"]]
-            require({row["module"] for row in part} == members and report == r["stages"][stage] and
-                    report["commit"] == r["commit"] and report["tree"] == r["tree"] and
-                    report["source_lock"] == lock["digest"] and report["stage"] == stage and
-                    report["modules"] == len(members) and report["total"] == total and
-                    prefix.count(b"\n") == total and report["records"] == digest(prefix), "stage: " + stage)
-            allowed = build.closure(graph, "NativeTensor." + build.STAGES[stage])
-            audit, shared = trace(z, stage, report, allowed)
-            require(arithmetic is None or arithmetic == shared, "arithmetic differs")
-            arithmetic = shared
-            audits.append(audit)
+        r, rows, objects, audits, arithmetic = check_ordered(
+            z, build, inputs, ORDERED, attempt=1, expected_reuse=1700, first=first)
         return dict(first=dict(**S5, modules=len(first), reused=0),
                     ordered=dict(**ORDERED, modules=len(rows), reused=r["reused"],
                                  records_by_run=Counter(row["run"] for row in rows)),

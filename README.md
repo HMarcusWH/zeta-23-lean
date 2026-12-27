@@ -2,9 +2,9 @@
 
 **Lean and Nanoda have checked seven declarations of Mathlib’s `RiemannHypothesis` without premises.** [Six endpoints](verification/rh-six/README.md) were checked at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The [native Step 4 run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52055154725) added [`throughGeneratedPair`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Finish.lean) at [`2a251714`](https://github.com/HMarcusWH/zeta-23-lean/tree/2a25171452c064798e05125f9ade28bcef574baf). Both runs report only `propext`, `Classical.choice` and `Quot.sound`.
 
-[Proof catalog](PROOFS.md) · [Verification records](verification/README.md) · [Reproduce a proof](docs/REPRODUCIBILITY.md#native-tensor-step-4) · [Referee edition](papers/2026-12-04/master/README.md) · [Current status](docs/CURRENT_STATE.md)
+[Proof catalog](PROOFS.md) · [Verification records](verification/README.md) · [Replay all seven](docs/REPRODUCIBILITY.md#all-seven-on-main) · [Open research](docs/PROJECT_GUIDE.md#independent-native-step-4) · [Referee edition](papers/2026-12-04/master/README.md) · [Current status](docs/CURRENT_STATE.md)
 
-The seven proofs share **two arithmetic lineages**. Five use arithmetic developed by Levent Alpöge with Claude and ported from Anthropic’s compact formalization. Two use OpenAI’s tensor arithmetic. The new route supplies both native Step 4 bounds before RH enters the argument. The project keeps [manual admission of RH, C1 and Step 4](docs/CURRENT_STATE.md#exact-mathematical-and-evidence-boundary) open. Independent mathematical review of the referee edition is also open.
+The seven endpoints share **two arithmetic lineages**. Five use arithmetic developed by Levent Alpöge with Claude and ported from Anthropic’s compact formalization. Two use OpenAI’s tensor arithmetic. In the seventh route, S5 and C1 use the comparison separately. Only the final deduction from C1 concludes RH. The project keeps [manual admission of RH, C1 and Step 4](docs/CURRENT_STATE.md#exact-mathematical-and-evidence-boundary) open. Independent mathematical review of the referee edition is also open.
 
 ## Integrated terminal routes
 
@@ -34,6 +34,12 @@ The [new construction](research/NativeTensorStep4/README.md) turns a failed boun
 
 S5 and C1 share the comparison and neither depends on the other. The [declaration traces](verification/native-tensor-step4/README.md) reach stock RH only at the final root. The [earlier tensor proof](research/S5Transfer/README.md) obtained RH before S5.
 
+## Open research on independent Step 4
+
+Can the same two bounds be obtained directly from the signed prime-power sums? The [research guide](docs/PROJECT_GUIDE.md#independent-native-step-4) develops a common energy estimate for S5 and C1. It isolates the correlations between different squarefree classes and describes a second approach through the repaired Möbius prefix. **Both estimates remain open.** They are outside the seven checked endpoints.
+
+Here “native” refers to the project’s mathematical targets. A fully independent proof would also have to replace or bypass the [inherited analytic dependencies](verification/native-tensor-step4/README.md#source-provenance).
+
 ## The proof route
 
 Suppose a nontrivial zero lies off the critical line. What would it force us to observe? Zeta23 develops two answers that can use the same arithmetic estimate.
@@ -51,12 +57,13 @@ The [mathematical guide](docs/PROJECT_GUIDE.md) explains how the two arguments w
 
 ## Build, reproduce and cite
 
-Choose the theorem first. The default `lake build` follows the [upstream root](Zeta23.lean). The seven endpoints have separate build instructions.
+Choose the theorem first. The default `lake build` follows the [upstream root](Zeta23.lean). The [combined workflow](.github/workflows/rh-six-main.yml) checks all seven at one revision using their respective toolchains.
 
 | Task | Start here |
 | --- | --- |
+| Replay all seven on main | [Run Lean and Nanoda](docs/REPRODUCIBILITY.md#all-seven-on-main) · [Read the evidence requirements](verification/rh-six/README.md#run-the-kernels-on-main) |
 | Check native Step 4 | [Read the evidence](verification/native-tensor-step4/README.md) · [Rebuild the three stages](docs/REPRODUCIBILITY.md#native-tensor-step-4) |
-| Check the first six endpoints | [Read the receipt index](verification/rh-six/archive/51996539046/index.json) · [Run a fresh verification on main](verification/rh-six/README.md) |
+| Check the first six endpoints | [Read the receipt index](verification/rh-six/archive/51996539046/index.json) · [Select the six-route replay](verification/rh-six/README.md#run-the-kernels-on-main) |
 | Rebuild a compact or native endpoint | [Route I](docs/REPRODUCIBILITY.md#route-i) · [Compact windows](docs/REPRODUCIBILITY.md#compact-window-fallbacks) · [Routes II and III](docs/REPRODUCIBILITY.md#routes-ii-and-iii) |
 | Check the tensor proof locally | [Tensor RH only](docs/REPRODUCIBILITY.md#tensor-rh-only) · [Full S5 build](docs/REPRODUCIBILITY.md#full-s5-build) |
 | Audit a result | [Exact statements and assumptions](PROOFS.md#seven-checked-endpoints) · [Compiler and checker evidence](verification/README.md) |

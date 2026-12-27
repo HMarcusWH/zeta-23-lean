@@ -193,6 +193,40 @@ class Controls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 s.latest("strict", "lean", run, wrong)
 
+    def test_merge_opt_in_requires_exact_message_line_and_main(self):
+        run = dict(id=19, path=s.WORKFLOW, event="push", head_branch="main", head_sha=SOURCE)
+        commit = dict(sha=SOURCE, tree=dict(sha=TREE), message="Merge\n\n[verify-seven]")
+        s.check_source(run, 19, SOURCE, TREE, commit, "seven")
+        for r, c, mode in ((run, commit, "six"), (dict(run, head_branch="feature"), commit, "seven"),
+                           (run, dict(commit, message="prefix [verify-seven]"), "seven"),
+                           (dict(run, event="pull_request"), commit, "seven")):
+            with self.assertRaisesRegex(ValueError, "wrong workflow run"):
+                s.check_source(r, 19, SOURCE, TREE, c, mode)
+
+    def test_seven_distinct_roots_and_twelve_parts(self):
+        six = [s.combine(r, [verify(r, p, bundle(r, p)) for p in s.parts(r)]) for r in s.ROUTES]
+        native = dict(route=s.NATIVE, theorem=s.NATIVE_TARGET, lean="PASS", nanoda="PASS",
+                      parts=[dict(part="both")])
+        seven = six + [native]
+        s.check_inventory(six, "six")
+        s.check_inventory(seven, "seven")
+        self.assertEqual(sum(len(row["parts"]) for row in seven), 12)
+        for incomplete in (six, six + [six[-1]], seven + [native],
+                           six + [dict(native, theorem=s.ROUTES["tensor"][1])],
+                           six + [dict(native, nanoda="FAIL")], six + [dict(native, parts=[])]):
+            with self.assertRaises(ValueError):
+                s.check_inventory(incomplete, "seven")
+
+    def test_seven_does_not_consume_a_six_route_run(self):
+        run = dict(id=11, run_attempt=2, head_sha=HARNESS)
+        item = dict(name=f"rh-seven-native_tensor-both-{HARNESS[:8]}-11-2", expired=False,
+                    workflow_run=dict(id=11, head_sha=HARNESS))
+        self.assertEqual(s.latest(s.NATIVE, "both", run, [item], "seven"), (2, item))
+        for bad in (dict(item, name=item["name"].replace("seven", "six")),
+                    dict(item, workflow_run=dict(id=11, head_sha=SOURCE)), dict(item, expired=True)):
+            with self.assertRaises(ValueError):
+                s.latest(s.NATIVE, "both", run, [bad], "seven")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,8 @@
-# Verify the first six RH endpoints
+# Verify seven RH endpoints on main
 
-This workflow retains the six routes checked at `c60de92b`. Use the separate [native Step 4 workflow and receipts](../native-tensor-step4/README.md) for the seventh endpoint.
+The [combined workflow](../../.github/workflows/rh-six-main.yml) runs all seven endpoints at one source revision by default. It retains the `rh-six-main.yml` filename and a six-route option. The [native Step 4 guide](../native-tensor-step4/README.md) describes the seventh endpoint and its earlier checks.
+
+## Historical six-route evidence
 
 [Run 51996539046](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) finished on 27 December 2026 UTC. Lean and Nanoda accepted six declarations of Mathlib’s `RiemannHypothesis`. Each declaration has no premises and uses only `propext`, `Classical.choice` and `Quot.sound`. The [proof guide](../../PROOFS.md#six-checked-endpoints) explains which arguments share arithmetic. Manual admission of RH, C1 and Step 4 remains open.
 
@@ -25,22 +27,25 @@ The historical workflow recorded matching object hashes for all five pairs. The 
 
 ## Run the kernels on main
 
-Open [Six RH endpoints on main · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/workflows/rh-six-main.yml), select **Run workflow**, choose **main** and start the run. With GitHub CLI, use
+Open [Seven RH endpoints on main · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/workflows/rh-six-main.yml), select **Run workflow**, choose **main** and select **seven** or **six**. With GitHub CLI, use
 
 ```sh
-gh workflow run rh-six-main.yml --repo HMarcusWH/zeta-23-lean --ref main
+gh workflow run rh-six-main.yml --repo HMarcusWH/zeta-23-lean --ref main -f endpoints=seven
 ```
 
-The [workflow](../../.github/workflows/rh-six-main.yml) takes the commit from the dispatch event. It reads the tree from that checkout, verifies both throughout the run and cross-checks the tree with GitHub before publishing a summary. Rerunning a job retains the original event commit. Dispatch a new run to check later changes to main. The dependency revisions stay pinned.
+The [workflow](../../.github/workflows/rh-six-main.yml) takes the event commit. A push to `main` that changes this workflow can also opt into the seven-route run with a standalone `[verify-seven]` line in the commit message. Pull requests run controls only. It reads the tree from that checkout, verifies both throughout the run and cross-checks the tree with GitHub before publishing a summary. Rerunning a job retains the original event commit. Dispatch a new run to check later changes to main. The dependency revisions stay pinned.
 
 | Routes | What the jobs check |
 | --- | --- |
 | Strict compact/Perron, compact windows, compact displacement, native windows and native displacement | Each has two clean builds on Lean 4.35.0 with [Mathlib `56a00585`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). One runs the type and axiom checks and `leanchecker --fresh`. The other compares the proof export against an isolated Mathlib statement with Nanoda and Lean. The two endpoint `.olean` SHA-256 values must agree. |
 | Tensor comparison | One job builds the [local tensor source](../../research/S5Transfer/README.md) with Lean 4.34.1 and [Mathlib `d13f23b7`](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). The Lean 4.36.0 judge runs Nanoda, Lean default and Lean paranoid on the same export. Its object digest must match the tensor build record. |
+| Native Step 4, seven-route selection only | One clean Lean 4.34.1 job compiles S5 first, then C1 and the generated pair. The [reader](../native-tensor-step4/verify_archive.py) reconstructs the staged source hashes, module records, three dependency traces and all kernel verdicts. The seventh endpoint is `Zeta23.NativeTensor.throughGeneratedPair`. |
 
 The [five-route stage](five/main.py) applies 22 committed compatibility replacements and checks that none replaces an endpoint. The [tensor stage](tensor/verify.py) uses the [source lock](../../research/S5Transfer/sources.json) and [port rules](../../research/S5Transfer/port.json). In the archived run, 38 of the 1,016 tensor build inputs had Mathlib import changes only. The comparison challenge uses a placeholder to state the independent target. The solution export must supply the actual proof and pass the axiom audit.
 
-Inspect **All six routes · Lean and Nanoda** and download the summary artifact. Check its source, run and attempt before citing it. GitHub retains the uploaded artifacts for up to 90 days. Preserve the original ZIP and index together when archiving another run.
+For **All seven routes · Lean and Nanoda**, the `rh-seven-summary` artifact contains the `zeta23.rh-seven.summary.v1` index and twelve job ZIPs. Five paired routes must match on the compiled object. Each tensor route must supply its own checked object. The native job must show zero project cache hits and the same three approved kernel verdicts. For **All six routes · Lean and Nanoda**, expect eleven ZIPs and the original `zeta23.rh-six.summary.v2` index.
+
+Download the summary artifact. Check its source, run and attempt before citing it. GitHub retains the uploaded artifacts for up to 90 days. Preserve the original ZIP and index together when archiving another run.
 
 ## Test the harness
 
