@@ -1,0 +1,228 @@
+name: Six RH endpoints on main · Lean and Nanoda
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/rh-six-main.yml'
+      - 'verification/rh-six/**'
+permissions:
+  contents: read
+env:
+  SOURCE: ${{ github.sha }}
+  LEAN_NUM_THREADS: '2'
+  LEAN_ABORT_ON_PANIC: '1'
+  LAKE_ARTIFACT_CACHE: 'false'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  controls:
+    name: Receipt archive, source staging and rejection controls
+    outputs:
+      tree: ${{ steps.pin.outputs.tree }}
+      short: ${{ steps.pin.outputs.short }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Bind all jobs to the event commit and its tree
+        id: pin
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "Select main for a full replay" >&2
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+          echo "short=${SOURCE:0:8}" >> "$GITHUB_OUTPUT"
+      - name: Check the historical archive and reject inconsistent receipts
+        run: |
+          set -euo pipefail
+          python3 -B verification/rh-six/verify_archive.py
+          python3 -B -m unittest discover -s verification/rh-six -v
+          python3 -O -B -m unittest discover -s verification/rh-six
+      - name: Validate source staging without compiling the proofs
+        run: |
+          set -euo pipefail
+          for script in verification/rh-six/{stage,nanoda/check,tensor/run}.sh; do bash -n "$script"; done
+          python3 -B verification/rh-six/five/main.py prepare --repo . --head "$SOURCE" --route all \
+            --stage "$RUNNER_TEMP/preview" --out "$RUNNER_TEMP/preview-record"
+          python3 -B research/S5Transfer/build.py sources
+          test -z "$(git status --porcelain)"
+  replay:
+    needs: controls
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'HMarcusWH/zeta-23-lean' && github.ref == 'refs/heads/main'
+    name: ${{ matrix.route }} · ${{ matrix.part }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [strict, compact_windows, compact_displacement, native_windows, native_displacement]
+        part: [lean, nanoda]
+        include:
+          - route: strict
+            module: Zeta23.RHReference.CompactEnergyAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate
+          - route: compact_windows
+            module: Zeta23.RHReference.CompactWindowAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_windows
+          - route: compact_displacement
+            module: Zeta23.RHReference.CompactDisplacementAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_compact_displacement
+          - route: native_windows
+            module: Zeta23.RHReference.NativeDirectWindowAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_windows
+          - route: native_displacement
+            module: Zeta23.RHReference.NativeDirectDisplacementAdapter
+            theorem: Zeta23.RHReference.riemannHypothesis_native_direct_displacement
+          - route: tensor
+            part: both
+            module: S5Transfer.Tensor
+            theorem: Zeta23.S5Transfer.tensor_rh
+    env:
+      SOURCE_TREE: ${{ needs.controls.outputs.tree }}
+      ROUTE: ${{ matrix.route }}
+      PART: ${{ matrix.part }}
+      MODULE: ${{ matrix.module }}
+      THEOREM: ${{ matrix.theorem }}
+    steps:
+      - name: Fetch verification scripts only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: verification/rh-six
+          path: harness
+          persist-credentials: false
+      - name: Fetch the unmodified main commit separately
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check both revisions and stage the selected sources
+        run: |
+          set -euo pipefail
+          test "$(git -C harness rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git -C source status --porcelain)"
+          mkdir "$RUNNER_TEMP/evidence"
+          printf '%s\n' "$SOURCE" "$SOURCE_TREE" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$ROUTE" "$PART" "$MODULE" "$THEOREM" | tee "$RUNNER_TEMP/evidence/inputs.txt"
+          if [[ "$ROUTE" = tensor ]]; then
+            mkdir "$RUNNER_TEMP/native_epoch"
+            cp source/research/S5Transfer/lean-toolchain "$RUNNER_TEMP/native_epoch/"
+            printf 'name = "TensorTools"\n' > "$RUNNER_TEMP/native_epoch/lakefile.toml"
+            printf '%s\n' '{"version":"1.2.0","packagesDir":".lake/packages","packages":[],"name":"TensorTools","lakeDir":".lake"}' > "$RUNNER_TEMP/native_epoch/lake-manifest.json"
+          else
+            bash harness/verification/rh-six/stage.sh prepare
+          fi
+      - name: Reserve space for Mathlib and kernel exports on the hosted VM
+        env:
+          PLATFORM: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$PLATFORM" = github-hosted
+          for sdk in /usr/local/lib/android /usr/share/dotnet; do
+            if ! test -e "$sdk" && ! test -L "$sdk"; then
+              printf 'Unused SDK absent: %s\n' "$sdk"
+              continue
+            fi
+            test -d "$sdk"
+            test ! -L "$sdk"
+            test "$(realpath -e -- "$sdk")" = "$sdk"
+            for protected in "$GITHUB_WORKSPACE" "$RUNNER_TEMP" "$RUNNER_TOOL_CACHE" "$HOME"; do
+              protected=$(realpath -e -- "$protected")
+              case "$sdk/" in "$protected/"*) echo 'SDK overlaps protected path' >&2; exit 1;; esac
+              case "$protected/" in "$sdk/"*) echo 'Protected path overlaps SDK' >&2; exit 1;; esac
+            done
+            if mountpoint -q -- "$sdk"; then
+              echo 'Refusing SDK mount point' >&2
+              exit 1
+            fi
+            du -sx --block-size=1 -- "$sdk"
+            sudo rm -rf --one-file-system -- "$sdk"
+            test ! -e "$sdk"
+            test ! -L "$sdk"
+          done
+          df -h .
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/native_epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: ${{ matrix.route != 'tensor' }}
+      - name: Build from source, check exact RH type and axioms, replay with leanchecker
+        if: matrix.part == 'lean'
+        run: bash harness/verification/rh-six/stage.sh build
+      - name: Build the endpoint for the independent check
+        if: matrix.part == 'nanoda'
+        run: bash harness/verification/rh-six/stage.sh compile
+      - name: Compare with the isolated Mathlib statement using Nanoda and Lean
+        if: matrix.part == 'nanoda'
+        run: |
+          set -euo pipefail
+          bash harness/verification/rh-six/nanoda/check.sh "$RUNNER_TEMP/native_epoch" "$GITHUB_WORKSPACE/source" "$RUNNER_TEMP/evidence/kernel" "$MODULE" "$THEOREM"
+          bash harness/verification/rh-six/stage.sh verify
+      - name: Test cross-version controls, build the local tensor proof and check both kernels
+        if: matrix.route == 'tensor'
+        run: bash harness/verification/rh-six/tensor/run.sh "$GITHUB_WORKSPACE/source" "$RUNNER_TEMP/evidence/tensor"
+      - name: Bind results to the source, checker and invocation
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git -C source status --porcelain)"
+          python3 -I -B harness/verification/rh-six/seal.py "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rh-six-${{ matrix.route }}-${{ matrix.part }}-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 90
+          if-no-files-found: error
+  summary:
+    needs: [controls, replay]
+    env:
+      SOURCE_TREE: ${{ needs.controls.outputs.tree }}
+    name: All six routes · Lean and Nanoda
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: verification/rh-six
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check the sealed results of all eleven jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B verification/rh-six/summary.py "$RUNNER_TEMP/summary"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-six-summary-${{ needs.controls.outputs.short }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary/
+          retention-days: 90
+          if-no-files-found: error

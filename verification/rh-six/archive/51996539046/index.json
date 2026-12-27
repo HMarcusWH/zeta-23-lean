@@ -1,0 +1,532 @@
+{
+  "formal_validation": "PASS",
+  "project_admission": "PENDING",
+  "routes": [
+    {
+      "lean": "PASS",
+      "module": "Zeta23.RHReference.CompactEnergyAdapter",
+      "nanoda": "PASS",
+      "parts": [
+        {
+          "artifact": "rh-six-strict-lean-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:481471eb7dae460d2ff1b9b8b6ec742346e50d50c8fbf31e34d8083df9348fbc",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "9ab38d1062f1b65b70d303cde121c11118b624e4a40493b49656ea5d0b87d0ef",
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673831",
+          "lean": "PASS",
+          "module": "Zeta23.RHReference.CompactEnergyAdapter",
+          "olean_sha256": "7ee1a7109e0c6232ae5f42598ae8a5c1ca99a7231f4ace74a565fb9758111fea",
+          "part": "lean",
+          "route": "strict",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/CompactEnergyAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "8dec6ff9c0d167bb5709478053da1cf5e045791be0f9fbe767b86ad995b59398",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+        },
+        {
+          "artifact": "rh-six-strict-nanoda-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:bb9a1ba63802aab2996f95c2c1ff0b8b010fc429cb421edf42256c20bb249336",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "comparator_sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "bdbd302cb2d1f9ee57b910777f1a781024ccaa20f288977c2d63708202ee6874",
+          "exports": {
+            "SixChallenge": {
+              "export_bytes": 351181216,
+              "export_sha256": "a3f5615cbe4338087684db42032052117804ec2261bbde885dda31d0d861f10a",
+              "olean_sha256": "6e1a239a2014583b3eb3c3d827ceccc1d2228f95afebcba8f193e02bc22641f5",
+              "source_sha256": "8df3cc4cd731c104aa66dec25f62b08cd7d32527ea6c7b17b2a6c0cc6e7c9524"
+            },
+            "SixSolution": {
+              "export_bytes": 5310967902,
+              "export_sha256": "5cdce729919517a82ab4ba0ad85bd276296dbe22177baaee5a5696dd1d92a9da",
+              "olean_sha256": "3432d26656e4078d34ea5266c92758483d475af1a904b0bb19deb1a8ffc022ca",
+              "source_sha256": "9a905cd0bb3ef9adeafc00063bc389681047c7e340638263b05ec3e70276a4f8"
+            }
+          },
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673806",
+          "judge": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "module": "Zeta23.RHReference.CompactEnergyAdapter",
+          "nanoda": "PASS",
+          "nanoda_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+          "olean_sha256": "7ee1a7109e0c6232ae5f42598ae8a5c1ca99a7231f4ace74a565fb9758111fea",
+          "part": "nanoda",
+          "route": "strict",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/CompactEnergyAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "8dec6ff9c0d167bb5709478053da1cf5e045791be0f9fbe767b86ad995b59398",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+        }
+      ],
+      "route": "strict",
+      "same_olean": true,
+      "theorem": "Zeta23.RHReference.riemannHypothesis_compact_literal_ramp_candidate"
+    },
+    {
+      "lean": "PASS",
+      "module": "Zeta23.RHReference.CompactWindowAdapter",
+      "nanoda": "PASS",
+      "parts": [
+        {
+          "artifact": "rh-six-compact_windows-lean-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:9ba78ed931307cc59483ad59f820d13307004df53a3c99a101faf907d12afcba",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "41ccd3ae8b41aedfc994cebdc0068dfe9d94ce4abfbcca21e8057c3323d2803d",
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673901",
+          "lean": "PASS",
+          "module": "Zeta23.RHReference.CompactWindowAdapter",
+          "olean_sha256": "6ae0f6847c241b0d373e9a0fadded2294242953ff57d44a6f242836d2dc36871",
+          "part": "lean",
+          "route": "compact_windows",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/CompactWindowAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "599d444fd60d263f4d8a748f9747c751863c851346f241acec73bb9b3fa9f575",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_compact_windows"
+        },
+        {
+          "artifact": "rh-six-compact_windows-nanoda-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:76e651e7952206b13c6138b2ad8acd1fcc583dd6802aeca3322ebf1ca7913a20",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "comparator_sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "323644d1ab8ee558d61ba7c96c82659d974c4e34ba384d9d38258221b4cd73c8",
+          "exports": {
+            "SixChallenge": {
+              "export_bytes": 351181216,
+              "export_sha256": "a3f5615cbe4338087684db42032052117804ec2261bbde885dda31d0d861f10a",
+              "olean_sha256": "6e1a239a2014583b3eb3c3d827ceccc1d2228f95afebcba8f193e02bc22641f5",
+              "source_sha256": "8df3cc4cd731c104aa66dec25f62b08cd7d32527ea6c7b17b2a6c0cc6e7c9524"
+            },
+            "SixSolution": {
+              "export_bytes": 5311521159,
+              "export_sha256": "8df8e81574f91ecce6bee59198a132a1a624f3dedf1b543f2ddbc20c5faeda45",
+              "olean_sha256": "d1801556a301c212dadb2d2fafa63d2b277825e2f5bfe9d6c9b2d37a978754e2",
+              "source_sha256": "f84baa48f4d54c8be63019540fb7b0ab3f358fc7ca6dc5cd7bd465f5700b84cd"
+            }
+          },
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673885",
+          "judge": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "module": "Zeta23.RHReference.CompactWindowAdapter",
+          "nanoda": "PASS",
+          "nanoda_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+          "olean_sha256": "6ae0f6847c241b0d373e9a0fadded2294242953ff57d44a6f242836d2dc36871",
+          "part": "nanoda",
+          "route": "compact_windows",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/CompactWindowAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "599d444fd60d263f4d8a748f9747c751863c851346f241acec73bb9b3fa9f575",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_compact_windows"
+        }
+      ],
+      "route": "compact_windows",
+      "same_olean": true,
+      "theorem": "Zeta23.RHReference.riemannHypothesis_compact_windows"
+    },
+    {
+      "lean": "PASS",
+      "module": "Zeta23.RHReference.CompactDisplacementAdapter",
+      "nanoda": "PASS",
+      "parts": [
+        {
+          "artifact": "rh-six-compact_displacement-lean-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:689da40d4642ec20616e4df61c1c55ced82fa6b096877064c4ea0c4f7f104d7e",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "1a3fa060262f62e86252f8229283847162624999ce03b48f987fedefbd332e17",
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673839",
+          "lean": "PASS",
+          "module": "Zeta23.RHReference.CompactDisplacementAdapter",
+          "olean_sha256": "1d43d20ac83dc69b98967fbee20d094d446ea9126c1f736ad444840be4292306",
+          "part": "lean",
+          "route": "compact_displacement",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/CompactDisplacementAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "69afc95984b7a41152b55bf44ad0be8aa3c5286259adc1c8fd1a5f72f0f5b3af",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_compact_displacement"
+        },
+        {
+          "artifact": "rh-six-compact_displacement-nanoda-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:d9f107028c43bec072bf704a7e7d53b073c1d9117a6334382c59bc67e61027e9",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "comparator_sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "b395075c95de9839e5eeb7d91225f0e6b2387420c122a52dc0066e22e760df95",
+          "exports": {
+            "SixChallenge": {
+              "export_bytes": 351181216,
+              "export_sha256": "a3f5615cbe4338087684db42032052117804ec2261bbde885dda31d0d861f10a",
+              "olean_sha256": "6e1a239a2014583b3eb3c3d827ceccc1d2228f95afebcba8f193e02bc22641f5",
+              "source_sha256": "8df3cc4cd731c104aa66dec25f62b08cd7d32527ea6c7b17b2a6c0cc6e7c9524"
+            },
+            "SixSolution": {
+              "export_bytes": 5195272031,
+              "export_sha256": "54403664046043dd25dddccfccd85937e0e72a6cf39bfe676f00e8d4569fb2d7",
+              "olean_sha256": "643be3d03f2a544f6dfbf74834ae6312931ec5d32c384dccc69b59de31c5b089",
+              "source_sha256": "925aaa720dbc30f71f53318002b3f1b67e4319c5605e711437791959cded5ef8"
+            }
+          },
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673800",
+          "judge": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "module": "Zeta23.RHReference.CompactDisplacementAdapter",
+          "nanoda": "PASS",
+          "nanoda_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+          "olean_sha256": "1d43d20ac83dc69b98967fbee20d094d446ea9126c1f736ad444840be4292306",
+          "part": "nanoda",
+          "route": "compact_displacement",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/CompactDisplacementAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "69afc95984b7a41152b55bf44ad0be8aa3c5286259adc1c8fd1a5f72f0f5b3af",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_compact_displacement"
+        }
+      ],
+      "route": "compact_displacement",
+      "same_olean": true,
+      "theorem": "Zeta23.RHReference.riemannHypothesis_compact_displacement"
+    },
+    {
+      "lean": "PASS",
+      "module": "Zeta23.RHReference.NativeDirectWindowAdapter",
+      "nanoda": "PASS",
+      "parts": [
+        {
+          "artifact": "rh-six-native_windows-lean-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:28eb58172a4eb7874406394be21788a7a66b1652bc847cebc14846ab89a89f8e",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "530325dc39bd9003156da681f4728b6a243b239a0567c5d64a8d72373db73ed5",
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673880",
+          "lean": "PASS",
+          "module": "Zeta23.RHReference.NativeDirectWindowAdapter",
+          "olean_sha256": "f56e859c0ba71b9bfae215c381280ac870925b63177663135534b06c25f68ac5",
+          "part": "lean",
+          "route": "native_windows",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/NativeDirectWindowAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "259533d8a46eae9c399e60cd851d5d0865c39a702377c04ad8d762cf818dad14",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_native_direct_windows"
+        },
+        {
+          "artifact": "rh-six-native_windows-nanoda-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:6983101d50ee4d4503afb98c5da38e253fea44703084c8b7ab7a58a06520a479",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "comparator_sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "b096d132fc4081dd892fba5dc23508e542b60656d59d94b482ae3b9f584ea26f",
+          "exports": {
+            "SixChallenge": {
+              "export_bytes": 351181216,
+              "export_sha256": "a3f5615cbe4338087684db42032052117804ec2261bbde885dda31d0d861f10a",
+              "olean_sha256": "6e1a239a2014583b3eb3c3d827ceccc1d2228f95afebcba8f193e02bc22641f5",
+              "source_sha256": "8df3cc4cd731c104aa66dec25f62b08cd7d32527ea6c7b17b2a6c0cc6e7c9524"
+            },
+            "SixSolution": {
+              "export_bytes": 5313306993,
+              "export_sha256": "60b8b798a78b982c0d9f96d9c94d864e7a8baa0ab92b54fe80b850c6793f18b5",
+              "olean_sha256": "f467b7ac33f0d493d1868a00270b596f72f22f5a5692a65c3083b92fdfa2cc7e",
+              "source_sha256": "3122357c9398c3bba5ec7d16ab8fb6d9b9459d39108017239a5fc0f57016ba4e"
+            }
+          },
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673803",
+          "judge": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "module": "Zeta23.RHReference.NativeDirectWindowAdapter",
+          "nanoda": "PASS",
+          "nanoda_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+          "olean_sha256": "f56e859c0ba71b9bfae215c381280ac870925b63177663135534b06c25f68ac5",
+          "part": "nanoda",
+          "route": "native_windows",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/NativeDirectWindowAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "259533d8a46eae9c399e60cd851d5d0865c39a702377c04ad8d762cf818dad14",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_native_direct_windows"
+        }
+      ],
+      "route": "native_windows",
+      "same_olean": true,
+      "theorem": "Zeta23.RHReference.riemannHypothesis_native_direct_windows"
+    },
+    {
+      "lean": "PASS",
+      "module": "Zeta23.RHReference.NativeDirectDisplacementAdapter",
+      "nanoda": "PASS",
+      "parts": [
+        {
+          "artifact": "rh-six-native_displacement-lean-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:0e1b67512910e5df9cc2fc946c35a55965516d1bf2c0ef51e3b5dc46712ab528",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "57fac0aaab4056b9f84a78ce66970da16bdf9f8c4005236c4738c4027a7383e2",
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673877",
+          "lean": "PASS",
+          "module": "Zeta23.RHReference.NativeDirectDisplacementAdapter",
+          "olean_sha256": "4b4f2fac946a9e5d146802a7eff84b4f2d8ed829e3414f96e109cae125a77672",
+          "part": "lean",
+          "route": "native_displacement",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/NativeDirectDisplacementAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "36b6c755b3214c6c1ec668a018ff09d41f88727a74dce11ed4984c6d6e4d230c",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_native_direct_displacement"
+        },
+        {
+          "artifact": "rh-six-native_displacement-nanoda-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:6db1e2972067a4c45847ba31e1412e1400135957f175ff0e1a4ca3a1375fd5ad",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "comparator_sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+          "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "evidence_sha256": "e41dd46f64e250f5f758d5fcc217c3674d15e36d75e3cdaecff39080cf1d01dc",
+          "exports": {
+            "SixChallenge": {
+              "export_bytes": 351181216,
+              "export_sha256": "a3f5615cbe4338087684db42032052117804ec2261bbde885dda31d0d861f10a",
+              "olean_sha256": "6e1a239a2014583b3eb3c3d827ceccc1d2228f95afebcba8f193e02bc22641f5",
+              "source_sha256": "8df3cc4cd731c104aa66dec25f62b08cd7d32527ea6c7b17b2a6c0cc6e7c9524"
+            },
+            "SixSolution": {
+              "export_bytes": 5219233271,
+              "export_sha256": "186ffb304b81c6f78dfde15afb199007312f6f03ef0834c09ec130b5c74f09fe",
+              "olean_sha256": "aceae0285e420edc4085b44eb8324dd855889a502774c245ff9023f2fd58c7a8",
+              "source_sha256": "c44a0cfdf0d1081af832d11cb32095a35abc1421c6d7e4b8b525ed702a9b4587"
+            }
+          },
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673859",
+          "judge": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "module": "Zeta23.RHReference.NativeDirectDisplacementAdapter",
+          "nanoda": "PASS",
+          "nanoda_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+          "olean_sha256": "4b4f2fac946a9e5d146802a7eff84b4f2d8ed829e3414f96e109cae125a77672",
+          "part": "nanoda",
+          "route": "native_displacement",
+          "run": "51996539046",
+          "source": "Zeta23/RHReference/NativeDirectDisplacementAdapter.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "36b6c755b3214c6c1ec668a018ff09d41f88727a74dce11ed4984c6d6e4d230c",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.RHReference.riemannHypothesis_native_direct_displacement"
+        }
+      ],
+      "route": "native_displacement",
+      "same_olean": true,
+      "theorem": "Zeta23.RHReference.riemannHypothesis_native_direct_displacement"
+    },
+    {
+      "lean": "PASS",
+      "module": "S5Transfer.Tensor",
+      "nanoda": "PASS",
+      "parts": [
+        {
+          "artifact": "rh-six-tensor-both-c60de92b-51996539046-1",
+          "artifact_digest": "sha256:673da5530d088668528e3c858aa4a6d2acc6d44e1b2808642a73e0bc530f49d4",
+          "attempt": "1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "comparator_sha256": "9d39111cd3dce6b0f1bc809e46f395e1f851479e12cac589270a57c12b782dbd",
+          "compiler": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "evidence_sha256": "528841b9461b8058841d12bd9ba2c1365653e9193f4bcafe94d368ce25d1ea39",
+          "exports": {
+            "challenge": {
+              "roots": [
+                "Quot",
+                "Quot.mk",
+                "Quot.lift",
+                "Quot.ind",
+                "Zeta23.S5Transfer.tensor_rh",
+                "propext",
+                "Quot.sound",
+                "Classical.choice",
+                "Nat.add",
+                "Nat.sub",
+                "Nat.mul",
+                "Nat.pow",
+                "Nat.gcd",
+                "Nat.div",
+                "Nat.mod",
+                "Nat.beq",
+                "Nat.ble",
+                "Nat.land",
+                "Nat.lor",
+                "Nat.xor",
+                "Nat.shiftLeft",
+                "Nat.shiftRight",
+                "String.ofList",
+                "Char.ofNat",
+                "List",
+                "eagerReduce",
+                "Nat",
+                "String",
+                "String.mk",
+                "Char",
+                "optParam",
+                "autoParam",
+                "semiOutParam",
+                "outParam"
+              ],
+              "sha256": "758c1cdeb44cbfb11c0cdaec521cbf74e730758377c3d92d779248a3297bde9a",
+              "size": 347134642
+            },
+            "solution": {
+              "roots": [
+                "Quot",
+                "Quot.mk",
+                "Quot.lift",
+                "Quot.ind",
+                "Zeta23.S5Transfer.tensor_rh",
+                "propext",
+                "Quot.sound",
+                "Classical.choice",
+                "Nat.add",
+                "Nat.sub",
+                "Nat.mul",
+                "Nat.pow",
+                "Nat.gcd",
+                "Nat.div",
+                "Nat.mod",
+                "Nat.beq",
+                "Nat.ble",
+                "Nat.land",
+                "Nat.lor",
+                "Nat.xor",
+                "Nat.shiftLeft",
+                "Nat.shiftRight",
+                "String.ofList",
+                "Char.ofNat",
+                "List",
+                "eagerReduce",
+                "Nat",
+                "String",
+                "String.mk",
+                "Char",
+                "optParam",
+                "autoParam",
+                "semiOutParam",
+                "outParam"
+              ],
+              "sha256": "8f85e389ee2011c306b9772bee0699a521d6705d892b048951d1fe47fefd78f3",
+              "size": 1329242498
+            }
+          },
+          "harness_sha": "c0ce5052ef5ebfc37addd8861baa345b8ad8d19a",
+          "job_url": "https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854",
+          "judge": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+          "lean": "PASS",
+          "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "module": "S5Transfer.Tensor",
+          "nanoda": "PASS",
+          "nanoda_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+          "olean_sha256": "0d297fd8da321f706e7285b37901c47244a32183e973a9eae8fd3f635d468048",
+          "part": "both",
+          "route": "tensor",
+          "run": "51996539046",
+          "source": "research/S5Transfer/S5Transfer/Tensor.lean",
+          "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+          "source_sha256": "bf117df90794f458e11be37f50d173880f844a5b2e2d02b6a415bea67e069d5f",
+          "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da",
+          "statement": "RiemannHypothesis",
+          "theorem": "Zeta23.S5Transfer.tensor_rh"
+        }
+      ],
+      "route": "tensor",
+      "same_olean": true,
+      "theorem": "Zeta23.S5Transfer.tensor_rh"
+    }
+  ],
+  "schema": "zeta23.rh-six.summary.v2",
+  "source_commit": "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad",
+  "source_tree": "b85e60d623a9e3172e33091a1738de678e2677da"
+}

@@ -2,7 +2,7 @@
 
 ## Two window estimates and two ways to finish
 
-Four of the [six checked endpoints](../PROOFS.md#six-checked-endpoints) answer the same question. Given a bound on complete prime-power windows, how can one exclude a zero away from the critical line? Two proofs use a spectral contradiction and two compare energy growth with the distance of zeros from the line.
+Four of the [seven checked endpoints](../PROOFS.md#seven-checked-endpoints) answer the same question. Given a bound on complete prime-power windows, how can one exclude a zero away from the critical line? Two proofs use a spectral contradiction and two compare energy growth with the distance of zeros from the line.
 
 | How the window bound is proved | Spectral conclusion | Displacement conclusion |
 | --- | --- | --- |
@@ -11,7 +11,17 @@ Four of the [six checked endpoints](../PROOFS.md#six-checked-endpoints) answer t
 
 Read across a row to hold the arithmetic estimate fixed. The [spectral deduction](../Zeta23/RHReference/CofinalEnergyClosure.lean) uses the estimate to control the even and odd detectors together. The [displacement deduction](../Zeta23/RHReference/DirectDisplacementClosure.lean) compares the resulting upper bound with the growth forced by any positive displacement. Read down a column to see how two constructions meet the same [window contract](../Zeta23/RHReference/DirectWindowContract.lean).
 
-The two remaining endpoints have different structures. [Route I](../Zeta23/RHReference/CompactEnergyAdapter.lean) chooses a fixed strip from the parity comparison and uses Perron transfer at that threshold. It shares the [Alpöge–Claude arithmetic port](../Zeta23Arithmetic/PORT_NOTICE.md) with the four entries in the table. The [tensor argument](../research/S5Transfer/S5Transfer/Tensor.lean) uses OpenAI’s comparison machinery and reaches the critical line by another argument. See the [verification index](../verification/README.md) for the precise revisions.
+Three endpoints use other arguments. [Route I](../Zeta23/RHReference/CompactEnergyAdapter.lean) chooses a fixed strip from the parity comparison and uses Perron transfer at that threshold. It shares the [Alpöge–Claude arithmetic port](../Zeta23Arithmetic/PORT_NOTICE.md) with the four entries in the table. The [tensor argument](../research/S5Transfer/S5Transfer/Tensor.lean) uses OpenAI’s comparison machinery and reaches the critical line by another argument. The [native tensor construction](../research/NativeTensorStep4/README.md) instead applies the comparison to a witness selected from the failure of a native bound.
+
+[Lean and Nanoda checked the first six conclusions](../verification/rh-six/README.md) at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) on 27 December 2026. The [seventh check](../verification/native-tensor-step4/README.md) at `2a251714` uses the second of the same two arithmetic lineages. The [verification index](../verification/README.md) links the earlier checks by revision.
+
+## Native tensor Step 4
+
+Let $D$ denote the actual displacement supremum. Both proofs use a [strict selector](../Zeta23/OPICATerminal/DisplacementCore.lean) once a failed estimate would force $D>t>0$. The selected zero gives a [witness of frequent excess](../research/NativeTensorStep4/NativeTensor/Witness.lean). The [comparison](../research/NativeTensorStep4/NativeTensor/Compare.lean) fixes the two prices before choosing the admissibility budget. The upper bound supplies $B$. At a sufficiently late excess scale the lower construction supplies $B+1$ for the same data, a contradiction.
+
+* **S5.** If $D\le\varepsilon/2$, the exact long Möbius rate yields a late admissible horizon for both inequalities. Thus failure forces $D>\varepsilon/2$. [S5.lean](../research/NativeTensorStep4/NativeTensor/S5.lean) rules that out and supplies the absolute and contraction targets at order one.
+* **C1.** The parity comparison supplies $\delta>0$. Put $t=\min(\delta/12,1/8)$. A violation of the literal ramp envelope forces $D>t$. Excluding it yields an energy bound with exponent $3t<\delta$. [C1.lean](../research/NativeTensorStep4/NativeTensor/C1.lean) obtains both parity bounds at one late aperture for each $n\ge1$ and supplies the original cofinal contract.
+* **Terminal.** [Finish.lean](../research/NativeTensorStep4/NativeTensor/Finish.lean) passes C1 to the [generated trial pair](../Zeta23/RHReference/Step123MomentHandoff.lean). The parity comparison proves both cases of its split on $D=0$. Neither supplier assumes zero displacement. S5 and C1 share the witness and comparison, with no logical dependence on one another.
 
 ## How the local tensor argument reaches S5
 
@@ -21,7 +31,7 @@ Specializing to the rational field gives RH. The [native rate theorem](../Zeta23
 
 ## Historical programme
 
-At the 21 November checkpoint the programme’s independent Step 4 estimates remained open. The [current state](CURRENT_STATE.md) records the later checks of all six endpoints. The [4 December referee edition](../papers/2026-12-04/master/README.md) presents the spectral and displacement deductions. Manual admission and independent mathematical review remain open.
+At the 21 November checkpoint the programme’s independent Step 4 estimates remained open. The [current state](CURRENT_STATE.md) records the later checks of all seven endpoints. The [4 December referee edition](../papers/2026-12-04/master/README.md) presents the spectral and displacement deductions. Manual admission and independent mathematical review remain open.
 
 This guide follows the mathematical source preserved in the
 [21 November 2026 historical snapshot](CURRENT_STATE.md#frozen-research-orientation--21-november-2026), including the later arithmetic

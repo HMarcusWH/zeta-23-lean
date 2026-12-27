@@ -2,19 +2,22 @@
 
 ## Find a proof
 
-Start in [PROOFS.md](../PROOFS.md) to look up a theorem by name. The catalog separates six checked endpoints from the other 23 named RH declarations. Each of the six has a source pin in the [verification index](../verification/README.md) and a [reproduction procedure](REPRODUCIBILITY.md#six-checked-endpoints).
+Start in [PROOFS.md](../PROOFS.md) to look up a theorem by name. The catalog separates seven checked endpoints from the other 23 named RH declarations. The first six passed Lean and Nanoda at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). [The native Step 4 endpoint](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Finish.lean) passed at `2a251714`. The [verification index](../verification/README.md) also preserves the earlier results by revision.
 
 | Source | Role |
 | --- | --- |
-| [Zeta23.lean](../Zeta23.lean) | The default build imports the inherited zero-proportion theorems. Use the route-specific builds for the six endpoints. |
+| [Zeta23.lean](../Zeta23.lean) | The default build imports the inherited zero-proportion theorems. Use the route-specific builds for the seven endpoints. |
 | [RHReference](../Zeta23/RHReference) | Contains the five checked adapters using the Alpöge–Claude arithmetic lineage, plus separate research adapters. |
 | [S5Transfer](../research/S5Transfer/S5Transfer) | `Tensor.lean` proves RH using the [OpenAI sources](../research/S5Transfer/OAI). `Closed.lean` uses that result to obtain the S5 bounds. |
+| [NativeTensorStep4](../research/NativeTensorStep4/README.md) | `Witness` and `Compare` supply the common arithmetic. `S5` and `C1` supply the bounds separately. `Finish` applies the generated pair to C1. |
 | [Native terminal](../Zeta23/OPICANativeTerminal), [Step 4](../Zeta23/Step4Compression) and [arithmetic research](../Zeta23Arithmetic/Research/Step4Compression) | Additional compositions and supplier variants. Their assumptions, shared inputs and evidence belong to the [research catalog](../PROOFS.md#research-variants). |
 
 ## Publications and proof sources
 
 | Area | Entry point |
 | --- | --- |
+| Native Step 4 and seventh endpoint, 27 December 2026 | [Workflow](../.github/workflows/native-tensor-step4.yml) · [Receipt index](../verification/native-tensor-step4/archive/index.json) · [Dependency audit](../research/NativeTensorStep4/audit/Audit.lean) · [Reproduction](REPRODUCIBILITY.md#native-tensor-step-4) |
+| First six RH endpoints, 27 December 2026 | [Workflow](../.github/workflows/rh-six-main.yml) · [Verification guide](../verification/rh-six/README.md) · [Receipt index](../verification/rh-six/archive/51996539046/index.json) · [Offline check](REPRODUCIBILITY.md#verify-the-archived-run-offline) |
 | Order-one S5, 26 December | [Comparison](../research/S5Transfer/S5Transfer/Tensor.lean) → [native bounds](../research/S5Transfer/S5Transfer/OrderOne.lean) → [suppliers](../research/S5Transfer/S5Transfer/Closed.lean). [Build instructions](REPRODUCIBILITY.md#offline-s5-build) and [verification records](../research/S5Transfer/verification/result.json). |
 | Final moments and finite replay | [Moment definitions](../research/S5Transfer/S5Transfer/Moments.lean), [summability link](../research/S5Transfer/S5Transfer/MomentLink.lean), [typed checks](../research/S5Transfer/S5Transfer/Check.lean) and [OPICA replay](../research/S5Transfer/replay/verify.py). |
 | Referee edition, 4 December 2026 | [Journal, companion, supplement and overview](../papers/2026-12-04/master/README.md), [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) |
