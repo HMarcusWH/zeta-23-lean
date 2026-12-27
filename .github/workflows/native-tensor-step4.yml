@@ -45,6 +45,14 @@ jobs:
           lint: false
           use-github-cache: false
           use-mathlib-cache: false
+      - name: Ensure the independent checker has its sandbox
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
       - name: Set up the fixed Mathlib revision
         run: |
           set -euo pipefail
