@@ -2,20 +2,20 @@
 
 ## Six checked endpoints
 
-**Six checked Lean declarations reach Mathlib’s `RiemannHypothesis` without premises.** The [verification records](verification/README.md) document five endpoints checked by both Lean and Nanoda and one checked locally by Lean. They cover **two arithmetic lineages**. Several declarations use the same estimate or the same final argument.
+**Lean and Nanoda accepted six proofs of Mathlib’s `RiemannHypothesis` without premises** in [run 51996539046](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046), completed on 27 December 2026. All six use source [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) and only `propext`, `Classical.choice` and `Quot.sound`. The [receipt index](verification/rh-six/archive/51996539046/index.json) records the source, compiler, object digest and checker result for each route.
 
-Each theorem link opens the source at its checked revision. The first five names belong to `Zeta23.RHReference` and the last to `Zeta23.S5Transfer`. I, II and III retain their [original route labels](verification/native-three-proof/ROUTES.json).
+The first five declarations belong to `Zeta23.RHReference` and the last to `Zeta23.S5Transfer`. I, II and III retain their [original route labels](verification/native-three-proof/ROUTES.json). The receipt keys match the `route` fields in the index.
 
-| Route | Lean declaration | Checked revision | Evidence in 2026 |
+| Route | Lean declaration at `c60de92b` | Receipt key | Checks |
 | --- | --- | --- | --- |
-| I · compact/Perron | [`riemannHypothesis_compact_literal_ramp_candidate`](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/Zeta23/RHReference/CompactEnergyAdapter.lean#L23) | `75c200a9` | [27 Nov · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) |
-| Compact windows · spectral fallback | [`riemannHypothesis_compact_windows`](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/Zeta23/RHReference/CompactWindowAdapter.lean#L18) | `e8626e4f` | [29 Nov · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) |
-| Compact windows · displacement fallback | [`riemannHypothesis_compact_displacement`](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/Zeta23/RHReference/CompactDisplacementAdapter.lean#L17) | `e8626e4f` | [29 Nov · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) |
-| II · native spectral | [`riemannHypothesis_native_direct_windows`](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectWindowAdapter.lean#L9) | `4af99494` | [1 Dec · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
-| III · native displacement | [`riemannHypothesis_native_direct_displacement`](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean#L9) | `4af99494` | [1 Dec · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
-| Local tensor comparison | [`tensor_rh`](https://github.com/HMarcusWH/zeta-23-lean/blob/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer/S5Transfer/Tensor.lean#L41) | `9b8e3bf5` | [26 Dec · Lean](research/S5Transfer/verification/result.json) and [axioms](research/S5Transfer/verification/Check.txt) |
+| I · compact/Perron | [`riemannHypothesis_compact_literal_ramp_candidate`](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/CompactEnergyAdapter.lean#L23) | `strict` | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673831) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673806) |
+| Compact windows · spectral fallback | [`riemannHypothesis_compact_windows`](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/CompactWindowAdapter.lean#L18) | `compact_windows` | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673901) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673885) |
+| Compact windows · displacement fallback | [`riemannHypothesis_compact_displacement`](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/CompactDisplacementAdapter.lean#L17) | `compact_displacement` | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673839) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673800) |
+| II · native spectral | [`riemannHypothesis_native_direct_windows`](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/NativeDirectWindowAdapter.lean#L9) | `native_windows` | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673880) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673803) |
+| III · native displacement | [`riemannHypothesis_native_direct_displacement`](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean#L9) | `native_displacement` | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673877) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673859) |
+| Local tensor comparison | [`tensor_rh`](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/research/S5Transfer/S5Transfer/Tensor.lean#L41) | `tensor` | [Lean + Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854) |
 
-These checks apply to the staged sources at those revisions. A later checkout needs its own replay. The 1 December run recorded formal validation **PASS** and project admission **PENDING**. [Manual admission of RH, C1 and Step 4 remains open](docs/CURRENT_STATE.md#exact-mathematical-and-evidence-boundary).
+The [archived run](verification/rh-six/README.md) covers the staged dependencies and toolchain of each route. It recorded **formal validation PASS** and **project admission PENDING**. [Manual admission of RH, C1 and Step 4 remains open](docs/CURRENT_STATE.md#exact-mathematical-and-evidence-boundary).
 
 ## What the arguments share
 
@@ -34,7 +34,11 @@ The spectral argument passes through C1 and the generated pair. The displacement
 
 ## Reproduce the checks
 
-Use a clean checkout of the indicated revision. The default root build covers only part of the repository.
+Use the [six-route procedure](docs/REPRODUCIBILITY.md#six-checked-endpoints) to audit the archived result or run the checks on a new revision of `main`. The default root build covers only part of the repository.
+
+### Earlier checks
+
+For [earlier receipts](verification/README.md#earlier-checks), use a clean checkout of the revision linked in each procedure.
 
 | Endpoints | Procedure |
 | --- | --- |

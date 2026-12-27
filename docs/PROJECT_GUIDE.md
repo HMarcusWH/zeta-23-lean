@@ -11,7 +11,9 @@ Four of the [six checked endpoints](../PROOFS.md#six-checked-endpoints) answer t
 
 Read across a row to hold the arithmetic estimate fixed. The [spectral deduction](../Zeta23/RHReference/CofinalEnergyClosure.lean) uses the estimate to control the even and odd detectors together. The [displacement deduction](../Zeta23/RHReference/DirectDisplacementClosure.lean) compares the resulting upper bound with the growth forced by any positive displacement. Read down a column to see how two constructions meet the same [window contract](../Zeta23/RHReference/DirectWindowContract.lean).
 
-The two remaining endpoints have different structures. [Route I](../Zeta23/RHReference/CompactEnergyAdapter.lean) chooses a fixed strip from the parity comparison and uses Perron transfer at that threshold. It shares the [Alpöge–Claude arithmetic port](../Zeta23Arithmetic/PORT_NOTICE.md) with the four entries in the table. The [tensor argument](../research/S5Transfer/S5Transfer/Tensor.lean) uses OpenAI’s comparison machinery and reaches the critical line by another argument. See the [verification index](../verification/README.md) for the precise revisions.
+The two remaining endpoints have different structures. [Route I](../Zeta23/RHReference/CompactEnergyAdapter.lean) chooses a fixed strip from the parity comparison and uses Perron transfer at that threshold. It shares the [Alpöge–Claude arithmetic port](../Zeta23Arithmetic/PORT_NOTICE.md) with the four entries in the table. The [tensor argument](../research/S5Transfer/S5Transfer/Tensor.lean) uses OpenAI’s comparison machinery and reaches the critical line by another argument.
+
+[Lean and Nanoda checked all six conclusions](../verification/rh-six/README.md) at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) on 27 December 2026. The six conclusions thus draw on two arithmetic lineages. The [verification index](../verification/README.md) links the earlier checks by revision.
 
 ## How the local tensor argument reaches S5
 

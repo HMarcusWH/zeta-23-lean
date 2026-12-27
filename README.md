@@ -1,25 +1,25 @@
 # Zeta23 · The Riemann hypothesis in Lean 4
 
-**Six checked theorems conclude Mathlib’s `RiemannHypothesis` without hypotheses.** Five use arithmetic developed by Levent Alpöge with Claude and ported from Anthropic’s compact formalization. One uses OpenAI’s tensor comparison argument. Lean checked all six at the revisions below. Nanoda also checked the first five.
+**Lean and Nanoda verified six theorems with the exact conclusion `RiemannHypothesis` and no hypotheses.** The [27 December 2026 run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) checked all six against the same source commit [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The [archived receipts](verification/rh-six/README.md) record only `propext`, `Classical.choice` and `Quot.sound` as axioms.
 
 [Proof catalog](PROOFS.md) · [Verification records](verification/README.md) · [Reproduce a proof](docs/REPRODUCIBILITY.md#six-checked-endpoints) · [Referee edition](papers/2026-12-04/master/README.md) · [Current status](docs/CURRENT_STATE.md)
 
-These are six ways to reach the same statement across **two arithmetic lineages**. Several proofs share substantial inputs. The project keeps [manual admission of RH, C1 and Step 4](docs/CURRENT_STATE.md#exact-mathematical-and-evidence-boundary) open. Independent mathematical review of the referee edition is also open.
+The six proofs share **two arithmetic lineages**. Five use arithmetic developed by Levent Alpöge with Claude and ported from Anthropic’s compact formalization. The sixth uses OpenAI’s tensor arithmetic. The project keeps [manual admission of RH, C1 and Step 4](docs/CURRENT_STATE.md#exact-mathematical-and-evidence-boundary) open. Independent mathematical review of the referee edition is also open.
 
 ## Integrated terminal routes
 
-An endpoint is a named theorem whose conclusion is exactly `RiemannHypothesis`. Each source link opens the checked revision. The original route labels I, II and III are preserved.
+Each source link opens the theorem at the checked revision. The first five routes have separate Lean and Nanoda jobs. The tensor job ran both checks and Lean’s paranoid checker. I, II and III retain their original labels.
 
 | Endpoint | How the argument closes | Verification |
 | --- | --- | --- |
-| [I · Compact/Perron](https://github.com/HMarcusWH/zeta-23-lean/blob/75c200a9c90f96c5b67e468afd1d8a3afeda4188/Zeta23/RHReference/CompactEnergyAdapter.lean) | A fixed zero-free strip and Perron transfer give the spectral contradiction. | [Lean + Nanoda · 27 Nov](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) |
-| [Compact-window spectral](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/Zeta23/RHReference/CompactWindowAdapter.lean) | Compact arithmetic supplies the prime-power windows for the even/odd argument. | [Lean + Nanoda · 29 Nov](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) |
-| [Compact-window displacement](https://github.com/HMarcusWH/zeta-23-lean/blob/e8626e4f5545951d74d32d2efa1f8032b25b5b74/Zeta23/RHReference/CompactDisplacementAdapter.lean) | The same windows rule out positive displacement from the critical line. | [Lean + Nanoda · 29 Nov](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) |
-| [II · Native spectral](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectWindowAdapter.lean) | Weighted rate transfer supplies the windows for the even/odd argument. | [Lean + Nanoda · 1 Dec](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
-| [III · Native displacement](https://github.com/HMarcusWH/zeta-23-lean/blob/4af99494c5c7d40c04aefe7dc41e4f2b0c0a05af/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) | The native windows contradict the energy growth forced by positive displacement. | [Lean + Nanoda · 1 Dec](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) |
-| [Tensor comparison](https://github.com/HMarcusWH/zeta-23-lean/blob/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer/S5Transfer/Tensor.lean) | Incompatible upper and lower bounds force critical-line confinement. Specializing to the rational field gives RH. | [Lean · 26 Dec](research/S5Transfer/verification/Check.txt) |
+| [I · Compact/Perron](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/CompactEnergyAdapter.lean) | A fixed zero-free strip and Perron transfer give the spectral contradiction. | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673831) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673806) |
+| [Compact-window spectral](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/CompactWindowAdapter.lean) | Compact arithmetic supplies the prime-power windows for the even/odd argument. | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673901) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673885) |
+| [Compact-window displacement](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/CompactDisplacementAdapter.lean) | The same windows rule out positive displacement from the critical line. | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673839) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673800) |
+| [II · Native spectral](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/NativeDirectWindowAdapter.lean) | Weighted rate transfer supplies the windows for the even/odd argument. | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673880) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673803) |
+| [III · Native displacement](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/Zeta23/RHReference/NativeDirectDisplacementAdapter.lean) | The native windows contradict the energy growth forced by positive displacement. | [Lean](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673877) · [Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673859) |
+| [Tensor comparison](https://github.com/HMarcusWH/zeta-23-lean/blob/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad/research/S5Transfer/S5Transfer/Tensor.lean) | Incompatible upper and lower bounds force critical-line confinement. Specializing to the rational field gives RH. | [Lean + Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854) |
 
-The [catalog of 29 named RH declarations](PROOFS.md) distinguishes these six from [23 research variants](PROOFS.md#research-variants), including the D3 weighted benchmark. The dates above refer to checks in 2026. Some imported files have since changed. For a fresh check, use the pinned sources and toolchains.
+The [catalog of 29 named RH declarations](PROOFS.md) distinguishes these six from [23 research variants](PROOFS.md#research-variants), including the D3 weighted benchmark. See [earlier checks](verification/README.md#earlier-checks) for the original per-route revisions.
 
 ## The proof route
 
@@ -42,14 +42,16 @@ Choose the theorem first. The default `lake build` follows the [upstream root](Z
 
 | Task | Start here |
 | --- | --- |
+| Check all six | [Read the receipt index](verification/rh-six/archive/51996539046/index.json) · [Run a fresh verification on main](verification/rh-six/README.md) |
 | Rebuild a compact or native endpoint | [Route I](docs/REPRODUCIBILITY.md#route-i) · [Compact windows](docs/REPRODUCIBILITY.md#compact-window-fallbacks) · [Routes II and III](docs/REPRODUCIBILITY.md#routes-ii-and-iii) |
 | Check the tensor proof locally | [Tensor RH only](docs/REPRODUCIBILITY.md#tensor-rh-only) · [Full S5 build](docs/REPRODUCIBILITY.md#full-s5-build) |
 | Audit a result | [Exact statements and assumptions](PROOFS.md#six-checked-endpoints) · [Compiler and checker evidence](verification/README.md) |
 | Cite a theorem or paper | [Citation guide](docs/REPRODUCIBILITY.md#citation) · [Repository citation](CITATION.cff) |
 
-For a quick check of the archived tensor and S5 records, run this from the repository root. It verifies the recorded files against their source lock without invoking Lean.
+From the repository root, verify the archived six-route run and the separate 26 December S5 build offline. These commands check saved evidence without invoking Lean.
 
 ```sh
+python3 -B verification/rh-six/verify_archive.py
 python3 -I -B research/S5Transfer/verify_receipt.py
 ```
 

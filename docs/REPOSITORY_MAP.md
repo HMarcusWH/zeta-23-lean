@@ -2,7 +2,7 @@
 
 ## Find a proof
 
-Start in [PROOFS.md](../PROOFS.md) to look up a theorem by name. The catalog separates six checked endpoints from the other 23 named RH declarations. Each of the six has a source pin in the [verification index](../verification/README.md) and a [reproduction procedure](REPRODUCIBILITY.md#six-checked-endpoints).
+Start in [PROOFS.md](../PROOFS.md) to look up a theorem by name. The catalog separates six checked endpoints from the other 23 named RH declarations. All six passed Lean and Nanoda at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The [verification index](../verification/README.md) also preserves the earlier results by revision.
 
 | Source | Role |
 | --- | --- |
@@ -15,6 +15,7 @@ Start in [PROOFS.md](../PROOFS.md) to look up a theorem by name. The catalog sep
 
 | Area | Entry point |
 | --- | --- |
+| Six RH endpoints, 27 December 2026 | [Workflow](../.github/workflows/rh-six-main.yml) · [Verification guide](../verification/rh-six/README.md) · [Receipt index](../verification/rh-six/archive/51996539046/index.json) · [Offline check](REPRODUCIBILITY.md#verify-the-archived-run-offline) |
 | Order-one S5, 26 December | [Comparison](../research/S5Transfer/S5Transfer/Tensor.lean) → [native bounds](../research/S5Transfer/S5Transfer/OrderOne.lean) → [suppliers](../research/S5Transfer/S5Transfer/Closed.lean). [Build instructions](REPRODUCIBILITY.md#offline-s5-build) and [verification records](../research/S5Transfer/verification/result.json). |
 | Final moments and finite replay | [Moment definitions](../research/S5Transfer/S5Transfer/Moments.lean), [summability link](../research/S5Transfer/S5Transfer/MomentLink.lean), [typed checks](../research/S5Transfer/S5Transfer/Check.lean) and [OPICA replay](../research/S5Transfer/replay/verify.py). |
 | Referee edition, 4 December 2026 | [Journal, companion, supplement and overview](../papers/2026-12-04/master/README.md), [statement map](../papers/2026-12-04/master/Canonical_Weil_Statement_Map_2026-12-04.csv) |

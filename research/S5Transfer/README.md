@@ -1,6 +1,10 @@
 # Order-one S5 in one checkout
 
-Lean checked [`Zeta23.S5Transfer.tensor_rh : RiemannHypothesis`](S5Transfer/Tensor.lean) and then used it to prove the [order-one S5 bounds](S5Transfer/Closed.lean). This is the tensor route in the [six checked endpoints](../../PROOFS.md#six-checked-endpoints). The other five endpoints use compact arithmetic and have separate Lean and Nanoda checks. The local tensor record covers Lean 4.34.1. See the [verification index](../../verification/README.md#six-checked-endpoints) for the corresponding revisions.
+[`Zeta23.S5Transfer.tensor_rh : RiemannHypothesis`](S5Transfer/Tensor.lean) is the OpenAI tensor route among the [six checked endpoints](../../PROOFS.md#six-checked-endpoints). All six passed Lean and Nanoda at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The [order-one S5 bounds](S5Transfer/Closed.lean) follow from this RH theorem in the separate full build.
+
+## Tensor RH verification on 27 December 2026
+
+The [combined tensor job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854) used Lean 4.34.1 to build 1,015 OpenAI modules and `S5Transfer.Tensor`. It exported the Mathlib statement separately from the solution. The Lean 4.36.0 comparator recorded acceptance by Lean default, Lean paranoid and Nanoda. Its controls rejected a different statement, an extra axiom and a tampered proof. See the [archived index](../../verification/rh-six/archive/51996539046/index.json) under `tensor` and the [six-route verification guide](../../verification/rh-six/README.md).
 
 To reproduce the RH theorem alone, use the [tensor build](#tensor-rh-only). To include the native suppliers and the conditional final-moment theorem, use the [full S5 build](#full-s5-build). For [other research variants](../../PROOFS.md#research-variants), follow their own evidence records.
 

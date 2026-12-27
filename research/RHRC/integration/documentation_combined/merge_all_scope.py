@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    rh_six_base = "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad"
+    if head != rh_six_base and composition_ancestor(rh_six_base):
+        from . import rh_six_scope
+        return rh_six_scope.inspect(repo, head)
+    require(combined.PREFIX + "rh_six_scope.py" not in tree(repo, head),
+            "Unreviewed six-route verification marker")
+
     proof_guide_base = "978c13eba5d90393bda7071be921db06e11614d3"
     if head != proof_guide_base and composition_ancestor(proof_guide_base):
         from . import proof_guide_scope

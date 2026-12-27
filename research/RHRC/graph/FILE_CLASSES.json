@@ -24,6 +24,36 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "file_class": "CI_WORKFLOW",
+      "id": "rh_six_20261227_ci_workflow",
+      "pattern": "\\A(?:\\.github/workflows/rh\\-six\\-main\\.yml)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "BUILD_CONFIGURATION",
+      "id": "rh_six_20261227_build_configuration",
+      "pattern": "\\A(?:verification/rh\\-six/archive/\\.gitattributes)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "DOCUMENTATION",
+      "id": "rh_six_20261227_documentation",
+      "pattern": "\\A(?:verification/rh\\-six/README\\.md)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_RECEIPT",
+      "id": "rh_six_20261227_research_receipt",
+      "pattern": "\\A(?:verification/rh\\-six/archive/51996539046/index\\.json|verification/rh\\-six/archive/51996539046/summary\\.zip)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "rh_six_20261227_research_executable",
+      "pattern": "\\A(?:research/RHRC/integration/documentation_combined/rh_six_scope\\.py|research/RHRC/integration/documentation_combined/test_rh_six_scope\\.py|verification/rh\\-six/five/main\\.py|verification/rh\\-six/nanoda/check\\.sh|verification/rh\\-six/seal\\.py|verification/rh\\-six/stage\\.sh|verification/rh\\-six/summary\\.py|verification/rh\\-six/tensor/run\\.sh|verification/rh\\-six/tensor/verify\\.py|verification/rh\\-six/test_archive\\.py|verification/rh\\-six/test_summary\\.py|verification/rh\\-six/verify_archive\\.py)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "file_class": "DOCUMENTATION",
       "id": "proof_guide_20261226",
       "pattern": "\\APROOFS\\.md\\Z",

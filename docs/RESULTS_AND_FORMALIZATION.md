@@ -2,7 +2,7 @@
 
 ## What the proof records cover
 
-The [proof catalog](../PROOFS.md#six-checked-endpoints) identifies the six checked RH declarations, their shared arithmetic and their exact verification records. This guide connects mathematical statements in the papers with their formal counterparts.
+The [27 December 2026 run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) checked the [six RH declarations](../PROOFS.md#six-checked-endpoints) at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) with Lean and Nanoda. The [receipt index](../verification/rh-six/archive/51996539046/index.json) identifies the exact theorems and their three standard axioms. The table links these declarations to the papers, earlier checks and downstream consequences.
 
 | To trace a result | Start with | Follow through to |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The [26 December note](../research/S5Transfer/S5-Transfer.pdf) and the [Lean bui
 | [`absolute` and `contraction`](../research/S5Transfer/S5Transfer/Closed.lean) | The exact [native predicates](../Zeta23/Step4Compression/Native/S5/Targets.lean) hold at order one, with contraction factor zero. Both existential suppliers follow. |
 | [`final_moments_of_expansion`](../research/S5Transfer/S5Transfer/Check.lean) | Equation (10) follows given [`Expansion`](../research/S5Transfer/S5Transfer/Moments.lean). Equation (6) must save a fixed positive exponent uniformly over the final block. |
 
-The [consumer](../research/S5Transfer/S5Transfer/Check.lean) expands the cofinal quantifiers. Its [axiom report](../research/S5Transfer/verification/Check.txt) and [module records](../research/S5Transfer/verification/result.json) belong to the isolated Lean 4.34.1 build.
+The [27 December tensor job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854) covered only `tensor_rh` and its dependencies. The order-one conclusions and the conditional final-moment result belong to the [26 December full S5 check](REPRODUCIBILITY.md#full-s5-build). The [consumer](../research/S5Transfer/S5Transfer/Check.lean) expands the cofinal quantifiers. Its [axiom report](../research/S5Transfer/verification/Check.txt) and [module records](../research/S5Transfer/verification/result.json) belong to the isolated Lean 4.34.1 build.
 
 ## Referee edition and corrected research papers
 

@@ -2,7 +2,7 @@
 
 ## Checked results at a glance
 
-The [proof catalog](../PROOFS.md#six-checked-endpoints) lists **six Lean theorems with conclusion `RiemannHypothesis` and no hypotheses**. Five also have Nanoda checks. The [verification index](../verification/README.md) records the source revision, checker and outcome for each.
+**All six RH endpoints passed Lean and Nanoda on 27 December 2026.** [Run 51996539046](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) checked [six theorems without hypotheses](../PROOFS.md#six-checked-endpoints) at source [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). Each concludes Mathlib’s `RiemannHypothesis` with only `propext`, `Classical.choice` and `Quot.sound`. The [archived index](../verification/rh-six/archive/51996539046/index.json) records **formal validation PASS** and **project admission PENDING**.
 
 | Arithmetic input | Checked endpoints | Which deductions share an input? |
 | --- | ---: | --- |
@@ -11,7 +11,14 @@ The [proof catalog](../PROOFS.md#six-checked-endpoints) lists **six Lean theorem
 
 **Manual admission remains open for RH, C1 and Step 4.** The compiler results above answer a different question from the [independent review of the companion’s geometry](../papers/2026-12-04/master/Canonical_Weil_Independent_Review_2026-12-04.md). The [23 other named RH declarations](../PROOFS.md#research-variants) are cataloged separately.
 
-At [PR #342](https://github.com/HMarcusWH/zeta-23-lean/pull/342), all six endpoint files matched their checked revisions. Some imported files have since changed. In particular, the arithmetic proofs in [CircleMean](../Zeta23Arithmetic/Lib/DiscreteSeries/CuspKernel/CircleMean.lean) and [HolomorphicIntegral](../Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral.lean) differ from the 1 December versions. Use the [pinned reproduction instructions](REPRODUCIBILITY.md#six-checked-endpoints) to repeat a historical check.
+## 27 December 2026 · Six-route verification
+
+The [verification workflow](https://github.com/HMarcusWH/zeta-23-lean/blob/c0ce5052ef5ebfc37addd8861baa345b8ad8d19a/.github/workflows/rh-six-main.yml) ran at `c0ce5052` and checked out the proof sources at `c60de92b` separately. All 13 jobs passed, including the rejection tests and the [final summary](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160877138678).
+
+* The first five routes used the Lean 4.35.0 stage with 22 recorded compatibility replacements. Each pair of independent builds produced the same SHA-256 digest for its endpoint’s `.olean` file.
+* The [tensor job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854) built 1,016 modules with Lean 4.34.1. The Lean 4.36.0 comparator checked the exports with Nanoda and both Lean kernels. That job stopped at `tensor_rh`. The downstream S5 results retain the separate evidence below.
+
+Use the [archive guide](../verification/rh-six/README.md) to verify the receipts. A new source revision needs a fresh run. The [earlier checks](../verification/README.md#earlier-checks) remain useful for comparing dependencies. For example, [CircleMean](../Zeta23Arithmetic/Lib/DiscreteSeries/CuspKernel/CircleMean.lean) and [HolomorphicIntegral](../Zeta23Arithmetic/Lib/General/Analysis/HolomorphicIntegral.lean) differ from the 1 December versions.
 
 ## 26 December 2026 · Local S5 verification
 
@@ -32,7 +39,7 @@ The [release documentation audit](DOCUMENTATION_AUDIT_2026-12-05.md) lists the r
 
 ## Exact mathematical and evidence boundary
 
-The [strict compact/Perron check](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) covered one endpoint. The [compact-window run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) checked two further endpoints, one spectral and one by displacement. The [1 December run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) checked the two native endpoints in the referee edition. Each native aggregate recorded **formal validation PASS** and **project admission PENDING**. The [tensor check](../research/S5Transfer/verification/Check.txt) records the Lean axiom report for the sixth endpoint.
+Before the six-route run, the project checked the endpoints at different revisions. The [strict compact/Perron check](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/45992350728) covered one endpoint. The [compact-window run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46257894687) checked two further endpoints, one spectral and one by displacement. The [1 December run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) checked the two native endpoints in the referee edition. Each native aggregate recorded **formal validation PASS** and **project admission PENDING**. The [tensor check](../research/S5Transfer/verification/Check.txt) records the Lean axiom report for the sixth endpoint.
 
 The [4 December correspondence report](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md) covers 68 numbered journal entries and 774 companion entries. The authors distinguish conventional reasoning from formal dependencies. Questions about the period and lattice normalizations, projected Selmer data and local exchange measures remain open for independent review. The [weighted benchmark D3](../Zeta23/RHReference/NativeWeightedDisplacementAdapter.lean) and the [generalized paper statements](master-paper-generalizations.md) have separate verification records.
 
@@ -40,6 +47,7 @@ The [4 December correspondence report](../papers/2026-12-04/master/Canonical_Wei
 
 | Checkpoint | Record |
 | --- | --- |
+| [#343](https://github.com/HMarcusWH/zeta-23-lean/pull/343), 26 December | [Proof catalog](../PROOFS.md) merged at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad), the source revision of the [six-route run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046). |
 | [#342](https://github.com/HMarcusWH/zeta-23-lean/pull/342), 26 December | [Order-one S5](../research/S5Transfer/README.md) on the [Round 8 base](../research/round8-native-20261214/README.md) at `cabedaba`. The [archived checks](../research/S5Transfer/verification/result.json) identify the exact proof revision. |
 | 21 November | [Frozen research archive](RESEARCH_ARCHIVE_2026-11-21.md). |
 | [#323](https://github.com/HMarcusWH/zeta-23-lean/pull/323), [#324](https://github.com/HMarcusWH/zeta-23-lean/pull/324), [#327](https://github.com/HMarcusWH/zeta-23-lean/pull/327) | Strict compact/Perron proof integration, infrastructure and compact-window repair. |
@@ -77,7 +85,7 @@ dispositions. Do not promote a green replay to theorem authority.
 
 ## Reproduction and publication
 
-For the released PDFs, edition-specific checksums and source instructions, use the [latest-edition index](../papers/README.md#latest-editions) and [referee edition](../papers/2026-12-04/master/README.md). For all six endpoints, start with the [proof catalog](../PROOFS.md). For the two native endpoints, use the [workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and [record of its staged sources](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [reproduction guide](REPRODUCIBILITY.md) and [authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) identify the controls for the relevant source checkpoint.
+For the released PDFs, edition-specific checksums and source instructions, use the [latest-edition index](../papers/README.md#latest-editions) and [referee edition](../papers/2026-12-04/master/README.md). For all six endpoints, start with the [proof catalog](../PROOFS.md). For the native endpoints as cited in the referee edition, use the [1 December workflow](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/46622703003) and [record of its staged sources](../papers/2026-12-04/master/Canonical_Weil_Manuscript_Lean_Correspondence_2026-12-04.md). The [reproduction guide](REPRODUCIBILITY.md) and [authority guide](../research/RHRC/DOCUMENTATION_AUTHORITY.md) identify the controls for the relevant source checkpoint.
 
 The dated November 21 orientation below is retained as historical material.
 Its use of “current,” its incomplete-route assessment and its counts apply to
