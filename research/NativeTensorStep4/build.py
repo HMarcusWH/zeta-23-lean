@@ -10,12 +10,12 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 import time
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 PINS = {
+    'Zeta23/OPICANativeTerminal/AuditCore.lean': 'db6ebe257f417aecf189c5e8831d19d5c2b3c390769e38601dfed46fddf2ee3b',
     'research/S5Transfer/build.py': '941382becf310815e0381a4fca2a73bc1371b807ad861122b0f22c6bc9a4b3d3',
     'research/RHRC/tools/lean_imports.py': '1a3e27a260a5f18fdba2de34c074f1126ab852da6b382d145bb76e44d15ac9da',
     'research/S5Transfer/sources.json': 'c38115fdc383afc8af2319b6d79e26235d93d5e260a1d3c03fb570d937cad44f',
@@ -25,12 +25,18 @@ REPORTS = {
     'NativeTensor.Witness': ['prepare'],
     'NativeTensor.Compare': ['incompatible'],
     'NativeTensor.S5': ['jointHorizon', 'orderOne', 'absolute', 'contraction'],
+    'NativeTensor.C1': ['matchedEnergy', 'cofinalBoth', 'nativeC1'],
+    'NativeTensor.Finish': ['throughGeneratedPair'],
 }
+STAGES = {'s5': 'S5', 'c1': 'C1', 'finish': 'Finish'}
+REFERENCE = {'Zeta23.RHReference.' + m for m in
+             ('CompactEnergyRate', 'Step123MomentHandoff', 'CompactEnergyClosure')}
 DENY = re.compile(r'\b(?:tensor_rh|tensor_critical_line|primeTarget|eventual_no_excess|'
                   r'displacement_eq_zero|displacement_zero_iff_stock_rh|suppliers_of_zero_displacement|'
-                  r'RiemannHypothesis|CriticalLine)\b')
+                  r'unsafe|run_cmd|elab|CriticalLine)\b')
 BANNED = ('S5Transfer.', 'Zeta23Arithmetic.', 'Zeta23WindowArithmetic.',
-          'OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem')
+          'OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem',
+          'OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Target')
 
 
 def require(ok, msg):
@@ -51,9 +57,50 @@ def driver():
     return old
 
 
-def plan(old):
+def check_source(old, m, clean):
+    require(not old.ESCAPE.search(clean) and not DENY.search(clean), 'forbidden source ' + m)
+    if m != 'NativeTensor.Finish':
+        require(not re.search(r'\bRiemannHypothesis\b', clean), 'RH in supplier ' + m)
+    imports = old.IMPORT.findall(clean)
+    require(len(imports) == len(old.IMPORT_START.findall(clean)), 'unknown import syntax ' + m)
+    if m == 'NativeTensor.Finish':
+        require(imports == ['NativeTensor.C1'], 'endpoint must import C1 alone')
+    require(not any(d.startswith(BANNED) for d in imports), 'forbidden import ' + m)
+    return [d for d in imports if d.split('.')[0] not in {'Mathlib', 'Lean', 'Batteries'}]
+
+
+def closure(graph, root):
+    seen = set()
+    todo = [root]
+    while todo:
+        m = todo.pop()
+        if m not in seen:
+            seen.add(m)
+            todo.extend(graph[m])
+    return seen
+
+
+def check_graph(graph, stage, extra):
+    list(graphlib.TopologicalSorter(graph).static_order())
+    s5 = closure(graph, 'NativeTensor.S5')
+    require(not s5.intersection(extra), 'C1 inputs in S5')
+    require({m for m in s5 if m.startswith('NativeTensor.')} ==
+            {'NativeTensor.Witness', 'NativeTensor.Compare', 'NativeTensor.S5'}, 'wrong S5 receiver')
+    if stage != 's5':
+        c1 = closure(graph, 'NativeTensor.C1')
+        require(c1 - s5 == set(extra) | {'NativeTensor.C1'}, 'incorrect C1 extension')
+        require('NativeTensor.S5' not in c1, 'C1 must not depend on S5')
+        require('NativeTensor.Compare' in c1, 'missing common arithmetic')
+    return s5
+
+
+def plan(old, stage):
     lock, patches, base, broad = old.validate_sources()
-    graph, sources = {}, {}
+    graph, sources, stages = {}, {}, {}
+    extra = json.loads((HERE / 'c1-sources.json').read_text())
+    ports = json.loads((HERE / 'c1-port.json').read_text())
+    require(len(extra) == 312 and not set(extra).intersection(base), 'C1 inventory')
+    require(set(ports) <= set(extra), 'orphan C1 compatibility edit')
 
     def visit(m):
         if m in graph:
@@ -66,24 +113,40 @@ def plan(old):
             data = old.apply_port(m, raw.decode(), patches).encode()
             deps = base[m]
         else:
-            require(m in REPORTS, 'unknown module ' + m)
-            f = HERE / old.module_file(m)
+            require(m in REPORTS or m in extra, 'unknown module ' + m)
+            if m.startswith('Zeta23.RHReference.'):
+                require(m in REFERENCE, 'unapproved conditional source ' + m)
+            f = (REPO if m in extra else HERE) / old.module_file(m)
             require(f.is_file() and not f.is_symlink(), 'invalid input ' + m)
-            data = f.read_bytes()
-            clean = old.strip_lean_comments(data.decode())
-            require(not old.ESCAPE.search(clean) and not DENY.search(clean), 'forbidden source ' + m)
-            deps = old.IMPORT.findall(clean)
-            require(len(deps) == len(old.IMPORT_START.findall(clean)), 'unknown import syntax ' + m)
+            raw = f.read_bytes()
+            if m in extra:
+                require(digest(raw) == extra[m], 'modified C1 input ' + m)
+                data = old.apply_port(m, raw.decode(), ports).encode()
+                text = old.strip_lean_comments(data.decode())
+                require(not old.ESCAPE.search(text), 'proof escape ' + m)
+                imports = old.IMPORT.findall(text)
+                require(len(imports) == len(old.IMPORT_START.findall(text)), 'check syntax ' + m)
+                deps = [d for d in imports if not d.startswith('Mathlib.')]
+            else:
+                data = raw
+                deps = check_source(old, m, old.strip_lean_comments(data.decode()))
         graph[m] = deps
         sources[m] = data
         for d in deps:
             visit(d)
 
-    visit('NativeTensor.S5')
-    list(graphlib.TopologicalSorter(graph).static_order())
-    require(set(REPORTS) <= graph.keys(), 'incomplete project graph')
-    print('S5 project modules', len(graph), flush=True)
-    return lock, sources, graph, broad
+    for name, suffix in STAGES.items():
+        before = set(graph)
+        visit('NativeTensor.' + suffix)
+        check_graph(graph, name, extra)
+        stages[name] = set(graph) - before
+        print(name, 'additional modules', len(stages[name]), 'total', len(graph), flush=True)
+        if name == stage:
+            break
+    for name, members in stages.items():
+        expected = {'s5': 1391, 'c1': 313, 'finish': 1}[name]
+        require(len(members) == expected, 'updated scope needs review ' + name)
+    return lock, sources, graph, broad, stages
 
 
 def schedule(graph, broad, jobs, one, stream):
@@ -116,7 +179,48 @@ def schedule(graph, broad, jobs, one, stream):
     require(not failed and count == len(graph), f'failed {sorted(failed)}, blocked {len(blocked)}')
 
 
-def build(args, old, lock, sources, graph, broad):
+def audit(old, lean, out, env, graph, stage):
+    """Compile the verification code separately. No proof imports the audit."""
+    folder = out / 'audit'
+    folder.mkdir(exist_ok=True)
+    env = dict(env, NATIVE_AUDIT_DIR=str(folder),
+               LEAN_PATH=str(folder) + os.pathsep + env['LEAN_PATH'])
+    suffix = STAGES[stage]
+    key = 'NativeTensor.' + suffix
+    name = 'Zeta23.NativeTensor.' + {'s5': 'orderOne', 'c1': 'nativeC1',
+                                      'finish': 'throughGeneratedPair'}[stage]
+    commands = []
+    for m in (['Zeta23.OPICANativeTerminal.AuditCore', 'Audit'] if stage == 's5' else []) + ['Check' + suffix]:
+        rel = old.module_file(m)
+        src = (REPO if m.startswith('Zeta23.') else HERE / 'audit') / rel
+        dst = folder / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(src.read_bytes())
+        log = folder / (m + '.log')
+        cmd = [str(lean), '-j1', '-s65536', '-o', str(rel.with_suffix('.olean')), str(rel)]
+        with log.open('wb') as stream:
+            rc = subprocess.run(cmd, env=env, cwd=folder, stdout=stream, stderr=subprocess.STDOUT).returncode
+        print(log.read_text()[-4000:], flush=True)
+        require(rc == 0 and dst.with_suffix('.olean').is_file(), 'audit failure ' + m)
+        commands.append(dict(command=cmd, exit=rc, source=old.sha(dst), log=old.sha(log)))
+    trace = folder / (name + '.jsonl')
+    allowed = closure(graph, key)
+    origins = set()
+    count = 0
+    with trace.open() as stream:
+        for line in stream:
+            origin, decl = json.loads(line)
+            if origin.startswith(('NativeTensor.', 'Zeta23.', 'OAI.')):
+                require(origin in allowed, 'off-route proof origin ' + origin)
+            origins.add(origin)
+            count += 1
+    require(key in origins and f'AUDITED {name} {count}' in log.read_text(), 'incomplete closure')
+    result = dict(root=name, count=count, declarations=old.sha(trace), commands=commands,
+                  project_origins=sorted(origins.intersection(allowed)))
+    (out / (stage + '-audit.json')).write_text(json.dumps(result, indent=2) + '\n')
+
+
+def build(args, old, lock, sources, graph, broad, stages):
     out = args.out.resolve()
     require(not out.exists() and not out.is_relative_to(REPO), 'choose a fresh external output')
     prefix = args.lean_home.resolve()
@@ -196,17 +300,27 @@ def build(args, old, lock, sources, graph, broad):
         return row
 
     receipt = out / 'modules.jsonl'
+    completed = set()
     with receipt.open('w') as stream:
-        schedule(graph, broad, args.jobs, one, stream)
-    (out / 'compiled.json').write_text(json.dumps(dict(
-        compiler=version, modules=len(graph), source_lock=lock['digest'], records=old.sha(receipt),
-        commit=os.getenv('GITHUB_SHA'), tree=os.getenv('SOURCE_TREE'), cache_enabled=bool(cache),
-        scope='Lean compilation and axiom reports only'), indent=2) + '\n')
+        for stage, members in stages.items():
+            print('Starting', stage, flush=True)
+            selected = {m: [d for d in graph[m] if d not in completed] for m in sorted(members)}
+            schedule(selected, broad, args.jobs, one, stream)
+            audit(old, lean, out, env, graph, stage)
+            completed.update(members)
+            result = dict(compiler=version, total=len(completed), stage=stage, modules=len(members),
+                          source_lock=lock['digest'], records=old.sha(receipt), bytes=receipt.stat().st_size,
+                          commit=os.getenv('GITHUB_SHA'), tree=os.getenv('SOURCE_TREE'),
+                          cache_enabled=bool(cache), audit=old.sha(out / (stage + '-audit.json')),
+                          scope='Lean compilation, transitive axiom and supplier route checks')
+            (out / (stage + '-compiled.json')).write_text(json.dumps(result, indent=2) + '\n')
+            print('PASS Lean', stage, flush=True)
+    require(completed == graph.keys(), 'incomplete build')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['sources', 's5'])
+    parser.add_argument('mode', choices=['sources', *STAGES])
     parser.add_argument('--lean-home', type=Path)
     parser.add_argument('--mathlib', type=Path)
     parser.add_argument('--out', type=Path)
@@ -214,7 +328,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=3)
     args = parser.parse_args()
     old = driver()
-    data = plan(old)
+    data = plan(old, 'finish' if args.mode == 'sources' else args.mode)
     if args.mode == 'sources':
         print('Source inventory only')
         return
