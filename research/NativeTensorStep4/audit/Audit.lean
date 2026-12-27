@@ -1,4 +1,4 @@
-import Zeta23.OPICANativeTerminal.AuditCore
+import NativeAuditCore
 import Zeta23.OPICATerminal.DisplacementCore
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
 

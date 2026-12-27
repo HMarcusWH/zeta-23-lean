@@ -190,9 +190,12 @@ def audit(old, lean, out, env, graph, stage):
     name = 'Zeta23.NativeTensor.' + {'s5': 'orderOne', 'c1': 'nativeC1',
                                       'finish': 'throughGeneratedPair'}[stage]
     commands = []
-    for m in (['Zeta23.OPICANativeTerminal.AuditCore', 'Audit'] if stage == 's5' else []) + ['Check' + suffix]:
+    for m in (['NativeAuditCore', 'Audit'] if stage == 's5' else []) + ['Check' + suffix]:
         rel = old.module_file(m)
-        src = (REPO if m.startswith('Zeta23.') else HERE / 'audit') / rel
+        # Lean chooses a search root for a whole top-level namespace.
+        # Keep the byte-identical verifier in a flat module to avoid shadowing Zeta23.
+        src = (REPO / 'Zeta23/OPICANativeTerminal/AuditCore.lean' if m == 'NativeAuditCore'
+               else HERE / 'audit' / rel)
         dst = folder / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
