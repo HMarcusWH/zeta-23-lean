@@ -8,7 +8,7 @@
     "RESOLVED_PRIVATE_OR_INTERNAL": 617,
     "RESOLVED_UNIQUE": 4928
   },
-  "rhkg_subject_digest_sha256": "4a010f7ca2951dd65a62350b16bc63c4441e6d32ecddadc8b6225f21de55d5ec",
+  "rhkg_subject_digest_sha256": "f682375af6faedb98abcfba63901a956179e5e0f8df806953bd98b09237da7a2",
   "schema_version": "RHRC-source-candidate-summary-1.0",
   "scope": "RH_FORMAL_CORE_THEOREM_AND_LEMMA_SOURCE_SURFACE",
   "source_only_public_theorem_count": 1744,
