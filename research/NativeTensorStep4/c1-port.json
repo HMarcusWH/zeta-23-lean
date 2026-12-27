@@ -5,6 +5,16 @@
       "      ((memLp_two_iff_integrable_sq hg).mpr hg2).fun_mul\n        ((memLp_two_iff_integrable_sq hh).mpr hh2)"
     ]
   ],
+  "Zeta23.CCM.OriginalDetectorFourHistoryLocalXBound": [
+    [
+      "memLp_two_iff_integrable_sq_norm huL2.1",
+      "memLp_two_iff_integrable_sq_norm\n        (nativePoleCompactH2 hL hfL2 hfsupp hfplus hfminus).value_continuous.aestronglyMeasurable"
+    ],
+    [
+      "eLpNorm_congr_norm_ae (Filter.Eventually.of_forall fun x => by simp [f])",
+      "eLpNorm_congr_norm_ae hfc.aestronglyMeasurable hv.aestronglyMeasurable\n      (Filter.Eventually.of_forall fun x => by simp [f])"
+    ]
+  ],
   "Zeta23.CCM.OriginalDetectorPaddedFinitePhaseSymmetry": [
     [
       "  rw [Matrix.toEuclideanLin_apply_piLp_toLp, canonicalSourceMatrix_mulVec_reverseCoefficients]",
