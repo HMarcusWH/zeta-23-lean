@@ -7,5 +7,6 @@ example : long_mobius_abs_supplier_independent_target := Zeta23.NativeTensor.abs
 example : long_mobius_contraction_supplier_independent_target := Zeta23.NativeTensor.contraction
 
 set_option maxHeartbeats 0 in
-run_cmd NativeTensorAudit.audit ``Zeta23.NativeTensor.orderOne `NativeTensor.S5
-  [``Zeta23.NativeTensor.jointHorizon, ``long_mobius_quotient_exact_rate]
+run_cmd do
+  NativeTensorAudit.audit ``Zeta23.NativeTensor.orderOne `NativeTensor.S5
+    [``Zeta23.NativeTensor.jointHorizon, ``long_mobius_quotient_exact_rate]
