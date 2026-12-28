@@ -1,0 +1,103 @@
+name: Native tensor Step 4
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/native-tensor-step4']
+    paths:
+      - '.github/workflows/native-tensor-step4.yml'
+      - 'research/NativeTensorStep4/**'
+permissions:
+  contents: read
+env:
+  LEAN_NUM_THREADS: '2'
+  LEAN_ABORT_ON_PANIC: '1'
+  LAKE_ARTIFACT_CACHE: 'false'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check rejected routes and bind the checkout
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "SOURCE_TREE=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
+          python3 -I -B research/NativeTensorStep4/build.py sources
+          python3 -I -B research/NativeTensorStep4/test_build.py
+          python3 -I -B -O research/NativeTensorStep4/test_build.py
+          mkdir "$RUNNER_TEMP/epoch"
+          cp research/S5Transfer/lean-toolchain "$RUNNER_TEMP/epoch/"
+          printf 'name = "NativeTensorTools"\n' > "$RUNNER_TEMP/epoch/lakefile.toml"
+          printf '%s\n' '{"version":"1.2.0","packagesDir":".lake/packages","packages":[],"name":"NativeTensorTools","lakeDir":".lake"}' > "$RUNNER_TEMP/epoch/lake-manifest.json"
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          lake-package-directory: ${{ runner.temp }}/epoch
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Ensure the independent checker has its sandbox
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
+      - name: Set up the fixed Mathlib revision
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1
+          echo "PREFIX=$(lean --print-prefix)" >> "$GITHUB_ENV"
+          ml=d13f23b723b8a846827a245b89c10fc7d3f11612
+          git init -q mathlib
+          git -C mathlib remote add origin https://github.com/leanprover-community/mathlib4.git
+          git -C mathlib fetch --no-tags --depth=1 origin "$ml"
+          git -C mathlib checkout -q --detach "$ml"
+          test "$(git -C mathlib rev-parse HEAD)" = "$ml"
+          (cd mathlib && lake exe cache get) >mathlib.log 2>&1 || { tail -c 5000 mathlib.log; exit 1; }
+          df -h .
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: github.event_name == 'push'
+        with:
+          path: ${{ runner.temp }}/native-cache
+          key: nt4-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nt4-v1-
+      - name: Check S5 first, then C1, then the generated pair
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "$GITHUB_EVENT_NAME" = push ]]; then extra=(--cache "$RUNNER_TEMP/native-cache"); fi
+          python3 -I -B research/NativeTensorStep4/build.py finish --lean-home "$PREFIX" \
+            --mathlib "$RUNNER_TEMP/mathlib" --out "$RUNNER_TEMP/build" --jobs 3 "${extra[@]}"
+          test -z "$(git status --porcelain)"
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: always() && github.event_name == 'push'
+        with:
+          path: ${{ runner.temp }}/native-cache
+          key: nt4-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Compare original target declarations and replay with Lean and Nanoda
+        run: bash research/NativeTensorStep4/check.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-tensor-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/build/*.json*
+            ${{ runner.temp }}/build/logs
+            ${{ runner.temp }}/build/audit/*.log
+            ${{ runner.temp }}/build/audit/*.jsonl
+            ${{ runner.temp }}/checks
+            ${{ runner.temp }}/mathlib.log
+          if-no-files-found: error
+          retention-days: 14

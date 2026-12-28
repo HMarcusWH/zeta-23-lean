@@ -24,6 +24,48 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "file_class": "CI_WORKFLOW",
+      "id": "native_tensor_20261227_ci_workflow",
+      "pattern": "\\A(?:\\.github/workflows/native\\-tensor\\-receipts\\.yml|\\.github/workflows/native\\-tensor\\-step4\\.yml|\\.github/workflows/rh\\-six\\-main\\.yml)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "BUILD_CONFIGURATION",
+      "id": "native_tensor_20261227_build_configuration",
+      "pattern": "\\A(?:verification/native\\-tensor\\-step4/archive/\\.gitattributes|verification/rh\\-six/archive/\\.gitattributes)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "DOCUMENTATION",
+      "id": "native_tensor_20261227_documentation",
+      "pattern": "\\A(?:research/NativeTensorStep4/README\\.md|verification/native\\-tensor\\-step4/README\\.md|verification/rh\\-six/README\\.md)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_RECEIPT",
+      "id": "native_tensor_20261227_research_receipt",
+      "pattern": "\\A(?:verification/native\\-tensor\\-step4/archive/52045763127/s5\\-clean\\.zip|verification/native\\-tensor\\-step4/archive/52055154725/ordered\\-verification\\.zip|verification/native\\-tensor\\-step4/archive/index\\.json|verification/rh\\-six/archive/51996539046/index\\.json|verification/rh\\-six/archive/51996539046/summary\\.zip)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_EXECUTABLE",
+      "id": "native_tensor_20261227_research_executable",
+      "pattern": "\\A(?:research/NativeTensorStep4/build\\.py|research/NativeTensorStep4/check\\.sh|research/NativeTensorStep4/test_build\\.py|research/NativeTensorStep4/verify\\.py|research/RHRC/integration/documentation_combined/native_tensor_scope\\.py|research/RHRC/integration/documentation_combined/test_native_tensor_scope\\.py|verification/native\\-tensor\\-step4/test_archive\\.py|verification/native\\-tensor\\-step4/verify_archive\\.py|verification/rh\\-six/five/main\\.py|verification/rh\\-six/nanoda/check\\.sh|verification/rh\\-six/seal\\.py|verification/rh\\-six/stage\\.sh|verification/rh\\-six/summary\\.py|verification/rh\\-six/tensor/run\\.sh|verification/rh\\-six/tensor/verify\\.py|verification/rh\\-six/test_archive\\.py|verification/rh\\-six/test_summary\\.py|verification/rh\\-six/verify_archive\\.py)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "LICENSE_OR_METADATA",
+      "id": "native_tensor_20261227_license_or_metadata",
+      "pattern": "\\A(?:research/NativeTensorStep4/NOTICE)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "file_class": "RESEARCH_FIXTURE",
+      "id": "native_tensor_20261227_research_fixture",
+      "pattern": "\\A(?:research/NativeTensorStep4/NativeTensor/C1\\.lean|research/NativeTensorStep4/NativeTensor/Compare\\.lean|research/NativeTensorStep4/NativeTensor/Finish\\.lean|research/NativeTensorStep4/NativeTensor/S5\\.lean|research/NativeTensorStep4/NativeTensor/Witness\\.lean|research/NativeTensorStep4/audit/Audit\\.lean|research/NativeTensorStep4/audit/CheckC1\\.lean|research/NativeTensorStep4/audit/CheckFinish\\.lean|research/NativeTensorStep4/audit/CheckS5\\.lean|research/NativeTensorStep4/c1\\-port\\.json|research/NativeTensorStep4/c1\\-sources\\.json)\\Z",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "file_class": "DOCUMENTATION",
       "id": "proof_guide_20261226",
       "pattern": "\\APROOFS\\.md\\Z",

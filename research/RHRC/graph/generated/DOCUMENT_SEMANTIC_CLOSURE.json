@@ -40,7 +40,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:PROOFS.md",
-      "heading_count": 7,
+      "heading_count": 11,
       "path": "PROOFS.md",
       "route_mentions": []
     },
@@ -50,7 +50,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:README.md",
-      "heading_count": 14,
+      "heading_count": 16,
       "path": "README.md",
       "route_mentions": []
     },
@@ -140,7 +140,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/AGENT_GUIDE.md",
-      "heading_count": 8,
+      "heading_count": 9,
       "path": "docs/AGENT_GUIDE.md",
       "route_mentions": []
     },
@@ -150,7 +150,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/CURRENT_STATE.md",
-      "heading_count": 21,
+      "heading_count": 24,
       "path": "docs/CURRENT_STATE.md",
       "route_mentions": []
     },
@@ -204,7 +204,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/PROJECT_GUIDE.md",
-      "heading_count": 22,
+      "heading_count": 30,
       "path": "docs/PROJECT_GUIDE.md",
       "route_mentions": [
         "R003_ccm_bridge"
@@ -228,7 +228,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/REPRODUCIBILITY.md",
-      "heading_count": 29,
+      "heading_count": 34,
       "path": "docs/REPRODUCIBILITY.md",
       "route_mentions": []
     },
@@ -248,7 +248,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:docs/RESULTS_AND_FORMALIZATION.md",
-      "heading_count": 63,
+      "heading_count": 64,
       "path": "docs/RESULTS_AND_FORMALIZATION.md",
       "route_mentions": []
     },
@@ -460,6 +460,16 @@
       "file_id": "rh:file:papers/README.md",
       "heading_count": 13,
       "path": "papers/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:research/NativeTensorStep4/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:research/NativeTensorStep4/README.md",
+      "heading_count": 4,
+      "path": "research/NativeTensorStep4/README.md",
       "route_mentions": []
     },
     {
@@ -7960,7 +7970,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:research/S5Transfer/README.md",
-      "heading_count": 7,
+      "heading_count": 8,
       "path": "research/S5Transfer/README.md",
       "route_mentions": []
     },
@@ -9869,7 +9879,7 @@
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
       "file_id": "rh:file:verification/README.md",
-      "heading_count": 4,
+      "heading_count": 6,
       "path": "verification/README.md",
       "route_mentions": []
     },
@@ -9905,6 +9915,16 @@
     },
     {
       "claim_mentions": [],
+      "document_id": "rh:document:verification/native-tensor-step4/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/native-tensor-step4/README.md",
+      "heading_count": 5,
+      "path": "verification/native-tensor-step4/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
       "document_id": "rh:document:verification/native-three-proof/README.md",
       "document_role": "DOCUMENTATION_ARTIFACT",
       "file_class": "DOCUMENTATION",
@@ -9931,6 +9951,16 @@
       "file_id": "rh:file:verification/opica-strict-step4/README.md",
       "heading_count": 3,
       "path": "verification/opica-strict-step4/README.md",
+      "route_mentions": []
+    },
+    {
+      "claim_mentions": [],
+      "document_id": "rh:document:verification/rh-six/README.md",
+      "document_role": "DOCUMENTATION_ARTIFACT",
+      "file_class": "DOCUMENTATION",
+      "file_id": "rh:file:verification/rh-six/README.md",
+      "heading_count": 5,
+      "path": "verification/rh-six/README.md",
       "route_mentions": []
     },
     {
@@ -10524,7 +10554,7 @@
       "route_mentions": []
     }
   ],
-  "entry_count": 1029,
+  "entry_count": 1032,
   "graph_theorem_promotion": false,
   "mention_semantics": "claim_mentions and route_mentions are exact textual-token navigation hints only; they do not establish support, implication, supersession, or theorem authority.",
   "schema_version": "RHKG-final-document-closure-1.0",

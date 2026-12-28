@@ -1,5 +1,9 @@
 # Contributor and AI-agent guide
 
+## Native Step 4
+
+Check [NativeTensorStep4](../research/NativeTensorStep4/README.md) in S5, C1, generated-pair order. The suppliers share the OpenAI comparison. Each supplier’s declaration inventory must exclude stock RH, the earlier tensor terminal and unconditional zero displacement. Follow the [archive instructions](../verification/native-tensor-step4/README.md) to compare the original clean S5 run with the ordered check. Keep these records separate from the [first six endpoints](../verification/rh-six/README.md).
+
 ## Working on the S5 transfer
 
 Keep the [S5 build](../research/S5Transfer/README.md) isolated from the root Lake project. Run the [offline checks](REPRODUCIBILITY.md#offline-s5-build) in the intended scope. Review [the exact input hashes](../research/S5Transfer/sources.json) and [staged compatibility edits](../research/S5Transfer/port.json) before attributing an old receipt to a checkout. When sources change, retain the previous receipt with its original revision and produce fresh evidence for the changed inputs.

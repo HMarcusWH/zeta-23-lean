@@ -2,14 +2,28 @@
 
 ## What the proof records cover
 
-The [proof catalog](../PROOFS.md#six-checked-endpoints) identifies the six checked RH declarations, their shared arithmetic and their exact verification records. This guide connects mathematical statements in the papers with their formal counterparts.
+The [27 December 2026 run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) checked the [six RH declarations](../PROOFS.md#six-checked-endpoints) at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) with Lean and Nanoda. The [receipt index](../verification/rh-six/archive/51996539046/index.json) identifies the exact theorems and their three standard axioms. A [second run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52055154725) at `2a251714` added the [native Step 4 endpoint](../PROOFS.md#native-tensor-step-4). The table links these declarations to the papers, earlier checks and downstream consequences.
 
 | To trace a result | Start with | Follow through to |
 | --- | --- | --- |
 | The strict Perron argument and the two compact-window conclusions | [Paper XXXIII and related sources](#november-29-terminal-and-generalized-paper-crosswalk) | [Route I](REPRODUCIBILITY.md#route-i) and [compact-window checks](REPRODUCIBILITY.md#compact-window-fallbacks) |
 | The native spectral and displacement deductions | [Referee edition](#referee-edition-and-corrected-research-papers) | [Routes II and III](REPRODUCIBILITY.md#routes-ii-and-iii) |
 | The tensor proof and the order-one consequences | [Tensor comparison](../research/S5Transfer/S5Transfer/Tensor.lean) | [Order-one S5](#order-one-s5) and [proof dependencies](../research/S5Transfer/verification/Check.txt) |
-| A declaration outside the six | [Research variants](../PROOFS.md#research-variants) | [How to read the evidence](#how-to-read-the-evidence) |
+| Direct native Step 4 | [Shared comparison](../research/NativeTensorStep4/NativeTensor/Compare.lean) | [S5, C1 and the generated pair](#native-step-4-closure) |
+| Independent Step 4 research | [Signed prime ramp and repaired prefix](PROJECT_GUIDE.md#independent-native-step-4) | Open estimates and finite tests. Neither has a terminal declaration. |
+| A declaration outside the seven | [Research variants](../PROOFS.md#research-variants) | [How to read the evidence](#how-to-read-the-evidence) |
+
+## Native Step 4 closure
+
+The [ordered proof](../research/NativeTensorStep4/README.md) uses the existing native definitions and OpenAI arithmetic. Its [receipt](../verification/native-tensor-step4/archive/index.json) lists the exact types of the seven exported statements.
+
+| Statement | Scope |
+| --- | --- |
+| [`orderOne`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/S5.lean) | The shared horizon yields `S5Abs 1 ∧ S5Contract 1 0`. Both existential suppliers follow. |
+| [`cofinalBoth` and `nativeC1`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/C1.lean) | For every positive integer $n$, one aperture $L\ge n+2$ works for both full slices at the original quartic cutoff with error $1/n$. This supplies the original C1 disjunction. |
+| [`throughGeneratedPair`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Finish.lean) | The generated-pair consumer gives Mathlib’s `RiemannHypothesis` from C1. Only this root reaches the stock declaration. |
+
+The S5 and C1 proofs share 21,497 OpenAI declarations. Neither uses the other. The [receipt guide](../verification/native-tensor-step4/README.md) separates import counts from proof dependencies. This closure concerns the isolated port. The printed theta-band reconstruction and the separate moment premise below retain their own scope.
 
 ## Order-one S5
 
@@ -22,7 +36,7 @@ The [26 December note](../research/S5Transfer/S5-Transfer.pdf) and the [Lean bui
 | [`absolute` and `contraction`](../research/S5Transfer/S5Transfer/Closed.lean) | The exact [native predicates](../Zeta23/Step4Compression/Native/S5/Targets.lean) hold at order one, with contraction factor zero. Both existential suppliers follow. |
 | [`final_moments_of_expansion`](../research/S5Transfer/S5Transfer/Check.lean) | Equation (10) follows given [`Expansion`](../research/S5Transfer/S5Transfer/Moments.lean). Equation (6) must save a fixed positive exponent uniformly over the final block. |
 
-The [consumer](../research/S5Transfer/S5Transfer/Check.lean) expands the cofinal quantifiers. Its [axiom report](../research/S5Transfer/verification/Check.txt) and [module records](../research/S5Transfer/verification/result.json) belong to the isolated Lean 4.34.1 build.
+The [27 December tensor job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046/job/160766673854) covered only `tensor_rh` and its dependencies. The order-one conclusions and the conditional final-moment result belong to the [26 December full S5 check](REPRODUCIBILITY.md#full-s5-build). The [consumer](../research/S5Transfer/S5Transfer/Check.lean) expands the cofinal quantifiers. Its [axiom report](../research/S5Transfer/verification/Check.txt) and [module records](../research/S5Transfer/verification/result.json) belong to the isolated Lean 4.34.1 build.
 
 ## Referee edition and corrected research papers
 

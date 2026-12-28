@@ -1,0 +1,70 @@
+{
+  "Zeta23.CCM.NativeWeilResponseBounds": [
+    [
+      "      ((memLp_two_iff_integrable_sq hh).mpr hh2).mul'\n        ((memLp_two_iff_integrable_sq hg).mpr hg2)",
+      "      ((memLp_two_iff_integrable_sq hg).mpr hg2).fun_mul\n        ((memLp_two_iff_integrable_sq hh).mpr hh2)"
+    ]
+  ],
+  "Zeta23.CCM.OriginalDetectorFourHistoryLocalXBound": [
+    [
+      "memLp_two_iff_integrable_sq_norm huL2.1",
+      "memLp_two_iff_integrable_sq_norm\n        (nativePoleCompactH2 hL hfL2 hfsupp hfplus hfminus).value_continuous.aestronglyMeasurable"
+    ],
+    [
+      "eLpNorm_congr_norm_ae (Filter.Eventually.of_forall fun x => by simp [f])",
+      "eLpNorm_congr_norm_ae hfc.aestronglyMeasurable hv.aestronglyMeasurable\n      (Filter.Eventually.of_forall fun x => by simp [f])"
+    ]
+  ],
+  "Zeta23.CCM.OriginalDetectorPaddedFinitePhaseSymmetry": [
+    [
+      "  rw [Matrix.toEuclideanLin_apply_piLp_toLp, canonicalSourceMatrix_mulVec_reverseCoefficients]",
+      "  rw [Matrix.toLpLin_apply, WithLp.ofLp_toLp, canonicalSourceMatrix_mulVec_reverseCoefficients]"
+    ],
+    [
+      "    rw [actualReverse_canonical, Matrix.toEuclideanLin_apply_piLp_toLp]\n    exact actualReverse_cross _ _ _",
+      "    rw [actualReverse_canonical, Matrix.toLpLin_apply, WithLp.ofLp_toLp]\n    exact actualReverse_cross _ _ _"
+    ],
+    [
+      "    rw [actualReverse_canonical, Matrix.toEuclideanLin_apply_piLp_toLp]\n    exact actualReverse_inner _ _ _",
+      "    rw [actualReverse_canonical, Matrix.toLpLin_apply, WithLp.ofLp_toLp]\n    exact actualReverse_inner _ _ _"
+    ]
+  ],
+  "Zeta23.OPICARound4.SourceDiscrepancy": [
+    [
+      "dotProduct, Matrix.toEuclideanLin_apply,",
+      "dotProduct, Matrix.toEuclideanLin, Matrix.toLpLin_apply,"
+    ],
+    [
+      "Matrix.toEuclideanLin_apply, Matrix.one_mulVec,",
+      "Matrix.toEuclideanLin, Matrix.toLpLin_apply, Matrix.one_mulVec,"
+    ]
+  ],
+  "Zeta23.OPICATerminal.Analytic.LandauTheorems.LogDerivLocal": [
+    [
+      "import Zeta23.OPICATerminal.Analytic.LandauZeroFreeCriterion\n",
+      "import Zeta23.OPICATerminal.Analytic.LandauZeroFreeCriterion\nimport Mathlib.Analysis.Analytic.Order\n"
+    ]
+  ],
+  "Zeta23.OPICATerminal.Analytic.LandauTheorems.landauWindowIneq": [
+    [
+      "    refine Integrable.mono' (hhi.const_mul C₀) (hg.abs.mul hwm).aestronglyMeasurable ?_",
+      "    have hgm : Measurable (fun u => |g u|) := continuous_abs.measurable.comp hg\n    refine Integrable.mono' (hhi.const_mul C₀) (hgm.mul hwm).aestronglyMeasurable ?_"
+    ]
+  ],
+  "Zeta23.OPICATerminal.Analytic.LandauTheorems.measurableGchi": [
+    [
+      "import Zeta23.OPICATerminal.Analytic.LandauZeroFreeCriterion\n",
+      "import Zeta23.OPICATerminal.Analytic.LandauZeroFreeCriterion\nimport Mathlib.MeasureTheory.Function.Floor\n"
+    ]
+  ],
+  "Zeta23.OPICATerminal.Analytic.LandauTheorems.mellinGchiOfNeOne": [
+    [
+      "\n      convert h1 using 1\n      · rfl\n      · ext m\n",
+      "\n      convert h1 using 1\n      · ext m\n"
+    ],
+    [
+      "\n    convert h1 using 1\n    · rfl\n    · ext m\n",
+      "\n    convert h1 using 1\n    · ext m\n"
+    ]
+  ]
+}

@@ -1,10 +1,55 @@
 # Reproducing a result or a research check
 
+## All seven on main
+
+Select [Seven RH endpoints on main · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/workflows/rh-six-main.yml), choose **Run workflow**, select `main` and leave **endpoints** at `seven`. The equivalent command is
+
+```sh
+gh workflow run rh-six-main.yml --repo HMarcusWH/zeta-23-lean --ref main -f endpoints=seven
+```
+
+The workflow retains its historical filename. It fixes one source commit and tree for every job. The five Lean 4.35.0 endpoints each have separate Lean and Nanoda jobs. Each of the two Lean 4.34.1 tensor routes has a combined job with both Lean kernels and Nanoda. For the seventh, the workflow builds S5, C1 and the generated pair in order without project cache reuse.
+
+A complete run has 14 jobs including controls and the summary. Download `rh-seven-summary-<short SHA>-<run>-<attempt>`. Check the source commit, tree, seven distinct theorem names and 12 job bundles in `index.json`. A partial rerun retains an earlier successful job only when its receipt matches GitHub’s current job record for that run. See the [collector guide](../verification/rh-six/README.md#run-the-kernels-on-main).
+
+## Native tensor Step 4
+
+The [seventh endpoint](../PROOFS.md#native-tensor-step-4) and the [first six](#six-checked-endpoints) have separate historical receipts. To check the saved S5 and C1 evidence against the staged inputs, run these commands from the repository root with Python 3.12.
+
+```sh
+python3 -I -B verification/native-tensor-step4/verify_archive.py
+python3 -I -B verification/native-tensor-step4/test_archive.py
+python3 -I -B research/NativeTensorStep4/test_build.py
+```
+
+Expect three `PASS` lines for `orderOne`, `nativeC1` and `throughGeneratedPair`. The [index](../verification/native-tensor-step4/archive/index.json) pins both original ZIPs, the staged counts, the compiler and the solution digest. The offline check compares source and log hashes and reconstructs the saved dependency evidence.
+
+For a fresh kernel run, dispatch [Native tensor Step 4](../.github/workflows/native-tensor-step4.yml) on the revision to check. A manual run builds cleanly. Follow the [local build procedure](../research/NativeTensorStep4/README.md#reproduction) to stop after S5 or C1. Inspect the [archive guide](../verification/native-tensor-step4/README.md) for what to compare. In particular, check the exact SHA and tree of the new run and keep the original evidence at its recorded revision.
+
 ## Six checked endpoints
 
-The [proof guide](../PROOFS.md#six-checked-endpoints) identifies six declarations of Mathlib’s `RiemannHypothesis`. Five use the compact arithmetic of Alpöge, Claude and Anthropic. Those checks included Lean and Nanoda. The sixth uses OpenAI’s tensor arithmetic and has a local Lean check. The [verification index](../verification/README.md#six-checked-endpoints) links the results. The [research variants](../PROOFS.md#research-variants) have separate evidence requirements.
+The [proof catalog](../PROOFS.md#six-checked-endpoints) lists six theorems with the exact type `RiemannHypothesis` from Mathlib. Lean and Nanoda accepted all six in [run 51996539046](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) on 27 December 2026. The root `lake build` uses a different toolchain and does not compile these six endpoints. The [23 research variants](../PROOFS.md#research-variants) have separate evidence requirements.
 
-For a **fresh check**, choose the revision and procedure below. The root `lake build` uses a different toolchain and does not compile these six endpoints. For a **historical check**, inspect the recorded run or archived compiler reports at their specific revision. Neither operation grants manual admission of RH, C1 or Step 4.
+### Verify the archived run offline
+
+From the repository root, use Python 3.12 to check the [original ZIP](../verification/rh-six/archive/51996539046/summary.zip) and [receipt index](../verification/rh-six/archive/51996539046/index.json).
+
+```sh
+python3 -B verification/rh-six/verify_archive.py
+```
+
+Expect six `PASS` lines and a summary of 11 job receipts at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The command checks the archive digest and reconstructs the index from the job records. It runs without a Lean installation and reports on the archived source even if the current checkout has changed.
+
+### Run Lean and Nanoda on main
+
+In GitHub Actions, select [the combined workflow](../.github/workflows/rh-six-main.yml), choose **Run workflow**, select `main` and set **endpoints** to `six` for the original selection. The manual trigger (`workflow_dispatch`) fixes the source revision for the run. Follow the [verification guide](../verification/rh-six/README.md) for the pinned dependencies and output files.
+
+* For each of the five compact and native routes, compare the `.olean` SHA-256 values across the two Lean 4.35.0 builds. A mismatch now fails the summary. The archived run recorded all five matches before the check became mandatory.
+* For the tensor route, inspect the combined job. Lean 4.34.1 compiles the theorem, and the Lean 4.36.0 comparator checks the exported solution with Lean default, Lean paranoid and Nanoda.
+
+Read the final summary and keep the new receipts with their source commit and tree. Formal validation and manual admission of RH, C1 and Step 4 are separate decisions.
+
+### Reproduce the earlier checks
 
 For the first five endpoints, work on Linux from a clean checkout of the indicated commit with the historical Git objects available. The pinned workflows reconstruct separate Lean 4.35.0 stages. Follow the workflow for environment setup, source locks, compiler flags and sandbox checks. Keep every job’s source identity, run number and attempt together. Mixing receipts from different attempts invalidates the aggregate.
 
@@ -22,7 +67,7 @@ At [`e8626e4f`](https://github.com/HMarcusWH/zeta-23-lean/tree/e8626e4f5545951d7
 
 ## Offline S5 build
 
-The [sixth endpoint](../research/S5Transfer/S5Transfer/Tensor.lean) is `Zeta23.S5Transfer.tensor_rh`. The [checked source](https://github.com/HMarcusWH/zeta-23-lean/tree/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer) is at `9b8e3bf5`. The [archive commit](https://github.com/HMarcusWH/zeta-23-lean/tree/b22fb725c4956d3a2bf23e2f3bd744fbfbc0ff0f/research/S5Transfer/verification) adds the compiler records. For the archive check use a checkout containing those records, such as this revision. For fresh compilation either revision with the same source lock works.
+The [sixth endpoint](../research/S5Transfer/S5Transfer/Tensor.lean) is `Zeta23.S5Transfer.tensor_rh`. The [source of the 26 December Lean build](https://github.com/HMarcusWH/zeta-23-lean/tree/9b8e3bf5a7111ec0c03d9b7f2b3a90f2be694788/research/S5Transfer) is at `9b8e3bf5`. The [archive commit](https://github.com/HMarcusWH/zeta-23-lean/tree/b22fb725c4956d3a2bf23e2f3bd744fbfbc0ff0f/research/S5Transfer/verification) adds the compiler records. For the archive check use a checkout containing those records, such as this revision. For fresh compilation either revision with the same source lock works.
 
 From the repository root, Python 3.11 or later can check the [26 December records](../research/S5Transfer/verification/result.json) and rerun the finite experiments. No package install or repository fetch occurs.
 
@@ -111,6 +156,8 @@ RH, Step 4 and the independent closing inequalities remained open.
 | Exact source-scope check | The checkout satisfies the reviewed path/hash policy | Compilation, canonical generated-state freshness and mathematics |
 | Exact finite Python replay | The specified finite computation reproduces its recorded result | An asymptotic estimate or a Lean theorem about the native source |
 | Numerical/Arb replay | The selected bounded computation satisfies its numerical contract | Any unproved bridge from native entries to enclosures, exact kernel identity or uniform estimate |
+| [Native Step 4 archive](../verification/native-tensor-step4/README.md) | The staged inputs, S5 objects, dependency inventories and recorded kernel verdicts agree with the pinned artifacts | Fresh kernel replay and manual project admission |
+| [Archived six-route check](../verification/rh-six/README.md) | Original artifact and receipt index agree with the eleven recorded jobs | Fresh kernel verification at a different source revision |
 | `lake build` | The configured default target and its imports build | Later RH module families outside that target |
 | Named module and typed consumer | Those exact declarations elaborate in that environment | Complete registered-root coverage and independent release gates |
 | Axiom audit | The selected declarations have the reported transitive axioms | Whether their hypotheses, definitions and domains match the intended informal claim |

@@ -1,0 +1,82 @@
+{
+  "accepted_by": [
+    "Lean default",
+    "Lean paranoid",
+    "nanoda"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiler": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "export_sha256": {
+    "challenge": "3fa02ea2a588f94d5af0ea5a55fc95cf813fd2dff82e63f883fc88067c43d463",
+    "solution": "7888f6f1fd89e82326cc1434bbeb8b56c48f99f8b7b80b4443373e378dbac807"
+  },
+  "first": {
+    "artifact": 17952795013,
+    "commit": "f4b50feade4d6d2415eb3f64bdb1b5c0aaeac3f6",
+    "file": "s5-clean.zip",
+    "job": 160924847238,
+    "modules": 1391,
+    "reused": 0,
+    "run": 52045763127,
+    "sha256": "2b2c5f1c91de29c9af0665318b79e825413f15042c020d7fc56ac2d0abb8c4ee",
+    "tree": "7d1aa021fc5a7b4222ce03c137c4feaaae32c4d2"
+  },
+  "identical_s5_objects": 1391,
+  "judge": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "ordered": {
+    "artifact": 17955262728,
+    "commit": "2a25171452c064798e05125f9ade28bcef574baf",
+    "file": "ordered-verification.zip",
+    "job": 160955133397,
+    "modules": 1705,
+    "records_by_run": {
+      "52045763127": 1388,
+      "52051791493": 236,
+      "52053600056": 71,
+      "52054393091": 5,
+      "52055154725": 5
+    },
+    "reused": 1700,
+    "run": 52055154725,
+    "sha256": "c01e89bfb8667eb37f03d7e30f605a9d41e141af1ffb400ad08ad7ebb50ac555",
+    "tree": "afde51c5c24eef8517cf998dc4382612a2482712"
+  },
+  "roots": [
+    {
+      "declarations": 134729,
+      "imports": 1391,
+      "project_modules": 1103,
+      "root": "Zeta23.NativeTensor.orderOne",
+      "trace_sha256": "e65a1e8a5ec4dfff2ef7b009a104f773a5bb7587836c66be7b2d78b045c3ee05"
+    },
+    {
+      "declarations": 133097,
+      "imports": 1648,
+      "project_modules": 1108,
+      "root": "Zeta23.NativeTensor.nativeC1",
+      "trace_sha256": "1395b3e444c3e2dbbd6409c7498b3d76c6669847bd07cd5c6921848488299f83"
+    },
+    {
+      "declarations": 138433,
+      "imports": 1649,
+      "project_modules": 1360,
+      "root": "Zeta23.NativeTensor.throughGeneratedPair",
+      "trace_sha256": "5540c6d1508490e06403441d139d88a92ccc6cb83543bcd8701222cdf2f1d7b9"
+    }
+  ],
+  "shared_oai_declarations": 21497,
+  "targets": {
+    "absolute": ": long_mobius_abs_supplier_independent_target",
+    "cofinalBoth": "(n : ℕ) (hn : 1 ≤ n) : ∃ L : ℝ, (n : ℝ) + 2 ≤ L ∧ EvenMomentSliceLowerBound L (originalDetectorQuarticCutoff L) (1 / (n : ℝ)) ∧ OddMomentSliceLowerBound L (originalDetectorQuarticCutoff L) (1 / (n : ℝ))",
+    "contraction": ": long_mobius_contraction_supplier_independent_target",
+    "jointHorizon": "(ε : ℝ) (hε : 0 < ε) (B : ℝ) : ∃ X : ℝ, B ≤ X ∧ admissibleX X ∧ longStandard 1 X ≤ X ^ ε ∧ Real.log (1 + longStandard 1 X) / Real.log X ≤ ε",
+    "nativeC1": ": CofinalMomentSliceVanishingErrorBounds",
+    "orderOne": ": S5Abs 1 ∧ S5Contract 1 0",
+    "throughGeneratedPair": ": _root_.RiemannHypothesis"
+  }
+}
