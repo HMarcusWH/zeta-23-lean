@@ -2,7 +2,7 @@
 
 ## Seven checked endpoints
 
-The [first six](#six-checked-endpoints) and the [native Step 4 endpoint](#native-tensor-step-4) have the same target and three standard axioms. The two sets have distinct checked revisions. The seven endpoints share two arithmetic inputs.
+The [first six](#six-checked-endpoints) and the [native Step 4 endpoint](#native-tensor-step-4) have the same target and three standard axioms. The original checks used distinct revisions. [Run 52383057227](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52383057227) later checked all seven at [`f2df1d93`](https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81) on 29 December 2026 UTC. The [index](verification/rh-six/archive/52383057227/index.json) records the twelve proof jobs. The seven endpoints share two arithmetic inputs.
 
 | Looking for | Read |
 | --- | --- |

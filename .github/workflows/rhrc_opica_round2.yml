@@ -76,12 +76,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - name: Validate frozen specification and full source contract
       shell: bash
@@ -93,9 +95,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-contract
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -155,12 +157,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
@@ -180,9 +184,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-formal-${{ matrix.lane }}
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -253,12 +257,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
@@ -334,9 +340,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-controls
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -400,12 +406,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
@@ -443,9 +451,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-ancestry
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -507,12 +515,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
@@ -576,9 +586,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-aggregate
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -644,12 +654,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
@@ -768,9 +780,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-generated
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -834,12 +846,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - name: Record every provider job and preserve the unfinished self observation
       if: ${{ env.ROUND2_BASELINE_REPLAY != 'true' }}
@@ -873,9 +887,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-harvest
         path: ${{ env.OPICA2_OUTPUT_DIR }}
@@ -943,12 +957,14 @@ jobs:
           printf '%s\n' 'round3=false' >> "$GITHUB_OUTPUT"
         fi
     - name: Capture immutable requested source before all checks
+      id: freeze
       shell: bash
       run: |-
         set -euo pipefail
         mkdir -p "$OPICA2_OUTPUT_DIR/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA2_OUTPUT_DIR/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         git cat-file -e '416aec21d4d6634675639b5397cc300d1f826e34^{commit}' || git fetch --no-tags origin 416aec21d4d6634675639b5397cc300d1f826e34
     - name: Require all historical prerequisites before independent acceptance
       env:
@@ -1051,9 +1067,9 @@ jobs:
       run: |-
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA2_OUTPUT_DIR/source/before.json"
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica2-acceptance
         path: ${{ env.OPICA2_OUTPUT_DIR }}

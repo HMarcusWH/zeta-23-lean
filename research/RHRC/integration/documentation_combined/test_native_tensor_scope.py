@@ -17,8 +17,9 @@ class NativeTensorControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.old_graph = scope.git(REPO, "show", scope.BASE + ":" + scope.GRAPH)
-        cls.new_graph = (REPO / scope.GRAPH).read_bytes()
-        cls.pinned = {p: (REPO / p).read_bytes() for p in scope.PINS}
+        # These controls replay the original publication even after the dispatcher advances.
+        cls.new_graph = scope.git(REPO, "show", scope.AUTHORED + ":" + scope.GRAPH)
+        cls.pinned = {p: scope.git(REPO, "show", scope.AUTHORED + ":" + p) for p in scope.PINS}
 
     def setUp(self):
         self.history = list(zip(scope.PROOF_HISTORY, (scope.BASE, *scope.PROOF_HISTORY[:-1])))
@@ -64,7 +65,7 @@ class NativeTensorControls(unittest.TestCase):
     def test_parent_and_classes(self):
         self.assertEqual(scope.value(REPO, "rev-parse", scope.BASE + "^{tree}"), scope.BASE_TREE)
         self.assertEqual(sha256((REPO / scope.prior.SELF).read_bytes()).hexdigest(), scope.PREVIOUS_POLICY)
-        rules = classification_rules(scope.load_bytes(self.new_graph))
+        rules = classification_rules(scope.load_bytes((REPO / scope.GRAPH).read_bytes()))
         for role, paths in scope.CLASSES.items():
             for path in paths:
                 self.assertEqual(classify(rules, path), (role, "AUDIT_ONLY"))

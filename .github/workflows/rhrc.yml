@@ -92,7 +92,7 @@ jobs:
           print('Control v2 smoke: PASS')
           PY
       - name: Upload the Round4 child source inspection for historical diagnostics
-        if: ${{ always() && steps.round4-parent-scope.outcome != 'skipped' }}
+        if: ${{ always() && steps.round4-parent-scope.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rhrc-python-round4-source-scope

@@ -2,6 +2,16 @@
 
 The [combined workflow](../../.github/workflows/rh-six-main.yml) runs all seven endpoints at one source revision by default. It retains the `rh-six-main.yml` filename and a six-route option. The [native Step 4 guide](../native-tensor-step4/README.md) describes the seventh endpoint and its earlier checks.
 
+## Seven-route evidence
+
+[Run 52383057227](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52383057227) completed on 29 December 2026 UTC at [`f2df1d93`](https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81). All seven endpoints passed Lean and Nanoda. Project admission remains pending. With Python 3.12, run the following command from the repository root.
+
+```sh
+python3 -B verification/rh-six/verify_seven.py
+```
+
+The [original summary ZIP](archive/52383057227/summary.zip) has SHA-256 `5c149f5a562bac85a655135340b7d84c92c000dd15fa2ebb2d1f3951c0dad598`. The [offline verifier](verify_seven.py) checks this digest, matches the five pairs of object hashes, checks both tensor bundles and reconstructs the [index](archive/52383057227/index.json) from twelve job receipts. It needs no Lean installation. Use a fresh workflow run to validate another commit.
+
 ## Historical six-route evidence
 
 [Run 51996539046](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) finished on 27 December 2026 UTC. Lean and Nanoda accepted six declarations of Mathlib’s `RiemannHypothesis`. Each declaration has no premises and uses only `propext`, `Classical.choice` and `Quot.sound`. The [proof guide](../../PROOFS.md#six-checked-endpoints) explains which arguments share arithmetic. Manual admission of RH, C1 and Step 4 remains open.

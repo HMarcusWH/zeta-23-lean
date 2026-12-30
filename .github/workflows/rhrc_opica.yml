@@ -89,7 +89,7 @@ jobs:
           fi
           python "$OPICA/validate_contract.py" --output-dir /tmp/opica-contract
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: ${{ always() && (steps.round2-ancestor.outcome == 'success' || (steps.round2-ancestor.outcome == 'skipped' && steps.round4-parent-scope.outcome == 'skipped')) }}
         with:
           name: opica-contract
           path: /tmp/opica-contract
@@ -104,7 +104,7 @@ jobs:
           python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$RUNNER_TEMP/opica2-baseline-scope/descendant-source-before.json"
           python -B research/RHRC/integration/opica_round2/ancestor_projection.py verify --repo "$GITHUB_WORKSPACE" --destination "$OPICA_ANCESTOR_PROJECTION" > "$RUNNER_TEMP/opica2-baseline-scope/projection-after.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ always() && hashFiles('research/RHRC/integration/opica_round2/DESCENDANT_EXTENSION.json') != '' }}
+        if: ${{ always() && steps.round2-ancestor.outcome == 'success' }}
         with:
           name: opica-baseline-source-scope-${{ github.job }}-${{ strategy.job-index || 0 }}
           path: ${{ runner.temp }}/opica2-baseline-scope
@@ -202,7 +202,7 @@ jobs:
           fi
           python "$OPICA/validate_contract.py" --phase release --formal-receipt /tmp/opica-formal/compiler-receipt.json --output /tmp/opica-formal/release-contract.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: ${{ always() && (steps.round2-ancestor.outcome == 'success' || (steps.round2-ancestor.outcome == 'skipped' && steps.round4-parent-scope.outcome == 'skipped')) }}
         with:
           name: opica-formal
           path: /tmp/opica-formal
@@ -448,7 +448,7 @@ jobs:
           python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$RUNNER_TEMP/opica2-baseline-scope/descendant-source-before.json"
           python -B research/RHRC/integration/opica_round2/ancestor_projection.py verify --repo "$GITHUB_WORKSPACE" --destination "$OPICA_ANCESTOR_PROJECTION" > "$RUNNER_TEMP/opica2-baseline-scope/projection-after.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ always() && hashFiles('research/RHRC/integration/opica_round2/DESCENDANT_EXTENSION.json') != '' }}
+        if: ${{ always() && steps.round2-ancestor.outcome == 'success' }}
         with:
           name: opica-baseline-source-scope-${{ github.job }}-${{ strategy.job-index || 0 }}
           path: ${{ runner.temp }}/opica2-baseline-scope
@@ -537,7 +537,7 @@ jobs:
           python -m unittest discover -s "$OPICA/tests" -p 'test_*.py' -v
           python -O -m unittest discover -s "$OPICA/tests" -p 'test_*.py' -v
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: ${{ always() && (steps.round2-ancestor.outcome == 'success' || (steps.round2-ancestor.outcome == 'skipped' && steps.round4-parent-scope.outcome == 'skipped')) }}
         with:
           name: opica-regression
           path: /tmp/opica-regression
@@ -552,7 +552,7 @@ jobs:
           python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$RUNNER_TEMP/opica2-baseline-scope/descendant-source-before.json"
           python -B research/RHRC/integration/opica_round2/ancestor_projection.py verify --repo "$GITHUB_WORKSPACE" --destination "$OPICA_ANCESTOR_PROJECTION" > "$RUNNER_TEMP/opica2-baseline-scope/projection-after.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ always() && hashFiles('research/RHRC/integration/opica_round2/DESCENDANT_EXTENSION.json') != '' }}
+        if: ${{ always() && steps.round2-ancestor.outcome == 'success' }}
         with:
           name: opica-baseline-source-scope-${{ github.job }}-${{ strategy.job-index || 0 }}
           path: ${{ runner.temp }}/opica2-baseline-scope
@@ -632,7 +632,7 @@ jobs:
           fi
           python "$OPICA/dependency_delta.py" --formal-receipt /tmp/opica-formal/compiler-receipt.json --output /tmp/opica-delta/dependency-delta.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: ${{ always() && (steps.round2-ancestor.outcome == 'success' || (steps.round2-ancestor.outcome == 'skipped' && steps.round4-parent-scope.outcome == 'skipped')) }}
         with:
           name: opica-dependency-delta
           path: /tmp/opica-delta
@@ -647,7 +647,7 @@ jobs:
           python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$RUNNER_TEMP/opica2-baseline-scope/descendant-source-before.json"
           python -B research/RHRC/integration/opica_round2/ancestor_projection.py verify --repo "$GITHUB_WORKSPACE" --destination "$OPICA_ANCESTOR_PROJECTION" > "$RUNNER_TEMP/opica2-baseline-scope/projection-after.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ always() && hashFiles('research/RHRC/integration/opica_round2/DESCENDANT_EXTENSION.json') != '' }}
+        if: ${{ always() && steps.round2-ancestor.outcome == 'success' }}
         with:
           name: opica-baseline-source-scope-${{ github.job }}-${{ strategy.job-index || 0 }}
           path: ${{ runner.temp }}/opica2-baseline-scope
