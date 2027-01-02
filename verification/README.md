@@ -2,14 +2,15 @@
 
 ## Seven checked endpoints
 
-The [proof catalog](../PROOFS.md#seven-checked-endpoints) groups seven RH conclusions without premises by route. The archived receipts cover two revisions. To check a single revision, [run all seven on main](../docs/REPRODUCIBILITY.md#all-seven-on-main). The combined summary requires twelve proof jobs and checks each receipt against the event commit and tree.
+The [proof catalog](../PROOFS.md#seven-checked-endpoints) groups seven RH conclusions without premises by route. The combined archive covers all seven at one revision. To check a new revision, [run all seven on main](../docs/REPRODUCIBILITY.md#all-seven-on-main). The combined summary requires twelve proof jobs and checks each receipt against the event commit and tree.
 
 | Selection | Source | Evidence |
 | --- | --- | --- |
+| All seven endpoints | [`f2df1d93`](https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81) | [Run 52383057227](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52383057227) · [Guide](rh-six/README.md#seven-route-evidence) · [Index](rh-six/archive/52383057227/index.json) |
 | Native Step 4 and `throughGeneratedPair` | [`2a251714`](https://github.com/HMarcusWH/zeta-23-lean/tree/2a25171452c064798e05125f9ade28bcef574baf) | [Ordered job](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52055154725/job/160955133397) · [Both archives](native-tensor-step4/README.md) · [Index](native-tensor-step4/archive/index.json) |
 | Five Alpöge–Claude endpoints and `tensor_rh` | [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad) | [Six-route run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/51996539046) · [Guide](rh-six/README.md) · [Index](rh-six/archive/51996539046/index.json) |
 
-The native job checked seven statements in one export, including one RH endpoint. Its [S5 compilation](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52045763127) supplies a separate baseline. All three archived ZIPs retain their original bytes.
+The native job checked seven statements in one export, including one RH endpoint. Its [S5 compilation](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52045763127) supplies a separate baseline. All four archived ZIPs retain their original bytes.
 
 ## Six checked endpoints
 

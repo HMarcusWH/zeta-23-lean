@@ -24,6 +24,18 @@
   "generated_prefix": "research/RHRC/graph/generated/",
   "rules": [
     {
+      "id": "ci_maintenance_20261230_research_executable",
+      "pattern": "\\A(?:\\.github/actions/opica4\\-runtime/restore_mathlib\\.sh|research/RHRC/integration/documentation_combined/ci_maintenance_scope\\.py|research/RHRC/integration/documentation_combined/test_ci_downloads\\.py|research/RHRC/integration/documentation_combined/test_ci_maintenance_scope\\.py|verification/rh\\-six/test_seven\\.py|verification/rh\\-six/verify_seven\\.py)\\Z",
+      "file_class": "RESEARCH_EXECUTABLE",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
+      "id": "ci_maintenance_20261230_research_receipt",
+      "pattern": "\\A(?:verification/rh\\-six/archive/52383057227/index\\.json|verification/rh\\-six/archive/52383057227/summary\\.zip)\\Z",
+      "file_class": "RESEARCH_RECEIPT",
+      "trust_zone": "AUDIT_ONLY"
+    },
+    {
       "file_class": "CI_WORKFLOW",
       "id": "native_tensor_20261227_ci_workflow",
       "pattern": "\\A(?:\\.github/workflows/native\\-tensor\\-receipts\\.yml|\\.github/workflows/native\\-tensor\\-step4\\.yml|\\.github/workflows/rh\\-six\\-main\\.yml)\\Z",

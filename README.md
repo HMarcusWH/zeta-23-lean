@@ -1,6 +1,8 @@
 # Zeta23 · The Riemann hypothesis in Lean 4
 
-**Lean and Nanoda have checked seven declarations of Mathlib’s `RiemannHypothesis` without premises.** [Six endpoints](verification/rh-six/README.md) were checked at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The [native Step 4 run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52055154725) added [`throughGeneratedPair`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Finish.lean) at [`2a251714`](https://github.com/HMarcusWH/zeta-23-lean/tree/2a25171452c064798e05125f9ade28bcef574baf). Both runs report only `propext`, `Classical.choice` and `Quot.sound`.
+**Lean and Nanoda have checked seven declarations of Mathlib’s `RiemannHypothesis` without premises.** [Run 52383057227](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52383057227) checked all seven at [`f2df1d93`](https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81) on 29 December 2026 UTC. The [archived index](verification/rh-six/archive/52383057227/index.json) identifies each job.
+
+Earlier checks established the two groups separately. [Six endpoints](verification/rh-six/README.md) were checked at [`c60de92b`](https://github.com/HMarcusWH/zeta-23-lean/tree/c60de92bdcee566dcf9436fc26fecb2dc8ed09ad). The [native Step 4 run](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52055154725) added [`throughGeneratedPair`](https://github.com/HMarcusWH/zeta-23-lean/blob/2a25171452c064798e05125f9ade28bcef574baf/research/NativeTensorStep4/NativeTensor/Finish.lean) at [`2a251714`](https://github.com/HMarcusWH/zeta-23-lean/tree/2a25171452c064798e05125f9ade28bcef574baf). Both runs report only `propext`, `Classical.choice` and `Quot.sound`.
 
 [Proof catalog](PROOFS.md) · [Verification records](verification/README.md) · [Replay all seven](docs/REPRODUCIBILITY.md#all-seven-on-main) · [Open research](docs/PROJECT_GUIDE.md#independent-native-step-4) · [Referee edition](papers/2026-12-04/master/README.md) · [Current status](docs/CURRENT_STATE.md)
 
@@ -69,10 +71,11 @@ Choose the theorem first. The default `lake build` follows the [upstream root](Z
 | Audit a result | [Exact statements and assumptions](PROOFS.md#seven-checked-endpoints) · [Compiler and checker evidence](verification/README.md) |
 | Cite a theorem or paper | [Citation guide](docs/REPRODUCIBILITY.md#citation) · [Repository citation](CITATION.cff) |
 
-From the repository root, check both 27 December archives and the 26 December S5 records offline. These commands check saved evidence without invoking Lean.
+From the repository root, check the combined run, both 27 December archives and the 26 December S5 records offline. These commands check saved evidence without invoking Lean.
 
 ```sh
 python3 -I -B verification/native-tensor-step4/verify_archive.py
+python3 -B verification/rh-six/verify_seven.py
 python3 -B verification/rh-six/verify_archive.py
 python3 -I -B research/S5Transfer/verify_receipt.py
 ```

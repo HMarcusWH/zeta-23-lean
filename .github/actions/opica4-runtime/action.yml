@@ -71,7 +71,18 @@ runs:
         sudo chown "$(id -u):$(id -g)" "$native"
         printf '%s\n' "OPICA_NATIVE_OUTPUT=$native" "OPICA_NATIVE_CONFIG=$native/bootstrap/worker.json" >> "$GITHUB_ENV"
     - if: ${{ inputs.native == 'true' || inputs.provider == 'true' }}
+      name: Configure bounded Elan retries
+      id: elan_curl
+      shell: bash
+      run: |
+        set -euo pipefail
+        config=$(mktemp -d "$RUNNER_TEMP/elan-curl.XXXXXXXX")
+        printf '%s\n' 'retry = 4' 'retry-max-time = 90' > "$config/.curlrc"
+        echo "config=$config" >> "$GITHUB_OUTPUT"
+    - if: ${{ inputs.native == 'true' || inputs.provider == 'true' }}
       uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+      env:
+        CURL_HOME: ${{ steps.elan_curl.outputs.config }}
       with:
         lake-package-directory: host
         auto-config: false
@@ -79,7 +90,12 @@ runs:
         test: false
         lint: false
         use-github-cache: false
-        use-mathlib-cache: true
+        use-mathlib-cache: false
+    - if: ${{ inputs.native == 'true' || inputs.provider == 'true' }}
+      name: Restore pinned Mathlib with limited transport retries
+      working-directory: host
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/restore_mathlib.sh"
     - if: ${{ inputs.native == 'true' }}
       name: Install native failure diagnostic tracer
       shell: bash
@@ -116,7 +132,7 @@ runs:
         test "$(git rev-parse HEAD)" = 17c315f7df7abf457eb94d393bd526d46da6f6f4
         test "$(cat lean-toolchain)" = leanprover/lean4:v4.34.0
         elan toolchain install leanprover/lean4:v4.34.0
-        ELAN_TOOLCHAIN=leanprover/lean4:v4.34.0 lake exe cache get
+        ELAN_TOOLCHAIN=leanprover/lean4:v4.34.0 bash "$GITHUB_ACTION_PATH/restore_mathlib.sh"
         test -z "$(git status --porcelain --untracked-files=all)"
     - if: ${{ inputs.native == 'true' }}
       shell: bash

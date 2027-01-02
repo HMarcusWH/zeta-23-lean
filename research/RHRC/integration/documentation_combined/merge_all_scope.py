@@ -269,6 +269,13 @@ def _inspect_committed_tree(repo):
         require(ancestor.returncode in (0, 1), "Cannot authenticate composed ancestry")
         return ancestor.returncode == 0
 
+    maintenance_base = "f2df1d937f1da73bd216174cf21344da90aeea81"
+    if head != maintenance_base and composition_ancestor(maintenance_base):
+        from . import ci_maintenance_scope
+        return ci_maintenance_scope.inspect(repo, head)
+    require(combined.PREFIX + "ci_maintenance_scope.py" not in tree(repo, head),
+            "Unreviewed CI maintenance marker")
+
     native_tensor_base = "c60de92bdcee566dcf9436fc26fecb2dc8ed09ad"
     if head != native_tensor_base and composition_ancestor(native_tensor_base):
         from . import native_tensor_scope

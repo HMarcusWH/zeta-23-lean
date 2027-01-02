@@ -533,7 +533,17 @@ jobs:
               "path_blobs": paths, "source_history": source_history, "proof_authority": False,
           }, sort_keys=True, indent=2) + "\n")
           PY
+      - name: Configure bounded retries for transient Elan downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          config=$(mktemp -d "$RUNNER_TEMP/elan-curl.XXXXXXXX")
+          printf '%s\n' 'retry = 4' 'retry-max-time = 90' > "$config/.curlrc"
+          echo "config=$config" >> "$GITHUB_OUTPUT"
+        id: elan_curl
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        env:
+          CURL_HOME: ${{ steps.elan_curl.outputs.config }}
         with:
           lake-package-directory: ${{ runner.temp }}/step4-stage
           auto-config: false

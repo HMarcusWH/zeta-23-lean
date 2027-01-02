@@ -51,12 +51,14 @@ jobs:
           printf '%s\n' 'ROUND3_BASELINE_REPLAY=false' >> "$GITHUB_ENV"
         fi
     - name: Freeze the exact current source before checks
+      id: freeze
       shell: bash
       run: |
         set -euo pipefail
         mkdir -p "$OPICA3_OUTPUT/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA3_OUTPUT/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
     - name: Check closed source extension and premise firewall in both modes
       shell: bash
       run: |
@@ -78,13 +80,13 @@ jobs:
         PY
         done
     - name: Verify source remained unchanged
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       shell: bash
       run: |
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA3_OUTPUT/source/before.json"
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica3-current-contract-and-falsifiers
         path: ${{ env.OPICA3_OUTPUT }}
@@ -122,12 +124,14 @@ jobs:
           printf '%s\n' 'ROUND3_BASELINE_REPLAY=false' >> "$GITHUB_ENV"
         fi
     - name: Freeze the current runtime source
+      id: freeze
       shell: bash
       run: |
         set -euo pipefail
         mkdir -p "$OPICA3_OUTPUT/source" "$RUNNER_TEMP/opica3-runtime-temp"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA3_OUTPUT/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         printf '%s\n' "TEMP=$RUNNER_TEMP/opica3-runtime-temp" "TMP=$RUNNER_TEMP/opica3-runtime-temp" "TMPDIR=$RUNNER_TEMP/opica3-runtime-temp" >> "$GITHUB_ENV"
     - name: Install the existing pinned interval backend
       shell: bash
@@ -174,13 +178,13 @@ jobs:
         PY
         done
     - name: Verify exact runtime source remained unchanged
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       shell: bash
       run: |
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA3_OUTPUT/source/before.json"
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica3-current-runtime-regressions
         path: ${{ env.OPICA3_OUTPUT }}
@@ -218,12 +222,14 @@ jobs:
           printf '%s\n' 'ROUND3_BASELINE_REPLAY=false' >> "$GITHUB_ENV"
         fi
     - name: Freeze the exact current compiler source
+      id: freeze
       shell: bash
       run: |
         set -euo pipefail
         mkdir -p "$OPICA3_OUTPUT/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA3_OUTPUT/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
     - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
       with:
         auto-config: false
@@ -298,13 +304,13 @@ jobs:
         set -euo pipefail
         python -B "$OPICA3/constraint_atlas.py" check --evidence-dir "$OPICA3_OUTPUT/atlas" --timeout 20000
     - name: Verify current compiler source remained unchanged
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       shell: bash
       run: |
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA3_OUTPUT/source/before.json"
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica3-current-formal
         path: ${{ env.OPICA3_OUTPUT }}
@@ -342,12 +348,14 @@ jobs:
           printf '%s\n' 'ROUND3_BASELINE_REPLAY=false' >> "$GITHUB_ENV"
         fi
     - name: Freeze the current finite source evaluator
+      id: freeze
       shell: bash
       run: |
         set -euo pipefail
         mkdir -p "$OPICA3_OUTPUT/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA3_OUTPUT/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
     - name: Install the existing pinned interval and symbolic dependencies
       shell: bash
       run: |
@@ -390,13 +398,13 @@ jobs:
         Path(os.environ['OPICA3_OUTPUT'],'source-check.json').write_text(json.dumps(result,indent=2)+'\n')
         PY
     - name: Verify finite source inputs remained unchanged
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       shell: bash
       run: |
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA3_OUTPUT/source/before.json"
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica3-current-source-evaluator
         path: ${{ env.OPICA3_OUTPUT }}
@@ -435,12 +443,14 @@ jobs:
           printf '%s\n' 'ROUND3_BASELINE_REPLAY=false' >> "$GITHUB_ENV"
         fi
     - name: Freeze current acceptance source and record every required lane
+      id: freeze
       shell: bash
       run: |
         set -euo pipefail
         mkdir -p "$OPICA3_OUTPUT/source"
         test "$(git rev-parse HEAD)" = "$REQUESTED_HEAD"
         python -B research/RHRC/tools/run_suite.py --freeze-source "$OPICA3_OUTPUT/source/before.json"
+        echo "captured=true" >> "$GITHUB_OUTPUT"
         python - <<'PY'
         import json,os
         from pathlib import Path
@@ -488,13 +498,13 @@ jobs:
           --required-needs-json "$OPICA3_OUTPUT/source/required-needs.json" \
           --aggregate-output "$OPICA3_OUTPUT/acceptance"
     - name: Verify acceptance source remained unchanged
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       shell: bash
       run: |
         set -euo pipefail
         python -B research/RHRC/tools/run_suite.py --verify-source-freeze "$OPICA3_OUTPUT/source/before.json"
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: ${{ always() }}
+      if: ${{ always() && steps.freeze.outputs.captured == 'true' }}
       with:
         name: opica3-current-acceptance
         path: ${{ env.OPICA3_OUTPUT }}

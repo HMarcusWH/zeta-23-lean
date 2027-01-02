@@ -2,6 +2,14 @@
 
 ## All seven on main
 
+To verify the saved result from [Run 52383057227](https://github.com/HMarcusWH/zeta-23-lean/actions/runs/52383057227) at [`f2df1d93`](https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81), run the following command at the repository root with Python 3.12.
+
+```sh
+python3 -B verification/rh-six/verify_seven.py
+```
+
+The [archive checker](../verification/rh-six/README.md#seven-route-evidence) reconstructs the index from all twelve job receipts offline. To check a new source revision with the kernels, start a fresh run.
+
 Select [Seven RH endpoints on main · Lean and Nanoda](https://github.com/HMarcusWH/zeta-23-lean/actions/workflows/rh-six-main.yml), choose **Run workflow**, select `main` and leave **endpoints** at `seven`. The equivalent command is
 
 ```sh

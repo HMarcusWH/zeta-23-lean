@@ -212,6 +212,9 @@ jobs:
                 research.RHRC.integration.documentation_combined.test_round8_publication
                 research.RHRC.integration.documentation_combined.test_step4_ci_guards
                 research.RHRC.integration.documentation_combined.test_step4_ci_repair_scope
+                research.RHRC.integration.documentation_combined.test_native_tensor_scope
+                research.RHRC.integration.documentation_combined.test_ci_maintenance_scope
+                research.RHRC.integration.documentation_combined.test_ci_downloads
               )
               python3 -B -m unittest "${suites[@]}"
               python3 -O -B -m unittest "${suites[@]}"
